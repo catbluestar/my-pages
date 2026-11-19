@@ -22,7 +22,7 @@ function drawTree(x,y,t) {
 }
 function drawBuilding(x,y,t,width=S) {
   const id = t.type === 'house' ? 'house-' + (t.level || 1) : t.type;
-  if (id === 'house-1' && assets.frame(ctx, 'buildings', 'house-1-original', 0, 0, x+width/2, y+S, width, width)) return;
+  if (t.type === 'house' && assets.frame(ctx, 'buildings', id+'-original', 0, 0, x+width/2, y+S, width, width)) return;
   if (assets.frame(ctx, 'buildings', id, 0, 0, x, y+S-width, width, width)) return;
   ctx.save();
   ctx.translate(x,y+S-width);

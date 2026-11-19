@@ -95,3 +95,16 @@ ChatGPT 產出素材後由使用者或可用工具交給 Codex 工作區；未�
 - 住宅依等級佔 1×1、2×2、3×3 格，繪圖以整個正方形最下方為基準。正式素材可沿用每級 96×96 PNG，按佔地調整顯示比例。
 - 城邦議事廳預設 2×2 格，待製作 128×128 透明 PNG，底部中央錨點，旗幟與石階需在地圖縮尺辨識。
 - 圍欄與城市圍牆需直線、轉角、端點及交叉圖塊。橋梁需橫直兩方向與橋頭；路燈需日間透明圖及夜間透光層。地塊單格素材採 32×32。暫用 Canvas 繪圖。
+
+### 二、三級正式住宅素材
+
+`assets/buildings/house-2.png` 為紅瓦木構住宅，`assets/buildings/house-3.png` 為藍灰瓦石木大宅。兩張都用內建圖像生成工具製作，裁切成 96×96 透明 PNG，底部中央錨點 (48,96)。各自在地圖上使用原有 2×2、3×3 住宅佔地，以 PNG 優先繪製，載入失敗時回退至暫代素材。
+
+<details>
+<summary>二、三級住宅生成提示詞</summary>
+
+> Create one GENESIS game asset, a Tier 2 medieval pastoral home. Distinct red terracotta tile roof, half-timber cream and brown walls, a small brick chimney and two windows, becoming wider and more substantial than a thatch cottage. Single isolated building on transparent background. Match the warm outlined pixel-art look and three-quarter front top-down orientation of a rural game asset. Square 96×96 intended source, readable at 48×48 display, centered horizontally with bottom-centered foundation. No ground, foliage, drop shadow outside outline, text or symbols.
+
+> Create one GENESIS game asset, a Tier 3 medieval pastoral residence. Broad slate-blue tiled roofs over a substantial two-wing stone-and-timber home, warm cream masonry, oak entry, secondary upper gable, chimney, several warm windows. Three-quarter front top-down perspective, readable pixel art with sharp edges and warm earth tones, visually distinct from a simple cottage, not a castle. Isolated single building, transparency outside silhouette. Intended square 96×96 source, bottom-center foundation anchor; no terrain, trees, ground shadow, text or symbols.
+
+</details>

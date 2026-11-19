@@ -16,10 +16,10 @@ window.GENESIS_ASSETS = {
     [id, placeholder('terrain-' + id)])),
   buildings: {
     ...Object.fromEntries(buildingTypes.map(id => [id, placeholder('building-' + id)])),
-    'house-1-original': {
-      enabled: true, src: 'assets/buildings/house-1.png',
+    ...Object.fromEntries([1, 2, 3].map(level=>['house-'+level+'-original', {
+      enabled: true, src: 'assets/buildings/house-'+level+'.png',
       frameWidth: 96, frameHeight: 96, columns: 1, rows: 1, anchorX: 48, anchorY: 96
-    }
+    }]))
   },
   interiors: Object.fromEntries(buildingTypes.slice(3).flatMap(shop =>
     Object.entries(furnishingSlots).map(([slot, size]) => {
