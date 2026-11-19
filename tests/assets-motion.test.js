@@ -1,0 +1,20 @@
+const assert = require('node:assert/strict');
+require('../js/assets.js'); require('../js/motion.js');
+let created=0, pending=[];
+class FakeImage { constructor(){created++; this.naturalWidth=128; this.naturalHeight=192; pending.push(this)} set src(v){this.url=v} }
+const def={enabled:true,src:'adult.png',frameWidth:32,frameHeight:48,columns:4,rows:4,anchorX:16,anchorY:48};
+const assets=GenesisAssets.create({characters:{adult:def}},FakeImage);
+const calls=[], ctx={drawImage(...args){calls.push(args)}};
+assert.equal(assets.frame(ctx,'characters','adult',0,0,10,20,32,48),false);
+assert.equal(assets.get('characters','adult'),null); assert.equal(created,1);
+pending[0].onload();
+assert.equal(assets.frame(ctx,'characters','adult',2,1,10,20,32,48),true);
+assert.deepEqual(calls[0].slice(1),[64,48,32,48,-6,-28,32,48]);
+assert.equal(assets.frame(ctx,'characters','adult',4,1,10,20,32,48),false);
+pending[0].naturalWidth=127; assert.equal(assets.frame(ctx,'characters','adult',0,0,0,0,32,48),false);
+const broken=GenesisAssets.create({characters:{adult:def}},FakeImage); broken.get('characters','adult'); pending[1].onerror(); assert.equal(broken.get('characters','adult'),null); assert.equal(broken.errors.size,1);
+const motion=GenesisMotion.create(), entity={x:1,y:1};
+assert.equal(motion.sample(entity,0,100,false).direction,'down'); entity.x=2;
+assert.equal(motion.sample(entity,10,100,false).x,1); const mid=motion.sample(entity,60,100,false); assert.equal(mid.x,1.5); assert.equal(mid.direction,'right');
+assert.equal(motion.sample(entity,110,100,false).moving,false); entity.y=2; assert.equal(motion.sample(entity,120,100,false).direction,'down'); entity.x=20; assert.equal(motion.sample(entity,130,100,false).x,20); motion.reset(); assert.equal(motion.sample(entity,140,100,false).x,20);
+console.log('asset cache, atlas, errors, motion and reset: passed');
