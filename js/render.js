@@ -9,6 +9,7 @@ function drawTree(x,y,t) {
 }
 function drawBuilding(x,y,t) {
   const id = t.type === 'house' ? 'house-' + (t.level || 1) : t.type;
+  if (id === 'house-1' && assets.frame(ctx, 'buildings', 'house-1-original', 0, 0, x+S/2, y+S, S, S)) return;
   if (!assets.frame(ctx, 'buildings', id, 0, 0, x, y, S, S)) buildingArt(x,y,t);
 }
 function treeArt(x,y,t){rect(x+4,y+19,18,4,'#46683b55');rect(x+10,y+12,5,10,'#715037');rect(x+11,y+13,2,8,'#9c7650');if(t.shade<.12){for(let i=0;i<3;i++){let w=8+i*6;rect(x+12-w/2,y+2+i*5,w,7,['#4d7951','#406a49','#365b40'][i])}rect(x+10,y+3,3,8,'#6a995e')}else{rect(x+3,y+7,18,11,'#3f6944');rect(x+6,y+3,14,13,'#518051');rect(x+9,y+1,9,6,'#67945d');rect(x+4,y+8,4,5,'#729d61');rect(x+15,y+10,5,5,'#365b40')}if(weather==='snow'){rect(x+7,y+3,10,3,'#e1ece6');rect(x+4,y+8,6,2,'#d6e2e3')}}

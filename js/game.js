@@ -1,6 +1,11 @@
 'use strict';
 const assets=GenesisAssets.create(GENESIS_ASSETS, Image), motion=GenesisMotion.create(), indoorMotion=GenesisMotion.create(), clockScheduler=GenesisClock.create();
-function sprite(entity, x, y, size, moving, direction) { const d=GENESIS_ASSETS.characters.adult; const col=moving ? d.walkFrames[Math.floor(performance.now()*d.fps/1000)%d.walkFrames.length] : d.idleFrame; return assets.frame(ctx,'characters','adult',col,d.directions[direction],x+size/2,y+size,size*32/48,size); }
+function sprite(entity, x, y, size, moving, direction) {
+  if ((entity !== player && entity !== room) || player.coat) return false;
+  const d = GENESIS_ASSETS.characters.adult;
+  const column = moving ? d.walkFrames[Math.floor(performance.now()*d.fps/1000)%d.walkFrames.length] : d.idleFrame;
+  return assets.frame(ctx, 'characters', 'adult', column, d.directions[direction], x+size/2, y+size, size*32/48, size);
+}
 const $=id=>document.getElementById(id), canvas=$('map'),ctx=canvas.getContext('2d'),S=24;
 ctx.imageSmoothingEnabled=false;
 let census={births:0,arrivals:0,departures:0,retired:0,treatments:0,lessons:0},branchKey='',branchListSignature='',lastExpansion=-144;

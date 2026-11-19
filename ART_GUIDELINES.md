@@ -72,3 +72,21 @@ ChatGPT 產出素材後由使用者或可用工具交給 Codex 工作區；未�
 > Create one original game UI raster asset for GENESIS, a medieval pastoral pixel-art civilization sandbox: a square town emblem with a single small gold-roof timber cottage, two simple moss-green cypress silhouettes, and one short ochre river bend on a deep forest-green shield. Crisp low-resolution pixel clusters with a restrained 8-color moss, wheat-gold and walnut palette, a very readable strong silhouette at 36 px, compact centered composition, no text, no lettering, no effects, no shadows outside the badge. Fill at least 85% of a square canvas with the emblem. Transparent background outside the badge. This is a standalone in-game header emblem, no UI mockup or additional objects.
 
 </details>
+
+## v0.7 第一批原創遊戲素材
+
+內建圖像生成工具產出兩張透明 PNG，由工程裁切及對齊現有圖集和地圖規格。
+
+| 檔案 | 規格 | 使用範圍 |
+| --- | --- | --- |
+| `assets/characters/adult.png` | 128×192，16 格，每格 32×48，腳底 (16,48) | 降臨者室內外的下、左、右、上四向待機及步行。居民與穿外套的降臨者沿用原繪圖。 |
+| `assets/buildings/house-1.png` | 96×96，單張，地基錨點 (48,96) | 一級住宅，邏輯佔地 1×1 格。 |
+
+<details>
+<summary>角色與一級住宅生成提示詞</summary>
+
+> GENESIS medieval pastoral game pixel-art sprite sheet, transparent PNG. Exact 4 columns and 4 rows evenly spaced with no guides, no labels. All cells in each row depict the SAME adult villager in moss-green tunic, chestnut hair, ochre belt, brown boots. Rows in order facing down/front, left/profile, right/profile, up/back. Columns in each row idle, left step, passing pose, right step. Simple warm limited palette, true pixel art, 2D near-top-down three-quarter game view. Each cell intended to be 32x48 pixels, final canvas 128x192 ratio 2:3, character centered horizontally with feet at the cell bottom, enough transparent margin on all sides to separate sprites. All sixteen sprites separated. No background, text, grid lines, shadows or ground.
+
+> Original standalone GENESIS sprite for a first-tier medieval pastoral villager residence. Transparent square PNG. One small simple thatch-roof timber cottage with an oak door and one window, top-down three-quarter front view with roof visible, pixel art with crisp stepped edges, warm ochre and walnut with soft parchment walls, readable at 24x24 screen pixels; designed for 96x96 source pixels. Visually centered with the bottom middle of the cottage foundation at the bottom center of the canvas. Only the cottage, no terrain, foliage, background, lettering, characters, exterior props or glow.
+
+</details>

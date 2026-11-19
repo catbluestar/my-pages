@@ -7,15 +7,20 @@ const buildingTypes = ['house-1', 'house-2', 'house-3', 'bakery', 'smith', 'mark
   'tailor', 'inn', 'library', 'school', 'clinic'];
 const furnishingSlots = { left: [192, 96], right: [192, 96], extra: [144, 96], counter: [288, 48] };
 
-// Formal character artwork is supplied separately.
 window.GENESIS_ASSETS = {
   characters: {
-    adult: { enabled: false, src: 'assets/characters/adult.png', frameWidth: 32, frameHeight: 48, columns: 4, rows: 4, anchorX: 16, anchorY: 48, fps: 8,
+    adult: { enabled: true, src: 'assets/characters/adult.png', frameWidth: 32, frameHeight: 48, columns: 4, rows: 4, anchorX: 16, anchorY: 48, fps: 8,
       directions: { down: 0, left: 1, right: 2, up: 3 }, idleFrame: 0, walkFrames: [0, 1, 2, 3] }
   },
   terrain: Object.fromEntries(['tree', 'pine', 'tree-snow', 'pine-snow'].map(id =>
     [id, placeholder('terrain-' + id)])),
-  buildings: Object.fromEntries(buildingTypes.map(id => [id, placeholder('building-' + id)])),
+  buildings: {
+    ...Object.fromEntries(buildingTypes.map(id => [id, placeholder('building-' + id)])),
+    'house-1-original': {
+      enabled: true, src: 'assets/buildings/house-1.png',
+      frameWidth: 96, frameHeight: 96, columns: 1, rows: 1, anchorX: 48, anchorY: 96
+    }
+  },
   interiors: Object.fromEntries(buildingTypes.slice(3).flatMap(shop =>
     Object.entries(furnishingSlots).map(([slot, size]) => {
       const id = shop + '-' + slot;
