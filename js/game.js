@@ -185,16 +185,17 @@ function nextToHousing(x,y) {
 }
 
 // A lot fronts a street along its south or west edge. A short, straight
-// extension can link that edge to an existing street without removing land uses.
-function housingStreet(x,y,occupied) {
+// extension can link that edge to an existing street.
+function housingStreet(x,y,occupied,allowWoodland=false) {
+  const limit=allowWoodland?7:4;
   for(const [dx,dy] of [[0,1],[-1,0]]){
     const extension=[];
-    for(let i=1;i<=4;i++){
+    for(let i=1;i<=limit;i++){
       const a=x+dx*i,b=y+dy*i;
       if(!inside(a,b))break;
       const tile=at(a,b);
       if(isRoad(tile.type)&&reachableTiles()[b*W+a])return extension;
-      if(i===4||cityAt(a,b)!==activeCity||tile.type!=='grass'||tile.streetLamp||
+      if(i===limit||cityAt(a,b)!==activeCity||tile.type!=='grass'&&!(allowWoodland&&tile.type==='tree')||tile.streetLamp||
          (tile.zone&&tile.zone!=='auto')||occupied.has(b*W+a)||housingReservation(a,b))break;
       extension.push({x:a,y:b});
     }
@@ -291,20 +292,20 @@ function editMapTile(x,y,type) {
   invalidate();
 }
 
-function findConstructionSite(type,occupied,houseSize=2) {
+function findConstructionSite(type,occupied,houseSize=2,allowWoodland=false) {
   const commercial=isShop(type), existing=Object.values(shops),city=cities[activeCity];
   const distance=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
   const homes=commercial?homeList():[], reachable=reachableTiles();
   let best=null;
   for(let y=3;y<H-2;y++)for(let x=15;x<W-2;x++){
     const p={x,y},tile=at(x,y);
-    const woodland=commercial&&tile.type==='tree'&&(!tile.zone||tile.zone==='auto');
+    const woodland=(commercial||allowWoodland)&&tile.type==='tree'&&(!tile.zone||tile.zone==='auto');
     if(cityAt(x,y)!==activeCity||(tile.type!=='grass'&&!woodland)||tile.streetLamp||occupied.has(y*W+x)||
        !GenesisCity.accepts(tile,type)||housingReservation(x,y))continue;
     let street=[];
     if(type==='house'){
-      if(!residentialLot(x,y,houseSize,activeCity,occupied))continue;
-      street=housingStreet(x,y,occupied);
+      if(!residentialLot(x,y,houseSize,activeCity,occupied,allowWoodland))continue;
+      street=housingStreet(x,y,occupied,allowWoodland);
       if(!street)continue;
     }else{
       if(type==='farm'&&nextToHousing(x,y)||type==='hall'&&!canPlaceBuilding(x,y,2,type,activeCity,occupied))continue;
@@ -317,7 +318,10 @@ function findConstructionSite(type,occupied,houseSize=2) {
       type==='house'?Math.abs(y-(city.y+3))+dx*.4+street.length*3:
       (road?0:9)+Math.min(16,homes.reduce((m,h)=>Math.min(m,distance(h,p)),30))*.5+Math.abs(y-city.y)*.15+dx*.1;
     if(preferredZone(x,y)!==GenesisCity.zoneFor(type))score+=12;
-    if(woodland)score+=18;
+    if(commercial&&woodland)score+=18;
+    if(type==='house'&&allowWoodland){
+      score+=8*[...buildingCells(x,y,houseSize),...street].filter(p=>at(p.x,p.y).type==='tree').length;
+    }
     if(!best||score<best.score)best={x,y,score,street};
   }
   return best;
@@ -329,11 +333,16 @@ function paveHousingStreet(street,city) {
 
 function construct(type,cost) {
   if(wood<cost)return null;
-  const site=findConstructionSite(type,occupiedCells());
+  const occupied=occupiedCells();
+  const site=findConstructionSite(type,occupied)||(type==='house'?findConstructionSite(type,occupied,2,true):null);
   if(!site)return null;
   const {x,y,street}=site;
   wood-=cost;
   if(type==='house'){
+    for(const p of buildingCells(x,y,2)){
+      const tile=at(p.x,p.y);
+      if(tile.type==='tree')tile.type='grass';
+    }
     placeBuilding(x,y,activeCity,'house',1);
     at(x,y).plannedSize=2;
     paveHousingStreet(street,activeCity);

@@ -71,5 +71,19 @@ vm.runInContext(`init();time=576;food=10;wood=1000;ore=0;
  develop();`,sandbox);
 assert(vm.runInContext("ofType('clinic').length===1&&ofType('school').length===1&&!ofType('bakery').length&&!ofType('smith').length",sandbox));
 vm.runInContext(`commercePanel();`,sandbox);
+vm.runInContext(`init();time=72;
+ for(const tile of world)Object.assign(tile,{type:'rock',zone:'auto'});
+ at(24,16).type='road';
+ for(let i=0;i<41;i++)placeBuilding(38+(i%20),3+Math.floor(i/20),'capital','house',1);
+ for(const p of buildingCells(24,15,2))at(p.x,p.y).type='tree';
+ invalidate();food=2000;wood=500;treasury=5000;
+ while(npcs.length<164)spawn(24,16);
+ `,sandbox);
+assert(vm.runInContext("npcs.length===164&&housingCapacity()===164&&!findConstructionSite('house',occupiedCells())",sandbox));
+vm.runInContext(`at(25,14).zone='green';improveHousing();`,sandbox);
+assert(vm.runInContext("at(25,14).type==='tree'&&housingCapacity()===164",sandbox));
+vm.runInContext(`at(25,14).zone='auto';improveHousing();develop();`,sandbox);
+assert(vm.runInContext("npcs.length>164&&housingCapacity()===168&&at(24,15).plannedSize===2&&isRoad(at(24,16).type)",sandbox));
+
 console.log('city founding, size limits, footprints, bridge, street props, civic hall and saves: passed');
 })().catch(e=>{console.error(e);process.exitCode=1});}
