@@ -21,3 +21,12 @@
 3. 時間跳越必須使用同一模擬邏輯；室內外共享交易與庫存，切換場景不停止世界。
 4. 檢查語法、單元/整合、實際瀏覽器、10/35/60 天多種 seed 長期模擬、人口效能、存檔遷移及場景交易。記錄測試條件與未驗證項目；不得把模擬測試說成瀏覽器測試。
 5. 檢查 diff、更新 CHANGELOG.md 與 ROADMAP.md，避免機密及未授權素材。提交時回報 commit SHA、完成內容、限制、測試與部署狀態，不虛稱部署成功。
+
+## v0.7 工程補充
+- 入口 index.html 載入外部腳本及 styles/game.css；核心 js/game.js、經濟 js/economy.js、畫面 js/render.js、室內 js/scenes.js，文明／城市整合／分塊分別在 civilization.js、regions.js、chunks.js。保持靜態子路徑可用。
+- 各城市獨立帳目。原資源變數代表目前 activeCity，跨城修改使用 withCity 並同步城市資料；UI 預設主城，勿把其他城市庫存或稅收寫入主城。居民與店鋪保留穩定 city ID。
+- 城際貿易須先扣出貨庫存及收貨方付款，貨物抵達才入庫；受阻不得遺失或重複到貨。新增機制必須驗證金流及物資守恆。
+- 地塊陣列作舊存檔相容層，區塊索引共用物件。讀檔／擴張後重建索引；地形障礙變動須失效尋路快取。僅邊境城市自動拓地，避免內陸城市因缺地反覆擴張遠處地圖。
+- 驗證 tests/civilization.test.js、regions-integration.cjs、interaction.cjs、browser.cjs，以及 simulation.cjs 和 long-simulation.cjs；browser.cjs 使用 Playwright，可由 PLAYWRIGHT_MODULE 與 CHROME_EXECUTABLE 指定本機安裝。模擬測試與實際瀏覽器結果須分別記錄。
+- 尋路快取的距離場使用可逐步延伸的 BFS 佇列；移動時先確保角色位置已有距離。預算必須同時計入距離與佇列，勿把每個居民的移動意圖改成強引用已逐出的距離場。
+- withCity 的 callback 必須同步執行。居民行走使用短路線座標，不在每分鐘行走時重新建立已逐出的距離場；已抵達住宅或店舖的居民不重算路徑。
