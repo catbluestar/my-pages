@@ -51,8 +51,8 @@ if(type==='tailor')make('coat',{fiber:3},1,8);
 if(type==='inn')sh.stock.rest=4;if(type==='library')sh.stock.study=8;
 if(time%12===0&&sh.cash>10){sh.cash-=2;n.money+=2}if(sh.cash>100){let tax=Math.floor((sh.cash-100)/5);sh.cash-=tax;treasury+=tax}}
 function develop(){for(const [type,d] of Object.entries(shopDefs)){let prior={smith:'bakery',market:'smith',tailor:'market',inn:'tailor',library:'inn'}[type];if(!shops[type]&&(!prior||shops[prior])&&npcs.length>=d.pop&&time>=d.delay&&wood>=d.cost&&food>=Math.max(30,npcs.length*3)&&(type!=='smith'||ore>=4))buildShop(type);if(shops[type]){assignOwner(type);produce(type)}}
-if(time%24===0){if(homeList().length*4<npcs.length+4&&construct('house',24))note('居民合力建成新住宅');if(targets('farm').length<npcs.length*1.4)construct('farm',8)}
-if(time%72===0&&npcs.length<60&&homeList().length*4>npcs.length&&food>npcs.length*4&&treasury>=10){let p=targets('road').find(t=>t.x>=19&&t.x<=25);let adults=npcs.filter(n=>n.age>=18&&n.health>60&&n.home);let child=time%144===0&&adults.length>=2;if(p){spawn(p.x,p.y,child,child?adults.slice(0,2).map(n=>n.id):[]);note(child?'新一代居民誕生':'旅人移居村莊')}}
+if(time%24===0){if(shops.market&&food>npcs.length*12){let q=Math.min(60,food-npcs.length*12);food-=q;treasury+=q*2}if(shops.market&&wood>npcs.length*8){let q=Math.min(30,wood-npcs.length*8);wood-=q;treasury+=q*2}if(homeList().length*4<npcs.length+4&&construct('house',24))note('居民合力建成新住宅');if(targets('farm').length<npcs.length*1.4)construct('farm',8)}
+if(time%72===0&&npcs.length<60&&homeList().length*4>npcs.length&&food>npcs.length*4){let p=targets('road').find(t=>t.x>=19&&t.x<=25);let adults=npcs.filter(n=>n.age>=18&&n.health>60&&n.home);let child=time%144===0&&adults.length>=2;if(p){spawn(p.x,p.y,child,child?adults.slice(0,2).map(n=>n.id):[]);note(child?'新一代居民誕生':'旅人移居村莊')}}
 }
 function step(){time++;let night=phase()==='夜晚';for(const t of world){if(t.type==='farm')t.growth=Math.min(100,t.growth+growthRate[weather]);if(t.type==='tree')t.stock=Math.min(24,(t.stock??24)+.12)}
 const farms=targets('farm',true),trees=targets('tree').filter(t=>at(t.x,t.y).stock>=1),rocks=targets('rock');
