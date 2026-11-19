@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+require('../js/worldgen.js');require('../js/city.js');
+const map=seed=>Array.from({length:960},(_,i)=>GenesisWorld.tile(seed,i%40,Math.floor(i/40)).type).join(',');
+assert.equal(map(100),map(100));assert.notEqual(map(100),map(200));
+const signatures=new Set(Array.from({length:20},(_,i)=>map(i+1)));assert.equal(signatures.size,20);
+assert.equal(GenesisCity.accepts({zone:'green'},'house'),false);
+assert.equal(GenesisCity.accepts({zone:'industry'},'smith'),true);
+const shops={clinic:{type:'clinic',cash:100,sales:10,stock:{care:0}}};
+const before=shops.clinic.cash+100;const out=GenesisCity.daily(shops,100,{tax:'high',services:'high'});
+assert.equal(out.tax,13);assert.equal(out.spent,12);assert.equal(shops.clinic.cash+out.treasury,before-2);
+assert(shops.clinic.priceFactor>1);assert(shops.clinic.cash>=0);assert(out.treasury>=0);
+console.log('seeded geography, zoning, public budgets and price feedback: passed');

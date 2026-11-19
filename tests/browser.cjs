@@ -1,0 +1,30 @@
+// Run from the repository root with Playwright installed.
+const assert=require('node:assert/strict');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const {pathToFileURL}=require('node:url');const path=require('node:path');
+(async()=>{
+ const browser=await chromium.launch({headless:true,...(process.env.CHROME_EXECUTABLE?{executablePath:process.env.CHROME_EXECUTABLE}:{})});
+ try{
+ const page=await browser.newPage({viewport:{width:1200,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(pathToFileURL(path.resolve('index.html')).href);
+ await page.evaluate(()=>{paused=true;time=0;minutePart=0;clockScheduler.reset();paused=false});
+ await page.waitForFunction(()=>minutePart>=1);const first=await page.locator('#clock').innerText();assert(first.includes('08:01'));
+ await page.waitForFunction(()=>minutePart>=2);assert((await page.locator('#clock').innerText()).includes('08:02'));
+ await page.click('#pause');const frozen=await page.evaluate(()=>minutes());await page.waitForTimeout(1100);assert.equal(await page.evaluate(()=>minutes()),frozen);
+ await page.selectOption('#zonePaint','green');await page.locator('#map').click({position:{x:300,y:200}});assert(await page.evaluate(()=>world.some(t=>t.zone==='green')));
+ await page.selectOption('#zonePaint','');await page.selectOption('#taxPolicy','high');await page.selectOption('#servicePolicy','low');
+ const seed=await page.evaluate(()=>seed);await page.click('#save');await page.waitForFunction(()=>document.querySelector('#saveStatus').textContent.includes('儲存成功'));await page.evaluate(()=>init());await page.click('#load');await page.waitForFunction(()=>document.querySelector('#saveStatus').textContent==='讀取成功');assert.equal(await page.evaluate(()=>seed),seed);assert.equal(await page.evaluate(()=>policy.tax),'high');assert.equal(await page.evaluate(()=>policy.services),'low');assert(await page.evaluate(()=>world.some(t=>t.zone==='green')));
+ await page.click('#mode');await page.keyboard.press('ArrowRight');await page.click('#mode');
+ await page.evaluate(()=>{paused=true});const start=await page.evaluate(()=>minutes());await page.fill('#jumpDays','1');await page.click('#jump');await page.waitForFunction(()=>!jumping&&document.querySelector('#jumpNotice').textContent.startsWith('完成'));assert.equal(await page.evaluate(()=>minutes()),start+1440);
+ // Interior transition and counter transaction on a controlled fixture.
+ await page.evaluate(async()=>{const id=ofType('bakery')[0],sh=shops[id],owner=npcs[0];sh.owner=owner.id;sh.stock.bread=5;owner.shop=id;owner.action='經營麵包店';const p=around(sh)[0];owner.x=p.x;owner.y=p.y;player.x=p.x;player.y=p.y;player.gold=100;mode='player';await enterShop(id);room.x=9;room.y=5;act('interact')});
+ assert(await page.locator('#shop').evaluate(e=>e.open));await page.locator('#shopItems button').first().click();assert.equal(await page.evaluate(()=>player.bread),1);await page.click('#shopClose');await page.evaluate(async()=>{room.x=9;room.y=10;await leaveShop(true)});assert.equal(await page.evaluate(()=>room),null);
+ // Independent IDB slots, automatic slot and portable backup round trip.
+ await page.selectOption('#saveSlot','slot2');await page.fill('#saveName','測試世界二');await page.click('#save');await page.waitForFunction(()=>!saving);assert.equal(await page.evaluate(async()=>{const r=await saveStore.load('slot2');return r.name}),'測試世界二');
+ await page.evaluate(()=>{lastAutoSave=performance.now()-61000});await page.waitForFunction(async()=>!!await saveStore.load('auto'));assert.equal(await page.evaluate(()=>saveStore.backend),'IndexedDB');
+ const downloadPromise=page.waitForEvent('download');await page.click('#exportSave');const download=await downloadPromise;const file=path.join(require('node:os').tmpdir(),'genesis-backup-test-'+Date.now()+'.json');await download.saveAs(file);const backup=JSON.parse(require('node:fs').readFileSync(file,'utf8'));assert.equal(backup.format,'GENESIS');assert.equal(backup.data.seed,seed);
+ page.on('dialog',dialog=>dialog.accept());await page.selectOption('#saveSlot','slot3');await page.locator('#importSave').setInputFiles(file);await page.waitForFunction(()=>document.querySelector('#saveStatus').textContent.startsWith('備份已匯入'));assert.equal(await page.evaluate(async()=>{const r=await saveStore.load('slot3');return r.data.seed}),seed);require('node:fs').unlinkSync(file);
+ await page.setViewportSize({width:390,height:844});await page.waitForTimeout(300);assert.equal(await page.locator('#map').count(),1);assert.deepEqual(errors,[]);
+ console.log('Chrome: minute clock, pause, zoning, policies, save/load, modes, day jump, mobile viewport, IndexedDB slots, autosave, export/import: passed');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
