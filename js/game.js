@@ -444,6 +444,34 @@ function improveHousing() {
   if(construct('house',24))note('居民合力建成新住宅');
 }
 
+function buildStreetLamp() {
+  const cost=8, housingReserve=24;
+  if(wood<cost+housingReserve||!npcs.some(n=>n.age>=18&&n.age<65))return false;
+
+  const roads=targets('road');
+  if(!roads.length)return false;
+  const reachable=reachableTiles();
+  let best=null;
+  for(const p of roads){
+    if(!reachable[p.y*W+p.x]||at(p.x,p.y).streetLamp)continue;
+    let nearbyBuildings=0,nearbyLamp=false;
+    for(let dy=-4;dy<=4;dy++)for(let dx=-4+Math.abs(dy);dx<=4-Math.abs(dy);dx++){
+      if(!inside(p.x+dx,p.y+dy))continue;
+      const tile=at(p.x+dx,p.y+dy);
+      if(tile.streetLamp)nearbyLamp=true;
+      if(Math.abs(dx)+Math.abs(dy)<=2&&
+         (tile.type==='house'||tile.type==='building-part'||isShop(tile.type)))nearbyBuildings++;
+    }
+    if(!nearbyLamp&&nearbyBuildings&&(!best||nearbyBuildings>best.nearbyBuildings))
+      best={...p,nearbyBuildings};
+  }
+  if(!best)return false;
+  at(best.x,best.y).streetLamp=true;
+  wood-=cost;
+  note(cities[activeCity].name+' 的居民在街道裝設路燈');
+  return true;
+}
+
 function buildTownHall() {
   if(npcs.length<50||treasury<120||targets('hall').length)return;
   if(construct('hall',80)){
@@ -521,7 +549,7 @@ function develop() {
     }
     for(const id of ids){assignOwner(id);produce(id);}
   }
-if(time%24===0){if(localOfType('market').length&&food>npcs.length*12){let q=Math.min(Math.max(60,npcs.length*2),food-npcs.length*12);food-=q;treasury+=q*2}if(localOfType('market').length&&wood>npcs.length*8){let q=Math.min(Math.max(30,npcs.length),wood-npcs.length*8);wood-=q;treasury+=q*2}improveHousing();if(time%144===0)buildTownHall();if(targets('farm').length<npcs.length*1.4)construct('farm',8)}
+if(time%24===0){if(localOfType('market').length&&food>npcs.length*12){let q=Math.min(Math.max(60,npcs.length*2),food-npcs.length*12);food-=q;treasury+=q*2}if(localOfType('market').length&&wood>npcs.length*8){let q=Math.min(Math.max(30,npcs.length),wood-npcs.length*8);wood-=q;treasury+=q*2}improveHousing();if(time%144===0)buildTownHall();if(targets('farm').length<npcs.length*1.4)construct('farm',8);if(time%144===0)buildStreetLamp()}
 if(time%72===0&&housingCapacity()>npcs.length&&food>npcs.length*4){let p=targets('road').find(t=>Math.abs(t.x-cities[activeCity].x)+Math.abs(t.y-cities[activeCity].y)<8),adults=npcs.filter(n=>n.age>=18&&n.age<65&&n.health>60&&n.home),child=time%144===0&&adults.length>=2;if(p){let count=Math.min(4,Math.max(1,Math.floor(npcs.length/35)),housingCapacity()-npcs.length);for(let j=0;j<count;j++)spawn(p.x,p.y,child,child?adults.slice(0,2).map(n=>n.id):[]);note(child?'新一代居民誕生':'旅人移居村莊')}}}
 
 function step(){if(!minuteDriven){for(let i=0;i<9;i++){advanceCaravans();travel()}advanceCaravans()}time++;updateWeather();updateWaterSupplies();lifeCycle();

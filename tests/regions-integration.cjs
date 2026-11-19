@@ -85,5 +85,13 @@ assert(vm.runInContext("at(25,14).type==='tree'&&housingCapacity()===164",sandbo
 vm.runInContext(`at(25,14).zone='auto';improveHousing();develop();`,sandbox);
 assert(vm.runInContext("npcs.length>164&&housingCapacity()===168&&at(24,15).plannedSize===2&&isRoad(at(24,16).type)",sandbox));
 
+vm.runInContext(`init();time=144;wood=31;invalidate();`,sandbox);
+assert.equal(vm.runInContext('buildStreetLamp()',sandbox),false);
+vm.runInContext(`wood=32;const streetBuilt=buildStreetLamp();`,sandbox);
+assert(vm.runInContext("streetBuilt&&wood===24&&world.filter(t=>t.streetLamp&&isRoad(t.type)).length===1",sandbox));
+vm.runInContext(`wood=100;buildStreetLamp();const streetLights=targets('road').filter(p=>at(p.x,p.y).streetLamp);`,sandbox);
+assert(vm.runInContext("streetLights.length===2&&Math.abs(streetLights[0].x-streetLights[1].x)+Math.abs(streetLights[0].y-streetLights[1].y)>=5",sandbox));
+els.saveSlot.value='slot2';await els.save.onclick();vm.runInContext('init()',sandbox);await els.load.onclick();
+assert.equal(vm.runInContext("world.filter(t=>t.streetLamp&&isRoad(t.type)).length",sandbox),2);
 console.log('city founding, size limits, footprints, bridge, street props, civic hall and saves: passed');
 })().catch(e=>{console.error(e);process.exitCode=1});}
