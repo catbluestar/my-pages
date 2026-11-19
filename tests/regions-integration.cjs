@@ -50,5 +50,26 @@ vm.runInContext(`init();time=1;food=30;weatherOverride={type:'clear',until:minut
 assert(vm.runInContext('price>warmPrice',sandbox));
 vm.runInContext(`weatherOverride.until=minutes()+1;advanceMinute();`,sandbox);
 assert(vm.runInContext("weatherOverride===null&&weather===climateAt(minutes(),seed).type",sandbox));
+vm.runInContext(`init();seed=1;time=400*144;food=1000;wood=1000;treasury=1000;
+ for(const t of world)t.type='water';invalidate();const frontierOriginal=world;`,sandbox);
+assert.equal(vm.runInContext("foundCity('capital',true,true)",sandbox),false);
+assert(vm.runInContext("W===64&&H===32&&world===frontierOriginal&&food===1000&&wood===1000&&treasury===1000",sandbox));
+vm.runInContext(`for(const t of world)t.type='grass';at(24,12).type='road';invalidate();`,sandbox);
+assert.equal(vm.runInContext("foundCity('capital',true,true)",sandbox),true);
+assert(vm.runInContext("Object.keys(cities).length===2&&(cities['city-1'].x>=64||cities['city-1'].y>=32)&&lastExpansion===time&&at(24,12).type==='road'",sandbox));
+
+vm.runInContext(`init();seed=1;time=400*144;food=1000;wood=1000;treasury=1000;
+ for(const t of world){t.type='grass';t.zone='green'}
+ at(24,12).type='road';
+ for(let i=0;i<42;i++)spawn(24,12);
+ syncCity();invalidate();developSettlements();`,sandbox);
+assert(vm.runInContext("Object.keys(cities).length===2&&lastFounded===time&&npcs.filter(n=>n.city==='city-1').length===6",sandbox));
+
+vm.runInContext(`init();time=576;food=10;wood=1000;ore=0;
+ for(const n of npcs)n.age=25;
+ for(let i=0;i<20;i++)spawn(16,12);
+ develop();`,sandbox);
+assert(vm.runInContext("ofType('clinic').length===1&&ofType('school').length===1&&!ofType('bakery').length&&!ofType('smith').length",sandbox));
+vm.runInContext(`commercePanel();`,sandbox);
 console.log('city founding, size limits, footprints, bridge, street props, civic hall and saves: passed');
 })().catch(e=>{console.error(e);process.exitCode=1});}

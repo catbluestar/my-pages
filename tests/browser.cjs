@@ -24,6 +24,10 @@ const {pathToFileURL}=require('node:url');const path=require('node:path');
  await page.selectOption('#zonePaint','');await page.selectOption('#taxPolicy','high');await page.selectOption('#servicePolicy','low');
  const seed=await page.evaluate(()=>seed);await openSaves();await page.click('#save');await page.waitForFunction(()=>document.querySelector('#saveStatus').textContent.includes('儲存成功'));await page.evaluate(()=>init());await page.click('#load');await page.waitForFunction(()=>document.querySelector('#saveStatus').textContent==='讀取成功');assert.equal(await page.evaluate(()=>seed),seed);assert.equal(await page.evaluate(()=>policy.tax),'high');assert.equal(await page.evaluate(()=>policy.services),'low');assert(await page.evaluate(()=>world.some(t=>t.zone==='green')));
  await closeSaves();
+ await tab('economy');
+ const facilitySummary=page.locator('#commerce');
+ for(const name of ['麵包店','鐵匠鋪','市集','裁縫店','旅館','圖書館','學校','診所'])
+   assert((await facilitySummary.textContent()).includes(name));
  const previousCamera = await page.evaluate(() => ({...cam}));
  await page.click('#mode');
  await page.waitForFunction(() => mode==='player' && !transitioning);

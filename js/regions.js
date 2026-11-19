@@ -14,11 +14,11 @@ function routeBetween(from,to){if(!from||!to||!walk(from.x,from.y)||!walk(to.x,t
 function orderTrade(destination,key,quantity=10){syncCity();const to=cities[destination];if(!to)return false;const origins=Object.values(cities).filter(c=>c.id!==to.id&&c[key]>=quantity+(key==='food'?20:10)).sort((a,b)=>Math.abs(a.x-to.x)+Math.abs(a.y-to.y)-Math.abs(b.x-to.x)-Math.abs(b.y-to.y));for(const from of origins){const path=routeBetween(from,to),shipment=GenesisCivilization.order(from,to,key,quantity,path);if(shipment){caravans.push(shipment);loadCity(cities[activeCity]);note(from.name+' → '+to.name+'：'+quantity+' 單位 '+({food:'糧食',wood:'木材',ore:'礦石',fiber:'纖維'})[key]);return true}}loadCity(cities[activeCity]);return false}
 function advanceCaravans(){if(!caravans.length)return;syncCity();for(const s of caravans)if(s.blocked){const c=s.path[s.index],path=routeBetween(c,cities[s.to]);if(path){s.path=path;s.index=0;s.blocked=false}}caravans=GenesisCivilization.advance(caravans,cities,walk);loadCity(cities[activeCity])}
 function autoTrade(){syncCity();for(const c of Object.values(cities)){const pop=npcs.filter(n=>(n.city||'capital')===c.id).length;for(const key of ['food','wood']){const need=key==='food'?pop*4:20;if(c[key]<need&&!caravans.some(s=>s.to===c.id&&s.key===key))orderTrade(c.id,key,10)}}}
-function foundCity(source=selectedCity,automatic=false){if(!automatic&&(mode!=='god'||jumping))return false;syncCity();const origin=cities[source],adults=npcs.filter(n=>(n.city||'capital')===source&&n.age>=18&&n.age<65&&!n.shop);if(!origin||origin.food<120||origin.wood<126||origin.treasury<200||adults.length<8){$('civilizationMessage').textContent='建城需要原城市糧食 120、木材 126、公庫 200 G 與至少 8 名成年非店主居民（移居 6 人）。';return false}
+function findCitySite(origin,frontier) {
  const occupied = occupiedCells();
  let center = null, sites = [];
  for (let y=5;y<H-5&&!center;y++) for (let x=20;x<W-5;x++) {
-   if (!isRoad(at(x,y).type) || Object.values(cities).some(c => Math.abs(c.x-x)+Math.abs(c.y-y)<32)) continue;
+   if ((frontier&&(x<frontier.width&&y<frontier.height||Math.abs(origin.x-x)+Math.abs(origin.y-y)>96))||!isRoad(at(x,y).type) || Object.values(cities).some(c => Math.abs(c.x-x)+Math.abs(c.y-y)<32)) continue;
    const homes = [], farms = [], reserved = new Set();
    for (let b=y-4;b<=y+4&&homes.length<3;b++) for (let a=Math.max(1,x-8);a<=Math.min(W-3,x+8)&&homes.length<3;a++) {
      if (!isRoad(at(a,b+1).type)||!residentialLot(a,b,2,null,occupied,true)||
@@ -40,7 +40,23 @@ function foundCity(source=selectedCity,automatic=false){if(!automatic&&(mode!=='
    sites = [...homes,...farms];
    break;
  }
- if(!center){$('civilizationMessage').textContent='尚無足夠連通的建城空間，請開拓區域。';return false}
+ return center?{center,sites}:null;
+}
+
+function foundCity(source=selectedCity,automatic=false,scout=false){if(!automatic&&(mode!=='god'||jumping))return false;syncCity();const origin=cities[source],adults=npcs.filter(n=>(n.city||'capital')===source&&n.age>=18&&n.age<65&&!n.shop);if(!origin||origin.food<120||origin.wood<126||origin.treasury<200||adults.length<8){if(!automatic)$('civilizationMessage').textContent='建城需要原城市糧食 120、木材 126、公庫 200 G 與至少 8 名成年非店主居民（移居 6 人）。';return false}
+ let plan=findCitySite(origin);
+ if(!plan&&scout&&time-lastExpansion>=28*144&&time-(origin.lastFrontier??-56*144)>=56*144){
+   const directions=W<=H*1.7?['east','south']:['south','east'];
+   for(const direction of directions){
+     plan=expandWorld(direction,bounds=>findCitySite(origin,bounds));
+     if(plan){origin.lastFrontier=time;break;}
+   }
+ }
+ if(!plan){
+   if(!automatic)$('civilizationMessage').textContent='尚無足夠連通的建城空間，請確認道路或開拓區域。';
+   return false;
+ }
+ const {center,sites}=plan;
  const id='city-'+nextCity++,c=GenesisCivilization.city(id,'新城 '+(nextCity-1),center.x,center.y);origin.food-=120;origin.wood-=126;origin.treasury-=200;c.food=120;c.wood=30;c.treasury=200;cities[id]=c;territoryOwner=null;
  sites.slice(0,3).forEach(({x,y})=>{
    for(const p of buildingCells(x,y,2)){
@@ -53,6 +69,16 @@ function foundCity(source=selectedCity,automatic=false){if(!automatic&&(mode!=='
  sites.slice(3).forEach(p=>Object.assign(at(p.x,p.y),{type:'farm',city:id,level:1,growth:0}));
  const chosen=[];for(const job of jobs){const n=adults.find(n=>n.baseJob===job&&!chosen.includes(n));if(n)chosen.push(n)}for(const n of adults)if(chosen.length<6&&!chosen.includes(n))chosen.push(n);
  chosen.forEach((n,i)=>{travelIntents.delete(n);n.city=id;n.x=center.x;n.y=center.y;n.home={...sites[i%3]};n.action='探索'});loadCity(cities[activeCity]);lastFounded=time;invalidate();note(origin.name+' 的居民建立了 '+c.name);$('civilizationMessage').textContent=c.name+' 已建立，6 名居民攜帶資源移居。';return true}
+function developSettlements() {
+  const occupied=occupiedCells();
+  for(const city of Object.values(cities)){
+    const population=npcs.filter(n=>(n.city||'capital')===city.id).length;
+    if(population<50||city.food<120||city.wood<126||city.treasury<200)continue;
+    const pressure=withCity(city.id,()=>housingCapacity()<=population+4&&!findConstructionSite('house',occupied));
+    if((population>=100||pressure)&&foundCity(city.id,true,pressure))return;
+  }
+}
+
 function festival(id=selectedCity){syncCity();const c=cities[id];if(!c||c.treasury<20)return false;c.treasury-=20;c.culture+=10;c.festivals++;for(const n of npcs)if((n.city||'capital')===id){n.affinity=Math.min(100,(n.affinity||0)+5);n.energy=Math.min(100,n.energy+10)}loadCity(cities[activeCity]);note(c.name+' 舉辦文化節慶');return true}
 let cityMenuSignature='',researchMenuSignature='';
 function renderCivilization(){syncCity();if(!cities[selectedCity])selectedCity='capital';const ids=Object.keys(cities),signature=ids.join('|');if(signature!==cityMenuSignature){cityMenuSignature=signature;$('citySelect').replaceChildren();for(const c of Object.values(cities)){const op=document.createElement('option');op.value=c.id;op.textContent=c.name;$('citySelect').append(op)}}$('citySelect').value=selectedCity;const c=cities[selectedCity],r=c.research,tech=GenesisCivilization.technologies[r.target];const researchSig=selectedCity+'|'+r.unlocked.join(',');if(researchMenuSignature!==researchSig){researchMenuSignature=researchSig;$('researchSelect').replaceChildren();for(const [key,d] of Object.entries(GenesisCivilization.technologies)){const op=document.createElement('option');op.value=key;op.textContent=d.name+' · '+d.description;op.disabled=r.unlocked.includes(key)||!d.requires.every(k=>r.unlocked.includes(k));$('researchSelect').append(op)}}$('researchSelect').value=r.target;
