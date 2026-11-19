@@ -39,6 +39,14 @@ const {pathToFileURL}=require('node:url');const path=require('node:path');
  const miniBounds = await page.locator('#mini').boundingBox();
  await page.locator('#mini').click({position:{x:miniBounds.width*.8,y:miniBounds.height*.8}});
  assert(await page.evaluate(() => jumping && cam.x>W*.75 && cam.y>H*.75));
+ const beforePan=await page.evaluate(()=>cam.x);
+ const jumpMap=await page.locator('#map').boundingBox();
+ await page.mouse.move(jumpMap.x+jumpMap.width*.4,jumpMap.y+jumpMap.height*.3);
+ await page.mouse.down();
+ await page.mouse.move(jumpMap.x+jumpMap.width*.6,jumpMap.y+jumpMap.height*.3,{steps:3});
+ await page.mouse.up();
+ assert(await page.evaluate(x=>jumping&&cam.x<x,beforePan));
+
  await page.click('#cancelJump');
  await page.waitForFunction(() => !jumping);
  // Interior transition and counter transaction on a controlled fixture.
@@ -57,6 +65,35 @@ const {pathToFileURL}=require('node:url');const path=require('node:path');
  await closeSaves();
  await page.waitForFunction(() => !!assets.get('buildings','bakery'));
  assert.equal(await page.evaluate(() => assets.errors.size),0);
+ await page.evaluate(() => {
+   init();paused=true;
+   at(19,7).growth=71;
+   at(18,5).type='grass';
+ });
+ await page.getByRole('button',{name:'搬遷',exact:true}).click();
+ const canvasBox=await page.locator('#map').boundingBox();
+ const mapClick=(x,y)=>page.locator('#map').click({position:{
+   x:(x+.5)*canvasBox.width/40,y:(y+.5)*canvasBox.height/24
+ }});
+ await mapClick(19,7);
+ await mapClick(18,5);
+ assert(await page.evaluate(()=>at(18,5).type==='farm'&&at(18,5).growth===71&&at(19,7).type==='grass'));
+ await tab('cities');
+ await page.waitForFunction(()=>document.querySelector('#civilizationReport').textContent.includes('水源 100%｜生病 0 人'));
+ await page.getByLabel('選擇天氣').selectOption('drought');
+ await page.getByLabel('天氣持續遊戲小時').fill('1');
+ await page.getByRole('button',{name:'套用天氣'}).click();
+ await page.waitForFunction(()=>weather==='drought'&&document.querySelector('#weatherStatus').textContent.includes('手動'));
+ await openSaves();
+ await page.selectOption('#saveSlot','slot5');
+ await page.click('#save');
+ await page.waitForFunction(()=>!saving);
+ await page.evaluate(()=>init());
+ await page.click('#load');
+ await page.waitForFunction(()=>weatherOverride?.type==='drought');
+ await closeSaves();
+ await page.evaluate(()=>{paused=true;for(let i=0;i<60;i++)advanceMinute()});
+ await page.waitForFunction(()=>weatherOverride===null&&document.querySelector('#weatherStatus').textContent.includes('自動'));
  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(300);assert.equal(await page.locator('#map').count(),1);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.deepEqual(errors,[]);
  console.log('Chrome: minute clock, pause, zoning, policies, save/load, modes, day jump, mobile viewport, IndexedDB slots, autosave, export/import, v0.7 cities/research/culture/trade: passed');
  }finally{await browser.close()}

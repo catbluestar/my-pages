@@ -10,7 +10,7 @@ const $=id=>document.getElementById(id), canvas=$('map'),ctx=canvas.getContext('
 ctx.imageSmoothingEnabled=false;
 let census={births:0,arrivals:0,departures:0,retired:0,treatments:0,lessons:0},branchKey='',branchListSignature='',lastExpansion=-144;
 let room=null,transitioning=false,transitionToken=0,roomMessage='',shopSignature='';
-let godCamera=null;
+let godCamera=null, moveSelection=null;
 let W=40,H=24,seed=1,cam={x:20,y:12,z:1},cache={},flows=new Map(),nextShop=1;
 const saveStore=GenesisStorage.create(window.indexedDB,localStorage);let saving=false,lastAutoSave=performance.now();
 const goalSignatures=new WeakMap(), npcIndex=new Map();
@@ -19,8 +19,10 @@ let travelIntents=new WeakMap(),terrainRevision=0,minuteDriven=false;
 let minutePart=0,terrainVersion=3,zoneOverlay=false,zoneBrush='',policy={tax:'normal',services:'normal'},budgetReport={tax:0,spent:0};
 let world,npcs,player,food,wood,time,price,logs,mode='god',tool='inspect',speed=1,paused=false,selected=null,weather='clear',ore=0,shops={},openShop=null,fiber=0,treasury=2000,nextId=1,jumping=false,cancelJump=false;
 const names=['艾倫','米雅','諾亞','露娜','芬恩','莉亞'], jobs=['農夫','伐木工','採集者','礦工'];
-const weatherNames={clear:'晴天',cloud:'陰天',rain:'下雨',snow:'下雪',drought:'乾旱'};
-const growthRate={clear:3,cloud:2.5,rain:5,snow:.6,drought:.25};
+const weatherNames={clear:'晴天',cloud:'陰天',rain:'下雨',storm:'雷陣雨',snow:'下雪',drought:'乾旱'};
+const seasonNames=['春季','夏季','秋季','冬季'];
+let weatherOverride=null;
+const growthRate={clear:3,cloud:2.5,rain:5,storm:4,snow:.6,drought:.25};
 const shopDefs={
 bakery:{name:'麵包店',goods:[{key:'bread',name:'麵包',cost:4}],cost:20,pop:8,delay:30,job:'麵包師',color:'#af6546'},
 smith:{name:'鐵匠鋪',goods:[{key:'hoe',name:'農用鋤頭',cost:18},{key:'axe',name:'採集斧',cost:22}],cost:40,pop:10,delay:90,job:'鐵匠',color:'#535c65'},
@@ -38,6 +40,79 @@ const phase=()=>hour()<5||hour()>=20?'夜晚':hour()<7?'黎明':hour()>=17?'黃�
 const businessHours=()=>hour()>=7&&hour()<20;
 const stamp=()=>String(hour()).padStart(2,'0')+':'+String(minutes()%60).padStart(2,'0');
 const at=(x,y)=>chunkWorld.get(x,y)||world[y*W+x], inside=(x,y)=>x>=0&&y>=0&&x<W&&y<H, walk=(x,y)=>inside(x,y)&&!blocked.includes(at(x,y).type);
+function climateAt(gameMinutes,worldSeed) {
+  const date=Math.floor(gameMinutes/1440);
+  const season=Math.floor(date/30)%4;
+  const localHour=Math.floor(gameMinutes%1440/60);
+  const sample=GenesisWorld.noise(worldSeed,date,410);
+  const drySpell=GenesisWorld.noise(worldSeed,Math.floor(date/5),411);
+  let type='clear';
+  if(season===1&&drySpell<.3)type='drought';
+  else if(season===1&&localHour>=14&&localHour<17&&sample<.65)type='storm';
+  else if(season===3&&sample<.5)type='snow';
+  else if(season!==3&&sample<.24)type='rain';
+  else if(sample<.62)type='cloud';
+  return {season,type};
+}
+
+function updateWeather() {
+  if(weatherOverride&&minutes()>=weatherOverride.until)weatherOverride=null;
+  weather=weatherOverride?.type||climateAt(minutes(),seed).type;
+}
+
+function coldWeather() {
+  return weather==='snow'||Math.floor(minutes()/43200)%4===3;
+}
+
+function updateWaterSupplies() {
+  const dailyChange=weather==='drought'?-27:weather==='rain'||weather==='storm'?30:coldWeather()?5:9;
+  for(const city of Object.values(cities))city.waterSupply=clamp((city.waterSupply??100)+dailyChange/144,0,100);
+}
+
+function refreshWeatherStatus() {
+  const season=seasonNames[Math.floor(minutes()/43200)%4];
+  const end=weatherOverride?.until;
+  const summary=season+'｜'+weatherNames[weather]+(end
+    ?'・手動至第 '+(Math.floor(end/1440)+1)+' 天 '+String(Math.floor(end%1440/60)).padStart(2,'0')+':'+String(end%60).padStart(2,'0')
+    :'・自動');
+  const status=$('weatherStatus');
+  if(status.textContent!==summary)status.textContent=summary;
+}
+
+function addWeatherControls() {
+  const group=document.createElement('div');
+  group.className='weather-controls';
+  const select=document.createElement('select');
+  select.setAttribute('aria-label','選擇天氣');
+  for(const [value,name] of [['auto','自動'],...Object.entries(weatherNames)]){
+    const option=document.createElement('option');
+    option.value=value;
+    option.textContent=name;
+    select.append(option);
+  }
+  select.value=weatherOverride?.type||'auto';
+  const hours=document.createElement('input');
+  hours.type='number';hours.min=1;hours.max=2160;hours.step=1;hours.value=24;
+  hours.setAttribute('aria-label','天氣持續遊戲小時');
+  const label=document.createElement('label');
+  label.append(hours,' 遊戲小時');
+  const apply=document.createElement('button');
+  apply.textContent='套用天氣';
+  apply.onclick=()=>{
+    const duration=Number(hours.value);
+    if(select.value!=='auto'&&(!Object.hasOwn(weatherNames,select.value)||!Number.isInteger(duration)||duration<1||duration>2160)){
+      $('hint').textContent='請輸入 1–2160 個遊戲小時。';
+      return;
+    }
+    weatherOverride=select.value==='auto'?null:{type:select.value,until:minutes()+duration*60};
+    updateWeather();
+    refreshWeatherStatus();
+    note(weatherOverride?'指定天氣：'+weatherNames[weather]+'（'+duration+' 小時）':'恢復自動天氣');
+  };
+  group.append(select,label,apply);
+  $('tools').append(group);
+}
+
 function note(t){logs.unshift(t);logs=logs.slice(0,18)}
 function invalidate(blockingChanged=true){cache={};if(blockingChanged){flows.clear();terrainRevision++}}
 function homeList(){return targets('house')}
@@ -49,7 +124,7 @@ function spawn(x,y,child=false,parents=[]){if(!walk(x,y))return;let id=nextId++,
 function retire(n){if(n.shop&&shops[n.shop])shops[n.shop].owner=null;n.shop=null;n.job='退休居民';census.retired++}
 function lifeCycle(){if(time%144!==0)return;for(const n of npcs){if(time-(n.ageTick??n.born)>=432){n.age++;n.ageTick=time;if(n.age===18){n.job=n.baseJob;note(n.name+' 成年，開始工作')}if(n.age===65)retire(n)}if(n.age>=n.lifespan||n.health<=0){if(n.shop&&shops[n.shop])shops[n.shop].owner=null;census.departures++;if((n.city||'capital')==='capital')treasury+=n.money;else if(cities[n.city])cities[n.city].treasury+=n.money;n.departed=true;if(selected===n)selected=null;note(n.name+' 已離世')}}npcs=npcs.filter(n=>!n.departed);npcIndex.clear();for(const n of npcs)npcIndex.set(n.id,n);let byHome=new Map();for(const n of npcs){let k=n.home?n.home.y*W+n.home.x:-1;if(k<0)continue;if(!byHome.has(k))byHome.set(k,[]);byHome.get(k).push(n)}for(const group of byHome.values())for(let i=0;i<group.length;i++){let n=group[i],other=group[(i+1)%group.length];if(other!==n){if(n.friend===other.id)n.affinity=Math.min(100,n.affinity+5);else{n.friend=other.id;n.affinity=10}}}}
 
-function init(){cities={capital:GenesisCivilization.city('capital','翠河城',24,12)};activeCity='capital';selectedCity='capital';nextCity=1;caravans=[];lastFounded=-2016;chunkWorld.chunks.clear();travelIntents=new WeakMap();minutePart=0;terrainVersion=3;policy={tax:'normal',services:'normal'};budgetReport={tax:0,spent:0};zoneBrush='';clockScheduler.reset();motion.reset();indoorMotion.reset();clearRoom();census={births:0,arrivals:0,departures:0,retired:0,treatments:0,lessons:0};lastExpansion=-144;branchKey='';branchListSignature='';W=64;H=32;seed=Math.floor(Math.random()*2147483647);cam={x:20,y:12,z:1};godCamera=null;nextShop=1;invalidate();world=[];npcs=[];npcIndex.clear();food=80;wood=30;time=0;price=5;logs=[];weather='clear';ore=0;fiber=0;treasury=2000;nextId=1;shops={};openShop=null;selected=null;$('inspect').textContent='點擊居民查看狀態';mode='god';tool='inspect';paused=false;speed=1;$('pause').textContent='暫停';document.querySelectorAll('[data-speed]').forEach(b=>{const active=b.dataset.speed==='1';b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});player={x:21,y:12,food:0,wood:0,gold:10,bread:0,hoe:false,axe:false,coat:false,fiber:0,hunger:20,energy:100,knowledge:0,health:100};for(let y=0;y<H;y++)for(let x=0;x<W;x++)world.push(generateTile(x,y));chunkWorld.rebuild(world,W,H);for(let y=10;y<=14;y++)for(let x=31;x<=33;x++)if(y!==12&&(x+y)%2===0)at(x,y).type='rock';for(let x=19;x<25;x++)for(let y=7;y<10;y++)Object.assign(at(x,y),{type:'farm',growth:Math.random()*100});for(let x=17;x<30;x+=4)placeBuilding(x,15,'capital','house',1);invalidate();for(let i=0;i<12;i++)spawn(16+i,12);for(const n of npcs)n.city='capital';for(const h of [...homeList(),...targets('farm')])at(h.x,h.y).city='capital';syncCity();note('文明開始發展');controls()}
+function init(){cities={capital:GenesisCivilization.city('capital','翠河城',24,12)};weatherOverride=null;activeCity='capital';selectedCity='capital';nextCity=1;caravans=[];lastFounded=-2016;chunkWorld.chunks.clear();travelIntents=new WeakMap();minutePart=0;terrainVersion=3;policy={tax:'normal',services:'normal'};budgetReport={tax:0,spent:0};zoneBrush='';clockScheduler.reset();motion.reset();indoorMotion.reset();clearRoom();census={births:0,arrivals:0,departures:0,retired:0,treatments:0,lessons:0};lastExpansion=-144;branchKey='';branchListSignature='';W=64;H=32;seed=Math.floor(Math.random()*2147483647);cam={x:20,y:12,z:1};godCamera=null;moveSelection=null;nextShop=1;invalidate();world=[];npcs=[];npcIndex.clear();food=80;wood=30;time=0;price=5;logs=[];weather='clear';ore=0;fiber=0;treasury=2000;nextId=1;shops={};openShop=null;selected=null;$('inspect').textContent='點擊居民查看狀態';mode='god';tool='inspect';paused=false;speed=1;$('pause').textContent='暫停';document.querySelectorAll('[data-speed]').forEach(b=>{const active=b.dataset.speed==='1';b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});player={x:21,y:12,food:0,wood:0,gold:10,bread:0,hoe:false,axe:false,coat:false,fiber:0,hunger:20,energy:100,knowledge:0,health:100};for(let y=0;y<H;y++)for(let x=0;x<W;x++)world.push(generateTile(x,y));chunkWorld.rebuild(world,W,H);for(let y=10;y<=14;y++)for(let x=31;x<=33;x++)if(y!==12&&(x+y)%2===0)at(x,y).type='rock';for(let x=19;x<25;x++)for(let y=7;y<10;y++)Object.assign(at(x,y),{type:'farm',growth:Math.random()*100});for(let x=16;x<=30;x++)at(x,16).type='road';for(let y=13;y<16;y++)at(16,y).type='road';for(let x=17;x<30;x+=4){placeBuilding(x,15,'capital','house',1);at(x,15).plannedSize=2}invalidate();for(let i=0;i<12;i++)spawn(16+i,12);for(const n of npcs)n.city='capital';for(const h of [...homeList(),...targets('farm')])at(h.x,h.y).city='capital';syncCity();note('文明開始發展');updateWeather();controls()}
 function legacyTile(x,y){let n=Math.imul(x+seed,374761393)^Math.imul(y+seed,668265263);n=Math.imul(n^(n>>>13),1274126177);let shade=((n^(n>>>16))>>>0)/4294967296,d=Math.abs(x-11-Math.sin(y*.32)*2),forest=x<7||x>32||y<4||y>20,type=d<1.5?'water':d<2.5?'sand':forest&&shade<.24?'tree':forest&&shade>.965?'rock':'grass';if(y===12||x>=40&&y%16===12||y>=24&&x%16===8)type=type==='water'?'bridge':'road';return {type,growth:0,shade,stock:24}}
 function generateTile(x,y){return terrainVersion===1?legacyTile(x,y):GenesisWorld.tile(seed,x,y,terrainVersion)}
 function expandWorld(){lastExpansion=time;let ow=W,oh=H,old=world;if(W<=H*1.7)W+=32;else H+=32;world=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++)world.push(x<ow&&y<oh?old[y*ow+x]:generateTile(x,y));chunkWorld.rebuild(world,W,H);invalidate();note('新區域開放：'+W+' × '+H);return true}
@@ -60,7 +135,7 @@ function wage(n,v){const amount=Math.min(treasury,v);treasury-=amount;n.money+=a
 function stock(k,delta=0){if(k==='food'){food+=delta;return food}if(k==='wood'){wood+=delta;return wood}if(k==='ore'){ore+=delta;return ore}if(k==='fiber'){fiber+=delta;return fiber}return 0}
 function itemPrice(type,key){let d=def(type).goods.find(g=>g.key===key),base=key==='food'?(cities[shops[type]?.city]?.price||price):key==='bread'?clamp((cities[shops[type]?.city]?.price||price)+2,3,12):d.cost;return Math.round(base*(shops[type]?.priceFactor||1))}
 function shopOpen(type){return businessHours()||kind(type)==='inn'&&(hour()>=5||hour()<2)}
-function buy(n,type,key){const sh=shops[type],cost=itemPrice(type,key),bal=n===player?'gold':'money';if(!sh||!shopOpen(type)||sh.stock[key]<=0||n[bal]<cost||(['hoe','axe','coat'].includes(key)&&n[key]))return false;n[bal]-=cost;sh.cash+=cost;sh.stock[key]--;sh.sales++;if(key==='rest')n.energy=100;else if(key==='study'||key==='lesson'){if(n===player)n.knowledge++;else {n.learn++;n.lastLesson=time}census.lessons++}else if(key==='care'){n.health=Math.min(100,(n.health??100)+35);n.lastCare=time;census.treatments++}else if(['hoe','axe','coat'].includes(key))n[key]=true;else n[key]=(n[key]||0)+1;return true}
+function buy(n,type,key){const sh=shops[type],cost=itemPrice(type,key),bal=n===player?'gold':'money';if(!sh||!shopOpen(type)||sh.stock[key]<=0||n[bal]<cost||(['hoe','axe','coat'].includes(key)&&n[key]))return false;n[bal]-=cost;sh.cash+=cost;sh.stock[key]--;sh.sales++;if(key==='rest')n.energy=100;else if(key==='study'||key==='lesson'){if(n===player)n.knowledge++;else {n.learn++;n.lastLesson=time}census.lessons++}else if(key==='care'){delete n.sickUntil;n.health=Math.min(100,(n.health??100)+35);n.lastCare=time;census.treatments++}else if(['hoe','axe','coat'].includes(key))n[key]=true;else n[key]=(n[key]||0)+1;return true}
 const isRoad = type => type === 'road' || type === 'bridge';
 const occupiedAt = (x,y) => (player.x === x && player.y === y) || npcs.some(n => n.x === x && n.y === y);
 
@@ -70,13 +145,52 @@ function buildingCells(x,y,size) {
   return cells;
 }
 
-function canPlaceBuilding(x,y,size,type,city,occupied) {
+function housingReservation(x,y,ignore) {
+  for(let b=y;b<=y+1;b++)for(let a=x-1;a<=x;a++){
+    if(!inside(a,b)||sameHome(ignore,{x:a,y:b}))continue;
+    const tile=at(a,b);
+    if(tile.type==='house'&&tile.plannedSize===2)return true;
+  }
+  return false;
+}
+
+function nextToHousing(x,y) {
+  return housingReservation(x,y) || moves.some(([dx,dy])=> {
+    const a=x+dx,b=y+dy;
+    return inside(a,b) && (housingReservation(a,b)||['house','building-part'].includes(at(a,b).type));
+  });
+}
+
+// A lot fronts a street along its south or west edge. A short, straight
+// extension can link that edge to an existing street without removing land uses.
+function housingStreet(x,y,occupied) {
+  for(const [dx,dy] of [[0,1],[-1,0]]){
+    const extension=[];
+    for(let i=1;i<=4;i++){
+      const a=x+dx*i,b=y+dy*i;
+      if(!inside(a,b))break;
+      const tile=at(a,b);
+      if(isRoad(tile.type)&&reachableTiles()[b*W+a])return extension;
+      if(i===4||cityAt(a,b)!==activeCity||tile.type!=='grass'||tile.streetLamp||
+         (tile.zone&&tile.zone!=='auto')||occupied.has(b*W+a)||housingReservation(a,b))break;
+      extension.push({x:a,y:b});
+    }
+  }
+  return null;
+}
+
+function residentialLot(x,y,size,city,occupied,clearTrees=false) {
+  return canPlaceBuilding(x,y,size,'house',city,occupied,null,clearTrees)&&
+    buildingCells(x,y,size).every(p=>!nextToHousing(p.x,p.y));
+}
+
+function canPlaceBuilding(x,y,size,type,city,occupied,clearedFarm,clearTrees=false) {
   return buildingCells(x,y,size).every(({x:a,y:b}) => {
     if (!inside(a,b)||(city!=null&&cityAt(a,b)!==city)) return false;
     const t=at(a,b);
     if (a===x&&b===y&&type==='house'&&t.type==='house') return true;
     if (t.type==='building-part'&&t.anchorX===x&&t.anchorY===y) return true;
-    return !occupied.has(b*W+a)&&t.type==='grass'&&!t.streetLamp&&GenesisCity.accepts(t,type);
+    return !housingReservation(a,b,{x,y})&&!occupied.has(b*W+a)&&(t.type==='grass'||clearTrees&&t.type==='tree'||t.type==='farm'&&sameHome(clearedFarm,{x:a,y:b}))&&!t.streetLamp&&GenesisCity.accepts(t,type);
   });
 }
 
@@ -108,18 +222,23 @@ function crossingAxis(x,y) {
 function editMapTile(x,y,type) {
   const tile = at(x,y);
   if (type === 'lamp') {
-    if (walk(x,y) && ['grass','sand','road','bridge'].includes(tile.type)) tile.streetLamp = !tile.streetLamp;
+    if (walk(x,y) && (tile.streetLamp||!housingReservation(x,y)) && ['grass','sand','road','bridge'].includes(tile.type)) tile.streetLamp = !tile.streetLamp;
     return;
   }
   if (isShop(tile.type) || ['building-part','hall'].includes(tile.type) || occupiedAt(x,y)) return;
+  if (tile.type!=='house' && housingReservation(x,y)) {
+    $('hint').textContent='此空地預留給住宅升級。可先搬遷住宅，再改用這塊地。';
+    return;
+  }
   const size={house:1,house2:2,house3:3}[type];
   if (size) {
     const city=cityAt(x,y);
-    if (tile.type!=='grass' || !canPlaceBuilding(x,y,size,'house',city,occupiedCells())) {
-      $('hint').textContent = '住宅需要 '+size+'×'+size+' 同城空地，請點選左下角。';
+    if (tile.type!=='grass' || !canPlaceBuilding(x,y,Math.max(2,size),'house',city,occupiedCells())) {
+      $('hint').textContent = '住宅需 '+Math.max(2,size)+'×'+Math.max(2,size)+' 同城空地（含升級預留），請點左下角。';
       return;
     }
     placeBuilding(x,y,city,'house',size);
+    if(size===1)at(x,y).plannedSize=2;
     $('hint').textContent = '已放置 '+size+' 級住宅（'+size+'×'+size+'）。';
   } else {
     if (['fence','wall'].includes(type) && !['grass','sand','fence','wall'].includes(tile.type)) return;
@@ -138,6 +257,7 @@ function editMapTile(x,y,type) {
         }
       }
       delete tile.footprint;
+      delete tile.plannedSize;
     }
     const crossing = type==='road'&&tile.type==='water' || type==='water'&&isRoad(tile.type);
     const nextType = crossing || type==='road'&&tile.type==='bridge' ? 'bridge' : type;
@@ -148,25 +268,139 @@ function editMapTile(x,y,type) {
   invalidate();
 }
 
-function construct(type,cost){if(wood<cost)return null;let occupied=occupiedCells();let existing=Object.values(shops),commercial=isShop(type),best=null;const distance=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);const size=type==='hall'?2:1;let homes=commercial?homeList():[],cx=cities[activeCity].x,cy=cities[activeCity].y;
-for(let y=3;y<H-2;y++)for(let x=15;x<W-2;x++){let p={x,y};if(cityAt(x,y)!==activeCity||!GenesisCity.accepts(at(x,y),type)||at(x,y).type!=='grass'||at(x,y).streetLamp||occupied.has(y*W+x)||(size>1&&!canPlaceBuilding(x,y,size,type,activeCity,occupied))||!around(p).some(q=>reachableTiles()[q.y*W+q.x]))continue;let road=around(p).some(q=>isRoad(at(q.x,q.y).type));
-if(commercial&&existing.some(sh=>distance(p,sh)<(sh.type===type?10:5)))continue;
-let score=type==='farm'?Math.abs(y-(cy-4))+Math.abs(x-cx)*.4:type==='house'?Math.abs(y-(cy+3))+Math.abs(x-cx)*.4:(road?0:9)+Math.min(16,homes.reduce((m,h)=>Math.min(m,distance(h,p)),30))*.5+Math.abs(y-cy)*.15+Math.abs(x-cx)*.1;
-if(preferredZone(x,y)!==GenesisCity.zoneFor(type))score+=12;if(!best||score<best.score)best={x,y,score}}
-if(!best)return null;wood-=cost;if(type==='house'||type==='hall')placeBuilding(best.x,best.y,activeCity,type,size);else Object.assign(at(best.x,best.y),{type,growth:0,level:1,city:activeCity});invalidate(type!=='farm');return best}
+function findConstructionSite(type,occupied,houseSize=2) {
+  const commercial=isShop(type), existing=Object.values(shops),city=cities[activeCity];
+  const homes=commercial?homeList():[], reachable=reachableTiles();
+  const distance=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
+  let best=null;
+  for(let y=3;y<H-2;y++)for(let x=15;x<W-2;x++){
+    const p={x,y},tile=at(x,y);
+    if(cityAt(x,y)!==activeCity||tile.type!=='grass'||tile.streetLamp||occupied.has(y*W+x)||
+       !GenesisCity.accepts(tile,type)||housingReservation(x,y))continue;
+    let street=[];
+    if(type==='house'){
+      if(!residentialLot(x,y,houseSize,activeCity,occupied))continue;
+      street=housingStreet(x,y,occupied);
+      if(!street)continue;
+    }else{
+      if(type==='farm'&&nextToHousing(x,y)||type==='hall'&&!canPlaceBuilding(x,y,2,type,activeCity,occupied))continue;
+      if(!around(p).some(q=>reachable[q.y*W+q.x]))continue;
+    }
+    if(commercial&&existing.some(sh=>distance(p,sh)<(sh.type===type?10:5)))continue;
+    const road=around(p).some(q=>isRoad(at(q.x,q.y).type));
+    const dx=Math.abs(x-city.x);
+    let score=type==='farm'?Math.abs(y-(city.y-4))+dx*.4:
+      type==='house'?Math.abs(y-(city.y+3))+dx*.4+street.length*3:
+      (road?0:9)+Math.min(16,homes.reduce((m,h)=>Math.min(m,distance(h,p)),30))*.5+Math.abs(y-city.y)*.15+dx*.1;
+    if(preferredZone(x,y)!==GenesisCity.zoneFor(type))score+=12;
+    if(!best||score<best.score)best={x,y,score,street};
+  }
+  return best;
+}
+
+function paveHousingStreet(street,city) {
+  for(const p of street)Object.assign(at(p.x,p.y),{type:'road',city});
+}
+
+function construct(type,cost) {
+  if(wood<cost)return null;
+  const site=findConstructionSite(type,occupiedCells());
+  if(!site)return null;
+  const {x,y,street}=site;
+  wood-=cost;
+  if(type==='house'){
+    placeBuilding(x,y,activeCity,'house',1);
+    at(x,y).plannedSize=2;
+    paveHousingStreet(street,activeCity);
+  }else if(type==='hall')placeBuilding(x,y,activeCity,'hall',2);
+  else Object.assign(at(x,y),{type,growth:0,level:1,city:activeCity});
+  invalidate(type!=='farm');
+  return site;
+}
+
+function relocateBuilding(source,x,y) {
+  const original=at(source.x,source.y),type=original.type,city=cityAt(source.x,source.y);
+  const shop=Object.values(shops).find(s=>s.x===source.x&&s.y===source.y);
+  if(type!=='house'&&type!=='farm'&&type!=='hall'&&!shop)return false;
+  const size=original.footprint||1, occupied=occupiedCells();
+  const copy={...original};
+  const plannedSize=type==='house'&&(original.level||1)===1?2:0;
+  if(!canPlaceBuilding(x,y,Math.max(size,plannedSize),type,city,occupied)||
+     at(x,y).type!=='grass'||type==='farm'&&nextToHousing(x,y))return false;
+  if(shop&&Object.values(shops).some(other=>other!==shop&&
+     Math.abs(x-other.x)+Math.abs(y-other.y)<(other.type===shop.type?10:5)))return false;
+  if(!around({x,y}).some(q=>q.x<x||q.y>y)&&size>1)return false;
+  for(const p of buildingCells(source.x,source.y,size)){
+    const tile=at(p.x,p.y);
+    tile.type='grass';
+    for(const k of ['anchorX','anchorY','footprint','plannedSize','level','growth'])delete tile[k];
+  }
+  if(type==='house'||type==='hall')placeBuilding(x,y,city,type,size);
+  const destination=at(x,y);
+  Object.assign(destination,{type,city,growth:copy.growth??0,level:copy.level||1});
+  if(plannedSize)destination.plannedSize=plannedSize;
+  if(shop){shop.x=x;shop.y=y;branchListSignature='';}
+  if(type==='house')for(const resident of npcIndex.values()){
+    if(sameHome(resident.home,source))resident.home={x,y};
+  }
+  travelIntents=new WeakMap();
+  invalidate();
+  return true;
+}
+
+function moveBuildingTool(x,y) {
+  if(!moveSelection){
+    const tile=at(x,y);
+    if(tile.type==='building-part'){x=tile.anchorX;y=tile.anchorY;}
+    if(!inside(x,y))return;
+    const type=at(x,y).type;
+    if(!['house','farm','hall'].includes(type)&&!isShop(type)){
+      $('hint').textContent='請先點選要搬遷的住宅、農田或設施。';
+      return;
+    }
+    moveSelection={x,y};
+    $('hint').textContent='已選定。請點同城空地的左下角，或再點原位置取消。';
+    return;
+  }
+  if(sameHome(moveSelection,{x,y})){moveSelection=null;controls();return;}
+  if(!relocateBuilding(moveSelection,x,y)){
+    $('hint').textContent='無法搬到此處。請選同城且空間足夠的空地。';
+    return;
+  }
+  moveSelection=null;
+  $('hint').textContent='搬遷完成。可繼續選擇其他住宅、農田或設施。';
+}
+
 function improveHousing() {
   if (housingCapacity()>=npcs.length+10) return;
   if (wood>=30&&Math.floor(time/24)%2===0) {
-    const occupancy=new Map(),occupied=occupiedCells();
+    const occupancy=new Map(),occupied=occupiedCells(),relocationSites=new Map();
     for(const n of npcs)if(n.home){
       const k=n.home.y*W+n.home.x;
       occupancy.set(k,(occupancy.get(k)||0)+1);
     }
     for(const home of homeList()){
       const {x,y}=home,level=at(x,y).level||1;
-      if(level>=3||(occupancy.get(y*W+x)||0)<homeCap(home)-1||
-         !canPlaceBuilding(x,y,level+1,'house',activeCity,occupied))continue;
-      placeBuilding(x,y,activeCity,'house',level+1);
+      if(level>=3||(occupancy.get(y*W+x)||0)<homeCap(home)-1)continue;
+      let target=home;
+      if(!canPlaceBuilding(x,y,level+1,'house',activeCity,occupied)){
+        const lot=buildingCells(x,y,level+1).filter(p=>inside(p.x,p.y));
+        const farm=lot.find(p=>at(p.x,p.y).type==='farm');
+        const farmSite=farm&&canPlaceBuilding(x,y,level+1,'house',activeCity,occupied,farm)
+          ?findConstructionSite('farm',occupied):null;
+        if(farmSite&&!lot.some(p=>sameHome(p,farmSite))&&relocateBuilding(farm,farmSite.x,farmSite.y)){
+          note('居民搬遷農田，騰出住宅升級空間');
+        }else{
+          if(at(x,y).plannedSize)continue;
+          if(!relocationSites.has(level))relocationSites.set(level,findConstructionSite('house',occupied,level+1));
+          const site=relocationSites.get(level);
+          if(!site||!relocateBuilding(home,site.x,site.y))continue;
+          paveHousingStreet(site.street,activeCity);
+          target=site;
+        }
+      }
+      placeBuilding(target.x,target.y,activeCity,'house',level+1);
+      delete at(target.x,target.y).plannedSize;
       wood-=30;
       invalidate();
       note('住宅升級至 '+(level+1)+'×'+(level+1));
@@ -199,7 +433,7 @@ function nearTile(n,type,test=()=>true){let best=null;for(const [dx,dy] of [[0,0
 function adjacent(n,t){return Math.abs(n.x-t.x)+Math.abs(n.y-t.y)<=1}
 function buildShop(type){let d=shopDefs[type],p=construct(type,d.cost);if(!p)return false;let cash=Math.min(80,treasury);treasury-=cash;let id=shops[type]?type+'-'+nextShop++:type;shops[id]={type,city:activeCity,x:p.x,y:p.y,stock:Object.fromEntries(d.goods.map(g=>[g.key,0])),cash,sales:0,owner:null};note('第 '+day()+' 天 '+stamp()+'｜'+d.name+' 開幕');assignOwner(id);return true}
 function logistics(){for(const sh of Object.values(shops)){if((sh.city||'capital')!==activeCity)continue;sh.materials??={};if(sh.delivery&&sh.delivery.arrives<=time){for(const [k,v] of Object.entries(sh.delivery.goods))sh.materials[k]=(sh.materials[k]||0)+v;sh.delivery=null}if(time%24!==0||sh.delivery)continue;let target={bakery:{food:12},smith:{ore:4,wood:8},market:{food:12,wood:12,fiber:8},tailor:{fiber:12}}[sh.type];if(!target)continue;let goods={},cost=0;for(const [k,cap] of Object.entries(target)){let available=stock(k)-(k==='food'?npcs.length*2:0),q=Math.min(Math.max(0,cap-(sh.materials[k]||0)),Math.max(0,Math.floor(available)),Math.max(0,Math.floor(sh.cash-cost)));if(q){goods[k]=q;cost+=q}}if(!cost)continue;for(const [k,v] of Object.entries(goods))stock(k,-v);sh.cash-=cost;treasury+=cost;sh.delivery={goods,arrives:time+Math.max(1,Math.ceil((Math.abs(sh.x-cities[activeCity].x)+Math.abs(sh.y-cities[activeCity].y))/(cities[activeCity]?.research.unlocked.includes('roads')?6:4)))}}}
-function advanceMinute(){advanceCaravans();minutePart++;if(minutePart===10){minutePart=0;minuteDriven=true;try{step()}finally{minuteDriven=false}}else travel()}
+function advanceMinute(){advanceCaravans();minutePart++;if(minutePart===10){minutePart=0;minuteDriven=true;try{step()}finally{minuteDriven=false}}else{if(weatherOverride&&minutes()>=weatherOverride.until)updateWeather();travel()}}
 function produce(id){let type=kind(id),sh=shops[id],n=npcIndex.get(sh.owner);if(!n||!adjacent(n,sh)||!shopOpen(id)||time%4!==0)return;
 function make(key,inputs,qty,cap){if(sh.stock[key]>=cap)return;let cost=Object.values(inputs).reduce((a,b)=>a+b,0);if(Object.entries(inputs).some(([k,v])=>(sh.materials?.[k]||0)<v))return;for(let [k,v] of Object.entries(inputs))sh.materials[k]-=v;sh.stock[key]=Math.min(cap,sh.stock[key]+qty)}
 if(type==='bakery'&&food>npcs.length*2)make('bread',{food:2},3,30);
@@ -213,8 +447,13 @@ function develop(){logistics();if(time%144===0){const report=GenesisCity.daily(O
 if(time%24===0){if(localOfType('market').length&&food>npcs.length*12){let q=Math.min(Math.max(60,npcs.length*2),food-npcs.length*12);food-=q;treasury+=q*2}if(localOfType('market').length&&wood>npcs.length*8){let q=Math.min(Math.max(30,npcs.length),wood-npcs.length*8);wood-=q;treasury+=q*2}improveHousing();if(time%144===0)buildTownHall();if(targets('farm').length<npcs.length*1.4)construct('farm',8)}
 if(time%72===0&&housingCapacity()>npcs.length&&food>npcs.length*4){let p=targets('road').find(t=>Math.abs(t.x-cities[activeCity].x)+Math.abs(t.y-cities[activeCity].y)<8),adults=npcs.filter(n=>n.age>=18&&n.age<65&&n.health>60&&n.home),child=time%144===0&&adults.length>=2;if(p){let count=Math.min(4,Math.max(1,Math.floor(npcs.length/35)),housingCapacity()-npcs.length);for(let j=0;j<count;j++)spawn(p.x,p.y,child,child?adults.slice(0,2).map(n=>n.id):[]);note(child?'新一代居民誕生':'旅人移居村莊')}}}
 
-function step(){if(!minuteDriven){for(let i=0;i<9;i++){advanceCaravans();travel()}advanceCaravans()}time++;lifeCycle();let night=phase()==='夜晚';for(const t of world){if(t.type==='farm')t.growth=Math.min(100,t.growth+growthRate[weather]*(cities[t.city||'capital']?.research.unlocked.includes('agriculture')?1.25:1));if(t.type==='tree')t.stock=Math.min(24,(t.stock??24)+.12)}
-if(mode==='player'&&!jumping){player.hunger=clamp(player.hunger+.15,0,100);player.health=clamp((player.health??100)+(player.hunger>85?-.2:player.hunger<40?.05:0)-(weather==='snow'&&!player.coat?.04:0),1,100);player.energy=clamp(player.energy-(weather==='snow'&&!player.coat?.15:.07),0,100)}
+function step(){if(!minuteDriven){for(let i=0;i<9;i++){advanceCaravans();travel()}advanceCaravans()}time++;updateWeather();updateWaterSupplies();lifeCycle();
+const cold=coldWeather(), baseGrowth=growthRate[weather]*(cold&&weather!=='snow'?.65:1);
+const cropGrowth=Object.fromEntries(Object.values(cities).map(city=>[
+  city.id,baseGrowth*(.3+.7*(city.waterSupply??100)/100)*(city.research.unlocked.includes('agriculture')?1.25:1)
+]));
+for(const t of world){if(t.type==='farm')t.growth=Math.min(100,t.growth+(cropGrowth[t.city||'capital']??baseGrowth));if(t.type==='tree')t.stock=Math.min(24,(t.stock??24)+.12)}
+if(mode==='player'&&!jumping){player.hunger=clamp(player.hunger+(cold?.22:.15),0,100);player.health=clamp((player.health??100)+(player.hunger>85?-.2:player.hunger<40?.05:0)-(cold&&!player.coat?.04:0)-Math.max(0,(40-(cities[cityAt(player.x,player.y)].waterSupply??100))/40)*.08,1,100);player.energy=clamp(player.energy-(weather==='snow'&&!player.coat?.15:.07),0,100)}
 travelIntents=new WeakMap();const allResidents=npcs;
 for(const id of Object.keys(cities)){const members=allResidents.filter(n=>(n.city||'capital')===id);const count=members.length;withCity(id,()=>{npcs=members;updateCityEconomy();if(time%144===0){syncCity();const unlocked=GenesisCivilization.daily(cities[id],npcs,Object.values(shops).filter(sh=>(sh.city||'capital')===id));if(unlocked)note(cities[id].name+' 研發完成：'+GenesisCivilization.technologies[unlocked].name)}});if(members.length>count)allResidents.push(...members.slice(count));npcs=allResidents}
 if(time%144===0){autoTrade();if(time-lastFounded>=2016){const source=Object.keys(cities).find(id=>npcs.filter(n=>(n.city||'capital')===id).length>=100);if(source)foundCity(source,true)}}
@@ -243,9 +482,9 @@ function renderWorldStats() {
     return entry;
   }));
 }
-function refresh(){renderCivilization();$('taxPolicy').value=(cities[selectedCity]?.policy||policy).tax;$('servicePolicy').value=(cities[selectedCity]?.policy||policy).services;$('cityReport').textContent='世界種子 '+seed+'\n昨日稅收 '+cities[selectedCity].budgetReport.tax+' G｜公共補助 '+cities[selectedCity].budgetReport.spent+' G\n配送中 '+Object.values(shops).filter(s=>s.delivery).length+' 筆\n分區：住宅綠、農業黃、商業藍、工坊棕、公共紫；選停止繪製返回原工具；自動規劃可清除手繪分區。';renderWorldStats();$('clock').textContent='第 '+day()+' 天　'+stamp()+'　'+phase();$('log').textContent=logs.join('\n');commercePanel();let next=Object.keys(shopDefs).find(k=>!shops[k]);$('growth').textContent='地圖 '+W+' × '+H+'｜商鋪 '+Object.keys(shops).length+' 間\n住宅 '+homeList().length+' 棟｜容量 '+housingCapacity()+' 人｜主城農田 '+targets('farm').length+' 塊\n'+(next?'下一設施：'+shopDefs[next].name+'（人口 '+shopDefs[next].pop+'、木材 '+shopDefs[next].cost+'）':'商鋪持續按人口需求擴展');$('log').style.whiteSpace='pre-line';if(selected)$('inspect').textContent=selected.name+'｜'+selected.job+'｜'+selected.action+'｜飢餓 '+Math.round(selected.hunger)+'｜體力 '+Math.round(selected.energy)+'｜金錢 '+selected.money+' G\n年齡 '+selected.age+'｜健康 '+Math.round(selected.health)+'%｜住所 '+(selected.home?selected.home.x+','+selected.home.y:'無')+'\n家庭：'+(selected.parents.map(id=>npcs.find(n=>n.id===id)?.name||'未知').join('、')||'無紀錄')+'\n教育 '+selected.learn+'｜好友 '+(npcs.find(n=>n.id===selected.friend)?.name||'尚無')+' ('+(selected.affinity||0)+')';$('sceneBadge').textContent=room?def(room.id).name+' · '+(shopOpen(room.id)?'營業中':'休息中'):(cities[mode==='god'?selectedCity:cityAt(player.x,player.y)]?.name||'翠河城')+' · '+(mode==='god'?'上帝模式':'降臨模式');drawMini();if(mode==='player')$('hint').textContent=(room?(roomMessage||'WASD 移動至櫃台前按 E；走到門口按 E 離開。')+'\n':'WASD / 方向鍵移動，靠近商鋪按 E 進入。\n')+'背包：糧食 '+player.food+'、木材 '+player.wood+'、金幣 '+player.gold+'、麵包 '+player.bread+'、纖維 '+player.fiber+'\n飢餓 '+Math.round(player.hunger)+'%｜體力 '+Math.round(player.energy)+'%｜健康 '+Math.round(player.health??100)+'%｜知識 '+player.knowledge+'｜工具 '+([player.hoe?'鋤頭':'',player.axe?'採集斧':'',player.coat?'外套':''].filter(Boolean).join('、')||'無')}
-function controls(){$('mode').textContent=mode==='god'?'降臨世界':'返回上帝模式';$('tools').replaceChildren();const options=mode==='god'?[['inspect','觀察'],['grass','草地'],['water','河道／護城河'],['tree','森林'],['farm','農田'],['house','住宅 1×1'],['house2','住宅 2×2'],['house3','住宅 3×3'],['road','道路／橋'],['fence','圍欄'],['wall','城市圍牆'],['lamp','路燈'],['rock','礦石區'],['npc','新增居民'],['food','投放糧食']]:room?[['up','↑'],['left','←'],['down','↓'],['right','→'],['interact','E 交易 / 互動'],['leave','門口離開'],['eat','吃麵包'],['meal','吃糧食']]:[['up','↑'],['left','←'],['down','↓'],['right','→'],['plant','種植'],['harvest','採收'],['gather','採集'],['interact','互動'],['trade','出售糧食'],['eat','吃麵包'],['meal','吃糧食'],['rest','休息']];for(const [id,label] of options){let b=document.createElement('button');b.textContent=label;if(mode==='god'){b.classList.toggle('active',id===tool);b.setAttribute('aria-pressed',String(id===tool))}b.onclick=()=>{if(mode==='player')act(id);else{tool=id;zoneBrush='';$('zonePaint').value='';controls()}};$('tools').append(b)}if(mode==='god'){const label=document.createElement('label');label.textContent='天氣 ';const sel=document.createElement('select');sel.setAttribute('aria-label','選擇天氣');for(const [v,n] of Object.entries(weatherNames)){const op=document.createElement('option');op.value=v;op.textContent=n;sel.append(op)}sel.value=weather;sel.onchange=()=>{weather=sel.value;note('天氣轉為'+weatherNames[weather])};label.append(sel);$('tools').append(label);$('hint').textContent='道路鋪在河面會成為橋。住宅從左下角放置，等級決定佔地。路燈可再次點擊移除。'}}
-function act(a){if(jumping||transitioning||$('shop').open)return;if(room){actInterior(a);return}let dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};if(dirs[a]){let [dx,dy]=dirs[a];if(walk(player.x+dx,player.y+dy)){player.x+=dx;player.y+=dy}return}let near=world.map((t,i)=>({t,x:i%W,y:Math.floor(i/W)})).filter(t=>adjacent(player,t));if(a==='plant'){let t=at(player.x,player.y);if(t.type==='grass'&&!t.streetLamp){Object.assign(t,{type:'farm',growth:0});invalidate()}}
+function refresh(){renderCivilization();refreshWeatherStatus();$('taxPolicy').value=(cities[selectedCity]?.policy||policy).tax;$('servicePolicy').value=(cities[selectedCity]?.policy||policy).services;$('cityReport').textContent='世界種子 '+seed+'\n昨日稅收 '+cities[selectedCity].budgetReport.tax+' G｜公共補助 '+cities[selectedCity].budgetReport.spent+' G\n配送中 '+Object.values(shops).filter(s=>s.delivery).length+' 筆\n分區：住宅綠、農業黃、商業藍、工坊棕、公共紫；選停止繪製返回原工具；自動規劃可清除手繪分區。';renderWorldStats();$('clock').textContent='第 '+day()+' 天　'+stamp()+'　'+phase();$('log').textContent=logs.join('\n');commercePanel();let next=Object.keys(shopDefs).find(k=>!shops[k]);$('growth').textContent='地圖 '+W+' × '+H+'｜商鋪 '+Object.keys(shops).length+' 間\n住宅 '+homeList().length+' 棟｜容量 '+housingCapacity()+' 人｜主城農田 '+targets('farm').length+' 塊\n'+(next?'下一設施：'+shopDefs[next].name+'（人口 '+shopDefs[next].pop+'、木材 '+shopDefs[next].cost+'）':'商鋪持續按人口需求擴展');$('log').style.whiteSpace='pre-line';if(selected)$('inspect').textContent=selected.name+'｜'+selected.job+'｜'+selected.action+'｜飢餓 '+Math.round(selected.hunger)+'｜體力 '+Math.round(selected.energy)+'｜金錢 '+selected.money+' G\n年齡 '+selected.age+'｜健康 '+Math.round(selected.health)+'%'+(selected.sickUntil>time?'・生病':'')+'｜住所 '+(selected.home?selected.home.x+','+selected.home.y:'無')+'\n家庭：'+(selected.parents.map(id=>npcs.find(n=>n.id===id)?.name||'未知').join('、')||'無紀錄')+'\n教育 '+selected.learn+'｜好友 '+(npcs.find(n=>n.id===selected.friend)?.name||'尚無')+' ('+(selected.affinity||0)+')';$('sceneBadge').textContent=room?def(room.id).name+' · '+(shopOpen(room.id)?'營業中':'休息中'):(cities[mode==='god'?selectedCity:cityAt(player.x,player.y)]?.name||'翠河城')+' · '+(mode==='god'?'上帝模式':'降臨模式');drawMini();if(mode==='player')$('hint').textContent=(room?(roomMessage||'WASD 移動至櫃台前按 E；走到門口按 E 離開。')+'\n':'WASD / 方向鍵移動，靠近商鋪按 E 進入。\n')+'背包：糧食 '+player.food+'、木材 '+player.wood+'、金幣 '+player.gold+'、麵包 '+player.bread+'、纖維 '+player.fiber+'\n飢餓 '+Math.round(player.hunger)+'%｜體力 '+Math.round(player.energy)+'%｜健康 '+Math.round(player.health??100)+'%｜知識 '+player.knowledge+'｜工具 '+([player.hoe?'鋤頭':'',player.axe?'採集斧':'',player.coat?'外套':''].filter(Boolean).join('、')||'無')}
+function controls(){$('mode').textContent=mode==='god'?'降臨世界':'返回上帝模式';$('tools').replaceChildren();const options=mode==='god'?[['inspect','觀察'],['relocate','搬遷'],['grass','草地'],['water','河道／護城河'],['tree','森林'],['farm','農田'],['house','住宅 1×1'],['house2','住宅 2×2'],['house3','住宅 3×3'],['road','道路／橋'],['fence','圍欄'],['wall','城市圍牆'],['lamp','路燈'],['rock','礦石區'],['npc','新增居民'],['food','投放糧食']]:room?[['up','↑'],['left','←'],['down','↓'],['right','→'],['interact','E 交易 / 互動'],['leave','門口離開'],['eat','吃麵包'],['meal','吃糧食']]:[['up','↑'],['left','←'],['down','↓'],['right','→'],['plant','種植'],['harvest','採收'],['gather','採集'],['interact','互動'],['trade','出售糧食'],['eat','吃麵包'],['meal','吃糧食'],['rest','休息']];for(const [id,label] of options){let b=document.createElement('button');b.textContent=label;if(mode==='god'){b.classList.toggle('active',id===tool);b.setAttribute('aria-pressed',String(id===tool))}b.onclick=()=>{if(mode==='player')act(id);else{tool=id;moveSelection=null;zoneBrush='';$('zonePaint').value='';controls()}};$('tools').append(b)}if(mode==='god'){addWeatherControls();$('hint').textContent=tool==='relocate'?'點選住宅、農田或設施，再點同城空地搬遷。':'道路跨河會成為橋。住宅從左下角放置，居民新建住宅會預留升級空間。'}}
+function act(a){if(jumping||transitioning||$('shop').open)return;if(room){actInterior(a);return}let dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};if(dirs[a]){let [dx,dy]=dirs[a];if(walk(player.x+dx,player.y+dy)){player.x+=dx;player.y+=dy}return}let near=world.map((t,i)=>({t,x:i%W,y:Math.floor(i/W)})).filter(t=>adjacent(player,t));if(a==='plant'){let t=at(player.x,player.y);if(t.type==='grass'&&!t.streetLamp&&!housingReservation(player.x,player.y)){Object.assign(t,{type:'farm',growth:0});invalidate()}}
 if(a==='harvest'){let f=near.find(o=>o.t.type==='farm'&&o.t.growth>=100);if(f&&player.energy>=2){f.t.growth=0;player.food+=player.hoe?6:4;player.energy-=2;note('玩家採收糧食')}}
 if(a==='gather'){let t=near.find(o=>o.t.type==='tree'&&o.t.stock>=1);if(t&&player.energy>=2){let qty=Math.min(Math.floor(t.t.stock),player.axe?2:1);t.t.stock-=qty;player.wood+=qty;player.fiber++;player.energy-=2;note('玩家採集木材與纖維')}}
 if(a==='eat'&&player.bread>0){player.bread--;player.hunger=Math.max(0,player.hunger-45)}if(a==='meal'&&player.food>0){player.food--;player.hunger=Math.max(0,player.hunger-30)}if(a==='rest'){if(near.some(o=>o.t.type==='house'))player.energy=100;else note('請在住宅旁休息，或前往旅館')}
@@ -268,8 +507,30 @@ $('zonePaint').onchange=()=>{zoneBrush=$('zonePaint').value;zoneOverlay=true};
 $('taxPolicy').onchange=()=>{if(mode==='god'&&!jumping){cities[selectedCity].policy.tax=$('taxPolicy').value;if(selectedCity==='capital')policy=cities.capital.policy}};
 $('servicePolicy').onchange=()=>{if(mode==='god'&&!jumping){cities[selectedCity].policy.services=$('servicePolicy').value;if(selectedCity==='capital')policy=cities.capital.policy}};
 $('shopClose').onclick=()=>$('shop').close();$('shop').addEventListener('close',()=>{openShop=null;shopSignature='';canvas.focus()});
-canvas.onclick=e=>{let r=canvas.getBoundingClientRect(),v=getView(),x=Math.floor(v.x+(e.clientX-r.left)/r.width*40/cam.z),y=Math.floor(v.y+(e.clientY-r.top)/r.height*24/cam.z);if(jumping||transitioning||!inside(x,y)||mode!=='god')return;if(zoneBrush){at(x,y).zone=zoneBrush;return}if(tool==='inspect'){selected=npcs.find(n=>n.x===x&&n.y===y)||null;$('inspect').textContent=selected?'':'此處沒有居民'}else if(tool==='npc')withCity(cityAt(x,y),()=>spawn(x,y));else if(tool==='food'){withCity(cityAt(x,y),()=>food+=20);note('玩家投入糧食')}else editMapTile(x,y,tool)};
-$('zoomIn').onclick=()=>cam.z=clamp(cam.z*1.3,.15,3);$('zoomOut').onclick=()=>cam.z=clamp(cam.z/1.3,.15,3);$('overview').onclick=()=>{cam={x:W/2,y:H/2,z:Math.min(40/W,24/H)}};$('expand').onclick=()=>{if(mode==='god'&&!jumping&&!transitioning)expandWorld()};window.addEventListener('keydown',e=>{if(mode!=='god'||transitioning||$('saveManager').open||e.defaultPrevented||['INPUT','SELECT'].includes(document.activeElement?.tagName))return;let d={ArrowLeft:[-3,0],ArrowRight:[3,0],ArrowUp:[0,-3],ArrowDown:[0,3]}[e.key];if(d){e.preventDefault();cam.x=clamp(cam.x+d[0],0,W);cam.y=clamp(cam.y+d[1],0,H)}});$('mode').onclick=()=>toggleWorldMode();$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'繼續':'暫停'};document.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>{speed=+b.dataset.speed;document.querySelectorAll('[data-speed]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))})});window.addEventListener('keydown',e=>{if(mode!=='player'||transitioning||$('shop').open||$('saveManager').open||['SELECT','INPUT','BUTTON'].includes(document.activeElement?.tagName)&&e.key==='Enter')return;let a={w:'up',a:'left',s:'down',d:'right',arrowup:'up',arrowdown:'down',arrowleft:'left',arrowright:'right',e:'interact'}[e.key.toLowerCase()];if(a){e.preventDefault();act(a)}});function snapshot(){syncCity();return JSON.parse(JSON.stringify({cities,selectedCity,nextCity,caravans,lastFounded,minutePart,terrainVersion,policy,budgetReport,world,npcs,player,food,wood,time,price,logs,weather,ore,shops,fiber,treasury,nextId,W,H,seed,nextShop,cam:godCamera||cam,census,lastExpansion,bridgeVersion:1}))}
+let jumpPan=null, suppressMapClick=false;
+canvas.addEventListener('pointerdown',event=>{
+  if(!event.isPrimary)return;
+  suppressMapClick=false;
+  if(!jumping||event.button!==0||jumpPan)return;
+  const bounds=canvas.getBoundingClientRect();
+  jumpPan={id:event.pointerId,x:event.clientX,y:event.clientY,camX:cam.x,camY:cam.y,
+    scaleX:40/(cam.z*bounds.width),scaleY:24/(cam.z*bounds.height)};
+  suppressMapClick=true;
+  canvas.setPointerCapture(event.pointerId);
+});
+
+canvas.addEventListener('pointermove',event=>{
+  if(!jumping||jumpPan?.id!==event.pointerId)return;
+  cam.x=clamp(jumpPan.camX-(event.clientX-jumpPan.x)*jumpPan.scaleX,0,W);
+  cam.y=clamp(jumpPan.camY-(event.clientY-jumpPan.y)*jumpPan.scaleY,0,H);
+});
+
+canvas.addEventListener('lostpointercapture',event=>{
+  if(jumpPan?.id===event.pointerId)jumpPan=null;
+});
+
+canvas.onclick=e=>{if(suppressMapClick)return;let r=canvas.getBoundingClientRect(),v=getView(),x=Math.floor(v.x+(e.clientX-r.left)/r.width*40/cam.z),y=Math.floor(v.y+(e.clientY-r.top)/r.height*24/cam.z);if(jumping||transitioning||!inside(x,y)||mode!=='god')return;if(zoneBrush){if(!housingReservation(x,y)||['auto','residential'].includes(zoneBrush))at(x,y).zone=zoneBrush;return}if(tool==='inspect'){selected=npcs.find(n=>n.x===x&&n.y===y)||null;$('inspect').textContent=selected?'':'此處沒有居民'}else if(tool==='npc')withCity(cityAt(x,y),()=>spawn(x,y));else if(tool==='food'){withCity(cityAt(x,y),()=>food+=20);note('玩家投入糧食')}else if(tool==='relocate')moveBuildingTool(x,y);else editMapTile(x,y,tool)};
+$('zoomIn').onclick=()=>cam.z=clamp(cam.z*1.3,.15,3);$('zoomOut').onclick=()=>cam.z=clamp(cam.z/1.3,.15,3);$('overview').onclick=()=>{cam={x:W/2,y:H/2,z:Math.min(40/W,24/H)}};$('expand').onclick=()=>{if(mode==='god'&&!jumping&&!transitioning)expandWorld()};window.addEventListener('keydown',e=>{if(mode!=='god'||transitioning||$('saveManager').open||e.defaultPrevented||['INPUT','SELECT'].includes(document.activeElement?.tagName))return;let d={ArrowLeft:[-3,0],ArrowRight:[3,0],ArrowUp:[0,-3],ArrowDown:[0,3]}[e.key];if(d){e.preventDefault();cam.x=clamp(cam.x+d[0],0,W);cam.y=clamp(cam.y+d[1],0,H)}});$('mode').onclick=()=>toggleWorldMode();$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'繼續':'暫停'};document.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>{speed=+b.dataset.speed;document.querySelectorAll('[data-speed]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))})});window.addEventListener('keydown',e=>{if(mode!=='player'||transitioning||$('shop').open||$('saveManager').open||['SELECT','INPUT','BUTTON'].includes(document.activeElement?.tagName)&&e.key==='Enter')return;let a={w:'up',a:'left',s:'down',d:'right',arrowup:'up',arrowdown:'down',arrowleft:'left',arrowright:'right',e:'interact'}[e.key.toLowerCase()];if(a){e.preventDefault();act(a)}});function snapshot(){syncCity();return JSON.parse(JSON.stringify({cities,selectedCity,nextCity,caravans,lastFounded,minutePart,terrainVersion,policy,budgetReport,world,npcs,player,food,wood,time,price,logs,weather,weatherOverride,ore,shops,fiber,treasury,nextId,W,H,seed,nextShop,cam:godCamera||cam,census,lastExpansion,bridgeVersion:1}))}
 async function refreshSlots(){try{const records=await saveStore.list();for(const option of $('saveSlot').options){const record=records.find(r=>r.id===option.value);option.textContent=(option.value==='auto'?'自動存檔':'存檔 '+option.value.slice(-1))+(record?' · '+record.name+' · '+new Date(record.updatedAt).toLocaleString('zh-TW'):' · 空白')}}catch(e){$('saveStatus').textContent='讀取存檔清單失敗：'+e.message}}
 async function saveCurrent(auto=false){if(saving||jumping||transitioning)return;saving=true;try{const id=auto?'auto':$('saveSlot').value,name=auto?'自動存檔':($('saveName').value.trim()||'第 '+day()+' 天');await saveStore.save(id,name,snapshot());$('saveStatus').textContent=(auto?'自動':'')+'儲存成功 · '+saveStore.backend;await refreshSlots()}catch(e){$('saveStatus').textContent='儲存失敗：'+e.message;note('儲存失敗，請匯出備份')}finally{saving=false}}
 $('save').onclick=()=>saveCurrent();
@@ -288,7 +549,7 @@ $('saveSlot').onchange = async () => {
   }
 };
 refreshSlots();
-$('load').onclick=async()=>{if(transitioning||jumping||saving)return;try{const record=await saveStore.load($('saveSlot').value);let d=record?.data;if(!d||d.world.length!==(d.W||40)*(d.H||24)||!GenesisCivilization.validState(d))throw Error();minutePart=Number.isInteger(d.minutePart)&&d.minutePart>=0&&d.minutePart<10?d.minutePart:0;terrainVersion=d.terrainVersion||1;policy={tax:'normal',services:'normal',...d.policy};budgetReport=d.budgetReport||{tax:0,spent:0};travelIntents=new WeakMap();clockScheduler.reset();motion.reset();indoorMotion.reset();W=d.W||40;H=d.H||24;seed=d.seed||1;nextShop=d.nextShop||1;cam=d.cam||{x:20,y:12,z:1};godCamera=null;invalidate();({world,npcs,player,food,wood,time,price,logs,weather,ore,shops,fiber,treasury,nextId}=d);clearRoom();if(mode==='player'){godCamera={...cam};cam={x:player.x+.5,y:player.y+.5,z:2}}if(!d.bridgeVersion)for(let i=0;i<world.length;i++){if(world[i].type==='road'){const generated=generateTile(i%W,Math.floor(i/W));if(generated.type==='bridge')Object.assign(world[i],{type:'bridge',bridgeAxis:generated.bridgeAxis})}}chunkWorld.rebuild(world,W,H);cities=d.cities||{capital:GenesisCivilization.city('capital','翠河城',24,12)};activeCity='capital';selectedCity=cities[d.selectedCity]?d.selectedCity:'capital';nextCity=d.nextCity||1;caravans=d.caravans||[];lastFounded=d.lastFounded??time;for(const n of npcs)n.city=d.cities?(n.city||'capital'):'capital';for(const sh of Object.values(shops))sh.city=d.cities?(sh.city||'capital'):'capital';syncCity();npcIndex.clear();for(const n of npcs)npcIndex.set(n.id,n);census=d.census||{births:0,arrivals:0,departures:0,retired:0,treatments:0,lessons:0};lastExpansion=d.lastExpansion??-144;branchListSignature='';branchKey='';player.health??=100;for(const n of npcs){n.ageTick??=time;n.lifespan??=78+n.id%13;n.friend??=null;n.affinity??=0;n.lastLesson??=-144;n.lastCare??=-144;if(n.age>=65&&n.job!=='退休居民')retire(n)}for(const id of Object.keys(shops))shops[id].type=shops[id].type||id;selected=null;$('inspect').textContent='點擊居民查看狀態';syncCity();controls();$('saveName').value=record.name;$('saveStatus').textContent='讀取成功';note('讀取成功')}catch(e){$('saveStatus').textContent='讀取失敗：'+e.message;note('沒有可用存檔')}};$('reset').onclick=()=>{if(transitioning||jumping)return;if(confirm('建立新世界？目前未儲存的進度將消失。'))init()};async function jumpDays(days){if(jumping||transitioning||mode!=='god'||!Number.isInteger(days)||days<1||days>90)return false;clockScheduler.reset();motion.reset();const oldPaused=paused,start=time,initialPop=npcs.length,initialShops=Object.keys(shops).length,total=days*144;jumping=true;cancelJump=false;paused=true;const buttons=[...document.querySelectorAll('#mode,#pause,[data-speed],#expand,#tools button,#tools select,#jump,#jumpDays,#save,#load,#reset')];buttons.forEach(b=>b.disabled=true);$('cancelJump').hidden=false;$('jumpProgress').hidden=false;$('jumpProgress').max=total;$('jumpProgress').value=0;try{while(time-start<total&&!cancelJump){const sliceStart=performance.now();do{for(let minute=0;minute<10;minute++)advanceMinute()}while(time-start<total&&!cancelJump&&performance.now()-sliceStart<8);$('jumpProgress').value=time-start;$('jumpNotice').textContent='模擬中 '+Math.floor((time-start)/144)+' / '+days+' 天｜第 '+day()+' 天 '+stamp();await new Promise(resolve=>setTimeout(resolve,0))}note('跳越完成：'+((time-start)/144).toFixed(2)+' 天，人口 '+initialPop+' → '+npcs.length+'，設施 '+initialShops+' → '+Object.keys(shops).length);$('jumpNotice').textContent=(cancelJump?'已停止':'完成')+'｜第 '+day()+' 天 '+stamp()+'｜人口 '+initialPop+' → '+npcs.length+'｜新增設施 '+(Object.keys(shops).length-initialShops);return true}finally{clockScheduler.reset();motion.reset();jumping=false;paused=oldPaused;buttons.forEach(b=>b.disabled=false);$('cancelJump').hidden=true;$('jumpProgress').hidden=true}}
+$('load').onclick=async()=>{if(transitioning||jumping||saving)return;try{const record=await saveStore.load($('saveSlot').value);let d=record?.data;if(!d||d.world.length!==(d.W||40)*(d.H||24)||!GenesisCivilization.validState(d))throw Error();minutePart=Number.isInteger(d.minutePart)&&d.minutePart>=0&&d.minutePart<10?d.minutePart:0;terrainVersion=d.terrainVersion||1;policy={tax:'normal',services:'normal',...d.policy};budgetReport=d.budgetReport||{tax:0,spent:0};travelIntents=new WeakMap();clockScheduler.reset();motion.reset();indoorMotion.reset();W=d.W||40;H=d.H||24;seed=d.seed||1;nextShop=d.nextShop||1;cam=d.cam||{x:20,y:12,z:1};godCamera=null;moveSelection=null;invalidate();({world,npcs,player,food,wood,time,price,logs,weather,ore,shops,fiber,treasury,nextId}=d);clearRoom();if(mode==='player'){godCamera={...cam};cam={x:player.x+.5,y:player.y+.5,z:2}}if(!d.bridgeVersion)for(let i=0;i<world.length;i++){if(world[i].type==='road'){const generated=generateTile(i%W,Math.floor(i/W));if(generated.type==='bridge')Object.assign(world[i],{type:'bridge',bridgeAxis:generated.bridgeAxis})}}chunkWorld.rebuild(world,W,H);cities=d.cities||{capital:GenesisCivilization.city('capital','翠河城',24,12)};weatherOverride=d.weatherOverride&&Object.hasOwn(weatherNames,d.weatherOverride.type)&&Number.isSafeInteger(d.weatherOverride.until)?d.weatherOverride:null;updateWeather();activeCity='capital';selectedCity=cities[d.selectedCity]?d.selectedCity:'capital';nextCity=d.nextCity||1;caravans=d.caravans||[];lastFounded=d.lastFounded??time;for(const n of npcs)n.city=d.cities?(n.city||'capital'):'capital';for(const sh of Object.values(shops))sh.city=d.cities?(sh.city||'capital'):'capital';syncCity();npcIndex.clear();for(const n of npcs)npcIndex.set(n.id,n);census=d.census||{births:0,arrivals:0,departures:0,retired:0,treatments:0,lessons:0};lastExpansion=d.lastExpansion??-144;branchListSignature='';branchKey='';player.health??=100;for(const n of npcs){n.ageTick??=time;n.lifespan??=78+n.id%13;n.friend??=null;n.affinity??=0;n.lastLesson??=-144;n.lastCare??=-144;if(n.age>=65&&n.job!=='退休居民')retire(n)}for(const id of Object.keys(shops))shops[id].type=shops[id].type||id;selected=null;$('inspect').textContent='點擊居民查看狀態';syncCity();controls();$('saveName').value=record.name;$('saveStatus').textContent='讀取成功';note('讀取成功')}catch(e){$('saveStatus').textContent='讀取失敗：'+e.message;note('沒有可用存檔')}};$('reset').onclick=()=>{if(transitioning||jumping)return;if(confirm('建立新世界？目前未儲存的進度將消失。'))init()};async function jumpDays(days){if(jumping||transitioning||mode!=='god'||!Number.isInteger(days)||days<1||days>90)return false;clockScheduler.reset();motion.reset();const oldPaused=paused,start=time,initialPop=npcs.length,initialShops=Object.keys(shops).length,total=days*144;jumping=true;canvas.classList.add('jump-panning');cancelJump=false;paused=true;const buttons=[...document.querySelectorAll('#mode,#pause,[data-speed],#expand,#tools button,#tools select,#tools input,#jump,#jumpDays,#save,#load,#reset')];buttons.forEach(b=>b.disabled=true);$('cancelJump').hidden=false;$('jumpProgress').hidden=false;$('jumpProgress').max=total;$('jumpProgress').value=0;try{while(time-start<total&&!cancelJump){const sliceStart=performance.now();do{for(let minute=0;minute<10;minute++)advanceMinute()}while(time-start<total&&!cancelJump&&performance.now()-sliceStart<8);$('jumpProgress').value=time-start;$('jumpNotice').textContent='模擬中 '+Math.floor((time-start)/144)+' / '+days+' 天｜第 '+day()+' 天 '+stamp();await new Promise(resolve=>setTimeout(resolve,0))}note('跳越完成：'+((time-start)/144).toFixed(2)+' 天，人口 '+initialPop+' → '+npcs.length+'，設施 '+initialShops+' → '+Object.keys(shops).length);$('jumpNotice').textContent=(cancelJump?'已停止':'完成')+'｜第 '+day()+' 天 '+stamp()+'｜人口 '+initialPop+' → '+npcs.length+'｜新增設施 '+(Object.keys(shops).length-initialShops);return true}finally{clockScheduler.reset();motion.reset();jumping=false;jumpPan=null;canvas.classList.remove('jump-panning');paused=oldPaused;buttons.forEach(b=>b.disabled=false);$('cancelJump').hidden=true;$('jumpProgress').hidden=true}}
 $('jump').onclick=()=>{if(mode!=='god'){$('jumpNotice').textContent='請先返回上帝模式再跳越';return}let n=Number($('jumpDays').value);if(!Number.isInteger(n)||n<1||n>90){$('jumpNotice').textContent='請輸入 1–90 的整數天數';return}jumpDays(n).catch(e=>{$('jumpNotice').textContent='模擬中斷：'+e.message})};$('cancelJump').onclick=()=>{cancelJump=true};
 
 function startGame(){init();let lastUI=0,lastDraw=-Infinity,lastClock='';function loop(){const now=performance.now();if(now-lastAutoSave>=60000&&$('autoSave').checked&&!jumping&&!transitioning&&!document.hidden){lastAutoSave=now;saveCurrent(true)}if(clockScheduler.ready(now,speed,!paused&&!jumping&&!document.hidden))advanceMinute();let clockText='第 '+day()+' 天　'+stamp()+'　'+phase();if(clockText!==lastClock){$('clock').textContent=clockText;lastClock=clockText}if(now-lastDraw>=1000/30){draw();lastDraw=now}if(now-lastUI>200){refresh();lastUI=now}requestAnimationFrame(loop)}loop();}

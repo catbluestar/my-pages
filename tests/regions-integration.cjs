@@ -4,7 +4,7 @@ vm.runInContext(`init();food=1000;wood=1000;treasury=1000;for(const t of world){
 assert.equal(vm.runInContext('Object.keys(cities).length',sandbox),2);assert.equal(vm.runInContext("npcs.filter(n=>n.city==='city-1').length",sandbox),6);assert.equal(vm.runInContext('food+cities["city-1"].food',sandbox),1000);assert.equal(vm.runInContext('wood+cities["city-1"].wood',sandbox),904);assert.equal(vm.runInContext('treasury+cities["city-1"].treasury',sandbox),1000);
 vm.runInContext(`withCity('city-1',()=>{stock('food',-1);wage(npcs.find(n=>n.city==='city-1'),5)})`,sandbox);assert.equal(vm.runInContext('food',sandbox),880);assert.equal(vm.runInContext('cities["city-1"].food',sandbox),119);
 assert.equal(vm.runInContext(`orderTrade('city-1','food',10)`,sandbox),true);const length=vm.runInContext('caravans[0].path.length',sandbox);vm.runInContext(`for(let i=0;i<${length};i++)advanceCaravans()`,sandbox);assert.equal(vm.runInContext('caravans.length',sandbox),0);assert.equal(vm.runInContext('cities["city-1"].food',sandbox),129);
-vm.runInContext(`Object.assign(at(17,15),{type:'house',city:'capital',level:1});invalidate()`,sandbox);const capacity=vm.runInContext('homeCap(homeList()[0])',sandbox);vm.runInContext(`cities.capital.research.unlocked.push('agriculture','housing');at(19,7).type='farm';at(19,7).city='capital';at(19,7).growth=0;invalidate();step()`,sandbox);assert.equal(vm.runInContext('at(19,7).growth',sandbox),3.75);assert.equal(vm.runInContext('homeCap(homeList()[0])',sandbox),capacity+2);
+vm.runInContext(`Object.assign(at(17,15),{type:'house',city:'capital',level:1});invalidate()`,sandbox);const capacity=vm.runInContext('homeCap(homeList()[0])',sandbox);vm.runInContext(`cities.capital.research.unlocked.push('agriculture','housing');at(19,7).type='farm';at(19,7).city='capital';at(19,7).growth=0;weatherOverride={type:'clear',until:minutes()+60};invalidate();step()`,sandbox);assert.equal(vm.runInContext('at(19,7).growth',sandbox),3.75);assert.equal(vm.runInContext('homeCap(homeList()[0])',sandbox),capacity+2);
 els.saveSlot.value='slot1';await els.save.onclick();const saved=vm.runInContext('JSON.stringify(snapshot())',sandbox);vm.runInContext('init()',sandbox);await els.load.onclick();assert.equal(vm.runInContext('Object.keys(cities).length',sandbox),2);assert.equal(vm.runInContext('chunkWorld.get(19,7)===world[7*W+19]',sandbox),true);assert.equal(vm.runInContext('cities.capital.research.unlocked.includes("housing")',sandbox),true);
 // Legacy snapshots acquire a capital and partial chunks without regenerating cells.
 const legacy=JSON.parse(saved);delete legacy.cities;delete legacy.nextCity;legacy.npcs.forEach(n=>delete n.city);vm.runInContext(`localStorage.setItem('genesis-slot-slot1',${JSON.stringify(JSON.stringify({id:'slot1',name:'legacy',data:legacy}))})`,sandbox);await els.load.onclick();assert.equal(vm.runInContext('Object.keys(cities).length',sandbox),1);assert.equal(vm.runInContext('world.length===W*H',sandbox),true);
@@ -27,5 +27,28 @@ assert.equal(vm.runInContext('W+":"+H',sandbox),dimensions);
 
 vm.runInContext(`for(const t of world)t.type='grass';for(let y=0;y<H;y++)if(y!==12)at(18,y).type='rock';invalidate();const routeWalker={x:16,y:10};path(routeWalker,[{x:20,y:10}])`,sandbox);let moves=1;while(!vm.runInContext('routeWalker.x===20&&routeWalker.y===10',sandbox)&&moves<50){vm.runInContext('moveOnField(routeWalker,flows.get((10*W+20).toString()))',sandbox);assert.equal(vm.runInContext('walk(routeWalker.x,routeWalker.y)',sandbox),true);moves++}assert.equal(moves,8);vm.runInContext(`const secondWalker={x:44,y:20};path(secondWalker,[{x:20,y:10}])`,sandbox);assert.equal(vm.runInContext('flows.get((10*W+20).toString())[secondWalker.y*W+secondWalker.x]',sandbox),33);
 vm.runInContext(`time=24;ore=10;wood=100;shops={smith:{type:'smith',city:'capital',x:36,y:12,cash:100,stock:{hoe:0,axe:0},materials:{}}};logistics()`,sandbox);assert.equal(vm.runInContext('shops.smith.delivery.arrives-time',sandbox),3);vm.runInContext(`cities.capital.research.unlocked.push('roads');ore=10;wood=100;shops.smith.delivery=null;shops.smith.cash=100;logistics()`,sandbox);assert.equal(vm.runInContext('shops.smith.delivery.arrives-time',sandbox),2);
+vm.runInContext(`init();paused=true;`,sandbox);
+assert(vm.runInContext("homeList().every(({x,y})=>at(x,y).plannedSize===2&&isRoad(at(x,y+1).type)&&buildingCells(x,y,2).filter(p=>p.x!==x||p.y!==y).every(p=>housingReservation(p.x,p.y)))",sandbox));
+vm.runInContext(`editMapTile(18,14,'farm');for(const n of npcs)n.home={x:17,y:15};wood=100;improveHousing();`,sandbox);
+assert.equal(vm.runInContext("at(17,15).level===2&&at(18,14).type==='building-part'",sandbox),true);
+vm.runInContext(`at(33,16).type='grass';at(34,16).type='grass';at(33,15).type='grass';at(34,15).type='grass';invalidate();`,sandbox);
+assert.equal(vm.runInContext("relocateBuilding({x:17,y:15},33,16)",sandbox),true);
+assert(vm.runInContext("npcs.every(n=>n.home.x===33&&n.home.y===16)&&at(34,15).anchorX===33&&at(18,14).type==='grass'",sandbox));
+vm.runInContext(`at(35,9).type='grass';at(19,7).growth=74;invalidate();`,sandbox);
+assert(vm.runInContext("relocateBuilding({x:19,y:7},35,9)&&at(35,9).growth===74&&at(19,7).type==='grass'",sandbox));
+vm.runInContext(`at(36,9).type='grass';at(47,9).type='bakery';shops.bakery={x:47,y:9,type:'bakery',city:'capital',owner:npcs[0].id,cash:38,stock:{bread:9}};invalidate();`,sandbox);
+assert(vm.runInContext("relocateBuilding({x:47,y:9},36,9)&&shops.bakery.x===36&&shops.bakery.cash===38&&shops.bakery.stock.bread===9&&shops.bakery.owner===npcs[0].id",sandbox));
+vm.runInContext(`init();delete at(17,15).plannedSize;Object.assign(at(18,14),{type:'farm',growth:53});for(const n of npcs)n.home={x:17,y:15};wood=100;invalidate();improveHousing();`,sandbox);
+assert(vm.runInContext("at(17,15).level===2&&world.some(t=>t.type==='farm'&&t.growth===53)",sandbox));
+assert(vm.runInContext(`[0,30,60,90].every((date,i)=>climateAt(date*1440,1).season===i)&&
+ Array.from({length:30},(_,i)=>i+30).some(date=>climateAt(date*1440+14*60,1).type==='storm'&&climateAt(date*1440+13*60,1).type!=='storm')`,sandbox));
+vm.runInContext(`init();weatherOverride={type:'drought',until:minutes()+6000};updateWeather();for(let i=0;i<576;i++)updateWaterSupplies();`,sandbox);
+assert.equal(vm.runInContext('cities.capital.waterSupply',sandbox),0);
+vm.runInContext(`for(let i=1;i<=8;i++){time=i*36;updateCityEconomy()}`,sandbox);
+assert(vm.runInContext('npcs.some(n=>n.sickUntil>time)',sandbox));
+vm.runInContext(`init();time=1;food=30;weatherOverride={type:'clear',until:minutes()+60};updateWeather();updateCityEconomy();const warmPrice=price;weatherOverride.type='snow';updateWeather();updateCityEconomy();`,sandbox);
+assert(vm.runInContext('price>warmPrice',sandbox));
+vm.runInContext(`weatherOverride.until=minutes()+1;advanceMinute();`,sandbox);
+assert(vm.runInContext("weatherOverride===null&&weather===climateAt(minutes(),seed).type",sandbox));
 console.log('city founding, size limits, footprints, bridge, street props, civic hall and saves: passed');
 })().catch(e=>{console.error(e);process.exitCode=1});}

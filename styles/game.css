@@ -170,3 +170,10 @@ dialog::backdrop { background: #17120ec4 }
   #tools label { margin-left: 0 }
 }
 @media (prefers-reduced-motion: reduce) { .sceneFade { transition: none } }
+
+#map.jump-panning { cursor: grab; touch-action: none }
+#map.jump-panning:active { cursor: grabbing }
+
+.weather-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem }
+.weather-controls input { width: 5.5rem }
+#weatherStatus { margin: .35rem 12px; color: #e2c8a4; font-size: .82rem }

@@ -20,17 +20,20 @@ function foundCity(source=selectedCity,automatic=false){if(!automatic&&(mode!=='
  for (let y=5;y<H-5&&!center;y++) for (let x=20;x<W-5;x++) {
    if (!isRoad(at(x,y).type) || Object.values(cities).some(c => Math.abs(c.x-x)+Math.abs(c.y-y)<32)) continue;
    const homes = [], farms = [], reserved = new Set();
-   for (let b=y-4;b<=y+4&&homes.length<3;b++) for (let a=x-4;a<=x+4&&homes.length<3;a++) {
-     if (reserved.has(b*W+a) || !canPlaceBuilding(a,b,1,'house',null,occupied) ||
-         !GenesisCity.accepts(at(a,b),'farm')) continue;
+   for (let b=y-4;b<=y+4&&homes.length<3;b++) for (let a=Math.max(1,x-8);a<=Math.min(W-3,x+8)&&homes.length<3;a++) {
+     if (!isRoad(at(a,b+1).type)||!residentialLot(a,b,2,null,occupied,true)||
+         homes.some(home=>Math.abs(home.x-a)<3&&Math.abs(home.y-b)<3))continue;
+     const lot=buildingCells(a,b,2);
+     if(lot.some(p=>!GenesisCity.accepts(at(p.x,p.y),'farm')))continue;
      homes.push({x:a,y:b});
-     reserved.add(b*W+a);
+     for(const p of lot)reserved.add(p.y*W+p.x);
    }
    if (homes.length<3) continue;
-   for (let b=y-4;b<=y+4&&farms.length<3;b++) for (let a=x-4;a<=x+4&&farms.length<3;a++) {
-     const key = b*W+a, tile = at(a,b);
-     if (!occupied.has(key) && !reserved.has(key) && tile.type==='grass' && !tile.streetLamp &&
-         (!tile.zone || tile.zone==='auto')) farms.push({x:a,y:b});
+   for (let b=y+2;b<=y+4&&farms.length<3;b++) for (let a=x-4;a<=x+4&&farms.length<3;a++) {
+     const key=b*W+a,tile=at(a,b);
+     if(!occupied.has(key)&&!reserved.has(key)&&tile.type==='grass'&&!tile.streetLamp&&
+        !nextToHousing(a,b)&&!moves.some(([dx,dy])=>reserved.has((b+dy)*W+a+dx))&&
+        GenesisCity.accepts(tile,'farm'))farms.push({x:a,y:b});
    }
    if (farms.length<3 || !routeBetween(origin,{x,y})) continue;
    center = {x,y};
@@ -39,7 +42,14 @@ function foundCity(source=selectedCity,automatic=false){if(!automatic&&(mode!=='
  }
  if(!center){$('civilizationMessage').textContent='尚無足夠連通的建城空間，請開拓區域。';return false}
  const id='city-'+nextCity++,c=GenesisCivilization.city(id,'新城 '+(nextCity-1),center.x,center.y);origin.food-=120;origin.wood-=126;origin.treasury-=200;c.food=120;c.wood=30;c.treasury=200;cities[id]=c;territoryOwner=null;
- sites.slice(0,3).forEach(p=>placeBuilding(p.x,p.y,id,'house',1));
+ sites.slice(0,3).forEach(({x,y})=>{
+   for(const p of buildingCells(x,y,2)){
+     const tile=at(p.x,p.y);
+     if(tile.type==='tree')tile.type='grass';
+   }
+   placeBuilding(x,y,id,'house',1);
+   at(x,y).plannedSize=2;
+ });
  sites.slice(3).forEach(p=>Object.assign(at(p.x,p.y),{type:'farm',city:id,level:1,growth:0}));
  const chosen=[];for(const job of jobs){const n=adults.find(n=>n.baseJob===job&&!chosen.includes(n));if(n)chosen.push(n)}for(const n of adults)if(chosen.length<6&&!chosen.includes(n))chosen.push(n);
  chosen.forEach((n,i)=>{travelIntents.delete(n);n.city=id;n.x=center.x;n.y=center.y;n.home={...sites[i%3]};n.action='探索'});loadCity(cities[activeCity]);lastFounded=time;invalidate();note(origin.name+' 的居民建立了 '+c.name);$('civilizationMessage').textContent=c.name+' 已建立，6 名居民攜帶資源移居。';return true}
@@ -47,4 +57,7 @@ function festival(id=selectedCity){syncCity();const c=cities[id];if(!c||c.treasu
 let cityMenuSignature='',researchMenuSignature='';
 function renderCivilization(){syncCity();if(!cities[selectedCity])selectedCity='capital';const ids=Object.keys(cities),signature=ids.join('|');if(signature!==cityMenuSignature){cityMenuSignature=signature;$('citySelect').replaceChildren();for(const c of Object.values(cities)){const op=document.createElement('option');op.value=c.id;op.textContent=c.name;$('citySelect').append(op)}}$('citySelect').value=selectedCity;const c=cities[selectedCity],r=c.research,tech=GenesisCivilization.technologies[r.target];const researchSig=selectedCity+'|'+r.unlocked.join(',');if(researchMenuSignature!==researchSig){researchMenuSignature=researchSig;$('researchSelect').replaceChildren();for(const [key,d] of Object.entries(GenesisCivilization.technologies)){const op=document.createElement('option');op.value=key;op.textContent=d.name+' · '+d.description;op.disabled=r.unlocked.includes(key)||!d.requires.every(k=>r.unlocked.includes(k));$('researchSelect').append(op)}}$('researchSelect').value=r.target;
  $('researchReport').textContent=c.name+'\n'+(tech?tech.name+' '+Math.floor(r.points)+' / '+tech.cost:'全部完成')+'\n已研發：'+(r.unlocked.map(k=>GenesisCivilization.technologies[k]?.name||k).join('、')||'無');
- const pop=npcs.filter(n=>(n.city||'capital')===c.id).length;$('civilizationReport').textContent='人口 '+pop+'｜公庫 '+Math.floor(c.treasury)+' G\n糧食 '+Math.floor(c.food)+'｜木材 '+Math.floor(c.wood)+'｜礦石 '+Math.floor(c.ore)+'｜纖維 '+Math.floor(c.fiber)+'\n文化 '+Math.floor(c.culture)+'｜節慶 '+c.festivals+' 次\n商隊 '+caravans.length+'（受阻 '+caravans.filter(s=>s.blocked).length+'）\n疆域 '+W+' × '+H+' 地塊';for(const id of ['foundCity','festival','tradeOrder','researchSelect'])$(id).disabled=mode!=='god'||jumping;}
+ const residents=npcs.filter(n=>(n.city||'capital')===c.id);
+ const sick=residents.filter(n=>n.sickUntil>time).length;
+ const hall=world.some(tile=>tile.type==='hall'&&tile.city===c.id);
+ $('civilizationReport').textContent='人口 '+residents.length+'｜公庫 '+Math.floor(c.treasury)+' G\n糧食 '+Math.floor(c.food)+'｜木材 '+Math.floor(c.wood)+'｜礦石 '+Math.floor(c.ore)+'｜纖維 '+Math.floor(c.fiber)+'\n文化 '+Math.floor(c.culture)+'｜節慶 '+c.festivals+' 次\n水源 '+Math.round(c.waterSupply??100)+'%｜生病 '+sick+' 人\n議事廳 '+(hall?'已建成':'人口達 50 可興建')+'\n商隊 '+caravans.length+'（受阻 '+caravans.filter(s=>s.blocked).length+'）\n疆域 '+W+' × '+H+' 地塊';for(const id of ['foundCity','festival','tradeOrder','researchSelect'])$(id).disabled=mode!=='god'||jumping;}
