@@ -8,8 +8,24 @@ vm.runInContext(`Object.assign(at(17,15),{type:'house',city:'capital',level:1});
 els.saveSlot.value='slot1';await els.save.onclick();const saved=vm.runInContext('JSON.stringify(snapshot())',sandbox);vm.runInContext('init()',sandbox);await els.load.onclick();assert.equal(vm.runInContext('Object.keys(cities).length',sandbox),2);assert.equal(vm.runInContext('chunkWorld.get(19,7)===world[7*W+19]',sandbox),true);assert.equal(vm.runInContext('cities.capital.research.unlocked.includes("housing")',sandbox),true);
 // Legacy snapshots acquire a capital and partial chunks without regenerating cells.
 const legacy=JSON.parse(saved);delete legacy.cities;delete legacy.nextCity;legacy.npcs.forEach(n=>delete n.city);vm.runInContext(`localStorage.setItem('genesis-slot-slot1',${JSON.stringify(JSON.stringify({id:'slot1',name:'legacy',data:legacy}))})`,sandbox);await els.load.onclick();assert.equal(vm.runInContext('Object.keys(cities).length',sandbox),1);assert.equal(vm.runInContext('world.length===W*H',sandbox),true);
-vm.runInContext(`if(H<64)expandWorld();cities.east=GenesisCivilization.city('east','East',56,12);cities.south=GenesisCivilization.city('south','South',24,44);territoryOwner=null`,sandbox);const w=vm.runInContext('W',sandbox),h=vm.runInContext('H',sandbox);assert.equal(vm.runInContext(`withCity('capital',()=>expandForCity())`,sandbox),false);assert.equal(vm.runInContext('W',sandbox),w);assert.equal(vm.runInContext('H',sandbox),h);assert.equal(vm.runInContext(`withCity('east',()=>expandForCity())`,sandbox),true);
+vm.runInContext(`for(const t of world){t.type='grass';t.zone='auto'}invalidate();food=1000;wood=1000;treasury=1000;time=120*144;`,sandbox);
+const dimensions=vm.runInContext('W+":"+H',sandbox);
+assert.equal(vm.runInContext("foundCity('capital',true)",sandbox),false);
+assert.equal(vm.runInContext('W+":"+H',sandbox),dimensions);
+vm.runInContext(`for(const t of world)t.type='water';invalidate();develop();`,sandbox);
+assert.equal(vm.runInContext('W+":"+H',sandbox),dimensions);
+vm.runInContext(`for(const t of world)t.type='grass';invalidate();`,sandbox);
+
+vm.runInContext(`editMapTile(21,16,'house3');editMapTile(22,15,'road');editMapTile(12,12,'water');editMapTile(12,12,'road');editMapTile(12,12,'lamp');editMapTile(13,12,'wall');editMapTile(14,12,'fence');`,sandbox);
+assert.equal(vm.runInContext('at(21,16).level',sandbox),3);
+assert.equal(vm.runInContext("buildingCells(21,16,3).filter(p=>at(p.x,p.y).type==='building-part').length",sandbox),8);
+assert.equal(vm.runInContext("at(12,12).type==='bridge'&&at(12,12).streetLamp&&walk(12,12)",sandbox),true);
+assert.equal(vm.runInContext('walk(13,12)||walk(14,12)',sandbox),false);
+vm.runInContext(`editMapTile(21,16,'grass');for(let x=16;x<32;x++)at(x,12).type='road';invalidate();for(let i=0;i<40;i++)spawn(16,12);buildTownHall();buildTownHall();`,sandbox);
+assert.equal(vm.runInContext("at(22,15).type==='grass'&&targets('hall').length===1",sandbox),true);
+assert.equal(vm.runInContext('W+":"+H',sandbox),dimensions);
+
 vm.runInContext(`for(const t of world)t.type='grass';for(let y=0;y<H;y++)if(y!==12)at(18,y).type='rock';invalidate();const routeWalker={x:16,y:10};path(routeWalker,[{x:20,y:10}])`,sandbox);let moves=1;while(!vm.runInContext('routeWalker.x===20&&routeWalker.y===10',sandbox)&&moves<50){vm.runInContext('moveOnField(routeWalker,flows.get((10*W+20).toString()))',sandbox);assert.equal(vm.runInContext('walk(routeWalker.x,routeWalker.y)',sandbox),true);moves++}assert.equal(moves,8);vm.runInContext(`const secondWalker={x:44,y:20};path(secondWalker,[{x:20,y:10}])`,sandbox);assert.equal(vm.runInContext('flows.get((10*W+20).toString())[secondWalker.y*W+secondWalker.x]',sandbox),33);
 vm.runInContext(`time=24;ore=10;wood=100;shops={smith:{type:'smith',city:'capital',x:36,y:12,cash:100,stock:{hoe:0,axe:0},materials:{}}};logistics()`,sandbox);assert.equal(vm.runInContext('shops.smith.delivery.arrives-time',sandbox),3);vm.runInContext(`cities.capital.research.unlocked.push('roads');ore=10;wood=100;shops.smith.delivery=null;shops.smith.cash=100;logistics()`,sandbox);assert.equal(vm.runInContext('shops.smith.delivery.arrives-time',sandbox),2);
-console.log('city founding/account isolation, real routes, tech effects, multi-city and legacy saves: passed');
+console.log('city founding, size limits, footprints, bridge, street props, civic hall and saves: passed');
 })().catch(e=>{console.error(e);process.exitCode=1});}

@@ -20,8 +20,26 @@ function ownerPresent(id){let sh=shops[id],n=sh&&npcIndex.get(sh.owner);return !
 function indoorNPC(n){let sh=n.shop&&shops[n.shop];return !!(sh&&sh.owner===n.id&&adjacent(n,sh)&&n.action.startsWith('經營')&&shopOpen(n.shop))}
 function clearRoom(){transitionToken++;transitioning=false;room=null;roomMessage='';openShop=null;shopSignature='';if($('shop').open)$('shop').close();$('sceneFade').classList.remove('visible')}
 async function sceneTransition(label,change){if(transitioning)return false;let token=++transitionToken;transitioning=true;$('sceneFade').textContent=label;$('sceneFade').classList.add('visible');await new Promise(r=>setTimeout(r,280));if(token!==transitionToken)return false;change();draw();controls();$('sceneFade').classList.remove('visible');await new Promise(r=>setTimeout(r,280));if(token!==transitionToken)return false;transitioning=false;canvas.focus();return true}
+function restoreGodView() {
+  mode='god';
+  if(godCamera)cam=godCamera;
+  godCamera=null;
+}
+
+function toggleWorldMode() {
+  if(jumping||transitioning)return;
+  if(room)return leaveShop(true);
+  if(mode==='player')return sceneTransition('返回上帝視角',restoreGodView);
+  return sceneTransition('降臨 · '+cities[cityAt(player.x,player.y)].name,()=>{
+    godCamera={...cam};
+    mode='player';
+    motion.reset();
+    cam={x:player.x+.5,y:player.y+.5,z:2};
+  });
+}
+
 async function enterShop(id){let sh=shops[id];if(mode!=='player'||room||!sh||!adjacent(player,sh)||jumping||transitioning)return false;if(!shopOpen(id)){note(def(id).name+' 已休息');return false}return sceneTransition('進入 · '+def(id).name,()=>{room={id,x:9,y:10};roomMessage='';note('降臨者進入'+def(id).name)})}
-async function leaveShop(toGod=false){if(!room||transitioning)return false;let id=room.id;if(!toGod&&!atDoor()){roomMessage='請走到下方出口再按 E。';return false}return sceneTransition('返回 · '+(cities[shops[id]?.city||'capital']?.name||'翠河城'),()=>{room=null;roomMessage='';if(toGod)mode='god';note('離開'+def(id).name)})}
+async function leaveShop(toGod=false){if(!room||transitioning)return false;let id=room.id;if(!toGod&&!atDoor()){roomMessage='請走到下方出口再按 E。';return false}return sceneTransition('返回 · '+(cities[shops[id]?.city||'capital']?.name||'翠河城'),()=>{room=null;roomMessage='';if(toGod)restoreGodView();note('離開'+def(id).name)})}
 function actInterior(a){let dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};if(dirs[a]){let [dx,dy]=dirs[a],x=room.x+dx,y=room.y+dy;if(roomWalk(x,y)){room.x=x;room.y=y;roomMessage=''}return}if(a==='leave'||a==='interact'&&atDoor()){leaveShop();return}if(a==='interact'){if(!atCounter()){roomMessage='請走到櫃台正前方與店主互動。';return}if(!shopOpen(room.id)){roomMessage='商鋪已打烊，可從出口離開。';return}if(!ownerPresent(room.id)){roomMessage='店主暫時不在櫃台，請稍候。';return}showShop(room.id)}if(a==='eat'&&player.bread>0){player.bread--;player.hunger=Math.max(0,player.hunger-45)}if(a==='meal'&&player.food>0){player.food--;player.hunger=Math.max(0,player.hunger-30)}}
 function textAt(t,x,y,size=16,color='#f6dfaf'){ctx.fillStyle=color;ctx.font='bold '+size+'px sans-serif';ctx.textAlign='center';ctx.fillText(t,x,y);ctx.textAlign='start'}
 function piece(x,y,w,h,c){rect(x,y,w,h,c)}
@@ -47,6 +65,6 @@ for (const { key, x, y, w, h } of furniture) {
 if(ownerPresent(id)){let owner=npcIndex.get(sh.owner);roomPerson(9,3,def(id).color);textAt(owner.name,9.5*I,3*I-5,15)}else textAt(shopOpen(id)?'店主暫離':'休息中',480,163,16);
 roomPerson(room.x,room.y,'#487da6',true,room);if(atCounter())textAt('E 交易',480,5*I+I+15,16);textAt('出口',480,548,14);textAt(def(id).name+(id.includes('-')?' · 分店 '+id.split('-').pop():''),480,55,24);
 }
-function drawMini(){let c=$('mini'),g=c.getContext('2d'),sx=c.width/W,sy=c.height/H;g.fillStyle='#26382c';g.fillRect(0,0,c.width,c.height);let palette={grass:'#779d62',water:'#619ab2',sand:'#c8bb83',tree:'#3f6848',road:'#c6ae80',rock:'#8b9695',farm:'#b3a062',house:'#ad6853'};for(let i=0;i<world.length;i++){let t=world[i];g.fillStyle=palette[t.type]||'#e1b86e';g.fillRect(i%W*sx,Math.floor(i/W)*sy,Math.ceil(sx),Math.ceil(sy))}let v=getView();g.strokeStyle='#fff0c0';g.strokeRect(v.x*sx,v.y*sy,Math.min(W,40/cam.z)*sx,Math.min(H,24/cam.z)*sy);for(const c of Object.values(cities)){g.fillStyle=c.id===selectedCity?'#fff0b0':'#dd9b64';g.fillRect(c.x*sx-2,c.y*sy-2,5,5)}if(mode==='player'){g.fillStyle='#fff';g.fillRect(player.x*sx,player.y*sy,3,3)}}
-$('mini').onclick=e=>{if(mode!=='god'||jumping||transitioning)return;let b=$('mini').getBoundingClientRect();cam.x=clamp((e.clientX-b.left)/b.width*W,0,W);cam.y=clamp((e.clientY-b.top)/b.height*H,0,H)};
+function drawMini(){let c=$('mini'),g=c.getContext('2d'),sx=c.width/W,sy=c.height/H;g.fillStyle='#26382c';g.fillRect(0,0,c.width,c.height);let palette={grass:'#779d62',water:'#619ab2',sand:'#c8bb83',tree:'#3f6848',road:'#c6ae80',bridge:'#bb8457',fence:'#826143',wall:'#aaa190',hall:'#687da0','building-part':'#a19e7c',rock:'#8b9695',farm:'#b3a062',house:'#ad6853'};for(let i=0;i<world.length;i++){let t=world[i];g.fillStyle=palette[t.type]||'#e1b86e';g.fillRect(i%W*sx,Math.floor(i/W)*sy,Math.ceil(sx),Math.ceil(sy))}let v=getView();g.strokeStyle='#fff0c0';g.strokeRect(v.x*sx,v.y*sy,Math.min(W,40/cam.z)*sx,Math.min(H,24/cam.z)*sy);for(const c of Object.values(cities)){g.fillStyle=c.id===selectedCity?'#fff0b0':'#dd9b64';g.fillRect(c.x*sx-2,c.y*sy-2,5,5)}if(mode==='player'){g.fillStyle='#fff';g.fillRect(player.x*sx,player.y*sy,3,3)}}
+$('mini').onclick=e=>{if(mode!=='god'||transitioning)return;let b=$('mini').getBoundingClientRect();cam.x=clamp((e.clientX-b.left)/b.width*W,0,W);cam.y=clamp((e.clientY-b.top)/b.height*H,0,H)};
 

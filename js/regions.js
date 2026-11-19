@@ -15,12 +15,32 @@ function orderTrade(destination,key,quantity=10){syncCity();const to=cities[dest
 function advanceCaravans(){if(!caravans.length)return;syncCity();for(const s of caravans)if(s.blocked){const c=s.path[s.index],path=routeBetween(c,cities[s.to]);if(path){s.path=path;s.index=0;s.blocked=false}}caravans=GenesisCivilization.advance(caravans,cities,walk);loadCity(cities[activeCity])}
 function autoTrade(){syncCity();for(const c of Object.values(cities)){const pop=npcs.filter(n=>(n.city||'capital')===c.id).length;for(const key of ['food','wood']){const need=key==='food'?pop*4:20;if(c[key]<need&&!caravans.some(s=>s.to===c.id&&s.key===key))orderTrade(c.id,key,10)}}}
 function foundCity(source=selectedCity,automatic=false){if(!automatic&&(mode!=='god'||jumping))return false;syncCity();const origin=cities[source],adults=npcs.filter(n=>(n.city||'capital')===source&&n.age>=18&&n.age<65&&!n.shop);if(!origin||origin.food<120||origin.wood<126||origin.treasury<200||adults.length<8){$('civilizationMessage').textContent='建城需要原城市糧食 120、木材 126、公庫 200 G 與至少 8 名成年非店主居民（移居 6 人）。';return false}
- let center=null,sites=[];for(let attempt=0;attempt<2&&!center;attempt++){
- for(let y=5;y<H-5&&!center;y++)for(let x=20;x<W-5;x++){if(at(x,y).type!=='road'||Object.values(cities).some(c=>Math.abs(c.x-x)+Math.abs(c.y-y)<32)||!routeBetween(origin,{x,y}))continue;const available=[];for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){let a=x+dx,b=y+dy;if((a+b)%2===0&&inside(a,b)&&at(a,b).type==='grass'&&(!at(a,b).zone||at(a,b).zone==='auto')&&!npcs.some(n=>n.x===a&&n.y===b))available.push({x:a,y:b})}if(available.length>=6){center={x,y};sites=available.slice(0,6);break}}
- if(!center&&attempt===0)expandWorld();}
+ const occupied = occupiedCells();
+ let center = null, sites = [];
+ for (let y=5;y<H-5&&!center;y++) for (let x=20;x<W-5;x++) {
+   if (!isRoad(at(x,y).type) || Object.values(cities).some(c => Math.abs(c.x-x)+Math.abs(c.y-y)<32)) continue;
+   const homes = [], farms = [], reserved = new Set();
+   for (let b=y-4;b<=y+4&&homes.length<3;b++) for (let a=x-4;a<=x+4&&homes.length<3;a++) {
+     if (reserved.has(b*W+a) || !canPlaceBuilding(a,b,1,'house',null,occupied) ||
+         !GenesisCity.accepts(at(a,b),'farm')) continue;
+     homes.push({x:a,y:b});
+     reserved.add(b*W+a);
+   }
+   if (homes.length<3) continue;
+   for (let b=y-4;b<=y+4&&farms.length<3;b++) for (let a=x-4;a<=x+4&&farms.length<3;a++) {
+     const key = b*W+a, tile = at(a,b);
+     if (!occupied.has(key) && !reserved.has(key) && tile.type==='grass' && !tile.streetLamp &&
+         (!tile.zone || tile.zone==='auto')) farms.push({x:a,y:b});
+   }
+   if (farms.length<3 || !routeBetween(origin,{x,y})) continue;
+   center = {x,y};
+   sites = [...homes,...farms];
+   break;
+ }
  if(!center){$('civilizationMessage').textContent='尚無足夠連通的建城空間，請開拓區域。';return false}
  const id='city-'+nextCity++,c=GenesisCivilization.city(id,'新城 '+(nextCity-1),center.x,center.y);origin.food-=120;origin.wood-=126;origin.treasury-=200;c.food=120;c.wood=30;c.treasury=200;cities[id]=c;territoryOwner=null;
- sites.forEach((p,i)=>Object.assign(at(p.x,p.y),{type:i<3?'house':'farm',city:id,level:1,growth:0}));
+ sites.slice(0,3).forEach(p=>placeBuilding(p.x,p.y,id,'house',1));
+ sites.slice(3).forEach(p=>Object.assign(at(p.x,p.y),{type:'farm',city:id,level:1,growth:0}));
  const chosen=[];for(const job of jobs){const n=adults.find(n=>n.baseJob===job&&!chosen.includes(n));if(n)chosen.push(n)}for(const n of adults)if(chosen.length<6&&!chosen.includes(n))chosen.push(n);
  chosen.forEach((n,i)=>{travelIntents.delete(n);n.city=id;n.x=center.x;n.y=center.y;n.home={...sites[i%3]};n.action='探索'});loadCity(cities[activeCity]);lastFounded=time;invalidate();note(origin.name+' 的居民建立了 '+c.name);$('civilizationMessage').textContent=c.name+' 已建立，6 名居民攜帶資源移居。';return true}
 function festival(id=selectedCity){syncCity();const c=cities[id];if(!c||c.treasury<20)return false;c.treasury-=20;c.culture+=10;c.festivals++;for(const n of npcs)if((n.city||'capital')===id){n.affinity=Math.min(100,(n.affinity||0)+5);n.energy=Math.min(100,n.energy+10)}loadCity(cities[activeCity]);note(c.name+' 舉辦文化節慶');return true}
@@ -28,6 +48,3 @@ let cityMenuSignature='',researchMenuSignature='';
 function renderCivilization(){syncCity();if(!cities[selectedCity])selectedCity='capital';const ids=Object.keys(cities),signature=ids.join('|');if(signature!==cityMenuSignature){cityMenuSignature=signature;$('citySelect').replaceChildren();for(const c of Object.values(cities)){const op=document.createElement('option');op.value=c.id;op.textContent=c.name;$('citySelect').append(op)}}$('citySelect').value=selectedCity;const c=cities[selectedCity],r=c.research,tech=GenesisCivilization.technologies[r.target];const researchSig=selectedCity+'|'+r.unlocked.join(',');if(researchMenuSignature!==researchSig){researchMenuSignature=researchSig;$('researchSelect').replaceChildren();for(const [key,d] of Object.entries(GenesisCivilization.technologies)){const op=document.createElement('option');op.value=key;op.textContent=d.name+' · '+d.description;op.disabled=r.unlocked.includes(key)||!d.requires.every(k=>r.unlocked.includes(k));$('researchSelect').append(op)}}$('researchSelect').value=r.target;
  $('researchReport').textContent=c.name+'\n'+(tech?tech.name+' '+Math.floor(r.points)+' / '+tech.cost:'全部完成')+'\n已研發：'+(r.unlocked.map(k=>GenesisCivilization.technologies[k]?.name||k).join('、')||'無');
  const pop=npcs.filter(n=>(n.city||'capital')===c.id).length;$('civilizationReport').textContent='人口 '+pop+'｜公庫 '+Math.floor(c.treasury)+' G\n糧食 '+Math.floor(c.food)+'｜木材 '+Math.floor(c.wood)+'｜礦石 '+Math.floor(c.ore)+'｜纖維 '+Math.floor(c.fiber)+'\n文化 '+Math.floor(c.culture)+'｜節慶 '+c.festivals+' 次\n商隊 '+caravans.length+'（受阻 '+caravans.filter(s=>s.blocked).length+'）\n疆域 '+W+' × '+H+' 地塊';for(const id of ['foundCity','festival','tradeOrder','researchSelect'])$(id).disabled=mode!=='god'||jumping;}
-// A landlocked town cannot gain usable land by enlarging distant map edges.
-// Only frontier towns request automatic expansion; manual exploration remains available.
-function expandForCity(){for(let y=0;y<H;y++)if(cityAt(W-1,y)===activeCity)return expandWorld();for(let x=0;x<W;x++)if(cityAt(x,H-1)===activeCity)return expandWorld();return false}

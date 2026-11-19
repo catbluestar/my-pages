@@ -90,3 +90,8 @@ ChatGPT 產出素材後由使用者或可用工具交給 Codex 工作區；未�
 > Original standalone GENESIS sprite for a first-tier medieval pastoral villager residence. Transparent square PNG. One small simple thatch-roof timber cottage with an oak door and one window, top-down three-quarter front view with roof visible, pixel art with crisp stepped edges, warm ochre and walnut with soft parchment walls, readable at 24x24 screen pixels; designed for 96x96 source pixels. Visually centered with the bottom middle of the cottage foundation at the bottom center of the canvas. Only the cottage, no terrain, foliage, background, lettering, characters, exterior props or glow.
 
 </details>
+
+## 城鎮街景與大型建築
+- 住宅依等級佔 1×1、2×2、3×3 格，繪圖以整個正方形最下方為基準。正式素材可沿用每級 96×96 PNG，按佔地調整顯示比例。
+- 城邦議事廳預設 2×2 格，待製作 128×128 透明 PNG，底部中央錨點，旗幟與石階需在地圖縮尺辨識。
+- 圍欄與城市圍牆需直線、轉角、端點及交叉圖塊。橋梁需橫直兩方向與橋頭；路燈需日間透明圖及夜間透光層。地塊單格素材採 32×32。暫用 Canvas 繪圖。

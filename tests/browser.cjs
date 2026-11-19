@@ -23,15 +23,31 @@ const {pathToFileURL}=require('node:url');const path=require('node:path');
  await tab('policy');await page.selectOption('#zonePaint','green');await page.locator('#map').click({position:{x:300,y:200}});assert(await page.evaluate(()=>world.some(t=>t.zone==='green')));
  await page.selectOption('#zonePaint','');await page.selectOption('#taxPolicy','high');await page.selectOption('#servicePolicy','low');
  const seed=await page.evaluate(()=>seed);await openSaves();await page.click('#save');await page.waitForFunction(()=>document.querySelector('#saveStatus').textContent.includes('儲存成功'));await page.evaluate(()=>init());await page.click('#load');await page.waitForFunction(()=>document.querySelector('#saveStatus').textContent==='讀取成功');assert.equal(await page.evaluate(()=>seed),seed);assert.equal(await page.evaluate(()=>policy.tax),'high');assert.equal(await page.evaluate(()=>policy.services),'low');assert(await page.evaluate(()=>world.some(t=>t.zone==='green')));
- await closeSaves();await page.click('#mode');await page.keyboard.press('ArrowRight');await page.click('#mode');
+ await closeSaves();
+ const previousCamera = await page.evaluate(() => ({...cam}));
+ await page.click('#mode');
+ await page.waitForFunction(() => mode==='player' && !transitioning);
+ assert.equal(await page.evaluate(() => cam.z), 2);
+ await page.keyboard.press('ArrowRight');
+ await page.click('#mode');
+ await page.waitForFunction(() => mode==='god' && !transitioning);
+ assert.deepEqual(await page.evaluate(() => cam),previousCamera);
  await page.evaluate(()=>{paused=true});const start=await page.evaluate(()=>minutes());await page.click('#jumpSettings summary');await page.fill('#jumpDays','1');await page.click('#jump');await page.waitForFunction(()=>!jumping&&document.querySelector('#jumpNotice').textContent.startsWith('完成'));assert.equal(await page.evaluate(()=>minutes()),start+1440);
+ await page.fill('#jumpDays','90');
+ await page.click('#jump');
+ await page.waitForFunction(() => jumping);
+ const miniBounds = await page.locator('#mini').boundingBox();
+ await page.locator('#mini').click({position:{x:miniBounds.width*.8,y:miniBounds.height*.8}});
+ assert(await page.evaluate(() => jumping && cam.x>W*.75 && cam.y>H*.75));
+ await page.click('#cancelJump');
+ await page.waitForFunction(() => !jumping);
  // Interior transition and counter transaction on a controlled fixture.
- await page.evaluate(async()=>{const id=ofType('bakery')[0],sh=shops[id],owner=npcs[0];sh.owner=owner.id;sh.stock.bread=5;owner.shop=id;owner.action='經營麵包店';const p=around(sh)[0];owner.x=p.x;owner.y=p.y;player.x=p.x;player.y=p.y;player.gold=100;mode='player';await enterShop(id);room.x=9;room.y=5;act('interact')});
+ await page.evaluate(async()=>{time=144;minutePart=0;const id=ofType('bakery')[0],sh=shops[id],owner=npcs[0];sh.owner=owner.id;sh.stock.bread=5;owner.shop=id;owner.action='經營麵包店';const p=around(sh)[0];owner.x=p.x;owner.y=p.y;player.x=p.x;player.y=p.y;player.gold=100;mode='player';await enterShop(id);room.x=9;room.y=5;act('interact')});
  assert(await page.locator('#shop').evaluate(e=>e.open));await page.locator('#shopItems button').first().click();assert.equal(await page.evaluate(()=>player.bread),1);await page.click('#shopClose');await page.evaluate(async()=>{room.x=9;room.y=10;await leaveShop(true)});assert.equal(await page.evaluate(()=>room),null);
  // Independent IDB slots, automatic slot and portable backup round trip.
  await openSaves();await page.selectOption('#saveSlot','slot2');await page.fill('#saveName','測試世界二');await page.click('#save');await page.waitForFunction(()=>!saving);assert.equal(await page.evaluate(async()=>{const r=await saveStore.load('slot2');return r.name}),'測試世界二');
  await page.evaluate(()=>{lastAutoSave=performance.now()-61000});await page.waitForFunction(async()=>!!await saveStore.load('auto'));assert.equal(await page.evaluate(()=>saveStore.backend),'IndexedDB');
- const downloadPromise=page.waitForEvent('download');await page.click('#exportSave');const download=await downloadPromise;const file=path.join(require('node:os').tmpdir(),'genesis-backup-test-'+Date.now()+'.json');await download.saveAs(file);const backup=JSON.parse(require('node:fs').readFileSync(file,'utf8'));assert.equal(backup.format,'GENESIS');assert.equal(backup.data.seed,seed);
+ const downloadPromise=page.waitForEvent('download');await page.click('#exportSave');const download=await downloadPromise;const file=path.join(require('node:os').tmpdir(),'genesis-backup-test-'+Date.now()+'.json');await download.saveAs(file);const backup=JSON.parse(require('node:fs').readFileSync(file,'utf8'));assert.equal(backup.format,'GENESIS');assert.equal(backup.data.seed,seed);assert.equal(backup.data.bridgeVersion,1);
  page.on('dialog',dialog=>dialog.accept());await page.selectOption('#saveSlot','slot3');await page.locator('#importSave').setInputFiles(file);await page.waitForFunction(()=>document.querySelector('#saveStatus').textContent.startsWith('備份已匯入'));assert.equal(await page.evaluate(async()=>{const r=await saveStore.load('slot3');return r.data.seed}),seed);require('node:fs').unlinkSync(file);await closeSaves();
  // v0.7 city controls, independent policy, technology/culture and multi-city save.
  await page.evaluate(()=>{init();paused=true;food=1000;wood=1000;treasury=1000;for(const t of world){t.type='grass';t.zone='auto'}for(let x=0;x<W;x++)at(x,12).type='road';for(const n of npcs){n.age=25;n.shop=null}invalidate()});
