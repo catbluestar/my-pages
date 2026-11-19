@@ -17,7 +17,7 @@ if(night||n.energy<24){n.action=night?'回家休息':'休息';if(!n.home||approa
 if(n.age<18){let school=n.age>=6&&time-(n.lastLesson??-144)>=144?nearestShop(n,'school','lesson'):null;if(school){n.action='上學';if(approach(n,shops[school]))buy(n,school,'lesson')}else{n.action='在住宅附近成長';if(n.home)approach(n,n.home)}continue}if(n.age>=65){n.action='退休生活';if(n.home)approach(n,n.home);continue}
 if(n.shop&&shops[n.shop]){n.action='經營'+def(n.shop).name;approach(n,shops[n.shop]);continue}
 if(localOfType('smith').some(shopOpen)&&((n.job==='農夫'&&!n.hoe)||(n.job==='伐木工'&&!n.axe))){let k=n.job==='農夫'?'hoe':'axe';let id=nearestShop(n,'smith',k);if(id){n.action='購買工具';if(approach(n,shops[id]))buy(n,id,k);continue}}
-let tailor=weather==='snow'&&!n.coat?nearestShop(n,'tailor','coat'):null;if(tailor){n.action='購買外套';if(approach(n,shops[tailor]))buy(n,tailor,'coat');continue}
+let tailor=cold&&!n.coat?nearestShop(n,'tailor','coat'):null;if(tailor){n.action='購買外套';if(approach(n,shops[tailor]))buy(n,tailor,'coat');continue}
 if(n.job==='農夫'&&farms.length){n.action='耕作';let f=nearTile(n,'farm',t=>t.growth>=100);if(f){at(f.x,f.y).growth=0;readyFarms=null;food+=(n.hoe?6:4)+Math.min(2,Math.floor(n.learn/5));wage(n,3);n.action='採收糧食'}else{if(!readyFarms)readyFarms=farms.filter(t=>at(t.x,t.y).growth>=100);path(n,readyFarms)}}
 else if(n.job==='伐木工'&&trees.length){n.action='採集木材';let t=nearTile(n,'tree',t=>t.stock>=1);if(t){let qty=Math.min(Math.floor(at(t.x,t.y).stock),n.axe?2:1);at(t.x,t.y).stock-=qty;wood+=qty;wage(n,qty)}else path(n,treeGoals)}
 else if(n.job==='礦工'&&rocks.length){n.action='開採礦石';if(nearTile(n,'rock')){if(time%3===0){ore++;wage(n,2)}}else path(n,rockGoals)}

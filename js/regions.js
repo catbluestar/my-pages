@@ -85,10 +85,12 @@ function renderCivilization(){syncCity();if(!cities[selectedCity])selectedCity='
  $('researchReport').textContent=c.name+'\n'+(tech?tech.name+' '+Math.floor(r.points)+' / '+tech.cost:'全部完成')+'\n已研發：'+(r.unlocked.map(k=>GenesisCivilization.technologies[k]?.name||k).join('、')||'無');
  const residents=npcs.filter(n=>(n.city||'capital')===c.id);
  const sick=residents.filter(n=>n.sickUntil>time).length;
+ let lampCount=0;
  const capacity=world.reduce((total,tile,index)=>{
+   if(tile.streetLamp&&cityAt(index%W,Math.floor(index/W))===c.id)lampCount++;
    if(tile.type!=='house')return total;
    const x=index%W,y=Math.floor(index/W);
    return cityAt(x,y)===c.id?total+homeCap({x,y}):total;
  },0);
  const hall=world.some(tile=>tile.type==='hall'&&tile.city===c.id);
- $('civilizationReport').textContent='人口 '+residents.length+'｜公庫 '+Math.floor(c.treasury)+' G\n糧食 '+Math.floor(c.food)+'｜木材 '+Math.floor(c.wood)+'｜礦石 '+Math.floor(c.ore)+'｜纖維 '+Math.floor(c.fiber)+'\n文化 '+Math.floor(c.culture)+'｜節慶 '+c.festivals+' 次\n住房容量 '+capacity+' 人｜空位 '+Math.max(0,capacity-residents.length)+'\n水源 '+Math.round(c.waterSupply??100)+'%｜生病 '+sick+' 人\n議事廳 '+(hall?'已建成':'人口達 50 可興建')+'\n商隊 '+caravans.length+'（受阻 '+caravans.filter(s=>s.blocked).length+'）\n疆域 '+W+' × '+H+' 地塊';for(const id of ['foundCity','festival','tradeOrder','researchSelect'])$(id).disabled=mode!=='god'||jumping;}
+ $('civilizationReport').textContent='人口 '+residents.length+'｜公庫 '+Math.floor(c.treasury)+' G\n糧食 '+Math.floor(c.food)+'｜木材 '+Math.floor(c.wood)+'｜礦石 '+Math.floor(c.ore)+'｜纖維 '+Math.floor(c.fiber)+'\n文化 '+Math.floor(c.culture)+'｜節慶 '+c.festivals+' 次\n住房容量 '+capacity+' 人｜空位 '+Math.max(0,capacity-residents.length)+'\n水源 '+Math.round(c.waterSupply??100)+'%｜生病 '+sick+' 人\n議事廳 '+(hall?'已建成':'人口達 50 可興建')+'\n路燈 '+lampCount+' 盞｜'+(c.streetLightingStatus||'等待居民評估街道')+'\n商隊 '+caravans.length+'（受阻 '+caravans.filter(s=>s.blocked).length+'）\n疆域 '+W+' × '+H+' 地塊';for(const id of ['foundCity','festival','tradeOrder','researchSelect'])$(id).disabled=mode!=='god'||jumping;}

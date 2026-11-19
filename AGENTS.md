@@ -30,3 +30,4 @@
 - 驗證 tests/civilization.test.js、regions-integration.cjs、interaction.cjs、browser.cjs，以及 simulation.cjs 和 long-simulation.cjs；browser.cjs 使用 Playwright，可由 PLAYWRIGHT_MODULE 與 CHROME_EXECUTABLE 指定本機安裝。模擬測試與實際瀏覽器結果須分別記錄。
 - 尋路快取的距離場使用可逐步延伸的 BFS 佇列；移動時先確保角色位置已有距離。預算必須同時計入距離與佇列，勿把每個居民的移動意圖改成強引用已逐出的距離場。
 - withCity 的 callback 必須同步執行。居民行走使用短路線座標，不在每分鐘行走時重新建立已逐出的距離場；已抵達住宅或店舖的居民不重算路徑。
+- 城市連通快取使用 city ID 分別儲存，起點包含可通行城市中心與本城居民；新增居民須失效該城快取。路燈每 4 小時重試，成功日記錄於城市並存檔，每個日曆遊戲日最多一盞；修改時跑 tests/city-consistency.cjs 及正常 develop 流程測試，不能只直接呼叫建燈函式。

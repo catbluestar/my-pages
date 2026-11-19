@@ -98,7 +98,12 @@ const {pathToFileURL}=require('node:url');const path=require('node:path');
  await closeSaves();
  await page.evaluate(()=>{paused=true;for(let i=0;i<60;i++)advanceMinute()});
  await page.waitForFunction(()=>weatherOverride===null&&document.querySelector('#weatherStatus').textContent.includes('自動'));
- await page.setViewportSize({width:390,height:844});await page.waitForTimeout(300);assert.equal(await page.locator('#map').count(),1);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.deepEqual(errors,[]);
+ // Autonomous lighting must run through the regular minute/economy loop.
+ await page.evaluate(()=>{init();paused=true;time=167;minutePart=9;food=0;wood=100;shops={};for(const n of npcs)n.age=25;advanceMinute();refresh()});
+ await tab('cities');await page.waitForFunction(()=>document.querySelector('#civilizationReport').textContent.includes('路燈 1 盞'));
+ assert(await page.evaluate(()=>world.filter(t=>t.streetLamp).length===1&&cities.capital.streetLightingStatus.includes('今日已裝設')));
+ await page.evaluate(()=>{time=192;wood=100;develop();refresh()});assert.equal(await page.evaluate(()=>world.filter(t=>t.streetLamp).length),1);
+  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(300);assert.equal(await page.locator('#map').count(),1);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.deepEqual(errors,[]);
  console.log('Chrome: minute clock, pause, zoning, policies, save/load, modes, day jump, mobile viewport, IndexedDB slots, autosave, export/import, v0.7 cities/research/culture/trade: passed');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

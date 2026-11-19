@@ -120,7 +120,7 @@ function homeCap(h){return [4,6,8][clamp((at(h.x,h.y).level||1)-1,0,2)]+(cities[
 function housingCapacity(){return homeList().reduce((n,h)=>n+homeCap(h),0)}
 const sameHome=(a,b)=>a&&b&&a.x===b.x&&a.y===b.y;
 function chooseHome(parents=[]){let h=homeList(),count=new Map();for(const n of npcs)if(n.home){let k=n.home.y*W+n.home.x;count.set(k,(count.get(k)||0)+1)}let parent=npcs.find(n=>parents.includes(n.id)&&n.home&&at(n.home.x,n.home.y)?.type==='house');if(parent&&(count.get(parent.home.y*W+parent.home.x)||0)<homeCap(parent.home))return {...parent.home};return h.filter(p=>(count.get(p.y*W+p.x)||0)<homeCap(p)).sort((a,b)=>(count.get(a.y*W+a.x)||0)-(count.get(b.y*W+b.x)||0))[0]||null}
-function spawn(x,y,child=false,parents=[]){if(!walk(x,y))return;let id=nextId++,baseJob=jobs[(id-1)%jobs.length],money=child?0:Math.min(10,treasury);treasury-=money;let age=child?0:18+Math.floor(Math.random()*24),home=chooseHome(parents);npcs.push({id,x,y,city:activeCity,name:names[(id-1)%names.length]+id,job:child?'孩童':baseJob,baseJob,hunger:Math.random()*30,energy:90,money,action:'探索',home,age,born:time,ageTick:time,lifespan:78+id%13,parents,health:100,hoe:false,axe:false,coat:false,shop:null,learn:0,friend:null,affinity:0,lastLesson:-144,lastCare:-144});npcIndex.set(id,npcs[npcs.length-1]);if(time>0){if(child)census.births++;else census.arrivals++}}
+function spawn(x,y,child=false,parents=[]){if(!walk(x,y))return;let id=nextId++,baseJob=jobs[(id-1)%jobs.length],money=child?0:Math.min(10,treasury);treasury-=money;let age=child?0:18+Math.floor(Math.random()*24),home=chooseHome(parents);npcs.push({id,x,y,city:activeCity,name:names[(id-1)%names.length]+id,job:child?'孩童':baseJob,baseJob,hunger:Math.random()*30,energy:90,money,action:'探索',home,age,born:time,ageTick:time,lifespan:78+id%13,parents,health:100,hoe:false,axe:false,coat:false,shop:null,learn:0,friend:null,affinity:0,lastLesson:-144,lastCare:-144});npcIndex.set(id,npcs[npcs.length-1]);delete cache[activeCity+':reachable'];if(time>0){if(child)census.births++;else census.arrivals++}}
 function retire(n){if(n.shop&&shops[n.shop])shops[n.shop].owner=null;n.shop=null;n.job='退休居民';census.retired++}
 function lifeCycle(){if(time%144!==0)return;for(const n of npcs){if(time-(n.ageTick??n.born)>=432){n.age++;n.ageTick=time;if(n.age===18){n.job=n.baseJob;note(n.name+' 成年，開始工作')}if(n.age===65)retire(n)}if(n.age>=n.lifespan||n.health<=0){if(n.shop&&shops[n.shop])shops[n.shop].owner=null;census.departures++;if((n.city||'capital')==='capital')treasury+=n.money;else if(cities[n.city])cities[n.city].treasury+=n.money;n.departed=true;if(selected===n)selected=null;note(n.name+' 已離世')}}npcs=npcs.filter(n=>!n.departed);npcIndex.clear();for(const n of npcs)npcIndex.set(n.id,n);let byHome=new Map();for(const n of npcs){let k=n.home?n.home.y*W+n.home.x:-1;if(k<0)continue;if(!byHome.has(k))byHome.set(k,[]);byHome.get(k).push(n)}for(const group of byHome.values())for(let i=0;i<group.length;i++){let n=group[i],other=group[(i+1)%group.length];if(other!==n){if(n.friend===other.id)n.affinity=Math.min(100,n.affinity+5);else{n.friend=other.id;n.affinity=10}}}}
 
@@ -151,7 +151,21 @@ function expandWorld(direction=W<=H*1.7?'east':'south',accept=()=>true) {
   note('新區域開放：'+W+' × '+H);
   return result;
 }
-function reachableTiles(){if(cache.reachable)return cache.reachable;let seen=new Uint8Array(W*H),q=[],start=targets('road').find(p=>p.x===24&&p.y===12)||targets('road')[0];if(start){q.push(start);seen[start.y*W+start.x]=1}for(let i=0;i<q.length;i++)for(const [dx,dy] of moves){let x=q[i].x+dx,y=q[i].y+dy,k=y*W+x;if(walk(x,y)&&!seen[k]){seen[k]=1;q.push({x,y})}}return cache.reachable=seen}
+function reachableTiles(){
+  const key=activeCity+':reachable';
+  if(cache[key])return cache[key];
+  const seen=new Uint8Array(W*H),queue=[];
+  const add=(x,y)=>{if(walk(x,y)&&!seen[y*W+x]){seen[y*W+x]=1;queue.push({x,y})}};
+  const city=cities[activeCity];
+  if(city)add(city.x,city.y);
+  for(const n of npcs)if((n.city||'capital')===activeCity)add(n.x,n.y);
+  if(!queue.length){
+    const origin=targets('road').reduce((best,p)=>!best||Math.abs(p.x-city.x)+Math.abs(p.y-city.y)<Math.abs(best.x-city.x)+Math.abs(best.y-city.y)?p:best,null);
+    if(origin)add(origin.x,origin.y);
+  }
+  for(let i=0;i<queue.length;i++)for(const [dx,dy] of moves){const x=queue[i].x+dx,y=queue[i].y+dy;if(walk(x,y)&&!seen[y*W+x]){seen[y*W+x]=1;queue.push({x,y})}}
+  return cache[key]=seen;
+}
 function around(t){return moves.map(([dx,dy])=>({x:t.x+dx,y:t.y+dy})).filter(p=>walk(p.x,p.y))}
 function approach(n,t){if(!t)return false;if(adjacent(n,t))return true;path(n,around(t));return false}
 function wage(n,v){const amount=Math.min(treasury,v);treasury-=amount;n.money+=amount}
@@ -445,31 +459,33 @@ function improveHousing() {
 }
 
 function buildStreetLamp() {
-  const cost=8, housingReserve=24;
-  if(wood<cost+housingReserve||!npcs.some(n=>n.age>=18&&n.age<65))return false;
-
+  const city=cities[activeCity],cost=8,housingReserve=24,today=Math.floor(minutes()/1440);
+  const wait=reason=>{city.streetLightingStatus=reason;return false};
+  if(city.lastStreetLampDay===today)return wait('今日已裝設，明日續建');
+  if(wood<cost+housingReserve)return wait('需 32 木材（花費 8，保留 24）');
+  if(!npcs.some(n=>(n.city||'capital')===activeCity&&n.age>=18&&n.age<65))return wait('等待成年居民');
   const roads=targets('road');
-  if(!roads.length)return false;
-  const reachable=reachableTiles();
-  let best=null;
+  if(!roads.length)return wait('等待城市道路');
+  const reachable=reachableTiles();let best=null,connected=false,nearBuilding=false;
   for(const p of roads){
-    if(!reachable[p.y*W+p.x]||at(p.x,p.y).streetLamp)continue;
+    if(!reachable[p.y*W+p.x])continue;
+    connected=true;
+    if(at(p.x,p.y).streetLamp)continue;
     let nearbyBuildings=0,nearbyLamp=false;
     for(let dy=-4;dy<=4;dy++)for(let dx=-4+Math.abs(dy);dx<=4-Math.abs(dy);dx++){
-      if(!inside(p.x+dx,p.y+dy))continue;
-      const tile=at(p.x+dx,p.y+dy);
+      const x=p.x+dx,y=p.y+dy;
+      if(!inside(x,y))continue;
+      const tile=at(x,y);
       if(tile.streetLamp)nearbyLamp=true;
-      if(Math.abs(dx)+Math.abs(dy)<=2&&
+      if(Math.abs(dx)+Math.abs(dy)<=2&&cityAt(x,y)===activeCity&&
          (tile.type==='house'||tile.type==='building-part'||isShop(tile.type)))nearbyBuildings++;
     }
-    if(!nearbyLamp&&nearbyBuildings&&(!best||nearbyBuildings>best.nearbyBuildings))
-      best={...p,nearbyBuildings};
+    if(nearbyBuildings)nearBuilding=true;
+    if(!nearbyLamp&&nearbyBuildings&&(!best||nearbyBuildings>best.nearbyBuildings))best={...p,nearbyBuildings};
   }
-  if(!best)return false;
-  at(best.x,best.y).streetLamp=true;
-  wood-=cost;
-  note(cities[activeCity].name+' 的居民在街道裝設路燈');
-  return true;
+  if(!best)return wait(!connected?'道路尚未連通居住區':!nearBuilding?'等待住宅或商鋪旁的街道':'鄰近街道已有照明，待街區擴展');
+  at(best.x,best.y).streetLamp=true;wood-=cost;city.lastStreetLampDay=today;city.streetLightingStatus='今日已裝設，明日續建';
+  note(city.name+' 的居民在街道裝設路燈');return true;
 }
 
 function buildTownHall() {
@@ -549,7 +565,7 @@ function develop() {
     }
     for(const id of ids){assignOwner(id);produce(id);}
   }
-if(time%24===0){if(localOfType('market').length&&food>npcs.length*12){let q=Math.min(Math.max(60,npcs.length*2),food-npcs.length*12);food-=q;treasury+=q*2}if(localOfType('market').length&&wood>npcs.length*8){let q=Math.min(Math.max(30,npcs.length),wood-npcs.length*8);wood-=q;treasury+=q*2}improveHousing();if(time%144===0)buildTownHall();if(targets('farm').length<npcs.length*1.4)construct('farm',8);if(time%144===0)buildStreetLamp()}
+if(time%24===0){if(localOfType('market').length&&food>npcs.length*12){let q=Math.min(Math.max(60,npcs.length*2),food-npcs.length*12);food-=q;treasury+=q*2}if(localOfType('market').length&&wood>npcs.length*8){let q=Math.min(Math.max(30,npcs.length),wood-npcs.length*8);wood-=q;treasury+=q*2}improveHousing();buildStreetLamp();if(time%144===0)buildTownHall();if(targets('farm').length<npcs.length*1.4)construct('farm',8)}
 if(time%72===0&&housingCapacity()>npcs.length&&food>npcs.length*4){let p=targets('road').find(t=>Math.abs(t.x-cities[activeCity].x)+Math.abs(t.y-cities[activeCity].y)<8),adults=npcs.filter(n=>n.age>=18&&n.age<65&&n.health>60&&n.home),child=time%144===0&&adults.length>=2;if(p){let count=Math.min(4,Math.max(1,Math.floor(npcs.length/35)),housingCapacity()-npcs.length);for(let j=0;j<count;j++)spawn(p.x,p.y,child,child?adults.slice(0,2).map(n=>n.id):[]);note(child?'新一代居民誕生':'旅人移居村莊')}}}
 
 function step(){if(!minuteDriven){for(let i=0;i<9;i++){advanceCaravans();travel()}advanceCaravans()}time++;updateWeather();updateWaterSupplies();lifeCycle();
@@ -558,7 +574,7 @@ const cropGrowth=Object.fromEntries(Object.values(cities).map(city=>[
   city.id,baseGrowth*(.3+.7*(city.waterSupply??100)/100)*(city.research.unlocked.includes('agriculture')?1.25:1)
 ]));
 for(const t of world){if(t.type==='farm')t.growth=Math.min(100,t.growth+(cropGrowth[t.city||'capital']??baseGrowth));if(t.type==='tree')t.stock=Math.min(24,(t.stock??24)+.12)}
-if(mode==='player'&&!jumping){player.hunger=clamp(player.hunger+(cold?.22:.15),0,100);player.health=clamp((player.health??100)+(player.hunger>85?-.2:player.hunger<40?.05:0)-(cold&&!player.coat?.04:0)-Math.max(0,(40-(cities[cityAt(player.x,player.y)].waterSupply??100))/40)*.08,1,100);player.energy=clamp(player.energy-(weather==='snow'&&!player.coat?.15:.07),0,100)}
+if(mode==='player'&&!jumping){player.hunger=clamp(player.hunger+(cold?.22:.15),0,100);player.health=clamp((player.health??100)+(player.hunger>85?-.2:player.hunger<40?.05:0)-(cold&&!player.coat?.04:0)-Math.max(0,(40-(cities[cityAt(player.x,player.y)].waterSupply??100))/40)*.08,1,100);player.energy=clamp(player.energy-(cold&&!player.coat?.15:.07),0,100)}
 travelIntents=new WeakMap();const allResidents=npcs;
 for(const id of Object.keys(cities)){const members=allResidents.filter(n=>(n.city||'capital')===id);const count=members.length;withCity(id,()=>{npcs=members;updateCityEconomy();if(time%144===0){syncCity();const unlocked=GenesisCivilization.daily(cities[id],npcs,Object.values(shops).filter(sh=>(sh.city||'capital')===id));if(unlocked)note(cities[id].name+' 研發完成：'+GenesisCivilization.technologies[unlocked].name)}});if(members.length>count)allResidents.push(...members.slice(count));npcs=allResidents}
 if(time%144===0){autoTrade();if(time%(7*144)===0&&time-lastFounded>=2016)developSettlements()}
