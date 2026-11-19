@@ -48,3 +48,27 @@ ChatGPT 產出素材後由使用者或可用工具交給 Codex 工作區；未�
 - 城市中心／行政廣場：128×128 透明 PNG，底部中央錨點，1 張；現有城市以地圖文字和小地圖標記呈現。
 - 跨城商隊：每格 48×48，四向各 4 幀，透明 PNG 圖集 192×192；腳底中央 (24,48)，列順序下、左、右、上。目前使用技術性暫代標記，正式圖集尚未接入。
 - 灌溉、建築、驛站、學院研究圖示：各 32×32 透明 PNG，1 張／項；文化節慶圖示 32×32 透明 PNG。先交檔案與來源規格，再由工程整合，未交付不視為完成。
+
+## v0.7 介面更新的暫代 PNG
+
+`assets/placeholder/` 內的 47 張透明 PNG 由 v0.7 現有 Canvas 繪圖函式匯出，沿用專案既有圖形。這批圖可獨立開啟與替換。
+
+| 檔名 | 數量 | 來源尺寸／用途 |
+| --- | ---: | --- |
+| `building-*.png` | 11 | 24×24。住宅三等級、八類設施外觀及招牌。 |
+| `terrain-{tree,pine}[-snow].png` | 4 | 24×24。闊葉樹和針葉樹的常態及積雪版本。 |
+| `interior-<設施>-<位置>.png` | 32 | 八類室內。左右各 192×96，額外陳設 144×96，櫃台 288×48。 |
+
+每張 PNG 為單格，來源錨點在左上角 (0,0)。`assets/manifest.js` 登記路徑及尺寸，室內外渲染沿用原有格線和碰撞。PNG 載入前或載入失敗時仍使用原有繪圖函式。
+正式素材依上方規格交付。待製作項目包括完整地形及水岸動畫、作物與礦石、角色四向動畫及服裝變體、三級住宅與八類設施正式外觀、城鎮中心與商隊、八類室內牆地板及獨立家具、道具與科技圖示、天氣與光照特效。
+
+### 原創頁首徽記
+
+`assets/ui/town-emblem.png` 為內建圖像生成工具製作的透明 PNG，96×96，由 CSS 載入並以 48×48 顯示。構圖包含金瓦木屋、兩棵柏樹與赭色河道，置於深綠像素盾形內。
+
+<details>
+<summary>頁首徽記生成提示詞</summary>
+
+> Create one original game UI raster asset for GENESIS, a medieval pastoral pixel-art civilization sandbox: a square town emblem with a single small gold-roof timber cottage, two simple moss-green cypress silhouettes, and one short ochre river bend on a deep forest-green shield. Crisp low-resolution pixel clusters with a restrained 8-color moss, wheat-gold and walnut palette, a very readable strong silhouette at 36 px, compact centered composition, no text, no lettering, no effects, no shadows outside the badge. Fill at least 85% of a square canvas with the emblem. Transparent background outside the badge. This is a standalone in-game header emblem, no UI mockup or additional objects.
+
+</details>

@@ -1,1 +1,221 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GENESIS | 文明起源</title><link rel="stylesheet" href="styles/game.css"><header><h1>GENESIS</h1><small>文明起源 · Create a World. Live Within It. · v0.7 · 城市聯盟</small></header><main><div id="stats"></div><div id="clock" style="font-size:22px;color:#f5d69a;margin:8px 0;font-variant-numeric:tabular-nums"></div><div id="controls"><button id="mode">降臨世界</button><button id="pause">暫停</button><button data-speed="1">1×</button><button data-speed="2">2×</button><button data-speed="5">5×</button><button id="zoomOut">−</button><button id="zoomIn">＋</button><button id="overview">全圖</button><button id="expand">開拓區域</button><button id="save">儲存</button><button id="load">讀取</button><button id="reset">新世界</button></div><section class="jumpbar"><label>存檔欄位 <select id="saveSlot"><option value="slot1">存檔 1</option><option value="slot2">存檔 2</option><option value="slot3">存檔 3</option><option value="slot4">存檔 4</option><option value="slot5">存檔 5</option><option value="auto">自動存檔</option></select></label><input id="saveName" type="text" maxlength="40" placeholder="存檔名稱" style="width:150px"><label><input id="autoSave" type="checkbox" checked style="width:auto">每分鐘自動存檔</label><button id="exportSave">匯出備份</button><label style="cursor:pointer">匯入備份<input id="importSave" type="file" accept=".json,application/json" style="width:140px"></label><span id="saveStatus" aria-live="polite"></span></section><section class="jumpbar"><strong>天數跳越</strong><label>跳過 <input id="jumpDays" type="number" min="1" max="90" step="1" value="10"> 天</label><button id="jump">開始跳越</button><button id="cancelJump" hidden>停止跳越</button><span id="jumpNotice"></span><progress id="jumpProgress" hidden value="0" max="1"></progress></section><div class="layout"><div><div class="sceneFrame"><canvas id="map" width="960" height="576" tabindex="0"></canvas><div id="sceneBadge" class="sceneBadge">翠河聚落</div><div id="sceneFade" class="sceneFade" aria-hidden="true"></div></div><div id="tools"></div><section id="hint"></section></div><aside><h3>世界小地圖</h3><canvas id="mini" width="220" height="132"></canvas><h3>居民觀察</h3><div id="inspect">點擊居民查看狀態</div><h3>全域商鋪與公共設施</h3><div id="commerce" class="commerceSummary"></div><details id="branchDetails"><summary>查看分店與詳細資訊</summary><select id="branchSelect" aria-label="選擇分店"></select><div id="branchInfo"></div><button id="locateBranch">定位分店</button><button id="redistribute" style="width:100%;margin-top:5px;font-size:12px">分散既有商鋪</button><div id="redistributeInfo" aria-live="polite"></div></details><h3>人口與社區</h3><div id="socialStats"></div><h3>城市聯盟 · v0.7</h3><select id="citySelect" aria-label="選擇城市"></select><button id="cityLocate">前往城市</button><button id="foundCity">建立新城</button><div id="civilizationReport" style="white-space:pre-line;font-size:12px"></div><label>研究 <select id="researchSelect" aria-label="研究目標"></select></label><button id="festival">舉辦節慶（20 G）</button><label>採購 <select id="tradeGood"><option value="food">糧食</option><option value="wood">木材</option><option value="ore">礦石</option><option value="fiber">纖維</option></select></label><button id="tradeOrder">向其他城市採購 10 單位</button><div id="civilizationMessage" aria-live="polite"></div><h3>城市規劃與治理</h3><button id="zoneView">顯示分區</button><select id="zonePaint" aria-label="分區繪製"></select><label>商業稅 <select id="taxPolicy"><option value="low">低稅 5%</option><option value="normal" selected>一般 12%</option><option value="high">高稅 22%</option></select></label><label>每日公共補助 <select id="servicePolicy"><option value="low">無補助</option><option value="normal" selected>每設施 5 G</option><option value="high">每設施 12 G</option></select></label><div id="cityReport" style="white-space:pre-line;font-size:12px"></div><h3>文明發展</h3><div id="growth"></div><h3>文明紀錄</h3><div id="log"></div></aside></div></main><dialog id="shop"><h2 id="shopName"></h2><p id="shopInfo"></p><div id="shopItems"></div><p id="shopMessage" aria-live="polite"></p><button id="shopClose">結束交易</button></dialog><script src="assets/manifest.js"></script><script src="js/assets.js"></script><script src="js/motion.js"></script><script src="js/clock.js"></script><script src="js/worldgen.js"></script><script src="js/city.js"></script><script src="js/storage.js"></script><script src="js/chunks.js"></script><script src="js/civilization.js"></script><script src="js/regions.js"></script><script src="js/economy.js"></script><script src="js/render.js"></script><script src="js/game.js"></script><script src="js/scenes.js"></script><script>startGame()</script></html>
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>GENESIS | 文明起源</title>
+    <link rel="stylesheet" href="styles/game.css">
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <h1>GENESIS</h1>
+          <p>文明起源 <span>／</span> 城市聯盟 · v0.7</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div id="clock"></div>
+        <button id="openSaves" aria-haspopup="dialog">存檔管理</button>
+      </div>
+    </header>
+    <main>
+      <div id="stats" aria-label="世界概況"></div>
+      <div class="layout">
+        <div class="world">
+          <div id="controls">
+            <div class="control-group" role="group" aria-label="模式">
+              <button id="mode">降臨世界</button>
+            </div>
+            <div class="control-group" role="group" aria-label="時間">
+              <button id="pause">暫停</button>
+              <button data-speed="1" class="active" aria-pressed="true">1×</button>
+              <button data-speed="2" aria-pressed="false">2×</button>
+              <button data-speed="5" aria-pressed="false">5×</button>
+            </div>
+            <div class="control-group" role="group" aria-label="鏡頭">
+              <button id="zoomOut" aria-label="縮小地圖">−</button>
+              <button id="zoomIn" aria-label="放大地圖">＋</button>
+              <button id="overview">全圖</button>
+              <button id="expand">開拓區域</button>
+            </div>
+          </div>
+          <div class="sceneFrame">
+            <canvas id="map" width="960" height="576" tabindex="0" aria-label="世界地圖與室內場景"></canvas>
+            <div id="sceneBadge" class="sceneBadge">翠河聚落</div>
+            <div id="sceneFade" class="sceneFade" aria-hidden="true"></div>
+          </div>
+          <div id="tools"></div>
+          <p id="hint"></p>
+          <details class="time-jump" id="jumpSettings">
+            <summary>天數跳越</summary>
+            <div class="jumpbar">
+              <label>跳過 <input id="jumpDays" type="number" min="1" max="90" step="1" value="10"> 天</label>
+              <button id="jump">開始跳越</button>
+              <button id="cancelJump" hidden>停止跳越</button>
+              <span id="jumpNotice"></span>
+              <progress id="jumpProgress" hidden value="0" max="1"></progress>
+            </div>
+          </details>
+        </div>
+        <aside class="atlas" aria-label="聚落管理">
+          <div class="minimap">
+            <h2>世界小地圖</h2>
+            <canvas id="mini" width="220" height="132" aria-label="世界小地圖"></canvas>
+          </div>
+          <div class="tabs" role="tablist" aria-label="聚落管理">
+            <button type="button" role="tab" id="tab-people" aria-controls="panel-people" aria-selected="true" tabindex="0">居民</button>
+            <button type="button" role="tab" id="tab-economy" aria-controls="panel-economy" aria-selected="false" tabindex="-1">經濟</button>
+            <button type="button" role="tab" id="tab-cities" aria-controls="panel-cities" aria-selected="false" tabindex="-1">城市</button>
+            <button type="button" role="tab" id="tab-research" aria-controls="panel-research" aria-selected="false" tabindex="-1">科技</button>
+            <button type="button" role="tab" id="tab-policy" aria-controls="panel-policy" aria-selected="false" tabindex="-1">治理</button>
+          </div>
+          <section class="panel" id="panel-people" role="tabpanel" aria-labelledby="tab-people" tabindex="0">
+            <h3>居民觀察</h3>
+            <div id="inspect">點擊居民查看狀態</div>
+            <h3>人口與社區</h3>
+            <div id="socialStats"></div>
+          </section>
+          <section class="panel" id="panel-economy" role="tabpanel" aria-labelledby="tab-economy" tabindex="0" hidden>
+            <h3>全域商鋪與公共設施</h3>
+            <div id="commerce" class="commerceSummary"></div>
+            <details id="branchDetails">
+              <summary>查看分店與詳細資訊</summary>
+              <select id="branchSelect" aria-label="選擇分店"></select>
+              <div id="branchInfo"></div>
+              <button id="locateBranch">定位分店</button>
+              <button id="redistribute">分散既有商鋪</button>
+              <div id="redistributeInfo" aria-live="polite"></div>
+            </details>
+            <label>
+              採購
+              <select id="tradeGood">
+                <option value="food">糧食</option>
+                <option value="wood">木材</option>
+                <option value="ore">礦石</option>
+                <option value="fiber">纖維</option>
+              </select>
+            </label>
+            <button id="tradeOrder">向其他城市採購 10 單位</button>
+          </section>
+          <section class="panel" id="panel-cities" role="tabpanel" aria-labelledby="tab-cities" tabindex="0" hidden>
+            <h3>城市聯盟 · v0.7</h3>
+            <select id="citySelect" aria-label="選擇城市"></select>
+            <button id="cityLocate">前往城市</button>
+            <button id="foundCity">建立新城</button>
+            <div id="civilizationReport"></div>
+            <button id="festival">舉辦節慶（20 G）</button>
+            <h3>文明發展</h3>
+            <div id="growth"></div>
+            <h3>文明紀錄</h3>
+            <div id="log"></div>
+          </section>
+          <section class="panel" id="panel-research" role="tabpanel" aria-labelledby="tab-research" tabindex="0" hidden>
+            <h3>科技研究</h3>
+            <div id="researchReport"></div>
+            <label>研究 <select id="researchSelect" aria-label="研究目標"></select>
+            </label>
+          </section>
+          <section class="panel" id="panel-policy" role="tabpanel" aria-labelledby="tab-policy" tabindex="0" hidden>
+            <h3>城市規劃與治理</h3>
+            <button id="zoneView">顯示分區</button>
+            <select id="zonePaint" aria-label="分區繪製"></select>
+            <label>
+              商業稅
+              <select id="taxPolicy">
+                <option value="low">低稅 5%</option>
+                <option value="normal" selected>一般 12%</option>
+                <option value="high">高稅 22%</option>
+              </select>
+            </label>
+            <label>
+              每日公共補助
+              <select id="servicePolicy">
+                <option value="low">無補助</option>
+                <option value="normal" selected>每設施 5 G</option>
+                <option value="high">每設施 12 G</option>
+              </select>
+            </label>
+            <div id="cityReport"></div>
+          </section>
+          <div id="civilizationMessage" aria-live="polite"></div>
+        </aside>
+      </div>
+    </main>
+    <dialog id="saveManager" aria-labelledby="saveTitle">
+      <div class="dialog-heading">
+        <h2 id="saveTitle">存檔管理</h2>
+        <form method="dialog">
+          <button aria-label="關閉存檔管理">關閉</button>
+        </form>
+      </div>
+      <div class="save-fields">
+        <label>
+          存檔欄位
+          <select id="saveSlot">
+            <option value="slot1">存檔 1</option>
+            <option value="slot2">存檔 2</option>
+            <option value="slot3">存檔 3</option>
+            <option value="slot4">存檔 4</option>
+            <option value="slot5">存檔 5</option>
+            <option value="auto">自動存檔</option>
+          </select>
+        </label>
+        <input aria-label="存檔名稱" id="saveName" type="text" maxlength="40" placeholder="存檔名稱">
+        <label>
+          <input id="autoSave" type="checkbox" checked> 每分鐘自動存檔
+        </label>
+        <button id="exportSave">匯出備份</button>
+        <label>
+          匯入備份
+          <input id="importSave" type="file" accept=".json,application/json">
+        </label>
+        <p id="saveStatus" aria-live="polite"></p>
+      </div>
+      <div class="control-group" role="group" aria-label="存讀檔">
+        <button id="save">儲存</button>
+        <button id="load">讀取</button>
+        <button id="reset">新世界</button>
+      </div>
+    </dialog>
+    <dialog id="shop" aria-labelledby="shopName">
+      <h2 id="shopName"></h2>
+      <p id="shopInfo"></p>
+      <div id="shopItems"></div>
+      <p id="shopMessage" aria-live="polite"></p>
+      <button id="shopClose">結束交易</button>
+    </dialog>
+    <script src="assets/manifest.js">
+    </script>
+    <script src="js/assets.js">
+    </script>
+    <script src="js/motion.js">
+    </script>
+    <script src="js/clock.js">
+    </script>
+    <script src="js/worldgen.js">
+    </script>
+    <script src="js/city.js">
+    </script>
+    <script src="js/storage.js">
+    </script>
+    <script src="js/chunks.js">
+    </script>
+    <script src="js/civilization.js">
+    </script>
+    <script src="js/regions.js">
+    </script>
+    <script src="js/economy.js">
+    </script>
+    <script src="js/render.js">
+    </script>
+    <script src="js/game.js">
+    </script>
+    <script src="js/scenes.js">
+    </script>
+    <script src="js/interface.js">
+    </script>
+    <script>startGame()</script>
+  </body>
+</html>

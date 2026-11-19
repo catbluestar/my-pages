@@ -38,7 +38,12 @@ function drawInterior(){let id=room.id,d=interiors[kind(id)],sh=shops[id];rect(0
 piece(0,0,960,95,d.wall);piece(0,88,960,9,d.trim);piece(0,0,20,576,d.trim);piece(940,0,20,576,d.trim);piece(0,528,432,48,d.trim);piece(528,528,432,48,d.trim);piece(432,528,96,48,'#66523d');piece(437,529,86,5,'#e6c078');
 for(let x of [120,720]){piece(x,22,112,48,d.trim);piece(x+5,27,102,38,phase()==='夜晚'?'#293c63':'#a6c4cd');piece(x+54,27,4,38,d.trim);piece(x+5,45,102,3,d.trim);piece(x-8,69,128,6,'#927350')}
 piece(6*I,5*I,8*I,5*I,d.rug);piece(6*I+5,5*I+5,8*I-10,5*I-10,'#ffffff18');for(let i=0;i<8;i++)piece(6*I+10+i*46,5*I+10,16,3,'#e6c49a88');
-interiorDecor(kind(id),d);for(let f of furniture){let type=d[f.key];furnitureArt(type,f.x*I,f.y*I,f.w*I,f.h*I,d)}
+const shopType = kind(id);
+interiorDecor(shopType,d);
+for (const { key, x, y, w, h } of furniture) {
+  if (!assets.frame(ctx, 'interiors', shopType + '-' + key, 0, 0, x*I, y*I, w*I, h*I))
+    furnitureArt(d[key],x*I,y*I,w*I,h*I,d);
+}
 if(ownerPresent(id)){let owner=npcIndex.get(sh.owner);roomPerson(9,3,def(id).color);textAt(owner.name,9.5*I,3*I-5,15)}else textAt(shopOpen(id)?'店主暫離':'休息中',480,163,16);
 roomPerson(room.x,room.y,'#487da6',true,room);if(atCounter())textAt('E 交易',480,5*I+I+15,16);textAt('出口',480,548,14);textAt(def(id).name+(id.includes('-')?' · 分店 '+id.split('-').pop():''),480,55,24);
 }
