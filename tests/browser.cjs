@@ -10,6 +10,7 @@ const {pathToFileURL}=require('node:url');const path=require('node:path');
  await page.evaluate(()=>{paused=true;time=0;minutePart=0;clockScheduler.reset();paused=false});
  await page.waitForFunction(()=>minutePart>=1);const first=await page.locator('#clock').innerText();assert(first.includes('08:01'));
  await page.waitForFunction(()=>minutePart>=2);assert((await page.locator('#clock').innerText()).includes('08:02'));
+ await page.evaluate(()=>{const n=npcs[0];n.x=16;n.y=12;n.action='耕作';path(n,[{x:24,y:12}])});const walkStart=await page.evaluate(()=>npcs[0].x);await page.waitForFunction(x=>npcs[0].x>=x+2,walkStart);assert(await page.evaluate(()=>time===0));
  await page.click('#pause');const frozen=await page.evaluate(()=>minutes());await page.waitForTimeout(1100);assert.equal(await page.evaluate(()=>minutes()),frozen);
  await page.selectOption('#zonePaint','green');await page.locator('#map').click({position:{x:300,y:200}});assert(await page.evaluate(()=>world.some(t=>t.zone==='green')));
  await page.selectOption('#zonePaint','');await page.selectOption('#taxPolicy','high');await page.selectOption('#servicePolicy','low');

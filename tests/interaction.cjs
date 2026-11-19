@@ -13,5 +13,7 @@ for(const seed of [7]) {let random=seed;const math=Object.create(Math);math.rand
  vm.runInContext(`time=24;food=2000;shops={bakery:{type:'bakery',x:24,y:12,cash:80,sales:0,stock:{bread:0},owner:npcs[0].id}};npcs[0].x=24;npcs[0].y=11;logistics()`,sandbox);
  assert.equal(vm.runInContext('shops.bakery.materials.food||0',sandbox),0); assert.equal(vm.runInContext('shops.bakery.delivery.goods.food',sandbox),12); assert.equal(vm.runInContext('food',sandbox),1988);
  vm.runInContext('time=28;logistics();produce("bakery")',sandbox); assert.equal(vm.runInContext('shops.bakery.stock.bread',sandbox),3); assert.equal(vm.runInContext('shops.bakery.materials.food',sandbox),10); assert.equal(vm.runInContext('food',sandbox),1988);
- console.log('save/load, jump cancellation, minute clock and local delivery production: passed');
+ 
+ vm.runInContext(`init();const walker=npcs[0];walker.x=16;walker.y=12;walker.action='耕作';path(walker,[{x:24,y:12}])`,sandbox);const x0=vm.runInContext('npcs[0].x',sandbox),food0=vm.runInContext('food',sandbox);vm.runInContext('advanceMinute();advanceMinute();advanceMinute()',sandbox);assert.equal(vm.runInContext('npcs[0].x',sandbox),x0+3);assert.equal(vm.runInContext('time',sandbox),0);assert.equal(vm.runInContext('food',sandbox),food0);vm.runInContext(`at(21,12).type='rock';invalidate();advanceMinute()`,sandbox);assert.equal(vm.runInContext('at(npcs[0].x,npcs[0].y).type',sandbox)==='rock',false);
+ console.log('save/load, jump cancellation, minute clock, delivery and independent collision-safe walking: passed');
 })().catch(e=>{console.error(e);process.exitCode=1});}
