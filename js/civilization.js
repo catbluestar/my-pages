@@ -17,6 +17,7 @@ function validState(d){
  if(!d.cities.capital||typeof d.cities!=='object'||!Array.isArray(d.caravans))return false;
  const ids=Object.keys(d.cities),finite=n=>Number.isFinite(n)&&n>=0,point=p=>p&&Number.isInteger(p.x)&&Number.isInteger(p.y)&&p.x>=0&&p.y>=0&&p.x<d.W&&p.y<d.H;
  for(const [id,c] of Object.entries(d.cities)){if(!c||c.id!==id||typeof c.name!=='string'||!point(c)||(c.waterSupply!=null&&(!finite(c.waterSupply)||c.waterSupply>100))||!['food','wood','ore','fiber','treasury','price','culture','festivals'].every(k=>finite(c[k]))||!c.policy||!['low','normal','high'].includes(c.policy.tax)||!['low','normal','high'].includes(c.policy.services)||!c.budgetReport||!finite(c.budgetReport.tax)||!finite(c.budgetReport.spent)||!c.research||!Array.isArray(c.research.unlocked)||c.research.unlocked.some(t=>!technologies[t])||!finite(c.research.points)||c.research.target!==''&&!technologies[c.research.target])return false}
+ if(d.player&&root.GenesisContracts&&!root.GenesisContracts.valid(d.player,d.cities))return false;
  if(d.npcs.some(n=>!ids.includes(n.city||'capital'))||Object.values(d.shops).some(s=>!ids.includes(s.city||'capital')))return false;
  return d.caravans.every(s=>s&&ids.includes(s.from)&&ids.includes(s.to)&&['food','wood','ore','fiber'].includes(s.key)&&Number.isInteger(s.quantity)&&s.quantity>0&&finite(s.cost)&&Array.isArray(s.path)&&s.path.length>0&&s.path.every((p,i)=>point(p)&&(i===0||Math.abs(p.x-s.path[i-1].x)+Math.abs(p.y-s.path[i-1].y)===1))&&Number.isInteger(s.index)&&s.index>=0&&s.index<s.path.length);
 }

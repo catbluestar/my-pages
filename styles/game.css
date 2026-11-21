@@ -177,3 +177,4 @@ dialog::backdrop { background: #17120ec4 }
 .weather-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem }
 .weather-controls input { width: 5.5rem }
 #weatherStatus { margin: .35rem 12px; color: #e2c8a4; font-size: .82rem }
+.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}#lifeReport,#lifeMessage{white-space:pre-line;line-height:1.7;font-size:13px}#boardHint,#simulationReport{font-size:12px;line-height:1.6;color:var(--muted)}

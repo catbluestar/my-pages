@@ -108,3 +108,15 @@ ChatGPT 產出素材後由使用者或可用工具交給 Codex 工作區；未�
 > Create one GENESIS game asset, a Tier 3 medieval pastoral residence. Broad slate-blue tiled roofs over a substantial two-wing stone-and-timber home, warm cream masonry, oak entry, secondary upper gable, chimney, several warm windows. Three-quarter front top-down perspective, readable pixel art with sharp edges and warm earth tones, visually distinct from a simple cottage, not a castle. Isolated single building, transparency outside silhouette. Intended square 96×96 source, bottom-center foundation anchor; no terrain, trees, ground shadow, text or symbols.
 
 </details>
+
+## v0.8 生活系統素材交接（2026-11-21）
+本版沿用目前 manifest 已啟用的成人四向人物、住宅、商鋪及室內 PNG；前文各批次的「尚未交付」描述為當時紀錄，實際可用項目以 manifest 為準。本次工程沒有新增或重繪正式美術。生活功能可先用文字操作，下列為交給 ChatGPT 的後續需求，並未假定已製作或接入：
+
+| 素材 | 原生解析度 | 動畫／格式 | 錨點與用途 |
+| --- | --- | --- | --- |
+| 委託、交付、採礦、交談、聲望圖示 | 各 32×32 | 各 1 張透明 PNG | 左上角，生活分頁／操作按鈕 |
+| 城市公告板 | 32×48 | 1 張透明 PNG | 底部中央 (16,48)，未來地圖實體公告處；目前以中心／議事廳／市集辦理 |
+| 採礦動作 | 每格 32×48 | 四向各 4 幀，128×192 透明 PNG sheet | 下、左、右、上四列，腳底中央 (16,48)，須符合既有角色比例 |
+| 交談提示氣泡 | 每格 32×32 | 4 幀，128×32 透明 PNG sheet | 底部中央，未來人物提示 |
+
+交付仍需來源、幀順序、尺寸與透明背景驗證，再登記 manifest 及工程動畫狀態；本版尚未把這些新動作接入播放器。

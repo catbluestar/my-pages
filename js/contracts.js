@@ -1,0 +1,10 @@
+(function(root){
+'use strict';
+const names={food:'糧食',wood:'木材',ore:'礦石',fiber:'纖維'};
+function offers(city,population,tick){const targets={food:Math.max(60,population*6),wood:Math.max(50,population*4),ore:10,fiber:20};return Object.keys(targets).filter(k=>city[k]<targets[k]).map(k=>{const quantity=k==='ore'?5:10,unit=k==='food'?Math.max(1,city.price):k==='ore'?3:k==='fiber'?3:2;return {key:k,quantity,reward:quantity*unit,day:Math.floor((480+tick*10)/1440)}})}
+function accept(player,city,offer,minute){if(player.contract||!offer||!Object.hasOwn(names,offer.key)||!Number.isInteger(offer.quantity)||offer.quantity<1||!Number.isFinite(offer.reward)||offer.reward<0||city.treasury<offer.reward||city.lastContractDay===offer.day)return false;city.treasury-=offer.reward;city.lastContractDay=offer.day;player.contract={city:city.id,key:offer.key,quantity:offer.quantity,reward:offer.reward,accepted:minute,expires:minute+2880};return true}
+function settle(player,cities,minute,deliver=false){const order=player.contract;if(!order)return false;const city=cities[order.city];if(!city)return false;if(!deliver&&minute<order.expires)return false;if(deliver){if(minute>=order.expires||(player[order.key]||0)<order.quantity)return false;player[order.key]-=order.quantity;city[order.key]+=order.quantity;player.gold+=order.reward;player.reputation??={};player.reputation[city.id]=(player.reputation[city.id]||0)+2;city.culture+=1}else city.treasury+=order.reward;delete player.contract;return true}
+function cancel(player,cities){if(!player.contract||!cities[player.contract.city])return false;cities[player.contract.city].treasury+=player.contract.reward;delete player.contract;return true}
+function valid(player,cities){if(!player.contract)return true;const c=player.contract;return !!cities[c.city]&&Object.hasOwn(names,c.key)&&Number.isInteger(c.quantity)&&c.quantity>0&&Number.isFinite(c.reward)&&c.reward>=0&&Number.isSafeInteger(c.accepted)&&Number.isSafeInteger(c.expires)&&c.expires>c.accepted}
+root.GenesisContracts={names,offers,accept,settle,cancel,valid};
+})(typeof window==='undefined'?globalThis:window);

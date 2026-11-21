@@ -12,7 +12,7 @@
         <span class="brand-mark" aria-hidden="true"></span>
         <div>
           <h1>GENESIS</h1>
-          <p>文明起源 <span>／</span> 城市聯盟 · v0.7</p>
+          <p>文明起源 <span>／</span> 城鎮生活 · v0.8</p>
         </div>
       </div>
       <div class="header-actions">
@@ -70,6 +70,7 @@
             <button type="button" role="tab" id="tab-economy" aria-controls="panel-economy" aria-selected="false" tabindex="-1">經濟</button>
             <button type="button" role="tab" id="tab-cities" aria-controls="panel-cities" aria-selected="false" tabindex="-1">城市</button>
             <button type="button" role="tab" id="tab-research" aria-controls="panel-research" aria-selected="false" tabindex="-1">科技</button>
+            <button type="button" role="tab" id="tab-life" aria-controls="panel-life" aria-selected="false" tabindex="-1">生活</button>
             <button type="button" role="tab" id="tab-policy" aria-controls="panel-policy" aria-selected="false" tabindex="-1">治理</button>
           </div>
           <section class="panel" id="panel-people" role="tabpanel" aria-labelledby="tab-people" tabindex="0">
@@ -101,7 +102,7 @@
             <button id="tradeOrder">向其他城市採購 10 單位</button>
           </section>
           <section class="panel" id="panel-cities" role="tabpanel" aria-labelledby="tab-cities" tabindex="0" hidden>
-            <h3>城市聯盟 · v0.7</h3>
+            <h3>城鎮生活 · v0.8</h3>
             <select id="citySelect" aria-label="選擇城市"></select>
             <button id="cityLocate">前往城市</button>
             <button id="foundCity">建立新城</button>
@@ -117,6 +118,10 @@
             <div id="researchReport"></div>
             <label>研究 <select id="researchSelect" aria-label="研究目標"></select>
             </label>
+          </section>
+          <section class="panel" id="panel-life" role="tabpanel" aria-labelledby="tab-life" tabindex="0" hidden>
+            <h3>市民生活與委託</h3><div id="lifeReport"></div><p id="boardHint"></p>
+            <select id="commissionGood" aria-label="城市委託"></select><button id="acceptCommission">接受委託</button><button id="deliverCommission">交付物資</button><button id="cancelCommission">取消委託</button><button id="talkResident">與附近居民交談</button><div id="lifeMessage" aria-live="polite"></div>
           </section>
           <section class="panel" id="panel-policy" role="tabpanel" aria-labelledby="tab-policy" tabindex="0" hidden>
             <h3>城市規劃與治理</h3>
@@ -138,7 +143,7 @@
                 <option value="high">每設施 12 G</option>
               </select>
             </label>
-            <div id="cityReport"></div>
+            <label>模擬詳度<select id="simulationQuality"><option value="auto">自動：遠景降低例行規劃頻率</option><option value="full">完整：所有城市完整規劃</option></select></label><p id="simulationReport"></p><div id="cityReport"></div>
           </section>
           <div id="civilizationMessage" aria-live="polite"></div>
         </aside>
@@ -201,6 +206,7 @@
     </script>
     <script src="js/storage.js">
     </script>
+    <script src="js/world-index.js"></script><script src="js/simulation.js"></script><script src="js/input.js"></script><script src="js/contracts.js"></script><script src="js/player-life.js"></script>
     <script src="js/chunks.js">
     </script>
     <script src="js/civilization.js">
