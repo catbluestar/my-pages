@@ -1,6 +1,6 @@
 # GENESIS — Codex 專案指引
 
-適用範圍：整個 repository。溝通語言：繁體中文。接續 v0.5，而非重做遊戲。開始前閱讀 GAME_DESIGN.md、ROADMAP.md、ART_GUIDELINES.md、CHANGELOG.md，並核對實際程式與 git 狀態。
+適用範圍：整個 repository。溝通語言：繁體中文。接續 v0.5，而非重做遊戲。開始前閱讀 GAME_DESIGN.md、ROADMAP.md、ART_GUIDELINES.md、CHANGELOG.md、VERSION_LOG.md，並核對實際程式與 git 狀態。
 
 ## 固定開發要求
 - 除非使用者明確要求小修，每次更新應包含多項相互關聯且可玩的功能；不要只有零碎修改。
@@ -20,7 +20,7 @@
 2. v0.6 優先模組化、城市分區、物流、商業競爭、治理、動畫與素材接入接口。以可序列化資料、明確 ID、可測試函式與固定 tick 解耦渲染和模擬。
 3. 時間跳越必須使用同一模擬邏輯；室內外共享交易與庫存，切換場景不停止世界。
 4. 檢查語法、單元/整合、實際瀏覽器、10/35/60 天多種 seed 長期模擬、人口效能、存檔遷移及場景交易。記錄測試條件與未驗證項目；不得把模擬測試說成瀏覽器測試。
-5. 檢查 diff、更新 CHANGELOG.md 與 ROADMAP.md，避免機密及未授權素材。提交時回報 commit SHA、完成內容、限制、測試與部署狀態，不虛稱部署成功。
+5. 檢查 diff、更新 VERSION_LOG.md 的各版本改進摘要、CHANGELOG.md 的工程紀錄與 ROADMAP.md 的狀態。每次版本或修正批次都記錄日期、完成內容、相容性、測試及限制，保留歷史結果，提交可核對後補入連結，不捏造日期或 SHA。避免機密及未授權素材。提交時回報 commit SHA、完成內容、限制、測試與部署狀態，不虛稱部署成功。
 
 ## v0.7 工程補充
 - 入口 index.html 載入外部腳本及 styles/game.css；核心 js/game.js、經濟 js/economy.js、畫面 js/render.js、室內 js/scenes.js，文明／城市整合／分塊分別在 civilization.js、regions.js、chunks.js。保持靜態子路徑可用。

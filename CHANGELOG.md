@@ -1,6 +1,6 @@
 # GENESIS — 版本紀錄
 
-以下為先前實際提交的主要成果與測試紀錄；測試為 JavaScript 模擬/模擬 DOM，非真實瀏覽器截圖或操作測試。
+各版本改進摘要見 [VERSION_LOG.md](VERSION_LOG.md)，本檔保留逐批工程細節。以下為實際提交的成果與測試紀錄；早期測試為 JavaScript／模擬 DOM，後續實際 Chrome 驗證在各批次分別註明。
 
 ## v0.5 — 世代與社區
 遊戲最新 commit: 635bcdec01028750869df6e458999f7f7213ff1e
