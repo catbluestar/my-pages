@@ -5,7 +5,7 @@ let territoryOwner=null,territoryWidth=0,territoryHeight=0,territoryKeys=[],terr
 function cityAt(x,y){const owner=world?.[y*W+x]?.city;if(owner&&cities[owner])return owner;
  if(territoryOwner!==cities||territoryWidth!==W||territoryHeight!==H){territoryOwner=cities;territoryWidth=W;territoryHeight=H;territoryKeys=Object.keys(cities);territoryCells=new Uint32Array(W*H);const list=Object.values(cities);for(let y=0;y<H;y++)for(let x=0;x<W;x++){let best=0,distance=Infinity;for(let i=0;i<list.length;i++){const d=Math.abs(x-list[i].x)+Math.abs(y-list[i].y);if(d<distance){best=i;distance=d}}territoryCells[y*W+x]=best}}
  return territoryKeys[territoryCells[y*W+x]]||'capital';}
-function preferredZone(x,y){const c=cities[cityAt(x,y)];return GenesisCity.preferred(x-c.x+24,y-c.y+12)}
+function preferredZone(x,y){const c=cities[cityAt(x,y)];return villageZone(c,x,y)}
 function cityValues(){return {food,wood,ore,fiber,treasury,price,policy,budgetReport}}
 function loadCity(c){({food,wood,ore,fiber,treasury,price,policy,budgetReport}=c)}
 function syncCity(){if(cities[activeCity])Object.assign(cities[activeCity],cityValues())}

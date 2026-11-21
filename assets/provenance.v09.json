@@ -1,0 +1,293 @@
+{
+  "version": "0.9",
+  "date": "2026-11-22",
+  "repository": "catbluestar/my-pages",
+  "sourceBranch": "art/genesis-v09-20261122",
+  "artLeadThread": "6afd50d7-92d4-83ee-93f0-a3a6c616390f",
+  "integration": "Codex 僅驗收與整合，以下 PNG bytes 與來源提交完全一致，未重繪或重編碼",
+  "acceptance": {
+    "files": 26,
+    "chromeDefinitionsReady": 78,
+    "loading": 0,
+    "waiting": 0,
+    "error": 0,
+    "checks": [
+      "Git blob SHA-1",
+      "PNG SHA-256",
+      "PNG CRC / dimensions",
+      "visual review",
+      "Chrome decode / transparency",
+      "four direction walking / foot anchor",
+      "ground tiling / water frames",
+      "depth sorting / seasonal outfit / cache invalidation"
+    ]
+  },
+  "batches": [
+    {
+      "sourceCommit": "dc6622eaeca90cc528b8de73533d283ddde684cf",
+      "production": "ChatGPT 美術軌製作、調色盤與 GitHub 交付",
+      "files": [
+        {
+          "path": "assets/buildings/bakery.png",
+          "sha256": "f303f6087c7a1f7c799d477a8c15be9edf8d47ad25f456446ce3b0bdc1eba3a1",
+          "blob": "574572e25166d383012f8385ff0c7377184b67b5",
+          "bytes": 4293,
+          "width": 128,
+          "height": 128,
+          "colorType": 3
+        },
+        {
+          "path": "assets/buildings/clinic.png",
+          "sha256": "e9aabc8bfe63b20f4f137d9a0a4f8bd85de74d49ac18f0c004e6621b36afb5e2",
+          "blob": "e3d297b8a64092aa20a5c4d4b30dfe428b0c11db",
+          "bytes": 4048,
+          "width": 128,
+          "height": 128,
+          "colorType": 3
+        },
+        {
+          "path": "assets/buildings/inn.png",
+          "sha256": "b19732c452f2d23c38106b3ca621f45f42fcc7f04191965747d31b3bfd081f21",
+          "blob": "d5b4a634513560fd6a3761853806f5b7cdbe3427",
+          "bytes": 4072,
+          "width": 128,
+          "height": 128,
+          "colorType": 3
+        },
+        {
+          "path": "assets/buildings/library.png",
+          "sha256": "79f7fc4fa33e8274422375df7846438a7ac54afd5a00688cd76d4fe440e6a820",
+          "blob": "4e0298d57d1b6561dc654d67809d1bfd065e85cb",
+          "bytes": 4052,
+          "width": 128,
+          "height": 128,
+          "colorType": 3
+        },
+        {
+          "path": "assets/buildings/market.png",
+          "sha256": "dafa37a03b96991aba63e03d80b286fcd362384d4aac37862d1274fe59f6b2d5",
+          "blob": "790794c23d7e3395e1b9db6518a73e9d573bf2b2",
+          "bytes": 2810,
+          "width": 128,
+          "height": 128,
+          "colorType": 3
+        },
+        {
+          "path": "assets/buildings/school.png",
+          "sha256": "b571a65c3ae78d5a7495db0bcefa951b6ea2ffe3d533c85a150e18733ad9f395",
+          "blob": "94c80a28b709a99042598367872a3e92681ed685",
+          "bytes": 4293,
+          "width": 128,
+          "height": 128,
+          "colorType": 3
+        },
+        {
+          "path": "assets/buildings/smith.png",
+          "sha256": "c2abae06e1b36d7b5b232a4c39d25bbbfc5cc83d8bea5899e38c84d77a490bd3",
+          "blob": "bfba4e1d28fa524505f7cc65a9a3509c2022557d",
+          "bytes": 4774,
+          "width": 128,
+          "height": 128,
+          "colorType": 3
+        },
+        {
+          "path": "assets/buildings/tailor.png",
+          "sha256": "746d8ae7cf6cf12fabf5e615a8bd89dc460c2ae13505472c77e95f0c67275554",
+          "blob": "d4e77f1458c91e15baf5a6b93443ea4b76879688",
+          "bytes": 3821,
+          "width": 128,
+          "height": 128,
+          "colorType": 3
+        },
+        {
+          "path": "assets/characters/child.png",
+          "sha256": "983a34977e63c204f2bf29ab585c93feaed29828ce49c5cbad36efbaf6d5c3c2",
+          "blob": "ad63612fa701abc7d8b057baa18033df626a9c26",
+          "bytes": 4441,
+          "width": 128,
+          "height": 192,
+          "colorType": 3
+        },
+        {
+          "path": "assets/characters/elder.png",
+          "sha256": "d2917c5d2a330abadbd67fca60b417c73ec079b8a2560cc50e4e5c8bb6c91267",
+          "blob": "938752e511db515d55f0ffe89706f9fb4b9e02cd",
+          "bytes": 7042,
+          "width": 128,
+          "height": 192,
+          "colorType": 3
+        },
+        {
+          "path": "assets/characters/farmer.png",
+          "sha256": "9d660ad884c285396fb032202668954b9a2d45f84947fa180fd3362319e6e983",
+          "blob": "87f6d1e1928e417067f832f108fdba29bce05f3a",
+          "bytes": 6056,
+          "width": 128,
+          "height": 192,
+          "colorType": 3
+        },
+        {
+          "path": "assets/characters/merchant.png",
+          "sha256": "d2865dffa2f323739cb5af13262459a5d32e5a58fc39934d1ea3ebdaab89d149",
+          "blob": "537faac258f80754fe30a56e35abcfdcfb5d94a3",
+          "bytes": 7551,
+          "width": 128,
+          "height": 192,
+          "colorType": 3
+        },
+        {
+          "path": "assets/characters/miner.png",
+          "sha256": "acee59d5ec5d9f4b01626e87fdede07ac256cdd2b7a0cc66e11124f87abbc47d",
+          "blob": "3fa78c52426521091d224406413ced2e3db55007",
+          "bytes": 6878,
+          "width": 128,
+          "height": 192,
+          "colorType": 3
+        },
+        {
+          "path": "assets/characters/woodcutter.png",
+          "sha256": "65ea04f6741be9bfe5ed21a8fcb07dc1d8c8996a9a9df640c3afb1c79ef871d2",
+          "blob": "954b1539e49aa89876b2fac6d067522696e4a59e",
+          "bytes": 7212,
+          "width": 128,
+          "height": 192,
+          "colorType": 3
+        },
+        {
+          "path": "assets/terrain/grass.png",
+          "sha256": "2828be3aaa6128d23f5ef420f9b631192a764dcf23d2df9295ee04fe3355a589",
+          "blob": "e83022bd9ad903eaf40e1481dc32bcf996f0dc67",
+          "bytes": 1370,
+          "width": 128,
+          "height": 32,
+          "colorType": 3
+        },
+        {
+          "path": "assets/terrain/road.png",
+          "sha256": "efdc2507e10d6c5ec342254248885e84fa818434c594c007ae8d2150d444437c",
+          "blob": "e76afbd53a92c46c80e0510b0b2790fd1642e59c",
+          "bytes": 1398,
+          "width": 128,
+          "height": 32,
+          "colorType": 3
+        },
+        {
+          "path": "assets/terrain/soil.png",
+          "sha256": "de9f181813cc7f85e696beada8944758f02b48e2182b869e81e419ef8464b194",
+          "blob": "f9f0dc13e4b9336ec01094b2a15773deaa01a24f",
+          "bytes": 1390,
+          "width": 128,
+          "height": 32,
+          "colorType": 3
+        }
+      ]
+    },
+    {
+      "sourceCommit": "0e4780289db89ef68825417c983934da20bef1fa",
+      "production": "ChatGPT 美術軌製作與 GitHub 交付；只採用通過驗收的礦石與作物",
+      "files": [
+        {
+          "path": "assets/terrain/crops-original.png",
+          "sha256": "e899f16c1a203785535e549093c98f4714c8f22507a619f939e614e92a6d4b12",
+          "blob": "c97faf80d37b81d2c27031d4bd8030f35e17724a",
+          "bytes": 4404,
+          "width": 128,
+          "height": 32,
+          "colorType": 3
+        },
+        {
+          "path": "assets/terrain/rock-original.png",
+          "sha256": "6dcb659bd4f1beeecdf385e3bec5a739f2d692a229cfffc1cc5a78cf64614031",
+          "blob": "cf188b8cf72ae37e71331f9ed6f330658484b25f",
+          "bytes": 2356,
+          "width": 64,
+          "height": 32,
+          "colorType": 3
+        }
+      ]
+    },
+    {
+      "sourceCommit": "4f55bca9a01e4e0c120007f9b8a6c5cd4ef22e1c",
+      "production": "ChatGPT 美術軌製作、調色盤與 GitHub 交付",
+      "files": [
+        {
+          "path": "assets/characters/adult-coat.png",
+          "sha256": "0e1468507ea5befd36779b677c2b8652280f237fbbbd0c1c7684d266435efd2e",
+          "bytes": 7118,
+          "width": 128,
+          "height": 192,
+          "colorType": 3,
+          "blob": "380f408481f06d8fe05627ed3f4c4e73fea48030"
+        }
+      ]
+    },
+    {
+      "sourceCommit": "ba252efd1844566a8a01b07cac076b2c80f0e84f",
+      "production": "ChatGPT ImageGen 原創議事廳；技術協作裁切、透明、調色盤與上傳；原 ChatGPT 美術軌審定採用",
+      "artistApprovalMessage": "4d7a0175-ba49-4185-8ff2-e7df04edddf2",
+      "files": [
+        {
+          "path": "assets/buildings/hall-original.png",
+          "sha256": "fd77127e630b6a05b289bf77a3b4c9251aca481d15f40b2b9cfe83879f731aad",
+          "bytes": 7478,
+          "width": 128,
+          "height": 128,
+          "colorType": 3,
+          "blob": "2599c456fff165a432dc2bf8c60011a22c79c374"
+        }
+      ]
+    },
+    {
+      "sourceCommit": "99f049b37def7b266ce0cb7b6e0e6bffb71983d5",
+      "production": "ChatGPT 圖像生成與美術審定；ChatGPT 裁切、像素整理、透明與調色盤處理及水面無縫整理",
+      "artistApprovalMessage": "23f9c511-5b96-4423-9340-2719ea1b5561",
+      "files": [
+        {
+          "path": "assets/terrain/pine-original.png",
+          "sha256": "3cf59b8660ea52287e9a019d46f8d00b2a362356b8df7464f45aef7242a2e3c4",
+          "blob": "1832a0f9e2bcbce86e764cae4cf27f67a453781e",
+          "bytes": 3292,
+          "width": 64,
+          "height": 96,
+          "colorType": 3
+        },
+        {
+          "path": "assets/terrain/pine-snow-original.png",
+          "sha256": "9d4b8b2c79a8c36d05a45ae8a2cb01dc5bedfdcad4c9298b18b2f8c9398a7f2e",
+          "blob": "cfea792e3708042ccd1bbe64fe950b303f572057",
+          "bytes": 3411,
+          "width": 64,
+          "height": 96,
+          "colorType": 3
+        },
+        {
+          "path": "assets/terrain/tree-original.png",
+          "sha256": "181c43a5bd20dafe5c4894df420cce9660400e86d3dad958ccfe879d8b2c5e8b",
+          "blob": "4d459cd1e46a05d087bef9707dbff46366536014",
+          "bytes": 3194,
+          "width": 64,
+          "height": 96,
+          "colorType": 3
+        },
+        {
+          "path": "assets/terrain/tree-snow-original.png",
+          "sha256": "cb50e55d20582f6d3da20ee98130344a6c70391824b7702f9e97d5a16343373d",
+          "blob": "bb5db6842dc9cb6862c94d552c6a36fc35afcb05",
+          "bytes": 3497,
+          "width": 64,
+          "height": 96,
+          "colorType": 3
+        },
+        {
+          "path": "assets/terrain/water-original.png",
+          "sha256": "da1c052b5217a88e771996dfcd0ea7da6576a64fa22ff96b2fc43c3f3594636b",
+          "blob": "9acf6079c01fa86c0fc539b41b9c58f603969775",
+          "bytes": 2654,
+          "width": 128,
+          "height": 32,
+          "colorType": 2
+        }
+      ]
+    }
+  ]
+}

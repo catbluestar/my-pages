@@ -112,6 +112,22 @@ const {pathToFileURL}=require('node:url');const path=require('node:path');
  await page.evaluate(()=>{for(let x=24;x<36;x++)at(x,12).type='road';invalidate()});await page.locator('#map').focus();const heldStart=await page.evaluate(()=>player.x);await page.keyboard.down('ArrowRight');await page.waitForTimeout(650);await page.keyboard.up('ArrowRight');const heldEnd=await page.evaluate(()=>player.x);assert(heldEnd>=heldStart+3&&heldEnd<=heldStart+5);
  await page.keyboard.down('ArrowRight');await openSaves();await page.waitForTimeout(100);const modalPosition=await page.evaluate(()=>player.x);await page.waitForTimeout(400);assert.equal(await page.evaluate(()=>player.x),modalPosition);await closeSaves();await page.waitForTimeout(250);assert.equal(await page.evaluate(()=>player.x),modalPosition);await page.keyboard.up('ArrowRight');
  await page.evaluate(()=>{player.x=24;player.y=12;time=144;wood=0;treasury=200;syncCity()});await page.selectOption('#commissionGood','wood');await page.click('#acceptCommission');assert(await page.evaluate(()=>!!player.contract));await openSaves();await page.selectOption('#saveSlot','slot4');await page.click('#save');await page.waitForFunction(()=>!saving);await page.evaluate(()=>init());await page.click('#load');await page.waitForFunction(()=>!!player.contract);assert.equal(await page.evaluate(()=>simulationMode),'auto');const savedGold=await page.evaluate(()=>player.gold);await closeSaves();await page.evaluate(()=>{time=Math.ceil((player.contract.expires-480)/10);step()});assert.equal(await page.evaluate(()=>player.contract),undefined);assert.equal(await page.evaluate(()=>player.gold),savedGold);
+ // A playable village evening: schedules, observation, gifts and public supplies.
+ await page.evaluate(()=>{
+   init();paused=true;time=59;
+   for(const n of npcs){n.age=25;n.shop=null;n.energy=100;n.hunger=0;n.health=100;n.personality='social'}
+   const a=npcs[0],b=npcs[1];a.personality=b.personality='family';a.action=b.action='返家陪伴家人';b.home={...a.home};a.x=a.home.x-1;a.y=a.home.y;b.x=a.home.x;b.y=a.home.y+1;
+   step();refresh();draw();
+ });
+ assert.equal(await page.evaluate(()=>npcs[0].routine),'family');assert.equal(await page.evaluate(()=>npcs[0].familyBond),1,JSON.stringify(await page.evaluate(()=>({seed,time,minutePart,weather,a:npcs[0],b:npcs[1],homes:[...villageHomes].map(([key,list])=>({key,ids:list.map(n=>n.id)}))}))));
+ await tab('people');await page.selectOption('#residentSelect',await page.evaluate(()=>String(npcs[0].id)));await page.click('#locateResident');assert(await page.locator('#inspect').textContent().then(t=>t.includes('顧家')&&t.includes('家庭時光')));assert(await page.evaluate(()=>cam.x===npcs[0].x+.5));
+ if(process.env.VILLAGE_SCREENSHOT)await page.screenshot({path:process.env.VILLAGE_SCREENSHOT,fullPage:true});
+ await page.click('#mode');await page.waitForFunction(()=>mode==='player'&&!transitioning);
+ await page.evaluate(()=>{player.x=24;player.y=12;player.food=3;player.wood=10;wood=30;selected=npcs[0];npcs[0].x=23;npcs[0].y=12;npcs[0].hunger=40;npcs[0].playerAffinity=0;refresh()});
+ await tab('life');await page.click('#giftResident');assert(await page.locator('#giftResident').isDisabled());assert.equal(await page.evaluate(()=>player.food),2);assert.equal(await page.evaluate(()=>npcs[0].hunger),28);assert.equal(await page.evaluate(()=>npcs[0].playerAffinity),2);
+ await page.selectOption('#donationGood','wood');await page.fill('#donationQuantity','5');await page.click('#donateResource');assert.equal(await page.evaluate(()=>wood),35);assert.equal(await page.evaluate(()=>player.wood),5);assert.equal(await page.evaluate(()=>player.reputation.capital),1);
+ await openSaves();await page.selectOption('#saveSlot','slot3');await page.click('#save');await page.waitForFunction(()=>!saving);await page.evaluate(()=>init());await page.click('#load');await page.waitForFunction(()=>player.reputation?.capital===1);assert.equal(await page.evaluate(()=>npcs[0].playerAffinity),2);assert.equal(await page.evaluate(()=>npcs[0].personality),'family');await closeSaves();
+ await tab('policy');assert(await page.evaluate(()=>assets.audit().ready===Object.values(GENESIS_ASSETS).flatMap(g=>Object.values(g)).filter(d=>d.enabled).length&&assets.audit().loading===0&&assets.errors.size===0));
  // Version 4 river network in the rendered game, plus IndexedDB persistence.
  await page.evaluate(()=>{
    init();paused=true;seed=27;W=128;H=128;
@@ -128,7 +144,17 @@ const {pathToFileURL}=require('node:url');const path=require('node:path');
  await openSaves();await page.selectOption('#saveSlot','slot5');await page.click('#save');await page.waitForFunction(()=>!saving);await page.evaluate(()=>init());await page.click('#load');await page.waitForFunction(()=>W===128&&H===128&&seed===27);assert.equal(await page.evaluate(()=>terrainVersion),4);assert.equal(await page.evaluate(()=>JSON.stringify(world)),riverMap);await closeSaves();
  await page.evaluate(()=>expandWorld('east'));
  assert(await page.evaluate(()=>Array.from({length:32*H},(_,i)=>({x:128+i%32,y:Math.floor(i/32)})).every(p=>at(p.x,p.y).type===GenesisWorld.tile(seed,p.x,p.y,4).type)));
-  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(300);assert.equal(await page.locator('#map').count(),1);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.deepEqual(errors,[]);
- console.log('Chrome: minute clock, pause, zoning, policies, save/load, modes, day jump, mobile viewport, IndexedDB slots, autosave, export/import, cities/research/culture/trade, v0.8 commissions/mining/talk/held input, branching rivers/save/expansion: passed');
+ // Real Chrome stress run using the same finite-world fixture as Node.
+ await page.addScriptTag({path:path.resolve('tests/fixtures/large-town.js')});
+ const stress=[];
+ for(const quality of ['full','auto'])stress.push(await page.evaluate(quality=>{
+   makeStressTown(quality);const start=performance.now();for(let i=0;i<12;i++)step();syncCity();
+   return {mode:quality,population:npcs.length,plans:simulationStats.plans,near:simulationStats.near,far:simulationStats.far,ms:performance.now()-start,valid:Object.values(cities).every(c=>['food','wood','ore','fiber','treasury'].every(k=>Number.isFinite(c[k])&&c[k]>=0))};
+ },quality));
+ assert(stress.every(r=>r.population===1000&&r.valid));assert(stress[1].plans<stress[0].plans);assert.equal(stress[1].far,7);
+ const eveningStress=await page.evaluate(()=>{time=60;for(let i=0;i<11;i++)step();cam={x:W/2,y:H/2,z:Math.min(40/W,24/H)};const start=performance.now();for(let i=0;i<6;i++)draw();return {social:npcs.filter(n=>n.lastSocialDay===Math.floor(minutes()/1440)).length,drawMeanMs:(performance.now()-start)/6}});
+ assert(eveningStress.social>0);assert(Number.isFinite(eveningStress.drawMeanMs));console.log('Chrome 1000 residents',JSON.stringify({stress,eveningStress}));
+  await page.setViewportSize({width:390,height:844});await tab('life');await page.waitForTimeout(300);assert.equal(await page.locator('#donationQuantity').getAttribute('max'),'100');assert.equal(await page.locator('#map').count(),1);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.deepEqual(errors,[]);
+ console.log('Chrome: minute clock, pause, zoning, policies, save/load, modes, day jump, mobile viewport, IndexedDB slots, autosave, export/import, cities/research/culture/trade, v0.8 commissions/mining/talk/held input, branching rivers/save/expansion, village routines/gifts/donations/observation, 1000-resident simulation/render: passed');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

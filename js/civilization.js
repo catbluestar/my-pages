@@ -13,6 +13,7 @@ function daily(city,residents,shops){const r=city.research,education=residents.r
 function order(from,to,key,quantity,path){if(!['food','wood','ore','fiber'].includes(key)||from.id===to.id||!Number.isInteger(quantity)||quantity<1||!path||path.length<2)return null;const price=key==='food'?Math.max(1,from.price):key==='ore'?3:2,cost=quantity*price;if(from[key]<quantity||to.treasury<cost)return null;from[key]-=quantity;to.treasury-=cost;from.treasury+=cost;return {from:from.id,to:to.id,key,quantity,cost,path,index:0}}
 function advance(shipments,cities,walk){const remaining=[];for(const s of shipments){const next=s.path[s.index+1];if(!next||!cities[s.to]){if(!next&&cities[s.to])cities[s.to][s.key]+=s.quantity;else remaining.push(s);continue}if(!walk(next.x,next.y)){s.blocked=true;remaining.push(s);continue}s.blocked=false;s.index++;if(s.index===s.path.length-1)cities[s.to][s.key]+=s.quantity;else remaining.push(s)}return remaining}
 function validState(d){
+ if(root.GenesisVillage&&!root.GenesisVillage.validState(d))return false;
  if(!d.cities)return true;
  if(!d.cities.capital||typeof d.cities!=='object'||!Array.isArray(d.caravans))return false;
  const ids=Object.keys(d.cities),finite=n=>Number.isFinite(n)&&n>=0,point=p=>p&&Number.isInteger(p.x)&&Number.isInteger(p.y)&&p.x>=0&&p.y>=0&&p.x<d.W&&p.y<d.H;

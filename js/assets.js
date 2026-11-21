@@ -14,6 +14,9 @@
         image.src = def.src;
       }
       const entry = cache.get(def.src);
+      if(entry.status==='ready'&&(entry.image.naturalWidth!==def.frameWidth*def.columns||entry.image.naturalHeight!==def.frameHeight*def.rows)){
+        errors.set(def.src,'素材尺寸或圖集座標不符');return null;
+      }
       return entry.status === 'ready' ? { image: entry.image, def } : null;
     }
     function frame(ctx, group, id, column, row, x, y, width, height) {
@@ -26,7 +29,18 @@
       ctx.drawImage(image, column * fw, row * fh, fw, fh, x - width * def.anchorX / fw, y - height * def.anchorY / fh, width, height);
       return true;
     }
-    return { get, frame, errors };
+    function preload(){for(const [group,entries] of Object.entries(manifest))for(const id of Object.keys(entries))get(group,id)}
+    function audit(){
+      const report={ready:0,loading:0,waiting:0,error:0};
+      for(const entries of Object.values(manifest))for(const def of Object.values(entries)){
+        if(!def.enabled){report.waiting++;continue}
+        if(errors.has(def.src)){report.error++;continue}
+        const status=cache.get(def.src)?.status;
+        report[status==='ready'?'ready':status==='error'?'error':'loading']++;
+      }
+      return report;
+    }
+    return { get, frame, errors, preload, audit };
   }
   root.GenesisAssets = { create };
 })(typeof window === 'undefined' ? globalThis : window);

@@ -178,3 +178,5 @@ dialog::backdrop { background: #17120ec4 }
 .weather-controls input { width: 5.5rem }
 #weatherStatus { margin: .35rem 12px; color: #e2c8a4; font-size: .82rem }
 .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}#lifeReport,#lifeMessage{white-space:pre-line;line-height:1.7;font-size:13px}#boardHint,#simulationReport{font-size:12px;line-height:1.6;color:var(--muted)}
+
+#settlementReport,#nearbyReport,#assetReport{white-space:pre-line;font-size:13px;line-height:1.7;margin:.6rem 0}#residentSelect{width:100%}#donationQuantity{max-width:6rem}#panel-life label{display:flex;align-items:center;justify-content:space-between;gap:.5rem}#inspect{white-space:pre-line}
