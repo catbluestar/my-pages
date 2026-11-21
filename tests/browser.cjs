@@ -112,7 +112,23 @@ const {pathToFileURL}=require('node:url');const path=require('node:path');
  await page.evaluate(()=>{for(let x=24;x<36;x++)at(x,12).type='road';invalidate()});await page.locator('#map').focus();const heldStart=await page.evaluate(()=>player.x);await page.keyboard.down('ArrowRight');await page.waitForTimeout(650);await page.keyboard.up('ArrowRight');const heldEnd=await page.evaluate(()=>player.x);assert(heldEnd>=heldStart+3&&heldEnd<=heldStart+5);
  await page.keyboard.down('ArrowRight');await openSaves();await page.waitForTimeout(100);const modalPosition=await page.evaluate(()=>player.x);await page.waitForTimeout(400);assert.equal(await page.evaluate(()=>player.x),modalPosition);await closeSaves();await page.waitForTimeout(250);assert.equal(await page.evaluate(()=>player.x),modalPosition);await page.keyboard.up('ArrowRight');
  await page.evaluate(()=>{player.x=24;player.y=12;time=144;wood=0;treasury=200;syncCity()});await page.selectOption('#commissionGood','wood');await page.click('#acceptCommission');assert(await page.evaluate(()=>!!player.contract));await openSaves();await page.selectOption('#saveSlot','slot4');await page.click('#save');await page.waitForFunction(()=>!saving);await page.evaluate(()=>init());await page.click('#load');await page.waitForFunction(()=>!!player.contract);assert.equal(await page.evaluate(()=>simulationMode),'auto');const savedGold=await page.evaluate(()=>player.gold);await closeSaves();await page.evaluate(()=>{time=Math.ceil((player.contract.expires-480)/10);step()});assert.equal(await page.evaluate(()=>player.contract),undefined);assert.equal(await page.evaluate(()=>player.gold),savedGold);
+ // Version 4 river network in the rendered game, plus IndexedDB persistence.
+ await page.evaluate(()=>{
+   init();paused=true;seed=27;W=128;H=128;
+   world=Array.from({length:W*H},(_,i)=>generateTile(i%W,Math.floor(i/W)));
+   chunkWorld.rebuild(world,W,H);invalidate();cam={x:W/2,y:H/2,z:Math.min(40/W,24/H)};refresh();draw();
+ });
+ assert.equal(await page.evaluate(()=>terrainVersion),4);
+ assert(await page.evaluate(()=>{
+   const plan=GenesisWorld.riverPlan(seed,0,0);
+   return plan.channels.filter(c=>c.side!=='junction').length===4&&plan.channels.every(c=>c.points.every(p=>['water','bridge'].includes(at(Math.round(p.x),Math.round(p.y)).type)))&&world.some(t=>t.type==='bridge');
+ }));
+ if(process.env.RIVER_SCREENSHOT)await page.locator('#map').screenshot({path:process.env.RIVER_SCREENSHOT});
+ const riverMap=await page.evaluate(()=>JSON.stringify(world));
+ await openSaves();await page.selectOption('#saveSlot','slot5');await page.click('#save');await page.waitForFunction(()=>!saving);await page.evaluate(()=>init());await page.click('#load');await page.waitForFunction(()=>W===128&&H===128&&seed===27);assert.equal(await page.evaluate(()=>terrainVersion),4);assert.equal(await page.evaluate(()=>JSON.stringify(world)),riverMap);await closeSaves();
+ await page.evaluate(()=>expandWorld('east'));
+ assert(await page.evaluate(()=>Array.from({length:32*H},(_,i)=>({x:128+i%32,y:Math.floor(i/32)})).every(p=>at(p.x,p.y).type===GenesisWorld.tile(seed,p.x,p.y,4).type)));
   await page.setViewportSize({width:390,height:844});await page.waitForTimeout(300);assert.equal(await page.locator('#map').count(),1);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.deepEqual(errors,[]);
- console.log('Chrome: minute clock, pause, zoning, policies, save/load, modes, day jump, mobile viewport, IndexedDB slots, autosave, export/import, cities/research/culture/trade, v0.8 commissions/mining/talk/held input: passed');
+ console.log('Chrome: minute clock, pause, zoning, policies, save/load, modes, day jump, mobile viewport, IndexedDB slots, autosave, export/import, cities/research/culture/trade, v0.8 commissions/mining/talk/held input, branching rivers/save/expansion: passed');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
