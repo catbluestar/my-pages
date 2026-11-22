@@ -1,6 +1,13 @@
 # GENESIS — Codex 專案指引
 
-適用範圍：整個 repository。溝通語言：繁體中文。接續 v0.5，而非重做遊戲。開始前閱讀 GAME_DESIGN.md、ROADMAP.md、ART_GUIDELINES.md、CHANGELOG.md、VERSION_LOG.md，並核對實際程式與 git 狀態。
+適用範圍：整個 repository。溝通語言：繁體中文。接續 v0.5，而非重做遊戲。每次開始或重新接續，先讀 CHECKPOINT.md、checkpoints/latest.json 指向的快照，再閱讀 GAME_DESIGN.md、ROADMAP.md、ART_GUIDELINES.md、CHANGELOG.md、VERSION_LOG.md，核對實際程式與 GitHub 狀態。
+
+## 部分驗證後必須保存續接點（使用者 2026-11-23）
+- 每驗證完一批素材、一組功能或一輪測試，立即新增checkpoints/<時間>-<範圍>.json，更新CHECKPOINT.md及checkpoints/latest.json。保留舊快照，不覆寫歷史；未完成整體任務也要保存已驗證成果。
+- 記錄實際驗證範圍、結果／證據、相關commit／分支、已完成與待辦、限制／阻礙、下次第一步及不能重做的項目。分清「已接收／已上傳／待目視／已接受」，部分通過不等於全清單完成。
+- 檔案傳輸每段核對後，須保存原段及雜湊、範圍、下一offset到工作區art-inbox的對應檢查點／歷史；專案續接點連到該最新傳輸狀態。重新接續先驗證每段仍存在且hash吻合，不能只照舊offset跳過遺失資料。
+- 經驗證的程式／素材以工程分支提交保存，快照記錄可核對的已存在SHA；快照所在commit可由分支讀回取得，不預填尚未產生的SHA。接續前核對遠端HEAD及本機修改，避免覆蓋新進度。
+- 已通過且程式／素材hash未變的驗證沿用原紀錄；有新變更或未解決風險才重跑相應測試。不得反覆重跑相同重型模擬取代推進任務。全部正式素材驗收仍按原規範完成。
 
 ## 最新優先順序（使用者 2026-11-22，必須遵守）
 1. 統一像素素材、人物動畫、建築與環境視覺；正式美術一律交 ChatGPT 製作，Codex 負責驗收與程式整合。
