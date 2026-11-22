@@ -1,6 +1,6 @@
 // These PNGs are exports of the existing Canvas artwork.
 const placeholder = (name, frameWidth = 24, frameHeight = 24) => ({
-  enabled: true, src: 'assets/placeholder/' + name + '.png', frameWidth, frameHeight,
+  enabled: true, fallback:true, src: 'assets/placeholder/' + name + '.png', frameWidth, frameHeight,
   columns: 1, rows: 1, anchorX: 0, anchorY: 0
 });
 const buildingTypes = ['house-1', 'house-2', 'house-3', 'bakery', 'smith', 'market',
@@ -41,3 +41,63 @@ window.GENESIS_ASSETS = {
     }))),
   items: {}, effects: {}, ui: {}
 };
+
+const artManifest=window.GENESIS_ASSETS;
+// Only files received from ChatGPT and explicitly accepted by engineering enter
+// this list. Registering a requirement never claims that artwork exists.
+const receivedArtFiles=new Set(["assets/props/lamp-atlas.png", "assets/props/shop-sign.png", "assets/characters/gatherer.png", "assets/characters/baker.png", "assets/characters/blacksmith.png", "assets/characters/tailor.png", "assets/characters/innkeeper.png", "assets/characters/librarian.png", "assets/characters/teacher.png", "assets/characters/healer.png", "assets/props/fence-atlas.png", "assets/props/wall-atlas.png", "assets/props/caravan.png", "assets/effects/rain.png", "assets/effects/snow.png", "assets/effects/smoke.png", "assets/effects/flame.png", "assets/effects/talk.png", "assets/effects/light.png", "assets/effects/life.png", "assets/items/icons.png", "assets/ui/icons.png", "assets/props/bridge-atlas.png", "assets/terrain/sand.png", "assets/terrain/grass-drought.png", "assets/terrain/grass-snow.png", "assets/terrain/road-connections.png", "assets/terrain/shore.png", "assets/interiors/bakery-atlas.png", "assets/interiors/smith-atlas.png", "assets/interiors/market-atlas.png", "assets/interiors/tailor-atlas.png", "assets/interiors/library-atlas.png", "assets/interiors/school-atlas.png", "assets/props/city-center.png", "assets/props/notice-board.png", "assets/characters/farmer-work.png", "assets/characters/miner-work.png", "assets/characters/woodcutter-work.png", "assets/interiors/library/rug.png", "assets/interiors/library/left.png", "assets/interiors/library/right.png", "assets/interiors/inn-atlas.png", "assets/interiors/clinic-atlas.png"]);
+const artFile=(batch,src,frameWidth,frameHeight,columns=1,rows=1,extra={})=>({
+  enabled:receivedArtFiles.has(src),batch,src,frameWidth,frameHeight,columns,rows,
+  anchorX:0,anchorY:0,needsAlpha:true,...extra
+});
+// Atlas regions remain for repeatable surfaces. Every foreground object has its
+// own complete PNG, so a neighbouring object can never enter its source crop.
+const roomRegions={floor:[288,96,32,32],wall:[320,96,32,64],trim:[352,96,32,32]};
+for(const shop of buildingTypes.slice(3))for(const [slot,[sourceX,sourceY,w,h]] of Object.entries(roomRegions)){
+  artManifest.interiors[shop+'-'+slot]=artFile('A','assets/interiors/'+shop+'-atlas.png',w,h,1,1,{imageWidth:384,imageHeight:240,sourceX,sourceY,
+    approvedUsage:'surface-only'});
+}
+const interiorObjects={left:[192,128],right:[192,128],extra:[144,96],counter:[288,48],rug:[160,96],window:[64,48],decor:[48,48],door:[64,48]};
+for(const shop of buildingTypes.slice(3))for(const [slot,[width,height]] of Object.entries(interiorObjects)){
+  artManifest.interiors[shop+'-'+slot]=artFile('A','assets/interiors/'+shop+'/'+slot+'.png',width,height,1,1,
+    {standalone:true,safeInset:4,reviewStructure:slot==='rug'?'four-corners-and-continuous-woven-border':['left','right'].includes(slot)?'complete-sides-top-base-and-shelves':'complete-object'});
+}
+artManifest.props={
+  fence:artFile('B','assets/props/fence-atlas.png',32,64,5,1,{anchorX:16,anchorY:64,composition:'cardinal-segments'}),
+  wall:artFile('B','assets/props/wall-atlas.png',32,64,5,1,{anchorX:16,anchorY:64,composition:'cardinal-segments'}),
+  bridge:artFile('B','assets/props/bridge-atlas.png',32,32,4),
+  lamp:artFile('B','assets/props/lamp-atlas.png',32,64,2,1,{anchorX:16,anchorY:64}),
+  caravan:artFile('B','assets/props/caravan.png',48,48,4,4,{anchorX:24,anchorY:48,fps:8,directions:{down:0,left:1,right:2,up:3}}),
+  'city-center':artFile('B','assets/props/city-center.png',64,64,1,1,{anchorX:32,anchorY:64,safeInset:2}),
+  'notice-board':artFile('B','assets/props/notice-board.png',32,48,1,1,{anchorX:16,anchorY:48,safeInset:2}),
+  'shop-sign':artFile('B','assets/props/shop-sign.png',32,32,8)
+};
+for(const id of ['gatherer','baker','blacksmith','tailor','innkeeper','librarian','teacher','healer',
+  'farmer-work','woodcutter-work','miner-work','adult-farm','adult-chop','adult-mine']){
+  const working=id.endsWith('-work')||id.startsWith('adult-');
+  artManifest.characters[id]=artFile('C','assets/characters/'+id+'.png',working?48:32,working?64:48,4,4,
+    {anchorX:working?24:16,anchorY:working?64:48,...(working?{referenceHeight:48}:{}),fps:8,
+      directions:{down:0,left:1,right:2,up:3},idleFrame:0,walkFrames:[0,1,2,3]});
+}
+artManifest.characters['work-tools']=artFile('C','assets/characters/work-tools.png',48,64,4,12,{anchorX:24,anchorY:64,referenceHeight:48,safeInset:2,fps:8});
+const itemIcons=['food','wood','ore','fiber','bread','hoe','axe','coat','gold','rest','study','lesson','care','water','culture','home'];
+const uiIcons=['commission','deliver','mine','talk','reputation','irrigation','housing','logistics','academy','festival','save','load','export','import','gift','donate',
+  'inspect','relocate','plant','harvest','gather','trade','eat','rest','pause','play','city','research','policy','people','economy','weather'];
+for(const [group,icons,height] of [['items',itemIcons,64],['ui',uiIcons,128]])for(const [i,id] of icons.entries()){
+  artManifest[group][id]=artFile('D','assets/'+group+'/icons.png',32,32,1,1,{imageWidth:256,imageHeight:height,sourceX:i%8*32,sourceY:Math.floor(i/8)*32});
+}
+for(const id of ['rain','snow','smoke','flame','talk'])artManifest.effects[id]=artFile('D','assets/effects/'+id+'.png',32,32,4,1,{fps:8});
+artManifest.effects.light=artFile('D','assets/effects/light.png',64,64,4,1,{fps:4,anchorX:32,anchorY:32});
+artManifest.effects.life=artFile('D','assets/effects/life.png',32,32,4,3,{fps:6});
+for(const id of ['sand','grass-drought','grass-snow'])artManifest.terrain[id+'-original']=artFile('D','assets/terrain/'+id+'.png',32,32,4,1,{needsAlpha:false});
+artManifest.terrain['road-connections']=artFile('D','assets/terrain/road-connections.png',32,32,16,1,{needsAlpha:false});
+artManifest.terrain.shore=artFile('D','assets/terrain/shore.png',32,32,16);
+
+const artSpecs=[];window.GENESIS_ART_FILES=artSpecs;
+for(const [group,entries] of Object.entries(artManifest))for(const [id,d] of Object.entries(entries))if(d.batch){
+  let file=artSpecs.find(f=>f.path===d.src);
+  if(!file){file={path:d.src,batch:d.batch,width:d.imageWidth??d.frameWidth*d.columns,height:d.imageHeight??d.frameHeight*d.rows,alpha:d.needsAlpha,regions:[]};artSpecs.push(file)}
+  file.regions.push({group,id,x:d.sourceX??0,y:d.sourceY??0,width:d.frameWidth,height:d.frameHeight,columns:d.columns,rows:d.rows,
+    ...(d.safeInset?{safeInset:d.safeInset}:{}),...(d.referenceHeight?{referenceHeight:d.referenceHeight}:{}),...(d.opaquePoints?{opaquePoints:d.opaquePoints}:{}),
+    ...(d.standalone?{standalone:true,reviewStructure:d.reviewStructure}:{}),...(d.approvedUsage?{approvedUsage:d.approvedUsage}:{})});
+}

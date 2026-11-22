@@ -90,9 +90,9 @@ canvas { width: 100%; display: block; height: auto; image-rendering: pixelated }
 #map:focus-visible { outline-offset: -3px }
 .sceneFrame { position: relative; isolation: isolate; background: #273931 }
 .sceneBadge {
-  position: absolute; top: 11px; left: 11px; z-index: 1; pointer-events: none;
-  background: #28241aea; border: 1px solid #b69a64; padding: 5px 10px;
-  border-radius: 4px; color: var(--gold); font-size: .8rem;
+  position: static; pointer-events: none;
+  background: #28241a; border-top: 1px solid #b69a64; padding: 5px 10px;
+  color: var(--gold); font-size: .8rem;
 }
 .sceneFade {
   position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; opacity: 0;
@@ -180,3 +180,5 @@ dialog::backdrop { background: #17120ec4 }
 .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}#lifeReport,#lifeMessage{white-space:pre-line;line-height:1.7;font-size:13px}#boardHint,#simulationReport{font-size:12px;line-height:1.6;color:var(--muted)}
 
 #settlementReport,#nearbyReport,#assetReport{white-space:pre-line;font-size:13px;line-height:1.7;margin:.6rem 0}#residentSelect{width:100%}#donationQuantity{max-width:6rem}#panel-life label{display:flex;align-items:center;justify-content:space-between;gap:.5rem}#inspect{white-space:pre-line}
+/* Atlas icons are decorative. The existing text remains the accessible label. */
+.art-icon-label::before{content:"";display:inline-block;width:18px;height:18px;margin-inline-end:6px;vertical-align:-4px;flex:0 0 18px;background-image:var(--art-src);background-size:var(--art-size);background-position:var(--art-position);background-repeat:no-repeat;image-rendering:pixelated}

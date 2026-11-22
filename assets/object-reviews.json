@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "rule": "格式與透明只作初檢。獨立室內物件須比對完整原稿、構件與實際遊戲，通過後記錄原檔SHA。",
+  "items": [
+    {
+      "id": "library-rug",
+      "file": "assets/interiors/library/rug.png",
+      "blob": "fd7303139e82ecae3307f3de313a05bbb34cacb0",
+      "sha256": "dfc2939844bcb81fadcc618d09120b001214d8f294e4673b457056045c2f7f8c",
+      "status": "accepted",
+      "sourceCommit": "45ca7b4fd5b305704465eea9bee3c5e0ac4e9b06",
+      "original": {
+        "path": "art-review/library/rug-source.png",
+        "blob": "94ab625ab3f7d560038c9799711709408dea106b",
+        "sha256": "9a5bd33a945b4dbeb70412ec71875cb7fecb9dc409e3494dc066444c4416ac01",
+        "width": 640,
+        "height": 384
+      },
+      "artReview": "ChatGPT 原創完整單物件及結構審定",
+      "engineeringReview": [
+        "對照完整來源，四角及外輪廓俱全",
+        "四邊織邊與流蘇連續",
+        "遊戲中完整等比顯示，無source rectangle"
+      ],
+      "reviewedAt": "2026-11-22"
+    },
+    {
+      "id": "library-left",
+      "file": "assets/interiors/library/left.png",
+      "blob": "bde1e554e6bd847150b15fa926beed1dc42138e2",
+      "sha256": "05583fb2ff3e533c87c324bf073e55b46776d1626b2ed219c0eb27d4685e3f6d",
+      "status": "accepted",
+      "sourceCommit": "45ca7b4fd5b305704465eea9bee3c5e0ac4e9b06",
+      "original": {
+        "path": "art-review/library/left-source.png",
+        "blob": "39f12ecf3a4ad9e7013bc9e56f680c2f247bb117",
+        "sha256": "c04789adc54af5689c05a99820a25129e962b959e6402fbb9fa3f03682848df2",
+        "width": 576,
+        "height": 384
+      },
+      "artReview": "ChatGPT 原創完整單物件及結構審定",
+      "engineeringReview": [
+        "對照完整來源，左右側柱與頂板完整",
+        "底座／櫃腳與層板或玻璃門完整",
+        "遊戲中完整等比顯示，無source rectangle"
+      ],
+      "reviewedAt": "2026-11-22"
+    },
+    {
+      "id": "library-right",
+      "file": "assets/interiors/library/right.png",
+      "blob": "5b48336f51e1d084e70093a65652ed54ebeeff87",
+      "sha256": "de29e9015a0e0393b7a922634162319a64a758a59be0ccc36bbaf7264f27c488",
+      "status": "accepted",
+      "sourceCommit": "45ca7b4fd5b305704465eea9bee3c5e0ac4e9b06",
+      "original": {
+        "path": "art-review/library/right-source.png",
+        "blob": "bdb214db98edfedc1ca216ff0ffb5e133bf578b3",
+        "sha256": "1ccefa243e24ec65f6ebf8c4989537edff0e945efc5ba4166fa80ed65545e866",
+        "width": 576,
+        "height": 384
+      },
+      "artReview": "ChatGPT 原創完整單物件及結構審定",
+      "engineeringReview": [
+        "對照完整來源，左右側柱與頂板完整",
+        "底座／櫃腳與層板或玻璃門完整",
+        "遊戲中完整等比顯示，無source rectangle"
+      ],
+      "reviewedAt": "2026-11-22"
+    }
+  ]
+}
