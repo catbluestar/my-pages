@@ -1,8 +1,8 @@
 # GENESIS 開發續接點
 
-更新：2026-11-23 01:39:23（Asia/Taipei）。這是部分驗證存檔點，整體任務尚未完成。
+更新：2026-11-23 02:11:22（Asia/Taipei）。這是部分驗證存檔點，整體任務尚未完成。
 
-每次重新接續先讀本檔，再讀 [最新索引](checkpoints/latest.json) 與 [完整快照](checkpoints/2026-11-23-013923-art-44-source-resume.json)。保留每個歷史快照；後續傳輸以工作區最新狀態為準。
+每次重新接續先讀本檔，再讀 [最新索引](checkpoints/latest.json) 與 [完整快照](checkpoints/2026-11-23-021122-source-72000-awaiting-original.json)。保留每個歷史快照；後續傳輸以工作區最新狀態為準。
 
 ## 已驗證範圍
 
@@ -14,12 +14,16 @@
 
 ## 下次先做這件事
 
-接續圖書館桌椅完整原稿extra-source.png傳輸。本快照已核對 **45000／145876個Base64字元**；完整PNG尚未收到，extra正式圖仍未啟用。
+接續圖書館桌椅完整原稿extra-source.png傳輸。本快照已核對 **72000／145876個Base64字元**；完整PNG尚未收到，extra正式圖仍未啟用。
 
 1. 讀工作區根目錄art-inbox/transfers/library-extra/source-transfer-state.json與GENESIS_WORK_ART_DELIVERY.json。它們可能比本快照新，不能直接套用舊offset。
-2. 核對狀態列出的每個canonical段檔存在且hash正確，再從最新缺口繼續。此刻nextOffset為45000，每段3000字元。
+2. 核對狀態列出的每個canonical段檔存在且hash正確，再從最新缺口繼續。此刻nextOffset為72000，每段3000字元。
 3. 先查看接收Work的進度，避免兩處同時催同段。原稿到齊後校完整109405bytes／SHA256／Git blob／CRC，逐張比對構件與遊戲，再啟用；尺寸432×288，精確hash見JSON快照。
 4. 完成後接圖書館櫃台／窗／裝飾／門、其餘7室56件、工具與成人工作4件。每驗證一部分，建立下一個存檔點。
+
+## 目前阻礙與需要的原檔
+
+原美術對話曾確認extra-source.png仍可讀，但72,000字元之後的三次小段請求沒有回覆。若原稿已直接交入，優先檢查工作區art-inbox/extra-source.png並核對原始109405bytes及快照中的SHA；不能把檔案確認或部分Base64算作PNG驗收。也可從指定ChatGPT真正上傳的素材commit取得完整原稿。取得原檔後才繼續結構、遊戲及來源驗收。
 
 ## 派工與禁止事項
 
