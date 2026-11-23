@@ -164,3 +164,9 @@ ChatGPT在原環境實際對照完整原稿與正式PNG審定，來源JSON提交
 ChatGPT在原環境實際對照完整原稿與正式PNG審定，來源JSON提交7dfdcb983a2a8bd01c00442373613346bf36413d。工程獨立核完整PNG bytes／Git blob／SHA256／CRC／4px透明、逐件可見構件與真Chrome整室全圖等比／原碰撞；收到原PNG bytes原樣整合，不代畫／重編碼。高解析原稿仍由美術環境保有，未冒稱工程下載。有限色盤後期由ChatGPT負責並重新審定，若有色階／半透明變化已如實記錄，不冒稱與原RGBA逐像素相同。
 
 正式整合Chrome 105實檔／167區域、213ready／4waiting／0loading／error，八室／圖示通過，工作播放仍pending，使用開發待件旗標，非全項終驗。完整室內：library/bakery/smith/market/tailor/inn/school/clinic；總計105／109接受、4待（其餘0室0件及工作4件）。依已取得main授權分批發布，再驗公開站。正確網址為https://genesis.catbluestar0416.workers.dev/，不更動部署設定；模擬規則未變，不重跑相同長模擬。全109無略過與必要終驗仍待。
+
+### 2026-11-23：工具48格候選驗收續接點
+
+指定ChatGPT的完整工具PNG從GitHub19個UTF8 parts原bytes還原，39748bytes／SHA256 924d9a0fe24cc719d63862df62a96c9a4c22f32f9b5c3ebe6283c4c534c983e2，PNG提交abe78d222f7415abeadecc47d4a2e5364601076c與ledger0ecbc0151d6cd82d18f2616853f5d9c3d0b89220已讀回一致。真Chrome隔離候選48格bbox±3／透明2px／無孤立上方橫條通過，兩張全部48格冬裝疊圖已獨立目視，原生工具尺度及腳底保持。候選106檔／168區域／214ready3waiting0error；正式manifest仍105／109，未啟用待件或冒稱全109完成。
+
+最後3成人RGBA工作圖已交指定原ChatGPT製作，以真原成人外貌及已過工具為基準；工程不代畫、不換人／量化或降測試門檻。兩原PNG與本批來源完整保留，舊4退稿已封存供歷史，不得誤採。接續新parts／來源JSON、48成人格與完整96工作格、109無略過美術／必要Chrome及正式網站驗證。入口／部署／住宅830500e及同hash已過回歸不變。
