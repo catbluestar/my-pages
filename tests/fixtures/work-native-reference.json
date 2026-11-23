@@ -1,0 +1,40 @@
+{
+  "purpose": "只讀美術／回歸參考，不是已修正正式工作動畫；保留ChatGPT原始bytes",
+  "formalRuntimeEnabled": false,
+  "references": [
+    {
+      "path": "tests/fixtures/work-tools-native-reference.png",
+      "sourcePath": "assets/characters/work-tools.png",
+      "sourceCommit": "c85abde3e71a89a06e03ed7df4a4b8f4a974f7af",
+      "blob": "99931d79ba0781f5b2a0a348c9b1b4f3472b6240",
+      "sha256": "c7f2f22e80e23da10a3d3f692a7f19198b304d2c9fc7195c14072f62fe113f23",
+      "bytes": 38448,
+      "size": [
+        128,
+        576
+      ],
+      "publicURL": "https://genesis.catbluestar0416.workers.dev/tests/fixtures/work-tools-native-reference.png",
+      "readOnlyReference": true
+    },
+    {
+      "path": "tests/fixtures/adult-native-reference.png",
+      "sourcePath": "assets/characters/adult.png",
+      "sourceCommit": "d8bb47ace9f1d9e26a92418a130a5f884c52731a",
+      "blob": "685958bf8d4245cec868f61cefbbf17628c8f816",
+      "sha256": "46fdd6e6264a886400cd7c3efea6afa10efa26bfe035a66831c907ed94d94cdb",
+      "bytes": 36544,
+      "size": [
+        128,
+        192
+      ],
+      "publicURL": "https://genesis.catbluestar0416.workers.dev/tests/fixtures/adult-native-reference.png",
+      "readOnlyReference": true
+    }
+  ],
+  "knownToolRepairsRequired": [
+    "新格48x64以+8,+16容納原生32x48，工具不放大",
+    "row6 col2上方孤立23x1碎片需美術清理",
+    "row5 col2接觸幀用美術審定後清理右向row6 col2鏡像修復",
+    "tests/fixtures/tool-anchor-reference.json為48幀握持位置契約，tolerance3不能放寬"
+  ]
+}
