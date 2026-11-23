@@ -1,0 +1,217 @@
+{
+  "status": "source-native-and-actual-browser-accepted",
+  "artLedgerCommit": "75b89430a46ced34be9c299d38598a629136c611",
+  "items": [
+    {
+      "file": "assets/characters/work-tools.png",
+      "sha256": "924d9a0fe24cc719d63862df62a96c9a4c22f32f9b5c3ebe6283c4c534c983e2",
+      "blob": "7b41fed9b15f4b1767115b8ea5ff30a1bf099d57",
+      "sourceCommit": "abe78d222f7415abeadecc47d4a2e5364601076c",
+      "artReview": {
+        "decision": "採用",
+        "details": "以原生 32×48 工具像素按 (+8,+16) 放入 48×64 透明格，不縮放。依原順序 12 列、4 欄重排，0–3 鋤地、4–7 砍木、8–11 挖礦，各組下／左／右／上。清除原 0-based row6,col2 顶端 y=0 的 23px 水平游離條及同列 2px 碎片，再以修復後 row6,col2 水平鏡像重建受損原 row5,col2。48 格最大連通前景 bbox 與工程提供參考值逐項偏差 ≤3px，全格四邊透明 ≥2px，對原成人 32×48 做原生疊圖目視檢查；未進行 Chrome／冬裝工程端實測，待工程 ACK。"
+      },
+      "sourceReferences": [
+        {
+          "path": "/mnt/data/genesis-native-work-tools.png",
+          "commit": "c85abde3e71a89a06e03ed7df4a4b8f4a974f7af",
+          "sha256": "c7f2f22e80e23da10a3d3f692a7f19198b304d2c9fc7195c14072f62fe113f23",
+          "bytes": 38448,
+          "width": 128,
+          "height": 576
+        },
+        {
+          "path": "/mnt/data/genesis-native-adult.png",
+          "commit": "d8bb47ace9f1d9e26a92418a130a5f884c52731a",
+          "sha256": "46fdd6e6264a886400cd7c3efea6afa10efa26bfe035a66831c907ed94d94cdb",
+          "bytes": 36544,
+          "width": 128,
+          "height": 192
+        }
+      ],
+      "artReviewMessage": "b5946509-5af8-40a9-86e3-0e40f1511fb4",
+      "engineeringNativeReview": [
+        "Viewed actual complete native PNG, all rows and phases, rather than reference images.",
+        "Visible full tools/hand grip, no large grid spill or upper orphan strip; native density/foot anchor consistent.",
+        "All48winter-coat overlays viewed in tools-v1/tool-overlay-review-0.png and1.png; same sourceSHA, previous review retained."
+      ],
+      "status": "accepted",
+      "integratedGameEvidence": {
+        "allowPending": false,
+        "workFrames": 96,
+        "toolBoundsTolerance": 3,
+        "originalAdultHeadPixelMinimum": 0.8,
+        "playback": "passed",
+        "winterCoatAndNoExtraProduction": "passed",
+        "artReport": "art-inbox/revalidation/art-browser-109.log"
+      }
+    },
+    {
+      "file": "assets/characters/adult-farm.png",
+      "sha256": "3d1a75292b48263b970b73dad9b693c844da26b5fbd6527cb9712f293fcd3843",
+      "blob": "3b5658247b1f62e791cd1c4c7d3c58a3dbdb4a79",
+      "sourceCommit": "90ceaf41f8367a15f6012f15a5722c7bca05bc50",
+      "artReview": {
+        "decision": "採用",
+        "details": "以原成人32×48 RGBA的相同棕髮橄欖棕衣人物，依原列方向下／左／右／上，四相位原生貼到每格(+8,+16)，與已通過工程 Chrome 的 work-tools 對應鋤地動作逐格原生疊圖審視。保持原頭部像素（準備幀及各相位不透明頭部RGBA一致率100%）、工具手握與原尺度、無縮放、不量化抖色；為符合底邊至少2px透明，僅將原靴底最後兩列歸透明，腳底位於 y=61（與(24,64)錨點相差3px）。48×64各格四側透明安全邊≥2px，原始兩PNG唯讀保留。工程端冬裝／Chrome成人16格尚待驗證，這裡是ChatGPT美術審定。"
+      },
+      "sourceReferences": [
+        {
+          "path": "/mnt/data/genesis-native-adult.png",
+          "commit": "d8bb47ace9f1d9e26a92418a130a5f884c52731a",
+          "sha256": "46fdd6e6264a886400cd7c3efea6afa10efa26bfe035a66831c907ed94d94cdb",
+          "bytes": 36544,
+          "width": 128,
+          "height": 192
+        },
+        {
+          "path": "/mnt/data/genesis-native-work-tools.png",
+          "commit": "c85abde3e71a89a06e03ed7df4a4b8f4a974f7af",
+          "sha256": "c7f2f22e80e23da10a3d3f692a7f19198b304d2c9fc7195c14072f62fe113f23",
+          "bytes": 38448,
+          "width": 128,
+          "height": 576
+        },
+        {
+          "path": "assets/characters/work-tools.png",
+          "commit": "abe78d222f7415abeadecc47d4a2e5364601076c",
+          "sha256": "924d9a0fe24cc719d63862df62a96c9a4c22f32f9b5c3ebe6283c4c534c983e2",
+          "bytes": 39748,
+          "width": 192,
+          "height": 768
+        }
+      ],
+      "artReviewMessage": "b5946509-5af8-40a9-86e3-0e40f1511fb4",
+      "engineeringNativeReview": [
+        "Viewed actual complete native PNG, all rows and phases, rather than reference images.",
+        "Visible full tools/hand grip, no large grid spill or upper orphan strip; native density/foot anchor consistent.",
+        "Original brown-haired adult head and olive-brown clothes maintained; exact raw RGBA preparation head checks pass in all4directions.",
+        "Artist explicitly trimmed last2boot-bottom rows for2pxsafeInset; visible boot silhouettes remain complete within canvas, source originals kept unchanged.",
+        "Actual Chrome work-animation-review.png compared down4phases to original32x48; all4directions16frames passed existing frame/head/feet checks."
+      ],
+      "status": "accepted",
+      "integratedGameEvidence": {
+        "allowPending": false,
+        "workFrames": 96,
+        "toolBoundsTolerance": 3,
+        "originalAdultHeadPixelMinimum": 0.8,
+        "playback": "passed",
+        "winterCoatAndNoExtraProduction": "passed",
+        "artReport": "art-inbox/revalidation/art-browser-109.log"
+      }
+    },
+    {
+      "file": "assets/characters/adult-chop.png",
+      "sha256": "1a1b735f51e14abc8d67f6ad669efba0c0daea16592b7392a90cc1015f0c4126",
+      "blob": "f6607f7544a45e34f9c8ac2f2b280c3aedf406e1",
+      "sourceCommit": "90ceaf41f8367a15f6012f15a5722c7bca05bc50",
+      "artReview": {
+        "decision": "採用",
+        "details": "以原成人32×48 RGBA的相同棕髮橄欖棕衣人物，依原列方向下／左／右／上，四相位原生貼到每格(+8,+16)，與已通過工程 Chrome 的 work-tools 對應砍木動作逐格原生疊圖審視。保持原頭部像素（準備幀及各相位不透明頭部RGBA一致率100%）、工具手握與原尺度、無縮放、不量化抖色；為符合底邊至少2px透明，僅將原靴底最後兩列歸透明，腳底位於 y=61（與(24,64)錨點相差3px）。48×64各格四側透明安全邊≥2px，原始兩PNG唯讀保留。工程端冬裝／Chrome成人16格尚待驗證，這裡是ChatGPT美術審定。"
+      },
+      "sourceReferences": [
+        {
+          "path": "/mnt/data/genesis-native-adult.png",
+          "commit": "d8bb47ace9f1d9e26a92418a130a5f884c52731a",
+          "sha256": "46fdd6e6264a886400cd7c3efea6afa10efa26bfe035a66831c907ed94d94cdb",
+          "bytes": 36544,
+          "width": 128,
+          "height": 192
+        },
+        {
+          "path": "/mnt/data/genesis-native-work-tools.png",
+          "commit": "c85abde3e71a89a06e03ed7df4a4b8f4a974f7af",
+          "sha256": "c7f2f22e80e23da10a3d3f692a7f19198b304d2c9fc7195c14072f62fe113f23",
+          "bytes": 38448,
+          "width": 128,
+          "height": 576
+        },
+        {
+          "path": "assets/characters/work-tools.png",
+          "commit": "abe78d222f7415abeadecc47d4a2e5364601076c",
+          "sha256": "924d9a0fe24cc719d63862df62a96c9a4c22f32f9b5c3ebe6283c4c534c983e2",
+          "bytes": 39748,
+          "width": 192,
+          "height": 768
+        }
+      ],
+      "artReviewMessage": "b5946509-5af8-40a9-86e3-0e40f1511fb4",
+      "engineeringNativeReview": [
+        "Viewed actual complete native PNG, all rows and phases, rather than reference images.",
+        "Visible full tools/hand grip, no large grid spill or upper orphan strip; native density/foot anchor consistent.",
+        "Original brown-haired adult head and olive-brown clothes maintained; exact raw RGBA preparation head checks pass in all4directions.",
+        "Artist explicitly trimmed last2boot-bottom rows for2pxsafeInset; visible boot silhouettes remain complete within canvas, source originals kept unchanged.",
+        "Actual Chrome work-animation-review.png compared down4phases to original32x48; all4directions16frames passed existing frame/head/feet checks."
+      ],
+      "status": "accepted",
+      "integratedGameEvidence": {
+        "allowPending": false,
+        "workFrames": 96,
+        "toolBoundsTolerance": 3,
+        "originalAdultHeadPixelMinimum": 0.8,
+        "playback": "passed",
+        "winterCoatAndNoExtraProduction": "passed",
+        "artReport": "art-inbox/revalidation/art-browser-109.log"
+      }
+    },
+    {
+      "file": "assets/characters/adult-mine.png",
+      "sha256": "5299c6fa10b0d70ddd42a56fee1de6dcd7d5223bbac2c49254caa92e831e5a83",
+      "blob": "eee8e3f83a27cdd3e894130070b37cd5e5035751",
+      "sourceCommit": "90ceaf41f8367a15f6012f15a5722c7bca05bc50",
+      "artReview": {
+        "decision": "採用",
+        "details": "以原成人32×48 RGBA的相同棕髮橄欖棕衣人物，依原列方向下／左／右／上，四相位原生貼到每格(+8,+16)，與已通過工程 Chrome 的 work-tools 對應挖礦動作逐格原生疊圖審視。保持原頭部像素（準備幀及各相位不透明頭部RGBA一致率100%）、工具手握與原尺度、無縮放、不量化抖色；為符合底邊至少2px透明，僅將原靴底最後兩列歸透明，腳底位於 y=61（與(24,64)錨點相差3px）。48×64各格四側透明安全邊≥2px，原始兩PNG唯讀保留。工程端冬裝／Chrome成人16格尚待驗證，這裡是ChatGPT美術審定。"
+      },
+      "sourceReferences": [
+        {
+          "path": "/mnt/data/genesis-native-adult.png",
+          "commit": "d8bb47ace9f1d9e26a92418a130a5f884c52731a",
+          "sha256": "46fdd6e6264a886400cd7c3efea6afa10efa26bfe035a66831c907ed94d94cdb",
+          "bytes": 36544,
+          "width": 128,
+          "height": 192
+        },
+        {
+          "path": "/mnt/data/genesis-native-work-tools.png",
+          "commit": "c85abde3e71a89a06e03ed7df4a4b8f4a974f7af",
+          "sha256": "c7f2f22e80e23da10a3d3f692a7f19198b304d2c9fc7195c14072f62fe113f23",
+          "bytes": 38448,
+          "width": 128,
+          "height": 576
+        },
+        {
+          "path": "assets/characters/work-tools.png",
+          "commit": "abe78d222f7415abeadecc47d4a2e5364601076c",
+          "sha256": "924d9a0fe24cc719d63862df62a96c9a4c22f32f9b5c3ebe6283c4c534c983e2",
+          "bytes": 39748,
+          "width": 192,
+          "height": 768
+        }
+      ],
+      "artReviewMessage": "b5946509-5af8-40a9-86e3-0e40f1511fb4",
+      "engineeringNativeReview": [
+        "Viewed actual complete native PNG, all rows and phases, rather than reference images.",
+        "Visible full tools/hand grip, no large grid spill or upper orphan strip; native density/foot anchor consistent.",
+        "Original brown-haired adult head and olive-brown clothes maintained; exact raw RGBA preparation head checks pass in all4directions.",
+        "Artist explicitly trimmed last2boot-bottom rows for2pxsafeInset; visible boot silhouettes remain complete within canvas, source originals kept unchanged.",
+        "Actual Chrome work-animation-review.png compared down4phases to original32x48; all4directions16frames passed existing frame/head/feet checks."
+      ],
+      "status": "accepted",
+      "integratedGameEvidence": {
+        "allowPending": false,
+        "workFrames": 96,
+        "toolBoundsTolerance": 3,
+        "originalAdultHeadPixelMinimum": 0.8,
+        "playback": "passed",
+        "winterCoatAndNoExtraProduction": "passed",
+        "artReport": "art-inbox/revalidation/art-browser-109.log"
+      }
+    }
+  ],
+  "requiredBeforePublication": [
+    "96 work frames, original adult identity and tool anchors",
+    "full art-browser without ART_ALLOW_PENDING",
+    "actual work playback / winter coat / no extra production"
+  ]
+}

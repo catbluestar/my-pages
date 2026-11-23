@@ -4,21 +4,64 @@
   "repository": "catbluestar/my-pages",
   "sourceBranch": "art/genesis-v09-20261122",
   "artLeadThread": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
-  "status": "in-progress-standalone-objects",
+  "status": "109 accepted; no-skip art verification passed; public release verification pending",
   "integration": "Codex 僅驗收與工程整合。PNG 原始 bytes 與來源 Git blob / SHA-256 相同，未重繪或重編碼。",
   "acceptance": {
-    "files": 105,
+    "files": 109,
     "requiredFiles": 109,
-    "pendingFiles": 4,
-    "pending": [
-      "assets/characters/adult-farm.png",
-      "assets/characters/adult-chop.png",
-      "assets/characters/adult-mine.png",
-      "assets/characters/work-tools.png"
-    ],
+    "pendingFiles": 0,
+    "pending": [],
     "note": "取代原45檔atlas前景方案。前景須完整物件原稿/構件/遊戲顯示審查；八atlas僅批准floor/wall/trim使用。"
   },
   "files": [
+    {
+      "path": "assets/characters/adult-chop.png",
+      "blob": "f6607f7544a45e34f9c8ac2f2b280c3aedf406e1",
+      "sha256": "1a1b735f51e14abc8d67f6ad669efba0c0daea16592b7392a90cc1015f0c4126",
+      "bytes": 33279,
+      "width": 192,
+      "height": 256,
+      "sourceCommit": "90ceaf41f8367a15f6012f15a5722c7bca05bc50",
+      "colorType": 6,
+      "producer": "ChatGPT 美術軌",
+      "artReviewMessage": "b5946509-5af8-40a9-86e3-0e40f1511fb4",
+      "artReviewDocument": {
+        "path": "art-review/deliveries/work-final4.json",
+        "commit": "75b89430a46ced34be9c299d38598a629136c611"
+      }
+    },
+    {
+      "path": "assets/characters/adult-farm.png",
+      "blob": "3b5658247b1f62e791cd1c4c7d3c58a3dbdb4a79",
+      "sha256": "3d1a75292b48263b970b73dad9b693c844da26b5fbd6527cb9712f293fcd3843",
+      "bytes": 33584,
+      "width": 192,
+      "height": 256,
+      "sourceCommit": "90ceaf41f8367a15f6012f15a5722c7bca05bc50",
+      "colorType": 6,
+      "producer": "ChatGPT 美術軌",
+      "artReviewMessage": "b5946509-5af8-40a9-86e3-0e40f1511fb4",
+      "artReviewDocument": {
+        "path": "art-review/deliveries/work-final4.json",
+        "commit": "75b89430a46ced34be9c299d38598a629136c611"
+      }
+    },
+    {
+      "path": "assets/characters/adult-mine.png",
+      "blob": "eee8e3f83a27cdd3e894130070b37cd5e5035751",
+      "sha256": "5299c6fa10b0d70ddd42a56fee1de6dcd7d5223bbac2c49254caa92e831e5a83",
+      "bytes": 34131,
+      "width": 192,
+      "height": 256,
+      "sourceCommit": "90ceaf41f8367a15f6012f15a5722c7bca05bc50",
+      "colorType": 6,
+      "producer": "ChatGPT 美術軌",
+      "artReviewMessage": "b5946509-5af8-40a9-86e3-0e40f1511fb4",
+      "artReviewDocument": {
+        "path": "art-review/deliveries/work-final4.json",
+        "commit": "75b89430a46ced34be9c299d38598a629136c611"
+      }
+    },
     {
       "path": "assets/characters/baker.png",
       "blob": "20f018bdaee032cad0805c0b6b7fb584a6722be7",
@@ -139,6 +182,22 @@
       "colorType": 6,
       "sourceCommit": "921b5e5a6e1d4c85d6c203a4f1e418e7d3090773",
       "producer": "ChatGPT 美術軌"
+    },
+    {
+      "path": "assets/characters/work-tools.png",
+      "blob": "7b41fed9b15f4b1767115b8ea5ff30a1bf099d57",
+      "sha256": "924d9a0fe24cc719d63862df62a96c9a4c22f32f9b5c3ebe6283c4c534c983e2",
+      "bytes": 39748,
+      "width": 192,
+      "height": 768,
+      "sourceCommit": "abe78d222f7415abeadecc47d4a2e5364601076c",
+      "colorType": 6,
+      "producer": "ChatGPT 美術軌",
+      "artReviewMessage": "b5946509-5af8-40a9-86e3-0e40f1511fb4",
+      "artReviewDocument": {
+        "path": "art-review/deliveries/work-final4.json",
+        "commit": "75b89430a46ced34be9c299d38598a629136c611"
+      }
     },
     {
       "path": "assets/effects/flame.png",

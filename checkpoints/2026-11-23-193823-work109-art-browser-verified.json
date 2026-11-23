@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-11-23-193823-work109-art-browser-verified",
+  "recordedAt": "2026-11-23T19:38:23+08:00",
+  "timezone": "Asia/Taipei",
+  "kind": "all109-art-browser-passed-crops-and-regression-pending",
+  "overallComplete": false,
+  "git": {
+    "repository": "catbluestar/my-pages",
+    "mainBeforePublication": "64c90f6065f9feb5e69cc684e8062519a1b894fc",
+    "engineeringBranch": "work/genesis-art-integration-20261122",
+    "artBranch": "art/genesis-v09-20261122",
+    "artLedgerCommit": "75b89430a46ced34be9c299d38598a629136c611",
+    "artLedger": "art-review/deliveries/work-final4.json",
+    "previousPullRequest1": "already-merged-do-not-reopen",
+    "verifiedFeatureMain": "2b2432833395f6a935ee655135dbb9e286a70871",
+    "verifiedFeatureTree": "1dec2cf2da6e8caf48aafe11ca5709941ed635a5",
+    "verifiedRemoteFiles": 312,
+    "verifiedMainTree": "c1f1f6dcc5272e267dfa155ac6bfa69c0b28c873"
+  },
+  "art": {
+    "accepted": 109,
+    "required": 109,
+    "pending": 0,
+    "registeredDefinitions": 217,
+    "runtimeReady": 217,
+    "runtimeWaiting": 0,
+    "runtimeErrors": 0,
+    "acceptedStandaloneObjects": [
+      "library-rug",
+      "library-left",
+      "library-right",
+      "library-extra",
+      "library-window",
+      "library-decor",
+      "library-door",
+      "library-counter",
+      "bakery-left",
+      "bakery-right",
+      "bakery-extra",
+      "bakery-counter",
+      "bakery-rug",
+      "bakery-window",
+      "bakery-decor",
+      "bakery-door",
+      "smith-left",
+      "smith-right",
+      "smith-extra",
+      "smith-counter",
+      "smith-rug",
+      "smith-window",
+      "smith-decor",
+      "smith-door",
+      "market-left",
+      "market-right",
+      "market-extra",
+      "market-counter",
+      "market-rug",
+      "market-window",
+      "market-decor",
+      "market-door",
+      "tailor-left",
+      "tailor-right",
+      "tailor-extra",
+      "tailor-counter",
+      "tailor-rug",
+      "tailor-window",
+      "tailor-decor",
+      "tailor-door",
+      "inn-left",
+      "inn-right",
+      "inn-extra",
+      "inn-counter",
+      "inn-rug",
+      "inn-window",
+      "inn-decor",
+      "inn-door",
+      "school-left",
+      "school-right",
+      "school-extra",
+      "school-counter",
+      "school-rug",
+      "school-window",
+      "school-decor",
+      "school-door",
+      "clinic-left",
+      "clinic-right",
+      "clinic-extra",
+      "clinic-counter",
+      "clinic-rug",
+      "clinic-window",
+      "clinic-decor",
+      "clinic-door"
+    ],
+    "completeRooms": [
+      "library",
+      "bakery",
+      "smith",
+      "market",
+      "tailor",
+      "inn",
+      "school",
+      "clinic"
+    ],
+    "pendingGroups": {
+      "otherRooms": 0,
+      "toolsAndAdultWork": 0
+    },
+    "provenance": "assets/provenance.art-completion.json",
+    "objectReviewLedger": "assets/object-reviews.json",
+    "candidateVerifiedButNotEnabled": [],
+    "productionPending": []
+  },
+  "validation": {
+    "acceptedPngHashesVerified": 105,
+    "nativePngCrcInset4AndStructure": "passed",
+    "artChrome": {
+      "allowPending": false,
+      "session": 75768,
+      "files": 109,
+      "regions": 171,
+      "outdoor": {
+        "label": "美術驗收場景（手動佈置）",
+        "population": 14,
+        "shops": 8,
+        "caravans": 1
+      },
+      "rooms": [
+        "bakery",
+        "smith",
+        "market",
+        "tailor",
+        "inn",
+        "library",
+        "school",
+        "clinic"
+      ],
+      "playback": "passed",
+      "icons": "passed",
+      "audit": {
+        "ready": 217,
+        "loading": 0,
+        "waiting": 0,
+        "error": 0
+      },
+      "coverage": {
+        "formalReady": 202,
+        "formalWaiting": 0,
+        "formalError": 0,
+        "fallback": 15
+      }
+    },
+    "inheritedRegression": {
+      "jsUnitSuites": 9,
+      "integrationAndStressSuites": 7,
+      "pythonImportCases": 3,
+      "pythonPartTransferCases": 4,
+      "chromeFunctionalAndStorage": "re-run-passed-with-home-presence-fix",
+      "chrome1000ResidentFixture": "re-run-passed-with-home-presence-fix",
+      "longSimulation": "三seed各10/35/60天與單seed120天通過，Node結果，未以此冒充Chrome長時驗收"
+    },
+    "runtimeChange": "Only enable eight reviewed PNG paths in assets/manifest.js.",
+    "simulationRulesChanged": false,
+    "finalArtNoSkip": "art-browser-passed-art-crops-pending",
+    "publicDeployment": {
+      "acceptedFiles": 105,
+      "audit": {
+        "ready": 213,
+        "loading": 0,
+        "waiting": 4,
+        "error": 0
+      },
+      "rooms": [
+        "library",
+        "bakery",
+        "smith",
+        "market",
+        "tailor",
+        "inn",
+        "school",
+        "clinic"
+      ],
+      "standaloneObjects": 64,
+      "wholeImageAndCollisionMobile390": "passed",
+      "pageErrors": [],
+      "httpAssetErrors": []
+    },
+    "nodeRegressions": {
+      "unitSuites": 9,
+      "unitPass": 9,
+      "unitFail": 0,
+      "integration": {
+        "artStage": 105,
+        "scope": "Node VM integration; no PNG decoding",
+        "tests": [
+          {
+            "test": "regions-integration.cjs",
+            "exitCode": 0,
+            "evidence": "art-inbox/revalidation/final-node-regions-integration.log",
+            "seconds": 1.38
+          },
+          {
+            "test": "interaction.cjs",
+            "exitCode": 0,
+            "evidence": "art-inbox/revalidation/final-node-interaction.log",
+            "seconds": 1.27
+          },
+          {
+            "test": "city-consistency.cjs",
+            "exitCode": 0,
+            "evidence": "art-inbox/revalidation/final-node-city-consistency.log",
+            "seconds": 0.25
+          },
+          {
+            "test": "v08-integration.cjs",
+            "exitCode": 0,
+            "evidence": "art-inbox/revalidation/final-node-v08-integration.log",
+            "seconds": 0.17
+          },
+          {
+            "test": "rivers-integration.cjs",
+            "exitCode": 0,
+            "evidence": "art-inbox/revalidation/final-node-rivers-integration.log",
+            "seconds": 1.08
+          },
+          {
+            "test": "village-integration.cjs",
+            "exitCode": 0,
+            "evidence": "art-inbox/revalidation/final-node-village-integration.log",
+            "seconds": 0.72
+          },
+          {
+            "test": "stress.cjs",
+            "exitCode": 0,
+            "evidence": "art-inbox/revalidation/final-node-stress.log",
+            "seconds": 0.91
+          }
+        ]
+      },
+      "pythonSuites": [
+        {
+          "test": "art-import.test.py",
+          "exitCode": 0,
+          "evidence": "art-inbox/revalidation/final-python-art-import.test.log"
+        },
+        {
+          "test": "art-parts.test.py",
+          "exitCode": 0,
+          "evidence": "art-inbox/revalidation/final-python-art-parts.test.log"
+        }
+      ],
+      "longSimulation": {
+        "startedAt": "2026-11-23T13:46:01+08:00",
+        "scope": "Node simulation after resident home fix; art manifest97; no decoded images; not Chrome",
+        "jsAndTestHashes": {
+          "js/interface.js": "4a23fc85f4860d2e3d2f353102060315c8f6c59a9e523c6ce299492fe7b9172b",
+          "js/clock.js": "f6e2870169854018044605a5ed818ec949fd1a83de41a06f1b165c01ad4c26b0",
+          "js/regions.js": "9ef8b7a033648e27891b10b40d62101a45244fd041134d2a7a6751be1135853c",
+          "js/game.js": "85ad170d88f54c679220dbc2a388b1883b12fb95c522e0c04c7742953aed0d98",
+          "js/civilization.js": "67986bc99598a91cc0ccdfb310bf60edd9268a7e2318effbfe314f4ebacb6fbc",
+          "js/city.js": "4564580e38359e0e072fdd0984813f02b2c04fc698fea5d3fcd1cb4fba52ceab",
+          "js/player-life.js": "51878d4739d19afe4af95a25174b8c4c872b19c27cfef27d018f7d3e94d8c582",
+          "js/simulation.js": "3e51d5ea822f10fe3a83d1c56b3f571134688e09c2d9bc1f501e5fdb2f7d7c4a",
+          "js/render.js": "390dad44e04235f29c0aa821ea8c14a5a478274d4845ca0b8db39c3353216b2d",
+          "js/economy.js": "1d85d44a03b04e329ac6325fdf86aa2206eab48253450aeeffcf4ba72b365f9f",
+          "js/world-index.js": "2cf61c6520e9fd9271530ef63dbcb9df29fedce1a9fd350c87b1917697f63487",
+          "js/chunks.js": "d259cc450f786677fdf9d627189eb799714e95e048be4bcdd91c0e8ed071a394",
+          "js/village.js": "73ffb44e1e6af7c2a4a681eb54580900df77f0902454b69a298a8ae62d1e7591",
+          "js/motion.js": "21fe790d6226614406379f836765b702f36b153eb407d570f157972ae3132a0f",
+          "js/worldgen.js": "384585e552f154eaa20e31908324890bdc07834d3b21e4f07c5878a239870038",
+          "js/art.js": "4175fe1c3301ef4682ce26ecf22315aac913fb9db86d37040c22718e30a1d868",
+          "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+          "js/scenes.js": "d3b8d870d99cabf93e77a36356ec6e31e58130851aae1b158ae35d622c561b34",
+          "js/input.js": "a79be5bddfc519636c1495b286af5c66a1026efe9f2eb14d269706f804df142c",
+          "js/storage.js": "c23d8d41e8a99fbc22e71a7470aa992a7a649cef7ac7f5f597051df43e119111",
+          "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+          "tests/simulation.cjs": "a9b851e380383b04b660f3650aa77315ca66b5f6d206147d0772517593da909f",
+          "tests/long-simulation.cjs": "534fd4088adb63acdf3d244a120b37dd533a9a5bae208d610fce63e7dc0869f4"
+        },
+        "manifestSHA256": "8b2457ef132cc0fd4afe674368cb44409b75b90fd409d28121dbee9ea5d51500",
+        "artFiles": 97,
+        "status": "passed",
+        "reRunOnlyIfSimulationCodeChanges": true,
+        "completedAt": "2026-11-23T14:07:36+08:00",
+        "multiSeedSession": 34271,
+        "long120Session": 64586,
+        "multiSeedMilestones": 9,
+        "longMilestones": 4,
+        "sourceHashesStillMatch": true
+      },
+      "scope": "Node VM/static tests; PNG image verification is separate actual Chrome. Code stable; art manifest105 for units/integration,97 for long; all current js module hashes match."
+    },
+    "nativeOriginalRestoration": {
+      "status": "passed",
+      "files": 2,
+      "originalBytes": [
+        36544,
+        38448
+      ],
+      "allPngBytesPreserved": true,
+      "sourceOnlyNotNewArt": true
+    },
+    "workToolsCandidate": {
+      "recordedAt": "2026-11-23T16:20:41.429700+08:00",
+      "kind": "tools-candidate-48frames-native-and-chrome-verified",
+      "mainAccepted": 105,
+      "candidateAcceptedOnly": 1,
+      "artSourceCommit": "abe78d222f7415abeadecc47d4a2e5364601076c",
+      "artLedgerCommit": "0ecbc0151d6cd82d18f2616853f5d9c3d0b89220",
+      "file": "assets/characters/work-tools.png",
+      "sha256": "924d9a0fe24cc719d63862df62a96c9a4c22f32f9b5c3ebe6283c4c534c983e2",
+      "nativeFramesActuallyViewed": 48,
+      "nativeFrameReview": [
+        "Full192x768 source viewed; all48tools at original native scale with transparent padding, no top isolated horizontal strip.",
+        "Both actual Chrome640x936 coat-overlay boards viewed; all12directions/groups by4phases, native density and feet maintained.",
+        "Repaired left/right contact frame visible; no source-grid spill or giant prop; authored tool-hand layer retained."
+      ],
+      "chrome": {
+        "session": 42187,
+        "status": "passed-with-three-pending",
+        "files": 106,
+        "regions": 168,
+        "audit": {
+          "ready": 214,
+          "loading": 0,
+          "waiting": 3,
+          "error": 0
+        },
+        "evidence": "art-inbox/revalidation/work-candidate-tools-v1",
+        "fullNoSkip": false
+      },
+      "pngReadback": "exact sameBase64 / blob / SHA",
+      "formalManifestUnchanged": true,
+      "acceptedStill105": true,
+      "next": [
+        "OriginalChatGPT to create last3RGBA native adult work PNGs.",
+        "Receive via GitHubUTF8parts; whole PNGs/native48adultframes independently review.",
+        "Integrate all4 onlyafter native approval;109 no-skip tests and actualpublic release required."
+      ]
+    },
+    "sourceAndNativeFinalWork": {
+      "frames": 96,
+      "headRatios": "100% all4directions for eachadult prepframe",
+      "safeInset": 2,
+      "bboxTolerance": 3,
+      "evidence": "art-inbox/revalidation/work-final4-native-approval.json"
+    }
+  },
+  "runtimeSha256": {
+    "assets/manifest.js": "87e08837d407c657affe955659a7872c8f7b17fda980882e340be81435017ac4",
+    "index.html": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76",
+    "js/art.js": "4175fe1c3301ef4682ce26ecf22315aac913fb9db86d37040c22718e30a1d868",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "js/chunks.js": "d259cc450f786677fdf9d627189eb799714e95e048be4bcdd91c0e8ed071a394",
+    "js/city.js": "4564580e38359e0e072fdd0984813f02b2c04fc698fea5d3fcd1cb4fba52ceab",
+    "js/civilization.js": "67986bc99598a91cc0ccdfb310bf60edd9268a7e2318effbfe314f4ebacb6fbc",
+    "js/clock.js": "f6e2870169854018044605a5ed818ec949fd1a83de41a06f1b165c01ad4c26b0",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/economy.js": "1d85d44a03b04e329ac6325fdf86aa2206eab48253450aeeffcf4ba72b365f9f",
+    "js/game.js": "85ad170d88f54c679220dbc2a388b1883b12fb95c522e0c04c7742953aed0d98",
+    "js/input.js": "a79be5bddfc519636c1495b286af5c66a1026efe9f2eb14d269706f804df142c",
+    "js/interface.js": "4a23fc85f4860d2e3d2f353102060315c8f6c59a9e523c6ce299492fe7b9172b",
+    "js/motion.js": "21fe790d6226614406379f836765b702f36b153eb407d570f157972ae3132a0f",
+    "js/player-life.js": "51878d4739d19afe4af95a25174b8c4c872b19c27cfef27d018f7d3e94d8c582",
+    "js/regions.js": "9ef8b7a033648e27891b10b40d62101a45244fd041134d2a7a6751be1135853c",
+    "js/render.js": "390dad44e04235f29c0aa821ea8c14a5a478274d4845ca0b8db39c3353216b2d",
+    "js/scenes.js": "d3b8d870d99cabf93e77a36356ec6e31e58130851aae1b158ae35d622c561b34",
+    "js/simulation.js": "3e51d5ea822f10fe3a83d1c56b3f571134688e09c2d9bc1f501e5fdb2f7d7c4a",
+    "js/storage.js": "c23d8d41e8a99fbc22e71a7470aa992a7a649cef7ac7f5f597051df43e119111",
+    "js/village.js": "73ffb44e1e6af7c2a4a681eb54580900df77f0902454b69a298a8ae62d1e7591",
+    "js/world-index.js": "2cf61c6520e9fd9271530ef63dbcb9df29fedce1a9fd350c87b1917697f63487",
+    "js/worldgen.js": "384585e552f154eaa20e31908324890bdc07834d3b21e4f07c5878a239870038",
+    "styles/game.css": "ee9232ca1478f30c7dcded82d519924d7d3a2e3ea3546e76e32bcda2222ae63f"
+  },
+  "publication": {
+    "authorization": "使用者明確授權合入main並繼續剩餘，授權持續有效",
+    "stateAtSnapshot": "109-integrated-art-browser-no-skip-passed-not-yet-published",
+    "pendingArtDisabled": true,
+    "deploymentConfigChanged": false,
+    "lastVerifiedPublicDeployment": {
+      "url": "https://genesis.catbluestar0416.workers.dev/",
+      "acceptedFiles": 105,
+      "verified": true,
+      "commit": "2b2432833395f6a935ee655135dbb9e286a70871",
+      "evidence": "art-inbox/revalidation/public-genesis-105-report.json"
+    },
+    "verifyPublicDeploymentAfterThisBatch": true
+  },
+  "retainedEngineeringFixes": {
+    "homePresence": {
+      "commit": "830500e4430263a6dae900edaf38828134fc2d53",
+      "node": "passed",
+      "localChromeSession": 3790,
+      "publicChromeSession": 85988,
+      "publicStatus": "passed",
+      "scope": "三級住宅逐分鐘返家／最後步／室內隱藏／離家／總覽／屋外互動／舊存檔／390px",
+      "functionalChrome1000ResidentsSession": 9276,
+      "codeHashesStillMatchPublic": true
+    }
+  },
+  "coordination": {
+    "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+    "transportOnlyWork": "01a203e6-6071-78c3-b62d-6a12be9bac92",
+    "neverSendInstructionsTo": "程式專案發想6afd50d7-92d4-83ee-93f0-a3a6c616390f"
+  },
+  "previousCheckpoint": {
+    "schemaVersion": 1,
+    "id": "2026-11-23-162146-tools48-candidate-verified",
+    "snapshot": "checkpoints/2026-11-23-162146-tools48-candidate-verified.json",
+    "sha256": "0cf71109b86e310735e3ac4c424f82a740b13874544b4f78ae274425ac3a5cbb",
+    "recordedAt": "2026-11-23T16:21:46+08:00"
+  },
+  "resumeSteps": [
+    "全部4工作PNG已原bytes接收／來源與native96格／真Chrome無略過109檔171區域217ready0waitingerror及工作播放通過。",
+    "正在art-crops無略過全庫／各圖格及四種UI寬度；必須實際目視留白檢視板，另跑全109功能與視覺快取Chrome。",
+    "js核心／已過Node模擬hash未變，沿用同hash9單元7整合／三seed10/35/60天與120天，不重跑相同重型模擬。",
+    "通過後準備精確PNG／來源／快照payload，main基底64c90f6065f9feb5e69cc684e8062519a1b894fc，禁止整個舊art分支merge。",
+    "正式網站109與工作3動作／冬裝／無重複物資驗證後才整體完成，住宅830500e與入口部署保留。"
+  ],
+  "sourceBridges": {
+    "nativeWork": {
+      "commit": "bbd43eff5c376d858f862f44928fe5822dc9a317",
+      "metadata": "tests/fixtures/work-native-reference.json",
+      "publicFullBytesVerified": true,
+      "publicEvidence": "art-inbox/revalidation/native-work-source-bridge-public-report.json",
+      "purpose": "read-only originals for ChatGPT art and engineering regression; not final repaired work art",
+      "artReception": {
+        "originalPngs": {
+          "adult": {
+            "bytes": 36544,
+            "sha256": "46fdd6e6264a886400cd7c3efea6afa10efa26bfe035a66831c907ed94d94cdb",
+            "complete": true,
+            "independentNonceChallengeVerified": true,
+            "challengeReceipt": "1b9e7301-ec70-42f7-8a82-d05c23b84ef1",
+            "lastReceiptMessage": "6c16618e-514e-4f8b-b294-bde4c5caeed0"
+          },
+          "work-tools": {
+            "bytes": 38448,
+            "sha256": "c7f2f22e80e23da10a3d3f692a7f19198b304d2c9fc7195c14072f62fe113f23",
+            "complete": true,
+            "independentNonceChallengeVerified": true,
+            "challengeReceipt": "752147ef-8c3b-4497-a2b0-72654d18765d",
+            "lastReceiptMessage": "0b44a631-2f6b-467f-9bb3-09790a17ba21"
+          }
+        },
+        "bothComplete": true,
+        "independentNonceChallenge": "both matched actual engineering original PNG bytes; expected challenge hashes were not disclosed before art response",
+        "phase": "first formal work-tools requested; no final work PNG integrated yet",
+        "toolboxContract": "tests/fixtures/tool-anchor-reference.json tolerance3 unchanged",
+        "adultHeadColorRequirement": "454 native unique RGBA in four preparation heads; keep RGBA, no palette quantization",
+        "receiverEvidence": "art-inbox/transfers/native-art-references/receipts/both-original-pngs-nonce-verified.json"
+      }
+    }
+  }
+}

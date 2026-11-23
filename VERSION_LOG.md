@@ -250,3 +250,7 @@ ChatGPT在原環境實際對照完整原稿與正式PNG審定，來源JSON提交
 指定ChatGPT的完整工具PNG從GitHub19個UTF8 parts原bytes還原，39748bytes／SHA256 924d9a0fe24cc719d63862df62a96c9a4c22f32f9b5c3ebe6283c4c534c983e2，PNG提交abe78d222f7415abeadecc47d4a2e5364601076c與ledger0ecbc0151d6cd82d18f2616853f5d9c3d0b89220已讀回一致。真Chrome隔離候選48格bbox±3／透明2px／無孤立上方橫條通過，兩張全部48格冬裝疊圖已獨立目視，原生工具尺度及腳底保持。候選106檔／168區域／214ready3waiting0error；正式manifest仍105／109，未啟用待件或冒稱全109完成。
 
 最後3成人RGBA工作圖已交指定原ChatGPT製作，以真原成人外貌及已過工具為基準；工程不代畫、不換人／量化或降測試門檻。兩原PNG與本批來源完整保留，舊4退稿已封存供歷史，不得誤採。接續新parts／來源JSON、48成人格與完整96工作格、109無略過美術／必要Chrome及正式網站驗證。入口／部署／住宅830500e及同hash已過回歸不變。
+
+### 2026-11-23：最後4工作PNG／109清單無略過驗收
+
+原ChatGPT美術對話以兩份已復原真原PNG製作最後4件，來源ledger 75b89430a46ced34be9c299d38598a629136c611。工程原bytes整合，48工具格與3成人各16格、原頭部>=80%、工具bbox容差3、實際播放／冬裝／不重複產出通過；109 PNG／64獨立室內物件與217ready／0waiting／error的無ART_ALLOW_PENDING art-browser及逐格art-crops通過。全109載入後的Chrome功能／存檔／多城／1000人及地面快取遮擋回歸通過；Node單元9／整合7／Python7案例與三seed10/35/60天及120天沿用同hash已過結果，Node不冒稱Chrome長時測試。本批待發布及實際公開站驗證後才標整體完成；住宅830500e、入口與部署設定保持。
