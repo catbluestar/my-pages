@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-11-23-105801-library-complete-49",
+  "recordedAt": "2026-11-23T10:58:01+08:00",
+  "timezone": "Asia/Taipei",
+  "kind": "library-whole-object-completion",
+  "overallComplete": false,
+  "git": {
+    "repository": "catbluestar/my-pages",
+    "mainAtVerification": "d8bb47ace9f1d9e26a92418a130a5f884c52731a",
+    "artBranch": "art/genesis-v09-20261122",
+    "latestAcceptedArtCommit": "854211e71213ebf0eb2f7288d813d4497636b762",
+    "engineeringBranch": "work/genesis-art-integration-20261122",
+    "engineeringHeadBeforeCheckpoint": "16deb323f052236e733c7583541073b28f7b2009",
+    "previousBatchVerifiedFiles": 228,
+    "pullRequest": "https://github.com/catbluestar/my-pages/pull/1",
+    "draft": true
+  },
+  "publication": {
+    "githubBranchPublication": "45項已發布16deb323，本批49驗證完成待提交工程分支",
+    "mainMerge": "auto-review-rejected-pending-explicit-user-approval",
+    "rejectionReason": "GitHub分批發布未明確授權合併main",
+    "approvalQuestionAsked": true,
+    "approvalReceivedAtSnapshot": false,
+    "doNotBypassRejection": true
+  },
+  "art": {
+    "accepted": 49,
+    "required": 109,
+    "pending": 60,
+    "runtimeReady": 157,
+    "runtimeWaiting": 60,
+    "runtimeErrors": 0,
+    "registeredDefinitions": 217,
+    "acceptedStandaloneObjects": [
+      "library-rug",
+      "library-left",
+      "library-right",
+      "library-extra",
+      "library-window",
+      "library-decor",
+      "library-door",
+      "library-counter"
+    ],
+    "pendingGroups": {
+      "otherSevenRooms": 56,
+      "toolsAndAdultWork": 4
+    },
+    "newAcceptedPaths": [
+      "assets/interiors/library/window.png",
+      "assets/interiors/library/decor.png",
+      "assets/interiors/library/door.png",
+      "assets/interiors/library/counter.png"
+    ],
+    "provenance": "assets/provenance.art-completion.json",
+    "objectReviewLedger": "assets/object-reviews.json",
+    "libraryComplete": true
+  },
+  "validation": {
+    "acceptedPngHashesVerified": 49,
+    "nativePngCrcAndInset4": "passed",
+    "sourceComparison": "ChatGPT在原環境實際對照完整原稿及正式PNG；工程獨立驗正式PNG與遊戲，高解析原稿未搬工程端。",
+    "individualChromePreviewSessions": {
+      "window": 91622,
+      "decor": 88764,
+      "door": 58807,
+      "counter": 33481
+    },
+    "artChrome": {
+      "session": 37973,
+      "status": "passed-with-pending",
+      "allowPending": true,
+      "files": 49,
+      "regions": 111,
+      "outdoor": {
+        "label": "美術驗收場景（手動佈置）",
+        "population": 14,
+        "shops": 8,
+        "caravans": 1
+      },
+      "rooms": [
+        "bakery",
+        "smith",
+        "market",
+        "tailor",
+        "inn",
+        "library",
+        "school",
+        "clinic"
+      ],
+      "playback": "pending",
+      "icons": "passed",
+      "audit": {
+        "ready": 157,
+        "loading": 0,
+        "waiting": 60,
+        "error": 0
+      },
+      "coverage": {
+        "formalReady": 142,
+        "formalWaiting": 60,
+        "formalError": 0,
+        "fallback": 15
+      }
+    },
+    "screenshotsWorkspace": "art-inbox/revalidation/screenshots-49",
+    "inheritedRegression": {
+      "jsUnitSuites": 9,
+      "integrationAndStressSuites": 7,
+      "pythonImportCases": 3,
+      "pythonPartTransferCases": 4,
+      "chromeFunctionalAndStorage": "passed",
+      "chrome1000ResidentFixture": "passed",
+      "longSimulation": "三seed各10/35/60天與單seed120天通過，Node結果，未以此冒充Chrome長時驗收"
+    },
+    "changedRuntime": {
+      "assets/manifest.js": "新增三個已接受路徑",
+      "js/scenes.js": "只將出口文字中心x480改576，置於門旁，不改碰撞／交易"
+    },
+    "finalArtNoSkip": "not-complete",
+    "deployment": "not-verified"
+  },
+  "runtimeSha256": {
+    "assets/manifest.js": "afc5e9a705c179932e36698062166218d7610bb1e2084fb1e3b5e38a4b5ab044",
+    "index.html": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76",
+    "js/art.js": "4175fe1c3301ef4682ce26ecf22315aac913fb9db86d37040c22718e30a1d868",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "js/chunks.js": "d259cc450f786677fdf9d627189eb799714e95e048be4bcdd91c0e8ed071a394",
+    "js/city.js": "4564580e38359e0e072fdd0984813f02b2c04fc698fea5d3fcd1cb4fba52ceab",
+    "js/civilization.js": "67986bc99598a91cc0ccdfb310bf60edd9268a7e2318effbfe314f4ebacb6fbc",
+    "js/clock.js": "f6e2870169854018044605a5ed818ec949fd1a83de41a06f1b165c01ad4c26b0",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/economy.js": "1d85d44a03b04e329ac6325fdf86aa2206eab48253450aeeffcf4ba72b365f9f",
+    "js/game.js": "c5472b77273d933a25b5f35782477c76b039cad152b604c0bfa753cc96ec69d5",
+    "js/input.js": "a79be5bddfc519636c1495b286af5c66a1026efe9f2eb14d269706f804df142c",
+    "js/interface.js": "4a23fc85f4860d2e3d2f353102060315c8f6c59a9e523c6ce299492fe7b9172b",
+    "js/motion.js": "21fe790d6226614406379f836765b702f36b153eb407d570f157972ae3132a0f",
+    "js/player-life.js": "51878d4739d19afe4af95a25174b8c4c872b19c27cfef27d018f7d3e94d8c582",
+    "js/regions.js": "9ef8b7a033648e27891b10b40d62101a45244fd041134d2a7a6751be1135853c",
+    "js/render.js": "be4a698e3e256f1c1e558b61383a69e518cef446eb8795d99e53fe26bbfd1a8e",
+    "js/scenes.js": "fe080b9c187024ce8f4a1da4ccbada47dadb0784e35431c0aba6cce758a87d9a",
+    "js/simulation.js": "3e51d5ea822f10fe3a83d1c56b3f571134688e09c2d9bc1f501e5fdb2f7d7c4a",
+    "js/storage.js": "c23d8d41e8a99fbc22e71a7470aa992a7a649cef7ac7f5f597051df43e119111",
+    "js/village.js": "73ffb44e1e6af7c2a4a681eb54580900df77f0902454b69a298a8ae62d1e7591",
+    "js/world-index.js": "2cf61c6520e9fd9271530ef63dbcb9df29fedce1a9fd350c87b1917697f63487",
+    "js/worldgen.js": "384585e552f154eaa20e31908324890bdc07834d3b21e4f07c5878a239870038",
+    "styles/game.css": "ee9232ca1478f30c7dcded82d519924d7d3a2e3ea3546e76e32bcda2222ae63f"
+  },
+  "coordination": {
+    "artChat": {
+      "title": "圖書館素材上傳驗證",
+      "threadId": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c"
+    },
+    "transportOnlyWork": {
+      "title": "GENESIS 素材接收與上傳 Work",
+      "threadId": "01a203e6-6071-78c3-b62d-6a12be9bac92",
+      "hostId": "local"
+    },
+    "neverSendInstructionsTo": {
+      "title": "程式專案發想",
+      "threadId": "6afd50d7-92d4-83ee-93f0-a3a6c616390f"
+    },
+    "formalArt": "維持原ChatGPT對話製作，新Work只接收／校驗／上傳"
+  },
+  "previousCheckpoint": {
+    "schemaVersion": 1,
+    "id": "2026-11-23-105449-library-window-decor-door-48",
+    "snapshot": "checkpoints/2026-11-23-105449-library-window-decor-door-48.json",
+    "sha256": "58011f7d379eb115faa8a6ebeb93c8c3384f1aacbb0d25026708acb2e7c579e9",
+    "recordedAt": "2026-11-23T10:54:49+08:00"
+  },
+  "resumeSteps": [
+    "先核對GitHub工程／main HEAD，讀本快照；圖書館8件已完成，不重做。",
+    "已驗證批次先發布至工程分支；main合併自動審核拒絕後仍待使用者明確授權，禁止繞過。",
+    "指定美術對話已收到麵包店8件需求；只接真PNG／commit，逐件來源對照與完整檔／遊戲驗收。",
+    "之後其餘6室48件及工具／成人工作4件，每批驗證存檔並提交。",
+    "全109／64物件構件、無略過美術與必要最終回歸後才整體完成。"
+  ],
+  "doNotRedo": [
+    "舊72k分段已封存，不恢復offset搬原稿。",
+    "已接受PNG未改bytes，不重跑相同長模擬取代前進。",
+    "正式美術只能由指定ChatGPT對話製作，禁止給舊程式專案發想任何新指令。"
+  ]
+}

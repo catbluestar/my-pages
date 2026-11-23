@@ -96,6 +96,211 @@
         "重新執行真實Chrome兩處擺位，使用整張五參數drawImage等比顯示，原碰撞／櫃台／出口保留。"
       ],
       "reviewedAt": "2026-11-23"
+    },
+    {
+      "id": "library-window",
+      "file": "assets/interiors/library/window.png",
+      "blob": "449650fb7b35ba6a05b4ee142abba537abb8c6af",
+      "sha256": "d422482f1813ff00fa157986f90c5bb0d11c470d526c6852cabf534b8cc6154b",
+      "status": "accepted",
+      "sourceCommit": "611a72d4f937dd465468012dc47206d8fc964bf7",
+      "original": {
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "sandboxPath": "/mnt/data/window-source.png",
+        "width": 432,
+        "height": 288,
+        "bytes": 116484,
+        "sha256": "ef9e0c13784ff0a771b77cf6670857b5d7aa2cb9efa043a97ec2f521bfd17867",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "c2764f4a-785b-4d64-bb88-02adf9760202"
+      },
+      "artReview": "ChatGPT在原環境實際開啟完整原稿與正式PNG逐項目視對照後採用；高解析原稿仍由美術環境保有。",
+      "engineeringReview": [
+        "從immutable GitHub真實提交重取完整PNG，bytes／Git blob／SHA256／PNG CRC／尺寸一致，四邊4px透明初檢通過。",
+        "完整拱頂、兩側立柱、窗格、窗台及白花／垂藤保留；小裝飾在原生尺寸僅作細節，不影響窗戶辨認。",
+        "真Chrome整張五參數drawImage等比顯示、構件可辨，原碰撞／櫃台／出口保持。",
+        "整合後Chrome美術回歸48實檔／110區域通過；8室原碰撞／全圖顯示通過，出口文字改在門旁。"
+      ],
+      "gameEvidence": {
+        "session": 91622,
+        "screenshot": "interior-library-window-preview.png",
+        "wholeImageCalls": [
+          [
+            120,
+            15,
+            96,
+            72
+          ],
+          [
+            720,
+            15,
+            96,
+            72
+          ]
+        ],
+        "collisions": "passed"
+      },
+      "reviewedAt": "2026-11-23",
+      "integratedGameEvidence": {
+        "session": 76707,
+        "status": "passed-with-pending",
+        "report": "art-inbox/revalidation/art-browser-48.log",
+        "screenshot": "art-inbox/revalidation/screenshots-48/interior-library.png",
+        "files": 48,
+        "regions": 110,
+        "allowPending": true
+      }
+    },
+    {
+      "id": "library-decor",
+      "file": "assets/interiors/library/decor.png",
+      "blob": "ff08d9b53a3cff4c266fb45b5ec5cb2e2a2b685e",
+      "sha256": "6c2f4f5380c4485e4014f727e752e9fcccb19e7729973926560584d5450518bf",
+      "status": "accepted",
+      "sourceCommit": "dc8d67479cb5705ab7ba11f6f2635e351340cc26",
+      "original": {
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "sandboxPath": "/mnt/data/decor-source.png",
+        "width": 432,
+        "height": 432,
+        "bytes": 177361,
+        "sha256": "b67ae2ec7b39ad0643a1d1d7f7a315e473cd9340438f9e0f6ca8986ed823d581",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "40cd1d52-dc3e-44fa-94c0-c33d21bd2260"
+      },
+      "artReview": "ChatGPT在原環境實際開啟完整原稿與正式PNG逐項目視對照後採用；高解析原稿仍由美術環境保有。",
+      "engineeringReview": [
+        "從immutable GitHub真實提交重取完整PNG，bytes／Git blob／SHA256／PNG CRC／尺寸一致，四邊4px透明初檢通過。",
+        "白色花簇、左右葉片、垂藤、完整盆沿、盆壁與底部皆在整張畫布內，未見其他家具碎片。",
+        "真Chrome整張五參數drawImage等比顯示、構件可辨，原碰撞／櫃台／出口保持。",
+        "整合後Chrome美術回歸48實檔／110區域通過；8室原碰撞／全圖顯示通過，出口文字改在門旁。"
+      ],
+      "gameEvidence": {
+        "session": 88764,
+        "screenshot": "interior-library-decor-preview.png",
+        "wholeImageCalls": [
+          [
+            32,
+            8,
+            72,
+            72
+          ]
+        ],
+        "collisions": "passed"
+      },
+      "reviewedAt": "2026-11-23",
+      "integratedGameEvidence": {
+        "session": 76707,
+        "status": "passed-with-pending",
+        "report": "art-inbox/revalidation/art-browser-48.log",
+        "screenshot": "art-inbox/revalidation/screenshots-48/interior-library.png",
+        "files": 48,
+        "regions": 110,
+        "allowPending": true
+      }
+    },
+    {
+      "id": "library-door",
+      "file": "assets/interiors/library/door.png",
+      "blob": "d5beeb5c601f75a86d3dd537675ef6b26159ec60",
+      "sha256": "af5ec9d4e5df721d75e6dd3de88388a19aa76d957897fdb60edcf0d1695ee889",
+      "status": "accepted",
+      "sourceCommit": "373b60ea3daeee989febe98e7dd41b079b7b3fdf",
+      "original": {
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "sandboxPath": "/mnt/data/door-source.png",
+        "width": 576,
+        "height": 432,
+        "bytes": 252310,
+        "sha256": "0c48c86a324f11438df7f7d5c9b0b0b3d7a55900cc2a82ae7756d29eb94610e8",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "fb37ae53-75e1-4e93-a4f8-9570ca9dfb80"
+      },
+      "artReview": "ChatGPT在原環境實際對照完整原稿與正式PNG後採用，拱頂金徽、門柱、壁燈、雙門板、門把與完整石門檻俱全。",
+      "engineeringReview": [
+        "從immutable GitHub提交重取4837bytes完整PNG，blob／SHA256／CRC／64×48與四邊4px透明通過。",
+        "工程獨立目視原生正式PNG及真Chrome畫面：完整外框與門檻無截斷，五參數drawImage整張等比顯示，原碰撞／出口通過。",
+        "預覽發現出口文字壓門面；工程將文字移至門右側，整合圖待本批Chrome重新檢查。",
+        "整合後Chrome美術回歸48實檔／110區域通過；8室原碰撞／全圖顯示通過，出口文字改在門旁。"
+      ],
+      "gameEvidence": {
+        "session": 58807,
+        "screenshot": "interior-library-door-preview.png",
+        "wholeImageCalls": [
+          [
+            432,
+            504,
+            96,
+            72
+          ]
+        ],
+        "collisions": "passed"
+      },
+      "reviewedAt": "2026-11-23",
+      "integratedGameEvidence": {
+        "session": 76707,
+        "status": "passed-with-pending",
+        "report": "art-inbox/revalidation/art-browser-48.log",
+        "screenshot": "art-inbox/revalidation/screenshots-48/interior-library.png",
+        "files": 48,
+        "regions": 110,
+        "allowPending": true
+      }
+    },
+    {
+      "id": "library-counter",
+      "file": "assets/interiors/library/counter.png",
+      "blob": "e9291f26aa6eaa358a1ebc66db3bd6fc8515dcb3",
+      "sha256": "528f5aec9bf64483d08179e2e1bb9b0cda40ab39eea3b6a8b548a895cd5fac62",
+      "status": "accepted",
+      "sourceCommit": "854211e71213ebf0eb2f7288d813d4497636b762",
+      "original": {
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "sandboxPath": "/mnt/data/counter-source.png",
+        "width": 2016,
+        "height": 288,
+        "bytes": 592172,
+        "sha256": "ae7e47bd2c29ba82ec63e75256ef99fa057b89bfec5e8a7743b3f168aece7b62",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "4032cb68-1fbc-40be-b8fb-97bc46bd8e27"
+      },
+      "artReview": "ChatGPT原環境實際開完整原稿／正式圖對照採用，完整左右端面、連續檯面及底座、檯燈和白色書頁均保留。",
+      "engineeringReview": [
+        "從immutable GitHub真提交重取10222bytes完整PNG，blob／SHA256／CRC／288×48及四邊4px alpha0通過。",
+        "獨立目視原生PNG，左右木製端面、金邊、連續櫃體下緣與底座、書堆白頁、完整燈罩及花盆在畫布內，無相鄰格碎片。",
+        "真Chrome圖書館八件整合預覽整張五參數drawImage等比顯示，原櫃台／出口／碰撞通過。",
+        "圖書館八件全數整合後Chrome49實檔／111區域通過，157ready／60waiting／0loading／error；八種室內碰撞與圖示通過。"
+      ],
+      "gameEvidence": {
+        "session": 33481,
+        "screenshot": "interior-library-counter-preview.png",
+        "wholeImageCalls": [
+          [
+            336,
+            192,
+            288,
+            48
+          ]
+        ],
+        "collisions": "passed"
+      },
+      "reviewedAt": "2026-11-23",
+      "integratedGameEvidence": {
+        "session": 37973,
+        "files": 49,
+        "regions": 111,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-49/interior-library.png"
+      }
     }
   ]
 }

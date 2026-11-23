@@ -91,7 +91,7 @@ function drawInterior(){
  if(ownerPresent(id))textAt(npcIndex.get(sh.owner).name,9.5*I,3*I-5,15);
  else textAt(shopOpen(id)?'店主暫離':'休息中',480,163,16);
  if(atCounter())textAt('E 交易',480,5*I+I+15,16);
- textAt('出口',480,548,14);
+ textAt('出口',576,548,14);
  const title=def(id).name+(id.includes('-')?' · 分店 '+id.split('-').pop():''),titleWidth=Math.max(160,title.length*24+24);
  piece(480-titleWidth/2,24,titleWidth,40,'#38291de0');textAt(title,480,53,24);
 }
