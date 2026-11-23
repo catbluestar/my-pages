@@ -149,3 +149,9 @@ ChatGPT新增288×48完整低長櫃台，素材真提交854211e71213ebf0eb2f7288
 ### 已驗證過半批次合入main授權（2026-11-23）
 
 使用者明確答覆「合入 main，繼續檢查剩餘素材」，先前自動審核的授權阻礙已解除。57份已驗證素材與整合工程準備合入PR#1，52待件保持disabled／fallback；實際merge SHA以GitHub讀回及交付紀錄為準，部署另驗證。已重核57原PNG與24個runtime指紋，與已通過57檔Chrome版本相同，不重跑相同長模擬。smith已真交6份，5份工程預覽通過，原生rug小PNG完整SHA／blob／CRC校驗及原bytes上傳742de73a通過；剩left/right與完整來源JSON續接，不能把候選算接受。
+
+### smith完整8件正式驗收（2026-11-23）
+
+ChatGPT在原環境實際對照完整原稿與正式PNG審定，來源JSON提交545ebd947281b3019b42e513777f90e5bcc1e0a9。工程獨立核完整PNG bytes／Git blob／SHA256／CRC／4px透明、逐件可見構件與真Chrome整室全圖等比／原碰撞；收到原PNG bytes原樣整合，不代畫／重編碼。高解析原稿仍由美術環境保有，未冒稱工程下載。有限色盤後期由ChatGPT負責並重新審定，若有色階／半透明變化已如實記錄，不冒稱與原RGBA逐像素相同。
+
+正式整合Chrome 65實檔／127區域、173ready／44waiting／0loading／error，八室／圖示通過，工作播放仍pending，使用開發待件旗標，非全項終驗。完整室內：library/bakery/smith；總計65／109接受、44待（其餘5室40件及工作4件）。依已取得main授權分批發布，再驗公開站。正確網址為https://genesis.catbluestar0416.workers.dev/，不更動部署設定；模擬規則未變，不重跑相同長模擬。全109無略過與必要終驗仍待。

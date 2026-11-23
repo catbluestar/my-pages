@@ -7,18 +7,14 @@
   "status": "in-progress-standalone-objects",
   "integration": "Codex 僅驗收與工程整合。PNG 原始 bytes 與來源 Git blob / SHA-256 相同，未重繪或重編碼。",
   "acceptance": {
-    "files": 57,
+    "files": 65,
     "requiredFiles": 109,
-    "pendingFiles": 52,
+    "pendingFiles": 44,
     "pending": [
       "assets/characters/adult-farm.png",
       "assets/characters/adult-chop.png",
       "assets/characters/adult-mine.png",
       "assets/characters/work-tools.png",
-      "assets/interiors/smith/left.png",
-      "assets/interiors/smith/right.png",
-      "assets/interiors/smith/extra.png",
-      "assets/interiors/smith/counter.png",
       "assets/interiors/market/left.png",
       "assets/interiors/market/right.png",
       "assets/interiors/market/extra.png",
@@ -39,10 +35,6 @@
       "assets/interiors/clinic/right.png",
       "assets/interiors/clinic/extra.png",
       "assets/interiors/clinic/counter.png",
-      "assets/interiors/smith/rug.png",
-      "assets/interiors/smith/window.png",
-      "assets/interiors/smith/decor.png",
-      "assets/interiors/smith/door.png",
       "assets/interiors/market/rug.png",
       "assets/interiors/market/window.png",
       "assets/interiors/market/decor.png",
@@ -604,6 +596,150 @@
         "trim"
       ],
       "note": "僅使用三個已驗證不透明平鋪表面；舊atlas前景不再使用。"
+    },
+    {
+      "path": "assets/interiors/smith/counter.png",
+      "blob": "21825ebf83a191291acdb5626413464dc736f4d2",
+      "sha256": "f563bf8a4d4c8211771717fb494d6ca7ad27316bb7846f1ccfa45595eeaceec1",
+      "bytes": 4138,
+      "width": 288,
+      "height": 48,
+      "sourceCommit": "381ddb00a95799dc4117273a05de52b9b2960922",
+      "colorType": 3,
+      "producer": "ChatGPT 美術軌",
+      "artReviewMessage": "c02a1de0-6f1d-48ab-abef-2f426782dec8",
+      "originalReviewedBy": "ChatGPT原執行環境",
+      "originalReceivedByEngineering": false,
+      "artReviewDocument": {
+        "path": "art-review/deliveries/smith.json",
+        "commit": "545ebd947281b3019b42e513777f90e5bcc1e0a9"
+      }
+    },
+    {
+      "path": "assets/interiors/smith/decor.png",
+      "blob": "de3c3d6a2e267d9d891f251d80c673aa918a1a2c",
+      "sha256": "f587cf46fc5052144ac0de7a41dc319301eb948f0d80a9b994ec6d9635114841",
+      "bytes": 675,
+      "width": 48,
+      "height": 48,
+      "sourceCommit": "232434b57039929053b232c9a7d09ea27a958ecb",
+      "colorType": 3,
+      "producer": "ChatGPT 美術軌",
+      "artReviewMessage": "e6a8e915-aa82-4c03-9910-95b20d76a938",
+      "originalReviewedBy": "ChatGPT原執行環境",
+      "originalReceivedByEngineering": false,
+      "artReviewDocument": {
+        "path": "art-review/deliveries/smith.json",
+        "commit": "545ebd947281b3019b42e513777f90e5bcc1e0a9"
+      }
+    },
+    {
+      "path": "assets/interiors/smith/door.png",
+      "blob": "467c0d8d5a83ac53c145ceb493688c5eb1b71a64",
+      "sha256": "94b0104bdf164269fc58e0741b688adaa19fb2722a973753ad7d6d754f5698e4",
+      "bytes": 875,
+      "width": 64,
+      "height": 48,
+      "sourceCommit": "232434b57039929053b232c9a7d09ea27a958ecb",
+      "colorType": 3,
+      "producer": "ChatGPT 美術軌",
+      "artReviewMessage": "e6a8e915-aa82-4c03-9910-95b20d76a938",
+      "originalReviewedBy": "ChatGPT原執行環境",
+      "originalReceivedByEngineering": false,
+      "artReviewDocument": {
+        "path": "art-review/deliveries/smith.json",
+        "commit": "545ebd947281b3019b42e513777f90e5bcc1e0a9"
+      }
+    },
+    {
+      "path": "assets/interiors/smith/extra.png",
+      "blob": "90ab3a66143b9185824c00beb20d6c6071f77e4c",
+      "sha256": "e115b32b1b435f0550e76078a75601be99aed667e6fcd0b42383792f3b203ba1",
+      "bytes": 5022,
+      "width": 144,
+      "height": 96,
+      "sourceCommit": "381ddb00a95799dc4117273a05de52b9b2960922",
+      "colorType": 3,
+      "producer": "ChatGPT 美術軌",
+      "artReviewMessage": "c02a1de0-6f1d-48ab-abef-2f426782dec8",
+      "originalReviewedBy": "ChatGPT原執行環境",
+      "originalReceivedByEngineering": false,
+      "artReviewDocument": {
+        "path": "art-review/deliveries/smith.json",
+        "commit": "545ebd947281b3019b42e513777f90e5bcc1e0a9"
+      }
+    },
+    {
+      "path": "assets/interiors/smith/left.png",
+      "blob": "738cdeb98530a0de85ea9990bf7ba6b991441061",
+      "sha256": "4998fc4f43ed86816ad5a5cbd835534af9d3ec38a6de8dd533cd4a7d8b53c0f9",
+      "bytes": 7652,
+      "width": 192,
+      "height": 128,
+      "sourceCommit": "d5bb9856a881052fe98c5d7c3c988cf4ee2ef52a",
+      "colorType": 3,
+      "producer": "ChatGPT 美術軌",
+      "artReviewMessage": "0caedd87-9baf-48ae-967c-fbc02886b776",
+      "originalReviewedBy": "ChatGPT原執行環境",
+      "originalReceivedByEngineering": false,
+      "artReviewDocument": {
+        "path": "art-review/deliveries/smith.json",
+        "commit": "545ebd947281b3019b42e513777f90e5bcc1e0a9"
+      }
+    },
+    {
+      "path": "assets/interiors/smith/right.png",
+      "blob": "a6481e76617f0d568af1aeb84cf66f8d6075c503",
+      "sha256": "b49f28617e76730fcee5f9a6ea688f054b19bf755d64562ccb38ae8e0ed61331",
+      "bytes": 7568,
+      "width": 192,
+      "height": 128,
+      "sourceCommit": "5c290e66abf871a53d93b9300fd7bef152f5c56d",
+      "colorType": 3,
+      "producer": "ChatGPT 美術軌",
+      "artReviewMessage": "76e7c895-b430-4ac2-a8ff-b0384cca2e5b",
+      "originalReviewedBy": "ChatGPT原執行環境",
+      "originalReceivedByEngineering": false,
+      "artReviewDocument": {
+        "path": "art-review/deliveries/smith.json",
+        "commit": "545ebd947281b3019b42e513777f90e5bcc1e0a9"
+      }
+    },
+    {
+      "path": "assets/interiors/smith/rug.png",
+      "blob": "2c7d65795ebd60a82405620978207186987c1a3f",
+      "sha256": "f384f2f8ab118af32bbafa2a75ec293996f8bf70ed0cb8ef6e46ad9f5fecab0b",
+      "bytes": 4989,
+      "width": 160,
+      "height": 96,
+      "sourceCommit": "742de73a6d40f44cb5f2881ff2b06a5e7236c249",
+      "colorType": 3,
+      "producer": "ChatGPT 美術軌",
+      "artReviewMessage": "308fbb23-5c05-4225-84c4-9458165acd2f",
+      "originalReviewedBy": "ChatGPT原執行環境",
+      "originalReceivedByEngineering": false,
+      "artReviewDocument": {
+        "path": "art-review/deliveries/smith.json",
+        "commit": "545ebd947281b3019b42e513777f90e5bcc1e0a9"
+      }
+    },
+    {
+      "path": "assets/interiors/smith/window.png",
+      "blob": "e2f85b55414866b60eeb30e5bdbdc4735bd46c89",
+      "sha256": "b6171704050f2b825bf95de953112f0999814d88a653f0bcc088f4355fc58482",
+      "bytes": 916,
+      "width": 64,
+      "height": 48,
+      "sourceCommit": "232434b57039929053b232c9a7d09ea27a958ecb",
+      "colorType": 3,
+      "producer": "ChatGPT 美術軌",
+      "artReviewMessage": "e6a8e915-aa82-4c03-9910-95b20d76a938",
+      "originalReviewedBy": "ChatGPT原執行環境",
+      "originalReceivedByEngineering": false,
+      "artReviewDocument": {
+        "path": "art-review/deliveries/smith.json",
+        "commit": "545ebd947281b3019b42e513777f90e5bcc1e0a9"
+      }
     },
     {
       "path": "assets/interiors/tailor-atlas.png",
