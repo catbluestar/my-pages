@@ -1,7 +1,7 @@
 {
   "partial": true,
-  "sourceCommit": null,
-  "assembledBlob": null,
+  "sourceCommit": "abe78d222f7415abeadecc47d4a2e5364601076c",
+  "assembledBlob": "7b41fed9b15f4b1767115b8ea5ff30a1bf099d57",
   "items": [
     {
       "path": "assets/characters/work-tools.png",
@@ -64,7 +64,10 @@
       "artReview": {
         "decision": "採用",
         "details": "以原生 32×48 工具像素按 (+8,+16) 放入 48×64 透明格，不縮放。依原順序 12 列、4 欄重排，0–3 鋤地、4–7 砍木、8–11 挖礦，各組下／左／右／上。清除原 0-based row6,col2 顶端 y=0 的 23px 水平游離條及同列 2px 碎片，再以修復後 row6,col2 水平鏡像重建受損原 row5,col2。48 格最大連通前景 bbox 與工程提供參考值逐項偏差 ≤3px，全格四邊透明 ≥2px，對原成人 32×48 做原生疊圖目視檢查；未進行 Chrome／冬裝工程端實測，待工程 ACK。"
-      }
+      },
+      "blob": "7b41fed9b15f4b1767115b8ea5ff30a1bf099d57",
+      "sourceCommit": "abe78d222f7415abeadecc47d4a2e5364601076c",
+      "deliveryStatus": "png-uploaded-and-byte-identical-readback"
     }
   ]
 }
