@@ -2,17 +2,17 @@
   "shop": "smith",
   "branch": "art/genesis-v09-20261122",
   "partial": true,
-  "materialVersion": "2026-11-23-smith-rug-delivered",
+  "materialVersion": "2026-11-23-smith-left-delivered",
   "items": [
     {
       "id": "smith.left",
       "path": "assets/interiors/smith/left.png",
       "width": 192,
       "height": 128,
-      "bytes": 43311,
-      "sha256": "f1fe813b624795f1a7422bf6a313d1d1cc7d702a06f59bf1bc7d4c421899d8c8",
-      "blob": null,
-      "sourceCommit": null,
+      "bytes": 7652,
+      "sha256": "4998fc4f43ed86816ad5a5cbd835534af9d3ec38a6de8dd533cd4a7d8b53c0f9",
+      "blob": "738cdeb98530a0de85ea9990bf7ba6b991441061",
+      "sourceCommit": "d5bb9856a881052fe98c5d7c3c988cf4ee2ef52a",
       "original": {
         "path": "本對話備份 smith/left-source.png",
         "width": 579,
@@ -21,13 +21,16 @@
         "sha256": "472e3aea99eeb8c88bb0b70316fb3475bcd0fa92a74f830411568d5885d1d085"
       },
       "artReview": {
-        "decision": "採用（本地美術）",
-        "details": "工具架兩側木柱、頂部雙鎚徽章、金屬頭盔、層板、鉗鎚、抽屜與底腳完整",
-        "fourEdgeAlphaZero": true
+        "decision": "採用",
+        "details": "與高解析原稿及原 RGBA 實際對照：工具架左右柱、頂部雙鎚飾牌、頭盔、金屬商品、鉗鎚層板、抽屜、盾牌與底腳完整；無鄰格碎片，白銀色金屬面不被錯誤透明化；64色無抖色有色階差異，非逐像素無損。",
+        "fourEdgeAlphaZero": true,
+        "originalAlphaExact": false,
+        "quantization": "64 indexed colors, no dithering"
       },
       "originalReceivedByEngineering": false,
-      "format": "RGBA PNG",
-      "deliveryStatus": "locally-created-not-uploaded"
+      "format": "P (64 indexed colors, tRNS transparency)",
+      "deliveryStatus": "uploaded-and-GitHub-readback-verified",
+      "colors": 64
     },
     {
       "id": "smith.right",
