@@ -1,7 +1,7 @@
 {
   "version": "0.10",
-  "status": "all local verification passed; public-site verification pending",
-  "recordedAt": "2026-11-23T22:56:58.961618+08:00",
+  "status": "complete: all local checks and real public site passed",
+  "recordedAt": "2026-11-23T23:02:19.478575+08:00",
   "unitScripts": 11,
   "unitFailures": 0,
   "nodeIntegrations": [
@@ -545,5 +545,277 @@
     }
   ],
   "runtimeHashesUnchangedDuringFinalTests": true,
-  "engineeringCommit": "d6c5c89472a7d21dba2615cf2eabc0f4e04b1a57"
+  "engineeringCommit": "d6c5c89472a7d21dba2615cf2eabc0f4e04b1a57",
+  "featureCommit": "7e7d8bd06505719b1dd267cf8eb70bea538291e3",
+  "publicChrome": {
+    "url": "https://genesis.catbluestar0416.workers.dev/",
+    "audit": {
+      "ready": 232,
+      "loading": 0,
+      "waiting": 0,
+      "error": 0
+    },
+    "sourceFrames": 120,
+    "animation": {
+      "phases": 5,
+      "moving": true,
+      "saveUnchanged": true
+    },
+    "paused": "passed",
+    "fivePaidPens": "passed",
+    "npcRules": "covered by integration",
+    "playerFeedingCollectingPlanting": "passed",
+    "breedingPairProtected": "passed",
+    "indexedDB": {
+      "version": "0.10",
+      "cow": "cow",
+      "feed": 4
+    },
+    "backup": "passed",
+    "mobile390": "passed",
+    "errors": [],
+    "httpErrors": []
+  },
+  "publicSourceHashes": {
+    "featureCommit": "7e7d8bd06505719b1dd267cf8eb70bea538291e3",
+    "passed": true,
+    "results": [
+      {
+        "path": "assets/manifest.js",
+        "sha256": "7c041de5f7044621f37da950ca634ec0e15087d58aa8ba13b6ef7ffcfea4dc4f",
+        "match": true,
+        "bytes": 12943
+      },
+      {
+        "path": "js/assets.js",
+        "sha256": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+        "match": true,
+        "bytes": 4262
+      },
+      {
+        "path": "js/art.js",
+        "sha256": "927c2e081192c72f40d824367ecc2cd79696ba756774a196dde5ab1de99d69c6",
+        "match": true,
+        "bytes": 7423
+      },
+      {
+        "path": "js/motion.js",
+        "sha256": "21fe790d6226614406379f836765b702f36b153eb407d570f157972ae3132a0f",
+        "match": true,
+        "bytes": 1282
+      },
+      {
+        "path": "js/clock.js",
+        "sha256": "f6e2870169854018044605a5ed818ec949fd1a83de41a06f1b165c01ad4c26b0",
+        "match": true,
+        "bytes": 841
+      },
+      {
+        "path": "js/worldgen.js",
+        "sha256": "384585e552f154eaa20e31908324890bdc07834d3b21e4f07c5878a239870038",
+        "match": true,
+        "bytes": 6761
+      },
+      {
+        "path": "js/city.js",
+        "sha256": "5ecfc8e809e423a72c076e8d9c4023cd7b0f7d2b30a4c2fe229b99e4371cbd4a",
+        "match": true,
+        "bytes": 10014
+      },
+      {
+        "path": "js/storage.js",
+        "sha256": "c23d8d41e8a99fbc22e71a7470aa992a7a649cef7ac7f5f597051df43e119111",
+        "match": true,
+        "bytes": 1852
+      },
+      {
+        "path": "js/world-index.js",
+        "sha256": "2cf61c6520e9fd9271530ef63dbcb9df29fedce1a9fd350c87b1917697f63487",
+        "match": true,
+        "bytes": 875
+      },
+      {
+        "path": "js/simulation.js",
+        "sha256": "3e51d5ea822f10fe3a83d1c56b3f571134688e09c2d9bc1f501e5fdb2f7d7c4a",
+        "match": true,
+        "bytes": 448
+      },
+      {
+        "path": "js/input.js",
+        "sha256": "a79be5bddfc519636c1495b286af5c66a1026efe9f2eb14d269706f804df142c",
+        "match": true,
+        "bytes": 708
+      },
+      {
+        "path": "js/contracts.js",
+        "sha256": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+        "match": true,
+        "bytes": 2128
+      },
+      {
+        "path": "js/player-life.js",
+        "sha256": "4db2f3cfaddd9f73ede4f0b2138276c5d5def474a5d81c561e4ef59ec865e05b",
+        "match": true,
+        "bytes": 18137
+      },
+      {
+        "path": "js/village.js",
+        "sha256": "849f53c78ba682fa5a9c8ef7fda57a11db7708d40d3099fdc00da7a517bc27ff",
+        "match": true,
+        "bytes": 23118
+      },
+      {
+        "path": "js/chunks.js",
+        "sha256": "d259cc450f786677fdf9d627189eb799714e95e048be4bcdd91c0e8ed071a394",
+        "match": true,
+        "bytes": 996
+      },
+      {
+        "path": "js/civilization.js",
+        "sha256": "b42863dabf5e4ba7387642e7324532da07bb756964d25f42c53aa95f7e7c25ab",
+        "match": true,
+        "bytes": 4559
+      },
+      {
+        "path": "js/regions.js",
+        "sha256": "5d6a5db84fd13f9914c6c8b44eaeb8b049afed61a6bd205455a3c740d9d22351",
+        "match": true,
+        "bytes": 10541
+      },
+      {
+        "path": "js/economy.js",
+        "sha256": "27b71fad119d62f94a885c7b6be6f6c815105239fc8c2d0e368292c6198b10e3",
+        "match": true,
+        "bytes": 4648
+      },
+      {
+        "path": "js/render.js",
+        "sha256": "d64bd8a805e7485c58aba50f63b547e00fdb0f43a7796bcf61dd94378266a4d8",
+        "match": true,
+        "bytes": 25899
+      },
+      {
+        "path": "js/game.js",
+        "sha256": "f6a7cf1fae9dce52ab7adefa4b3e32add9024dd4855f4d7d699e01607021c0d4",
+        "match": true,
+        "bytes": 74889
+      },
+      {
+        "path": "js/scenes.js",
+        "sha256": "d3b8d870d99cabf93e77a36356ec6e31e58130851aae1b158ae35d622c561b34",
+        "match": true,
+        "bytes": 13254
+      },
+      {
+        "path": "assets/crops/wheat.png",
+        "sha256": "d3e18cfb056f2a932506755fb1315031d4848fc93b121c73e9269e96b28adc84",
+        "match": true,
+        "bytes": 936
+      },
+      {
+        "path": "assets/crops/rice.png",
+        "sha256": "2f15d05766de87001c29a4848d2f86e21b9591ce817fad69fdf3e9356d31082b",
+        "match": true,
+        "bytes": 954
+      },
+      {
+        "path": "assets/crops/corn.png",
+        "sha256": "2b9c73dff68765d01d5a796ddc9fd13b9401b7cf55559cd08ff550d1f63655e6",
+        "match": true,
+        "bytes": 612
+      },
+      {
+        "path": "assets/crops/potato.png",
+        "sha256": "77d01c4ac54280b34a37eb482aa4976bc5d6c08c6aaff08f92e730bfb6864c7f",
+        "match": true,
+        "bytes": 733
+      },
+      {
+        "path": "assets/crops/carrot.png",
+        "sha256": "7c09390442998fa87911b37aab4e07a7701baaaae808880e5c040390d6075dd7",
+        "match": true,
+        "bytes": 342
+      },
+      {
+        "path": "assets/crops/tomato.png",
+        "sha256": "d9a46858e4969ae6be5c93fd54fd616395343b6f7a928dddfe0eff1388c9b89f",
+        "match": true,
+        "bytes": 383
+      },
+      {
+        "path": "assets/crops/cabbage.png",
+        "sha256": "4204ff0773289647f78e2399839fdf4a01d0171b33099c7d9e2259600d08121e",
+        "match": true,
+        "bytes": 309
+      },
+      {
+        "path": "assets/crops/pumpkin.png",
+        "sha256": "7e6b95c8f1f984b645259e305d40c9d61f88ba6618bad9df2e4c85be145f5c31",
+        "match": true,
+        "bytes": 365
+      },
+      {
+        "path": "assets/crops/soybean.png",
+        "sha256": "e0d11703b22c3c2c8a9212d89913a981d6b547b3681140512cd4100350636fab",
+        "match": true,
+        "bytes": 350
+      },
+      {
+        "path": "assets/crops/fodder.png",
+        "sha256": "7c3daa00717983ea7aecc2aea39589e030bd3540185c8697b60b8c464838e859",
+        "match": true,
+        "bytes": 462
+      },
+      {
+        "path": "assets/animals/chicken.png",
+        "sha256": "b3d058ce126cf8d88149b3408e5a1db4e96dabdbc432da498f9876a33db10b26",
+        "match": true,
+        "bytes": 744
+      },
+      {
+        "path": "assets/animals/duck.png",
+        "sha256": "82a88af9b7b608582df09c4806fe28fe96af65b3fd41e746e50070e8efe5b5c4",
+        "match": true,
+        "bytes": 703
+      },
+      {
+        "path": "assets/animals/sheep.png",
+        "sha256": "c2381e2d98c5cc0063bd9446023d6be9fb0ea8b67c712c2b3d60035a92988287",
+        "match": true,
+        "bytes": 781
+      },
+      {
+        "path": "assets/animals/cow.png",
+        "sha256": "6cbd22f1a7e636cebac2ae7900ddaef39a462bc6df74279c1634c44ba03eb3ce",
+        "match": true,
+        "bytes": 832
+      },
+      {
+        "path": "assets/animals/pig.png",
+        "sha256": "87deeb4d04466e6a6813a86e3822193d1f765840b56bf7b45fc56e74724dd713",
+        "match": true,
+        "bytes": 683
+      },
+      {
+        "path": "index.html",
+        "sha256": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76",
+        "match": true,
+        "bytes": 11546
+      },
+      {
+        "path": "styles/game.css",
+        "sha256": "d7220489e3a361f107397dcb82d97e1b16d5033671f731ddac7689b5ce905e87",
+        "match": true,
+        "bytes": 8595
+      }
+    ]
+  },
+  "publication": {
+    "repository": "catbluestar/my-pages",
+    "branch": "main",
+    "featureCommit": "7e7d8bd06505719b1dd267cf8eb70bea538291e3",
+    "featureCommitCreatedUTC": "2026-11-23T14:57:47Z",
+    "url": "https://genesis.catbluestar0416.workers.dev/",
+    "entryAndDeploymentUnchanged": true
+  }
 }

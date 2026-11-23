@@ -4,7 +4,7 @@
   "artLeadThread": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "sourceLedger": "art-review/deliveries/agriculture-v010.json",
   "sourceLedgerCommit": "d38458d9d0549e737f6829ac6603cdbf63cc33e2",
-  "status": "15 new original PNGs accepted after native/source and actual Chrome integration; full local regression passed; public-site verification pending",
+  "status": "15 new PNGs accepted; complete local and actual public Chrome verification passed",
   "originalMasters": "15 native RGBA masters retained in original ChatGPT environment; not received by engineering",
   "engineeringVisualReview": {
     "sourceBoards": "all 120 cells personally inspected",
@@ -172,6 +172,8 @@
     "errors": 0,
     "nativeSourceAndGameVisualReview": true,
     "fullLocalChrome": true,
-    "publicSite": false
-  }
+    "publicSite": true
+  },
+  "publicFeatureCommit": "7e7d8bd06505719b1dd267cf8eb70bea538291e3",
+  "publicUrl": "https://genesis.catbluestar0416.workers.dev/"
 }
