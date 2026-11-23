@@ -1,7 +1,7 @@
 {
   "partial": false,
-  "sourceCommit": "abe78d222f7415abeadecc47d4a2e5364601076c",
-  "assembledBlob": "7b41fed9b15f4b1767115b8ea5ff30a1bf099d57",
+  "sourceCommit": "90ceaf41f8367a15f6012f15a5722c7bca05bc50",
+  "assembledBlob": null,
   "items": [
     {
       "path": "assets/characters/work-tools.png",
@@ -142,9 +142,9 @@
         "decision": "採用",
         "details": "以原成人32×48 RGBA的相同棕髮橄欖棕衣人物，依原列方向下／左／右／上，四相位原生貼到每格(+8,+16)，與已通過工程 Chrome 的 work-tools 對應鋤地動作逐格原生疊圖審視。保持原頭部像素（準備幀及各相位不透明頭部RGBA一致率100%）、工具手握與原尺度、無縮放、不量化抖色；為符合底邊至少2px透明，僅將原靴底最後兩列歸透明，腳底位於 y=61（與(24,64)錨點相差3px）。48×64各格四側透明安全邊≥2px，原始兩PNG唯讀保留。工程端冬裝／Chrome成人16格尚待驗證，這裡是ChatGPT美術審定。"
       },
-      "blob": null,
-      "sourceCommit": null,
-      "deliveryStatus": "utf8-json-parts-uploaded-awaiting-engineering-binary-assembly"
+      "blob": "3b5658247b1f62e791cd1c4c7d3c58a3dbdb4a79",
+      "sourceCommit": "90ceaf41f8367a15f6012f15a5722c7bca05bc50",
+      "deliveryStatus": "png-uploaded-and-byte-identical-readback"
     },
     {
       "path": "assets/characters/adult-chop.png",
@@ -219,9 +219,9 @@
         "decision": "採用",
         "details": "以原成人32×48 RGBA的相同棕髮橄欖棕衣人物，依原列方向下／左／右／上，四相位原生貼到每格(+8,+16)，與已通過工程 Chrome 的 work-tools 對應砍木動作逐格原生疊圖審視。保持原頭部像素（準備幀及各相位不透明頭部RGBA一致率100%）、工具手握與原尺度、無縮放、不量化抖色；為符合底邊至少2px透明，僅將原靴底最後兩列歸透明，腳底位於 y=61（與(24,64)錨點相差3px）。48×64各格四側透明安全邊≥2px，原始兩PNG唯讀保留。工程端冬裝／Chrome成人16格尚待驗證，這裡是ChatGPT美術審定。"
       },
-      "blob": null,
-      "sourceCommit": null,
-      "deliveryStatus": "utf8-json-parts-uploaded-awaiting-engineering-binary-assembly"
+      "blob": "f6607f7544a45e34f9c8ac2f2b280c3aedf406e1",
+      "sourceCommit": "90ceaf41f8367a15f6012f15a5722c7bca05bc50",
+      "deliveryStatus": "png-uploaded-and-byte-identical-readback"
     },
     {
       "path": "assets/characters/adult-mine.png",
@@ -296,10 +296,16 @@
         "decision": "採用",
         "details": "以原成人32×48 RGBA的相同棕髮橄欖棕衣人物，依原列方向下／左／右／上，四相位原生貼到每格(+8,+16)，與已通過工程 Chrome 的 work-tools 對應挖礦動作逐格原生疊圖審視。保持原頭部像素（準備幀及各相位不透明頭部RGBA一致率100%）、工具手握與原尺度、無縮放、不量化抖色；為符合底邊至少2px透明，僅將原靴底最後兩列歸透明，腳底位於 y=61（與(24,64)錨點相差3px）。48×64各格四側透明安全邊≥2px，原始兩PNG唯讀保留。工程端冬裝／Chrome成人16格尚待驗證，這裡是ChatGPT美術審定。"
       },
-      "blob": null,
-      "sourceCommit": null,
-      "deliveryStatus": "utf8-json-parts-uploaded-awaiting-engineering-binary-assembly"
+      "blob": "eee8e3f83a27cdd3e894130070b37cd5e5035751",
+      "sourceCommit": "90ceaf41f8367a15f6012f15a5722c7bca05bc50",
+      "deliveryStatus": "png-uploaded-and-byte-identical-readback"
     }
   ],
-  "deliveryScope": "Four art items have all transferParts staged; work-tools PNG is already engineering-assembled, three adult PNGs await engineering binary assembly and Chrome/winter overlay QA."
+  "deliveryScope": "Four art items have all transferParts staged; work-tools PNG is already engineering-assembled, three adult PNGs await engineering binary assembly and Chrome/winter overlay QA.",
+  "assembledBlobs": {
+    "assets/characters/work-tools.png": "7b41fed9b15f4b1767115b8ea5ff30a1bf099d57",
+    "assets/characters/adult-farm.png": "3b5658247b1f62e791cd1c4c7d3c58a3dbdb4a79",
+    "assets/characters/adult-chop.png": "f6607f7544a45e34f9c8ac2f2b280c3aedf406e1",
+    "assets/characters/adult-mine.png": "eee8e3f83a27cdd3e894130070b37cd5e5035751"
+  }
 }
