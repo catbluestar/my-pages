@@ -232,3 +232,9 @@ ChatGPT在原環境實際對照完整原稿與正式PNG審定，來源JSON提交
 - 室外互動及地圖點選排除室內居民；不新增存檔旗標，既有home／action讀檔可直接恢復。商店櫃台及既有經濟、需求、移動規則保留。
 - 修正前回歸測試已重現失敗；修正後village-integration、interaction通過，新增實際Chrome／Canvas住宅1–3級的逐分鐘返家、最後步、隱藏／離家、選取／總覽、戶外互動、拆屋／搬家及舊存檔／390px驗證。既有browser.cjs含存檔／多城／1000居民場景通過，零pageerror。既有長期模擬程式hash未變，沿用既錄結果；不以Node結果冒稱Chrome長時測試。
 - 素材維持65／109接受、44待件；本批不含未驗素材，不改入口或部署。整體美術仍待後續。
+
+### market完整8件正式驗收（2026-11-23）
+
+ChatGPT在原環境實際對照完整原稿與正式PNG審定，來源JSON提交a4803eaa81488c9f9262a1d1590c601cd0d82028。工程獨立核完整PNG bytes／Git blob／SHA256／CRC／4px透明、逐件可見構件與真Chrome整室全圖等比／原碰撞；收到原PNG bytes原樣整合，不代畫／重編碼。高解析原稿仍由美術環境保有，未冒稱工程下載。有限色盤後期由ChatGPT負責並重新審定，若有色階／半透明變化已如實記錄，不冒稱與原RGBA逐像素相同。
+
+正式整合Chrome 73實檔／135區域、181ready／36waiting／0loading／error，八室／圖示通過，工作播放仍pending，使用開發待件旗標，非全項終驗。完整室內：library/bakery/smith/market；總計73／109接受、36待（其餘4室32件及工作4件）。依已取得main授權分批發布，再驗公開站。正確網址為https://genesis.catbluestar0416.workers.dev/，不更動部署設定；模擬規則未變，不重跑相同長模擬。全109無略過與必要終驗仍待。
