@@ -1,36 +1,39 @@
+# 最新續接點：已驗證批次先行發布
+
+更新：2026-11-23T10:32:14+08:00。使用者允許先發布已驗證部分，再繼續其餘素材。最新快照：[2026-11-23-103214-verified-art-45-partial-release](checkpoints/2026-11-23-103214-verified-art-45-partial-release.json)。45／109已通過、64待驗；本批準備先合入main，實際SHA以GitHub讀回為準，不宣稱全美術完成。下一步為window正式PNG遊戲複驗及decor／door／counter。
+
 # GENESIS 開發續接點
 
-更新：2026-11-23 02:11:22（Asia/Taipei）。這是部分驗證存檔點，整體任務尚未完成。
+更新：2026-11-23 10:14:00（Asia/Taipei）。部分驗證存檔點，整體任務尚未完成。
 
-每次重新接續先讀本檔，再讀 [最新索引](checkpoints/latest.json) 與 [完整快照](checkpoints/2026-11-23-021122-source-72000-awaiting-original.json)。保留每個歷史快照；後續傳輸以工作區最新狀態為準。
+每次接續先讀本檔、[最新索引](checkpoints/latest.json)及[完整快照](checkpoints/2026-11-23-101400-library-extra-accepted-45.json)。保留歷史，但最新使用者指示優先；不續傳舊72k分段。
 
-## 已驗證範圍
+## 目前已驗證
 
-- 工程檢查點 [b42ceca](https://github.com/catbluestar/my-pages/commit/b42ceca64961cc0ddd6219ed8be90c7a46f21e42)：整張等比PNG、原室內碰撞、已驗收素材及原功能／存檔回歸。路由資料更新至a807d83，原程式與圖像hash未變。
-- [草稿PR #1](https://github.com/catbluestar/my-pages/pull/1)／工程分支work/genesis-art-integration-20261122。完整素材驗收前維持草稿，main當時為d8bb47a。
-- 現行109檔已接受44檔、待65檔；圖書館地毯與雙書櫃已比對完整原稿及遊戲。來源與用途以assets/provenance.art-completion.json及assets/object-reviews.json為準。
-- 9組JS單元、7組整合／壓力、Python匯入3項／分段4項、實際Chrome操作／存檔／千人回歸已通過；三seed60天及單seed120天Node回歸亦已完成。程式／素材未變時沿用證據，不重跑重型測試湊進度。
-- 開發中美術檢查44實檔／106區域、152ready／65waiting／0error，使用明確待件旗標；這不是109檔最終無略過驗收。
+- 現行109檔已接受 **45檔、待64檔**。圖書館rug／left／right／extra四件已通過；原圖像bytes不變，來源與用途見assets/provenance.art-completion.json及assets/object-reviews.json。
+- extra完整144×96PNG在素材提交aa2873c，工程重新從immutable GitHub檔核bytes、Git blob、SHA、CRC、四邊／構件及真Chrome兩個擺位，整張五參數drawImage、等比與原碰撞通過。
+- 432×288原稿及正式PNG都仍在ChatGPT原Python。ChatGPT實際開啟兩份圖、放大對照桌椅／燈／書頁／邊界後明確採用（dea01ff3-7c88-486e-9363-bb85221d669f）。高解析原稿工程仍未接收，metadata如實記錄，不冒稱下載。
+- 新Chrome美術檢查45實檔／107區域，153ready／64waiting／0loading／error；使用開發待件旗標，工作播放仍pending，並非109項終驗。
+- 既有9組JS／7組整合壓力、Python匯入3項及分段4項、完整Chrome操作／存檔／千人、3seed60天／單seed120天Node結果保留。此批只加完整PNG及啟用旗標，實作未變，不重跑相同重型測試。
 
-## 下次先做這件事
+## 下一步
 
-接續圖書館桌椅完整原稿extra-source.png傳輸。本快照已核對 **72000／145876個Base64字元**；完整PNG尚未收到，extra正式圖仍未啟用。
+1. 核對GitHub工程分支與[草稿PR #1](https://github.com/catbluestar/my-pages/pull/1)最新HEAD；本快照前HEAD17d86c3，main當時d8bb47a，實作基線b42ceca。
+2. 查看美術對話的window.png實際交付；已送64×48完整窗框／窗台／花卉及4px透明邊需求。沒有真PNG／commit不可當完成。
+3. 接續decor48×48、door64×48、counter288×48；其餘7室56件及工具／成人工作4件仍待。每部分驗證後新增快照。
+4. ChatGPT在原環境直接開原稿／正式圖審定，工程獨立下載完整正式PNG、目視並驗遊戲。原稿跨環境接收狀態分開記，禁止只靠格式或口頭計畫接受。
+5. 已驗證批次依使用者最新指示先發布GitHub；全109／64物件結構、無略過美術及必要回歸完成後，才標記整體完成。
 
-1. 讀工作區根目錄art-inbox/transfers/library-extra/source-transfer-state.json與GENESIS_WORK_ART_DELIVERY.json。它們可能比本快照新，不能直接套用舊offset。
-2. 核對狀態列出的每個canonical段檔存在且hash正確，再從最新缺口繼續。此刻nextOffset為72000，每段3000字元。
-3. 先查看接收Work的進度，避免兩處同時催同段。原稿到齊後校完整109405bytes／SHA256／Git blob／CRC，逐張比對構件與遊戲，再啟用；尺寸432×288，精確hash見JSON快照。
-4. 完成後接圖書館櫃台／窗／裝飾／門、其餘7室56件、工具與成人工作4件。每驗證一部分，建立下一個存檔點。
+## 已停用的舊恢復方法
 
-## 目前阻礙與需要的原檔
+原稿並未遺失；新Work缺檔來自不同環境。72,000字元、19份傳輸存檔點留作歷史，不是當前阻礙或下一offset。不要重啟長Base64傳輸，也不要再要求使用者提供同一份已在原ChatGPT存在的原稿。
 
-原美術對話曾確認extra-source.png仍可讀，但72,000字元之後的三次小段請求沒有回覆。若原稿已直接交入，優先檢查工作區art-inbox/extra-source.png並核對原始109405bytes及快照中的SHA；不能把檔案確認或部分Base64算作PNG驗收。也可從指定ChatGPT真正上傳的素材commit取得完整原稿。取得原檔後才繼續結構、遊戲及來源驗收。
+## 派工
 
-## 派工與禁止事項
-
-| 工作 | 唯一對話／角色 |
+| 工作 | 指定對話 |
 | --- | --- |
-| 正式美術製作 | 圖書館素材上傳驗證（6b02cc4a-38d8-83ec-a27d-84f7defd8f4c） |
-| 素材接收、校驗、上傳 | GENESIS素材接收與上傳Work（01a203e6-6071-78c3-b62d-6a12be9bac92，local） |
+| 正式美術製作與原稿對照 | 圖書館素材上傳驗證（6b02cc4a-38d8-83ec-a27d-84f7defd8f4c） |
+| 完整PNG接收／校驗／上傳 | GENESIS素材接收與上傳Work（01a203e6-6071-78c3-b62d-6a12be9bac92，local） |
 | 程式專案發想 | 僅歷史來源，禁止傳送任何指令 |
 
-正式美術維持ChatGPT原對話製作，新本機Work不得代畫。不重做已接受三圖，不把部分資料、來源確認或預覽當作完成。新snapshot須記真實已存在commit；遠端HEAD需現查。完整美術、最終strict驗收及正式站部署仍未完成。
+不重做已接受四圖、不代畫、不擅改部署。正式站部署尚未驗證，完整藝術仍未完成。

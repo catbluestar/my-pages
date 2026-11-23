@@ -68,12 +68,18 @@ python3 tools/import-chatgpt-art.py /實際路徑/素材包.zip
 
 圖書館地毯／兩書櫃三個案例已從45ca7b4f接收：三張完整原稿、三張正式PNG及實際遊戲均已目視，四角流蘇、書櫃頂板／左右側柱／底座完整。正式檔SHA-256與原稿來源記在assets/object-reviews.json；遊戲使用整張五參數drawImage等比contain。不能把舊atlas取出的缺邊圖另存單檔充當修復。
 
-目前現行109檔中接收44檔，待65檔：61個室內獨立物件、工具層與降臨者三工作圖。八張舊atlas的批准用途僅限floor／wall／trim；旅館及診所的舊家具不會被讀取。Chrome開發驗收為44實檔、106區域、152定義ready、65waiting、無loading／error；保留待件的這次檢查不是最終全清單驗收。八室內碰撞、整張PNG的比例／畫布邊界、狀態牌與窄螢幕圖示檢查通過；工作播放仍待工具與成人圖。其餘物件及工作動畫繼續追蹤，尚未完成新方案全項驗收或main提交。
+目前現行109檔中接收45檔，待64檔：60個室內獨立物件、工具層與降臨者三工作圖。八張舊atlas的批准用途僅限floor／wall／trim；旅館及診所的舊家具不會被讀取。完整檔案重驗後，Chrome開發驗收為45實檔、107區域、153定義ready、64waiting、無loading／error；保留待件的這次檢查不是最終全清單驗收。八室內碰撞、整張PNG的比例／畫布邊界、狀態牌與窄螢幕圖示檢查通過；工作播放仍待工具與成人圖。其餘物件及工作動畫繼續追蹤，尚未完成新方案全項驗收或main提交。
 
 後續美術協作對話依使用者指定改為「圖書館素材上傳驗證」（6b02cc4a-38d8-83ec-a27d-84f7defd8f4c），已同步原稿來源、素材分支與109檔規格；原對話僅保留歷史製作來源，後續不再派新工作。
 
 ### 中斷傳輸接續
 
-圖書館extra.png已從指定美術對話分兩段接回，核對17,092 bytes、SHA-256、Git blob、PNG CRC及144×96 RGBA；工程未修改任何像素。已上傳素材分支提交[aa2873c](https://github.com/catbluestar/my-pages/commit/aa2873c56d6a85cb0a59a5cd0c4b88e953f6344d)，以immutable commit讀回的PNG bytes完全一致。完整原稿仍在傳輸，尚未完成原稿／構件／遊戲複驗，因此不加入receivedArtFiles或44項已驗收清單。
+圖書館extra.png已從指定美術對話接回完整檔案，核對17,092 bytes、SHA-256、Git blob、PNG CRC及144×96 RGBA；工程未修改任何像素。素材提交[aa2873c](https://github.com/catbluestar/my-pages/commit/aa2873c56d6a85cb0a59a5cd0c4b88e953f6344d)的PNG已重新完整讀回並目視；真Chrome兩處擺位的整張五參數drawImage、等比及原碰撞重驗通過。
+
+使用者要求改從完整檔案重新確認後，已查明432×288原稿及正式PNG都仍在原ChatGPT的Python環境；新Work缺檔是執行環境不同。ChatGPT直接打開兩份原圖、最近鄰放大逐項對照桌沿／桌腳、四把椅子、燈罩／底座、書頁與邊界，明確採用（訊息dea01ff3-7c88-486e-9363-bb85221d669f）。工程獨立驗正式PNG與遊戲，已將extra列為第45項並啟用。高解析原稿尚未搬到工程端，ledger如實記檢視者及該限制；舊72,000字元分段封存，不再續傳或當成唯一入口。
 
 tools/receive-art-parts.py提供分段JSON的接續暫存。每段包含file、offset、totalChars、data，可附ASCII文字的textSha256；完整交付資料另提供原檔bytes、width／height、sha256、blob及parts陣列。工具拒絕缺段、重疊、外來路徑、字串污染、錯誤原檔身份及不同內容覆寫，僅重組原始bytes到暫存，不重編碼或啟用素材。四項完整性測試見tests/art-parts.test.py；格式通過仍須正常的完整物件及遊戲驗收。
+
+### 已驗證批次先行發布（2026-11-23）
+
+使用者最新允許先發布已通過部分，再繼續檢查剩餘素材。本批45／109已驗證素材可先提交並發布至GitHub main；其餘64項保持等待及原有備援。此為分批交付，不代表全美術完成。沿用已通過的程式回歸及本批完整PNG／真Chrome驗證；原入口與部署設定不另更動。接續點見CHECKPOINT.md及checkpoints/latest.json，實際發布SHA由GitHub分支／提交紀錄核對。

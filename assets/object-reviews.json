@@ -67,6 +67,35 @@
         "遊戲中完整等比顯示，無source rectangle"
       ],
       "reviewedAt": "2026-11-22"
+    },
+    {
+      "id": "library-extra",
+      "file": "assets/interiors/library/extra.png",
+      "blob": "5714f009c310e9c0ddd6bc78bf76775457cbeb14",
+      "sha256": "1abd75d580512dfaf05ab71e98459c2928768da678778951d6d7a805c3807798",
+      "status": "accepted",
+      "sourceCommit": "aa2873c56d6a85cb0a59a5cd0c4b88e953f6344d",
+      "original": {
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "sandboxPath": "/mnt/data/extra-source.png",
+        "bytes": 109405,
+        "width": 432,
+        "height": 288,
+        "sha256": "bb6bee9241db3dc08c1b63cbc11753afcd637da59fcbbb9d3b07fa86fd423563",
+        "gitBlobIdentity": "e312790c88901ddb141b2acca9cce84c52ce5437",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "integrityEvidenceMessage": "b1aa3135-4be8-4b73-8f91-211d2495e38f",
+        "visualEvidenceMessage": "dea01ff3-7c88-486e-9363-bb85221d669f"
+      },
+      "artReview": "ChatGPT在原Python環境實際開啟完整原稿與正式PNG並最近鄰放大對照，桌椅／燈／書頁／邊界完整，結論採用。原稿未跨環境接收不冒稱工程已下載。",
+      "engineeringReview": [
+        "從immutable GitHub提交重取完整PNG，bytes／Git blob／SHA256／PNG CRC／尺寸與四邊透明驗證通過。",
+        "工程獨立目視正式PNG，桌沿、外露桌椅腳、燈罩／底座、書頁及輪廓完整。",
+        "重新執行真實Chrome兩處擺位，使用整張五參數drawImage等比顯示，原碰撞／櫃台／出口保留。"
+      ],
+      "reviewedAt": "2026-11-23"
     }
   ]
 }

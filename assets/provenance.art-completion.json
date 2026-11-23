@@ -7,9 +7,9 @@
   "status": "in-progress-standalone-objects",
   "integration": "Codex 僅驗收與工程整合。PNG 原始 bytes 與來源 Git blob / SHA-256 相同，未重繪或重編碼。",
   "acceptance": {
-    "files": 44,
+    "files": 45,
     "requiredFiles": 109,
-    "pendingFiles": 65,
+    "pendingFiles": 64,
     "pending": [
       "assets/characters/adult-farm.png",
       "assets/characters/adult-chop.png",
@@ -35,7 +35,6 @@
       "assets/interiors/inn/right.png",
       "assets/interiors/inn/extra.png",
       "assets/interiors/inn/counter.png",
-      "assets/interiors/library/extra.png",
       "assets/interiors/library/counter.png",
       "assets/interiors/school/left.png",
       "assets/interiors/school/right.png",
@@ -347,6 +346,20 @@
       "note": "僅使用三個已驗證不透明平鋪表面；舊atlas前景不再使用。"
     },
     {
+      "path": "assets/interiors/library/extra.png",
+      "blob": "5714f009c310e9c0ddd6bc78bf76775457cbeb14",
+      "sha256": "1abd75d580512dfaf05ab71e98459c2928768da678778951d6d7a805c3807798",
+      "bytes": 17092,
+      "width": 144,
+      "height": 96,
+      "colorType": 6,
+      "sourceCommit": "aa2873c56d6a85cb0a59a5cd0c4b88e953f6344d",
+      "producer": "ChatGPT 美術軌",
+      "artReviewMessage": "dea01ff3-7c88-486e-9363-bb85221d669f",
+      "originalReviewedBy": "ChatGPT原執行環境",
+      "originalReceivedByEngineering": false
+    },
+    {
       "path": "assets/interiors/library/left.png",
       "blob": "bde1e554e6bd847150b15fa926beed1dc42138e2",
       "sha256": "05583fb2ff3e533c87c324bf073e55b46776d1626b2ed219c0eb27d4685e3f6d",
@@ -625,5 +638,6 @@
     "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c"
   ],
   "historicalArtLeadThread": "6afd50d7-92d4-83ee-93f0-a3a6c616390f",
-  "transportOnlyWorkThread": "01a203e6-6071-78c3-b62d-6a12be9bac92"
+  "transportOnlyWorkThread": "01a203e6-6071-78c3-b62d-6a12be9bac92",
+  "reviewPolicy": "完整原稿由ChatGPT在保有原稿的原環境目視對照並審定；工程獨立核對已交付完整PNG與實際遊戲。分別記錄檢視者與跨環境接收狀態，不將未接收原稿冒稱已下載，也不以舊分段當驗收入口。"
 }
