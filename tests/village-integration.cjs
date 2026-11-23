@@ -43,6 +43,31 @@ assert.equal(run('npcs.length-countBeforeBirth'),1);assert.deepEqual(JSON.parse(
 const legacy=JSON.parse(run('JSON.stringify(snapshot())'));for(const n of legacy.npcs){delete n.personality;delete n.socialNeed;delete n.familyBond;delete n.skill}delete legacy.gameVersion;
 run(`localStorage.setItem('genesis-slot-slot1',${JSON.stringify(JSON.stringify({id:'slot1',name:'legacy',data:legacy}))})`);await els.load.onclick();assert(run('npcs.every(n=>GenesisVillage.personalities[n.personality]&&Number.isFinite(n.socialNeed))'));
 console.log('village routines/social/family/careers, real gift/donation conservation, daily limits, service roads and legacy saves: passed');
+// Residents finish walking home before disappearing indoors, and reappear when
+// leaving. Home presence is derived from existing save data, not a saved flag.
+run(`const homeDraws=[];const originalHomePerson=person;person=(n,...args)=>{homeDraws.push(n.id);return originalHomePerson(n,...args)};const drawHomeResident=()=>{homeDraws.length=0;draw();return homeDraws.includes(npcs[0].id)}`);
+for(const level of [1,2,3]){
+ run(`init();paused=true;mode='god';for(const t of world){t.type='grass';delete t.footprint;delete t.anchorX;delete t.anchorY}shops={};npcs=[npcs[0]];npcIndex.clear();npcIndex.set(npcs[0].id,npcs[0]);placeBuilding(24,15,'capital','house',${level});invalidate();Object.assign(npcs[0],{age:30,shop:null,x:20,y:15,home:{x:24,y:15},hunger:0,health:100,energy:90});time=84;cam={x:24,y:15,z:1};motion.reset();updateCityEconomy()`);
+ assert.equal(run('npcs[0].action'),'回家休息');assert.equal(run('indoorNPC(npcs[0])'),false);assert.equal(run('drawHomeResident()'),true,'a resident walking home stays visible');
+ run('for(let i=0;i<30&&!adjacent(npcs[0],npcs[0].home);i++)travel();motion.reset()');
+ assert(run('adjacent(npcs[0],npcs[0].home)'));assert.equal(run('indoorNPC(npcs[0])'),true,`level ${level} home arrival`);
+ assert.equal(run('drawHomeResident()'),false,'resident is not rendered outside while resting indoors');
+ assert.equal(run('indoorNPC(npcs[0],{moving:true})'),false,'finish the last interpolated step');
+ assert.equal(run('indoorNPC(npcs[0],{moving:false})'),true);
+ for(const action of ['休息','清晨在家休息','在家準備出門','返家陪伴家人']){run(`npcs[0].action=${JSON.stringify(action)}`);assert.equal(run('drawHomeResident()'),false,action)}
+ for(const action of ['耕作','在住處附近休憩','退休生活','在住宅附近成長']){run(`npcs[0].action=${JSON.stringify(action)}`);assert.equal(run('drawHomeResident()'),true,action)}
+ run(`npcs[0].action='回家休息';mode='player';Object.assign(player,{x:npcs[0].x,y:npcs[0].y});selected=npcs[0];player.energy=20;var beforeIndoorTalk=npcs[0].playerAffinity||0;act('interact')`);
+ assert.equal(run('interactionResident()'),null);assert.equal(run('npcs[0].playerAffinity||0'),run('beforeIndoorTalk'),'outside interaction does not talk through the house');assert.equal(run('player.energy'),100,'outside interact falls back to resting at the house');
+ run('mode="god";cam={x:20,y:12,z:1};var homeView=getView();tool="inspect";canvas.onclick({clientX:(npcs[0].x-homeView.x+.5)*24,clientY:(npcs[0].y-homeView.y+.5)*24})');assert.equal(run('selected'),null,'outside inspect cannot pick an indoor resident');
+ run('at(24,15).type="grass";motion.reset()');assert.equal(run('drawHomeResident()'),true,'removed home cannot hide a resident');
+ run('at(24,15).type="house";npcs[0].home={x:30,y:15}');assert.equal(run('drawHomeResident()'),true,'near another house is not inside their assigned home');
+ run('npcs[0].home=null');assert.equal(run('drawHomeResident()'),true,'a resident without a home stays visible');
+}
+run(`init();paused=true;mode='god';const sleeping=npcs[0];sleeping.home=homeList()[0];Object.assign(sleeping,around(sleeping.home)[0],{action:'回家休息'});selected=sleeping`);
+els.saveSlot.value='slot1';await els.save.onclick();run('init()');await els.load.onclick();
+assert.equal(run('indoorNPC(npcs[0])'),true,'old-format saved home and action restore indoor presence');
+run('person=originalHomePerson');
+console.log('home arrival/rendering, levels 1–3, last-step interpolation, outdoor activities, interaction and save/load: passed');
 // Work playback follows successful existing actions, never awards more goods,
 // and is transient rather than leaking animation state into saved worlds.
 run(`init();mode='player';paused=true;player.x=24;player.y=12;at(25,12).type='rock';invalidate();player.energy=4;player.ore=0;act('mine')`);

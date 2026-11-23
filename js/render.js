@@ -75,8 +75,9 @@ function draw(){
   entity.x=p.x;entity.y=p.y;const sample=caravanArtMotion.sample(entity,art.now,900/speed,jumping);
   objects.push({x:sample.x*S,y:sample.y*S,shipment,depth:(sample.y+1)*S});
  }
- for(const n of npcs)if(!indoorNPC(n)&&n.x>=view.x-2&&n.x<=view.x+40/cam.z+1&&n.y>=view.y-2&&n.y<=view.y+24/cam.z+2){
+ for(const n of npcs)if(n.x>=view.x-2&&n.x<=view.x+40/cam.z+1&&n.y>=view.y-2&&n.y<=view.y+24/cam.z+2){
   const sample=motion.sample(n,art.now,900/speed,jumping);
+  if(indoorNPC(n,sample))continue;
   objects.push({x:n.x*S,y:n.y*S,resident:n,depth:(sample.y+1)*S,color:n.shop?def(n.shop).color:({'農夫':'#b69a57','伐木工':'#796348','礦工':'#757d96','採集者':'#a4778c','孩童':'#d7aa70'})[n.job]||'#a4775d'});
  }
  if(mode==='player'){const sample=motion.sample(player,performance.now(),130,false);objects.push({x:player.x*S,y:player.y*S,resident:player,depth:(sample.y+1)*S,color:'#426e9a'})}

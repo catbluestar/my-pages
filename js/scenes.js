@@ -17,7 +17,15 @@ function roomWalk(x,y){return x>=1&&x<=18&&y>=2&&y<=10&&!furniture.some(f=>x>=f.
 function atCounter(){return room&&room.y===5&&room.x>=7&&room.x<=12}
 function atDoor(){return room&&room.y===10&&room.x>=9&&room.x<=10}
 function ownerPresent(id){let sh=shops[id],n=sh&&npcIndex.get(sh.owner);return !!(n&&adjacent(n,sh)&&n.shop===id&&n.action.startsWith('經營')&&shopOpen(id))}
-function indoorNPC(n){let sh=n.shop&&shops[n.shop];return !!(sh&&sh.owner===n.id&&adjacent(n,sh)&&n.action.startsWith('經營')&&shopOpen(n.shop))}
+const homeIndoorActions=new Set(['回家休息','休息','清晨在家休息','在家準備出門','返家陪伴家人']);
+function indoorNPC(n,sample=null){
+ const sh=n.shop&&shops[n.shop];
+ if(sh&&sh.owner===n.id&&adjacent(n,sh)&&n.action.startsWith('經營')&&shopOpen(n.shop))return true;
+ // Houses use an adjacent entrance tile for navigation. Hide only after the
+ // last visual step reaches it; derive presence so existing saves need no flag.
+ const home=n.home;
+ return !!(home&&homeIndoorActions.has(n.action)&&inside(home.x,home.y)&&at(home.x,home.y)?.type==='house'&&adjacent(n,home)&&!sample?.moving);
+}
 function clearRoom(){playerInput.clear();transitionToken++;transitioning=false;room=null;roomMessage='';openShop=null;shopSignature='';if($('shop').open)$('shop').close();$('sceneFade').classList.remove('visible')}
 async function sceneTransition(label,change){if(transitioning)return false;playerInput.clear();art.cancel(player);let token=++transitionToken;transitioning=true;$('sceneFade').textContent=label;$('sceneFade').classList.add('visible');await new Promise(r=>setTimeout(r,280));if(token!==transitionToken)return false;change();draw();controls();$('sceneFade').classList.remove('visible');await new Promise(r=>setTimeout(r,280));if(token!==transitionToken)return false;transitioning=false;canvas.focus();return true}
 function restoreGodView() {
