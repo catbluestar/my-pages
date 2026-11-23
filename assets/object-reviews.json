@@ -301,6 +301,350 @@
         "allowPending": true,
         "screenshot": "art-inbox/revalidation/screenshots-49/interior-library.png"
       }
+    },
+    {
+      "id": "bakery-left",
+      "file": "assets/interiors/bakery/left.png",
+      "blob": "fa2f5da8cd1bf195b4e33db140fd266160f361be",
+      "sha256": "4580a02787dc3b85bc9d66a8af2bceb7e7aa14f4ed9527a5bc107df8d0287aaa",
+      "status": "accepted",
+      "sourceCommit": "a9ecb606e44c09a2763b1c53afc7cbd7ef331297",
+      "original": {
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "fileName": "left-source.png",
+        "backupArchive": "sandbox:/mnt/data/GENESIS_bakery_eight_rgba_and_sources.zip",
+        "width": 570,
+        "height": 415,
+        "bytes": 465405,
+        "sha256": "d9432cff3e5c2fd0715b403fdb67386e3d2fc34f799a35853d52fe47171ff733",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "f214b8e2-8b33-4cdb-8e84-c3ce003d1b04"
+      },
+      "artReview": "ChatGPT原Python實際對照完整高解析原稿與正式PNG，逐項構件審定8張採用；完整原稿及ZIP仍由美術環境保有，未冒稱工程已下載。",
+      "engineeringReview": [
+        "從immutable GitHub最終RGBA提交核對完整PNG bytes／Git blob／SHA256／CRC／尺寸及四邊4px透明。",
+        "完整麵包架兩側立柱、頂飾、層板、麵包、抽屜底腳與兩側藤葉均在畫布內。",
+        "工程逐張原生目視及真Chrome八件全圖五參數等比／原碰撞預覽通過（20052）；最終RGBA與預覽版本解碼像素逐byte相同。",
+        "來源審定補齊後正式整合Chrome57實檔／119區域通過；165ready／52waiting／0loading／error，八室碰撞／全圖顯示及圖示通過。"
+      ],
+      "gameEvidence": {
+        "session": 20052,
+        "screenshot": "interior-bakery-candidates.png",
+        "sourceOriginalReview": "passed-by-ChatGPT-f214b8e2",
+        "finalDecodedRgbaMatchesPreview": true
+      },
+      "reviewedAt": "2026-11-23",
+      "integratedGameEvidence": {
+        "session": 79938,
+        "files": 57,
+        "regions": 119,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-57/interior-bakery.png"
+      }
+    },
+    {
+      "id": "bakery-right",
+      "file": "assets/interiors/bakery/right.png",
+      "blob": "da8b2dd4aac0b3cb95d88e01675d9b12794ad4a6",
+      "sha256": "9bdaa257045bd5e516db945d51fa54d51690d2ee5a089b46f2ca20d03cacb85b",
+      "status": "accepted",
+      "sourceCommit": "a9ecb606e44c09a2763b1c53afc7cbd7ef331297",
+      "original": {
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "fileName": "right-source.png",
+        "backupArchive": "sandbox:/mnt/data/GENESIS_bakery_eight_rgba_and_sources.zip",
+        "width": 509,
+        "height": 424,
+        "bytes": 399145,
+        "sha256": "f763f6854902565d027f9dc84938419bc255239ac40cd4c77d84e55f80f31afc",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "f214b8e2-8b33-4cdb-8e84-c3ce003d1b04"
+      },
+      "artReview": "ChatGPT原Python實際對照完整高解析原稿與正式PNG，逐項構件審定8張採用；完整原稿及ZIP仍由美術環境保有，未冒稱工程已下載。",
+      "engineeringReview": [
+        "從immutable GitHub最終RGBA提交核對完整PNG bytes／Git blob／SHA256／CRC／尺寸及四邊4px透明。",
+        "石爐煙道／煙罩、側框、弧形爐口、下層底座及旁側器物完整。",
+        "工程逐張原生目視及真Chrome八件全圖五參數等比／原碰撞預覽通過（20052）；最終RGBA與預覽版本解碼像素逐byte相同。",
+        "來源審定補齊後正式整合Chrome57實檔／119區域通過；165ready／52waiting／0loading／error，八室碰撞／全圖顯示及圖示通過。"
+      ],
+      "gameEvidence": {
+        "session": 20052,
+        "screenshot": "interior-bakery-candidates.png",
+        "sourceOriginalReview": "passed-by-ChatGPT-f214b8e2",
+        "finalDecodedRgbaMatchesPreview": true
+      },
+      "reviewedAt": "2026-11-23",
+      "integratedGameEvidence": {
+        "session": 79938,
+        "files": 57,
+        "regions": 119,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-57/interior-bakery.png"
+      }
+    },
+    {
+      "id": "bakery-extra",
+      "file": "assets/interiors/bakery/extra.png",
+      "blob": "74e3ae78d972b1fdc12aee80a2544563e56a12c2",
+      "sha256": "faf5674212e65f1adcb5456658a90ae3dfc518b4f0b529eb4b61dbe79b7f3de9",
+      "status": "accepted",
+      "sourceCommit": "a9ecb606e44c09a2763b1c53afc7cbd7ef331297",
+      "original": {
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "fileName": "extra-source.png",
+        "backupArchive": "sandbox:/mnt/data/GENESIS_bakery_eight_rgba_and_sources.zip",
+        "width": 427,
+        "height": 229,
+        "bytes": 185118,
+        "sha256": "1645066f68cdfcb60f8044c8f849b5e26500e1eecd7410966c0193afb2b098da",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "f214b8e2-8b33-4cdb-8e84-c3ce003d1b04"
+      },
+      "artReview": "ChatGPT原Python實際對照完整高解析原稿與正式PNG，逐項構件審定8張採用；完整原稿及ZIP仍由美術環境保有，未冒稱工程已下載。",
+      "engineeringReview": [
+        "從immutable GitHub最終RGBA提交核對完整PNG bytes／Git blob／SHA256／CRC／尺寸及四邊4px透明。",
+        "白色麵粉袋、盆沿、攪拌盆、備料桌面、桌體底部與右側外緣完整，白色袋面未變成透明洞。",
+        "工程逐張原生目視及真Chrome八件全圖五參數等比／原碰撞預覽通過（20052）；最終RGBA與預覽版本解碼像素逐byte相同。",
+        "來源審定補齊後正式整合Chrome57實檔／119區域通過；165ready／52waiting／0loading／error，八室碰撞／全圖顯示及圖示通過。"
+      ],
+      "gameEvidence": {
+        "session": 20052,
+        "screenshot": "interior-bakery-candidates.png",
+        "sourceOriginalReview": "passed-by-ChatGPT-f214b8e2",
+        "finalDecodedRgbaMatchesPreview": true
+      },
+      "reviewedAt": "2026-11-23",
+      "integratedGameEvidence": {
+        "session": 79938,
+        "files": 57,
+        "regions": 119,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-57/interior-bakery.png"
+      }
+    },
+    {
+      "id": "bakery-counter",
+      "file": "assets/interiors/bakery/counter.png",
+      "blob": "5ebb42b0de08db47dd391b62ee93a650253900be",
+      "sha256": "3533a709fb548936c650e984076b640b693cc4bbe0dca0aa05a545868468cdf9",
+      "status": "accepted",
+      "sourceCommit": "a9ecb606e44c09a2763b1c53afc7cbd7ef331297",
+      "original": {
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "fileName": "counter-source.png",
+        "backupArchive": "sandbox:/mnt/data/GENESIS_bakery_eight_rgba_and_sources.zip",
+        "width": 805,
+        "height": 238,
+        "bytes": 359958,
+        "sha256": "0526401330a57f5bd1441b3e910033b2e1df3d637d5832b5d455bc6efced819f",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "f214b8e2-8b33-4cdb-8e84-c3ce003d1b04"
+      },
+      "artReview": "ChatGPT原Python實際對照完整高解析原稿與正式PNG，逐項構件審定8張採用；完整原稿及ZIP仍由美術環境保有，未冒稱工程已下載。",
+      "engineeringReview": [
+        "從immutable GitHub最終RGBA提交核對完整PNG bytes／Git blob／SHA256／CRC／尺寸及四邊4px透明。",
+        "完整左右端面、連續檯面、麵包與托盤、櫃體下緣／底座俱全。",
+        "工程逐張原生目視及真Chrome八件全圖五參數等比／原碰撞預覽通過（20052）；最終RGBA與預覽版本解碼像素逐byte相同。",
+        "來源審定補齊後正式整合Chrome57實檔／119區域通過；165ready／52waiting／0loading／error，八室碰撞／全圖顯示及圖示通過。"
+      ],
+      "gameEvidence": {
+        "session": 20052,
+        "screenshot": "interior-bakery-candidates.png",
+        "sourceOriginalReview": "passed-by-ChatGPT-f214b8e2",
+        "finalDecodedRgbaMatchesPreview": true
+      },
+      "reviewedAt": "2026-11-23",
+      "integratedGameEvidence": {
+        "session": 79938,
+        "files": 57,
+        "regions": 119,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-57/interior-bakery.png"
+      }
+    },
+    {
+      "id": "bakery-rug",
+      "file": "assets/interiors/bakery/rug.png",
+      "blob": "515cf8f3f233d74ad7ceb1fd97d3797f624ca438",
+      "sha256": "f5d421b91178bab3d6f0f1ba561582137c80d97a4937a1254a9044c177d44162",
+      "status": "accepted",
+      "sourceCommit": "a9ecb606e44c09a2763b1c53afc7cbd7ef331297",
+      "original": {
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "fileName": "rug-source.png",
+        "backupArchive": "sandbox:/mnt/data/GENESIS_bakery_eight_rgba_and_sources.zip",
+        "width": 482,
+        "height": 214,
+        "bytes": 240956,
+        "sha256": "f2c7730f99bf626f3ceff2974ccc637235eb56f1547c5f757505a6ffc485d996",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "f214b8e2-8b33-4cdb-8e84-c3ce003d1b04"
+      },
+      "artReview": "ChatGPT原Python實際對照完整高解析原稿與正式PNG，逐項構件審定8張採用；完整原稿及ZIP仍由美術環境保有，未冒稱工程已下載。",
+      "engineeringReview": [
+        "從immutable GitHub最終RGBA提交核對完整PNG bytes／Git blob／SHA256／CRC／尺寸及四邊4px透明。",
+        "四角、連續外圈織邊與兩側流蘇完整，沒有缺半或旁格殘片。",
+        "工程逐張原生目視及真Chrome八件全圖五參數等比／原碰撞預覽通過（20052）；最終RGBA與預覽版本解碼像素逐byte相同。",
+        "來源審定補齊後正式整合Chrome57實檔／119區域通過；165ready／52waiting／0loading／error，八室碰撞／全圖顯示及圖示通過。"
+      ],
+      "gameEvidence": {
+        "session": 20052,
+        "screenshot": "interior-bakery-candidates.png",
+        "sourceOriginalReview": "passed-by-ChatGPT-f214b8e2",
+        "finalDecodedRgbaMatchesPreview": true
+      },
+      "reviewedAt": "2026-11-23",
+      "integratedGameEvidence": {
+        "session": 79938,
+        "files": 57,
+        "regions": 119,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-57/interior-bakery.png"
+      }
+    },
+    {
+      "id": "bakery-window",
+      "file": "assets/interiors/bakery/window.png",
+      "blob": "ad4e180369307e0ceec6d6f2ce4307d4b91ac3d7",
+      "sha256": "e2b06d930896c97485b57a236a95e9457a4b74d8f66e5f8161efc0b50b6d1d68",
+      "status": "accepted",
+      "sourceCommit": "a9ecb606e44c09a2763b1c53afc7cbd7ef331297",
+      "original": {
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "fileName": "window-source.png",
+        "backupArchive": "sandbox:/mnt/data/GENESIS_bakery_eight_rgba_and_sources.zip",
+        "width": 265,
+        "height": 264,
+        "bytes": 143470,
+        "sha256": "90fb08bd91ee12eb5a601cea921180a950e6587101cf0d4447687803ff7e4302",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "f214b8e2-8b33-4cdb-8e84-c3ce003d1b04"
+      },
+      "artReview": "ChatGPT原Python實際對照完整高解析原稿與正式PNG，逐項構件審定8張採用；完整原稿及ZIP仍由美術環境保有，未冒稱工程已下載。",
+      "engineeringReview": [
+        "從immutable GitHub最終RGBA提交核對完整PNG bytes／Git blob／SHA256／CRC／尺寸及四邊4px透明。",
+        "窗拱、兩側框、窗格、完整窗台與簾布可辨，邊緣無截斷。",
+        "工程逐張原生目視及真Chrome八件全圖五參數等比／原碰撞預覽通過（20052）；最終RGBA與預覽版本解碼像素逐byte相同。",
+        "來源審定補齊後正式整合Chrome57實檔／119區域通過；165ready／52waiting／0loading／error，八室碰撞／全圖顯示及圖示通過。"
+      ],
+      "gameEvidence": {
+        "session": 20052,
+        "screenshot": "interior-bakery-candidates.png",
+        "sourceOriginalReview": "passed-by-ChatGPT-f214b8e2",
+        "finalDecodedRgbaMatchesPreview": true
+      },
+      "reviewedAt": "2026-11-23",
+      "integratedGameEvidence": {
+        "session": 79938,
+        "files": 57,
+        "regions": 119,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-57/interior-bakery.png"
+      }
+    },
+    {
+      "id": "bakery-decor",
+      "file": "assets/interiors/bakery/decor.png",
+      "blob": "0041e896cd4dc4757cbb4087782343c77892bb90",
+      "sha256": "d90e0dc97b6f9c600552fe823d352d75e5ca5c1d480188da7f0aceac0a8c9292",
+      "status": "accepted",
+      "sourceCommit": "a9ecb606e44c09a2763b1c53afc7cbd7ef331297",
+      "original": {
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "fileName": "decor-source.png",
+        "backupArchive": "sandbox:/mnt/data/GENESIS_bakery_eight_rgba_and_sources.zip",
+        "width": 164,
+        "height": 226,
+        "bytes": 77371,
+        "sha256": "dff14bab90811089edce36b10f89ec49ac2814b4d239f60d05343ceb5005e6e6",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "f214b8e2-8b33-4cdb-8e84-c3ce003d1b04"
+      },
+      "artReview": "ChatGPT原Python實際對照完整高解析原稿與正式PNG，逐項構件審定8張採用；完整原稿及ZIP仍由美術環境保有，未冒稱工程已下載。",
+      "engineeringReview": [
+        "從immutable GitHub最終RGBA提交核對完整PNG bytes／Git blob／SHA256／CRC／尺寸及四邊4px透明。",
+        "麥穗頂／兩側葉片、陶罐盆沿／罐體與底部完整。",
+        "工程逐張原生目視及真Chrome八件全圖五參數等比／原碰撞預覽通過（20052）；最終RGBA與預覽版本解碼像素逐byte相同。",
+        "來源審定補齊後正式整合Chrome57實檔／119區域通過；165ready／52waiting／0loading／error，八室碰撞／全圖顯示及圖示通過。"
+      ],
+      "gameEvidence": {
+        "session": 20052,
+        "screenshot": "interior-bakery-candidates.png",
+        "sourceOriginalReview": "passed-by-ChatGPT-f214b8e2",
+        "finalDecodedRgbaMatchesPreview": true
+      },
+      "reviewedAt": "2026-11-23",
+      "integratedGameEvidence": {
+        "session": 79938,
+        "files": 57,
+        "regions": 119,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-57/interior-bakery.png"
+      }
+    },
+    {
+      "id": "bakery-door",
+      "file": "assets/interiors/bakery/door.png",
+      "blob": "7eb78d8723a34612f43ed0084f98e9ce2a3cf96b",
+      "sha256": "59c2d03746d72927c18dfe21f5c526f5e60377bf20f94e3e77fbeaf58038e6a8",
+      "status": "accepted",
+      "sourceCommit": "a9ecb606e44c09a2763b1c53afc7cbd7ef331297",
+      "original": {
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "fileName": "door-source.png",
+        "backupArchive": "sandbox:/mnt/data/GENESIS_bakery_eight_rgba_and_sources.zip",
+        "width": 309,
+        "height": 295,
+        "bytes": 186109,
+        "sha256": "35d7a10a89c500121492507457dd19647e921876e24cf4e37c9b3b2dc115e31b",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "f214b8e2-8b33-4cdb-8e84-c3ce003d1b04"
+      },
+      "artReview": "ChatGPT原Python實際對照完整高解析原稿與正式PNG，逐項構件審定8張採用；完整原稿及ZIP仍由美術環境保有，未冒稱工程已下載。",
+      "engineeringReview": [
+        "從immutable GitHub最終RGBA提交核對完整PNG bytes／Git blob／SHA256／CRC／尺寸及四邊4px透明。",
+        "完整拱頂／雙側門框、門板、把手與門檻在圖內。",
+        "工程逐張原生目視及真Chrome八件全圖五參數等比／原碰撞預覽通過（20052）；最終RGBA與預覽版本解碼像素逐byte相同。",
+        "來源審定補齊後正式整合Chrome57實檔／119區域通過；165ready／52waiting／0loading／error，八室碰撞／全圖顯示及圖示通過。"
+      ],
+      "gameEvidence": {
+        "session": 20052,
+        "screenshot": "interior-bakery-candidates.png",
+        "sourceOriginalReview": "passed-by-ChatGPT-f214b8e2",
+        "finalDecodedRgbaMatchesPreview": true
+      },
+      "reviewedAt": "2026-11-23",
+      "integratedGameEvidence": {
+        "session": 79938,
+        "files": 57,
+        "regions": 119,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-57/interior-bakery.png"
+      }
     }
   ]
 }
