@@ -2653,6 +2653,1038 @@
         "allowPending": true,
         "screenshot": "art-inbox/revalidation/screenshots-73/interior-market.png"
       }
+    },
+    {
+      "id": "tailor-left",
+      "file": "assets/interiors/tailor/left.png",
+      "blob": "6ada74a80d344cd43f40111abddf2b9c7a22db80",
+      "sha256": "757ff35296ba6aa8cd71d4e4422d6d5233399a8017b4e4003086adcc255fc465",
+      "status": "accepted",
+      "sourceCommit": "b1aa32e22bddc940149bb00a6fe8ad109a352b09",
+      "original": {
+        "path": "/mnt/data/tailor/left-source.png",
+        "width": 356,
+        "height": 320,
+        "bytes": 242562,
+        "sha256": "d5ea9436a0794b7abd1259073b8b67bcbd3e1dbec8a628d8348f8766d2d6e98e",
+        "archivePath": "assets/interiors/tailor/left-source.png",
+        "originalType": "high-resolution isolated complete original RGBA",
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "e896c0e6-0f80-4231-9576-ec46bc366885"
+      },
+      "artReview": "完整布料架：左右立柱、帽盒、綠植、垂掛白色與彩色布、上下成捲布料、量身人臺、底部抽屜與藤籃及架腳均在輪廓內；白布保留不透明；減色後色階與原稿不同，不宣稱逐像素完全一致",
+      "artReviewDocument": {
+        "path": "art-review/deliveries/tailor.json",
+        "commit": "2f6249418bf43ebcb20c14bba269b9e9768c4f11"
+      },
+      "engineeringReview": [
+        "GitHub完整原PNG bytes／blob／SHA256／PNG CRC及4px透明通過，未重繪或重編碼。",
+        "布架左右立柱、頂花飾、布卷各層、旁掛裙裝、底格與底腳全幅完整。",
+        "真Chrome整張五參數drawImage等比／可見構件／原碰撞通過。",
+        "正式整合Chrome 81實檔／143區域通過，189ready／28waiting／0loading／error；八室與圖示通過。"
+      ],
+      "gameEvidence": {
+        "status": "passed",
+        "session": 20764,
+        "screenshot": "interior-tailor-eight-candidates.png",
+        "previewOnly": true,
+        "formalManifestUnchanged": true,
+        "sourceReview": "recorded-separately-in-art-ledger",
+        "wholeImageCalls": {
+          "window": [
+            [
+              120,
+              15,
+              96,
+              72
+            ],
+            [
+              720,
+              15,
+              96,
+              72
+            ]
+          ],
+          "decor": [
+            [
+              32,
+              8,
+              72,
+              72
+            ]
+          ],
+          "door": [
+            [
+              432,
+              504,
+              96,
+              72
+            ]
+          ],
+          "left": [
+            [
+              72,
+              96,
+              144,
+              96
+            ]
+          ],
+          "right": [
+            [
+              744,
+              96,
+              144,
+              96
+            ]
+          ],
+          "extra": [
+            [
+              96,
+              288,
+              144,
+              96
+            ],
+            [
+              720,
+              288,
+              144,
+              96
+            ]
+          ],
+          "counter": [
+            [
+              336,
+              192,
+              288,
+              48
+            ]
+          ],
+          "rug": [
+            [
+              288,
+              244.8,
+              384,
+              230.39999999999998
+            ]
+          ]
+        },
+        "collisions": "passed"
+      },
+      "reviewedAt": "2026-11-23T13:12:20+08:00",
+      "integratedGameEvidence": {
+        "session": 34114,
+        "files": 81,
+        "regions": 143,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-81/interior-tailor.png"
+      }
+    },
+    {
+      "id": "tailor-right",
+      "file": "assets/interiors/tailor/right.png",
+      "blob": "4f50ef8c65f1b19877a6eecb59dd6ecf64293dcb",
+      "sha256": "3c529e24acf606fec54aba04e5d6d8618c8daf475abfe595fa3b3e9c355897b7",
+      "status": "accepted",
+      "sourceCommit": "b1aa32e22bddc940149bb00a6fe8ad109a352b09",
+      "original": {
+        "path": "/mnt/data/tailor/right-source.png",
+        "width": 367,
+        "height": 301,
+        "bytes": 230665,
+        "sha256": "3a7c31bfaa43142e9cde8590dc21337740e2d99aabf97b6f94ee67c6e75f9006",
+        "archivePath": "assets/interiors/tailor/right-source.png",
+        "originalType": "high-resolution isolated complete original RGBA",
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "e896c0e6-0f80-4231-9576-ec46bc366885"
+      },
+      "artReview": "完整木製衣櫃：頂部花雕拱冠、左右柱、衣杆與衣架、白襯衫與彩衣、左右布料格、抽屜與木腳全在畫布內，白衣料不透明；減色後色階與原稿不同，不宣稱逐像素完全一致",
+      "artReviewDocument": {
+        "path": "art-review/deliveries/tailor.json",
+        "commit": "2f6249418bf43ebcb20c14bba269b9e9768c4f11"
+      },
+      "engineeringReview": [
+        "GitHub完整原PNG bytes／blob／SHA256／PNG CRC及4px透明通過，未重繪或重編碼。",
+        "衣櫃頂雕飾、左右框、完整掛衣、兩側帽飾、底抽屜與右側籃完整。",
+        "真Chrome整張五參數drawImage等比／可見構件／原碰撞通過。",
+        "正式整合Chrome 81實檔／143區域通過，189ready／28waiting／0loading／error；八室與圖示通過。"
+      ],
+      "gameEvidence": {
+        "status": "passed",
+        "session": 20764,
+        "screenshot": "interior-tailor-eight-candidates.png",
+        "previewOnly": true,
+        "formalManifestUnchanged": true,
+        "sourceReview": "recorded-separately-in-art-ledger",
+        "wholeImageCalls": {
+          "window": [
+            [
+              120,
+              15,
+              96,
+              72
+            ],
+            [
+              720,
+              15,
+              96,
+              72
+            ]
+          ],
+          "decor": [
+            [
+              32,
+              8,
+              72,
+              72
+            ]
+          ],
+          "door": [
+            [
+              432,
+              504,
+              96,
+              72
+            ]
+          ],
+          "left": [
+            [
+              72,
+              96,
+              144,
+              96
+            ]
+          ],
+          "right": [
+            [
+              744,
+              96,
+              144,
+              96
+            ]
+          ],
+          "extra": [
+            [
+              96,
+              288,
+              144,
+              96
+            ],
+            [
+              720,
+              288,
+              144,
+              96
+            ]
+          ],
+          "counter": [
+            [
+              336,
+              192,
+              288,
+              48
+            ]
+          ],
+          "rug": [
+            [
+              288,
+              244.8,
+              384,
+              230.39999999999998
+            ]
+          ]
+        },
+        "collisions": "passed"
+      },
+      "reviewedAt": "2026-11-23T13:12:20+08:00",
+      "integratedGameEvidence": {
+        "session": 34114,
+        "files": 81,
+        "regions": 143,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-81/interior-tailor.png"
+      }
+    },
+    {
+      "id": "tailor-extra",
+      "file": "assets/interiors/tailor/extra.png",
+      "blob": "4c06819b39c58c44a0936d447dd44a949f7a327c",
+      "sha256": "ff6e7c6eedb72107e3df064ff8765f76ae397828dfdcf69ea7464eeb897a81ec",
+      "status": "accepted",
+      "sourceCommit": "b1aa32e22bddc940149bb00a6fe8ad109a352b09",
+      "original": {
+        "path": "/mnt/data/tailor/extra-source.png",
+        "width": 287,
+        "height": 274,
+        "bytes": 169435,
+        "sha256": "69560fac5d45bd01ab90dc5d9760d3014bbdabd15eee62dfcb0d1e9e7acc7c51",
+        "archivePath": "assets/interiors/tailor/extra-source.png",
+        "originalType": "high-resolution isolated complete original RGBA",
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "e896c0e6-0f80-4231-9576-ec46bc366885"
+      },
+      "artReview": "完整裁縫桌：縫紉機、上方工具掛架與多色線軸、紙樣、桌上蕾絲白布、垂掛紫布、坐凳、兩側桌腳和抽屜完整，白紙白布不透明；減色後色階與原稿不同，不宣稱逐像素完全一致",
+      "artReviewDocument": {
+        "path": "art-review/deliveries/tailor.json",
+        "commit": "2f6249418bf43ebcb20c14bba269b9e9768c4f11"
+      },
+      "engineeringReview": [
+        "GitHub完整原PNG bytes／blob／SHA256／PNG CRC及4px透明通過，未重繪或重編碼。",
+        "完整縫紉機／桌面、白桌布、雙側桌腳、凳座與壁掛工具。",
+        "真Chrome整張五參數drawImage等比／可見構件／原碰撞通過。",
+        "正式整合Chrome 81實檔／143區域通過，189ready／28waiting／0loading／error；八室與圖示通過。"
+      ],
+      "gameEvidence": {
+        "status": "passed",
+        "session": 20764,
+        "screenshot": "interior-tailor-eight-candidates.png",
+        "previewOnly": true,
+        "formalManifestUnchanged": true,
+        "sourceReview": "recorded-separately-in-art-ledger",
+        "wholeImageCalls": {
+          "window": [
+            [
+              120,
+              15,
+              96,
+              72
+            ],
+            [
+              720,
+              15,
+              96,
+              72
+            ]
+          ],
+          "decor": [
+            [
+              32,
+              8,
+              72,
+              72
+            ]
+          ],
+          "door": [
+            [
+              432,
+              504,
+              96,
+              72
+            ]
+          ],
+          "left": [
+            [
+              72,
+              96,
+              144,
+              96
+            ]
+          ],
+          "right": [
+            [
+              744,
+              96,
+              144,
+              96
+            ]
+          ],
+          "extra": [
+            [
+              96,
+              288,
+              144,
+              96
+            ],
+            [
+              720,
+              288,
+              144,
+              96
+            ]
+          ],
+          "counter": [
+            [
+              336,
+              192,
+              288,
+              48
+            ]
+          ],
+          "rug": [
+            [
+              288,
+              244.8,
+              384,
+              230.39999999999998
+            ]
+          ]
+        },
+        "collisions": "passed"
+      },
+      "reviewedAt": "2026-11-23T13:12:20+08:00",
+      "integratedGameEvidence": {
+        "session": 34114,
+        "files": 81,
+        "regions": 143,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-81/interior-tailor.png"
+      }
+    },
+    {
+      "id": "tailor-counter",
+      "file": "assets/interiors/tailor/counter.png",
+      "blob": "1553be89c360ce74c5c9f89561187c0affbb3e92",
+      "sha256": "cf5fe9f8cc21e649cd8d26ce3f34c2be01023405a065e8deaed51ce383abc049",
+      "status": "accepted",
+      "sourceCommit": "b1aa32e22bddc940149bb00a6fe8ad109a352b09",
+      "original": {
+        "path": "/mnt/data/tailor/counter-source.png",
+        "width": 448,
+        "height": 166,
+        "bytes": 149751,
+        "sha256": "1a4e73c782f5acb5d9702994ce4bfde201d660e3a02ea927fd60409ae0e49e11",
+        "archivePath": "assets/interiors/tailor/counter-source.png",
+        "originalType": "high-resolution isolated complete original RGBA",
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "e896c0e6-0f80-4231-9576-ec46bc366885"
+      },
+      "artReview": "288×48低長商品櫃台：橫向台面、左右端柱、摺疊布疋、針插與白色刺繡布、全幅長抽屜及底腳都完整；原稿 contain 後為符合極低橫幅進行縱向縮幅，不刪構件；減色後色階與原稿不同，不宣稱逐像素完全一致",
+      "artReviewDocument": {
+        "path": "art-review/deliveries/tailor.json",
+        "commit": "2f6249418bf43ebcb20c14bba269b9e9768c4f11"
+      },
+      "engineeringReview": [
+        "GitHub完整原PNG bytes／blob／SHA256／PNG CRC及4px透明通過，未重繪或重編碼。",
+        "連續低長櫃台、兩端柱與底座、各層布匹、上方布卷／裁縫工具完整。",
+        "真Chrome整張五參數drawImage等比／可見構件／原碰撞通過。",
+        "正式整合Chrome 81實檔／143區域通過，189ready／28waiting／0loading／error；八室與圖示通過。"
+      ],
+      "gameEvidence": {
+        "status": "passed",
+        "session": 20764,
+        "screenshot": "interior-tailor-eight-candidates.png",
+        "previewOnly": true,
+        "formalManifestUnchanged": true,
+        "sourceReview": "recorded-separately-in-art-ledger",
+        "wholeImageCalls": {
+          "window": [
+            [
+              120,
+              15,
+              96,
+              72
+            ],
+            [
+              720,
+              15,
+              96,
+              72
+            ]
+          ],
+          "decor": [
+            [
+              32,
+              8,
+              72,
+              72
+            ]
+          ],
+          "door": [
+            [
+              432,
+              504,
+              96,
+              72
+            ]
+          ],
+          "left": [
+            [
+              72,
+              96,
+              144,
+              96
+            ]
+          ],
+          "right": [
+            [
+              744,
+              96,
+              144,
+              96
+            ]
+          ],
+          "extra": [
+            [
+              96,
+              288,
+              144,
+              96
+            ],
+            [
+              720,
+              288,
+              144,
+              96
+            ]
+          ],
+          "counter": [
+            [
+              336,
+              192,
+              288,
+              48
+            ]
+          ],
+          "rug": [
+            [
+              288,
+              244.8,
+              384,
+              230.39999999999998
+            ]
+          ]
+        },
+        "collisions": "passed"
+      },
+      "reviewedAt": "2026-11-23T13:12:20+08:00",
+      "integratedGameEvidence": {
+        "session": 34114,
+        "files": 81,
+        "regions": 143,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-81/interior-tailor.png"
+      }
+    },
+    {
+      "id": "tailor-rug",
+      "file": "assets/interiors/tailor/rug.png",
+      "blob": "34c726ea8958b43a880d577902e6a17066d37dfe",
+      "sha256": "b3e5abb12928fa416a4a1e44aa6ef3a8117c3da5910d83039c6dc9a1c2c40e75",
+      "status": "accepted",
+      "sourceCommit": "b1aa32e22bddc940149bb00a6fe8ad109a352b09",
+      "original": {
+        "path": "/mnt/data/tailor/rug-source.png",
+        "width": 412,
+        "height": 179,
+        "bytes": 165671,
+        "sha256": "ee59cf9e3cc1c4674aed9abe44eb79cfe3b2b1bdb1c3c416930f56cbd13d56c3",
+        "archivePath": "assets/interiors/tailor/rug-source.png",
+        "originalType": "high-resolution isolated complete original RGBA",
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "e896c0e6-0f80-4231-9576-ec46bc366885"
+      },
+      "artReview": "完整四角與花紋紫金地毯，四角金色花飾、上下連續織邊、兩側整排流蘇、中央花卉圖案均在畫布內；減色後色階與原稿不同，不宣稱逐像素完全一致",
+      "artReviewDocument": {
+        "path": "art-review/deliveries/tailor.json",
+        "commit": "2f6249418bf43ebcb20c14bba269b9e9768c4f11"
+      },
+      "engineeringReview": [
+        "GitHub完整原PNG bytes／blob／SHA256／PNG CRC及4px透明通過，未重繪或重編碼。",
+        "四角花紋、連續金邊、左右完整流蘇與中央花紋皆可見，遊戲等比整張顯示。",
+        "真Chrome整張五參數drawImage等比／可見構件／原碰撞通過。",
+        "正式整合Chrome 81實檔／143區域通過，189ready／28waiting／0loading／error；八室與圖示通過。"
+      ],
+      "gameEvidence": {
+        "status": "passed",
+        "session": 20764,
+        "screenshot": "interior-tailor-eight-candidates.png",
+        "previewOnly": true,
+        "formalManifestUnchanged": true,
+        "sourceReview": "recorded-separately-in-art-ledger",
+        "wholeImageCalls": {
+          "window": [
+            [
+              120,
+              15,
+              96,
+              72
+            ],
+            [
+              720,
+              15,
+              96,
+              72
+            ]
+          ],
+          "decor": [
+            [
+              32,
+              8,
+              72,
+              72
+            ]
+          ],
+          "door": [
+            [
+              432,
+              504,
+              96,
+              72
+            ]
+          ],
+          "left": [
+            [
+              72,
+              96,
+              144,
+              96
+            ]
+          ],
+          "right": [
+            [
+              744,
+              96,
+              144,
+              96
+            ]
+          ],
+          "extra": [
+            [
+              96,
+              288,
+              144,
+              96
+            ],
+            [
+              720,
+              288,
+              144,
+              96
+            ]
+          ],
+          "counter": [
+            [
+              336,
+              192,
+              288,
+              48
+            ]
+          ],
+          "rug": [
+            [
+              288,
+              244.8,
+              384,
+              230.39999999999998
+            ]
+          ]
+        },
+        "collisions": "passed"
+      },
+      "reviewedAt": "2026-11-23T13:12:20+08:00",
+      "integratedGameEvidence": {
+        "session": 34114,
+        "files": 81,
+        "regions": 143,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-81/interior-tailor.png"
+      }
+    },
+    {
+      "id": "tailor-window",
+      "file": "assets/interiors/tailor/window.png",
+      "blob": "50cf47aed36f40882984c55ec96bbee3c9288583",
+      "sha256": "1041b2eb738e23a807494490dfa9e11a012e6584ffe693b0c061cb565c0c2ed2",
+      "status": "accepted",
+      "sourceCommit": "13808f6dd8e0a49a90dedccb79bd2410efd5420a",
+      "original": {
+        "path": "/mnt/data/tailor/window-source.png",
+        "width": 234,
+        "height": 217,
+        "bytes": 111811,
+        "sha256": "30c5bb80b6204ce4af6e758413c0321dda31be7c87c20ffd0cc1169a27ebcdbc",
+        "archivePath": "assets/interiors/tailor/window-source.png",
+        "originalType": "high-resolution isolated complete original RGBA",
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "e896c0e6-0f80-4231-9576-ec46bc366885"
+      },
+      "artReview": "完整木窗框與橫樑、左右白色簾布與紫結、木格玻璃、花臺花朵葉片和完整窗臺，白簾不透明；減色後色階與原稿不同，不宣稱逐像素完全一致",
+      "artReviewDocument": {
+        "path": "art-review/deliveries/tailor.json",
+        "commit": "2f6249418bf43ebcb20c14bba269b9e9768c4f11"
+      },
+      "engineeringReview": [
+        "GitHub完整原PNG bytes／blob／SHA256／PNG CRC及4px透明通過，未重繪或重編碼。",
+        "窗頂橫桿、白色窗簾、左右窗框、窗格與底部花臺完整。",
+        "真Chrome整張五參數drawImage等比／可見構件／原碰撞通過。",
+        "正式整合Chrome 81實檔／143區域通過，189ready／28waiting／0loading／error；八室與圖示通過。"
+      ],
+      "gameEvidence": {
+        "status": "passed",
+        "session": 20764,
+        "screenshot": "interior-tailor-eight-candidates.png",
+        "previewOnly": true,
+        "formalManifestUnchanged": true,
+        "sourceReview": "recorded-separately-in-art-ledger",
+        "wholeImageCalls": {
+          "window": [
+            [
+              120,
+              15,
+              96,
+              72
+            ],
+            [
+              720,
+              15,
+              96,
+              72
+            ]
+          ],
+          "decor": [
+            [
+              32,
+              8,
+              72,
+              72
+            ]
+          ],
+          "door": [
+            [
+              432,
+              504,
+              96,
+              72
+            ]
+          ],
+          "left": [
+            [
+              72,
+              96,
+              144,
+              96
+            ]
+          ],
+          "right": [
+            [
+              744,
+              96,
+              144,
+              96
+            ]
+          ],
+          "extra": [
+            [
+              96,
+              288,
+              144,
+              96
+            ],
+            [
+              720,
+              288,
+              144,
+              96
+            ]
+          ],
+          "counter": [
+            [
+              336,
+              192,
+              288,
+              48
+            ]
+          ],
+          "rug": [
+            [
+              288,
+              244.8,
+              384,
+              230.39999999999998
+            ]
+          ]
+        },
+        "collisions": "passed"
+      },
+      "reviewedAt": "2026-11-23T13:12:20+08:00",
+      "integratedGameEvidence": {
+        "session": 34114,
+        "files": 81,
+        "regions": 143,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-81/interior-tailor.png"
+      }
+    },
+    {
+      "id": "tailor-decor",
+      "file": "assets/interiors/tailor/decor.png",
+      "blob": "94f6b5233f3612cb819fdb47a3d56c8ef5acb2f4",
+      "sha256": "1f2ce70080130d5244d14c83c02be600025dce04a1ab7e97e9b72bd102fb7836",
+      "status": "accepted",
+      "sourceCommit": "13808f6dd8e0a49a90dedccb79bd2410efd5420a",
+      "original": {
+        "path": "/mnt/data/tailor/decor-source.png",
+        "width": 172,
+        "height": 213,
+        "bytes": 84175,
+        "sha256": "3cfe07577474562441c058437d232629117e949fae2820d8e5465fbcf9dab218",
+        "archivePath": "assets/interiors/tailor/decor-source.png",
+        "originalType": "high-resolution isolated complete original RGBA",
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "e896c0e6-0f80-4231-9576-ec46bc366885"
+      },
+      "artReview": "完整懸掛式花籃裝飾組：頂部掛桿、紫緞帶、花籃、葉蔓與右側吊燈均完整，不含鄰格碎片；減色後色階與原稿不同，不宣稱逐像素完全一致",
+      "artReviewDocument": {
+        "path": "art-review/deliveries/tailor.json",
+        "commit": "2f6249418bf43ebcb20c14bba269b9e9768c4f11"
+      },
+      "engineeringReview": [
+        "GitHub完整原PNG bytes／blob／SHA256／PNG CRC及4px透明通過，未重繪或重編碼。",
+        "完整吊環、雙繩、籃、紫白花葉與底部。",
+        "真Chrome整張五參數drawImage等比／可見構件／原碰撞通過。",
+        "正式整合Chrome 81實檔／143區域通過，189ready／28waiting／0loading／error；八室與圖示通過。"
+      ],
+      "gameEvidence": {
+        "status": "passed",
+        "session": 20764,
+        "screenshot": "interior-tailor-eight-candidates.png",
+        "previewOnly": true,
+        "formalManifestUnchanged": true,
+        "sourceReview": "recorded-separately-in-art-ledger",
+        "wholeImageCalls": {
+          "window": [
+            [
+              120,
+              15,
+              96,
+              72
+            ],
+            [
+              720,
+              15,
+              96,
+              72
+            ]
+          ],
+          "decor": [
+            [
+              32,
+              8,
+              72,
+              72
+            ]
+          ],
+          "door": [
+            [
+              432,
+              504,
+              96,
+              72
+            ]
+          ],
+          "left": [
+            [
+              72,
+              96,
+              144,
+              96
+            ]
+          ],
+          "right": [
+            [
+              744,
+              96,
+              144,
+              96
+            ]
+          ],
+          "extra": [
+            [
+              96,
+              288,
+              144,
+              96
+            ],
+            [
+              720,
+              288,
+              144,
+              96
+            ]
+          ],
+          "counter": [
+            [
+              336,
+              192,
+              288,
+              48
+            ]
+          ],
+          "rug": [
+            [
+              288,
+              244.8,
+              384,
+              230.39999999999998
+            ]
+          ]
+        },
+        "collisions": "passed"
+      },
+      "reviewedAt": "2026-11-23T13:12:20+08:00",
+      "integratedGameEvidence": {
+        "session": 34114,
+        "files": 81,
+        "regions": 143,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-81/interior-tailor.png"
+      }
+    },
+    {
+      "id": "tailor-door",
+      "file": "assets/interiors/tailor/door.png",
+      "blob": "b05ede22accdf523ed42d958c46192a30f401014",
+      "sha256": "cc568a8fc044a29c5ca5cdcbbb09e277bac204b42f232e7e2a2e7380934be7e6",
+      "status": "accepted",
+      "sourceCommit": "13808f6dd8e0a49a90dedccb79bd2410efd5420a",
+      "original": {
+        "path": "/mnt/data/tailor/door-source.png",
+        "width": 215,
+        "height": 263,
+        "bytes": 111118,
+        "sha256": "2e0ec61cba3bb84876973b2efc2c286bb78815a855b92b0aea0313447140e7fd",
+        "archivePath": "assets/interiors/tailor/door-source.png",
+        "originalType": "high-resolution isolated complete original RGBA",
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "e896c0e6-0f80-4231-9576-ec46bc366885"
+      },
+      "artReview": "完整拱頂門框、左右門柱、木門板、帶窗格的上半部、門把與門檻，四角均無裁切；減色後色階與原稿不同，不宣稱逐像素完全一致",
+      "artReviewDocument": {
+        "path": "art-review/deliveries/tailor.json",
+        "commit": "2f6249418bf43ebcb20c14bba269b9e9768c4f11"
+      },
+      "engineeringReview": [
+        "GitHub完整原PNG bytes／blob／SHA256／PNG CRC及4px透明通過，未重繪或重編碼。",
+        "圓拱頂框、整門板、窗格、把手與門檻四邊完整。",
+        "真Chrome整張五參數drawImage等比／可見構件／原碰撞通過。",
+        "正式整合Chrome 81實檔／143區域通過，189ready／28waiting／0loading／error；八室與圖示通過。"
+      ],
+      "gameEvidence": {
+        "status": "passed",
+        "session": 20764,
+        "screenshot": "interior-tailor-eight-candidates.png",
+        "previewOnly": true,
+        "formalManifestUnchanged": true,
+        "sourceReview": "recorded-separately-in-art-ledger",
+        "wholeImageCalls": {
+          "window": [
+            [
+              120,
+              15,
+              96,
+              72
+            ],
+            [
+              720,
+              15,
+              96,
+              72
+            ]
+          ],
+          "decor": [
+            [
+              32,
+              8,
+              72,
+              72
+            ]
+          ],
+          "door": [
+            [
+              432,
+              504,
+              96,
+              72
+            ]
+          ],
+          "left": [
+            [
+              72,
+              96,
+              144,
+              96
+            ]
+          ],
+          "right": [
+            [
+              744,
+              96,
+              144,
+              96
+            ]
+          ],
+          "extra": [
+            [
+              96,
+              288,
+              144,
+              96
+            ],
+            [
+              720,
+              288,
+              144,
+              96
+            ]
+          ],
+          "counter": [
+            [
+              336,
+              192,
+              288,
+              48
+            ]
+          ],
+          "rug": [
+            [
+              288,
+              244.8,
+              384,
+              230.39999999999998
+            ]
+          ]
+        },
+        "collisions": "passed"
+      },
+      "reviewedAt": "2026-11-23T13:12:20+08:00",
+      "integratedGameEvidence": {
+        "session": 34114,
+        "files": 81,
+        "regions": 143,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-81/interior-tailor.png"
+      }
     }
   ]
 }
