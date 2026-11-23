@@ -95,3 +95,9 @@ tools/receive-art-parts.py提供分段JSON的接續暫存。每段包含file、o
 ChatGPT新增288×48完整低長櫃台，素材真提交854211e71213ebf0eb2f7288d813d4497636b762。原環境實際比較完整原稿與正式圖後採用，工程獨立下載未改bytes的PNG、檢查CRC／blob／SHA／四邊及完整端面、燈／書頁／底座，真Chrome整張顯示及原碰撞通過。
 
 圖書館rug／left／right／extra／window／decor／door／counter八張均接受，出口標示在門旁。整體49／109接受、60待（其餘7室56及工具／成人工作4）。Chrome本批49實檔／111區域、157ready／60waiting／0loading／error，八室／圖示檢查通過，工作播放仍pending；全清單終驗與部署未完成。下一批已交指定ChatGPT製作麵包店8件，工程按完成批次先提交GitHub。高解析新原稿仍留美術環境，未冒稱工程已下載。
+
+### 麵包店八張候選工程預覽（2026-11-23，尚未接受）
+
+素材commit33617d39c7773014c93d8c0d24882fde0ef6a15e已有left/right/extra/counter/rug/window/decor/door全部真PNG。工程完整檔CRC／Git blob／SHA、4px alpha及逐張構件目視通過，Chrome八件全圖等比／原碰撞預覽通過（session20052）；白色麵粉袋、地毯四角、櫃台兩端和烤爐底座完整。3小件RGBA編碼與先前P檔的解碼像素逐byte一致，其他索引色含透明按實檔記錄，不重編碼。
+
+完整原稿對照審定與來源metadata仍待美術原環境回覆，候選未啟用、正式接受仍49／109（60待）。對話仍回應中，後續補驗send未確定送達；不能以候選預覽當全批接受。最新快照保存8個真blob／hash、測試與下一步，不回到舊原稿Base64傳輸。

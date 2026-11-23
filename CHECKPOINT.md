@@ -1,3 +1,9 @@
+# 最新候選續接點
+
+2026-11-23T11:13:02+08:00：[2026-11-23-111302-bakery-eight-preview-awaiting-source](checkpoints/2026-11-23-111302-bakery-eight-preview-awaiting-source.json)。麵包店8張完整候選PNG已從素材commit33617d39真實接收，CRC／hash／4px alpha、逐件構件目視與Chrome整套預覽通過，但美術原稿對照審定及來源metadata尚待；未啟用、不當57接受。正式接受仍49／109，60pending。來源補驗訊息send回對話正在回應，待原批完成再補，不能虛稱已送達或重啟長Base64。
+
+下一步看指定美術對話新回覆，原環境直接對照，收齊來源證據再整合美術回歸與提交。完整真PNG都已在GitHub及工作區暫存，不重畫。main合併仍待明確使用者授權。已接受批次基線如下。
+
 # GENESIS 開發續接點
 
 更新：2026-11-23T10:58:01+08:00。最新快照：[2026-11-23-105801-library-complete-49](checkpoints/2026-11-23-105801-library-complete-49.json)，索引為[checkpoints/latest.json](checkpoints/latest.json)。部分驗證完成，整體尚未完成。
