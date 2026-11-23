@@ -1,12 +1,10 @@
 # GENESIS 開發續接點
 
-更新：2026-11-23T12:00:29+08:00。最新[快照](checkpoints/2026-11-23-120029-main-57-published.json)／[索引](checkpoints/latest.json)。部分發布已完成，整體素材尚未完成。
+更新：2026-11-23T12:14:01+08:00。最新[快照](checkpoints/2026-11-23-121401-public-deployment-57-verified.json)／[索引](checkpoints/latest.json)。已發布部分，整體尚未完成。
 
-- **main已發布57／109，52待件保持備援。** 使用者明確授權後PR#1已closed／merged，功能合併commit [ece882d](https://github.com/catbluestar/my-pages/commit/ece882d41138b2af79c01c26380ec0064c7ea6e5)，tree5fd4f65、245檔與已驗證工程樹逐blob吻合。不要再寫main仍d8bb或等main授權。
-- 圖書館／麵包店各8完整前景接受。57檔Chrome／119區域、165ready／52waiting／0loading／error、八室／圖示通過；開發待件旗標及工作播放pending，不是全109終驗。完整來源由指定ChatGPT原環境審定，工程真取完整正式PNG／hash／CRC／構件與遊戲。
-- smith已在素材分支真交6件，5件Chrome預覽通過。rug P64完整4989bytes已機器接收核完整SHA／blob／CRC、4px及原生四角／織邊，原bytes上傳742de73a並讀回。left P64 7652bytes已核首3000／10204字元，小型正式PNG剩餘offset3000已請，非舊高解析72k；right待。來源JSON更新後8件全驗再整合發布，不能把候選算接受。
-- README網址https://my-pages.catbluestar0416.workers.dev/及/assets/manifest.js實測HTTP404；無Actions runs、has_pages=false。部署設定不改，已請使用者提供實際可玩網址，未確認正式站更新。
+- **main及正確公開網站已發布57／109，52待件保持備援。** PR#1已merged，功能SHAece882d、發布續接點0b54bd3；後續以最新main為基底。使用者已明確授權分批合入main，不重問。
+- 正確網址：https://genesis.catbluestar0416.workers.dev/（使用者提供）。主頁／manifest 200、manifest逐byte吻合已驗57版本；真Chrome公開站57檔、165ready／52waiting／0loading／error，圖書館／麵包店各8件整張等比／碰撞、390px無溢出及0page／資產HTTP錯誤通過。手工fixture僅獨立測試瀏覽器，非自然模擬。README已改真URL，舊my-pages 404不代表真網站失敗。部署設定未改。
+- 圖書館／麵包店16前景已接受。全109無略過與工作播放仍待，不能以公開站部分通過當全美術完成。
+- smith7件已真上素材分支；5件Chrome預覽過、rug／left原生完整檔與4px／構件通過。rug完整4989bytes source742de73；left7652bytes sourced5bb9856；right P64 7568bytes首3000／10092已核，offset3000段已請，再最後4092合齊後核完整PNG、機器上傳。這些是必要正式小PNG，舊高解析72k封存、不續傳原稿。來源JSON待全8真狀態，整室遊戲回歸後才接受／發布。
 
-下一步同步工程分支至最新main、繼續smith小PNG／來源JSON，再其餘5室40件及工具／成人work4件。每部分驗證後保存快照並分批發布；全部109與必要終驗後才整體結案。
-
-正式美術僅圖書館素材上傳驗證6b02cc4a-38d8-83ec-a27d-84f7defd8f4c；Work只收檔／校驗／上傳，不代畫；禁止程式專案發想任何指令。舊72k已封存，不搬大原稿。
+下一步先核main／工程HEAD、完成smith最後right及來源JSON、8件驗收與下一批發布，再5室40件及工具／成人work4。每部分保存快照；正式美術僅圖書館素材上傳驗證6b02cc4a-38d8-83ec-a27d-84f7defd8f4c，Work只收檔／驗證／上傳、不代畫，禁止程式專案發想任何指令。

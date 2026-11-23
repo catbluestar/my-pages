@@ -1,5 +1,5 @@
 # my-pages
-https://my-pages.catbluestar0416.workers.dev/
+https://genesis.catbluestar0416.workers.dev/
 
 ## GENESIS 專案文件
 

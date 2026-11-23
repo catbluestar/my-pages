@@ -187,3 +187,9 @@ ChatGPT新增288×48完整低長櫃台，素材真提交854211e71213ebf0eb2f7288
 使用者明確授權後，[PR#1](https://github.com/catbluestar/my-pages/pull/1)已真合入main：[ece882d](https://github.com/catbluestar/my-pages/commit/ece882d41138b2af79c01c26380ec0064c7ea6e5)。245檔與已核工程樹吻合、57PNG／24runtime指紋重核一致；圖書館／麵包店完整前景及已測整合正式發布，52待件繼續disabled／fallback，原部署設定不變。
 
 已保存發布後續接點，接續smith最後2小PNG／來源JSON，再其餘5室及4工作圖。README公開網址與manifest實測HTTP404，GitHub無Actions runs、has_pages=false；已請使用者提供實際可玩URL，不能把main已更新當網站已部署。全109終驗仍待，已通過測試條件見前批紀錄，不重跑相同未變更長模擬。
+
+### 正確公開網站57份部署驗證（2026-11-23）
+
+使用者提供真網址[GENESIS](https://genesis.catbluestar0416.workers.dev/)，主頁與manifest均200，公開manifest與已驗57版本bytes完全相同。真Chrome公開站57檔、165ready／52waiting／0loading／error，圖書館／麵包店16前景整張顯示、原碰撞、390px無溢出、0page／資產HTTP錯誤通過；測試fixture在獨立臨時瀏覽器，未以此冒充自然發展或長時效能。
+
+README連結改為真網址，先前404來自舊my-pages網址；沒有更動部署設定。52待件與全項終驗仍待，接續smith最後一張right／來源JSON，整室驗收後分批發布。main授權持續有效，不重問已提供的URL或相同main合併授權。
