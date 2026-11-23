@@ -275,10 +275,12 @@ art-browser與art-crops均未設ART_ALLOW_PENDING；全庫218PNG／775來源及�
 
 功能提交[9b2bf99](https://github.com/catbluestar/my-pages/commit/9b2bf99aeff4aa400b6ff12abe21df8172d50d98)已發布至main及工程分支。正式[GENESIS](https://genesis.catbluestar0416.workers.dev/)真Chrome驗雨／暴雨／雪、三層粒子、漸變／風勢、暫停真選單、背景／室內／鏡頭、存檔不變、1000人工居民及390px通過，無page／資產HTTP錯誤；兩新腳本、原入口／manifest及雨雪PNG完整SHA均同已驗版本。原109清單與217ready0waitingerror保留。保存完成續接點，等待使用者下一指令。本批僅動畫程式及合成光影，無新增或重繪正式美術。
 
-## v0.10 農牧生活（2026-11-23，開發驗證中）
+## v0.10 農牧生活（2026-11-23，本機驗收完成，正式網站驗證待發布）
 
 - 新增小麥、稻米、玉米、馬鈴薯、胡蘿蔔、番茄、高麗菜、南瓜、大豆與牧草，包含生長／季節／供水差異、收成與輪作、玩家選種。
 - 新增雞、鴨、羊、牛、豬：付費2×2牧場、實際飼料、居民照料、性別／成熟／健康／空間條件繁殖、蛋奶毛及保留繁殖畜的肉品出欄。
 - 飼料接入市集、玩家出售與跨城商隊；新狀態隨IndexedDB多存檔／自動存檔／備份保存，舊農田遷移小麥保留進度，牧場搬遷保留整群牲畜。
 - 指定ChatGPT交付15張正式PNG／120格；保留原109，現行124檔、232定義。工程核對原bytes並修正腳底anchor顯示，入口及部署不變。
-- 長測發現入口可達性把未建成占地算作通路，已排除footprint重查並建保留支路；修正後35天8牧場44隻、零堵路／飢餓／死亡。最終全回歸／多seed／120天及正式網站待完成，不能將本段視為已發布結案。
+- 長測發現入口可達性把未建成占地算作通路，已排除footprint重查並建保留支路；修正後35天8牧場44隻、零堵路／飢餓／死亡。11支JS單元、8支Node整合、2組Python共7案例及7支真Chrome全數通過。124檔／895來源格無略過驗證、232ready／0waiting／0error。新跑三seed10／35／60天，另seed1通過60／90／100／120天；120天3城553人、46牧場258隻，資源／ID／存檔／具名作物與牧場通路不變量通過。長測為Node VM，Chrome為實際流程與短期1000人場景，並非120天Chrome耐久測試。正式網站仍須發布後核對，本段尚不宣稱線上部署完成。
+
+工程保存提交[d6c5c894](https://github.com/catbluestar/my-pages/commit/d6c5c89472a7d21dba2615cf2eabc0f4e04b1a57)保有本版程式、十五份原PNG及分批續接點；完整測試證據見[validation/agriculture-v010.json](validation/agriculture-v010.json)。入口／部署原bytes保留。

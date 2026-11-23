@@ -1,11 +1,10 @@
 # GENESIS 開發續接點
 
-更新：2026-11-23T22:52:21.591647+08:00。[目前快照](checkpoints/2026-11-23-225221-agriculture-local-verified.json)。
+更新：2026-11-23T22:56:58.961618+08:00。[完整本機快照](checkpoints/2026-11-23-225658-agriculture-full-local-pass.json)。
 
-**v0.10農牧功能、本機Chrome及回歸已通過，長測持續中，尚未更新正式main。**
+**v0.10農牧生活完整本機驗收已通過；工程提交d6c5c894已保存，下一步發布main與核正式網站。**
 
-- 十作物與雞／鴨／羊／牛／豬已接入遊戲；真庫存、NPC照料、繁殖／蛋奶毛肉、保留種畜出欄、市集與飼料商隊、玩家操作及舊檔遷移均完成。
-- 十五份ChatGPT原PNG、120格已逐份核對及目視，現行124檔／232ready／0waiting／0error；五牧場與十作物實際畫面、手機390px確認完整。原稿留原ChatGPT環境。
-- 11JS單元、8Node整合、7Python案例及7支真Chrome通過。修正入口穿過未來footprint、後續建物堵路及anchor重複扣除；35天8牧場44隻零堵路／飢餓／死亡。
-- 完整結果與當時程式hash見[驗證紀錄](validation/agriculture-v010.json)。三seed10／35／60與120天已啟動，請讀現有final日誌，不重跑已通過且hash不變的檢查。
-- 基線main仍1c9b8f513d75c340fbf8b4212a573e805c5a6605；下一步保存工程分支、等長測結束、更新完成記錄並發布main／驗正式網站。入口及部署bytes已核對未變。
+- 十作物與雞／鴨／羊／牛／豬、真實飼料／繁殖／產出、市集／商隊、NPC照料、玩家操作、搬遷與舊存檔完成。十五份ChatGPT原PNG接受；原109維持，124清單／895來源格／232ready全過。原稿由原ChatGPT保留，未搬工程。
+- 11支JS單元、8支Node整合、2組Python共7案例及7支真Chrome全數通過。124檔／895來源格無略過驗證、232ready／0waiting／0error。新跑三seed10／35／60天，另seed1通過60／90／100／120天；120天3城553人、46牧場258隻，資源／ID／存檔／具名作物與牧場通路不變量通過。長測為Node VM，Chrome為實際流程與短期1000人場景，並非120天Chrome耐久測試。
+- [完整結果及21來源hash](validation/agriculture-v010.json)。已通過且hash不變不要重跑；此前入口穿過future footprint的失敗已修正，保留歷史不作通過證據。
+- 正式main目前仍1c9b8f513d75c340fbf8b4212a573e805c5a6605。發布必須以d6c5c894為父提交，核完整tree及預期ref再更新；不能合整個舊素材分支。發布後跑AGRICULTURE_BROWSER的GENESIS_TEST_URL真網址，另核完整腳本／PNG／index SHA；保存完成快照再回報commit。

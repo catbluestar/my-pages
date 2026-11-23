@@ -4,11 +4,11 @@
   "artLeadThread": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "sourceLedger": "art-review/deliveries/agriculture-v010.json",
   "sourceLedgerCommit": "d38458d9d0549e737f6829ac6603cdbf63cc33e2",
-  "status": "source and first Chrome flow verified; final regression/publication pending",
+  "status": "15 new original PNGs accepted after native/source and actual Chrome integration; full local regression passed; public-site verification pending",
   "originalMasters": "15 native RGBA masters retained in original ChatGPT environment; not received by engineering",
   "engineeringVisualReview": {
     "sourceBoards": "all 120 cells personally inspected",
-    "gameScale": "five pens and ten mature crops personally inspected; correct foot anchors, intact body margins; complete regression pending"
+    "gameScale": "all five animal pens and ten mature crops personally inspected, intact feet/heads/tails and correct foot anchors; 390px and full seven-script Chrome regression passed"
   },
   "files": [
     {
@@ -161,5 +161,17 @@
       "blob": "7f963e19a796e7dc9a212ef0fdf406d53c55e9a6",
       "sourceCommit": "044ea17e09f6c9c9265adf8074643953f5ca1942"
     }
-  ]
+  ],
+  "acceptance": {
+    "files": 15,
+    "sourceFrames": 120,
+    "allRequiredFiles": 124,
+    "allSourceFrames": 895,
+    "readyDefinitions": 232,
+    "waiting": 0,
+    "errors": 0,
+    "nativeSourceAndGameVisualReview": true,
+    "fullLocalChrome": true,
+    "publicSite": false
+  }
 }
