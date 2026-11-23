@@ -217,3 +217,9 @@ ChatGPT在原環境實際對照完整原稿與正式PNG審定，來源JSON提交
 
 ### 2026-11-23 公開部署續接點：81份素材與住宅修正
 公開站實測81／109正式素材、189ready／28waiting、五個完整室內整張／碰撞／390px、零頁面及素材HTTP錯誤；manifest與住宅修正三腳本精確Git blob同已發main。住宅進出／三級屋／舊存檔公開Chrome已通過。剩inn／school／clinic各8件及最後4工作動畫；整體美術未完成。
+
+### inn完整8件正式驗收（2026-11-23）
+
+ChatGPT在原環境實際對照完整原稿與正式PNG審定，來源JSON提交7abdf50fb4e0ccf179e710c8f9c1f1f0e73cf357。工程獨立核完整PNG bytes／Git blob／SHA256／CRC／4px透明、逐件可見構件與真Chrome整室全圖等比／原碰撞；收到原PNG bytes原樣整合，不代畫／重編碼。高解析原稿仍由美術環境保有，未冒稱工程下載。有限色盤後期由ChatGPT負責並重新審定，若有色階／半透明變化已如實記錄，不冒稱與原RGBA逐像素相同。
+
+正式整合Chrome 89實檔／151區域、197ready／20waiting／0loading／error，八室／圖示通過，工作播放仍pending，使用開發待件旗標，非全項終驗。完整室內：library/bakery/smith/market/tailor/inn；總計89／109接受、20待（其餘2室16件及工作4件）。依已取得main授權分批發布，再驗公開站。正確網址為https://genesis.catbluestar0416.workers.dev/，不更動部署設定；模擬規則未變，不重跑相同長模擬。全109無略過與必要終驗仍待。

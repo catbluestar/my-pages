@@ -244,3 +244,9 @@ ChatGPT在原環境實際對照完整原稿與正式PNG審定，來源JSON提交
 ChatGPT在原環境實際對照完整原稿與正式PNG審定，來源JSON提交2f6249418bf43ebcb20c14bba269b9e9768c4f11。工程獨立核完整PNG bytes／Git blob／SHA256／CRC／4px透明、逐件可見構件與真Chrome整室全圖等比／原碰撞；收到原PNG bytes原樣整合，不代畫／重編碼。高解析原稿仍由美術環境保有，未冒稱工程下載。有限色盤後期由ChatGPT負責並重新審定，若有色階／半透明變化已如實記錄，不冒稱與原RGBA逐像素相同。
 
 正式整合Chrome 81實檔／143區域、189ready／28waiting／0loading／error，八室／圖示通過，工作播放仍pending，使用開發待件旗標，非全項終驗。完整室內：library/bakery/smith/market/tailor；總計81／109接受、28待（其餘3室24件及工作4件）。依已取得main授權分批發布，再驗公開站。正確網址為https://genesis.catbluestar0416.workers.dev/，不更動部署設定；模擬規則未變，不重跑相同長模擬。全109無略過與必要終驗仍待。
+
+### inn完整8件正式驗收（2026-11-23）
+
+ChatGPT在原環境實際對照完整原稿與正式PNG審定，來源JSON提交7abdf50fb4e0ccf179e710c8f9c1f1f0e73cf357。工程獨立核完整PNG bytes／Git blob／SHA256／CRC／4px透明、逐件可見構件與真Chrome整室全圖等比／原碰撞；收到原PNG bytes原樣整合，不代畫／重編碼。高解析原稿仍由美術環境保有，未冒稱工程下載。有限色盤後期由ChatGPT負責並重新審定，若有色階／半透明變化已如實記錄，不冒稱與原RGBA逐像素相同。
+
+正式整合Chrome 89實檔／151區域、197ready／20waiting／0loading／error，八室／圖示通過，工作播放仍pending，使用開發待件旗標，非全項終驗。完整室內：library/bakery/smith/market/tailor/inn；總計89／109接受、20待（其餘2室16件及工作4件）。依已取得main授權分批發布，再驗公開站。正確網址為https://genesis.catbluestar0416.workers.dev/，不更動部署設定；模擬規則未變，不重跑相同長模擬。全109無略過與必要終驗仍待。

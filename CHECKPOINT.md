@@ -1,8 +1,11 @@
 # GENESIS 開發續接點
 
-更新：2026-11-23T13:20:48+08:00。[最新快照](checkpoints/2026-11-23-132048-public-81-and-home-fix-verified.json)。整體尚未完成。
+更新：2026-11-23T13:27:11+08:00。最新[快照](checkpoints/2026-11-23-132711-inn-complete-89.json)／[索引](checkpoints/latest.json)。整體尚未完成。
 
-- **81／109接受且公開驗證、28待件**。圖書館／麵包店／鐵匠鋪／市集／裁縫店各8件完整前景通過；公開Chrome18848驗189ready／28waiting／0loading／error、全5室整張等比／碰撞／390px，manifest與三修正腳本精確Git blob相同。main功能提交d97c015d26c1bf5fe4778dc8b5f5c15b0bb651d2／tree263a965e0131fa7b6e37c07fbfbd1b4ad2c61cb8／277檔已核對，本快照所在SHA由遠端讀回。
-- 住宅休息屋外殘影修正830500e已發布並公開Chrome85988通過。抵達自宅入口且最後步完成後隱藏，離家顯示；1–3級屋、總覽、屋外互動、舊檔、390px及原Chrome／1000人回歸通過，原碼hash保留，不重做。
-- 下一步接指定ChatGPT的inn8件，後續school／clinic及工作4件，共28件。正式美術仍只在圖書館素材上傳驗證6b02cc4a-38d8-83ec-a27d-84f7defd8f4c；不發新指令到程式專案發想。不要復活已封存原稿分段，也不把本機未驗工作PNG混入提交。
-- 使用者已授權合入main並續驗，分批保存續接點及發布，不重問相同授權；入口與部署設定保持不變。全109／64物件與無略過終驗仍待，不以部分發布宣稱全部完成。
+- **89／109接受、20待**；完整室內library／bakery／smith／market／tailor／inn各8件。inn原稿由ChatGPT原環境實際對照審定，來源JSON 7abdf50；工程獨立驗完整正式PNG／構件及遊戲，原bytes不改，高解析原稿未冒稱已接收。
+- Chrome 89檔／151區域、197ready／20waiting／0loading／error，八室／圖示通過，工作播放與無略過終驗仍待。僅manifest啟用8件，模擬程式未改，不重跑相同長模擬。
+- 住宅返家歇息顯示修正830500e已保留，公開進出／舊存檔與原Chrome／1000人回歸通過；詳見快照retainedEngineeringFixes。
+- 本批準備以main 770942daa8972c9476b0e331b9d4f93cda282a31為基底發布；使用者已明確授權分批合入main，不重問。只取已驗PNG blob及必要增量，禁止整個舊art分支merge。PR#1已merged，不能重用為新批。實際新SHA由遠端讀回。
+- 正確公開網址https://genesis.catbluestar0416.workers.dev/，先前81份已實測，發布本批後需再驗新manifest／載入／完整室內／碰撞／390px；部署設定不改。舊my-pages 404屬歷史，不再當目前阻礙。
+
+下一步發布本批、核對公開站，繼續其餘2室及工作4件。每部分驗證後保存續接點及提交，全109／64前景構件與無略過美術／必要終驗後才整體完成。正式美術只在圖書館素材上傳驗證6b02cc4a-38d8-83ec-a27d-84f7defd8f4c；Work只收檔／校驗／上傳、不代畫；禁止給程式專案發想任何指令。舊72k封存，小型正式PNG傳輸須完整hash／CRC後才上傳，原稿不跨環境長傳。
