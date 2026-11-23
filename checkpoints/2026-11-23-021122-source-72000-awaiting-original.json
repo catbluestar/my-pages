@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-11-23-021122-source-72000-awaiting-original",
+  "recordedAt": "2026-11-23T02:11:22+08:00",
+  "timezone": "Asia/Taipei",
+  "kind": "partial-validation",
+  "overallComplete": false,
+  "git": {
+    "repository": "catbluestar/my-pages",
+    "main": "d8bb47ace9f1d9e26a92418a130a5f884c52731a",
+    "artBranch": "art/genesis-v09-20261122",
+    "artHead": "aa2873c56d6a85cb0a59a5cd0c4b88e953f6344d",
+    "engineeringBranch": "work/genesis-art-integration-20261122",
+    "engineeringHeadBeforeCheckpoint": "dd075c0390afe35a03ac363c19cec638c5794f6f",
+    "runtimeCheckpointCommit": "b42ceca64961cc0ddd6219ed8be90c7a46f21e42",
+    "pullRequest": "https://github.com/catbluestar/my-pages/pull/1",
+    "draft": true
+  },
+  "art": {
+    "accepted": 44,
+    "required": 109,
+    "pending": 65,
+    "registeredDefinitions": 217,
+    "runtimeReady": 152,
+    "runtimeWaiting": 65,
+    "runtimeErrors": 0,
+    "provenance": "assets/provenance.art-completion.json",
+    "objectReviewLedger": "assets/object-reviews.json",
+    "acceptedStandaloneObjects": [
+      "library-rug",
+      "library-left",
+      "library-right"
+    ],
+    "pendingGroups": {
+      "interiorObjects": 61,
+      "toolsAndAdultWork": 4
+    },
+    "formalExtraUploadedButNotAccepted": {
+      "commit": "aa2873c56d6a85cb0a59a5cd0c4b88e953f6344d",
+      "path": "assets/interiors/library/extra.png",
+      "sha256": "1abd75d580512dfaf05ab71e98459c2928768da678778951d6d7a805c3807798",
+      "reason": "完整原稿未接收，尚待構件及遊戲終驗"
+    }
+  },
+  "transfer": {
+    "file": "art-review/library/extra-source.png",
+    "status": "awaiting-remaining-original-bytes",
+    "workspaceState": "art-inbox/transfers/library-extra/source-transfer-state.json",
+    "verifiedChars": 72000,
+    "totalChars": 145876,
+    "nextOffset": 72000,
+    "requestedPartChars": 3000,
+    "expectedFileBytes": 109405,
+    "expectedFileSha256": "bb6bee9241db3dc08c1b63cbc11753afcd637da59fcbbb9d3b07fa86fd423563",
+    "expectedFileBlob": "e312790c88901ddb141b2acca9cce84c52ce5437",
+    "expectedImageSize": [
+      432,
+      288
+    ],
+    "sourceExistsConfirmedByArtChat": true,
+    "verifiedParts": [
+      {
+        "offset": 0,
+        "chars": 18000,
+        "textSha256": "d0f03b52da0996e36f966a2128929bf7dedd928f92f7fc98e72a911a710cc212",
+        "workspacePath": "art-inbox/transfers/library-extra/source-0.json"
+      },
+      {
+        "offset": 18000,
+        "chars": 3000,
+        "textSha256": "1fea56b89a521abbc8ca0d5cf8348fbf61f13ba1ac22cd5b3f02c9e8fdf3df3a",
+        "workspacePath": "art-inbox/transfers/library-extra/source-18000.json"
+      },
+      {
+        "offset": 21000,
+        "chars": 3000,
+        "textSha256": "d80df0df8f5821b82d53becba3b8fa00ecf7bca6ab82234b9e6be797470ffe24",
+        "workspacePath": "art-inbox/transfers/library-extra/source-21000.json"
+      },
+      {
+        "offset": 24000,
+        "chars": 3000,
+        "textSha256": "808811645af9361d5d7597269fb002dfc44d0b6f9ac71faae5051643348f8d4b",
+        "workspacePath": "art-inbox/transfers/library-extra/source-24000.json"
+      },
+      {
+        "offset": 27000,
+        "chars": 3000,
+        "textSha256": "de392ddb35389bb63449c20ee38252d85aa5c6979868a90568171026e7a9698f",
+        "workspacePath": "art-inbox/transfers/library-extra/source-27000.json"
+      },
+      {
+        "offset": 30000,
+        "chars": 3000,
+        "textSha256": "886b2b035ac5d9f9c8f5727c3840dda73361aaec1085c38d6235c6df6e43d245",
+        "workspacePath": "art-inbox/transfers/library-extra/source-30000.json"
+      },
+      {
+        "offset": 33000,
+        "chars": 3000,
+        "textSha256": "95210eb51755ed49ff1e031a680355d35254834b753fa1d8077fb2fd67d4c9f9",
+        "workspacePath": "art-inbox/transfers/library-extra/source-33000.json"
+      },
+      {
+        "offset": 36000,
+        "chars": 3000,
+        "textSha256": "1c2a4e392f62377dccf5e76ab94d3966963ab2d151fbca4336a2dc0f4c1baef8",
+        "workspacePath": "art-inbox/transfers/library-extra/source-36000.json"
+      },
+      {
+        "offset": 39000,
+        "chars": 3000,
+        "textSha256": "eab916378542dfe33c2c5ab14b298a17cee645073881224abc49d34690d4fca0",
+        "workspacePath": "art-inbox/transfers/library-extra/source-39000.json"
+      },
+      {
+        "offset": 42000,
+        "chars": 3000,
+        "textSha256": "6ce17cf946c889110dde13ff5b2aaed26ff92fd43ca4464905f9da49571b1217",
+        "workspacePath": "art-inbox/transfers/library-extra/source-42000.json"
+      },
+      {
+        "offset": 45000,
+        "chars": 3000,
+        "textSha256": "5d489a163b685c852276fd4e2f22a4a7255a697fe84cbee601815ece6ef54b3b",
+        "workspacePath": "art-inbox/transfers/library-extra/source-45000.json"
+      },
+      {
+        "offset": 48000,
+        "chars": 3000,
+        "textSha256": "607d9b59d867c89fd99625b118ee841cd35a5a03ec8935ff843e173b2ff3b1ab",
+        "workspacePath": "art-inbox/transfers/library-extra/source-48000.json"
+      },
+      {
+        "offset": 51000,
+        "chars": 3000,
+        "textSha256": "9963b88a8dff27aed32f83bec06ad1778c4e2bcf2ecb4f51f173ec31576d83a4",
+        "workspacePath": "art-inbox/transfers/library-extra/source-51000.json"
+      },
+      {
+        "offset": 54000,
+        "chars": 3000,
+        "textSha256": "9e8a0314e2404208a5e20008063f1d2b9af420d51dc0e13f5134b8b6ccadb5da",
+        "workspacePath": "art-inbox/transfers/library-extra/source-54000.json"
+      },
+      {
+        "offset": 57000,
+        "chars": 3000,
+        "textSha256": "c9836460d767c20b52876e2c026137119432ad1786f251d530b9c9599e5e68af",
+        "workspacePath": "art-inbox/transfers/library-extra/source-57000.json"
+      },
+      {
+        "offset": 60000,
+        "chars": 3000,
+        "textSha256": "e9850919794b14dcb4184390be736ecd2bd33d1495e267845bee5e06ac6a9bcd",
+        "workspacePath": "art-inbox/transfers/library-extra/source-60000.json"
+      },
+      {
+        "offset": 63000,
+        "chars": 3000,
+        "textSha256": "711dceb7c26a3a428a2fc16588870b09dfac73bdfe94e801769c1898a2bedacf",
+        "workspacePath": "art-inbox/transfers/library-extra/source-63000.json"
+      },
+      {
+        "offset": 66000,
+        "chars": 3000,
+        "textSha256": "5155b7f2f41dd70be641900622d5ffb0b93b153bca651e1b67a569074a66f59c",
+        "workspacePath": "art-inbox/transfers/library-extra/source-66000.json"
+      },
+      {
+        "offset": 69000,
+        "chars": 3000,
+        "textSha256": "b2fa0853665b6d10f596c44bf762c238a489088d4cb277f7b02f62fea00d3b46",
+        "workspacePath": "art-inbox/transfers/library-extra/source-69000.json"
+      }
+    ],
+    "completePngReceived": false,
+    "lastUnansweredRequests": [
+      {
+        "start": 72000,
+        "end": 75000,
+        "attempts": 2
+      },
+      {
+        "start": 72000,
+        "end": 78000,
+        "attempts": 1
+      }
+    ],
+    "blocker": "原對話曾確認原檔仍可讀，但72,000之後兩次3,000及一次6,000字元請求均無回覆；尚未取得完整PNG。",
+    "requiredFileHandoff": {
+      "filename": "extra-source.png",
+      "preferredWorkspacePath": "art-inbox/extra-source.png",
+      "expectedBytes": 109405,
+      "expectedSha256": "bb6bee9241db3dc08c1b63cbc11753afcd637da59fcbbb9d3b07fa86fd423563",
+      "alternative": "由指定ChatGPT對話將真正原稿上傳素材分支，再依immutable commit讀回。"
+    }
+  },
+  "validation": {
+    "currentSnapshotIntegrity": {
+      "status": "passed",
+      "acceptedPngHashesVerified": 44,
+      "canonicalTransferPartsVerified": 19
+    },
+    "previouslyPassedForSameRuntime": {
+      "jsUnitSuites": 9,
+      "integrationAndStressSuites": 7,
+      "pythonImportCases": 3,
+      "pythonPartTransferCases": 4,
+      "chromeFunctionalAndStorage": "passed",
+      "chrome1000ResidentFixture": "passed",
+      "artDevelopmentCheck": {
+        "status": "passed-with-pending",
+        "files": 44,
+        "regions": 106,
+        "allowPending": true,
+        "workPlayback": "pending"
+      },
+      "longSimulation": "三seed各10/35/60天與單seed120天通過，Node結果，未以此冒充Chrome長時驗收"
+    },
+    "finalArtNoSkip": "not-complete",
+    "deployment": "not-verified"
+  },
+  "runtimeSha256": {
+    "assets/manifest.js": "51a4daf0399774c3117bd7bd25e70cfc2760be7439d7d9c3c1b89541ee2bb7b1",
+    "index.html": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76",
+    "js/art.js": "4175fe1c3301ef4682ce26ecf22315aac913fb9db86d37040c22718e30a1d868",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "js/chunks.js": "d259cc450f786677fdf9d627189eb799714e95e048be4bcdd91c0e8ed071a394",
+    "js/city.js": "4564580e38359e0e072fdd0984813f02b2c04fc698fea5d3fcd1cb4fba52ceab",
+    "js/civilization.js": "67986bc99598a91cc0ccdfb310bf60edd9268a7e2318effbfe314f4ebacb6fbc",
+    "js/clock.js": "f6e2870169854018044605a5ed818ec949fd1a83de41a06f1b165c01ad4c26b0",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/economy.js": "1d85d44a03b04e329ac6325fdf86aa2206eab48253450aeeffcf4ba72b365f9f",
+    "js/game.js": "c5472b77273d933a25b5f35782477c76b039cad152b604c0bfa753cc96ec69d5",
+    "js/input.js": "a79be5bddfc519636c1495b286af5c66a1026efe9f2eb14d269706f804df142c",
+    "js/interface.js": "4a23fc85f4860d2e3d2f353102060315c8f6c59a9e523c6ce299492fe7b9172b",
+    "js/motion.js": "21fe790d6226614406379f836765b702f36b153eb407d570f157972ae3132a0f",
+    "js/player-life.js": "51878d4739d19afe4af95a25174b8c4c872b19c27cfef27d018f7d3e94d8c582",
+    "js/regions.js": "9ef8b7a033648e27891b10b40d62101a45244fd041134d2a7a6751be1135853c",
+    "js/render.js": "be4a698e3e256f1c1e558b61383a69e518cef446eb8795d99e53fe26bbfd1a8e",
+    "js/scenes.js": "899116c7e3bb60c85207942b7570d5bb026b7b953351d1a5da5970efe33fefef",
+    "js/simulation.js": "3e51d5ea822f10fe3a83d1c56b3f571134688e09c2d9bc1f501e5fdb2f7d7c4a",
+    "js/storage.js": "c23d8d41e8a99fbc22e71a7470aa992a7a649cef7ac7f5f597051df43e119111",
+    "js/village.js": "73ffb44e1e6af7c2a4a681eb54580900df77f0902454b69a298a8ae62d1e7591",
+    "js/world-index.js": "2cf61c6520e9fd9271530ef63dbcb9df29fedce1a9fd350c87b1917697f63487",
+    "js/worldgen.js": "384585e552f154eaa20e31908324890bdc07834d3b21e4f07c5878a239870038",
+    "styles/game.css": "ee9232ca1478f30c7dcded82d519924d7d3a2e3ea3546e76e32bcda2222ae63f"
+  },
+  "coordination": {
+    "artChat": {
+      "title": "圖書館素材上傳驗證",
+      "threadId": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c"
+    },
+    "transportOnlyWork": {
+      "title": "GENESIS 素材接收與上傳 Work",
+      "threadId": "01a203e6-6071-78c3-b62d-6a12be9bac92",
+      "hostId": "local"
+    },
+    "neverSendInstructionsTo": {
+      "title": "程式專案發想",
+      "threadId": "6afd50d7-92d4-83ee-93f0-a3a6c616390f"
+    },
+    "formalArt": "維持原ChatGPT對話製作，新Work只接收／校驗／上傳"
+  },
+  "resumeSteps": [
+    "先檢查art-inbox/extra-source.png或part-deliveries/art-review/library/extra-source.png是否已由使用者／美術端交入；若有，核109405bytes及原SHA，不再重傳已有完整原稿。",
+    "先讀CHECKPOINT.md與此快照，再讀workspaceState；傳輸狀態可能已比本快照更新。",
+    "逐段核對workspaceState列出的canonical檔案存在、長度及文字SHA，再決定下一offset；原始PNG未收齊不得啟用。",
+    "核對遠端main／工程／素材HEAD及本機runtime／PNG hash，保留後續新進度。",
+    "先看transportOnlyWork最新狀態，避免重複要求同段；只向指定artChat接續現有原稿的小段傳輸。",
+    "原稿收齊後核對完整bytes／Git blob／SHA256／PNG CRC，對照正式圖與遊戲結構，才記接受並啟用；上傳素材分支後讀回。",
+    "接續圖書館counter/window/decor/door，其餘7房間56個前景，以及工具與成人工作4件。",
+    "每個驗證部分新增續接點。全109與64結構、無略過美術及必要功能回歸通過後，才完成發布。"
+  ],
+  "doNotRedo": [
+    "已接受圖書館地毯與兩書櫃；已上傳的extra正式PNG不重畫。",
+    "不重做整個遊戲，不變更舊存檔／部署。",
+    "不把來源存活確認、部分Base64或暫時預覽計為完整美術驗收。"
+  ],
+  "previousCheckpoint": {
+    "id": "2026-11-23-013923-art-44-source-resume",
+    "snapshot": "checkpoints/2026-11-23-013923-art-44-source-resume.json",
+    "sha256": "03e6ff198cc5a5b8f189410a96ddff346b6e2707e584ba34e2b08f5e10789fd9"
+  }
+}

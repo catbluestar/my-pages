@@ -16,6 +16,9 @@ SPECS.update({name + '.png': ('buildings', (128, 128), True) for name in BUILDIN
 SPECS.update({name + '-original.png': ('terrain', (64, 96), True) for name in ['tree', 'pine', 'tree-snow', 'pine-snow']})
 SPECS.update({name + '-original.png': ('terrain', (columns * 32, 32), name != 'water') for name, columns in [('rock', 2), ('crops', 4), ('water', 4)]})
 SPECS['hall-original.png'] = ('buildings', (128, 128), True)
+for asset in json.loads((ROOT / 'assets/art-specs.json').read_text())['files']:
+    path = PurePosixPath(asset['path']).relative_to('assets')
+    SPECS[str(path)] = (str(path.parent), (asset['width'], asset['height']), asset['alpha'])
 
 
 def inspect_png(data, size, alpha):
@@ -61,26 +64,31 @@ def stage(archive, destination):
                 raise ValueError('ZIP 包含不安全路徑')
             if entry.is_dir() or path.suffix.lower() != '.png':
                 continue
-            if path.name not in SPECS or path.name in pending:
+            relative = str(path.relative_to('assets')) if path.parts[0] == 'assets' else str(path)
+            key = relative if relative in SPECS else path.name
+            if key not in SPECS:
                 raise ValueError('未預期或重複的圖檔：' + path.name)
             if entry.file_size > 2 * 1024 * 1024:
                 raise ValueError('單張 PNG 超過 2 MB')
-            group, size, alpha = SPECS[path.name]
+            group, size, alpha = SPECS[key]
+            target = group + '/' + path.name
+            if target in pending:
+                raise ValueError('未預期或重複的圖檔：' + target)
             data = source.read(entry)
-            pending[path.name] = (group, data, inspect_png(data, size, alpha))
+            pending[target] = (group, data, inspect_png(data, size, alpha))
     if not pending:
         raise ValueError('素材包沒有可接收的 PNG')
     report = {'sourceSha256': hashlib.sha256(archive.read_bytes()).hexdigest(),
               'state': 'staged-header-validated', 'assets': []}
     # Validate every file and conflict before the first write.
-    for name, (group, data, _) in pending.items():
-        target = destination / group / name
+    for relative, (group, data, _) in pending.items():
+        target = destination / relative
         if target.is_symlink() or target.exists() and target.read_bytes() != data:
             raise ValueError('暫存位置已有不同檔案：' + str(target))
         if (destination / group).is_symlink():
             raise ValueError('暫存資料夾不可為符號連結')
-    for name, (group, data, info) in pending.items():
-        target = destination / group / name
+    for relative, (group, data, info) in pending.items():
+        target = destination / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
         report['assets'].append({'path': str(target.relative_to(destination)),

@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-11-23-111302-bakery-eight-preview-awaiting-source",
+  "recordedAt": "2026-11-23T11:13:02+08:00",
+  "timezone": "Asia/Taipei",
+  "kind": "candidate-batch-engineering-preview",
+  "overallComplete": false,
+  "git": {
+    "repository": "catbluestar/my-pages",
+    "engineeringBranch": "work/genesis-art-integration-20261122",
+    "engineeringHeadBeforeCheckpoint": "94dae5871a73c5a1731d108253e46de2f3b39af2",
+    "baseVerifiedFiles": 234,
+    "candidateArtCommit": "33617d39c7773014c93d8c0d24882fde0ef6a15e",
+    "main": "d8bb47ace9f1d9e26a92418a130a5f884c52731a",
+    "pullRequest": "https://github.com/catbluestar/my-pages/pull/1",
+    "draft": true
+  },
+  "acceptedArt": {
+    "accepted": 49,
+    "required": 109,
+    "pending": 60,
+    "libraryAllEightAccepted": true,
+    "lastAcceptedSnapshot": "checkpoints/2026-11-23-105801-library-complete-49.json"
+  },
+  "candidates": {
+    "status": "eight-complete-candidate-PNGs-and-Chrome-passed-art-source-approval-pending",
+    "acceptedCountUnchanged": 49,
+    "formalManifestUnchanged": true,
+    "files": [
+      {
+        "path": "assets/interiors/bakery/counter.png",
+        "blob": "5ebb42b0de08db47dd391b62ee93a650253900be",
+        "sha256": "3533a709fb548936c650e984076b640b693cc4bbe0dca0aa05a545868468cdf9",
+        "bytes": 6734,
+        "width": 288,
+        "height": 48,
+        "colorType": 6,
+        "sourceMode": "RGBA",
+        "alphaBBox": [
+          4,
+          4,
+          284,
+          44
+        ],
+        "inset4": "passed",
+        "engineeringVisualReview": "完整左右端面、連續檯面、麵包與托盤、櫃體下緣／底座俱全。",
+        "receivedCommit": "33617d39c7773014c93d8c0d24882fde0ef6a15e"
+      },
+      {
+        "path": "assets/interiors/bakery/decor.png",
+        "blob": "0041e896cd4dc4757cbb4087782343c77892bb90",
+        "sha256": "d90e0dc97b6f9c600552fe823d352d75e5ca5c1d480188da7f0aceac0a8c9292",
+        "bytes": 2417,
+        "width": 48,
+        "height": 48,
+        "colorType": 6,
+        "sourceMode": "RGBA",
+        "alphaBBox": [
+          9,
+          4,
+          38,
+          44
+        ],
+        "inset4": "passed",
+        "engineeringVisualReview": "麥穗頂／兩側葉片、陶罐盆沿／罐體與底部完整。",
+        "receivedCommit": "33617d39c7773014c93d8c0d24882fde0ef6a15e"
+      },
+      {
+        "path": "assets/interiors/bakery/door.png",
+        "blob": "7eb78d8723a34612f43ed0084f98e9ce2a3cf96b",
+        "sha256": "59c2d03746d72927c18dfe21f5c526f5e60377bf20f94e3e77fbeaf58038e6a8",
+        "bytes": 2459,
+        "width": 64,
+        "height": 48,
+        "colorType": 6,
+        "sourceMode": "RGBA",
+        "alphaBBox": [
+          11,
+          4,
+          52,
+          44
+        ],
+        "inset4": "passed",
+        "engineeringVisualReview": "完整拱頂／雙側門框、門板、把手與門檻在圖內。",
+        "receivedCommit": "33617d39c7773014c93d8c0d24882fde0ef6a15e"
+      },
+      {
+        "path": "assets/interiors/bakery/extra.png",
+        "blob": "74e3ae78d972b1fdc12aee80a2544563e56a12c2",
+        "sha256": "faf5674212e65f1adcb5456658a90ae3dfc518b4f0b529eb4b61dbe79b7f3de9",
+        "bytes": 8886,
+        "width": 144,
+        "height": 96,
+        "colorType": 6,
+        "sourceMode": "RGBA",
+        "alphaBBox": [
+          4,
+          12,
+          140,
+          84
+        ],
+        "inset4": "passed",
+        "engineeringVisualReview": "白色麵粉袋、盆沿、攪拌盆、備料桌面、桌體底部與右側外緣完整，白色袋面未變成透明洞。",
+        "receivedCommit": "33617d39c7773014c93d8c0d24882fde0ef6a15e"
+      },
+      {
+        "path": "assets/interiors/bakery/left.png",
+        "blob": "47bcd34f171e4b26104f8e4890336b9a1f7c1843",
+        "sha256": "be2a44862a47fad5a00cf46880968ea1ec864a5ec57c88e3a7c733e313f08fd5",
+        "bytes": 5954,
+        "width": 192,
+        "height": 128,
+        "colorType": 3,
+        "sourceMode": "P",
+        "alphaBBox": [
+          14,
+          4,
+          178,
+          124
+        ],
+        "inset4": "passed",
+        "engineeringVisualReview": "完整麵包架兩側立柱、頂飾、層板、麵包、抽屜底腳與兩側藤葉均在畫布內。",
+        "receivedCommit": "33617d39c7773014c93d8c0d24882fde0ef6a15e"
+      },
+      {
+        "path": "assets/interiors/bakery/right.png",
+        "blob": "16127391a0c2558aa9179c1a322663a031bd8edf",
+        "sha256": "b72ed9254fd5d637f71b98ba01156812a692f6ee5a687ce6846d4455958c40ec",
+        "bytes": 5037,
+        "width": 192,
+        "height": 128,
+        "colorType": 3,
+        "sourceMode": "P",
+        "alphaBBox": [
+          24,
+          4,
+          168,
+          124
+        ],
+        "inset4": "passed",
+        "engineeringVisualReview": "石爐煙道／煙罩、側框、弧形爐口、下層底座及旁側器物完整。",
+        "receivedCommit": "33617d39c7773014c93d8c0d24882fde0ef6a15e"
+      },
+      {
+        "path": "assets/interiors/bakery/rug.png",
+        "blob": "6f134c6743f774e70241d791e7ef9853ba016cb8",
+        "sha256": "43ed73e9adcda76b5f42f92a966c860778950f2decb9ece3119d2d45ac7f4934",
+        "bytes": 2716,
+        "width": 160,
+        "height": 96,
+        "colorType": 3,
+        "sourceMode": "P",
+        "alphaBBox": [
+          4,
+          14,
+          156,
+          81
+        ],
+        "inset4": "passed",
+        "engineeringVisualReview": "四角、連續外圈織邊與兩側流蘇完整，沒有缺半或旁格殘片。",
+        "receivedCommit": "33617d39c7773014c93d8c0d24882fde0ef6a15e"
+      },
+      {
+        "path": "assets/interiors/bakery/window.png",
+        "blob": "ad4e180369307e0ceec6d6f2ce4307d4b91ac3d7",
+        "sha256": "e2b06d930896c97485b57a236a95e9457a4b74d8f66e5f8161efc0b50b6d1d68",
+        "bytes": 2681,
+        "width": 64,
+        "height": 48,
+        "colorType": 6,
+        "sourceMode": "RGBA",
+        "alphaBBox": [
+          12,
+          4,
+          52,
+          44
+        ],
+        "inset4": "passed",
+        "engineeringVisualReview": "窗拱、兩側框、窗格、完整窗台與簾布可辨，邊緣無截斷。",
+        "receivedCommit": "33617d39c7773014c93d8c0d24882fde0ef6a15e"
+      }
+    ],
+    "chrome": {
+      "session": 20052,
+      "screenshot": "interior-bakery-candidates.png",
+      "previewOnly": true,
+      "formalManifestUnchanged": true,
+      "sourceReview": "pending",
+      "wholeImageCalls": {
+        "window": [
+          [
+            120,
+            15,
+            96,
+            72
+          ],
+          [
+            720,
+            15,
+            96,
+            72
+          ]
+        ],
+        "decor": [
+          [
+            32,
+            8,
+            72,
+            72
+          ]
+        ],
+        "door": [
+          [
+            432,
+            504,
+            96,
+            72
+          ]
+        ],
+        "left": [
+          [
+            72,
+            96,
+            144,
+            96
+          ]
+        ],
+        "right": [
+          [
+            744,
+            96,
+            144,
+            96
+          ]
+        ],
+        "extra": [
+          [
+            96,
+            288,
+            144,
+            96
+          ],
+          [
+            720,
+            288,
+            144,
+            96
+          ]
+        ],
+        "counter": [
+          [
+            336,
+            192,
+            288,
+            48
+          ]
+        ],
+        "rug": [
+          [
+            288,
+            244.8,
+            384,
+            230.39999999999998
+          ]
+        ]
+      },
+      "collisions": "passed"
+    },
+    "pending": "ChatGPT完整原稿／正式圖逐件構件實際目視審定與真來源metadata；未通過此項不啟用。"
+  },
+  "candidateStatus": "received-and-engineering-preview-passed-source-review-pending",
+  "formalManifestUnchanged": true,
+  "sourceReview": {
+    "originalComparisonByArtLead": "not-yet-returned-for-eight-final-PNGs",
+    "initialRequestDelivered": true,
+    "followupSendResult": "Chat is already responding; not confirmed delivered",
+    "workspacePendingBrief": "GENESIS_ART_BAKERY_HANDOFF_PENDING.md",
+    "originalsTransferRequired": false,
+    "noBase64Resumption": true
+  },
+  "publication": {
+    "verifiedBatch49": "94dae5871a73c5a1731d108253e46de2f3b39af2",
+    "mainMerge": "auto-review-rejected-pending-explicit-user-approval",
+    "doNotBypassRejection": true,
+    "deployment": "not-verified"
+  },
+  "nextSteps": [
+    "核對GitHub分支及本快照；正式接受仍49，不能把8候選當57接受。",
+    "指定美術6b02仍回應中，GitHub已交齊8PNG；待其完成後，請其原環境實際開完整來源與正式圖審定並補來源metadata，不要求搬大原稿。",
+    "8件來源審定通過後，沿用工程完整檔／構件目視與Chrome預覽證據，整合並跑相應美術回歸，通過才接受／發布下一批。",
+    "麵包店後接其餘6室48及工具／成人工作4；正式美術仍僅指定ChatGPT，不改派Work，不給程式專案發想任何指令。"
+  ],
+  "previousCheckpoint": {
+    "schemaVersion": 1,
+    "id": "2026-11-23-105801-library-complete-49",
+    "snapshot": "checkpoints/2026-11-23-105801-library-complete-49.json",
+    "sha256": "5c2f5ea2c083a817e023b51fce70af729525723a6f888dfc7491a224fdbcc8e9",
+    "recordedAt": "2026-11-23T10:58:01+08:00"
+  }
+}

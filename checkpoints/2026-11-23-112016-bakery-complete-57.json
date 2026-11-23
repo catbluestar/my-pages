@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-11-23-112016-bakery-complete-57",
+  "recordedAt": "2026-11-23T11:20:16+08:00",
+  "timezone": "Asia/Taipei",
+  "kind": "bakery-whole-object-completion",
+  "overallComplete": false,
+  "git": {
+    "repository": "catbluestar/my-pages",
+    "mainAtVerification": "d8bb47ace9f1d9e26a92418a130a5f884c52731a",
+    "engineeringBranch": "work/genesis-art-integration-20261122",
+    "engineeringHeadBeforeCheckpoint": "ac0a50fa285e71e6c7e926e6bc05fdeabf383b3d",
+    "baseVerifiedFiles": 235,
+    "artBranch": "art/genesis-v09-20261122",
+    "latestAcceptedArtCommit": "a9ecb606e44c09a2763b1c53afc7cbd7ef331297",
+    "pullRequest": "https://github.com/catbluestar/my-pages/pull/1",
+    "draft": true
+  },
+  "art": {
+    "accepted": 57,
+    "required": 109,
+    "pending": 52,
+    "registeredDefinitions": 217,
+    "runtimeReady": 165,
+    "runtimeWaiting": 52,
+    "runtimeErrors": 0,
+    "acceptedStandaloneObjects": [
+      "library-rug",
+      "library-left",
+      "library-right",
+      "library-extra",
+      "library-window",
+      "library-decor",
+      "library-door",
+      "library-counter",
+      "bakery-left",
+      "bakery-right",
+      "bakery-extra",
+      "bakery-counter",
+      "bakery-rug",
+      "bakery-window",
+      "bakery-decor",
+      "bakery-door"
+    ],
+    "completeRooms": [
+      "library",
+      "bakery"
+    ],
+    "pendingGroups": {
+      "otherSixRooms": 48,
+      "toolsAndAdultWork": 4
+    },
+    "provenance": "assets/provenance.art-completion.json",
+    "objectReviewLedger": "assets/object-reviews.json",
+    "bakeryOriginalEvidence": {
+      "reviewMessage": "f214b8e2-8b33-4cdb-8e84-c3ce003d1b04",
+      "originalReviewedBy": "ChatGPT原Python環境",
+      "originalsReceivedByEngineering": false,
+      "sourceBackupReported": "sandbox:/mnt/data/GENESIS_bakery_eight_rgba_and_sources.zip"
+    }
+  },
+  "validation": {
+    "acceptedPngHashesVerified": 57,
+    "nativePngCrcInset4AndVisual": "passed",
+    "finalRgbaMatchesPreview": "all-eight-decoded-RGBA-identical",
+    "candidateChromeSession": 20052,
+    "artChrome": {
+      "session": 79938,
+      "status": "passed-with-pending",
+      "allowPending": true,
+      "files": 57,
+      "regions": 119,
+      "outdoor": {
+        "label": "美術驗收場景（手動佈置）",
+        "population": 14,
+        "shops": 8,
+        "caravans": 1
+      },
+      "rooms": [
+        "bakery",
+        "smith",
+        "market",
+        "tailor",
+        "inn",
+        "library",
+        "school",
+        "clinic"
+      ],
+      "playback": "pending",
+      "icons": "passed",
+      "audit": {
+        "ready": 165,
+        "loading": 0,
+        "waiting": 52,
+        "error": 0
+      },
+      "coverage": {
+        "formalReady": 150,
+        "formalWaiting": 52,
+        "formalError": 0,
+        "fallback": 15
+      }
+    },
+    "inheritedRegression": {
+      "jsUnitSuites": 9,
+      "integrationAndStressSuites": 7,
+      "pythonImportCases": 3,
+      "pythonPartTransferCases": 4,
+      "chromeFunctionalAndStorage": "passed",
+      "chrome1000ResidentFixture": "passed",
+      "longSimulation": "三seed各10/35/60天與單seed120天通過，Node結果，未以此冒充Chrome長時驗收"
+    },
+    "onlyChangedRuntimeSinceLibrary": "assets/manifest.js enabling eight approved PNGs; simulation unchanged",
+    "finalArtNoSkip": "not-complete",
+    "deployment": "not-verified"
+  },
+  "runtimeSha256": {
+    "assets/manifest.js": "12800eb28df7dafe2eb866d862af7c364826f53534c30d52f8a8aac9973b7bcc",
+    "index.html": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76",
+    "js/art.js": "4175fe1c3301ef4682ce26ecf22315aac913fb9db86d37040c22718e30a1d868",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "js/chunks.js": "d259cc450f786677fdf9d627189eb799714e95e048be4bcdd91c0e8ed071a394",
+    "js/city.js": "4564580e38359e0e072fdd0984813f02b2c04fc698fea5d3fcd1cb4fba52ceab",
+    "js/civilization.js": "67986bc99598a91cc0ccdfb310bf60edd9268a7e2318effbfe314f4ebacb6fbc",
+    "js/clock.js": "f6e2870169854018044605a5ed818ec949fd1a83de41a06f1b165c01ad4c26b0",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/economy.js": "1d85d44a03b04e329ac6325fdf86aa2206eab48253450aeeffcf4ba72b365f9f",
+    "js/game.js": "c5472b77273d933a25b5f35782477c76b039cad152b604c0bfa753cc96ec69d5",
+    "js/input.js": "a79be5bddfc519636c1495b286af5c66a1026efe9f2eb14d269706f804df142c",
+    "js/interface.js": "4a23fc85f4860d2e3d2f353102060315c8f6c59a9e523c6ce299492fe7b9172b",
+    "js/motion.js": "21fe790d6226614406379f836765b702f36b153eb407d570f157972ae3132a0f",
+    "js/player-life.js": "51878d4739d19afe4af95a25174b8c4c872b19c27cfef27d018f7d3e94d8c582",
+    "js/regions.js": "9ef8b7a033648e27891b10b40d62101a45244fd041134d2a7a6751be1135853c",
+    "js/render.js": "be4a698e3e256f1c1e558b61383a69e518cef446eb8795d99e53fe26bbfd1a8e",
+    "js/scenes.js": "fe080b9c187024ce8f4a1da4ccbada47dadb0784e35431c0aba6cce758a87d9a",
+    "js/simulation.js": "3e51d5ea822f10fe3a83d1c56b3f571134688e09c2d9bc1f501e5fdb2f7d7c4a",
+    "js/storage.js": "c23d8d41e8a99fbc22e71a7470aa992a7a649cef7ac7f5f597051df43e119111",
+    "js/village.js": "73ffb44e1e6af7c2a4a681eb54580900df77f0902454b69a298a8ae62d1e7591",
+    "js/world-index.js": "2cf61c6520e9fd9271530ef63dbcb9df29fedce1a9fd350c87b1917697f63487",
+    "js/worldgen.js": "384585e552f154eaa20e31908324890bdc07834d3b21e4f07c5878a239870038",
+    "styles/game.css": "ee9232ca1478f30c7dcded82d519924d7d3a2e3ea3546e76e32bcda2222ae63f"
+  },
+  "publication": {
+    "verifiedBatch": "57已驗證，準備提交GitHub工程分支",
+    "mainMerge": "auto-review-rejected-pending-explicit-user-approval",
+    "approvalReceivedAtSnapshot": false,
+    "doNotBypassRejection": true
+  },
+  "coordination": {
+    "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+    "transportOnlyWork": "01a203e6-6071-78c3-b62d-6a12be9bac92",
+    "neverSendInstructionsTo": "程式專案發想6afd50d7-92d4-83ee-93f0-a3a6c616390f"
+  },
+  "previousCheckpoint": {
+    "schemaVersion": 1,
+    "id": "2026-11-23-111302-bakery-eight-preview-awaiting-source",
+    "snapshot": "checkpoints/2026-11-23-111302-bakery-eight-preview-awaiting-source.json",
+    "sha256": "40b83e18fb8a0cc1e484003e793409a0f550a1076b9737b69cd4b0bca627f6b5",
+    "recordedAt": "2026-11-23T11:13:02+08:00"
+  },
+  "resumeSteps": [
+    "核對工程／main HEAD及本快照；圖書館與麵包店16件前景已接受，不重做。",
+    "本批57通過且超過109一半，先提交GitHub工程分支；main合併仍須明確使用者授權，不繞過自動審核拒絕。",
+    "其餘6室48件需求已成功送達指定美術對話：先smith8件及來源JSON，再market/tailor/inn/school/clinic；核真PNG與逐件來源審定、遊戲後接受。",
+    "工具及成人三工作4件仍待原生比例／相同成人本體修正，不能接受先前巨工具或替換人物。",
+    "每批保存續接點／提交；全部109及64物件構件、無略過美術與必要最終回歸後才整體完成。"
+  ],
+  "doNotRedo": [
+    "原稿跨環境搬運不是唯一驗收入口，分別如實記美術原環境對照與工程完整正式PNG。",
+    "舊72k分段已封存，不續傳、不要求重上傳仍在原環境原稿。",
+    "PNG保持ChatGPT真提交原bytes，不代畫／不混入舊缺邊atlas前景。"
+  ]
+}

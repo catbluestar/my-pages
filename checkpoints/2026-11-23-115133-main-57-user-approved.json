@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-11-23-115133-main-57-user-approved",
+  "recordedAt": "2026-11-23T11:51:33+08:00",
+  "timezone": "Asia/Taipei",
+  "kind": "main-partial-release-user-approved",
+  "overallComplete": false,
+  "git": {
+    "repository": "catbluestar/my-pages",
+    "mainBeforeRelease": "d8bb47ace9f1d9e26a92418a130a5f884c52731a",
+    "engineeringBranch": "work/genesis-art-integration-20261122",
+    "engineeringHeadBeforeCheckpoint": "4888d1f436cc6b872396f3687c6f6855036b4809",
+    "baseVerifiedFiles": 244,
+    "pullRequest": "https://github.com/catbluestar/my-pages/pull/1"
+  },
+  "publication": {
+    "mainMergeAuthorization": "使用者明確答覆：合入 main，繼續檢查剩餘素材",
+    "priorAutoReviewBlock": "superseded-by-explicit-user-approval",
+    "scope": "目前已通過57份素材與已測整合工程，52待件仍disabled／fallback",
+    "stateAtSnapshot": "approved-and-prepared-for-main-merge",
+    "deploymentVerified": false
+  },
+  "art": {
+    "accepted": 57,
+    "required": 109,
+    "pending": 52,
+    "registeredDefinitions": 217,
+    "runtimeReady": 165,
+    "runtimeWaiting": 52,
+    "runtimeErrors": 0,
+    "acceptedStandaloneObjects": [
+      "library-rug",
+      "library-left",
+      "library-right",
+      "library-extra",
+      "library-window",
+      "library-decor",
+      "library-door",
+      "library-counter",
+      "bakery-left",
+      "bakery-right",
+      "bakery-extra",
+      "bakery-counter",
+      "bakery-rug",
+      "bakery-window",
+      "bakery-decor",
+      "bakery-door"
+    ],
+    "completeRooms": [
+      "library",
+      "bakery"
+    ],
+    "pendingGroups": {
+      "otherSixRooms": 48,
+      "toolsAndAdultWork": 4
+    },
+    "provenance": "assets/provenance.art-completion.json",
+    "objectReviewLedger": "assets/object-reviews.json",
+    "bakeryOriginalEvidence": {
+      "reviewMessage": "f214b8e2-8b33-4cdb-8e84-c3ce003d1b04",
+      "originalReviewedBy": "ChatGPT原Python環境",
+      "originalsReceivedByEngineering": false,
+      "sourceBackupReported": "sandbox:/mnt/data/GENESIS_bakery_eight_rgba_and_sources.zip"
+    }
+  },
+  "validation": {
+    "acceptedPngHashesVerified": 57,
+    "nativePngCrcInset4AndVisual": "passed",
+    "finalRgbaMatchesPreview": "all-eight-decoded-RGBA-identical",
+    "candidateChromeSession": 20052,
+    "artChrome": {
+      "session": 79938,
+      "status": "passed-with-pending",
+      "allowPending": true,
+      "files": 57,
+      "regions": 119,
+      "outdoor": {
+        "label": "美術驗收場景（手動佈置）",
+        "population": 14,
+        "shops": 8,
+        "caravans": 1
+      },
+      "rooms": [
+        "bakery",
+        "smith",
+        "market",
+        "tailor",
+        "inn",
+        "library",
+        "school",
+        "clinic"
+      ],
+      "playback": "pending",
+      "icons": "passed",
+      "audit": {
+        "ready": 165,
+        "loading": 0,
+        "waiting": 52,
+        "error": 0
+      },
+      "coverage": {
+        "formalReady": 150,
+        "formalWaiting": 52,
+        "formalError": 0,
+        "fallback": 15
+      }
+    },
+    "inheritedRegression": {
+      "jsUnitSuites": 9,
+      "integrationAndStressSuites": 7,
+      "pythonImportCases": 3,
+      "pythonPartTransferCases": 4,
+      "chromeFunctionalAndStorage": "passed",
+      "chrome1000ResidentFixture": "passed",
+      "longSimulation": "三seed各10/35/60天與單seed120天通過，Node結果，未以此冒充Chrome長時驗收"
+    },
+    "onlyChangedRuntimeSinceLibrary": "assets/manifest.js enabling eight approved PNGs; simulation unchanged",
+    "finalArtNoSkip": "not-complete",
+    "deployment": "not-verified",
+    "acceptedHashesReverified": 57,
+    "runtimeFingerprintsReverified": 24,
+    "runtimeUnchangedSince57Passed": true,
+    "noHeavyRegressionRerun": "沒有新程式或已接受PNG變更，沿用57檔Chrome與原必要回歸，不重跑相同長模擬"
+  },
+  "runtimeSha256": {
+    "assets/manifest.js": "12800eb28df7dafe2eb866d862af7c364826f53534c30d52f8a8aac9973b7bcc",
+    "index.html": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76",
+    "js/art.js": "4175fe1c3301ef4682ce26ecf22315aac913fb9db86d37040c22718e30a1d868",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "js/chunks.js": "d259cc450f786677fdf9d627189eb799714e95e048be4bcdd91c0e8ed071a394",
+    "js/city.js": "4564580e38359e0e072fdd0984813f02b2c04fc698fea5d3fcd1cb4fba52ceab",
+    "js/civilization.js": "67986bc99598a91cc0ccdfb310bf60edd9268a7e2318effbfe314f4ebacb6fbc",
+    "js/clock.js": "f6e2870169854018044605a5ed818ec949fd1a83de41a06f1b165c01ad4c26b0",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/economy.js": "1d85d44a03b04e329ac6325fdf86aa2206eab48253450aeeffcf4ba72b365f9f",
+    "js/game.js": "c5472b77273d933a25b5f35782477c76b039cad152b604c0bfa753cc96ec69d5",
+    "js/input.js": "a79be5bddfc519636c1495b286af5c66a1026efe9f2eb14d269706f804df142c",
+    "js/interface.js": "4a23fc85f4860d2e3d2f353102060315c8f6c59a9e523c6ce299492fe7b9172b",
+    "js/motion.js": "21fe790d6226614406379f836765b702f36b153eb407d570f157972ae3132a0f",
+    "js/player-life.js": "51878d4739d19afe4af95a25174b8c4c872b19c27cfef27d018f7d3e94d8c582",
+    "js/regions.js": "9ef8b7a033648e27891b10b40d62101a45244fd041134d2a7a6751be1135853c",
+    "js/render.js": "be4a698e3e256f1c1e558b61383a69e518cef446eb8795d99e53fe26bbfd1a8e",
+    "js/scenes.js": "fe080b9c187024ce8f4a1da4ccbada47dadb0784e35431c0aba6cce758a87d9a",
+    "js/simulation.js": "3e51d5ea822f10fe3a83d1c56b3f571134688e09c2d9bc1f501e5fdb2f7d7c4a",
+    "js/storage.js": "c23d8d41e8a99fbc22e71a7470aa992a7a649cef7ac7f5f597051df43e119111",
+    "js/village.js": "73ffb44e1e6af7c2a4a681eb54580900df77f0902454b69a298a8ae62d1e7591",
+    "js/world-index.js": "2cf61c6520e9fd9271530ef63dbcb9df29fedce1a9fd350c87b1917697f63487",
+    "js/worldgen.js": "384585e552f154eaa20e31908324890bdc07834d3b21e4f07c5878a239870038",
+    "styles/game.css": "ee9232ca1478f30c7dcded82d519924d7d3a2e3ea3546e76e32bcda2222ae63f"
+  },
+  "candidateSmith": {
+    "accepted": false,
+    "realPngsOnArtBranch": 6,
+    "engineeringPreviewPassed": 5,
+    "nativeRugVerifiedAndTransferred": {
+      "path": "assets/interiors/smith/rug.png",
+      "commit": "742de73a6d40f44cb5f2881ff2b06a5e7236c249",
+      "bytes": 4989,
+      "blob": "2c7d65795ebd60a82405620978207186987c1a3f"
+    },
+    "remainingFiles": [
+      "left",
+      "right"
+    ],
+    "sourceMetadataUpdateAndSmallPngDeliveryRequested": true
+  },
+  "coordination": {
+    "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+    "transportOnlyWork": "01a203e6-6071-78c3-b62d-6a12be9bac92",
+    "neverSendInstructionsTo": "程式專案發想6afd50d7-92d4-83ee-93f0-a3a6c616390f"
+  },
+  "previousCheckpoint": {
+    "schemaVersion": 1,
+    "id": "2026-11-23-112016-bakery-complete-57",
+    "snapshot": "checkpoints/2026-11-23-112016-bakery-complete-57.json",
+    "sha256": "cd18de4b116fbc78d150d1d0ff550bed182f972f2a22bee9a78d3a488202a1a3",
+    "recordedAt": "2026-11-23T11:20:16+08:00"
+  },
+  "resumeSteps": [
+    "核對PR#1與main真實merge commit／tree，不能把本快照prepared狀態當已部署。",
+    "使用者已明確授權已驗證批次合入main，後續驗證通過的批次可依此持續發布；不重問同一授權。",
+    "繼續smith left/right小PNG與來源JSON，核完整物件／SHA／CRC／Chrome，8件整室通過後下一批發布。",
+    "再其他5室40件及工具／成人工作4件；正式美術仍僅指定ChatGPT。",
+    "每部分保存續接點，完整109與64前景、無略過美術與必要終驗後才整體完成。"
+  ]
+}
