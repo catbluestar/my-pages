@@ -113,3 +113,9 @@ ChatGPT新增288×48完整低長櫃台，素材真提交854211e71213ebf0eb2f7288
 ### 已驗證過半批次合入main授權（2026-11-23）
 
 使用者明確答覆「合入 main，繼續檢查剩餘素材」，先前自動審核的授權阻礙已解除。57份已驗證素材與整合工程準備合入PR#1，52待件保持disabled／fallback；實際merge SHA以GitHub讀回及交付紀錄為準，部署另驗證。已重核57原PNG與24個runtime指紋，與已通過57檔Chrome版本相同，不重跑相同長模擬。smith已真交6份，5份工程預覽通過，原生rug小PNG完整SHA／blob／CRC校驗及原bytes上傳742de73a通過；剩left/right與完整來源JSON續接，不能把候選算接受。
+
+### main已發布57份已驗證素材（2026-11-23）
+
+使用者明確授權後，[PR#1](https://github.com/catbluestar/my-pages/pull/1)已真合入main：[ece882d](https://github.com/catbluestar/my-pages/commit/ece882d41138b2af79c01c26380ec0064c7ea6e5)。245檔與已核工程樹吻合、57PNG／24runtime指紋重核一致；圖書館／麵包店完整前景及已測整合正式發布，52待件繼續disabled／fallback，原部署設定不變。
+
+已保存發布後續接點，接續smith最後2小PNG／來源JSON，再其餘5室及4工作圖。README公開網址與manifest實測HTTP404，GitHub無Actions runs、has_pages=false；已請使用者提供實際可玩URL，不能把main已更新當網站已部署。全109終驗仍待，已通過測試條件見前批紀錄，不重跑相同未變更長模擬。

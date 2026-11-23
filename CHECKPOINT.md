@@ -1,16 +1,12 @@
-# 最新發布續接點：main已獲明確授權
-
-2026-11-23T11:51:33+08:00：使用者明確回覆「合入 main，繼續檢查剩餘素材」。最新[快照](checkpoints/2026-11-23-115133-main-57-user-approved.json)保存授權及57份已驗證內容；目前準備合入PR#1，實際merge SHA須讀回，不冒稱已部署。52待件維持備援，接續smith剩left/right與來源JSON，再其他5室及工作4件。先前等待main授權敘述已被此答覆取代，不要再詢問同一授權。
-
 # GENESIS 開發續接點
 
-更新：2026-11-23T11:20:16+08:00。最新：[完整快照](checkpoints/2026-11-23-112016-bakery-complete-57.json)與[索引](checkpoints/latest.json)。部分驗證成果，整體尚未完成。
+更新：2026-11-23T12:00:29+08:00。最新[快照](checkpoints/2026-11-23-120029-main-57-published.json)／[索引](checkpoints/latest.json)。部分發布已完成，整體素材尚未完成。
 
-- **57／109接受、52待**，已通過素材超過一半；圖書館與麵包店各8張獨立前景全部接受，PNG原bytes不改。
-- 麵包店完整原稿／正式圖由原ChatGPT環境逐項目視採用（f214b8e2，原稿真metadata與ZIP已回），高解析原稿未接收；工程獨立從最終a9ecb606真提交取完整RGBA、核CRC／blob／SHA／4px透明與構件，與先前完整預覽像素相同。
-- Chrome本批57實檔／119區域、165ready／52waiting／0loading／error，八室／圖示通過。使用開發待件旗標，工作播放及全109無略過終驗仍待。未改模擬機制，不重跑相同長模擬。
-- 前續接點已發布ac0a50fa，235檔逐blob核對。本批57準備提交工程分支work/genesis-art-integration-20261122，實際新SHA由遠端讀回；PR#1 draft。main仍d8bb47a，自動審核拒絕main合併後已詢問使用者，仍無明確回覆，禁止其他工具繞過。
+- **main已發布57／109，52待件保持備援。** 使用者明確授權後PR#1已closed／merged，功能合併commit [ece882d](https://github.com/catbluestar/my-pages/commit/ece882d41138b2af79c01c26380ec0064c7ea6e5)，tree5fd4f65、245檔與已驗證工程樹逐blob吻合。不要再寫main仍d8bb或等main授權。
+- 圖書館／麵包店各8完整前景接受。57檔Chrome／119區域、165ready／52waiting／0loading／error、八室／圖示通過；開發待件旗標及工作播放pending，不是全109終驗。完整來源由指定ChatGPT原環境審定，工程真取完整正式PNG／hash／CRC／構件與遊戲。
+- smith已在素材分支真交6件，5件Chrome預覽通過。rug P64完整4989bytes已機器接收核完整SHA／blob／CRC、4px及原生四角／織邊，原bytes上傳742de73a並讀回。left P64 7652bytes已核首3000／10204字元，小型正式PNG剩餘offset3000已請，非舊高解析72k；right待。來源JSON更新後8件全驗再整合發布，不能把候選算接受。
+- README網址https://my-pages.catbluestar0416.workers.dev/及/assets/manifest.js實測HTTP404；無Actions runs、has_pages=false。部署設定不改，已請使用者提供實際可玩網址，未確認正式站更新。
 
-下一步核對遠端後提交本批57；查看指定美術對話smith8張真交付及art-review/deliveries/smith.json。其餘6室48件成批製作／來源審定需求已送達，再工具／成人工作4件。每部分驗證後保存快照及提交，全部素材／必要終驗後才整體完成。
+下一步同步工程分支至最新main、繼續smith小PNG／來源JSON，再其餘5室40件及工具／成人work4件。每部分驗證後保存快照並分批發布；全部109與必要終驗後才整體結案。
 
-美術僅圖書館素材上傳驗證6b02cc4a-38d8-83ec-a27d-84f7defd8f4c；Work01a203e6只收檔／驗證／上傳。禁止程式專案發想任何新指令。舊72k已封存，麵包店來源交接已解，不再追大原稿傳輸。部署未驗證。
+正式美術僅圖書館素材上傳驗證6b02cc4a-38d8-83ec-a27d-84f7defd8f4c；Work只收檔／校驗／上傳，不代畫；禁止程式專案發想任何指令。舊72k已封存，不搬大原稿。
