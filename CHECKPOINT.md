@@ -1,3 +1,7 @@
+# 最新發布續接點：main已獲明確授權
+
+2026-11-23T11:51:33+08:00：使用者明確回覆「合入 main，繼續檢查剩餘素材」。最新[快照](checkpoints/2026-11-23-115133-main-57-user-approved.json)保存授權及57份已驗證內容；目前準備合入PR#1，實際merge SHA須讀回，不冒稱已部署。52待件維持備援，接續smith剩left/right與來源JSON，再其他5室及工作4件。先前等待main授權敘述已被此答覆取代，不要再詢問同一授權。
+
 # GENESIS 開發續接點
 
 更新：2026-11-23T11:20:16+08:00。最新：[完整快照](checkpoints/2026-11-23-112016-bakery-complete-57.json)與[索引](checkpoints/latest.json)。部分驗證成果，整體尚未完成。
