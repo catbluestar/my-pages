@@ -1,7 +1,7 @@
 {
   "shop": "tailor",
   "branch": "art/genesis-v09-20261122",
-  "partial": true,
+  "partial": false,
   "materialVersion": "2026-11-23-tailor-P64-eight-reviewed-three-uploaded-five-staged",
   "originalSheet": "/mnt/data/a_detailed_pixel_art_asset_sheet_on_a_soft_parchme.png",
   "localArchive": "/mnt/data/GENESIS_tailor_8_P64_formals_and_sources.zip",
@@ -13,8 +13,8 @@
       "height": 128,
       "bytes": 8035,
       "sha256": "757ff35296ba6aa8cd71d4e4422d6d5233399a8017b4e4003086adcc255fc465",
-      "blob": null,
-      "sourceCommit": null,
+      "blob": "6ada74a80d344cd43f40111abddf2b9c7a22db80",
+      "sourceCommit": "b1aa32e22bddc940149bb00a6fe8ad109a352b09",
       "expectedBlob": "6ada74a80d344cd43f40111abddf2b9c7a22db80",
       "transferParts": [
         "art-review/transfers/tailor/left/0.json",
@@ -55,7 +55,8 @@
         ]
       },
       "originalReceivedByEngineering": false,
-      "deliveryStatus": "encoded-parts-awaiting-binary-assembly"
+      "deliveryStatus": "uploaded-and-immutable-readback-verified",
+      "immutableReadbackMatches": true
     },
     {
       "id": "tailor.right",
@@ -64,8 +65,8 @@
       "height": 128,
       "bytes": 8894,
       "sha256": "3c529e24acf606fec54aba04e5d6d8618c8daf475abfe595fa3b3e9c355897b7",
-      "blob": null,
-      "sourceCommit": null,
+      "blob": "4f50ef8c65f1b19877a6eecb59dd6ecf64293dcb",
+      "sourceCommit": "b1aa32e22bddc940149bb00a6fe8ad109a352b09",
       "expectedBlob": "4f50ef8c65f1b19877a6eecb59dd6ecf64293dcb",
       "transferParts": [
         "art-review/transfers/tailor/right/0.json",
@@ -106,7 +107,8 @@
         ]
       },
       "originalReceivedByEngineering": false,
-      "deliveryStatus": "encoded-parts-awaiting-binary-assembly"
+      "deliveryStatus": "uploaded-and-immutable-readback-verified",
+      "immutableReadbackMatches": true
     },
     {
       "id": "tailor.extra",
@@ -115,8 +117,8 @@
       "height": 96,
       "bytes": 4805,
       "sha256": "ff6e7c6eedb72107e3df064ff8765f76ae397828dfdcf69ea7464eeb897a81ec",
-      "blob": null,
-      "sourceCommit": null,
+      "blob": "4c06819b39c58c44a0936d447dd44a949f7a327c",
+      "sourceCommit": "b1aa32e22bddc940149bb00a6fe8ad109a352b09",
       "expectedBlob": "4c06819b39c58c44a0936d447dd44a949f7a327c",
       "transferParts": [
         "art-review/transfers/tailor/extra/0.json",
@@ -156,7 +158,8 @@
         ]
       },
       "originalReceivedByEngineering": false,
-      "deliveryStatus": "encoded-parts-awaiting-binary-assembly"
+      "deliveryStatus": "uploaded-and-immutable-readback-verified",
+      "immutableReadbackMatches": true
     },
     {
       "id": "tailor.counter",
@@ -165,8 +168,8 @@
       "height": 48,
       "bytes": 4570,
       "sha256": "cf5fe9f8cc21e649cd8d26ce3f34c2be01023405a065e8deaed51ce383abc049",
-      "blob": null,
-      "sourceCommit": null,
+      "blob": "1553be89c360ce74c5c9f89561187c0affbb3e92",
+      "sourceCommit": "b1aa32e22bddc940149bb00a6fe8ad109a352b09",
       "expectedBlob": "1553be89c360ce74c5c9f89561187c0affbb3e92",
       "transferParts": [
         "art-review/transfers/tailor/counter/0.json",
@@ -206,7 +209,8 @@
         ]
       },
       "originalReceivedByEngineering": false,
-      "deliveryStatus": "encoded-parts-awaiting-binary-assembly"
+      "deliveryStatus": "uploaded-and-immutable-readback-verified",
+      "immutableReadbackMatches": true
     },
     {
       "id": "tailor.rug",
@@ -215,8 +219,8 @@
       "height": 96,
       "bytes": 5726,
       "sha256": "b3e5abb12928fa416a4a1e44aa6ef3a8117c3da5910d83039c6dc9a1c2c40e75",
-      "blob": null,
-      "sourceCommit": null,
+      "blob": "34c726ea8958b43a880d577902e6a17066d37dfe",
+      "sourceCommit": "b1aa32e22bddc940149bb00a6fe8ad109a352b09",
       "expectedBlob": "34c726ea8958b43a880d577902e6a17066d37dfe",
       "transferParts": [
         "art-review/transfers/tailor/rug/0.json",
@@ -256,7 +260,8 @@
         ]
       },
       "originalReceivedByEngineering": false,
-      "deliveryStatus": "encoded-parts-awaiting-binary-assembly"
+      "deliveryStatus": "uploaded-and-immutable-readback-verified",
+      "immutableReadbackMatches": true
     },
     {
       "id": "tailor.window",
@@ -396,5 +401,13 @@
       "originalReceivedByEngineering": false,
       "deliveryStatus": "uploaded-and-GitHub-readback-verified"
     }
-  ]
+  ],
+  "engineeringTransport": {
+    "performedBy": "Codex engineering; unchanged ChatGPT PNG bytes only",
+    "pngAssemblyCommit": "b1aa32e22bddc940149bb00a6fe8ad109a352b09",
+    "sourceLedgerCommit": "d58b2bb5a1b208c7ecc24d1a60ba2537f053caf7",
+    "verifiedParts": 17,
+    "immutablePngReadbackVerified": 5,
+    "formalArtCreatedOrReencodedByEngineering": false
+  }
 }
