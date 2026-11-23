@@ -2,7 +2,7 @@
   "shop": "smith",
   "branch": "art/genesis-v09-20261122",
   "partial": true,
-  "materialVersion": "2026-11-23-smith-first-batch",
+  "materialVersion": "2026-11-23-smith-extra-counter-palette",
   "items": [
     {
       "id": "smith.left",
@@ -59,10 +59,10 @@
       "path": "assets/interiors/smith/extra.png",
       "width": 144,
       "height": 96,
-      "bytes": 19805,
-      "sha256": "59646a367142b00124fbc40d765134f9753bdd9a037a3282b02307be136b190a",
-      "blob": null,
-      "sourceCommit": null,
+      "bytes": 5022,
+      "sha256": "e115b32b1b435f0550e76078a75601be99aed667e6fcd0b42383792f3b203ba1",
+      "blob": "90ab3a66143b9185824c00beb20d6c6071f77e4c",
+      "sourceCommit": "381ddb00a95799dc4117273a05de52b9b2960922",
       "original": {
         "path": "本對話備份 smith/extra-source.png",
         "width": 452,
@@ -71,23 +71,26 @@
         "sha256": "4680f16d01e7e432d554902c7198e5fa7b0c2e9fb32e862aea6bb930725f7df4"
       },
       "artReview": {
-        "decision": "採用（本地美術）",
-        "details": "鐵砧、木樁底腳、工作臺兩端、鉗鎚、白桌旗、工具箱及煤桶完整",
-        "fourEdgeAlphaZero": true
+        "decision": "採用（減色後目視）",
+        "details": "鐵砧、木樁底腳、工作臺兩端、鉗鎚、白桌旗、工具箱及煤桶完整；保持原生完整輪廓、白色桌旗／布面可見、四周4px透明；減色改變部分半透明邊緣，與原RGBA非逐像素相同",
+        "fourEdgeAlphaZero": true,
+        "quantization": "no dithering",
+        "originalAlphaExact": false
       },
       "originalReceivedByEngineering": false,
-      "format": "RGBA PNG",
-      "deliveryStatus": "locally-created-not-uploaded"
+      "format": "P (indexed color + tRNS transparency) PNG",
+      "deliveryStatus": "uploaded-and-GitHub-readback-verified",
+      "colors": 128
     },
     {
       "id": "smith.counter",
       "path": "assets/interiors/smith/counter.png",
       "width": 288,
       "height": 48,
-      "bytes": 21511,
-      "sha256": "2c55d5bf9f7bcf79c8c4d074a610340ec9b8ebf89d499bacb0e7af841a0b786b",
-      "blob": null,
-      "sourceCommit": null,
+      "bytes": 4138,
+      "sha256": "f563bf8a4d4c8211771717fb494d6ca7ad27316bb7846f1ccfa45595eeaceec1",
+      "blob": "21825ebf83a191291acdb5626413464dc736f4d2",
+      "sourceCommit": "381ddb00a95799dc4117273a05de52b9b2960922",
       "original": {
         "path": "本對話備份 smith/counter-source.png",
         "width": 790,
@@ -96,13 +99,16 @@
         "sha256": "ad9fda6c28c8936baf48475045f0b2e199b576059360487f3b1928a5ab2fbcc1"
       },
       "artReview": {
-        "decision": "採用（本地美術）",
-        "details": "低長櫃台的兩端面、連續台面、底座、工具商品和白色桌旗完整，原生長橫構圖",
-        "fourEdgeAlphaZero": true
+        "decision": "採用（減色後目視）",
+        "details": "低長櫃台的兩端面、連續台面、底座、工具商品和白色桌旗完整，原生長橫構圖；保持原生完整輪廓、白色桌旗／布面可見、四周4px透明；減色改變部分半透明邊緣，與原RGBA非逐像素相同",
+        "fourEdgeAlphaZero": true,
+        "quantization": "no dithering",
+        "originalAlphaExact": false
       },
       "originalReceivedByEngineering": false,
-      "format": "RGBA PNG",
-      "deliveryStatus": "locally-created-not-uploaded"
+      "format": "P (indexed color + tRNS transparency) PNG",
+      "deliveryStatus": "uploaded-and-GitHub-readback-verified",
+      "colors": 64
     },
     {
       "id": "smith.rug",
