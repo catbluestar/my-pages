@@ -16,7 +16,7 @@
     if(!player&&n.age<18)return 'child';
     if(!player&&n.age>=65)return 'elder';
     if(cold&&n.coat)return 'adult-coat';
-    return player?'adult':jobs[n.job]||({'農夫':'farmer','伐木工':'woodcutter','礦工':'miner'})[n.job]||'adult-npc';
+    return player?'adult':jobs[n.job]||({'農夫':'farmer','畜牧人':'farmer','伐木工':'woodcutter','礦工':'miner'})[n.job]||'adult-npc';
   }
   function workBody(portrait,action){
     if(portrait==='adult')return ({farm:'adult-farm',chop:'adult-chop',mine:'adult-mine'})[action]||null;

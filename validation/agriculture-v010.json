@@ -1,0 +1,176 @@
+{
+  "version": "0.10",
+  "status": "local Chrome and regressions passed; fresh long simulations running",
+  "recordedAt": "2026-11-23T22:52:21.591647+08:00",
+  "unitScripts": 11,
+  "unitFailures": 0,
+  "nodeIntegrations": [
+    {
+      "test": "agriculture-integration.cjs",
+      "exit": 0,
+      "output": "v0.10 agriculture: 10 harvests, five paid pens, NPC care, feed/food/cash conservation, births clock, relocation, player controls and legacy saves passed\n"
+    },
+    {
+      "test": "interaction.cjs",
+      "exit": 0,
+      "output": "save/load, jump cancellation, minute clock, delivery and independent collision-safe walking: passed\n"
+    },
+    {
+      "test": "regions-integration.cjs",
+      "exit": 0,
+      "output": "city founding, size limits, footprints, bridge, street props, civic hall and saves: passed\n"
+    },
+    {
+      "test": "rivers-integration.cjs",
+      "exit": 0,
+      "output": "river-separated cities, bridge-only trade, blocked cargo conservation, expansion order and v2/v3/v4 save/load: passed\n"
+    },
+    {
+      "test": "v08-integration.cjs",
+      "exit": 0,
+      "output": "v0.8 commissions, escrow saves/expiry, mining, talk cooldown, shared indexes and far-city decisions: passed\n"
+    },
+    {
+      "test": "village-integration.cjs",
+      "exit": 0,
+      "output": "village routines/social/family/careers, real gift/donation conservation, daily limits, service roads and legacy saves: passed\nhome arrival/rendering, levels 1–3, last-step interpolation, outdoor activities, interaction and save/load: passed\n"
+    },
+    {
+      "test": "city-consistency.cjs",
+      "exit": 0,
+      "output": "lighting reachability, intercity isolation, budget retries, daily limit/save and winter consistency: passed\n"
+    },
+    {
+      "test": "stress.cjs",
+      "exit": 0,
+      "output": "[{\"mode\":\"full\",\"population\":1000,\"cities\":8,\"near\":8,\"far\":0,\"plans\":5086,\"ms\":955},{\"mode\":\"auto\",\"population\":1000,\"cities\":8,\"near\":1,\"far\":7,\"plans\":2103,\"ms\":524}]\nevening village {\"population\":1000,\"socialResidents\":276,\"familyResidents\":250,\"plans\":453,\"ms\":755}\n"
+    }
+  ],
+  "python": [
+    {
+      "test": "art-import.test.py",
+      "exit": 0,
+      "output": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.027s\n\nOK\n"
+    },
+    {
+      "test": "art-parts.test.py",
+      "exit": 0,
+      "output": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.053s\n\nOK\n"
+    }
+  ],
+  "chrome": [
+    {
+      "test": "agriculture-browser.cjs",
+      "exit": 0,
+      "seconds": 13.39,
+      "log": "agriculture-agriculture-browser.cjs.log"
+    },
+    {
+      "test": "browser.cjs",
+      "exit": 0,
+      "seconds": 27.62,
+      "log": "agriculture-browser.cjs.log"
+    },
+    {
+      "test": "visual-assets.cjs",
+      "exit": 0,
+      "seconds": 7.32,
+      "log": "agriculture-visual-assets.cjs.log"
+    },
+    {
+      "test": "art-browser.cjs",
+      "exit": 0,
+      "seconds": 6.05,
+      "log": "agriculture-art-browser.cjs.log"
+    },
+    {
+      "test": "art-crops.cjs",
+      "exit": 0,
+      "seconds": 19.6,
+      "log": "agriculture-art-crops.cjs.log"
+    },
+    {
+      "test": "home-presence-browser.cjs",
+      "exit": 0,
+      "seconds": 7.4,
+      "log": "agriculture-home-presence-browser.cjs.log"
+    },
+    {
+      "test": "weather-browser.cjs",
+      "exit": 0,
+      "seconds": 20.81,
+      "log": "agriculture-weather-browser.cjs.log"
+    }
+  ],
+  "assetAudit": {
+    "files": 124,
+    "ready": 232,
+    "loading": 0,
+    "waiting": 0,
+    "error": 0
+  },
+  "newArtSourceCells": 120,
+  "sourcePngSha256": {
+    "assets/crops/wheat.png": "d3e18cfb056f2a932506755fb1315031d4848fc93b121c73e9269e96b28adc84",
+    "assets/crops/rice.png": "2f15d05766de87001c29a4848d2f86e21b9591ce817fad69fdf3e9356d31082b",
+    "assets/crops/corn.png": "2b9c73dff68765d01d5a796ddc9fd13b9401b7cf55559cd08ff550d1f63655e6",
+    "assets/crops/potato.png": "77d01c4ac54280b34a37eb482aa4976bc5d6c08c6aaff08f92e730bfb6864c7f",
+    "assets/crops/carrot.png": "7c09390442998fa87911b37aab4e07a7701baaaae808880e5c040390d6075dd7",
+    "assets/crops/tomato.png": "d9a46858e4969ae6be5c93fd54fd616395343b6f7a928dddfe0eff1388c9b89f",
+    "assets/crops/cabbage.png": "4204ff0773289647f78e2399839fdf4a01d0171b33099c7d9e2259600d08121e",
+    "assets/crops/pumpkin.png": "7e6b95c8f1f984b645259e305d40c9d61f88ba6618bad9df2e4c85be145f5c31",
+    "assets/crops/soybean.png": "e0d11703b22c3c2c8a9212d89913a981d6b547b3681140512cd4100350636fab",
+    "assets/crops/fodder.png": "7c3daa00717983ea7aecc2aea39589e030bd3540185c8697b60b8c464838e859",
+    "assets/animals/chicken.png": "b3d058ce126cf8d88149b3408e5a1db4e96dabdbc432da498f9876a33db10b26",
+    "assets/animals/duck.png": "82a88af9b7b608582df09c4806fe28fe96af65b3fd41e746e50070e8efe5b5c4",
+    "assets/animals/sheep.png": "c2381e2d98c5cc0063bd9446023d6be9fb0ea8b67c712c2b3d60035a92988287",
+    "assets/animals/cow.png": "6cbd22f1a7e636cebac2ae7900ddaef39a462bc6df74279c1634c44ba03eb3ce",
+    "assets/animals/pig.png": "87deeb4d04466e6a6813a86e3822193d1f765840b56bf7b45fc56e74724dd713"
+  },
+  "engineeringVisualReview": {
+    "nativeSource": "all 120 cells viewed in two complete contact sheets",
+    "actualGame": "ten mature crops and five animated animal pens; intact feet/heads/tails at game scale; connected paths; 390px checked",
+    "originalMasters": "not received; original ChatGPT reviewed and retained masters"
+  },
+  "diagnosticRegression": {
+    "problem": "entrance was reachable only through future pen footprint; another pen could obstruct feeding",
+    "fixed": "exclude 2x2 footprint in connectivity; preserve paid access streets and entrance; skip empty/disconnected pens",
+    "seed1Day35": {
+      "pens": 8,
+      "animals": 44,
+      "blockedPens": 0,
+      "starvingPens": 0,
+      "deaths": 0
+    }
+  },
+  "runtimeSha256": {
+    "assets/manifest.js": "7c041de5f7044621f37da950ca634ec0e15087d58aa8ba13b6ef7ffcfea4dc4f",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "js/art.js": "927c2e081192c72f40d824367ecc2cd79696ba756774a196dde5ab1de99d69c6",
+    "js/motion.js": "21fe790d6226614406379f836765b702f36b153eb407d570f157972ae3132a0f",
+    "js/clock.js": "f6e2870169854018044605a5ed818ec949fd1a83de41a06f1b165c01ad4c26b0",
+    "js/worldgen.js": "384585e552f154eaa20e31908324890bdc07834d3b21e4f07c5878a239870038",
+    "js/city.js": "5ecfc8e809e423a72c076e8d9c4023cd7b0f7d2b30a4c2fe229b99e4371cbd4a",
+    "js/storage.js": "c23d8d41e8a99fbc22e71a7470aa992a7a649cef7ac7f5f597051df43e119111",
+    "js/world-index.js": "2cf61c6520e9fd9271530ef63dbcb9df29fedce1a9fd350c87b1917697f63487",
+    "js/simulation.js": "3e51d5ea822f10fe3a83d1c56b3f571134688e09c2d9bc1f501e5fdb2f7d7c4a",
+    "js/input.js": "a79be5bddfc519636c1495b286af5c66a1026efe9f2eb14d269706f804df142c",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/player-life.js": "4db2f3cfaddd9f73ede4f0b2138276c5d5def474a5d81c561e4ef59ec865e05b",
+    "js/village.js": "849f53c78ba682fa5a9c8ef7fda57a11db7708d40d3099fdc00da7a517bc27ff",
+    "js/chunks.js": "d259cc450f786677fdf9d627189eb799714e95e048be4bcdd91c0e8ed071a394",
+    "js/civilization.js": "b42863dabf5e4ba7387642e7324532da07bb756964d25f42c53aa95f7e7c25ab",
+    "js/regions.js": "5d6a5db84fd13f9914c6c8b44eaeb8b049afed61a6bd205455a3c740d9d22351",
+    "js/economy.js": "27b71fad119d62f94a885c7b6be6f6c815105239fc8c2d0e368292c6198b10e3",
+    "js/render.js": "d64bd8a805e7485c58aba50f63b547e00fdb0f43a7796bcf61dd94378266a4d8",
+    "js/game.js": "f6a7cf1fae9dce52ab7adefa4b3e32add9024dd4855f4d7d699e01607021c0d4",
+    "js/scenes.js": "d3b8d870d99cabf93e77a36356ec6e31e58130851aae1b158ae35d622c561b34"
+  },
+  "protectedGitBlobs": {
+    "index.html": "35b1b28775c7ca1bea6a9f4f99f57a069220c432"
+  },
+  "limitations": [
+    "Node multiseed/120-day simulation pending; not long-duration Chrome endurance",
+    "1000-resident Chrome checks are short artificial fixtures; not an unrestricted population performance guarantee"
+  ]
+}

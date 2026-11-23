@@ -155,3 +155,16 @@ ChatGPT 產出素材後由使用者或可用工具交給 Codex 工作區；未�
 每張前景均1欄1列、不含其他物件圖格、4px以上透明外邊、完整物件而非已截斷圖加邊。left/right192×128、extra144×96、counter288×48、rug160×96、window64×48、decor48×48、door64×48。保留原碰撞區；工程全圖contain等比置於既有顯示框，家具底部置中、地毯中心對齊，不裁source rectangle、不拉伸、不做cover。
 
 先交圖書館3張及art-review/library/{rug,left,right}-source.png完整原稿：地毯四角及連續織邊／流蘇，書櫃雙側板／頂板／底座／層板都完整。工程對照原稿、最終PNG與遊戲顯示，透明／尺寸只作必要格式條件，不能代替結構完整性。其餘室內按同方式接續；不能將尚未收到的64獨立物件視為已製作。
+
+## v0.10 新增農牧素材契約（15檔，原109檔保留）
+
+現行清單合計124檔，以assets/art-specs.json為準。新批E仍由ChatGPT「圖書館素材上傳驗證」製作與審定，Codex負責驗收與整合。
+
+| 類型 | 檔案 | 完整尺寸 | 每格／格線 | 動畫／定位 |
+|---|---|---|---|---|
+| 作物 | assets/crops/{wheat,rice,corn,potato,carrot,tomato,cabbage,pumpkin,soybean,fodder}.png | 128×32 | 32×32；4欄1列 | 剛種／幼苗／成長／成熟，anchor(0,0) |
+| 動物 | assets/animals/{chicken,duck,sheep,cow,pig}.png | 128×128 | 32×32；4欄4列 | 列：下左 右上；欄：待機／踏步／過渡／另一踏步；6FPS，anchor(16,30) |
+
+兩類各格四邊至少2px完全透明；每格非空、各階段／方向動作可辨，動物腳底變化不超過2px。PNG可用RGBA或無損有限色盤。保留完整頭尾、耳翅、四肢或植株根部，不能用加透明邊掩飾源圖缺件。成熟作物形態要有差異；雞鴨主體約14–18px、羊豬20–24px、牛24–28px寬，以成人32×48為比例參考。不要混入地面、圍欄、土壤底板、文字或多餘肢體。動物用feet anchor顯示，不重複減去anchor，不以圖像外框中心代替腳底。
+
+逐份驗原bytes／SHA256／Git blob／PNG CRC，查看完整來源及120格檢視板，再驗實際遊戲比例、四邊與動畫。原生RGBA原稿留在原ChatGPT環境，來源ledger記錄其SHA；未把原稿搬入工程時要明記。禁止整個舊素材分支合入main；只接入經核對的15張PNG及來源文件。

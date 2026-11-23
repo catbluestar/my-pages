@@ -1,0 +1,657 @@
+{
+  "version": "GENESIS-v0.10-agriculture",
+  "branch": "art/genesis-v09-20261122",
+  "baseCommit": "75b89430a46ced34be9c299d38598a629136c611",
+  "partial": false,
+  "transmission": "Direct Git PNG blobs; transferParts empty and totalChars 0 by design (no UTF-8 parts transport)",
+  "items": [
+    {
+      "id": "wheat",
+      "path": "assets/crops/wheat.png",
+      "width": 128,
+      "height": 32,
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "colorMode": "RGBA",
+      "bytes": 936,
+      "sha256": "d3e18cfb056f2a932506755fb1315031d4848fc93b121c73e9269e96b28adc84",
+      "expectedBlob": "6292536d92660c10645899351ea749617d04d427",
+      "transferParts": [],
+      "totalChars": 0,
+      "blob": "6292536d92660c10645899351ea749617d04d427",
+      "sourceCommit": "03324dc87e7a7c1a1548647a16697ea9909ca969",
+      "deliveryStatus": "direct-git-blob-uploaded-readback-verified",
+      "sourceReferences": [
+        {
+          "path": "/mnt/data/agriculture-v010/originals/wheat.png",
+          "commit": null,
+          "sha256": "d3e18cfb056f2a932506755fb1315031d4848fc93b121c73e9269e96b28adc84",
+          "width": 128,
+          "height": 32,
+          "role": "原生逐像素RGBA原稿，留存於ChatGPT Python環境"
+        },
+        {
+          "path": "/mnt/data/make_agriculture_v010.py",
+          "sha256": "1918212597be772d32f88a5b813ce2bc8172a383f11eda7e0bf8b219738c5b88",
+          "commit": null,
+          "role": "ChatGPT 原生像素原稿生成程式，非工程代畫"
+        }
+      ],
+      "artReview": {
+        "decision": "採用",
+        "details": "成熟幀以金黃直立麥穗及分枝麥葉辨識，四階段由嫩芽到成熟。 原生32×32逐格繪製、不縮放、不添加地面或文字；各格非空且四邊透明≥2px；四個階段各異、完整根部保留。已在原環境檢視全格預覽；仍待工程Chrome驗收。"
+      }
+    },
+    {
+      "id": "rice",
+      "path": "assets/crops/rice.png",
+      "width": 128,
+      "height": 32,
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "colorMode": "RGBA",
+      "bytes": 954,
+      "sha256": "2f15d05766de87001c29a4848d2f86e21b9591ce817fad69fdf3e9356d31082b",
+      "expectedBlob": "6c1c14661d999ce0fadcf813cf35927343a02a42",
+      "transferParts": [],
+      "totalChars": 0,
+      "blob": "6c1c14661d999ce0fadcf813cf35927343a02a42",
+      "sourceCommit": "03324dc87e7a7c1a1548647a16697ea9909ca969",
+      "deliveryStatus": "direct-git-blob-uploaded-readback-verified",
+      "sourceReferences": [
+        {
+          "path": "/mnt/data/agriculture-v010/originals/rice.png",
+          "commit": null,
+          "sha256": "2f15d05766de87001c29a4848d2f86e21b9591ce817fad69fdf3e9356d31082b",
+          "width": 128,
+          "height": 32,
+          "role": "原生逐像素RGBA原稿，留存於ChatGPT Python環境"
+        },
+        {
+          "path": "/mnt/data/make_agriculture_v010.py",
+          "sha256": "1918212597be772d32f88a5b813ce2bc8172a383f11eda7e0bf8b219738c5b88",
+          "commit": null,
+          "role": "ChatGPT 原生像素原稿生成程式，非工程代畫"
+        }
+      ],
+      "artReview": {
+        "decision": "採用",
+        "details": "成熟幀可見下垂稻穗；草莖、葉片及結實密度逐階成長。 原生32×32逐格繪製、不縮放、不添加地面或文字；各格非空且四邊透明≥2px；四個階段各異、完整根部保留。已在原環境檢視全格預覽；仍待工程Chrome驗收。"
+      }
+    },
+    {
+      "id": "corn",
+      "path": "assets/crops/corn.png",
+      "width": 128,
+      "height": 32,
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "colorMode": "RGBA",
+      "bytes": 612,
+      "sha256": "2b9c73dff68765d01d5a796ddc9fd13b9401b7cf55559cd08ff550d1f63655e6",
+      "expectedBlob": "d3efdc87c46ce9ad78d1505e0b8dbc7f9354c0ad",
+      "transferParts": [],
+      "totalChars": 0,
+      "blob": "d3efdc87c46ce9ad78d1505e0b8dbc7f9354c0ad",
+      "sourceCommit": "03324dc87e7a7c1a1548647a16697ea9909ca969",
+      "deliveryStatus": "direct-git-blob-uploaded-readback-verified",
+      "sourceReferences": [
+        {
+          "path": "/mnt/data/agriculture-v010/originals/corn.png",
+          "commit": null,
+          "sha256": "2b9c73dff68765d01d5a796ddc9fd13b9401b7cf55559cd08ff550d1f63655e6",
+          "width": 128,
+          "height": 32,
+          "role": "原生逐像素RGBA原稿，留存於ChatGPT Python環境"
+        },
+        {
+          "path": "/mnt/data/make_agriculture_v010.py",
+          "sha256": "1918212597be772d32f88a5b813ce2bc8172a383f11eda7e0bf8b219738c5b88",
+          "commit": null,
+          "role": "ChatGPT 原生像素原稿生成程式，非工程代畫"
+        }
+      ],
+      "artReview": {
+        "decision": "採用",
+        "details": "高莖層層展葉，成熟時莖側出現金色玉米穗。 原生32×32逐格繪製、不縮放、不添加地面或文字；各格非空且四邊透明≥2px；四個階段各異、完整根部保留。已在原環境檢視全格預覽；仍待工程Chrome驗收。"
+      }
+    },
+    {
+      "id": "potato",
+      "path": "assets/crops/potato.png",
+      "width": 128,
+      "height": 32,
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "colorMode": "RGBA",
+      "bytes": 733,
+      "sha256": "77d01c4ac54280b34a37eb482aa4976bc5d6c08c6aaff08f92e730bfb6864c7f",
+      "expectedBlob": "8b26619942013ac33e27405dd280ba7f55bc98fd",
+      "transferParts": [],
+      "totalChars": 0,
+      "blob": "8b26619942013ac33e27405dd280ba7f55bc98fd",
+      "sourceCommit": "03324dc87e7a7c1a1548647a16697ea9909ca969",
+      "deliveryStatus": "direct-git-blob-uploaded-readback-verified",
+      "sourceReferences": [
+        {
+          "path": "/mnt/data/agriculture-v010/originals/potato.png",
+          "commit": null,
+          "sha256": "77d01c4ac54280b34a37eb482aa4976bc5d6c08c6aaff08f92e730bfb6864c7f",
+          "width": 128,
+          "height": 32,
+          "role": "原生逐像素RGBA原稿，留存於ChatGPT Python環境"
+        },
+        {
+          "path": "/mnt/data/make_agriculture_v010.py",
+          "sha256": "1918212597be772d32f88a5b813ce2bc8172a383f11eda7e0bf8b219738c5b88",
+          "commit": null,
+          "role": "ChatGPT 原生像素原稿生成程式，非工程代畫"
+        }
+      ],
+      "artReview": {
+        "decision": "採用",
+        "details": "葉片叢生，成長幀帶花，成熟幀以完整棕色塊莖標明收成。 原生32×32逐格繪製、不縮放、不添加地面或文字；各格非空且四邊透明≥2px；四個階段各異、完整根部保留。已在原環境檢視全格預覽；仍待工程Chrome驗收。"
+      }
+    },
+    {
+      "id": "carrot",
+      "path": "assets/crops/carrot.png",
+      "width": 128,
+      "height": 32,
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "colorMode": "P4-lossless",
+      "bytes": 342,
+      "sha256": "7c09390442998fa87911b37aab4e07a7701baaaae808880e5c040390d6075dd7",
+      "expectedBlob": "0f41a73e8f18afa6bb8ba17a6e13fca9272fb24b",
+      "transferParts": [],
+      "totalChars": 0,
+      "blob": "0f41a73e8f18afa6bb8ba17a6e13fca9272fb24b",
+      "sourceCommit": "d2afbf413adb9d30b8164549e63d4364d303fe06",
+      "deliveryStatus": "direct-git-blob-uploaded-readback-verified",
+      "sourceReferences": [
+        {
+          "path": "/mnt/data/agriculture-v010/originals/carrot.png",
+          "commit": null,
+          "sha256": "7f7707449de4a62489ac2d36946e17e8dde1e6b922061b498b11b9c41affe09a",
+          "width": 128,
+          "height": 32,
+          "role": "原生逐像素RGBA原稿，留存於ChatGPT Python環境"
+        },
+        {
+          "path": "/mnt/data/make_agriculture_v010.py",
+          "sha256": "1918212597be772d32f88a5b813ce2bc8172a383f11eda7e0bf8b219738c5b88",
+          "commit": null,
+          "role": "ChatGPT 原生像素原稿生成程式，非工程代畫"
+        }
+      ],
+      "artReview": {
+        "decision": "採用",
+        "details": "葉形與橘色尖根形成識別，成熟時完整根部未裁切。 原生32×32逐格繪製、不縮放、不添加地面或文字；各格非空且四邊透明≥2px；四個階段各異、完整根部保留。已在原環境檢視全格預覽；仍待工程Chrome驗收。"
+      }
+    },
+    {
+      "id": "tomato",
+      "path": "assets/crops/tomato.png",
+      "width": 128,
+      "height": 32,
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "colorMode": "P4-lossless",
+      "bytes": 383,
+      "sha256": "d9a46858e4969ae6be5c93fd54fd616395343b6f7a928dddfe0eff1388c9b89f",
+      "expectedBlob": "743b44cf409cde004f3d8bee6a6839459330456e",
+      "transferParts": [],
+      "totalChars": 0,
+      "blob": "743b44cf409cde004f3d8bee6a6839459330456e",
+      "sourceCommit": "d2afbf413adb9d30b8164549e63d4364d303fe06",
+      "deliveryStatus": "direct-git-blob-uploaded-readback-verified",
+      "sourceReferences": [
+        {
+          "path": "/mnt/data/agriculture-v010/originals/tomato.png",
+          "commit": null,
+          "sha256": "16b6495467192de228fa20d72403831e95b38e2f62c60935b85298bc633c5112",
+          "width": 128,
+          "height": 32,
+          "role": "原生逐像素RGBA原稿，留存於ChatGPT Python環境"
+        },
+        {
+          "path": "/mnt/data/make_agriculture_v010.py",
+          "sha256": "1918212597be772d32f88a5b813ce2bc8172a383f11eda7e0bf8b219738c5b88",
+          "commit": null,
+          "role": "ChatGPT 原生像素原稿生成程式，非工程代畫"
+        }
+      ],
+      "artReview": {
+        "decision": "採用",
+        "details": "成熟幀為完整紅果及藤蔓，成長期果色轉換明確。 原生32×32逐格繪製、不縮放、不添加地面或文字；各格非空且四邊透明≥2px；四個階段各異、完整根部保留。已在原環境檢視全格預覽；仍待工程Chrome驗收。"
+      }
+    },
+    {
+      "id": "cabbage",
+      "path": "assets/crops/cabbage.png",
+      "width": 128,
+      "height": 32,
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "colorMode": "P4-lossless",
+      "bytes": 309,
+      "sha256": "4204ff0773289647f78e2399839fdf4a01d0171b33099c7d9e2259600d08121e",
+      "expectedBlob": "431e957d419bf6961f47b74442ad28ac469dff08",
+      "transferParts": [],
+      "totalChars": 0,
+      "blob": "431e957d419bf6961f47b74442ad28ac469dff08",
+      "sourceCommit": "d2afbf413adb9d30b8164549e63d4364d303fe06",
+      "deliveryStatus": "direct-git-blob-uploaded-readback-verified",
+      "sourceReferences": [
+        {
+          "path": "/mnt/data/agriculture-v010/originals/cabbage.png",
+          "commit": null,
+          "sha256": "eeaddbf2f019c0101270b55754773fe812a7e5d8e851b7303f3f27862289e9e4",
+          "width": 128,
+          "height": 32,
+          "role": "原生逐像素RGBA原稿，留存於ChatGPT Python環境"
+        },
+        {
+          "path": "/mnt/data/make_agriculture_v010.py",
+          "sha256": "1918212597be772d32f88a5b813ce2bc8172a383f11eda7e0bf8b219738c5b88",
+          "commit": null,
+          "role": "ChatGPT 原生像素原稿生成程式，非工程代畫"
+        }
+      ],
+      "artReview": {
+        "decision": "採用",
+        "details": "四期葉球逐漸擴大，成熟圓形高麗菜中央葉脈與外瓣完整。 原生32×32逐格繪製、不縮放、不添加地面或文字；各格非空且四邊透明≥2px；四個階段各異、完整根部保留。已在原環境檢視全格預覽；仍待工程Chrome驗收。"
+      }
+    },
+    {
+      "id": "pumpkin",
+      "path": "assets/crops/pumpkin.png",
+      "width": 128,
+      "height": 32,
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "colorMode": "P4-lossless",
+      "bytes": 365,
+      "sha256": "7e6b95c8f1f984b645259e305d40c9d61f88ba6618bad9df2e4c85be145f5c31",
+      "expectedBlob": "6a4683fdbb37f9d6d00a10a7c69599740bd151fb",
+      "transferParts": [],
+      "totalChars": 0,
+      "blob": "6a4683fdbb37f9d6d00a10a7c69599740bd151fb",
+      "sourceCommit": "d2afbf413adb9d30b8164549e63d4364d303fe06",
+      "deliveryStatus": "direct-git-blob-uploaded-readback-verified",
+      "sourceReferences": [
+        {
+          "path": "/mnt/data/agriculture-v010/originals/pumpkin.png",
+          "commit": null,
+          "sha256": "67d5be499a55075ca9c383869d8266d3de1f2b23a4ba10e751038a86c8f06644",
+          "width": 128,
+          "height": 32,
+          "role": "原生逐像素RGBA原稿，留存於ChatGPT Python環境"
+        },
+        {
+          "path": "/mnt/data/make_agriculture_v010.py",
+          "sha256": "1918212597be772d32f88a5b813ce2bc8172a383f11eda7e0bf8b219738c5b88",
+          "commit": null,
+          "role": "ChatGPT 原生像素原稿生成程式，非工程代畫"
+        }
+      ],
+      "artReview": {
+        "decision": "採用",
+        "details": "蔓藤、捲鬚、橘色有稜南瓜分期成長，四邊保留透明。 原生32×32逐格繪製、不縮放、不添加地面或文字；各格非空且四邊透明≥2px；四個階段各異、完整根部保留。已在原環境檢視全格預覽；仍待工程Chrome驗收。"
+      }
+    },
+    {
+      "id": "soybean",
+      "path": "assets/crops/soybean.png",
+      "width": 128,
+      "height": 32,
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "colorMode": "P4-lossless",
+      "bytes": 350,
+      "sha256": "e0d11703b22c3c2c8a9212d89913a981d6b547b3681140512cd4100350636fab",
+      "expectedBlob": "0f9ee6853521188aec7e7b15aca12dc3124373a2",
+      "transferParts": [],
+      "totalChars": 0,
+      "blob": "0f9ee6853521188aec7e7b15aca12dc3124373a2",
+      "sourceCommit": "f6626ee2f13a41f4b33040cca9a17ccb6f908198",
+      "deliveryStatus": "direct-git-blob-uploaded-readback-verified",
+      "sourceReferences": [
+        {
+          "path": "/mnt/data/agriculture-v010/originals/soybean.png",
+          "commit": null,
+          "sha256": "fd12e126f9b3030a42d0672222176be93c5ad488c97996eeca1c7f68ac318b1a",
+          "width": 128,
+          "height": 32,
+          "role": "原生逐像素RGBA原稿，留存於ChatGPT Python環境"
+        },
+        {
+          "path": "/mnt/data/make_agriculture_v010.py",
+          "sha256": "1918212597be772d32f88a5b813ce2bc8172a383f11eda7e0bf8b219738c5b88",
+          "commit": null,
+          "role": "ChatGPT 原生像素原稿生成程式，非工程代畫"
+        }
+      ],
+      "artReview": {
+        "decision": "採用",
+        "details": "成熟幀出現多組長橢圓大豆豆莢與分枝葉片。 原生32×32逐格繪製、不縮放、不添加地面或文字；各格非空且四邊透明≥2px；四個階段各異、完整根部保留。已在原環境檢視全格預覽；仍待工程Chrome驗收。"
+      }
+    },
+    {
+      "id": "fodder",
+      "path": "assets/crops/fodder.png",
+      "width": 128,
+      "height": 32,
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "colorMode": "P4-lossless",
+      "bytes": 462,
+      "sha256": "7c3daa00717983ea7aecc2aea39589e030bd3540185c8697b60b8c464838e859",
+      "expectedBlob": "d6e5a630c71db41dd74c5e5157494a1a010dee79",
+      "transferParts": [],
+      "totalChars": 0,
+      "blob": "d6e5a630c71db41dd74c5e5157494a1a010dee79",
+      "sourceCommit": "f6626ee2f13a41f4b33040cca9a17ccb6f908198",
+      "deliveryStatus": "direct-git-blob-uploaded-readback-verified",
+      "sourceReferences": [
+        {
+          "path": "/mnt/data/agriculture-v010/originals/fodder.png",
+          "commit": null,
+          "sha256": "d59e7a93feeff7bdabe24e187b2b8b9b573518dbcffe29b03bd5fa74ef40c17d",
+          "width": 128,
+          "height": 32,
+          "role": "原生逐像素RGBA原稿，留存於ChatGPT Python環境"
+        },
+        {
+          "path": "/mnt/data/make_agriculture_v010.py",
+          "sha256": "1918212597be772d32f88a5b813ce2bc8172a383f11eda7e0bf8b219738c5b88",
+          "commit": null,
+          "role": "ChatGPT 原生像素原稿生成程式，非工程代畫"
+        }
+      ],
+      "artReview": {
+        "decision": "採用",
+        "details": "多株綠草束與苜蓿型葉團，四階段體量增加，無土壤底板。 原生32×32逐格繪製、不縮放、不添加地面或文字；各格非空且四邊透明≥2px；四個階段各異、完整根部保留。已在原環境檢視全格預覽；仍待工程Chrome驗收。"
+      }
+    },
+    {
+      "id": "chicken",
+      "path": "assets/animals/chicken.png",
+      "width": 128,
+      "height": 128,
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "anchor": [
+        16,
+        30
+      ],
+      "colorMode": "P4-lossless",
+      "bytes": 744,
+      "sha256": "b3d058ce126cf8d88149b3408e5a1db4e96dabdbc432da498f9876a33db10b26",
+      "expectedBlob": "a714123a34a5733d51012ed96d5419fe505ee049",
+      "transferParts": [],
+      "totalChars": 0,
+      "blob": "a714123a34a5733d51012ed96d5419fe505ee049",
+      "sourceCommit": "b43e09b9a6820de7694c7017c4e1de674191f11a",
+      "deliveryStatus": "direct-git-blob-uploaded-readback-verified",
+      "sourceReferences": [
+        {
+          "path": "/mnt/data/agriculture-v010/originals/chicken.png",
+          "commit": null,
+          "sha256": "4b9f761fc16d6745c0d8fe73c0d0344a1da0a79f00dabe74f1bfded0ea60056d",
+          "width": 128,
+          "height": 128,
+          "role": "原生逐像素RGBA原稿，留存於ChatGPT Python環境"
+        },
+        {
+          "path": "/mnt/data/make_agriculture_v010.py",
+          "sha256": "1918212597be772d32f88a5b813ce2bc8172a383f11eda7e0bf8b219738c5b88",
+          "commit": null,
+          "role": "ChatGPT 原生像素原稿生成程式，非工程代畫"
+        }
+      ],
+      "artReview": {
+        "decision": "採用",
+        "details": "紅冠、短尾和米白身體；前左、右、背四向可辨，步伐與翅部連續改變。 原生32×32逐格繪製、不縮放、不添加地面或文字；各格非空且四邊透明≥2px；四方向各四幀互異、足部像素底端穩定差0px。已在原環境檢視全格預覽；仍待工程Chrome驗收。"
+      }
+    },
+    {
+      "id": "duck",
+      "path": "assets/animals/duck.png",
+      "width": 128,
+      "height": 128,
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "anchor": [
+        16,
+        30
+      ],
+      "colorMode": "P4-lossless",
+      "bytes": 703,
+      "sha256": "82a88af9b7b608582df09c4806fe28fe96af65b3fd41e746e50070e8efe5b5c4",
+      "expectedBlob": "036de2ec33b61a5c69395c828b07b29c5384996f",
+      "transferParts": [],
+      "totalChars": 0,
+      "blob": "036de2ec33b61a5c69395c828b07b29c5384996f",
+      "sourceCommit": "b43e09b9a6820de7694c7017c4e1de674191f11a",
+      "deliveryStatus": "direct-git-blob-uploaded-readback-verified",
+      "sourceReferences": [
+        {
+          "path": "/mnt/data/agriculture-v010/originals/duck.png",
+          "commit": null,
+          "sha256": "a59d15d360e0c40c5c00314fe8188cd84725fa966aa92218e58a2d3d9fd65072",
+          "width": 128,
+          "height": 128,
+          "role": "原生逐像素RGBA原稿，留存於ChatGPT Python環境"
+        },
+        {
+          "path": "/mnt/data/make_agriculture_v010.py",
+          "sha256": "1918212597be772d32f88a5b813ce2bc8172a383f11eda7e0bf8b219738c5b88",
+          "commit": null,
+          "role": "ChatGPT 原生像素原稿生成程式，非工程代畫"
+        }
+      ],
+      "artReview": {
+        "decision": "採用",
+        "details": "白灰身體、扁橘喙、橘色蹼腳，身體朝向與四幀踏步可辨。 原生32×32逐格繪製、不縮放、不添加地面或文字；各格非空且四邊透明≥2px；四方向各四幀互異、足部像素底端穩定差0px。已在原環境檢視全格預覽；仍待工程Chrome驗收。"
+      }
+    },
+    {
+      "id": "sheep",
+      "path": "assets/animals/sheep.png",
+      "width": 128,
+      "height": 128,
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "anchor": [
+        16,
+        30
+      ],
+      "colorMode": "P4-lossless",
+      "bytes": 781,
+      "sha256": "c2381e2d98c5cc0063bd9446023d6be9fb0ea8b67c712c2b3d60035a92988287",
+      "expectedBlob": "d4ba2e4c6b9e467cb9cf7327ba0a58d6545e0441",
+      "transferParts": [],
+      "totalChars": 0,
+      "blob": "d4ba2e4c6b9e467cb9cf7327ba0a58d6545e0441",
+      "sourceCommit": "b43e09b9a6820de7694c7017c4e1de674191f11a",
+      "deliveryStatus": "direct-git-blob-uploaded-readback-verified",
+      "sourceReferences": [
+        {
+          "path": "/mnt/data/agriculture-v010/originals/sheep.png",
+          "commit": null,
+          "sha256": "e31d30f7aa97cbdca85235e705bb9010fb18479878383ced4fb99999d5f09edb",
+          "width": 128,
+          "height": 128,
+          "role": "原生逐像素RGBA原稿，留存於ChatGPT Python環境"
+        },
+        {
+          "path": "/mnt/data/make_agriculture_v010.py",
+          "sha256": "1918212597be772d32f88a5b813ce2bc8172a383f11eda7e0bf8b219738c5b88",
+          "commit": null,
+          "role": "ChatGPT 原生像素原稿生成程式，非工程代畫"
+        }
+      ],
+      "artReview": {
+        "decision": "採用",
+        "details": "乳白分塊羊毛、深灰臉和短肢；方向及步態姿勢明確。 原生32×32逐格繪製、不縮放、不添加地面或文字；各格非空且四邊透明≥2px；四方向各四幀互異、足部像素底端穩定差0px。已在原環境檢視全格預覽；仍待工程Chrome驗收。"
+      }
+    },
+    {
+      "id": "cow",
+      "path": "assets/animals/cow.png",
+      "width": 128,
+      "height": 128,
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "anchor": [
+        16,
+        30
+      ],
+      "colorMode": "P4-lossless",
+      "bytes": 832,
+      "sha256": "6cbd22f1a7e636cebac2ae7900ddaef39a462bc6df74279c1634c44ba03eb3ce",
+      "expectedBlob": "abf00622f19495e523f47ad8c46bb0941664496c",
+      "transferParts": [],
+      "totalChars": 0,
+      "blob": "abf00622f19495e523f47ad8c46bb0941664496c",
+      "sourceCommit": "b43e09b9a6820de7694c7017c4e1de674191f11a",
+      "deliveryStatus": "direct-git-blob-uploaded-readback-verified",
+      "sourceReferences": [
+        {
+          "path": "/mnt/data/agriculture-v010/originals/cow.png",
+          "commit": null,
+          "sha256": "4303fd9f19db55a8e28441ea95c3792c4a66fbc998952e60d9024698862b274f",
+          "width": 128,
+          "height": 128,
+          "role": "原生逐像素RGBA原稿，留存於ChatGPT Python環境"
+        },
+        {
+          "path": "/mnt/data/make_agriculture_v010.py",
+          "sha256": "1918212597be772d32f88a5b813ce2bc8172a383f11eda7e0bf8b219738c5b88",
+          "commit": null,
+          "role": "ChatGPT 原生像素原稿生成程式，非工程代畫"
+        }
+      ],
+      "artReview": {
+        "decision": "採用",
+        "details": "黑白斑乳牛，額部雙角、粉鼻與乳房；側視四足踏步及背視斑紋。 原生32×32逐格繪製、不縮放、不添加地面或文字；各格非空且四邊透明≥2px；四方向各四幀互異、足部像素底端穩定差0px。已在原環境檢視全格預覽；仍待工程Chrome驗收。"
+      }
+    },
+    {
+      "id": "pig",
+      "path": "assets/animals/pig.png",
+      "width": 128,
+      "height": 128,
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "anchor": [
+        16,
+        30
+      ],
+      "colorMode": "P4-lossless",
+      "bytes": 683,
+      "sha256": "87deeb4d04466e6a6813a86e3822193d1f765840b56bf7b45fc56e74724dd713",
+      "expectedBlob": "7f963e19a796e7dc9a212ef0fdf406d53c55e9a6",
+      "transferParts": [],
+      "totalChars": 0,
+      "blob": "7f963e19a796e7dc9a212ef0fdf406d53c55e9a6",
+      "sourceCommit": "044ea17e09f6c9c9265adf8074643953f5ca1942",
+      "deliveryStatus": "direct-git-blob-uploaded-readback-verified",
+      "sourceReferences": [
+        {
+          "path": "/mnt/data/agriculture-v010/originals/pig.png",
+          "commit": null,
+          "sha256": "c15cfec98d22bff87a701ced449f50a9e5563c3e162edd7ccaad0a25cce66ac9",
+          "width": 128,
+          "height": 128,
+          "role": "原生逐像素RGBA原稿，留存於ChatGPT Python環境"
+        },
+        {
+          "path": "/mnt/data/make_agriculture_v010.py",
+          "sha256": "1918212597be772d32f88a5b813ce2bc8172a383f11eda7e0bf8b219738c5b88",
+          "commit": null,
+          "role": "ChatGPT 原生像素原稿生成程式，非工程代畫"
+        }
+      ],
+      "artReview": {
+        "decision": "採用",
+        "details": "粉紅圓鼻、短腿、捲尾及側視雙耳，四個踏步相位保持一致體型。 原生32×32逐格繪製、不縮放、不添加地面或文字；各格非空且四邊透明≥2px；四方向各四幀互異、足部像素底端穩定差0px。已在原環境檢視全格預覽；仍待工程Chrome驗收。"
+      }
+    }
+  ],
+  "originalsPreservedLocally": true,
+  "chromeEngineeringACK": false,
+  "mainChanged": false
+}

@@ -48,7 +48,7 @@
     if(n.age<18)return ['child'];
     if(n.age>=65)return ['elder'];
     if(n.coat&&cold)return ['adult-coat'];
-    return [n.shop?'merchant':({'農夫':'farmer','伐木工':'woodcutter','礦工':'miner'})[n.job]||'adult-npc','adult-npc'];
+    return [n.shop?'merchant':({'農夫':'farmer','畜牧人':'farmer','伐木工':'woodcutter','礦工':'miner'})[n.job]||'adult-npc','adult-npc'];
   }
   function validState(d){
     const finite=n=>Number.isFinite(n)&&n>=0;
@@ -195,4 +195,175 @@ function renderVillageOverview(){
   }
   $('locateResident').disabled=mode!=='god'||!residents.length;
   if(selected){GenesisVillage.ensure(selected,seed);$('inspect').textContent+='\n個性：'+GenesisVillage.personalities[selected.personality]+'｜'+(routineNames[selected.routine]||'觀察中')+'\n社交需求 '+Math.round(selected.socialNeed)+'｜家庭連結 '+Math.round(selected.familyBond)+'｜職業熟練 '+Math.round(selected.skill)}
+}
+
+// Indexed world adapters for the agriculture data module. City feed stays on
+// the city object, so withCity never writes another city's inventory to capital.
+let agricultureCache={world:null,tick:-1,revision:-1,cities:new Map()};
+let agricultureMessage='';
+function agricultureOverview(id=activeCity){
+ if(agricultureCache.world!==world||agricultureCache.tick!==time||agricultureCache.revision!==worldRevision){
+  const byCity=new Map(Object.keys(cities).map(key=>[key,{counts:{},farms:0,pens:[]}]));
+  for(const i of ensureWorldIndex().cells('farm')){
+   const t=world[i],data=byCity.get(t.city||cityAt(i%W,Math.floor(i/W)));if(!data)continue;
+   const key=Object.hasOwn(GenesisAgriculture.crops,t.cropId)?t.cropId:'wheat';data.counts[key]=(data.counts[key]||0)+1;data.farms++;
+  }
+  for(const i of ensureWorldIndex().cells('pasture')){
+   const t=world[i],data=byCity.get(t.city||cityAt(i%W,Math.floor(i/W)));
+   if(data&&t.ranch)data.pens.push({x:i%W,y:Math.floor(i/W),tile:t});
+  }
+  agricultureCache={world,tick:time,revision:worldRevision,cities:byCity};
+ }
+ return agricultureCache.cities.get(id)||{counts:{},farms:0,pens:[]};
+}
+function initializeAgriculture(newWorld=false){
+ for(const c of Object.values(cities))GenesisAgriculture.ensureCity(c);
+ player.feed??=0;player.cropChoice??='wheat';player.livestockChoice??='chicken';
+ let i=0;const ids=Object.keys(GenesisAgriculture.crops);
+ for(const index of ensureWorldIndex().cells('farm')){
+  const tile=world[index];tile.city??=cityAt(index%W,Math.floor(index/W));if(!tile.cropId)tile.cropId=newWorld?ids[i++%ids.length]:'wheat';
+ }
+ for(const sh of Object.values(shops))if(sh.type==='market')sh.stock.feed??=0;
+ agricultureCache.world=null;agricultureMessage='';
+}
+function harvestField(tile,base,actor=null){
+ const result=GenesisAgriculture.harvest(tile,base);if(!result)return null;
+ if(actor){actor.food+=result.food;actor.feed=(actor.feed||0)+result.feed}
+ else{
+  food+=result.food;GenesisAgriculture.ensureCity(cities[activeCity]).feed+=result.feed;
+ }
+ const id=tile.city||activeCity,a=GenesisAgriculture.ensureCity(cities[id]||cities[activeCity]);
+ a.harvests[result.id]=(a.harvests[result.id]||0)+result.food+result.feed;
+ if(!tile.cropLocked){
+  const overview=agricultureOverview(id),counts=overview.counts;
+  counts[result.id]=Math.max(0,(counts[result.id]||1)-1);
+  const reserve=overview.pens.reduce((sum,p)=>sum+GenesisAgriculture.dailyFeed(p.tile.ranch)*3,0);
+  const feed=overview.pens.reduce((sum,p)=>sum+p.tile.ranch.feed,0)+a.feed;
+  tile.cropId=GenesisAgriculture.choose(counts,seed+time+(tile.shade||0)*1000,feed<reserve,Math.floor(minutes()/43200)%4);
+  counts[tile.cropId]=(counts[tile.cropId]||0)+1;
+ }
+ return result;
+}
+function feedReserve(id=activeCity){return agricultureOverview(id).pens.reduce((sum,p)=>sum+GenesisAgriculture.dailyFeed(p.tile.ranch)*2,0)}
+function cropForNewField(x,y){
+ const data=agricultureOverview(),a=GenesisAgriculture.ensureCity(cities[activeCity]);
+ return GenesisAgriculture.choose(data.counts,seed+x*31+y*17,a.feed<feedReserve(),Math.floor(minutes()/43200)%4);
+}
+function fillPasture(pen,actor=null){
+ const need=Math.max(0,Math.ceil(GenesisAgriculture.dailyFeed(pen)*2-pen.feed));if(!need)return 0;
+ let total=0;
+ if(actor){
+  const ration=Math.min(actor.feed||0,need);actor.feed=(actor.feed||0)-ration;total=ration;
+  const grain=Math.min(Math.max(0,Math.floor(actor.food)),Math.ceil(need-total));actor.food-=grain;total+=grain;
+ }else{
+  const a=GenesisAgriculture.ensureCity(cities[activeCity]),ration=Math.min(a.feed,need);a.feed-=ration;total=ration;
+  const grain=Math.min(Math.max(0,Math.floor(food-npcs.length*4)),Math.ceil(need-total));food-=grain;total+=grain;
+ }
+ pen.feed+=total;return total;
+}
+function collectPasture(pen,actor=null){
+ const result=GenesisAgriculture.collect(pen);
+ if(actor){actor.food+=result.food;actor.fiber+=result.fiber}else{food+=result.food;fiber+=result.fiber}
+ return result;
+}
+function pastureReservation(x,y){return !!at(x,y)?.pastureAccess||inside(x,y-1)&&at(x,y-1).type==='pasture'}
+// Check access with the future 2x2 footprint already excluded. A tile reachable
+// through the proposed pen itself is not a usable entrance after construction.
+function pastureAccess(x,y){
+ const city=cities[activeCity],goal={x,y:y+1},blocked=new Set(buildingCells(x,y,2).map(p=>p.y*W+p.x));
+ if(!walk(goal.x,goal.y)||!walk(city.x,city.y))return null;
+ const start=city.y*W+city.x,end=goal.y*W+goal.x,parents=new Int32Array(W*H);parents.fill(-1);
+ if(blocked.has(start))return null;const queue=[start];parents[start]=start;
+ for(let i=0;i<queue.length;i++){
+  const key=queue[i];if(key===end)break;
+  for(const [dx,dy] of moves){const a=key%W+dx,b=Math.floor(key/W)+dy,next=b*W+a;if(walk(a,b)&&!blocked.has(next)&&parents[next]===-1){parents[next]=key;queue.push(next)}}
+ }
+ if(parents[end]===-1)return null;
+ const route=[];for(let key=end;key!==start;key=parents[key])route.push({x:key%W,y:Math.floor(key/W)});
+ return route;
+}
+function pastureRoadCost(route){return route.filter(p=>['grass','sand'].includes(at(p.x,p.y).type)).length}
+function connectPastureAccess(route){
+ const cost=pastureRoadCost(route);wood-=cost;
+ for(const p of route){const tile=at(p.x,p.y);tile.pastureAccess=true;if(['grass','sand'].includes(tile.type)){tile.type='road';tile.city=activeCity}}
+ return cost;
+}
+function buildPasture(species,point=null){
+ const d=GenesisAgriculture.livestock[species];if(!Object.hasOwn(GenesisAgriculture.livestock,species))return false;
+ const a=GenesisAgriculture.ensureCity(cities[activeCity]),ration=Math.ceil(d.feed*4),price=d.price*2;
+ const population=npcs.filter(n=>(n.city||'capital')===activeCity).length;
+ if(wood<24||treasury<price||Math.floor(a.feed)+Math.max(0,Math.floor(food-population*4))<ration){agricultureMessage='建造'+d.building+'需木材24、公庫'+price+'G與飼料'+ration+'（保留居民糧食）。';return false}
+ const occupied=occupiedCells(),site=point||findConstructionSite('pasture',occupied);
+ const access=site?pastureAccess(site.x,site.y):null;
+ if(!site||!access||!canPlaceBuilding(site.x,site.y,2,'pasture',activeCity,occupied)){agricultureMessage='牧場需同城2×2農業空地與連通城市的南側入口，不能佔用住宅預留或綠地。';return false}
+ const roadCost=pastureRoadCost(access);if(wood<24+roadCost){agricultureMessage='牧場及支路共需'+(24+roadCost)+'木材，資源未扣除。';return false}
+ wood-=24;treasury-=price;placeBuilding(site.x,site.y,activeCity,'pasture',2);
+ connectPastureAccess(access);
+ const pen=GenesisAgriculture.createPen(species,activeCity+'-pen-'+a.nextPenId++);at(site.x,site.y).ranch=pen;
+ const supplied=Math.min(Math.floor(a.feed),ration);a.feed-=supplied;food-=ration-supplied;pen.feed=ration;
+ a.lastPastureDay=Math.floor(minutes()/1440);cities[activeCity].constructionStatus='近期工程：'+d.building;
+ invalidate();agricultureMessage=d.building+'已建成，購入一對成年種畜。';note(agricultureMessage);return true;
+}
+function tickCityPastures(){
+ const a=GenesisAgriculture.ensureCity(cities[activeCity]),pens=agricultureOverview().pens;
+ for(const p of pens){const result=GenesisAgriculture.tickPen(p.tile.ranch,cities[activeCity].waterSupply??100);for(const [key,qty] of Object.entries(result.produced))a.production[key]+=qty}
+ if(!pens.length)return;
+ const adults=npcs.filter(n=>n.age>=18&&n.age<65&&!n.shop&&n.health>=65);
+ const needed=Math.min(Math.ceil(pens.length/3),Math.max(1,Math.floor(adults.length/5)));
+ let have=adults.filter(n=>n.job==='畜牧人').length;
+ if(have<needed&&food>npcs.length*2){
+  const farmers=adults.filter(n=>n.job==='農夫').length;
+  const worker=adults.find(n=>n.job==='採集者')||adults.find(n=>n.job!=='畜牧人'&&(n.job!=='農夫'||farmers>2));
+  if(worker){worker.job=worker.baseJob='畜牧人';travelIntents.delete(worker)}
+ }
+}
+function workPasture(n){
+ const pens=agricultureOverview().pens;if(!pens.length)return false;
+ let target=null,best=Infinity;const reachable=reachableTiles();
+ for(const p of pens){
+  if(!p.tile.ranch.animals.length&&!Object.values(p.tile.ranch.products).some(Boolean)||!around(p).some(q=>reachable[q.y*W+q.x]))continue;
+  const score=(p.tile.ranch.lastCare??-144)+.02*(Math.abs(p.x-n.x)+Math.abs(p.y-n.y));if(score<best){best=score;target=p}
+ }
+ if(!target)return false;
+ const pen=target.tile.ranch,d=GenesisAgriculture.livestock[pen.species];
+ if(adjacent(n,target)){
+  travelIntents.delete(n);fillPasture(pen);
+  if(pen.species==='pig'&&food<npcs.length*12&&GenesisAgriculture.cull(pen))GenesisAgriculture.ensureCity(cities[activeCity]).production.meat+=d.meat;
+  const result=collectPasture(pen);if(result.food||result.fiber)wage(n,2);
+  pen.lastCare=time;n.action='照料'+d.name+'與收取畜產品';
+ }else{n.action='前往'+d.building;if(routinePlanning)path(n,around(target))}
+ return true;
+}
+function developAgriculture(){
+ if(time%144!==0||npcs.length<16||wood<72||food<npcs.length*8||treasury<160)return;
+ const data=agricultureOverview(),a=GenesisAgriculture.ensureCity(cities[activeCity]);
+ if(a.lastPastureDay===Math.floor(minutes()/1440)||data.pens.length>=Math.ceil(npcs.length/12))return;
+ const ids=Object.keys(GenesisAgriculture.livestock),counts=Object.fromEntries(ids.map(id=>[id,0]));
+ for(const p of data.pens)counts[p.tile.ranch.species]++;
+ const species=ids.reduce((best,id)=>counts[id]<counts[best]?id:best,ids[0]);buildPasture(species);
+}
+function nearbyPasture(entity=player){
+ const id=cityAt(entity.x,entity.y);
+ return agricultureOverview(id).pens.find(p=>adjacent(entity,p))||null;
+}
+function playerPastureAction(kind){
+ if(mode!=='player'||room||jumping||transitioning)return false;
+ const p=nearbyPasture();if(!p||player.energy<2){agricultureMessage='請帶著飼料或糧食走近牧場入口，並保留2體力。';return false}
+ const pen=p.tile.ranch,d=GenesisAgriculture.livestock[pen.species];let done=false;
+ if(kind==='feed'){
+  const amount=fillPasture(pen,player);done=amount>0;agricultureMessage=done?'餵入'+amount+'份飼料。':'飼料槽已滿，或背包沒有飼料／糧食。';
+ }else if(kind==='cull'){
+  if(GenesisAgriculture.cull(pen)){GenesisAgriculture.ensureCity(playerCity()).production.meat+=d.meat;collectPasture(pen,player);done=true;agricultureMessage='出欄一隻成年'+d.name+'並收取肉品，保留繁殖種畜。'}else agricultureMessage='需有多餘成年牲畜；最後一對繁殖種畜會保留。';
+ }else{
+  const result=collectPasture(pen,player);done=!!(result.food||result.fiber);agricultureMessage=done?'收取畜產品：糧食'+result.food+'、纖維'+result.fiber+'。':'目前沒有可收取的畜產品。';
+ }
+ if(done){player.energy-=2;art.trigger(player,kind==='feed'?'eat':'farm',{x:p.x,y:p.y});note(agricultureMessage)}
+ return done;
+}
+function removeEmptyPasture(point){
+ const t=at(point.x,point.y);if(t.type!=='pasture')return false;
+ if(t.ranch.animals.length){agricultureMessage='牧場仍有活畜，不能直接覆蓋；可搬遷牧場保留牲畜。';return false}
+ const a=GenesisAgriculture.ensureCity(cities[activeCity]);a.feed+=t.ranch.feed;collectPasture(t.ranch);
+ for(const p of buildingCells(point.x,point.y,2)){const tile=at(p.x,p.y);tile.type='grass';for(const key of ['ranch','footprint','anchorX','anchorY'])delete tile[key]}
+ invalidate();return true;
 }

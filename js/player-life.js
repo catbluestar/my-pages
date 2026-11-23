@@ -11,7 +11,7 @@ let commissionMenuSignature='';
 function renderPlayerLife(){if(!player||!cities.capital)return;syncCity();const c=playerCity(),order=player.contract,pop=npcs.filter(n=>(n.city||'capital')===c.id).length,offers=GenesisContracts.offers(c,pop,time),signature=c.id+'|'+offers.map(o=>o.key+o.quantity+o.reward+(c.treasury>=o.reward)).join('|');if(signature!==commissionMenuSignature){const previous=$('commissionGood').value;commissionMenuSignature=signature;$('commissionGood').replaceChildren();for(const o of offers){const op=document.createElement('option');op.value=o.key;op.textContent=GenesisContracts.names[o.key]+' '+o.quantity+' → '+o.reward+' G'+(c.treasury<o.reward?'（公庫不足）':'');op.disabled=c.treasury<o.reward;$('commissionGood').append(op)}if(offers.some(o=>o.key===previous))$('commissionGood').value=previous}
  $('lifeReport').textContent=c.name+'｜聲望 '+(player.reputation?.[c.id]||0)+'\n背包：糧食 '+player.food+'、木材 '+player.wood+'、礦石 '+(player.ore||0)+'、纖維 '+player.fiber+'\n金幣 '+player.gold+' G｜體力 '+Math.round(player.energy)+'｜健康 '+Math.round(player.health??100)+'\n'+(order?'委託：'+cities[order.city].name+' 需要 '+GenesisContracts.names[order.key]+' '+order.quantity+'｜酬金 '+order.reward+' G\n剩餘 '+Math.max(0,order.expires-minutes())+' 遊戲分鐘':'目前沒有承接委託。'+(!offers.length?'本城物資充足，暫無採購需求。':''));
  const enabled=mode==='player'&&!jumping&&!transitioning,board=atCommissionBoard();$('acceptCommission').disabled=!enabled||!board||!!order||!offers.some(o=>o.key===$('commissionGood').value&&c.treasury>=o.reward)||c.lastContractDay===Math.floor(minutes()/1440);$('deliverCommission').disabled=!enabled||!board||!order||order.city!==c.id;$('cancelCommission').disabled=!order||jumping;$('talkResident').disabled=!enabled;const recipient=interactionResident(),giftDone=recipient?.lastGiftDay===Math.floor(minutes()/1440);$('giftResident').disabled=!enabled||!recipient||player.food<1||giftDone;$('giftResident').textContent=giftDone?'今天已送過禮物':'贈送附近居民 1 份糧食';$('donateResource').disabled=!enabled||!board;renderNearbyContext();$('boardHint').textContent=mode!=='player'?'降臨世界後可接取委託與交談。':board?'可在此辦理委託。':'到城市中心、議事廳旁或市集櫃台辦理委託。';}
-function setupPlayerLife(){ $('giftResident').onclick=giftResident;$('donateResource').onclick=donateResource; $('acceptCommission').onclick=acceptCommission;$('deliverCommission').onclick=deliverCommission;$('cancelCommission').onclick=cancelCommission;$('talkResident').onclick=()=>talkToResident()}
+function setupPlayerLife(){setupAgricultureUI(); $('giftResident').onclick=giftResident;$('donateResource').onclick=donateResource; $('acceptCommission').onclick=acceptCommission;$('deliverCommission').onclick=deliverCommission;$('cancelCommission').onclick=cancelCommission;$('talkResident').onclick=()=>talkToResident()}
 
 function interactionResident(){
  if(room)return atCounter()&&ownerPresent(room.id)?npcIndex.get(shops[room.id].owner):null;
@@ -69,4 +69,52 @@ function refreshArtUI(){
  if(target)setArtIcon($('researchReport'),({agriculture:'irrigation',roads:'logistics'})[target]||target);
  setArtIcon($('weatherStatus'),'weather');
  for(const node of document.querySelectorAll('[data-art-icon]'))setArtIcon(node,node.dataset.artIcon,node.dataset.artGroup);
+}
+
+function agricultureSelect(id,entries,value,onchange){
+ const select=document.createElement('select');select.id=id;select.setAttribute('aria-label',id.startsWith('crop')?'種植作物':'飼養動物');
+ for(const [key,d] of Object.entries(entries)){const option=document.createElement('option');option.value=key;option.textContent=d.name;select.append(option)}
+ select.value=value;select.onchange=()=>onchange(select.value);return select;
+}
+function setupAgricultureUI(){
+ const section=document.createElement('section');section.className='agriculture-panel';section.id='agriculturePanel';
+ section.innerHTML='<h3>田園與牧場</h3><p id="agricultureReport" class="report"></p><details><summary>管理作物與牲畜</summary><div id="agricultureChoices" class="agriculture-choices"></div><p id="cropDescription" class="muted"></p><button id="placePasture">選擇位置建造牧場</button><p id="pastureCost" class="muted"></p><label>本城牧場<select id="pastureSelect" aria-label="本城牧場"></select></label><p id="pastureReport" class="report"></p><div class="agriculture-actions"><button id="locatePasture">查看牧場</button><button id="feedPasture">餵養</button><button id="collectPasture">收取畜產</button><button id="cullPasture">出欄一隻成畜</button></div><p class="muted">降臨後走到牧場入口旁操作，每次消耗2體力。牧草供應飼料；不足時可用糧食。出欄保留一對成年種畜。</p></details><p id="agricultureMessage" role="status"></p>';
+ const panel=$('panel-economy');if(panel.prepend)panel.prepend(section);else panel.append(section);
+ const feed=document.createElement('option');feed.value='feed';feed.textContent='飼料';$('tradeGood').append(feed);
+ const brand=document.querySelector?.('.brand p');if(brand)brand.textContent='文明起源 ／ 農牧生活 · v0.10';
+ $('placePasture').onclick=()=>{if(mode!=='god'||jumping)return;tool='pasture';controls();$('hint').textContent='請點同城2×2空地的左下角建造'+GenesisAgriculture.livestock[player.livestockChoice].building+'。'};
+ $('pastureSelect').onchange=()=>renderAgriculture();
+ $('locatePasture').onclick=()=>{const p=selectedPasture();if(p&&mode==='god'){cam.x=p.x+.5;cam.y=p.y+.5;cam.z=Math.max(1,cam.z)}};
+ for(const [id,kind] of [['feedPasture','feed'],['collectPasture','collect'],['cullPasture','cull']])$(id).onclick=()=>{playerPastureAction(kind);renderAgriculture()};
+}
+function addAgricultureControls(){
+ if(room||!player)return;
+ const crop=agricultureSelect('cropTool',GenesisAgriculture.crops,player.cropChoice,key=>{player.cropChoice=key;renderAgriculture()});
+ $('tools').append(crop);
+ if(mode==='god')$('tools').append(agricultureSelect('livestockTool',GenesisAgriculture.livestock,player.livestockChoice,key=>{player.livestockChoice=key;renderAgriculture()}));
+}
+function selectedPasture(){const id=mode==='god'?selectedCity:playerCity().id;return agricultureOverview(id).pens.find(p=>p.tile.ranch.id===$('pastureSelect').value)||null}
+let agricultureChoicesPlayer=null;
+function renderAgriculture(){
+ if(!player||!cities.capital)return;
+ const id=mode==='god'?selectedCity:playerCity().id,c=cities[id],a=GenesisAgriculture.ensureCity(c),data=agricultureOverview(id);
+ if(agricultureChoicesPlayer!==player){
+  agricultureChoicesPlayer=player;$('agricultureChoices').replaceChildren();
+  $('agricultureChoices').append(agricultureSelect('cropChoice',GenesisAgriculture.crops,player.cropChoice,key=>{player.cropChoice=key;controls();renderAgriculture()}),agricultureSelect('livestockChoice',GenesisAgriculture.livestock,player.livestockChoice,key=>{player.livestockChoice=key;controls();renderAgriculture()}));
+ }
+ for(const key of ['cropChoice','cropTool']){const select=$(key);if(select)select.value=player.cropChoice;}
+ for(const key of ['livestockChoice','livestockTool']){const select=$(key);if(select)select.value=player.livestockChoice;}
+ const d=GenesisAgriculture.crop(player.cropChoice),species=GenesisAgriculture.livestock[player.livestockChoice],counts=Object.entries(data.counts).map(([k,n])=>GenesisAgriculture.crop(k).name+' '+n).join('、');
+ $('agricultureReport').textContent=c.name+'｜農田 '+data.farms+' 塊｜牧場 '+data.pens.length+' 座\n'+(counts||'尚無農田')+'\n城市飼料 '+a.feed.toFixed(1)+'｜牲畜 '+data.pens.reduce((n,p)=>n+p.tile.ranch.animals.length,0)+' 隻\n累計：蛋 '+a.production.eggs+'、奶 '+a.production.milk+'、羊毛 '+a.production.wool+'、肉 '+a.production.meat+(mode==='player'?'\n背包飼料 '+(player.feed||0).toFixed(1):'');
+ $('cropDescription').textContent=d.name+'：'+(d.feed?'收成為飼料，供牲畜使用。':'收成納入糧食，產量倍率 '+d.yield+'。')+'生長速度 '+d.rate+' 倍，隨季節'+(d.water?'與灌溉':'')+'變化。選定作物用於新農田，既有農田保留原種植。';
+ $('pastureCost').textContent=species.building+'：2×2空地，木材24＋支路每格1、公庫'+species.price*2+'G、初始飼料'+Math.ceil(species.feed*4)+'；購入一對成年種畜，最多'+species.capacity+'隻。';
+ $('placePasture').disabled=mode!=='god'||jumping||transitioning;
+ const previous=$('pastureSelect').value,signature=id+'|'+data.pens.map(p=>p.tile.ranch.id+':'+p.tile.ranch.animals.length).join('|');
+ if($('pastureSelect').dataset.signature!==signature){$('pastureSelect').dataset.signature=signature;$('pastureSelect').replaceChildren();for(const p of data.pens){const option=document.createElement('option'),pen=p.tile.ranch;option.value=pen.id;option.textContent=GenesisAgriculture.livestock[pen.species].building+' ('+p.x+','+p.y+') · '+pen.animals.length+'隻';$('pastureSelect').append(option)}$('pastureSelect').value=data.pens.some(p=>p.tile.ranch.id===previous)?previous:data.pens[0]?.tile.ranch.id||''}
+ const point=selectedPasture(),pen=point?.tile.ranch;
+ $('pastureReport').textContent=pen?GenesisAgriculture.livestock[pen.species].name+' '+pen.animals.length+'隻｜成年 '+pen.animals.filter(an=>an.age>=GenesisAgriculture.livestock[pen.species].mature).length+'隻\n飼槽 '+pen.feed.toFixed(1)+'｜每日需 '+GenesisAgriculture.dailyFeed(pen).toFixed(1)+'\n待收：'+Object.entries(pen.products).map(([k,n])=>GenesisAgriculture.productNames[k]+' '+n).join('、')+'\n'+(pen.animals.length?'平均健康 '+Math.round(pen.animals.reduce((n,an)=>n+an.health,0)/pen.animals.length)+'%｜平均飢餓 '+Math.round(pen.animals.reduce((n,an)=>n+an.hunger,0)/pen.animals.length)+'%':'牧場目前沒有牲畜。'):'本城尚無牧場。居民會在糧食、建材及人力足夠時自動發展畜牧。';
+ const nearby=nearbyPasture(),enabled=mode==='player'&&!room&&!jumping&&!transitioning&&player.energy>=2&&!!nearby;
+ $('locatePasture').disabled=mode!=='god'||!point;
+ for(const key of ['feedPasture','collectPasture','cullPasture'])$(key).disabled=!enabled;
+ $('agricultureMessage').textContent=agricultureMessage;
 }

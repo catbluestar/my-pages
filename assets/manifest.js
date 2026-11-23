@@ -93,6 +93,16 @@ for(const id of ['sand','grass-drought','grass-snow'])artManifest.terrain[id+'-o
 artManifest.terrain['road-connections']=artFile('D','assets/terrain/road-connections.png',32,32,16,1,{needsAlpha:false});
 artManifest.terrain.shore=artFile('D','assets/terrain/shore.png',32,32,16);
 
+// v0.10: original ChatGPT PNGs; 120 full 32px cells independently verified.
+const cropIds=['wheat','rice','corn','potato','carrot','tomato','cabbage','pumpkin','soybean','fodder'];
+const animalIds=['chicken','duck','sheep','cow','pig'];
+for(const id of cropIds)receivedArtFiles.add('assets/crops/'+id+'.png');
+for(const id of animalIds)receivedArtFiles.add('assets/animals/'+id+'.png');
+artManifest.crops=Object.fromEntries(cropIds.map(id=>[id,artFile('E','assets/crops/'+id+'.png',32,32,4,1,{safeInset:2})]));
+artManifest.animals=Object.fromEntries(animalIds.map(id=>[id,artFile('E','assets/animals/'+id+'.png',32,32,4,4,{
+ safeInset:2,anchorX:16,anchorY:30,fps:6,directions:{down:0,left:1,right:2,up:3},idleFrame:0,walkFrames:[0,1,2,3]
+})]));
+
 const artSpecs=[];window.GENESIS_ART_FILES=artSpecs;
 for(const [group,entries] of Object.entries(artManifest))for(const [id,d] of Object.entries(entries))if(d.batch){
   let file=artSpecs.find(f=>f.path===d.src);

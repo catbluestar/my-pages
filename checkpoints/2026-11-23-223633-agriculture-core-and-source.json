@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-11-23-223633-agriculture-core-and-source",
+  "recordedAt": "2026-11-23T22:36:33.973410+08:00",
+  "status": "in-progress",
+  "baseMain": "1c9b8f513d75c340fbf8b4212a573e805c5a6605",
+  "artSourceCommit": "d38458d9d0549e737f6829ac6603cdbf63cc33e2",
+  "verified": [
+    "10 crops / 5 livestock pure rules and city-world unit tests passed",
+    "village-integration passed with v0.10 adapters; legacy household/rest behavior retained",
+    "15 original PNGs received from immutable artist commits: byte count / SHA256 / Git blob / PNG CRC verified",
+    "120 source cells: nonblank, phase diversity, all-four-side 2px transparency, animal feet drift <=2px; engineering visually inspected both complete contact sheets"
+  ],
+  "pending": [
+    "Farm integration and Chrome playable flow",
+    "Feed city trade conservation, save migration and 120-day/multiseed regression",
+    "Actual game-scale visual review and acceptance of 15 PNGs",
+    "Documentation / GitHub engineering and main publication / public site check"
+  ],
+  "nextStep": "Implement farm integration and Chrome tests; inspect any failures, then freeze runtime and run fresh long simulations.",
+  "doNotRedo": [
+    "Previously accepted 109 PNGs; no source bytes changed",
+    "Weather effects source coverage remains unchanged"
+  ],
+  "sourceSha256": {
+    "js/city.js": "ca618d58f434e00f5ad184b631b4393748918d27ee7fa41cc819714d7a0989c9",
+    "js/village.js": "52e88825c766ac817efbcfa8c7d1f593099b69664fba9e24f3492de2f8e7f455",
+    "js/game.js": "0ed75bff3af1226fae639fe2eb4af4a0e8e06a8cd6acc670119b46491c52a04d",
+    "js/economy.js": "27b71fad119d62f94a885c7b6be6f6c815105239fc8c2d0e368292c6198b10e3",
+    "js/player-life.js": "141f8276d4ed62ddd950d363b735418bebf31602d19edd5a44431b1c3b782d3c",
+    "js/render.js": "197c72f17df8197ec1b2ee60878582d6280a703662adc01f953bd7b98fa6ab62",
+    "js/regions.js": "2c1882ec7dbec2f9738a53806e7d9908b2479d9ee2036447886565b1ff3afeda",
+    "js/civilization.js": "b42863dabf5e4ba7387642e7324532da07bb756964d25f42c53aa95f7e7c25ab",
+    "assets/manifest.js": "7c041de5f7044621f37da950ca634ec0e15087d58aa8ba13b6ef7ffcfea4dc4f",
+    "tests/agriculture.test.js": "0c91513b36716926f04a2581f0f76dce489f6100b49a92c652c89e20990d6c01"
+  },
+  "evidence": [
+    "art-inbox/agriculture-v010/source-ledger.json (workspace, original master images retained at artist environment)",
+    "art-inbox/agriculture-v010/source-qa.json (workspace)",
+    "tests/agriculture.test.js",
+    "tests/village-integration.cjs"
+  ]
+}

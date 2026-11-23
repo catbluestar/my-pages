@@ -1,0 +1,165 @@
+{
+  "version": "0.10-agriculture",
+  "date": "2026-11-23",
+  "artLeadThread": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+  "sourceLedger": "art-review/deliveries/agriculture-v010.json",
+  "sourceLedgerCommit": "d38458d9d0549e737f6829ac6603cdbf63cc33e2",
+  "status": "source and first Chrome flow verified; final regression/publication pending",
+  "originalMasters": "15 native RGBA masters retained in original ChatGPT environment; not received by engineering",
+  "engineeringVisualReview": {
+    "sourceBoards": "all 120 cells personally inspected",
+    "gameScale": "five pens and ten mature crops personally inspected; correct foot anchors, intact body margins; complete regression pending"
+  },
+  "files": [
+    {
+      "id": "wheat",
+      "path": "assets/crops/wheat.png",
+      "width": 128,
+      "height": 32,
+      "bytes": 936,
+      "sha256": "d3e18cfb056f2a932506755fb1315031d4848fc93b121c73e9269e96b28adc84",
+      "blob": "6292536d92660c10645899351ea749617d04d427",
+      "sourceCommit": "03324dc87e7a7c1a1548647a16697ea9909ca969"
+    },
+    {
+      "id": "rice",
+      "path": "assets/crops/rice.png",
+      "width": 128,
+      "height": 32,
+      "bytes": 954,
+      "sha256": "2f15d05766de87001c29a4848d2f86e21b9591ce817fad69fdf3e9356d31082b",
+      "blob": "6c1c14661d999ce0fadcf813cf35927343a02a42",
+      "sourceCommit": "03324dc87e7a7c1a1548647a16697ea9909ca969"
+    },
+    {
+      "id": "corn",
+      "path": "assets/crops/corn.png",
+      "width": 128,
+      "height": 32,
+      "bytes": 612,
+      "sha256": "2b9c73dff68765d01d5a796ddc9fd13b9401b7cf55559cd08ff550d1f63655e6",
+      "blob": "d3efdc87c46ce9ad78d1505e0b8dbc7f9354c0ad",
+      "sourceCommit": "03324dc87e7a7c1a1548647a16697ea9909ca969"
+    },
+    {
+      "id": "potato",
+      "path": "assets/crops/potato.png",
+      "width": 128,
+      "height": 32,
+      "bytes": 733,
+      "sha256": "77d01c4ac54280b34a37eb482aa4976bc5d6c08c6aaff08f92e730bfb6864c7f",
+      "blob": "8b26619942013ac33e27405dd280ba7f55bc98fd",
+      "sourceCommit": "03324dc87e7a7c1a1548647a16697ea9909ca969"
+    },
+    {
+      "id": "carrot",
+      "path": "assets/crops/carrot.png",
+      "width": 128,
+      "height": 32,
+      "bytes": 342,
+      "sha256": "7c09390442998fa87911b37aab4e07a7701baaaae808880e5c040390d6075dd7",
+      "blob": "0f41a73e8f18afa6bb8ba17a6e13fca9272fb24b",
+      "sourceCommit": "d2afbf413adb9d30b8164549e63d4364d303fe06"
+    },
+    {
+      "id": "tomato",
+      "path": "assets/crops/tomato.png",
+      "width": 128,
+      "height": 32,
+      "bytes": 383,
+      "sha256": "d9a46858e4969ae6be5c93fd54fd616395343b6f7a928dddfe0eff1388c9b89f",
+      "blob": "743b44cf409cde004f3d8bee6a6839459330456e",
+      "sourceCommit": "d2afbf413adb9d30b8164549e63d4364d303fe06"
+    },
+    {
+      "id": "cabbage",
+      "path": "assets/crops/cabbage.png",
+      "width": 128,
+      "height": 32,
+      "bytes": 309,
+      "sha256": "4204ff0773289647f78e2399839fdf4a01d0171b33099c7d9e2259600d08121e",
+      "blob": "431e957d419bf6961f47b74442ad28ac469dff08",
+      "sourceCommit": "d2afbf413adb9d30b8164549e63d4364d303fe06"
+    },
+    {
+      "id": "pumpkin",
+      "path": "assets/crops/pumpkin.png",
+      "width": 128,
+      "height": 32,
+      "bytes": 365,
+      "sha256": "7e6b95c8f1f984b645259e305d40c9d61f88ba6618bad9df2e4c85be145f5c31",
+      "blob": "6a4683fdbb37f9d6d00a10a7c69599740bd151fb",
+      "sourceCommit": "d2afbf413adb9d30b8164549e63d4364d303fe06"
+    },
+    {
+      "id": "soybean",
+      "path": "assets/crops/soybean.png",
+      "width": 128,
+      "height": 32,
+      "bytes": 350,
+      "sha256": "e0d11703b22c3c2c8a9212d89913a981d6b547b3681140512cd4100350636fab",
+      "blob": "0f9ee6853521188aec7e7b15aca12dc3124373a2",
+      "sourceCommit": "f6626ee2f13a41f4b33040cca9a17ccb6f908198"
+    },
+    {
+      "id": "fodder",
+      "path": "assets/crops/fodder.png",
+      "width": 128,
+      "height": 32,
+      "bytes": 462,
+      "sha256": "7c3daa00717983ea7aecc2aea39589e030bd3540185c8697b60b8c464838e859",
+      "blob": "d6e5a630c71db41dd74c5e5157494a1a010dee79",
+      "sourceCommit": "f6626ee2f13a41f4b33040cca9a17ccb6f908198"
+    },
+    {
+      "id": "chicken",
+      "path": "assets/animals/chicken.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 744,
+      "sha256": "b3d058ce126cf8d88149b3408e5a1db4e96dabdbc432da498f9876a33db10b26",
+      "blob": "a714123a34a5733d51012ed96d5419fe505ee049",
+      "sourceCommit": "b43e09b9a6820de7694c7017c4e1de674191f11a"
+    },
+    {
+      "id": "duck",
+      "path": "assets/animals/duck.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 703,
+      "sha256": "82a88af9b7b608582df09c4806fe28fe96af65b3fd41e746e50070e8efe5b5c4",
+      "blob": "036de2ec33b61a5c69395c828b07b29c5384996f",
+      "sourceCommit": "b43e09b9a6820de7694c7017c4e1de674191f11a"
+    },
+    {
+      "id": "sheep",
+      "path": "assets/animals/sheep.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 781,
+      "sha256": "c2381e2d98c5cc0063bd9446023d6be9fb0ea8b67c712c2b3d60035a92988287",
+      "blob": "d4ba2e4c6b9e467cb9cf7327ba0a58d6545e0441",
+      "sourceCommit": "b43e09b9a6820de7694c7017c4e1de674191f11a"
+    },
+    {
+      "id": "cow",
+      "path": "assets/animals/cow.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 832,
+      "sha256": "6cbd22f1a7e636cebac2ae7900ddaef39a462bc6df74279c1634c44ba03eb3ce",
+      "blob": "abf00622f19495e523f47ad8c46bb0941664496c",
+      "sourceCommit": "b43e09b9a6820de7694c7017c4e1de674191f11a"
+    },
+    {
+      "id": "pig",
+      "path": "assets/animals/pig.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 683,
+      "sha256": "87deeb4d04466e6a6813a86e3822193d1f765840b56bf7b45fc56e74724dd713",
+      "blob": "7f963e19a796e7dc9a212ef0fdf406d53c55e9a6",
+      "sourceCommit": "044ea17e09f6c9c9265adf8074643953f5ca1942"
+    }
+  ]
+}

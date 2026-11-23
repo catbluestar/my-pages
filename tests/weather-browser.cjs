@@ -16,7 +16,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
   await page.goto(url,{waitUntil:'networkidle'});
   for(let retry=0;retry<20&&!await page.evaluate(()=>typeof GenesisArt.createWeather==='function');retry++){await page.waitForTimeout(2000);await page.reload({waitUntil:'networkidle'})}
   await page.waitForFunction(()=>typeof GenesisArt.createWeather==='function'&&assets.audit().loading===0);
-  const audit=await page.evaluate(()=>assets.audit());assert.deepEqual(audit,{ready:217,loading:0,waiting:0,error:0});
+  const audit=await page.evaluate(()=>assets.audit()),expected=await page.evaluate(()=>Object.values(GENESIS_ASSETS).reduce((n,group)=>n+Object.keys(group).length,0));assert.deepEqual(audit,{ready:expected,loading:0,waiting:0,error:0});
   const requestCount=pngRequests.length;
   const sourceCrops=await page.evaluate(()=>{
    const result=[];

@@ -105,3 +105,12 @@
 - js/art.js的createWeather管理獨立視覺亂數／368個有界粒子池與淡入淡出；js/render.js只合成既有ChatGPT雨雪PNG的完整單顆來源矩形，不重新編碼或代畫。不要用世界Math.random或把粒子寫入存檔。
 - 使用art.now；暫停／背景／跳越不追趕，室內hold，世界／讀檔時計重設須清舊粒子；暫停套用新天氣要可見。保持原天氣模擬及入口載入順序，NodeVM的window模組掛載與精簡Canvas context仍相容。
 - 修改時跑tests/weather-effects.test.js、weather-browser.cjs的真Chrome（GENESIS_TEST_URL可驗公開），含來源完整性、真選單、轉場／風／鏡頭／室內、snapshot不變、1000人與390px；另跑既有browser／visual-assets／art-browser。PNG未變的775來源格檢視沿用，新增來源矩形另驗四邊。
+
+## v0.10 農牧工程
+- GenesisAgriculture純資料／規則位於既有js/city.js尾端；js/village.js做城市、NPC、玩家與庫存適配；js/player-life.js動態接入UI，保持index.html及部署bytes不變。
+- 十作物cropId／cropLocked保存在農田；未標記舊檔遷移小麥且不重設growth，新世界／新城都要有具名作物。九種食用收成只入food，牧草只入cities[id].agriculture.feed或player.feed；harvests／production是累計統計，不是第二份可兌換庫存。
+- 牧場pasture以2×2footprint和三個building-part保存；ranch包含真實個體、飼槽、繁殖、緩衝產品。按10分鐘經濟tick一次更新，與畫面分離；只有適齡母雞鴨產蛋、母牛產奶，羊毛可由兩性產出。繁殖消耗飼料，出欄移除真實成畜並保留成熟異性一對，收取只清一次緩衝。
+- 選址必須排除未來footprint後檢查南側入口至城市中心，不能把穿過待建建築的可達性當入口。支路每格1木材，原有農田保留並標記pastureAccess，任何後續建築不得封閉入口／支路；失敗不得部分扣款。搬遷保留ranch，支路成本由正確城市支付。畜牧人不追逐已空或無法通行的牧場。
+- feed保持城市巢狀庫存，不加入activeCity全域資源賦值而誤寫其他城。飼料可有小數，補入糧食／出售數量須整數，不能讓居民food變成小數後減成負數。舊市集補feed=0，未知庫存不得買到NaN或免費物資。商隊feed須守恆、付款一次、抵達一次、受阻不丟失。
+- 動物原PNG以腳底anchor(16,30)整格顯示，animalPose只讀獨立art.now；渲染不得用世界亂數、修改JSON或增加產出。新15檔正式美術僅交指定ChatGPT，來源保留於art-review/deliveries/agriculture-v010.json；現行總清單124／素材定義232。
+- tests/agriculture.test.js、agriculture-integration.cjs、agriculture-browser.cjs驗十收成、五牧場、造價與支路、入口陷阱、居民照料、性別繁殖／飼料守恆、玩家操作、搬遷、feed商隊、舊檔、IndexedDB／備份、真Chrome動畫／暫停／390px。生產規則有改必須新跑三seed10／35／60與120天，驗每塊新農田有cropId、牧場入口不斷線；不能沿用舊版經濟長測宣稱本版通過。保留既有全部回歸與原109素材驗收結果。

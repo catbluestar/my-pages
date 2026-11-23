@@ -58,12 +58,12 @@ function draw(){
     }else if(t.type==='water'||t.type==='bridge'){
      drawGroundAsset(t,x,y);if(t.type==='water')drawWaterBank(tx,ty,x,y);
     }
-    if(['house','hall','tree','fence','wall'].includes(t.type)||isShop(t.type))objects.push({x,y,t,depth:y+S});
+    if(['house','hall','pasture','tree','fence','wall'].includes(t.type)||isShop(t.type))objects.push({x,y,t,depth:y+S});
     if(t.type==='bridge')drawStreetTile(tx,ty,t);
     if(t.streetLamp){objects.push({x,y,lamp:true,depth:y+S});lamps.push({x,y})}
     if(t.type==='farm'&&cam.z>=.5){
      const stage=t.growth>=100?3:Math.min(2,Math.floor(t.growth/34));
-     if(!assets.frame(ctx,'terrain','crops-original',stage,0,x,y,S,S))for(let j=4;j<22;j+=7){
+     if(!assets.frame(ctx,'crops',t.cropId||'wheat',stage,0,x,y,S,S)&&!assets.frame(ctx,'terrain','crops-original',stage,0,x,y,S,S))for(let j=4;j<22;j+=7){
       rect(x+j,y+3,2,18,'#5e4733');if(t.growth>0)rect(x+j-1,y+18-Math.floor(t.growth/7),4,Math.floor(t.growth/7)+2,t.growth>=100?'#edc969':'#91af59');
      }
     }
@@ -95,6 +95,7 @@ function draw(){
   else if(object.shipment)drawCaravan(object.shipment,x,y);
   else if(t.type==='tree')drawTree(x,y,t);
   else if(t.type==='hall')drawTownHall(x,y);
+  else if(t.type==='pasture')drawPasture(x,y,t.ranch);
   else if(t.type==='fence'||t.type==='wall')drawStreetTile(x/S,y/S,t);
   else{
    drawBuilding(x,y,t,(t.footprint||1)*S);
@@ -162,7 +163,7 @@ function drawWeather(view){
  }finally{ctx.restore()}
 }
 function residentArtAction(n){
- const kind=n.action==='耕作'||n.action==='採收糧食'?'farm':n.action==='採集木材'?'chop':n.action==='開採礦石'?'mine':null;
+ const kind=n.action==='耕作'||n.action==='採收糧食'||n.action==='採收牧草'?'farm':n.action==='採集木材'?'chop':n.action==='開採礦石'?'mine':null;
  if(kind){
   const type={farm:'farm',chop:'tree',mine:'rock'}[kind];
   for(const [dx,dy] of [[0,0],...moves])if(inside(n.x+dx,n.y+dy)&&at(n.x+dx,n.y+dy).type===type)return {kind,target:{x:n.x+dx,y:n.y+dy}};
@@ -172,6 +173,26 @@ function residentArtAction(n){
  if(n.action==='前往圖書館自學'&&Object.values(shops).some(s=>s.type==='library'&&adjacent(n,s)))return {kind:'read'};
  if(n.action?.startsWith('與 ')&&n.lastSocialDay===Math.floor(minutes()/1440))return {kind:'talk'};
  return null;
+}
+// Visual-only roaming uses the animation clock, never world RNG or herd state.
+function animalPose(animal,now=art.now){
+ const clock=(now/1000+animal.id*2.73)/7,index=Math.floor(clock),phase=clock-index;
+ const waypoint=i=>({x:1+Math.sin(i*2.41+animal.id*3.7)*.57,y:1.38+Math.cos(i*1.73+animal.id*2.1)*.35});
+ const a=waypoint(index),b=waypoint(index+1),moving=phase>.22,f=moving?(phase-.22)/.78:0;
+ const dx=b.x-a.x,dy=b.y-a.y,direction=Math.abs(dx)>Math.abs(dy)?dx>0?2:1:dy>0?0:3;
+ return {x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,direction,frame:moving?Math.floor(now*6/1000+animal.id)%4:0};
+}
+function drawPasture(x,y,pen){
+ if(!pen)return;
+ // Reuse complete ChatGPT fence tiles; pens introduce no painted formal art.
+ const fence=(col,row,mask)=>drawConnectedProp('fence',mask,x+col*S,y+(row-1)*S);
+ fence(0,0,6);fence(1,0,12);
+ const animals=pen.animals.map(animal=>({animal,pose:animalPose(animal)})).sort((a,b)=>a.pose.y-b.pose.y);
+ for(const {animal,pose} of animals){
+  const size=S*(animal.age<GenesisAgriculture.livestock[pen.species].mature?.72:1),footX=x+pose.x*S,footY=y-S+pose.y*S;
+  if(!assets.frame(ctx,'animals',pen.species,pose.frame,pose.direction,footX,footY,size,size))textAt(GenesisAgriculture.livestock[pen.species].name,x+pose.x*S,y-S+pose.y*S,9,'#fff');
+ }
+ fence(0,1,3);fence(1,1,9);
 }
 function drawActionArt(action,bodyDrawn,direction,x,y,size){
  const tools={farm:0,chop:4,mine:8},row=tools[action.kind];

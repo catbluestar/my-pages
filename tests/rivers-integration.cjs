@@ -3,7 +3,7 @@ for(const seed of [7]) {let random=seed;const math=Object.create(Math);math.rand
 const assert=require('node:assert/strict'),run=code=>vm.runInContext(code,sandbox);
 assert.equal(run('terrainVersion'),4);
 for(const version of [2,3,4]){
- run(`terrainVersion=${version};seed=27;W=64;H=32;world=Array.from({length:W*H},(_,i)=>generateTile(i%W,Math.floor(i/W)));chunkWorld.rebuild(world,W,H);at(20,10).type='farm';at(20,10).growth=71;invalidate()`);
+ run(`terrainVersion=${version};seed=27;W=64;H=32;world=Array.from({length:W*H},(_,i)=>generateTile(i%W,Math.floor(i/W)));chunkWorld.rebuild(world,W,H);at(20,10).type='farm';at(20,10).growth=71;invalidate();initializeAgriculture(false)`);
  const initial=JSON.parse(run('JSON.stringify(world)'));
  run("expandWorld('east');expandWorld('south')");const eastFirst=run('JSON.stringify(world)');
  run(`W=64;H=32;world=${JSON.stringify(initial)};chunkWorld.rebuild(world,W,H);invalidate();expandWorld('south');expandWorld('east')`);
