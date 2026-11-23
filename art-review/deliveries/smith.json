@@ -1,8 +1,8 @@
 {
   "shop": "smith",
   "branch": "art/genesis-v09-20261122",
-  "partial": true,
-  "materialVersion": "2026-11-23-smith-left-delivered",
+  "partial": false,
+  "materialVersion": "2026-11-23-smith-complete-eight",
   "items": [
     {
       "id": "smith.left",
@@ -37,10 +37,10 @@
       "path": "assets/interiors/smith/right.png",
       "width": 192,
       "height": 128,
-      "bytes": 37285,
-      "sha256": "e0e54dd0a29f0e04a8ea4bff86d82200c29cea621415bb5f1809fe1ecdf70bd8",
-      "blob": null,
-      "sourceCommit": null,
+      "bytes": 7568,
+      "sha256": "b49f28617e76730fcee5f9a6ea688f054b19bf755d64562ccb38ae8e0ed61331",
+      "blob": "a6481e76617f0d568af1aeb84cf66f8d6075c503",
+      "sourceCommit": "5c290e66abf871a53d93b9300fd7bef152f5c56d",
       "original": {
         "path": "本對話備份 smith/right-source.png",
         "width": 554,
@@ -49,13 +49,16 @@
         "sha256": "8a9b6a398600b497e4b008ae5ccc2f0b7c79a889ea541c6f848d999340b6fe7e"
       },
       "artReview": {
-        "decision": "採用（本地美術）",
-        "details": "石鍛爐煙罩煙囪、石砌左右側框、火焰爐口、底部柴薪洞與基座完整",
-        "fourEdgeAlphaZero": true
+        "decision": "採用",
+        "details": "原高解析原稿、原RGBA與原生尺寸P64圖比對，石鍛爐完整煙罩及煙囪、左右石框、拱形爐口及火焰、完整底座與柴薪儲藏洞；白色石面非透明，無鄰格碎片。無抖色減色產生色階差異，非逐像素無損。",
+        "fourEdgeAlphaZero": true,
+        "originalAlphaExact": false,
+        "quantization": "64 indexed colors, no dithering"
       },
       "originalReceivedByEngineering": false,
-      "format": "RGBA PNG",
-      "deliveryStatus": "locally-created-not-uploaded"
+      "format": "P (64 indexed colors, tRNS transparency)",
+      "deliveryStatus": "uploaded-and-GitHub-readback-verified",
+      "colors": 64
     },
     {
       "id": "smith.extra",
