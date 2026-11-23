@@ -5717,6 +5717,1022 @@
         "allowPending": true,
         "screenshot": "art-inbox/revalidation/screenshots-97/interior-school.png"
       }
+    },
+    {
+      "id": "clinic-left",
+      "file": "assets/interiors/clinic/left.png",
+      "blob": "1a28f22466466c8d681696bf49e9a06b4dfe55e1",
+      "sha256": "05000cf87a6d61c22fef70596a02fe99c6d94d84042f3f35be96dbcd62d464b4",
+      "status": "accepted",
+      "sourceCommit": "d9a43dc25d5615aaf6e212c1cdb81a3b7e4da5c2",
+      "original": {
+        "path": "/mnt/data/clinic/left-source.png",
+        "width": 388,
+        "height": 286,
+        "bytes": 210787,
+        "sha256": "35134ecc592d59472f35dad56cad8c2d22a0aacfbbd196c35d19674618bc541a",
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "fb2828ab-997a-4cbf-9587-06645eae6e8f"
+      },
+      "artReview": "左右兩張完整單人病床，床頭弧形板、床尾木欄、床腳、兩側支柱、白色枕被與淡綠被毯保留，床間抽屜、暖黃燈、花瓶、掛旗和白色窗簾均完整。；無抖色有限色盤引起顏色量化，不能稱為原RGBA逐像素相同。",
+      "artReviewDocument": {
+        "path": "art-review/deliveries/clinic.json",
+        "commit": "7dfdcb983a2a8bd01c00442373613346bf36413d"
+      },
+      "engineeringReview": [
+        "GitHub完整原PNG bytes／blob／SHA256／PNG CRC及4px透明通過，未重繪或重編碼。",
+        "雙病床完整床頭／床尾／床腳、兩側隱私簾、枕被與白床單、中央燈櫃及上方掛畫／診所徽章完整。",
+        "真Chrome整張五參數drawImage等比／可見構件／原碰撞通過。",
+        "正式整合Chrome 105實檔／167區域通過，213ready／4waiting／0loading／error；八室與圖示通過。"
+      ],
+      "gameEvidence": {
+        "status": "passed",
+        "session": 87543,
+        "screenshot": "interior-clinic-eight-candidates.png",
+        "previewOnly": true,
+        "formalManifestUnchanged": true,
+        "sourceReview": "recorded-separately-in-art-ledger",
+        "wholeImageCalls": {
+          "window": [
+            [
+              120,
+              15,
+              96,
+              72
+            ],
+            [
+              720,
+              15,
+              96,
+              72
+            ]
+          ],
+          "decor": [
+            [
+              32,
+              8,
+              72,
+              72
+            ]
+          ],
+          "door": [
+            [
+              432,
+              504,
+              96,
+              72
+            ]
+          ],
+          "left": [
+            [
+              72,
+              96,
+              144,
+              96
+            ]
+          ],
+          "right": [
+            [
+              744,
+              96,
+              144,
+              96
+            ]
+          ],
+          "extra": [
+            [
+              96,
+              288,
+              144,
+              96
+            ],
+            [
+              720,
+              288,
+              144,
+              96
+            ]
+          ],
+          "counter": [
+            [
+              336,
+              192,
+              288,
+              48
+            ]
+          ],
+          "rug": [
+            [
+              288,
+              244.8,
+              384,
+              230.39999999999998
+            ]
+          ]
+        },
+        "collisions": "passed"
+      },
+      "reviewedAt": "2026-11-23T14:07:36+08:00",
+      "integratedGameEvidence": {
+        "session": 6163,
+        "files": 105,
+        "regions": 167,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-105/interior-clinic.png"
+      }
+    },
+    {
+      "id": "clinic-right",
+      "file": "assets/interiors/clinic/right.png",
+      "blob": "bab1b27dac6d0042e9ecc386d75261840840f081",
+      "sha256": "ec343c3436c36f34d932622c8d5cea8f1f5f486ee92d990410617e0745be310e",
+      "status": "accepted",
+      "sourceCommit": "d9a43dc25d5615aaf6e212c1cdb81a3b7e4da5c2",
+      "original": {
+        "path": "/mnt/data/clinic/right-source.png",
+        "width": 330,
+        "height": 292,
+        "bytes": 187954,
+        "sha256": "01cf0db2016aee406ef2117f2af983bdd5afef3ee211195dec4edb4aa8f4608f",
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "fb2828ab-997a-4cbf-9587-06645eae6e8f"
+      },
+      "artReview": "完整木製藥櫃：左右側柱、頂部盆栽、醫療十字牌、瓶罐與玻璃藥瓶、下層整排抽屜和完整底腳可辨；白色藥瓶標籤未被透明化。；無抖色有限色盤引起顏色量化，不能稱為原RGBA逐像素相同。",
+      "artReviewDocument": {
+        "path": "art-review/deliveries/clinic.json",
+        "commit": "7dfdcb983a2a8bd01c00442373613346bf36413d"
+      },
+      "engineeringReview": [
+        "GitHub完整原PNG bytes／blob／SHA256／PNG CRC及4px透明通過，未重繪或重編碼。",
+        "藥櫃左右側板、頂板／全底座與底腳、完整瓶罐層板與抽屜、上方盆植與藥十字旗完整。",
+        "真Chrome整張五參數drawImage等比／可見構件／原碰撞通過。",
+        "正式整合Chrome 105實檔／167區域通過，213ready／4waiting／0loading／error；八室與圖示通過。"
+      ],
+      "gameEvidence": {
+        "status": "passed",
+        "session": 87543,
+        "screenshot": "interior-clinic-eight-candidates.png",
+        "previewOnly": true,
+        "formalManifestUnchanged": true,
+        "sourceReview": "recorded-separately-in-art-ledger",
+        "wholeImageCalls": {
+          "window": [
+            [
+              120,
+              15,
+              96,
+              72
+            ],
+            [
+              720,
+              15,
+              96,
+              72
+            ]
+          ],
+          "decor": [
+            [
+              32,
+              8,
+              72,
+              72
+            ]
+          ],
+          "door": [
+            [
+              432,
+              504,
+              96,
+              72
+            ]
+          ],
+          "left": [
+            [
+              72,
+              96,
+              144,
+              96
+            ]
+          ],
+          "right": [
+            [
+              744,
+              96,
+              144,
+              96
+            ]
+          ],
+          "extra": [
+            [
+              96,
+              288,
+              144,
+              96
+            ],
+            [
+              720,
+              288,
+              144,
+              96
+            ]
+          ],
+          "counter": [
+            [
+              336,
+              192,
+              288,
+              48
+            ]
+          ],
+          "rug": [
+            [
+              288,
+              244.8,
+              384,
+              230.39999999999998
+            ]
+          ]
+        },
+        "collisions": "passed"
+      },
+      "reviewedAt": "2026-11-23T14:07:36+08:00",
+      "integratedGameEvidence": {
+        "session": 6163,
+        "files": 105,
+        "regions": 167,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-105/interior-clinic.png"
+      }
+    },
+    {
+      "id": "clinic-extra",
+      "file": "assets/interiors/clinic/extra.png",
+      "blob": "95feeee85811e67efeaf88410304f5b3a0cd9915",
+      "sha256": "d23d19025792d2a37c86bdff9d145772e29b54234165ce2b4af3e903c7de4a6a",
+      "status": "accepted",
+      "sourceCommit": "d9a43dc25d5615aaf6e212c1cdb81a3b7e4da5c2",
+      "original": {
+        "path": "/mnt/data/clinic/extra-source.png",
+        "width": 264,
+        "height": 255,
+        "bytes": 137457,
+        "sha256": "7803af2028867ec17e0e9a79d97fed8ad632ec0fe8125ea4a5289d6abbf1fc81",
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "fb2828ab-997a-4cbf-9587-06645eae6e8f"
+      },
+      "artReview": "完整診療桌與椅凳，左側靠背椅及底腳、右側矮凳及四腳、桌板與白色醫療桌布、書頁、植物、燈具及診療掛畫保留。；無抖色有限色盤引起顏色量化，不能稱為原RGBA逐像素相同。",
+      "artReviewDocument": {
+        "path": "art-review/deliveries/clinic.json",
+        "commit": "7dfdcb983a2a8bd01c00442373613346bf36413d"
+      },
+      "engineeringReview": [
+        "GitHub完整原PNG bytes／blob／SHA256／PNG CRC及4px透明通過，未重繪或重編碼。",
+        "完整診療桌與白桌布、桌腳、椅背／椅腳及右凳、藥瓶、燈與上方藥草掛圖完整。",
+        "真Chrome整張五參數drawImage等比／可見構件／原碰撞通過。",
+        "正式整合Chrome 105實檔／167區域通過，213ready／4waiting／0loading／error；八室與圖示通過。"
+      ],
+      "gameEvidence": {
+        "status": "passed",
+        "session": 87543,
+        "screenshot": "interior-clinic-eight-candidates.png",
+        "previewOnly": true,
+        "formalManifestUnchanged": true,
+        "sourceReview": "recorded-separately-in-art-ledger",
+        "wholeImageCalls": {
+          "window": [
+            [
+              120,
+              15,
+              96,
+              72
+            ],
+            [
+              720,
+              15,
+              96,
+              72
+            ]
+          ],
+          "decor": [
+            [
+              32,
+              8,
+              72,
+              72
+            ]
+          ],
+          "door": [
+            [
+              432,
+              504,
+              96,
+              72
+            ]
+          ],
+          "left": [
+            [
+              72,
+              96,
+              144,
+              96
+            ]
+          ],
+          "right": [
+            [
+              744,
+              96,
+              144,
+              96
+            ]
+          ],
+          "extra": [
+            [
+              96,
+              288,
+              144,
+              96
+            ],
+            [
+              720,
+              288,
+              144,
+              96
+            ]
+          ],
+          "counter": [
+            [
+              336,
+              192,
+              288,
+              48
+            ]
+          ],
+          "rug": [
+            [
+              288,
+              244.8,
+              384,
+              230.39999999999998
+            ]
+          ]
+        },
+        "collisions": "passed"
+      },
+      "reviewedAt": "2026-11-23T14:07:36+08:00",
+      "integratedGameEvidence": {
+        "session": 6163,
+        "files": 105,
+        "regions": 167,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-105/interior-clinic.png"
+      }
+    },
+    {
+      "id": "clinic-counter",
+      "file": "assets/interiors/clinic/counter.png",
+      "blob": "6320c4ec3f160a488c7bfb37fa1d9e8cca29a473",
+      "sha256": "dc8bc9b875029b91e1734aa7bce570ee31c9990b7c6d9c7c3f77ba50f6e3269f",
+      "status": "accepted",
+      "sourceCommit": "d9a43dc25d5615aaf6e212c1cdb81a3b7e4da5c2",
+      "original": {
+        "path": "/mnt/data/clinic/counter-source.png",
+        "width": 407,
+        "height": 191,
+        "bytes": 156232,
+        "sha256": "2a7846d3a9970d776503ae53728c1845eb678d66c04dd6c49ccc429a90887761",
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "fb2828ab-997a-4cbf-9587-06645eae6e8f"
+      },
+      "artReview": "長而低的藥品櫃台包含左右端面與底板、連續台面、藥瓶與展示架、白色十字桌旗、藥研缽和花盆；依指定288×48橫向縮放後細節較密但無裁掉物件。；無抖色有限色盤引起顏色量化，不能稱為原RGBA逐像素相同。",
+      "artReviewDocument": {
+        "path": "art-review/deliveries/clinic.json",
+        "commit": "7dfdcb983a2a8bd01c00442373613346bf36413d"
+      },
+      "engineeringReview": [
+        "GitHub完整原PNG bytes／blob／SHA256／PNG CRC及4px透明通過，未重繪或重編碼。",
+        "完整連續低長台面、兩端柱、全底座／底腳、藥瓶托盤與藥十字白桌旗完整。",
+        "真Chrome整張五參數drawImage等比／可見構件／原碰撞通過。",
+        "正式整合Chrome 105實檔／167區域通過，213ready／4waiting／0loading／error；八室與圖示通過。"
+      ],
+      "gameEvidence": {
+        "status": "passed",
+        "session": 87543,
+        "screenshot": "interior-clinic-eight-candidates.png",
+        "previewOnly": true,
+        "formalManifestUnchanged": true,
+        "sourceReview": "recorded-separately-in-art-ledger",
+        "wholeImageCalls": {
+          "window": [
+            [
+              120,
+              15,
+              96,
+              72
+            ],
+            [
+              720,
+              15,
+              96,
+              72
+            ]
+          ],
+          "decor": [
+            [
+              32,
+              8,
+              72,
+              72
+            ]
+          ],
+          "door": [
+            [
+              432,
+              504,
+              96,
+              72
+            ]
+          ],
+          "left": [
+            [
+              72,
+              96,
+              144,
+              96
+            ]
+          ],
+          "right": [
+            [
+              744,
+              96,
+              144,
+              96
+            ]
+          ],
+          "extra": [
+            [
+              96,
+              288,
+              144,
+              96
+            ],
+            [
+              720,
+              288,
+              144,
+              96
+            ]
+          ],
+          "counter": [
+            [
+              336,
+              192,
+              288,
+              48
+            ]
+          ],
+          "rug": [
+            [
+              288,
+              244.8,
+              384,
+              230.39999999999998
+            ]
+          ]
+        },
+        "collisions": "passed"
+      },
+      "reviewedAt": "2026-11-23T14:07:36+08:00",
+      "integratedGameEvidence": {
+        "session": 6163,
+        "files": 105,
+        "regions": 167,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-105/interior-clinic.png"
+      }
+    },
+    {
+      "id": "clinic-rug",
+      "file": "assets/interiors/clinic/rug.png",
+      "blob": "ee397d60df3a56ba9e9c6df4124d9fa65f502f2a",
+      "sha256": "70124c419d517fc6a8a92fa5ee5e06e09e9ca0cbd8500e2243330ad064db2a23",
+      "status": "accepted",
+      "sourceCommit": "d9a43dc25d5615aaf6e212c1cdb81a3b7e4da5c2",
+      "original": {
+        "path": "/mnt/data/clinic/rug-source.png",
+        "width": 410,
+        "height": 189,
+        "bytes": 153738,
+        "sha256": "1b6cbb5edfa88c1f3c5f34cf116c80493bff75c727ad76f35140972eecb6e893",
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "fb2828ab-997a-4cbf-9587-06645eae6e8f"
+      },
+      "artReview": "橄欖綠地毯四角花紋連續，上下金色織邊，左右流蘇及中央完整醫療十字和花紋完整。；無抖色有限色盤引起顏色量化，不能稱為原RGBA逐像素相同。",
+      "artReviewDocument": {
+        "path": "art-review/deliveries/clinic.json",
+        "commit": "7dfdcb983a2a8bd01c00442373613346bf36413d"
+      },
+      "engineeringReview": [
+        "GitHub完整原PNG bytes／blob／SHA256／PNG CRC及4px透明通過，未重繪或重編碼。",
+        "四角連續金邊、完整兩排流蘇、中央綠十字與周邊花紋完整，遊戲整張等比無裁切。",
+        "真Chrome整張五參數drawImage等比／可見構件／原碰撞通過。",
+        "正式整合Chrome 105實檔／167區域通過，213ready／4waiting／0loading／error；八室與圖示通過。"
+      ],
+      "gameEvidence": {
+        "status": "passed",
+        "session": 87543,
+        "screenshot": "interior-clinic-eight-candidates.png",
+        "previewOnly": true,
+        "formalManifestUnchanged": true,
+        "sourceReview": "recorded-separately-in-art-ledger",
+        "wholeImageCalls": {
+          "window": [
+            [
+              120,
+              15,
+              96,
+              72
+            ],
+            [
+              720,
+              15,
+              96,
+              72
+            ]
+          ],
+          "decor": [
+            [
+              32,
+              8,
+              72,
+              72
+            ]
+          ],
+          "door": [
+            [
+              432,
+              504,
+              96,
+              72
+            ]
+          ],
+          "left": [
+            [
+              72,
+              96,
+              144,
+              96
+            ]
+          ],
+          "right": [
+            [
+              744,
+              96,
+              144,
+              96
+            ]
+          ],
+          "extra": [
+            [
+              96,
+              288,
+              144,
+              96
+            ],
+            [
+              720,
+              288,
+              144,
+              96
+            ]
+          ],
+          "counter": [
+            [
+              336,
+              192,
+              288,
+              48
+            ]
+          ],
+          "rug": [
+            [
+              288,
+              244.8,
+              384,
+              230.39999999999998
+            ]
+          ]
+        },
+        "collisions": "passed"
+      },
+      "reviewedAt": "2026-11-23T14:07:36+08:00",
+      "integratedGameEvidence": {
+        "session": 6163,
+        "files": 105,
+        "regions": 167,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-105/interior-clinic.png"
+      }
+    },
+    {
+      "id": "clinic-window",
+      "file": "assets/interiors/clinic/window.png",
+      "blob": "c0f932fb424454b95bccb7eb4af774992f087603",
+      "sha256": "6f15991bd56b86357b77b7469d51c98cbc615ba133d6ae093cd5507ba1341eca",
+      "status": "accepted",
+      "sourceCommit": "7e5aed44e2eb2dbf2fa6dc6b32e6d453ad2b9733",
+      "original": {
+        "path": "/mnt/data/clinic/window-source.png",
+        "width": 268,
+        "height": 216,
+        "bytes": 111707,
+        "sha256": "c6d506364a8b8a4b31d39f925d0de80fa7d322008ade507f9755d6f4d5f8d08b",
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "fb2828ab-997a-4cbf-9587-06645eae6e8f"
+      },
+      "artReview": "木製四格窗與左右白窗簾、綠色繫帶、底部花臺及白色小花完整，白布和花瓣保持不透明。；無抖色有限色盤引起顏色量化，不能稱為原RGBA逐像素相同。",
+      "artReviewDocument": {
+        "path": "art-review/deliveries/clinic.json",
+        "commit": "7dfdcb983a2a8bd01c00442373613346bf36413d"
+      },
+      "engineeringReview": [
+        "GitHub完整原PNG bytes／blob／SHA256／PNG CRC及4px透明通過，未重繪或重編碼。",
+        "完整頂桿、兩側白窗簾、木框／窗格及底花臺。",
+        "真Chrome整張五參數drawImage等比／可見構件／原碰撞通過。",
+        "正式整合Chrome 105實檔／167區域通過，213ready／4waiting／0loading／error；八室與圖示通過。"
+      ],
+      "gameEvidence": {
+        "status": "passed",
+        "session": 87543,
+        "screenshot": "interior-clinic-eight-candidates.png",
+        "previewOnly": true,
+        "formalManifestUnchanged": true,
+        "sourceReview": "recorded-separately-in-art-ledger",
+        "wholeImageCalls": {
+          "window": [
+            [
+              120,
+              15,
+              96,
+              72
+            ],
+            [
+              720,
+              15,
+              96,
+              72
+            ]
+          ],
+          "decor": [
+            [
+              32,
+              8,
+              72,
+              72
+            ]
+          ],
+          "door": [
+            [
+              432,
+              504,
+              96,
+              72
+            ]
+          ],
+          "left": [
+            [
+              72,
+              96,
+              144,
+              96
+            ]
+          ],
+          "right": [
+            [
+              744,
+              96,
+              144,
+              96
+            ]
+          ],
+          "extra": [
+            [
+              96,
+              288,
+              144,
+              96
+            ],
+            [
+              720,
+              288,
+              144,
+              96
+            ]
+          ],
+          "counter": [
+            [
+              336,
+              192,
+              288,
+              48
+            ]
+          ],
+          "rug": [
+            [
+              288,
+              244.8,
+              384,
+              230.39999999999998
+            ]
+          ]
+        },
+        "collisions": "passed"
+      },
+      "reviewedAt": "2026-11-23T14:07:36+08:00",
+      "integratedGameEvidence": {
+        "session": 6163,
+        "files": 105,
+        "regions": 167,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-105/interior-clinic.png"
+      }
+    },
+    {
+      "id": "clinic-decor",
+      "file": "assets/interiors/clinic/decor.png",
+      "blob": "fe4035da7015cb1f5e6250c26f3fce45dd0b789d",
+      "sha256": "1d1ff653ddeecaca758804c5b5efd84d53ba70401392ff93833c54870e660df8",
+      "status": "accepted",
+      "sourceCommit": "7e5aed44e2eb2dbf2fa6dc6b32e6d453ad2b9733",
+      "original": {
+        "path": "/mnt/data/clinic/decor-source.png",
+        "width": 256,
+        "height": 175,
+        "bytes": 91714,
+        "sha256": "72979a1a0b5d95c21aa77dae1b5268a630fbd74b0fafded4378df7b90b8bc5bd",
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "fb2828ab-997a-4cbf-9587-06645eae6e8f"
+      },
+      "artReview": "上方完整橫木與吊環、左側綠紫藥草束、右側白色草藥束、醫療十字吊牌全幅及底邊完整。；無抖色有限色盤引起顏色量化，不能稱為原RGBA逐像素相同。",
+      "artReviewDocument": {
+        "path": "art-review/deliveries/clinic.json",
+        "commit": "7dfdcb983a2a8bd01c00442373613346bf36413d"
+      },
+      "engineeringReview": [
+        "GitHub完整原PNG bytes／blob／SHA256／PNG CRC及4px透明通過，未重繪或重編碼。",
+        "兩端掛桿、垂掛藥草及診所十字牌完整。",
+        "真Chrome整張五參數drawImage等比／可見構件／原碰撞通過。",
+        "正式整合Chrome 105實檔／167區域通過，213ready／4waiting／0loading／error；八室與圖示通過。"
+      ],
+      "gameEvidence": {
+        "status": "passed",
+        "session": 87543,
+        "screenshot": "interior-clinic-eight-candidates.png",
+        "previewOnly": true,
+        "formalManifestUnchanged": true,
+        "sourceReview": "recorded-separately-in-art-ledger",
+        "wholeImageCalls": {
+          "window": [
+            [
+              120,
+              15,
+              96,
+              72
+            ],
+            [
+              720,
+              15,
+              96,
+              72
+            ]
+          ],
+          "decor": [
+            [
+              32,
+              8,
+              72,
+              72
+            ]
+          ],
+          "door": [
+            [
+              432,
+              504,
+              96,
+              72
+            ]
+          ],
+          "left": [
+            [
+              72,
+              96,
+              144,
+              96
+            ]
+          ],
+          "right": [
+            [
+              744,
+              96,
+              144,
+              96
+            ]
+          ],
+          "extra": [
+            [
+              96,
+              288,
+              144,
+              96
+            ],
+            [
+              720,
+              288,
+              144,
+              96
+            ]
+          ],
+          "counter": [
+            [
+              336,
+              192,
+              288,
+              48
+            ]
+          ],
+          "rug": [
+            [
+              288,
+              244.8,
+              384,
+              230.39999999999998
+            ]
+          ]
+        },
+        "collisions": "passed"
+      },
+      "reviewedAt": "2026-11-23T14:07:36+08:00",
+      "integratedGameEvidence": {
+        "session": 6163,
+        "files": 105,
+        "regions": 167,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-105/interior-clinic.png"
+      }
+    },
+    {
+      "id": "clinic-door",
+      "file": "assets/interiors/clinic/door.png",
+      "blob": "a025a705d351b14892fc2cf9088f28a4eac18142",
+      "sha256": "b7799893dff04ea34d3aa76c0f2e0a3efd67da01bdbebea7bae10cff75edad9c",
+      "status": "accepted",
+      "sourceCommit": "7e5aed44e2eb2dbf2fa6dc6b32e6d453ad2b9733",
+      "original": {
+        "path": "/mnt/data/clinic/door-source.png",
+        "width": 231,
+        "height": 258,
+        "bytes": 108980,
+        "sha256": "f196679845bc7488fdb88e90824bac4c753a764879373c4d28c8b4ebb382b385",
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "fb2828ab-997a-4cbf-9587-06645eae6e8f"
+      },
+      "artReview": "拱形木門、窗格、中央醫療十字吊牌、黃金門把、左右門柱及底部完整門檻均清楚。；無抖色有限色盤引起顏色量化，不能稱為原RGBA逐像素相同。",
+      "artReviewDocument": {
+        "path": "art-review/deliveries/clinic.json",
+        "commit": "7dfdcb983a2a8bd01c00442373613346bf36413d"
+      },
+      "engineeringReview": [
+        "GitHub完整原PNG bytes／blob／SHA256／PNG CRC及4px透明通過，未重繪或重編碼。",
+        "完整拱頂、門柱、窗格／門板、把手與門檻、診所掛牌完整。",
+        "真Chrome整張五參數drawImage等比／可見構件／原碰撞通過。",
+        "正式整合Chrome 105實檔／167區域通過，213ready／4waiting／0loading／error；八室與圖示通過。"
+      ],
+      "gameEvidence": {
+        "status": "passed",
+        "session": 87543,
+        "screenshot": "interior-clinic-eight-candidates.png",
+        "previewOnly": true,
+        "formalManifestUnchanged": true,
+        "sourceReview": "recorded-separately-in-art-ledger",
+        "wholeImageCalls": {
+          "window": [
+            [
+              120,
+              15,
+              96,
+              72
+            ],
+            [
+              720,
+              15,
+              96,
+              72
+            ]
+          ],
+          "decor": [
+            [
+              32,
+              8,
+              72,
+              72
+            ]
+          ],
+          "door": [
+            [
+              432,
+              504,
+              96,
+              72
+            ]
+          ],
+          "left": [
+            [
+              72,
+              96,
+              144,
+              96
+            ]
+          ],
+          "right": [
+            [
+              744,
+              96,
+              144,
+              96
+            ]
+          ],
+          "extra": [
+            [
+              96,
+              288,
+              144,
+              96
+            ],
+            [
+              720,
+              288,
+              144,
+              96
+            ]
+          ],
+          "counter": [
+            [
+              336,
+              192,
+              288,
+              48
+            ]
+          ],
+          "rug": [
+            [
+              288,
+              244.8,
+              384,
+              230.39999999999998
+            ]
+          ]
+        },
+        "collisions": "passed"
+      },
+      "reviewedAt": "2026-11-23T14:07:36+08:00",
+      "integratedGameEvidence": {
+        "session": 6163,
+        "files": 105,
+        "regions": 167,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-105/interior-clinic.png"
+      }
     }
   ]
 }
