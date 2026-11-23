@@ -4,7 +4,7 @@
   "repository": "catbluestar/my-pages",
   "sourceBranch": "art/genesis-v09-20261122",
   "artLeadThread": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
-  "status": "109 accepted; no-skip art verification passed; public release verification pending",
+  "status": "109 accepted; no-skip source/native/actual-Chrome verification and real-public deployment passed",
   "integration": "Codex 僅驗收與工程整合。PNG 原始 bytes 與來源 Git blob / SHA-256 相同，未重繪或重編碼。",
   "acceptance": {
     "files": 109,
@@ -1670,5 +1670,16 @@
   ],
   "historicalArtLeadThread": "6afd50d7-92d4-83ee-93f0-a3a6c616390f",
   "transportOnlyWorkThread": "01a203e6-6071-78c3-b62d-6a12be9bac92",
-  "reviewPolicy": "完整原稿由ChatGPT在保有原稿的原環境目視對照並審定；工程獨立核對已交付完整PNG與實際遊戲。分別記錄檢視者與跨環境接收狀態，不將未接收原稿冒稱已下載，也不以舊分段當驗收入口。"
+  "reviewPolicy": "完整原稿由ChatGPT在保有原稿的原環境目視對照並審定；工程獨立核對已交付完整PNG與實際遊戲。分別記錄檢視者與跨環境接收狀態，不將未接收原稿冒稱已下載，也不以舊分段當驗收入口。",
+  "publicVerification": {
+    "url": "https://genesis.catbluestar0416.workers.dev/",
+    "commit": "13f66b637178904d302492b4388ce6a9ac8b904a",
+    "ready": 217,
+    "waiting": 0,
+    "error": 0,
+    "workFrames": 96,
+    "allEightInteriors": "passed",
+    "pngAndHomeRuntimeBytes": "exact",
+    "completionCheckpoint": "checkpoints/2026-11-23-194557-art109-public-complete.json"
+  }
 }

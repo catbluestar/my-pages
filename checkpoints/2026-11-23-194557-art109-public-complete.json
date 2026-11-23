@@ -1,0 +1,1377 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-11-23-194557-art109-public-complete",
+  "recordedAt": "2026-11-23T19:45:57+08:00",
+  "timezone": "Asia/Taipei",
+  "kind": "current109-art-contract-completed-published-and-public-verified",
+  "overallComplete": true,
+  "git": {
+    "repository": "catbluestar/my-pages",
+    "mainBeforePublication": "13f66b637178904d302492b4388ce6a9ac8b904a",
+    "engineeringBranch": "work/genesis-art-integration-20261122",
+    "artBranch": "art/genesis-v09-20261122",
+    "artLedgerCommit": "75b89430a46ced34be9c299d38598a629136c611",
+    "artLedger": "art-review/deliveries/work-final4.json",
+    "previousPullRequest1": "already-merged-do-not-reopen",
+    "verifiedFeatureMain": "13f66b637178904d302492b4388ce6a9ac8b904a",
+    "verifiedFeatureTree": "2a03d91b58b4ae9ae26dd5d0c3e8f0b1f447d736",
+    "verifiedRemoteFiles": 319,
+    "verifiedMainTree": "2a03d91b58b4ae9ae26dd5d0c3e8f0b1f447d736"
+  },
+  "art": {
+    "accepted": 109,
+    "required": 109,
+    "pending": 0,
+    "registeredDefinitions": 217,
+    "runtimeReady": 217,
+    "runtimeWaiting": 0,
+    "runtimeErrors": 0,
+    "acceptedStandaloneObjects": [
+      "library-rug",
+      "library-left",
+      "library-right",
+      "library-extra",
+      "library-window",
+      "library-decor",
+      "library-door",
+      "library-counter",
+      "bakery-left",
+      "bakery-right",
+      "bakery-extra",
+      "bakery-counter",
+      "bakery-rug",
+      "bakery-window",
+      "bakery-decor",
+      "bakery-door",
+      "smith-left",
+      "smith-right",
+      "smith-extra",
+      "smith-counter",
+      "smith-rug",
+      "smith-window",
+      "smith-decor",
+      "smith-door",
+      "market-left",
+      "market-right",
+      "market-extra",
+      "market-counter",
+      "market-rug",
+      "market-window",
+      "market-decor",
+      "market-door",
+      "tailor-left",
+      "tailor-right",
+      "tailor-extra",
+      "tailor-counter",
+      "tailor-rug",
+      "tailor-window",
+      "tailor-decor",
+      "tailor-door",
+      "inn-left",
+      "inn-right",
+      "inn-extra",
+      "inn-counter",
+      "inn-rug",
+      "inn-window",
+      "inn-decor",
+      "inn-door",
+      "school-left",
+      "school-right",
+      "school-extra",
+      "school-counter",
+      "school-rug",
+      "school-window",
+      "school-decor",
+      "school-door",
+      "clinic-left",
+      "clinic-right",
+      "clinic-extra",
+      "clinic-counter",
+      "clinic-rug",
+      "clinic-window",
+      "clinic-decor",
+      "clinic-door"
+    ],
+    "completeRooms": [
+      "library",
+      "bakery",
+      "smith",
+      "market",
+      "tailor",
+      "inn",
+      "school",
+      "clinic"
+    ],
+    "pendingGroups": {
+      "otherRooms": 0,
+      "toolsAndAdultWork": 0
+    },
+    "provenance": "assets/provenance.art-completion.json",
+    "objectReviewLedger": "assets/object-reviews.json",
+    "candidateVerifiedButNotEnabled": [],
+    "productionPending": []
+  },
+  "validation": {
+    "acceptedPngHashesVerified": 105,
+    "nativePngCrcInset4AndStructure": "passed",
+    "artChrome": {
+      "allowPending": false,
+      "files": 109,
+      "regions": 171,
+      "outdoor": {
+        "label": "美術驗收場景（手動佈置）",
+        "population": 14,
+        "shops": 8,
+        "caravans": 1
+      },
+      "rooms": [
+        "bakery",
+        "smith",
+        "market",
+        "tailor",
+        "inn",
+        "library",
+        "school",
+        "clinic"
+      ],
+      "playback": "passed",
+      "icons": "passed",
+      "audit": {
+        "ready": 217,
+        "loading": 0,
+        "waiting": 0,
+        "error": 0
+      },
+      "coverage": {
+        "formalReady": 202,
+        "formalWaiting": 0,
+        "formalError": 0,
+        "fallback": 15
+      }
+    },
+    "inheritedRegression": {
+      "jsUnitSuites": 9,
+      "integrationAndStressSuites": 7,
+      "pythonImportCases": 3,
+      "pythonPartTransferCases": 4,
+      "chromeFunctionalAndStorage": "re-run-passed-with-home-presence-fix",
+      "chrome1000ResidentFixture": "re-run-passed-with-home-presence-fix",
+      "longSimulation": "三seed各10/35/60天與單seed120天通過，Node結果，未以此冒充Chrome長時驗收"
+    },
+    "runtimeChange": "Only enable eight reviewed PNG paths in assets/manifest.js.",
+    "simulationRulesChanged": false,
+    "finalArtNoSkip": "passed",
+    "publicDeployment": {
+      "url": "https://genesis.catbluestar0416.workers.dev/",
+      "status": "passed",
+      "scope": "actual-public-deployment-with-manually-arranged-local-browser-fixture",
+      "audit": {
+        "ready": 217,
+        "loading": 0,
+        "waiting": 0,
+        "error": 0
+      },
+      "coverage": {
+        "formalReady": 202,
+        "formalWaiting": 0,
+        "formalError": 0,
+        "fallback": 15
+      },
+      "acceptedFiles": 109,
+      "rooms": [
+        {
+          "shop": "library",
+          "wholeImageCalls": {
+            "left": [
+              [
+                72,
+                96,
+                144,
+                96
+              ]
+            ],
+            "right": [
+              [
+                744,
+                96,
+                144,
+                96
+              ]
+            ],
+            "extra": [
+              [
+                96,
+                288,
+                144,
+                96
+              ],
+              [
+                720,
+                288,
+                144,
+                96
+              ]
+            ],
+            "counter": [
+              [
+                336,
+                192,
+                288,
+                48
+              ]
+            ],
+            "rug": [
+              [
+                288,
+                244.8,
+                384,
+                230.39999999999998
+              ]
+            ],
+            "window": [
+              [
+                120,
+                15,
+                96,
+                72
+              ],
+              [
+                720,
+                15,
+                96,
+                72
+              ]
+            ],
+            "decor": [
+              [
+                32,
+                8,
+                72,
+                72
+              ]
+            ],
+            "door": [
+              [
+                432,
+                504,
+                96,
+                72
+              ]
+            ]
+          },
+          "collisions": "passed",
+          "screenshot": "/Users/pablo/Documents/ChatGPT/虛擬世界發展/art-inbox/revalidation/public-library-109.png"
+        },
+        {
+          "shop": "bakery",
+          "wholeImageCalls": {
+            "left": [
+              [
+                72,
+                96,
+                144,
+                96
+              ]
+            ],
+            "right": [
+              [
+                744,
+                96,
+                144,
+                96
+              ]
+            ],
+            "extra": [
+              [
+                96,
+                288,
+                144,
+                96
+              ],
+              [
+                720,
+                288,
+                144,
+                96
+              ]
+            ],
+            "counter": [
+              [
+                336,
+                192,
+                288,
+                48
+              ]
+            ],
+            "rug": [
+              [
+                288,
+                244.8,
+                384,
+                230.39999999999998
+              ]
+            ],
+            "window": [
+              [
+                120,
+                15,
+                96,
+                72
+              ],
+              [
+                720,
+                15,
+                96,
+                72
+              ]
+            ],
+            "decor": [
+              [
+                32,
+                8,
+                72,
+                72
+              ]
+            ],
+            "door": [
+              [
+                432,
+                504,
+                96,
+                72
+              ]
+            ]
+          },
+          "collisions": "passed",
+          "screenshot": "/Users/pablo/Documents/ChatGPT/虛擬世界發展/art-inbox/revalidation/public-bakery-109.png"
+        },
+        {
+          "shop": "smith",
+          "wholeImageCalls": {
+            "left": [
+              [
+                72,
+                96,
+                144,
+                96
+              ]
+            ],
+            "right": [
+              [
+                744,
+                96,
+                144,
+                96
+              ]
+            ],
+            "extra": [
+              [
+                96,
+                288,
+                144,
+                96
+              ],
+              [
+                720,
+                288,
+                144,
+                96
+              ]
+            ],
+            "counter": [
+              [
+                336,
+                192,
+                288,
+                48
+              ]
+            ],
+            "rug": [
+              [
+                288,
+                244.8,
+                384,
+                230.39999999999998
+              ]
+            ],
+            "window": [
+              [
+                120,
+                15,
+                96,
+                72
+              ],
+              [
+                720,
+                15,
+                96,
+                72
+              ]
+            ],
+            "decor": [
+              [
+                32,
+                8,
+                72,
+                72
+              ]
+            ],
+            "door": [
+              [
+                432,
+                504,
+                96,
+                72
+              ]
+            ]
+          },
+          "collisions": "passed",
+          "screenshot": "/Users/pablo/Documents/ChatGPT/虛擬世界發展/art-inbox/revalidation/public-smith-109.png"
+        },
+        {
+          "shop": "market",
+          "wholeImageCalls": {
+            "left": [
+              [
+                72,
+                96,
+                144,
+                96
+              ]
+            ],
+            "right": [
+              [
+                744,
+                96,
+                144,
+                96
+              ]
+            ],
+            "extra": [
+              [
+                96,
+                288,
+                144,
+                96
+              ],
+              [
+                720,
+                288,
+                144,
+                96
+              ]
+            ],
+            "counter": [
+              [
+                336,
+                192,
+                288,
+                48
+              ]
+            ],
+            "rug": [
+              [
+                288,
+                244.8,
+                384,
+                230.39999999999998
+              ]
+            ],
+            "window": [
+              [
+                120,
+                15,
+                96,
+                72
+              ],
+              [
+                720,
+                15,
+                96,
+                72
+              ]
+            ],
+            "decor": [
+              [
+                32,
+                8,
+                72,
+                72
+              ]
+            ],
+            "door": [
+              [
+                432,
+                504,
+                96,
+                72
+              ]
+            ]
+          },
+          "collisions": "passed",
+          "screenshot": "/Users/pablo/Documents/ChatGPT/虛擬世界發展/art-inbox/revalidation/public-market-109.png"
+        },
+        {
+          "shop": "tailor",
+          "wholeImageCalls": {
+            "left": [
+              [
+                72,
+                96,
+                144,
+                96
+              ]
+            ],
+            "right": [
+              [
+                744,
+                96,
+                144,
+                96
+              ]
+            ],
+            "extra": [
+              [
+                96,
+                288,
+                144,
+                96
+              ],
+              [
+                720,
+                288,
+                144,
+                96
+              ]
+            ],
+            "counter": [
+              [
+                336,
+                192,
+                288,
+                48
+              ]
+            ],
+            "rug": [
+              [
+                288,
+                244.8,
+                384,
+                230.39999999999998
+              ]
+            ],
+            "window": [
+              [
+                120,
+                15,
+                96,
+                72
+              ],
+              [
+                720,
+                15,
+                96,
+                72
+              ]
+            ],
+            "decor": [
+              [
+                32,
+                8,
+                72,
+                72
+              ]
+            ],
+            "door": [
+              [
+                432,
+                504,
+                96,
+                72
+              ]
+            ]
+          },
+          "collisions": "passed",
+          "screenshot": "/Users/pablo/Documents/ChatGPT/虛擬世界發展/art-inbox/revalidation/public-tailor-109.png"
+        },
+        {
+          "shop": "inn",
+          "wholeImageCalls": {
+            "left": [
+              [
+                72,
+                96,
+                144,
+                96
+              ]
+            ],
+            "right": [
+              [
+                744,
+                96,
+                144,
+                96
+              ]
+            ],
+            "extra": [
+              [
+                96,
+                288,
+                144,
+                96
+              ],
+              [
+                720,
+                288,
+                144,
+                96
+              ]
+            ],
+            "counter": [
+              [
+                336,
+                192,
+                288,
+                48
+              ]
+            ],
+            "rug": [
+              [
+                288,
+                244.8,
+                384,
+                230.39999999999998
+              ]
+            ],
+            "window": [
+              [
+                120,
+                15,
+                96,
+                72
+              ],
+              [
+                720,
+                15,
+                96,
+                72
+              ]
+            ],
+            "decor": [
+              [
+                32,
+                8,
+                72,
+                72
+              ]
+            ],
+            "door": [
+              [
+                432,
+                504,
+                96,
+                72
+              ]
+            ]
+          },
+          "collisions": "passed",
+          "screenshot": "/Users/pablo/Documents/ChatGPT/虛擬世界發展/art-inbox/revalidation/public-inn-109.png"
+        },
+        {
+          "shop": "school",
+          "wholeImageCalls": {
+            "left": [
+              [
+                72,
+                96,
+                144,
+                96
+              ]
+            ],
+            "right": [
+              [
+                744,
+                96,
+                144,
+                96
+              ]
+            ],
+            "extra": [
+              [
+                96,
+                288,
+                144,
+                96
+              ],
+              [
+                720,
+                288,
+                144,
+                96
+              ]
+            ],
+            "counter": [
+              [
+                336,
+                192,
+                288,
+                48
+              ]
+            ],
+            "rug": [
+              [
+                288,
+                244.8,
+                384,
+                230.39999999999998
+              ]
+            ],
+            "window": [
+              [
+                120,
+                15,
+                96,
+                72
+              ],
+              [
+                720,
+                15,
+                96,
+                72
+              ]
+            ],
+            "decor": [
+              [
+                32,
+                8,
+                72,
+                72
+              ]
+            ],
+            "door": [
+              [
+                432,
+                504,
+                96,
+                72
+              ]
+            ]
+          },
+          "collisions": "passed",
+          "screenshot": "/Users/pablo/Documents/ChatGPT/虛擬世界發展/art-inbox/revalidation/public-school-109.png"
+        },
+        {
+          "shop": "clinic",
+          "wholeImageCalls": {
+            "left": [
+              [
+                72,
+                96,
+                144,
+                96
+              ]
+            ],
+            "right": [
+              [
+                744,
+                96,
+                144,
+                96
+              ]
+            ],
+            "extra": [
+              [
+                96,
+                288,
+                144,
+                96
+              ],
+              [
+                720,
+                288,
+                144,
+                96
+              ]
+            ],
+            "counter": [
+              [
+                336,
+                192,
+                288,
+                48
+              ]
+            ],
+            "rug": [
+              [
+                288,
+                244.8,
+                384,
+                230.39999999999998
+              ]
+            ],
+            "window": [
+              [
+                120,
+                15,
+                96,
+                72
+              ],
+              [
+                720,
+                15,
+                96,
+                72
+              ]
+            ],
+            "decor": [
+              [
+                32,
+                8,
+                72,
+                72
+              ]
+            ],
+            "door": [
+              [
+                432,
+                504,
+                96,
+                72
+              ]
+            ]
+          },
+          "collisions": "passed",
+          "screenshot": "/Users/pablo/Documents/ChatGPT/虛擬世界發展/art-inbox/revalidation/public-clinic-109.png"
+        }
+      ],
+      "workPlayback": {
+        "status": "passed",
+        "adultFrames": 48,
+        "winterFrames": 48,
+        "production": [
+          {
+            "kind": "farm",
+            "command": "harvest",
+            "delta": {
+              "food": 4,
+              "wood": 0,
+              "ore": 0,
+              "fiber": 0,
+              "energy": -2
+            }
+          },
+          {
+            "kind": "chop",
+            "command": "gather",
+            "delta": {
+              "food": 0,
+              "wood": 1,
+              "ore": 0,
+              "fiber": 1,
+              "energy": -2
+            }
+          },
+          {
+            "kind": "mine",
+            "command": "mine",
+            "delta": {
+              "food": 0,
+              "wood": 0,
+              "ore": 1,
+              "fiber": 0,
+              "energy": -2
+            }
+          }
+        ],
+        "simulationMutation": "none",
+        "winterCoat": "retained",
+        "densityAndFeet": "passed",
+        "failedActionAnimation": "none"
+      },
+      "mobile390": "passed",
+      "pageErrors": [],
+      "httpAssetErrors": []
+    },
+    "nodeRegressions": {
+      "unitSuites": 9,
+      "unitPass": 9,
+      "unitFail": 0,
+      "integration": {
+        "artStage": 105,
+        "scope": "Node VM integration; no PNG decoding",
+        "tests": [
+          {
+            "test": "regions-integration.cjs",
+            "exitCode": 0,
+            "evidence": "art-inbox/revalidation/final-node-regions-integration.log",
+            "seconds": 1.38
+          },
+          {
+            "test": "interaction.cjs",
+            "exitCode": 0,
+            "evidence": "art-inbox/revalidation/final-node-interaction.log",
+            "seconds": 1.27
+          },
+          {
+            "test": "city-consistency.cjs",
+            "exitCode": 0,
+            "evidence": "art-inbox/revalidation/final-node-city-consistency.log",
+            "seconds": 0.25
+          },
+          {
+            "test": "v08-integration.cjs",
+            "exitCode": 0,
+            "evidence": "art-inbox/revalidation/final-node-v08-integration.log",
+            "seconds": 0.17
+          },
+          {
+            "test": "rivers-integration.cjs",
+            "exitCode": 0,
+            "evidence": "art-inbox/revalidation/final-node-rivers-integration.log",
+            "seconds": 1.08
+          },
+          {
+            "test": "village-integration.cjs",
+            "exitCode": 0,
+            "evidence": "art-inbox/revalidation/final-node-village-integration.log",
+            "seconds": 0.72
+          },
+          {
+            "test": "stress.cjs",
+            "exitCode": 0,
+            "evidence": "art-inbox/revalidation/final-node-stress.log",
+            "seconds": 0.91
+          }
+        ]
+      },
+      "pythonSuites": [
+        {
+          "test": "art-import.test.py",
+          "exitCode": 0,
+          "evidence": "art-inbox/revalidation/final-python-art-import.test.log"
+        },
+        {
+          "test": "art-parts.test.py",
+          "exitCode": 0,
+          "evidence": "art-inbox/revalidation/final-python-art-parts.test.log"
+        }
+      ],
+      "longSimulation": {
+        "startedAt": "2026-11-23T13:46:01+08:00",
+        "scope": "Node simulation after resident home fix; art manifest97; no decoded images; not Chrome",
+        "jsAndTestHashes": {
+          "js/interface.js": "4a23fc85f4860d2e3d2f353102060315c8f6c59a9e523c6ce299492fe7b9172b",
+          "js/clock.js": "f6e2870169854018044605a5ed818ec949fd1a83de41a06f1b165c01ad4c26b0",
+          "js/regions.js": "9ef8b7a033648e27891b10b40d62101a45244fd041134d2a7a6751be1135853c",
+          "js/game.js": "85ad170d88f54c679220dbc2a388b1883b12fb95c522e0c04c7742953aed0d98",
+          "js/civilization.js": "67986bc99598a91cc0ccdfb310bf60edd9268a7e2318effbfe314f4ebacb6fbc",
+          "js/city.js": "4564580e38359e0e072fdd0984813f02b2c04fc698fea5d3fcd1cb4fba52ceab",
+          "js/player-life.js": "51878d4739d19afe4af95a25174b8c4c872b19c27cfef27d018f7d3e94d8c582",
+          "js/simulation.js": "3e51d5ea822f10fe3a83d1c56b3f571134688e09c2d9bc1f501e5fdb2f7d7c4a",
+          "js/render.js": "390dad44e04235f29c0aa821ea8c14a5a478274d4845ca0b8db39c3353216b2d",
+          "js/economy.js": "1d85d44a03b04e329ac6325fdf86aa2206eab48253450aeeffcf4ba72b365f9f",
+          "js/world-index.js": "2cf61c6520e9fd9271530ef63dbcb9df29fedce1a9fd350c87b1917697f63487",
+          "js/chunks.js": "d259cc450f786677fdf9d627189eb799714e95e048be4bcdd91c0e8ed071a394",
+          "js/village.js": "73ffb44e1e6af7c2a4a681eb54580900df77f0902454b69a298a8ae62d1e7591",
+          "js/motion.js": "21fe790d6226614406379f836765b702f36b153eb407d570f157972ae3132a0f",
+          "js/worldgen.js": "384585e552f154eaa20e31908324890bdc07834d3b21e4f07c5878a239870038",
+          "js/art.js": "4175fe1c3301ef4682ce26ecf22315aac913fb9db86d37040c22718e30a1d868",
+          "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+          "js/scenes.js": "d3b8d870d99cabf93e77a36356ec6e31e58130851aae1b158ae35d622c561b34",
+          "js/input.js": "a79be5bddfc519636c1495b286af5c66a1026efe9f2eb14d269706f804df142c",
+          "js/storage.js": "c23d8d41e8a99fbc22e71a7470aa992a7a649cef7ac7f5f597051df43e119111",
+          "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+          "tests/simulation.cjs": "a9b851e380383b04b660f3650aa77315ca66b5f6d206147d0772517593da909f",
+          "tests/long-simulation.cjs": "534fd4088adb63acdf3d244a120b37dd533a9a5bae208d610fce63e7dc0869f4"
+        },
+        "manifestSHA256": "8b2457ef132cc0fd4afe674368cb44409b75b90fd409d28121dbee9ea5d51500",
+        "artFiles": 97,
+        "status": "passed",
+        "reRunOnlyIfSimulationCodeChanges": true,
+        "completedAt": "2026-11-23T14:07:36+08:00",
+        "multiSeedSession": 34271,
+        "long120Session": 64586,
+        "multiSeedMilestones": 9,
+        "longMilestones": 4,
+        "sourceHashesStillMatch": true
+      },
+      "scope": "Node VM/static tests; PNG image verification is separate actual Chrome. Code stable; art manifest105 for units/integration,97 for long; all current js module hashes match."
+    },
+    "nativeOriginalRestoration": {
+      "status": "passed",
+      "files": 2,
+      "originalBytes": [
+        36544,
+        38448
+      ],
+      "allPngBytesPreserved": true,
+      "sourceOnlyNotNewArt": true
+    },
+    "workToolsCandidate": {
+      "recordedAt": "2026-11-23T16:20:41.429700+08:00",
+      "kind": "tools-candidate-48frames-native-and-chrome-verified",
+      "mainAccepted": 105,
+      "candidateAcceptedOnly": 1,
+      "artSourceCommit": "abe78d222f7415abeadecc47d4a2e5364601076c",
+      "artLedgerCommit": "0ecbc0151d6cd82d18f2616853f5d9c3d0b89220",
+      "file": "assets/characters/work-tools.png",
+      "sha256": "924d9a0fe24cc719d63862df62a96c9a4c22f32f9b5c3ebe6283c4c534c983e2",
+      "nativeFramesActuallyViewed": 48,
+      "nativeFrameReview": [
+        "Full192x768 source viewed; all48tools at original native scale with transparent padding, no top isolated horizontal strip.",
+        "Both actual Chrome640x936 coat-overlay boards viewed; all12directions/groups by4phases, native density and feet maintained.",
+        "Repaired left/right contact frame visible; no source-grid spill or giant prop; authored tool-hand layer retained."
+      ],
+      "chrome": {
+        "session": 42187,
+        "status": "passed-with-three-pending",
+        "files": 106,
+        "regions": 168,
+        "audit": {
+          "ready": 214,
+          "loading": 0,
+          "waiting": 3,
+          "error": 0
+        },
+        "evidence": "art-inbox/revalidation/work-candidate-tools-v1",
+        "fullNoSkip": false
+      },
+      "pngReadback": "exact sameBase64 / blob / SHA",
+      "formalManifestUnchanged": true,
+      "acceptedStill105": true,
+      "next": [
+        "OriginalChatGPT to create last3RGBA native adult work PNGs.",
+        "Receive via GitHubUTF8parts; whole PNGs/native48adultframes independently review.",
+        "Integrate all4 onlyafter native approval;109 no-skip tests and actualpublic release required."
+      ]
+    },
+    "sourceAndNativeFinalWork": {
+      "frames": 96,
+      "headRatios": "100% all4directions for eachadult prepframe",
+      "safeInset": 2,
+      "bboxTolerance": 3,
+      "evidence": "art-inbox/revalidation/work-final4-native-approval.json"
+    },
+    "cropReview": {
+      "recordedAt": "2026-11-23T19:40:23.152927+08:00",
+      "status": "passed",
+      "allowPending": false,
+      "pending": 0,
+      "sourceAndFrameBoardsActuallyReviewed": true,
+      "boardsActuallyViewed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "nativeWorkFramesReviewed": 96,
+      "standaloneInteriorsReviewed": 64,
+      "pngFilesInspected": 218,
+      "sourceAndFrameEntries": 775,
+      "contractFormalPngs": 109,
+      "note": "218 includes legacy and fallback PNGs, not218 new formal assets; high-resolution interior originals remain in designated art environment; engineering reviewed complete final PNGs and game display.",
+      "uiViewports": [
+        1200,
+        768,
+        390,
+        320
+      ],
+      "uiActuallyViewed": [
+        "ui-crop-320-controls.png",
+        "ui-crop-320-life.png",
+        "ui-crop-390-life.png"
+      ],
+      "evidence": "art-inbox/revalidation/crops-109",
+      "edgeExceptions": [
+        {
+          "scope": "crops-original4frames",
+          "reason": "Ground crop tufts intentionally meet bottom of tile; no standalone furniture being cut."
+        },
+        {
+          "scope": "legacy placeholder building definitions house1–3 and eight shops",
+          "reason": "Historical cell-sized fallback drawings meet their pixel canvas; ready formal building originals render first. Not counted as newly accepted formal109."
+        },
+        {
+          "scope": "floor/wall/trim, road/shore, fence/wall/bridge connectors",
+          "reason": "Opaque tiling and directional connection edges are intentional; active connection masks verified by art-browser."
+        },
+        {
+          "scope": "existing32x48 walk characters and feet anchors",
+          "reason": "Bottom-center feet anchor; inherited original art remains unchanged. Four new48x64 work PNGs have actual2px alpha-zero margins."
+        },
+        {
+          "scope": "adult work boots",
+          "reason": "ChatGPT art review explicitly trimmed last2bottom boot rows to provide2px clearance. Visible boot shapes were reviewed; source originals retained, original prep heads100% rawRGBA match."
+        }
+      ],
+      "manualFindings": [
+        "23 actual boards inspected; all64 standalone furniture/counter/rug/window/decor/door PNG silhouettes complete.",
+        "Library rug has4corners and continuous border; bookcases have both sides/top/base/shelves.",
+        "Inn/clinic bed white cloth surfaces remain opaque, negative spaces visible, no false background deletion.",
+        "All96 final work frames fit source cells; no upper isolated horizontal strip or giant tool; originals and winter overlays compared.",
+        "UI icons retain full shapes and Chinese accessible labels;320/390 widths show controls and life forms without horizontal clipping."
+      ]
+    },
+    "chromeRegression": {
+      "recordedAt": "2026-11-23T19:40:23.152927+08:00",
+      "functionalBrowser": "passed",
+      "visualAssets": "passed",
+      "finalArtManifestCount": 109,
+      "pageErrors": [],
+      "functionalSession": 80893,
+      "visualSession": 47180,
+      "functionalEvidence": "art-inbox/revalidation/final109-functional-browser.log",
+      "visualEvidence": "art-inbox/revalidation/final109-visual-assets-report.json",
+      "artNoSkipSession": 75768,
+      "cropNoSkipSession": 25121,
+      "audit": {
+        "ready": 217,
+        "loading": 0,
+        "waiting": 0,
+        "error": 0
+      },
+      "scope": [
+        "Minute clock/pause/held movement/zoning/day jump/cancel",
+        "Eightroom collision/trade and all64wholeimage contain",
+        "IndexedDB namedslots/autosave/export/import/oldstate",
+        "Multicity/research/culture/guardedtrade/rivers/villageinteractions",
+        "Eightcities1000residents short artificialChrome simulation/render fixture",
+        "Depthorder/seasonaloutfit/overviewgroundcache invalidation"
+      ],
+      "performanceSample": "Actual isolated local Chrome shortfixture full5062plans/38.1ms,auto2097plans/24.5ms;6overviewdraws mean12.32ms; not long-duration Chrome guarantee."
+    },
+    "stableSimulationCodeHashesVerified": true,
+    "exactPublishedRuntimeAndWorkPngs": {
+      "status": "passed",
+      "url": "https://genesis.catbluestar0416.workers.dev/",
+      "featureCommit": "13f66b637178904d302492b4388ce6a9ac8b904a",
+      "scope": "publicHTTP fullbytes,4newworkPNGs plus manifest and3retained-home-fix modules",
+      "files": [
+        {
+          "file": "assets/manifest.js",
+          "bytes": 12196,
+          "sha256": "87e08837d407c657affe955659a7872c8f7b17fda980882e340be81435017ac4",
+          "status": "exact-published-bytes"
+        },
+        {
+          "file": "js/game.js",
+          "bytes": 72496,
+          "sha256": "85ad170d88f54c679220dbc2a388b1883b12fb95c522e0c04c7742953aed0d98",
+          "status": "exact-published-bytes"
+        },
+        {
+          "file": "js/render.js",
+          "bytes": 22355,
+          "sha256": "390dad44e04235f29c0aa821ea8c14a5a478274d4845ca0b8db39c3353216b2d",
+          "status": "exact-published-bytes"
+        },
+        {
+          "file": "js/scenes.js",
+          "bytes": 13254,
+          "sha256": "d3b8d870d99cabf93e77a36356ec6e31e58130851aae1b158ae35d622c561b34",
+          "status": "exact-published-bytes"
+        },
+        {
+          "file": "assets/characters/work-tools.png",
+          "bytes": 39748,
+          "sha256": "924d9a0fe24cc719d63862df62a96c9a4c22f32f9b5c3ebe6283c4c534c983e2",
+          "status": "exact-published-bytes"
+        },
+        {
+          "file": "assets/characters/adult-farm.png",
+          "bytes": 33584,
+          "sha256": "3d1a75292b48263b970b73dad9b693c844da26b5fbd6527cb9712f293fcd3843",
+          "status": "exact-published-bytes"
+        },
+        {
+          "file": "assets/characters/adult-chop.png",
+          "bytes": 33279,
+          "sha256": "1a1b735f51e14abc8d67f6ad669efba0c0daea16592b7392a90cc1015f0c4126",
+          "status": "exact-published-bytes"
+        },
+        {
+          "file": "assets/characters/adult-mine.png",
+          "bytes": 34131,
+          "sha256": "5299c6fa10b0d70ddd42a56fee1de6dcd7d5223bbac2c49254caa92e831e5a83",
+          "status": "exact-published-bytes"
+        }
+      ]
+    },
+    "focusedLocalWorkPlayback": {
+      "status": "passed",
+      "adultFrames": 48,
+      "winterFrames": 48,
+      "production": [
+        {
+          "kind": "farm",
+          "command": "harvest",
+          "delta": {
+            "food": 4,
+            "wood": 0,
+            "ore": 0,
+            "fiber": 0,
+            "energy": -2
+          }
+        },
+        {
+          "kind": "chop",
+          "command": "gather",
+          "delta": {
+            "food": 0,
+            "wood": 1,
+            "ore": 0,
+            "fiber": 1,
+            "energy": -2
+          }
+        },
+        {
+          "kind": "mine",
+          "command": "mine",
+          "delta": {
+            "food": 0,
+            "wood": 0,
+            "ore": 1,
+            "fiber": 0,
+            "energy": -2
+          }
+        }
+      ],
+      "simulationMutation": "none",
+      "winterCoat": "retained",
+      "densityAndFeet": "passed",
+      "failedActionAnimation": "none",
+      "pageErrors": []
+    },
+    "inheritedNodeRegressionsSourceHashesStillMatch": true,
+    "immutablePrepublicationEvidence": "checkpoints/2026-11-23-194023-final109-art-regression-verified.json"
+  },
+  "runtimeSha256": {
+    "assets/manifest.js": "87e08837d407c657affe955659a7872c8f7b17fda980882e340be81435017ac4",
+    "index.html": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76",
+    "js/art.js": "4175fe1c3301ef4682ce26ecf22315aac913fb9db86d37040c22718e30a1d868",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "js/chunks.js": "d259cc450f786677fdf9d627189eb799714e95e048be4bcdd91c0e8ed071a394",
+    "js/city.js": "4564580e38359e0e072fdd0984813f02b2c04fc698fea5d3fcd1cb4fba52ceab",
+    "js/civilization.js": "67986bc99598a91cc0ccdfb310bf60edd9268a7e2318effbfe314f4ebacb6fbc",
+    "js/clock.js": "f6e2870169854018044605a5ed818ec949fd1a83de41a06f1b165c01ad4c26b0",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/economy.js": "1d85d44a03b04e329ac6325fdf86aa2206eab48253450aeeffcf4ba72b365f9f",
+    "js/game.js": "85ad170d88f54c679220dbc2a388b1883b12fb95c522e0c04c7742953aed0d98",
+    "js/input.js": "a79be5bddfc519636c1495b286af5c66a1026efe9f2eb14d269706f804df142c",
+    "js/interface.js": "4a23fc85f4860d2e3d2f353102060315c8f6c59a9e523c6ce299492fe7b9172b",
+    "js/motion.js": "21fe790d6226614406379f836765b702f36b153eb407d570f157972ae3132a0f",
+    "js/player-life.js": "51878d4739d19afe4af95a25174b8c4c872b19c27cfef27d018f7d3e94d8c582",
+    "js/regions.js": "9ef8b7a033648e27891b10b40d62101a45244fd041134d2a7a6751be1135853c",
+    "js/render.js": "390dad44e04235f29c0aa821ea8c14a5a478274d4845ca0b8db39c3353216b2d",
+    "js/scenes.js": "d3b8d870d99cabf93e77a36356ec6e31e58130851aae1b158ae35d622c561b34",
+    "js/simulation.js": "3e51d5ea822f10fe3a83d1c56b3f571134688e09c2d9bc1f501e5fdb2f7d7c4a",
+    "js/storage.js": "c23d8d41e8a99fbc22e71a7470aa992a7a649cef7ac7f5f597051df43e119111",
+    "js/village.js": "73ffb44e1e6af7c2a4a681eb54580900df77f0902454b69a298a8ae62d1e7591",
+    "js/world-index.js": "2cf61c6520e9fd9271530ef63dbcb9df29fedce1a9fd350c87b1917697f63487",
+    "js/worldgen.js": "384585e552f154eaa20e31908324890bdc07834d3b21e4f07c5878a239870038",
+    "styles/game.css": "ee9232ca1478f30c7dcded82d519924d7d3a2e3ea3546e76e32bcda2222ae63f"
+  },
+  "publication": {
+    "authorization": "使用者明確授權合入main並繼續剩餘，授權持續有效",
+    "stateAtSnapshot": "all109-published-and-actual-public-Chrome-verified",
+    "pendingArtDisabled": true,
+    "deploymentConfigChanged": false,
+    "lastVerifiedPublicDeployment": {
+      "url": "https://genesis.catbluestar0416.workers.dev/",
+      "acceptedFiles": 109,
+      "verified": true,
+      "commit": "13f66b637178904d302492b4388ce6a9ac8b904a",
+      "tree": "2a03d91b58b4ae9ae26dd5d0c3e8f0b1f447d736",
+      "evidence": "art-inbox/revalidation/public-genesis-109-report.json",
+      "ready": 217,
+      "waiting": 0,
+      "error": 0
+    },
+    "verifyPublicDeploymentAfterThisBatch": false
+  },
+  "retainedEngineeringFixes": {
+    "homePresence": {
+      "commit": "830500e4430263a6dae900edaf38828134fc2d53",
+      "node": "passed",
+      "localChromeSession": 3790,
+      "publicChromeSession": 85988,
+      "publicStatus": "passed",
+      "scope": "三級住宅逐分鐘返家／最後步／室內隱藏／離家／總覽／屋外互動／舊存檔／390px",
+      "functionalChrome1000ResidentsSession": 9276,
+      "codeHashesStillMatchPublic": true
+    }
+  },
+  "coordination": {
+    "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+    "transportOnlyWork": "01a203e6-6071-78c3-b62d-6a12be9bac92",
+    "neverSendInstructionsTo": "程式專案發想6afd50d7-92d4-83ee-93f0-a3a6c616390f"
+  },
+  "previousCheckpoint": {
+    "schemaVersion": 1,
+    "id": "2026-11-23-194023-final109-art-regression-verified",
+    "snapshot": "checkpoints/2026-11-23-194023-final109-art-regression-verified.json",
+    "sha256": "8e474cd8a17f7b59339e2e7091e605f3d8eff4952ed4e756e4236d55efc34163",
+    "recordedAt": "2026-11-23T19:40:23+08:00"
+  },
+  "resumeSteps": [
+    "本輪現行109素材契約及住宅歇息顯示修正已完成；等待使用者下一個指令，不自行開新版本或新增美術需求。",
+    "下次先核main／工程分支與本快照，保留全部已驗109PNG／64獨立前景／96工作格和住宅830500e，不重做同hash已過模擬。",
+    "正式美術仍只給圖書館素材上傳驗證；原成人／原工具／正式PNG及來源ledger保留，不續傳已封存大原稿或舊退稿。",
+    "未來路線圖如實體倉庫／完整破產／離線演化等未因此宣稱完成；須依使用者新需求另開工程批次。"
+  ],
+  "sourceBridges": {
+    "nativeWork": {
+      "commit": "bbd43eff5c376d858f862f44928fe5822dc9a317",
+      "metadata": "tests/fixtures/work-native-reference.json",
+      "publicFullBytesVerified": true,
+      "publicEvidence": "art-inbox/revalidation/native-work-source-bridge-public-report.json",
+      "purpose": "read-only originals for ChatGPT art and engineering regression; not final repaired work art",
+      "artReception": {
+        "originalPngs": {
+          "adult": {
+            "bytes": 36544,
+            "sha256": "46fdd6e6264a886400cd7c3efea6afa10efa26bfe035a66831c907ed94d94cdb",
+            "complete": true,
+            "independentNonceChallengeVerified": true,
+            "challengeReceipt": "1b9e7301-ec70-42f7-8a82-d05c23b84ef1",
+            "lastReceiptMessage": "6c16618e-514e-4f8b-b294-bde4c5caeed0"
+          },
+          "work-tools": {
+            "bytes": 38448,
+            "sha256": "c7f2f22e80e23da10a3d3f692a7f19198b304d2c9fc7195c14072f62fe113f23",
+            "complete": true,
+            "independentNonceChallengeVerified": true,
+            "challengeReceipt": "752147ef-8c3b-4497-a2b0-72654d18765d",
+            "lastReceiptMessage": "0b44a631-2f6b-467f-9bb3-09790a17ba21"
+          }
+        },
+        "bothComplete": true,
+        "independentNonceChallenge": "both matched actual engineering original PNG bytes; expected challenge hashes were not disclosed before art response",
+        "phase": "first formal work-tools requested; no final work PNG integrated yet",
+        "toolboxContract": "tests/fixtures/tool-anchor-reference.json tolerance3 unchanged",
+        "adultHeadColorRequirement": "454 native unique RGBA in four preparation heads; keep RGBA, no palette quantization",
+        "receiverEvidence": "art-inbox/transfers/native-art-references/receipts/both-original-pngs-nonce-verified.json"
+      }
+    }
+  },
+  "completionScope": "Current109-file GENESIS art-completion contract and requested home-rest visibility fix; future roadmap features remain separate."
+}
