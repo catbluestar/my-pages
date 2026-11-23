@@ -226,3 +226,9 @@ ChatGPT在原環境實際對照完整原稿與正式PNG審定，來源JSON提交
 
 ### 2026-11-23：原生工作圖唯讀交接橋接
 旅館正式批已89／109並公開驗證，剩20。美術環境未找到指定原成人／工具檔，工程保有兩份完整原bytes並已驗SHA／Git blob／CRC，因此增加tests/fixtures下的兩個native-reference PNG及來源JSON供重新取得；原生缺陷工具僅參考，不加入正式素材manifest、不改遊戲顯示／部署。後續96工作幀仍由指定ChatGPT修正審定，不能把參考搬運視為新美術完成。
+
+### school完整8件正式驗收（2026-11-23）
+
+ChatGPT在原環境實際對照完整原稿與正式PNG審定，來源JSON提交7bb9d22628e823daf1305bf768c3d46841d79e91。工程獨立核完整PNG bytes／Git blob／SHA256／CRC／4px透明、逐件可見構件與真Chrome整室全圖等比／原碰撞；收到原PNG bytes原樣整合，不代畫／重編碼。高解析原稿仍由美術環境保有，未冒稱工程下載。有限色盤後期由ChatGPT負責並重新審定，若有色階／半透明變化已如實記錄，不冒稱與原RGBA逐像素相同。
+
+正式整合Chrome 97實檔／159區域、205ready／12waiting／0loading／error，八室／圖示通過，工作播放仍pending，使用開發待件旗標，非全項終驗。完整室內：library/bakery/smith/market/tailor/inn/school；總計97／109接受、12待（其餘1室8件及工作4件）。依已取得main授權分批發布，再驗公開站。正確網址為https://genesis.catbluestar0416.workers.dev/，不更動部署設定；模擬規則未變，不重跑相同長模擬。全109無略過與必要終驗仍待。

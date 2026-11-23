@@ -4701,6 +4701,1022 @@
         "allowPending": true,
         "screenshot": "art-inbox/revalidation/screenshots-89/interior-inn.png"
       }
+    },
+    {
+      "id": "school-left",
+      "file": "assets/interiors/school/left.png",
+      "blob": "731ac72cbaa41934eabc746f422c6de74181bfe2",
+      "sha256": "63bd4db436df74e4e2e48f7c8133a27a1c8b089d0d2bed0c395b3ecd8eef01d7",
+      "status": "accepted",
+      "sourceCommit": "7970520e4e31cc1167abb9b8203c2a1d4a034aed",
+      "original": {
+        "path": "本對話備份 school/left-source.png",
+        "width": 380,
+        "height": 289,
+        "bytes": 211139,
+        "sha256": "ec273065ba0a2437b0214c15ad1001da9d235dd4e0a7cb91a47911fc1d17d03d",
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "24f65642-fb30-4dba-aabd-e10ec5e3ad6e"
+      },
+      "artReview": "黑板木框與圖案、地球儀、兩組完整桌椅各有腳及橫檔、白紙書頁和粉筆完整；原稿與正式透明P64逐件對照保留完整外輪廓，白色紙張／桌布／窗簾為不透明，四側4px alpha=0；減色改變部分色階，與原稿非逐像素相同。",
+      "artReviewDocument": {
+        "path": "art-review/deliveries/school.json",
+        "commit": "7bb9d22628e823daf1305bf768c3d46841d79e91"
+      },
+      "engineeringReview": [
+        "GitHub完整原PNG bytes／blob／SHA256／PNG CRC及4px透明通過，未重繪或重編碼。",
+        "黑板完整外框／底座、雙課桌桌面、兩張椅背與椅腳、書本、左牆掛畫及右地球儀全幅完整。",
+        "真Chrome整張五參數drawImage等比／可見構件／原碰撞通過。",
+        "正式整合Chrome 97實檔／159區域通過，205ready／12waiting／0loading／error；八室與圖示通過。"
+      ],
+      "gameEvidence": {
+        "status": "passed",
+        "session": 66663,
+        "screenshot": "interior-school-eight-candidates.png",
+        "previewOnly": true,
+        "formalManifestUnchanged": true,
+        "sourceReview": "recorded-separately-in-art-ledger",
+        "wholeImageCalls": {
+          "window": [
+            [
+              120,
+              15,
+              96,
+              72
+            ],
+            [
+              720,
+              15,
+              96,
+              72
+            ]
+          ],
+          "decor": [
+            [
+              32,
+              8,
+              72,
+              72
+            ]
+          ],
+          "door": [
+            [
+              432,
+              504,
+              96,
+              72
+            ]
+          ],
+          "left": [
+            [
+              72,
+              96,
+              144,
+              96
+            ]
+          ],
+          "right": [
+            [
+              744,
+              96,
+              144,
+              96
+            ]
+          ],
+          "extra": [
+            [
+              96,
+              288,
+              144,
+              96
+            ],
+            [
+              720,
+              288,
+              144,
+              96
+            ]
+          ],
+          "counter": [
+            [
+              336,
+              192,
+              288,
+              48
+            ]
+          ],
+          "rug": [
+            [
+              288,
+              244.8,
+              384,
+              230.39999999999998
+            ]
+          ]
+        },
+        "collisions": "passed"
+      },
+      "reviewedAt": "2026-11-23T13:39:08+08:00",
+      "integratedGameEvidence": {
+        "session": 47861,
+        "files": 97,
+        "regions": 159,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-97/interior-school.png"
+      }
+    },
+    {
+      "id": "school-right",
+      "file": "assets/interiors/school/right.png",
+      "blob": "aa7b42705c17c028d44d8c50e78de26ac97a6e91",
+      "sha256": "0320b023c29397f5fed7911193fbca9df9a7122487a5945fd069f757bfbc941b",
+      "status": "accepted",
+      "sourceCommit": "7970520e4e31cc1167abb9b8203c2a1d4a034aed",
+      "original": {
+        "path": "本對話備份 school/right-source.png",
+        "width": 346,
+        "height": 288,
+        "bytes": 188032,
+        "sha256": "01fd49c76450e7db8b516ef133bec4cce76197b29c360ebe4d97ab671937e45c",
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "24f65642-fb30-4dba-aabd-e10ec5e3ad6e"
+      },
+      "artReview": "書櫃左右立柱、頂部獎牌與卷軸、滿架書冊、兩抽屜及底腳和右壁燈完整；原稿與正式透明P64逐件對照保留完整外輪廓，白色紙張／桌布／窗簾為不透明，四側4px alpha=0；減色改變部分色階，與原稿非逐像素相同。",
+      "artReviewDocument": {
+        "path": "art-review/deliveries/school.json",
+        "commit": "7bb9d22628e823daf1305bf768c3d46841d79e91"
+      },
+      "engineeringReview": [
+        "GitHub完整原PNG bytes／blob／SHA256／PNG CRC及4px透明通過，未重繪或重編碼。",
+        "左右側板、頂板／底座與底腳、兩排完整層板與書冊、完整書本旗幟及右掛燈。",
+        "真Chrome整張五參數drawImage等比／可見構件／原碰撞通過。",
+        "正式整合Chrome 97實檔／159區域通過，205ready／12waiting／0loading／error；八室與圖示通過。"
+      ],
+      "gameEvidence": {
+        "status": "passed",
+        "session": 66663,
+        "screenshot": "interior-school-eight-candidates.png",
+        "previewOnly": true,
+        "formalManifestUnchanged": true,
+        "sourceReview": "recorded-separately-in-art-ledger",
+        "wholeImageCalls": {
+          "window": [
+            [
+              120,
+              15,
+              96,
+              72
+            ],
+            [
+              720,
+              15,
+              96,
+              72
+            ]
+          ],
+          "decor": [
+            [
+              32,
+              8,
+              72,
+              72
+            ]
+          ],
+          "door": [
+            [
+              432,
+              504,
+              96,
+              72
+            ]
+          ],
+          "left": [
+            [
+              72,
+              96,
+              144,
+              96
+            ]
+          ],
+          "right": [
+            [
+              744,
+              96,
+              144,
+              96
+            ]
+          ],
+          "extra": [
+            [
+              96,
+              288,
+              144,
+              96
+            ],
+            [
+              720,
+              288,
+              144,
+              96
+            ]
+          ],
+          "counter": [
+            [
+              336,
+              192,
+              288,
+              48
+            ]
+          ],
+          "rug": [
+            [
+              288,
+              244.8,
+              384,
+              230.39999999999998
+            ]
+          ]
+        },
+        "collisions": "passed"
+      },
+      "reviewedAt": "2026-11-23T13:39:08+08:00",
+      "integratedGameEvidence": {
+        "session": 47861,
+        "files": 97,
+        "regions": 159,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-97/interior-school.png"
+      }
+    },
+    {
+      "id": "school-extra",
+      "file": "assets/interiors/school/extra.png",
+      "blob": "4d2ab1bf5dcfc0267afd1ee9b44a9d2f6b643f21",
+      "sha256": "9f0a2177f4841463071cc6709f5b0b7a72f0197d898bd7ce17eaf1e128686969",
+      "status": "accepted",
+      "sourceCommit": "7970520e4e31cc1167abb9b8203c2a1d4a034aed",
+      "original": {
+        "path": "本對話備份 school/extra-source.png",
+        "width": 265,
+        "height": 259,
+        "bytes": 138142,
+        "sha256": "e2b480e6e4d4eea80861a76e10aa30aaac96976adb540fbff4f7b8c21626ff46",
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "24f65642-fb30-4dba-aabd-e10ec5e3ad6e"
+      },
+      "artReview": "閱讀圓桌、左右兩椅及腳、白色花邊桌布、打開的白紙書頁與花盆完整；原稿與正式透明P64逐件對照保留完整外輪廓，白色紙張／桌布／窗簾為不透明，四側4px alpha=0；減色改變部分色階，與原稿非逐像素相同。",
+      "artReviewDocument": {
+        "path": "art-review/deliveries/school.json",
+        "commit": "7bb9d22628e823daf1305bf768c3d46841d79e91"
+      },
+      "engineeringReview": [
+        "GitHub完整原PNG bytes／blob／SHA256／PNG CRC及4px透明通過，未重繪或重編碼。",
+        "整圓桌、白桌布、桌腳與雙椅背／椅腳、後方書架與盆花完整。",
+        "真Chrome整張五參數drawImage等比／可見構件／原碰撞通過。",
+        "正式整合Chrome 97實檔／159區域通過，205ready／12waiting／0loading／error；八室與圖示通過。"
+      ],
+      "gameEvidence": {
+        "status": "passed",
+        "session": 66663,
+        "screenshot": "interior-school-eight-candidates.png",
+        "previewOnly": true,
+        "formalManifestUnchanged": true,
+        "sourceReview": "recorded-separately-in-art-ledger",
+        "wholeImageCalls": {
+          "window": [
+            [
+              120,
+              15,
+              96,
+              72
+            ],
+            [
+              720,
+              15,
+              96,
+              72
+            ]
+          ],
+          "decor": [
+            [
+              32,
+              8,
+              72,
+              72
+            ]
+          ],
+          "door": [
+            [
+              432,
+              504,
+              96,
+              72
+            ]
+          ],
+          "left": [
+            [
+              72,
+              96,
+              144,
+              96
+            ]
+          ],
+          "right": [
+            [
+              744,
+              96,
+              144,
+              96
+            ]
+          ],
+          "extra": [
+            [
+              96,
+              288,
+              144,
+              96
+            ],
+            [
+              720,
+              288,
+              144,
+              96
+            ]
+          ],
+          "counter": [
+            [
+              336,
+              192,
+              288,
+              48
+            ]
+          ],
+          "rug": [
+            [
+              288,
+              244.8,
+              384,
+              230.39999999999998
+            ]
+          ]
+        },
+        "collisions": "passed"
+      },
+      "reviewedAt": "2026-11-23T13:39:08+08:00",
+      "integratedGameEvidence": {
+        "session": 47861,
+        "files": 97,
+        "regions": 159,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-97/interior-school.png"
+      }
+    },
+    {
+      "id": "school-counter",
+      "file": "assets/interiors/school/counter.png",
+      "blob": "18d667406403c59a7b678b59709b8b87d071c3ff",
+      "sha256": "ad40d295d7b11173a45c39e37f2d41c1b1a12951753b11731dee6b0d4e129ac3",
+      "status": "accepted",
+      "sourceCommit": "7970520e4e31cc1167abb9b8203c2a1d4a034aed",
+      "original": {
+        "path": "本對話備份 school/counter-source.png",
+        "width": 406,
+        "height": 182,
+        "bytes": 123338,
+        "sha256": "cac729f678a0963e333df60a9aa36f4c904f828da9d151532d46ab081188efcb",
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "24f65642-fb30-4dba-aabd-e10ec5e3ad6e"
+      },
+      "artReview": "低長教師講臺原本完整原稿經比例調整：保留左右完整立板、長台面與兩端腳、書本、搖鈴、羽毛筆與墨瓶及中央書徽，正式 288×48 畫布內完整；原稿與正式透明P64逐件對照保留完整外輪廓，白色紙張／桌布／窗簾為不透明，四側4px alpha=0；減色改變部分色階，與原稿非逐像素相同。",
+      "artReviewDocument": {
+        "path": "art-review/deliveries/school.json",
+        "commit": "7bb9d22628e823daf1305bf768c3d46841d79e91"
+      },
+      "engineeringReview": [
+        "GitHub完整原PNG bytes／blob／SHA256／PNG CRC及4px透明通過，未重繪或重編碼。",
+        "低長講台連續台面、左右邊柱、全底座、底腳與書本／羽筆構件完整。",
+        "真Chrome整張五參數drawImage等比／可見構件／原碰撞通過。",
+        "正式整合Chrome 97實檔／159區域通過，205ready／12waiting／0loading／error；八室與圖示通過。"
+      ],
+      "gameEvidence": {
+        "status": "passed",
+        "session": 66663,
+        "screenshot": "interior-school-eight-candidates.png",
+        "previewOnly": true,
+        "formalManifestUnchanged": true,
+        "sourceReview": "recorded-separately-in-art-ledger",
+        "wholeImageCalls": {
+          "window": [
+            [
+              120,
+              15,
+              96,
+              72
+            ],
+            [
+              720,
+              15,
+              96,
+              72
+            ]
+          ],
+          "decor": [
+            [
+              32,
+              8,
+              72,
+              72
+            ]
+          ],
+          "door": [
+            [
+              432,
+              504,
+              96,
+              72
+            ]
+          ],
+          "left": [
+            [
+              72,
+              96,
+              144,
+              96
+            ]
+          ],
+          "right": [
+            [
+              744,
+              96,
+              144,
+              96
+            ]
+          ],
+          "extra": [
+            [
+              96,
+              288,
+              144,
+              96
+            ],
+            [
+              720,
+              288,
+              144,
+              96
+            ]
+          ],
+          "counter": [
+            [
+              336,
+              192,
+              288,
+              48
+            ]
+          ],
+          "rug": [
+            [
+              288,
+              244.8,
+              384,
+              230.39999999999998
+            ]
+          ]
+        },
+        "collisions": "passed"
+      },
+      "reviewedAt": "2026-11-23T13:39:08+08:00",
+      "integratedGameEvidence": {
+        "session": 47861,
+        "files": 97,
+        "regions": 159,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-97/interior-school.png"
+      }
+    },
+    {
+      "id": "school-rug",
+      "file": "assets/interiors/school/rug.png",
+      "blob": "6d4897bb8e264ecf4ac36019b350eccb92a268e9",
+      "sha256": "ef131430be6a8bb6e31ef1d1b6bb9b0f6bfdfbca4adca9c3433fbc3beaf4b75c",
+      "status": "accepted",
+      "sourceCommit": "7970520e4e31cc1167abb9b8203c2a1d4a034aed",
+      "original": {
+        "path": "本對話備份 school/rug-source.png",
+        "width": 414,
+        "height": 194,
+        "bytes": 167739,
+        "sha256": "323a4ba806b74cdd0eb1da4db6bac957c3aa405e28c03b2a3ed154e39d123da0",
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "24f65642-fb30-4dba-aabd-e10ec5e3ad6e"
+      },
+      "artReview": "藍金地毯四角金紋、全周連續織邊、兩側流蘇與中央白色書頁／桂冠完整；原稿與正式透明P64逐件對照保留完整外輪廓，白色紙張／桌布／窗簾為不透明，四側4px alpha=0；減色改變部分色階，與原稿非逐像素相同。",
+      "artReviewDocument": {
+        "path": "art-review/deliveries/school.json",
+        "commit": "7bb9d22628e823daf1305bf768c3d46841d79e91"
+      },
+      "engineeringReview": [
+        "GitHub完整原PNG bytes／blob／SHA256／PNG CRC及4px透明通過，未重繪或重編碼。",
+        "四角金框與連續藍金邊、左右兩排完整流蘇、中央完整書本與兩側月桂紋，遊戲整張等比。",
+        "真Chrome整張五參數drawImage等比／可見構件／原碰撞通過。",
+        "正式整合Chrome 97實檔／159區域通過，205ready／12waiting／0loading／error；八室與圖示通過。"
+      ],
+      "gameEvidence": {
+        "status": "passed",
+        "session": 66663,
+        "screenshot": "interior-school-eight-candidates.png",
+        "previewOnly": true,
+        "formalManifestUnchanged": true,
+        "sourceReview": "recorded-separately-in-art-ledger",
+        "wholeImageCalls": {
+          "window": [
+            [
+              120,
+              15,
+              96,
+              72
+            ],
+            [
+              720,
+              15,
+              96,
+              72
+            ]
+          ],
+          "decor": [
+            [
+              32,
+              8,
+              72,
+              72
+            ]
+          ],
+          "door": [
+            [
+              432,
+              504,
+              96,
+              72
+            ]
+          ],
+          "left": [
+            [
+              72,
+              96,
+              144,
+              96
+            ]
+          ],
+          "right": [
+            [
+              744,
+              96,
+              144,
+              96
+            ]
+          ],
+          "extra": [
+            [
+              96,
+              288,
+              144,
+              96
+            ],
+            [
+              720,
+              288,
+              144,
+              96
+            ]
+          ],
+          "counter": [
+            [
+              336,
+              192,
+              288,
+              48
+            ]
+          ],
+          "rug": [
+            [
+              288,
+              244.8,
+              384,
+              230.39999999999998
+            ]
+          ]
+        },
+        "collisions": "passed"
+      },
+      "reviewedAt": "2026-11-23T13:39:08+08:00",
+      "integratedGameEvidence": {
+        "session": 47861,
+        "files": 97,
+        "regions": 159,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-97/interior-school.png"
+      }
+    },
+    {
+      "id": "school-window",
+      "file": "assets/interiors/school/window.png",
+      "blob": "6b081661adde99cde0fcfeeb03c19398e4e338de",
+      "sha256": "8cf030a6f82c2eb041ce0e9985d8a642ed2a6465ec1b678ebbf798c7ec3af6aa",
+      "status": "accepted",
+      "sourceCommit": "0dfda67b1ccaf161ef4683333e3ee5b6f34cb071",
+      "original": {
+        "path": "本對話備份 school/window-source.png",
+        "width": 272,
+        "height": 216,
+        "bytes": 112823,
+        "sha256": "54556f46c0a75aa0be6f1c0666d7b4b1c8a0b8cbb84c2283e13da684cfdbdb76",
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "24f65642-fb30-4dba-aabd-e10ec5e3ad6e"
+      },
+      "artReview": "窗框雙片玻璃、左右完整白窗簾、底部花臺及白花完整；原稿與正式透明P64逐件對照保留完整外輪廓，白色紙張／桌布／窗簾為不透明，四側4px alpha=0；減色改變部分色階，與原稿非逐像素相同。",
+      "artReviewDocument": {
+        "path": "art-review/deliveries/school.json",
+        "commit": "7bb9d22628e823daf1305bf768c3d46841d79e91"
+      },
+      "engineeringReview": [
+        "GitHub完整原PNG bytes／blob／SHA256／PNG CRC及4px透明通過，未重繪或重編碼。",
+        "完整頂桿與兩窗簾、窗框／窗格、下方花臺。",
+        "真Chrome整張五參數drawImage等比／可見構件／原碰撞通過。",
+        "正式整合Chrome 97實檔／159區域通過，205ready／12waiting／0loading／error；八室與圖示通過。"
+      ],
+      "gameEvidence": {
+        "status": "passed",
+        "session": 66663,
+        "screenshot": "interior-school-eight-candidates.png",
+        "previewOnly": true,
+        "formalManifestUnchanged": true,
+        "sourceReview": "recorded-separately-in-art-ledger",
+        "wholeImageCalls": {
+          "window": [
+            [
+              120,
+              15,
+              96,
+              72
+            ],
+            [
+              720,
+              15,
+              96,
+              72
+            ]
+          ],
+          "decor": [
+            [
+              32,
+              8,
+              72,
+              72
+            ]
+          ],
+          "door": [
+            [
+              432,
+              504,
+              96,
+              72
+            ]
+          ],
+          "left": [
+            [
+              72,
+              96,
+              144,
+              96
+            ]
+          ],
+          "right": [
+            [
+              744,
+              96,
+              144,
+              96
+            ]
+          ],
+          "extra": [
+            [
+              96,
+              288,
+              144,
+              96
+            ],
+            [
+              720,
+              288,
+              144,
+              96
+            ]
+          ],
+          "counter": [
+            [
+              336,
+              192,
+              288,
+              48
+            ]
+          ],
+          "rug": [
+            [
+              288,
+              244.8,
+              384,
+              230.39999999999998
+            ]
+          ]
+        },
+        "collisions": "passed"
+      },
+      "reviewedAt": "2026-11-23T13:39:08+08:00",
+      "integratedGameEvidence": {
+        "session": 47861,
+        "files": 97,
+        "regions": 159,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-97/interior-school.png"
+      }
+    },
+    {
+      "id": "school-decor",
+      "file": "assets/interiors/school/decor.png",
+      "blob": "c51e387a272be354dcff16e5f58112517424ce38",
+      "sha256": "a25d730675e648fb8d965b493802d9b4ab610a1f4c2cc571484e9194a4426ef2",
+      "status": "accepted",
+      "sourceCommit": "0dfda67b1ccaf161ef4683333e3ee5b6f34cb071",
+      "original": {
+        "path": "本對話備份 school/decor-source.png",
+        "width": 260,
+        "height": 225,
+        "bytes": 111370,
+        "sha256": "0e4f59886300779f3eeb2652ea8a28ad2d86046b9af7e05f73a9114a7faf0cb9",
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "24f65642-fb30-4dba-aabd-e10ec5e3ad6e"
+      },
+      "artReview": "書本旗幟、木桿、左側金色燈、藤葉垂飾及末端完整；原稿與正式透明P64逐件對照保留完整外輪廓，白色紙張／桌布／窗簾為不透明，四側4px alpha=0；減色改變部分色階，與原稿非逐像素相同。",
+      "artReviewDocument": {
+        "path": "art-review/deliveries/school.json",
+        "commit": "7bb9d22628e823daf1305bf768c3d46841d79e91"
+      },
+      "engineeringReview": [
+        "GitHub完整原PNG bytes／blob／SHA256／PNG CRC及4px透明通過，未重繪或重編碼。",
+        "左掛燈及右書本掛旗完整，包括吊環與底部。",
+        "真Chrome整張五參數drawImage等比／可見構件／原碰撞通過。",
+        "正式整合Chrome 97實檔／159區域通過，205ready／12waiting／0loading／error；八室與圖示通過。"
+      ],
+      "gameEvidence": {
+        "status": "passed",
+        "session": 66663,
+        "screenshot": "interior-school-eight-candidates.png",
+        "previewOnly": true,
+        "formalManifestUnchanged": true,
+        "sourceReview": "recorded-separately-in-art-ledger",
+        "wholeImageCalls": {
+          "window": [
+            [
+              120,
+              15,
+              96,
+              72
+            ],
+            [
+              720,
+              15,
+              96,
+              72
+            ]
+          ],
+          "decor": [
+            [
+              32,
+              8,
+              72,
+              72
+            ]
+          ],
+          "door": [
+            [
+              432,
+              504,
+              96,
+              72
+            ]
+          ],
+          "left": [
+            [
+              72,
+              96,
+              144,
+              96
+            ]
+          ],
+          "right": [
+            [
+              744,
+              96,
+              144,
+              96
+            ]
+          ],
+          "extra": [
+            [
+              96,
+              288,
+              144,
+              96
+            ],
+            [
+              720,
+              288,
+              144,
+              96
+            ]
+          ],
+          "counter": [
+            [
+              336,
+              192,
+              288,
+              48
+            ]
+          ],
+          "rug": [
+            [
+              288,
+              244.8,
+              384,
+              230.39999999999998
+            ]
+          ]
+        },
+        "collisions": "passed"
+      },
+      "reviewedAt": "2026-11-23T13:39:08+08:00",
+      "integratedGameEvidence": {
+        "session": 47861,
+        "files": 97,
+        "regions": 159,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-97/interior-school.png"
+      }
+    },
+    {
+      "id": "school-door",
+      "file": "assets/interiors/school/door.png",
+      "blob": "7a9dccaa7cc482cf61fd690786bd2b95d6efe290",
+      "sha256": "fa1ef8dad437398523b575773ab80e98139547477a63baa7fa53f0037d7712a9",
+      "status": "accepted",
+      "sourceCommit": "0dfda67b1ccaf161ef4683333e3ee5b6f34cb071",
+      "original": {
+        "path": "本對話備份 school/door-source.png",
+        "width": 226,
+        "height": 253,
+        "bytes": 104195,
+        "sha256": "2394fb33acbcf5f2049e0c4669e16cb282261b965cf24e648d360440191832b2",
+        "kind": "original-reviewed-by-art-lead-in-original-session",
+        "artChat": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+        "receivedByEngineering": false,
+        "githubCommit": null,
+        "visualEvidenceMessage": "24f65642-fb30-4dba-aabd-e10ec5e3ad6e"
+      },
+      "artReview": "木拱頂、兩側柱腳、完整上下木門板、白窗玻璃、把手、門徽及下門檻完整；原稿與正式透明P64逐件對照保留完整外輪廓，白色紙張／桌布／窗簾為不透明，四側4px alpha=0；減色改變部分色階，與原稿非逐像素相同。",
+      "artReviewDocument": {
+        "path": "art-review/deliveries/school.json",
+        "commit": "7bb9d22628e823daf1305bf768c3d46841d79e91"
+      },
+      "engineeringReview": [
+        "GitHub完整原PNG bytes／blob／SHA256／PNG CRC及4px透明通過，未重繪或重編碼。",
+        "圓拱頂框、左右立柱、完整門板／窗格／把手／門檻。",
+        "真Chrome整張五參數drawImage等比／可見構件／原碰撞通過。",
+        "正式整合Chrome 97實檔／159區域通過，205ready／12waiting／0loading／error；八室與圖示通過。"
+      ],
+      "gameEvidence": {
+        "status": "passed",
+        "session": 66663,
+        "screenshot": "interior-school-eight-candidates.png",
+        "previewOnly": true,
+        "formalManifestUnchanged": true,
+        "sourceReview": "recorded-separately-in-art-ledger",
+        "wholeImageCalls": {
+          "window": [
+            [
+              120,
+              15,
+              96,
+              72
+            ],
+            [
+              720,
+              15,
+              96,
+              72
+            ]
+          ],
+          "decor": [
+            [
+              32,
+              8,
+              72,
+              72
+            ]
+          ],
+          "door": [
+            [
+              432,
+              504,
+              96,
+              72
+            ]
+          ],
+          "left": [
+            [
+              72,
+              96,
+              144,
+              96
+            ]
+          ],
+          "right": [
+            [
+              744,
+              96,
+              144,
+              96
+            ]
+          ],
+          "extra": [
+            [
+              96,
+              288,
+              144,
+              96
+            ],
+            [
+              720,
+              288,
+              144,
+              96
+            ]
+          ],
+          "counter": [
+            [
+              336,
+              192,
+              288,
+              48
+            ]
+          ],
+          "rug": [
+            [
+              288,
+              244.8,
+              384,
+              230.39999999999998
+            ]
+          ]
+        },
+        "collisions": "passed"
+      },
+      "reviewedAt": "2026-11-23T13:39:08+08:00",
+      "integratedGameEvidence": {
+        "session": 47861,
+        "files": 97,
+        "regions": 159,
+        "status": "passed-with-pending",
+        "allowPending": true,
+        "screenshot": "art-inbox/revalidation/screenshots-97/interior-school.png"
+      }
     }
   ]
 }
