@@ -1,0 +1,933 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-11-23-203654-weather-regression-verified",
+  "recordedAt": "2026-11-23T20:36:54+08:00",
+  "kind": "weather-animation-regressions-verified-before-publication",
+  "overallComplete": false,
+  "scope": "weather-animation-upgrade",
+  "previousCheckpoint": {
+    "schemaVersion": 1,
+    "id": "2026-11-23-203332-weather-motion-local-verified",
+    "snapshot": "checkpoints/2026-11-23-203332-weather-motion-local-verified.json",
+    "sha256": "a33e78eeb7595720ddde4d24f6da0259a2ba3e90b043684d0677f68de2a16e9d",
+    "recordedAt": "2026-11-23T20:33:32+08:00"
+  },
+  "git": {
+    "repository": "catbluestar/my-pages",
+    "baseMain": "07dec680560e02625c06416033ec4de8f1c48de9",
+    "baseTree": "15f3f3ae330d41e56e527a579c9552ec670a1a5c",
+    "engineeringBranch": "work/genesis-art-integration-20261122"
+  },
+  "retained": {
+    "artFiles": 109,
+    "readyDefinitions": 217,
+    "pendingArt": 0,
+    "newOrChangedPngs": 0,
+    "homePresenceFix": "830500e4430263a6dae900edaf38828134fc2d53",
+    "indexAndDeploymentUnchanged": true
+  },
+  "validation": {
+    "nodeUnitSuites": 10,
+    "integrationSuites": [
+      {
+        "test": "regions-integration.cjs",
+        "exitCode": 0,
+        "seconds": 0.59
+      },
+      {
+        "test": "interaction.cjs",
+        "exitCode": 0,
+        "seconds": 0.59
+      },
+      {
+        "test": "city-consistency.cjs",
+        "exitCode": 0,
+        "seconds": 0.17
+      },
+      {
+        "test": "v08-integration.cjs",
+        "exitCode": 0,
+        "seconds": 0.12
+      },
+      {
+        "test": "rivers-integration.cjs",
+        "exitCode": 0,
+        "seconds": 0.67
+      },
+      {
+        "test": "village-integration.cjs",
+        "exitCode": 0,
+        "seconds": 0.45
+      },
+      {
+        "test": "stress.cjs",
+        "exitCode": 0,
+        "seconds": 0.57
+      }
+    ],
+    "actualChromeWeather": {
+      "status": "passed",
+      "url": "http://127.0.0.1:58030",
+      "scope": "actual Chrome; manually arranged isolated art village and short1000residentfixture",
+      "audit": {
+        "ready": 217,
+        "loading": 0,
+        "waiting": 0,
+        "error": 0
+      },
+      "sourceCrops": [
+        {
+          "id": "rain",
+          "source": [
+            24,
+            2,
+            6,
+            14
+          ],
+          "visible": 21
+        },
+        {
+          "id": "snow",
+          "source": [
+            21,
+            7,
+            7,
+            9
+          ],
+          "visible": 22
+        },
+        {
+          "id": "snow",
+          "source": [
+            42,
+            2,
+            7,
+            11
+          ],
+          "visible": 30
+        },
+        {
+          "id": "snow",
+          "source": [
+            82,
+            6,
+            7,
+            10
+          ],
+          "visible": 30
+        },
+        {
+          "id": "snow",
+          "source": [
+            102,
+            2,
+            6,
+            9
+          ],
+          "visible": 18
+        }
+      ],
+      "scenes": [
+        {
+          "type": "rain",
+          "rain": 150,
+          "snow": 0,
+          "layers": [
+            0,
+            1,
+            2
+          ],
+          "wind": -19.519874346548924,
+          "poolCapacity": 368
+        },
+        {
+          "type": "storm",
+          "rain": 210,
+          "snow": 0,
+          "layers": [
+            0,
+            1,
+            2
+          ],
+          "wind": -142.081741100004,
+          "poolCapacity": 368
+        },
+        {
+          "type": "snow",
+          "rain": 0,
+          "snow": 126,
+          "layers": [
+            0,
+            1,
+            2
+          ],
+          "wind": -37.57042535304162,
+          "poolCapacity": 368
+        }
+      ],
+      "pause": "passed",
+      "pausedManualWeatherControl": "passed",
+      "background": "passed",
+      "crossFade": "passed",
+      "cameraParallax": "passed",
+      "indoorAndResume": "passed",
+      "clear": "passed",
+      "saveAndSimulationUntouched": "passed",
+      "additionalPngRequests": 0,
+      "performanceSample": {
+        "population": 1000,
+        "clearMeanMs": 4.229999987284343,
+        "stormMeanMs": 4.710000006357829
+      },
+      "mobile390": "passed",
+      "pageErrors": [],
+      "httpErrors": [],
+      "video": "/Users/pablo/Documents/ChatGPT/虛擬世界發展/weather-review/local-v3/weather-preview.webm"
+    },
+    "functionalChrome": "passed",
+    "functionalChromeSession": 11331,
+    "visualChromeSession": 21169,
+    "artChromeSession": 68623,
+    "homePresenceChromeSession": 66569,
+    "artNoSkip": {
+      "files": 109,
+      "regions": 171,
+      "outdoor": {
+        "label": "美術驗收場景（手動佈置）",
+        "population": 14,
+        "shops": 8,
+        "caravans": 1
+      },
+      "rooms": [
+        "bakery",
+        "smith",
+        "market",
+        "tailor",
+        "inn",
+        "library",
+        "school",
+        "clinic"
+      ],
+      "playback": "passed",
+      "icons": "passed",
+      "audit": {
+        "ready": 217,
+        "loading": 0,
+        "waiting": 0,
+        "error": 0
+      },
+      "coverage": {
+        "formalReady": 202,
+        "formalWaiting": 0,
+        "formalError": 0,
+        "fallback": 15
+      }
+    },
+    "visualAssets": {
+      "audit": {
+        "ready": 217,
+        "loading": 0,
+        "waiting": 0,
+        "error": 0
+      },
+      "characters": [
+        {
+          "id": "adult",
+          "rows": [
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "30266434,1159637459,42918382,2846223779"
+            },
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "3540349277,3055965196,4013499061,3144359136"
+            },
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "189629493,3028000855,2292854673,3703158624"
+            },
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "2176141354,3886555376,384989474,1769832363"
+            }
+          ]
+        },
+        {
+          "id": "adult-npc",
+          "rows": [
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "30266434,1159637459,42918382,2846223779"
+            },
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "3540349277,3055965196,4013499061,3144359136"
+            },
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "189629493,3028000855,2292854673,3703158624"
+            },
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "2176141354,3886555376,384989474,1769832363"
+            }
+          ]
+        },
+        {
+          "id": "farmer",
+          "rows": [
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "1452627208,371975471,2501729804,2924518831"
+            },
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "4071964914,4242033107,3465169875,1614451364"
+            },
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "494406928,2347481269,3399434478,4211983569"
+            },
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "3497511578,3512688502,1461929535,3020353631"
+            }
+          ]
+        },
+        {
+          "id": "woodcutter",
+          "rows": [
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "112091886,934155523,3725563917,1056622223"
+            },
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "3817698166,794307962,4020986662,4272670130"
+            },
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "620812602,3774960607,1450351418,229785246"
+            },
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "1986931642,2186564829,2453327964,2232497290"
+            }
+          ]
+        },
+        {
+          "id": "miner",
+          "rows": [
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "3824224560,3805311738,206578855,64337681"
+            },
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "1559978640,914512544,1694224308,723632499"
+            },
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "2903407091,3392712412,919707895,253453298"
+            },
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "1483738466,2356894823,204404664,801088389"
+            }
+          ]
+        },
+        {
+          "id": "merchant",
+          "rows": [
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "1282368644,775956320,490505856,2495019209"
+            },
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "1059582475,255757836,2119500048,2400920994"
+            },
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "4232365752,1278090387,3952834127,188694127"
+            },
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "4081825967,2560024178,761835773,514550628"
+            }
+          ]
+        },
+        {
+          "id": "child",
+          "rows": [
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "1090382227,1275180852,590807239,3943917894"
+            },
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "2423751723,827511056,4159203444,2555702020"
+            },
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "2896632278,640385482,726288518,1090694387"
+            },
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "2011702320,2926942242,198105379,2571377370"
+            }
+          ]
+        },
+        {
+          "id": "elder",
+          "rows": [
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "3356195901,1855399075,1750651029,1932984713"
+            },
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "2211369434,868608537,440832093,4244718940"
+            },
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "2161730290,1826381281,810080165,1142001758"
+            },
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "4126986530,1112215342,4014217711,2447381509"
+            }
+          ]
+        },
+        {
+          "id": "adult-coat",
+          "rows": [
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "793486335,123546182,2490418661,2606891303"
+            },
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "924349467,1622725228,2899224147,978813770"
+            },
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "3546574678,2873644010,2366699647,2986033957"
+            },
+            {
+              "uniqueFrames": 4,
+              "bottoms": [
+                47,
+                47,
+                47,
+                47
+              ],
+              "signature": "1354098730,787875411,2523540028,2335553233"
+            }
+          ]
+        }
+      ],
+      "materials": [
+        {
+          "group": "terrain",
+          "id": "grass-original",
+          "frames": 4,
+          "seamMean": [
+            0.43,
+            0.43,
+            0.68,
+            0.85
+          ]
+        },
+        {
+          "group": "terrain",
+          "id": "soil-original",
+          "frames": 4,
+          "seamMean": [
+            0,
+            0,
+            0,
+            0.44
+          ]
+        },
+        {
+          "group": "terrain",
+          "id": "road-original",
+          "frames": 4,
+          "seamMean": [
+            0,
+            0,
+            0.48,
+            0.88
+          ]
+        },
+        {
+          "group": "terrain",
+          "id": "rock-original",
+          "frames": 2,
+          "seamMean": [
+            0,
+            0
+          ]
+        },
+        {
+          "group": "terrain",
+          "id": "crops-original",
+          "frames": 4,
+          "seamMean": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "group": "terrain",
+          "id": "water-original",
+          "frames": 4,
+          "seamMean": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "group": "terrain",
+          "id": "tree-original",
+          "frames": 1,
+          "seamMean": [
+            0
+          ]
+        },
+        {
+          "group": "terrain",
+          "id": "pine-original",
+          "frames": 1,
+          "seamMean": [
+            0
+          ]
+        },
+        {
+          "group": "terrain",
+          "id": "tree-snow-original",
+          "frames": 1,
+          "seamMean": [
+            0
+          ]
+        },
+        {
+          "group": "terrain",
+          "id": "pine-snow-original",
+          "frames": 1,
+          "seamMean": [
+            0
+          ]
+        },
+        {
+          "group": "buildings",
+          "id": "bakery-original",
+          "frames": 1,
+          "seamMean": [
+            0
+          ]
+        },
+        {
+          "group": "buildings",
+          "id": "smith-original",
+          "frames": 1,
+          "seamMean": [
+            0
+          ]
+        },
+        {
+          "group": "buildings",
+          "id": "market-original",
+          "frames": 1,
+          "seamMean": [
+            0
+          ]
+        },
+        {
+          "group": "buildings",
+          "id": "tailor-original",
+          "frames": 1,
+          "seamMean": [
+            0
+          ]
+        },
+        {
+          "group": "buildings",
+          "id": "inn-original",
+          "frames": 1,
+          "seamMean": [
+            0
+          ]
+        },
+        {
+          "group": "buildings",
+          "id": "library-original",
+          "frames": 1,
+          "seamMean": [
+            0
+          ]
+        },
+        {
+          "group": "buildings",
+          "id": "school-original",
+          "frames": 1,
+          "seamMean": [
+            0
+          ]
+        },
+        {
+          "group": "buildings",
+          "id": "clinic-original",
+          "frames": 1,
+          "seamMean": [
+            0
+          ]
+        },
+        {
+          "group": "buildings",
+          "id": "hall-original",
+          "frames": 1,
+          "seamMean": [
+            0
+          ]
+        }
+      ],
+      "depthOrder": "passed",
+      "seasonalOutfit": "passed",
+      "groundCache": "passed"
+    },
+    "homePresence": {
+      "url": "file:///Users/pablo/Documents/ChatGPT/%E8%99%9B%E6%93%AC%E4%B8%96%E7%95%8C%E7%99%BC%E5%B1%95/genesis-work/index.html",
+      "status": "passed",
+      "scope": "actual Chrome / Canvas / minute simulation / saved world",
+      "cases": [
+        {
+          "level": 1,
+          "nightDecision": "passed",
+          "minuteTravel": "passed",
+          "lastVisualStep": "passed",
+          "indoorBody": "hidden",
+          "overview": "hidden",
+          "daytimeExit": "passed",
+          "outsideInteractions": "passed",
+          "removedOrReassignedHome": "passed",
+          "renderSnapshotUnchanged": true
+        },
+        {
+          "level": 2,
+          "nightDecision": "passed",
+          "minuteTravel": "passed",
+          "lastVisualStep": "passed",
+          "indoorBody": "hidden",
+          "overview": "hidden",
+          "daytimeExit": "passed",
+          "outsideInteractions": "passed",
+          "removedOrReassignedHome": "passed",
+          "renderSnapshotUnchanged": true
+        },
+        {
+          "level": 3,
+          "nightDecision": "passed",
+          "minuteTravel": "passed",
+          "lastVisualStep": "passed",
+          "indoorBody": "hidden",
+          "overview": "hidden",
+          "daytimeExit": "passed",
+          "outsideInteractions": "passed",
+          "removedOrReassignedHome": "passed",
+          "renderSnapshotUnchanged": true
+        }
+      ],
+      "oldSaveRestore": "passed",
+      "mobile390": "passed",
+      "pageErrors": []
+    },
+    "manualScreenshots": [
+      "weather-review/local-v3/rain.png",
+      "weather-review/local-v3/storm.png",
+      "weather-review/local-v3/snow.png"
+    ],
+    "sourcePngsUnchanged": true,
+    "newParticleSourceRectangles": "five complete isolated original PNG particles, alpha-zero outer border passed",
+    "longSimulation": {
+      "status": "inherited-unchanged-simulation-code",
+      "scope": "three seeds10/35/60days and120days previously passed Node; no new run for visual-only changes",
+      "unchangedHashes": {
+        "js/interface.js": "4a23fc85f4860d2e3d2f353102060315c8f6c59a9e523c6ce299492fe7b9172b",
+        "js/clock.js": "f6e2870169854018044605a5ed818ec949fd1a83de41a06f1b165c01ad4c26b0",
+        "js/regions.js": "9ef8b7a033648e27891b10b40d62101a45244fd041134d2a7a6751be1135853c",
+        "js/game.js": "85ad170d88f54c679220dbc2a388b1883b12fb95c522e0c04c7742953aed0d98",
+        "js/civilization.js": "67986bc99598a91cc0ccdfb310bf60edd9268a7e2318effbfe314f4ebacb6fbc",
+        "js/city.js": "4564580e38359e0e072fdd0984813f02b2c04fc698fea5d3fcd1cb4fba52ceab",
+        "js/player-life.js": "51878d4739d19afe4af95a25174b8c4c872b19c27cfef27d018f7d3e94d8c582",
+        "js/simulation.js": "3e51d5ea822f10fe3a83d1c56b3f571134688e09c2d9bc1f501e5fdb2f7d7c4a",
+        "js/economy.js": "1d85d44a03b04e329ac6325fdf86aa2206eab48253450aeeffcf4ba72b365f9f",
+        "js/world-index.js": "2cf61c6520e9fd9271530ef63dbcb9df29fedce1a9fd350c87b1917697f63487",
+        "js/chunks.js": "d259cc450f786677fdf9d627189eb799714e95e048be4bcdd91c0e8ed071a394",
+        "js/village.js": "73ffb44e1e6af7c2a4a681eb54580900df77f0902454b69a298a8ae62d1e7591",
+        "js/motion.js": "21fe790d6226614406379f836765b702f36b153eb407d570f157972ae3132a0f",
+        "js/worldgen.js": "384585e552f154eaa20e31908324890bdc07834d3b21e4f07c5878a239870038",
+        "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+        "js/scenes.js": "d3b8d870d99cabf93e77a36356ec6e31e58130851aae1b158ae35d622c561b34",
+        "js/input.js": "a79be5bddfc519636c1495b286af5c66a1026efe9f2eb14d269706f804df142c",
+        "js/storage.js": "c23d8d41e8a99fbc22e71a7470aa992a7a649cef7ac7f5f597051df43e119111",
+        "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+        "tests/simulation.cjs": "a9b851e380383b04b660f3650aa77315ca66b5f6d206147d0772517593da909f",
+        "tests/long-simulation.cjs": "534fd4088adb63acdf3d244a120b37dd533a9a5bae208d610fce63e7dc0869f4"
+      },
+      "changedVisualOnly": [
+        "js/art.js",
+        "js/render.js"
+      ]
+    },
+    "historical775CropReview": "inherited all sourcePNG bytes unchanged; five new source rectangles checked in actual Chrome",
+    "public": "pending-publication-and-verification"
+  },
+  "runtimeSha256": {
+    "index.html": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76",
+    "assets/manifest.js": "87e08837d407c657affe955659a7872c8f7b17fda980882e340be81435017ac4",
+    "js/art.js": "1433d2e25b9b9a2b374b3204e6cf519ee2ce239e29cfb1a20f972a8e4b412aa1",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "js/chunks.js": "d259cc450f786677fdf9d627189eb799714e95e048be4bcdd91c0e8ed071a394",
+    "js/city.js": "4564580e38359e0e072fdd0984813f02b2c04fc698fea5d3fcd1cb4fba52ceab",
+    "js/civilization.js": "67986bc99598a91cc0ccdfb310bf60edd9268a7e2318effbfe314f4ebacb6fbc",
+    "js/clock.js": "f6e2870169854018044605a5ed818ec949fd1a83de41a06f1b165c01ad4c26b0",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/economy.js": "1d85d44a03b04e329ac6325fdf86aa2206eab48253450aeeffcf4ba72b365f9f",
+    "js/game.js": "85ad170d88f54c679220dbc2a388b1883b12fb95c522e0c04c7742953aed0d98",
+    "js/input.js": "a79be5bddfc519636c1495b286af5c66a1026efe9f2eb14d269706f804df142c",
+    "js/interface.js": "4a23fc85f4860d2e3d2f353102060315c8f6c59a9e523c6ce299492fe7b9172b",
+    "js/motion.js": "21fe790d6226614406379f836765b702f36b153eb407d570f157972ae3132a0f",
+    "js/player-life.js": "51878d4739d19afe4af95a25174b8c4c872b19c27cfef27d018f7d3e94d8c582",
+    "js/regions.js": "9ef8b7a033648e27891b10b40d62101a45244fd041134d2a7a6751be1135853c",
+    "js/render.js": "a3d630669dfd3841dd012a03b644b4fc1cc8845db4014b618ef3069606c873ba",
+    "js/scenes.js": "d3b8d870d99cabf93e77a36356ec6e31e58130851aae1b158ae35d622c561b34",
+    "js/simulation.js": "3e51d5ea822f10fe3a83d1c56b3f571134688e09c2d9bc1f501e5fdb2f7d7c4a",
+    "js/storage.js": "c23d8d41e8a99fbc22e71a7470aa992a7a649cef7ac7f5f597051df43e119111",
+    "js/village.js": "73ffb44e1e6af7c2a4a681eb54580900df77f0902454b69a298a8ae62d1e7591",
+    "js/world-index.js": "2cf61c6520e9fd9271530ef63dbcb9df29fedce1a9fd350c87b1917697f63487",
+    "js/worldgen.js": "384585e552f154eaa20e31908324890bdc07834d3b21e4f07c5878a239870038",
+    "styles/game.css": "ee9232ca1478f30c7dcded82d519924d7d3a2e3ea3546e76e32bcda2222ae63f"
+  },
+  "resumeSteps": [
+    "Weather implementation and all relevant local checks passed; publish exact reviewed sources.",
+    "109 formalPNGs,217ready and home-rest fix retained; no new art or asset bytes changed.",
+    "Verify actual public art/render source SHA and weather-browser after deployment.",
+    "Only then save completed weather checkpoint with actual commit and wait next user instruction."
+  ]
+}

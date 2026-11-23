@@ -1,10 +1,5 @@
 # GENESIS 開發續接點
 
-更新：2026-11-23T19:45:57+08:00。[完成快照](checkpoints/2026-11-23-194557-art109-public-complete.json)。
+更新：2026-11-23T20:36:54+08:00。[快照](checkpoints/2026-11-23-203654-weather-regression-verified.json)。
 
-**本輪109份美術清單已全部驗收、發布並通過正式網站測試；等待使用者下一個指令。**
-
-- 功能提交[13f66b6](https://github.com/catbluestar/my-pages/commit/13f66b637178904d302492b4388ce6a9ac8b904a)：109／109PNG、八室64完整獨立前景、最後96工作格，217ready／0waiting／error。正式美術由指定ChatGPT製作，工程原bytes整合，來源ledger75b89430。
-- art-browser／art-crops均無ART_ALLOW_PENDING；23張／775來源及圖格實際目視，四種UI寬度、功能／IndexedDB備份／多城／1000人與視覺快取Chrome通過；同hash已過Node9單元7整合與三seed10/35/60天及120天沿用。
-- [正式遊戲](https://genesis.catbluestar0416.workers.dev/)真Chrome109與八室／48成人+48冬裝播放／無重複產出／390px／0頁面或素材HTTP錯誤通過；4新PNG／manifest及住宅修正3腳本公開完整bytes一致。住宅830500e保留且公開進出／舊存檔既已通過。
-- 未改index.html或部署；未把未來路線圖當成完成。下次先核GitHub HEAD再依新指令工作，保留所有歷史快照，不重啟舊來源傳輸、重畫已接受圖或重跑同hash重型模擬。
+雨雪動畫升級的程式與本機回歸已完成，待GitHub發布及正式網站驗證。獨立雨滴／雪花、三層深度／風勢、暴雨陰影、雨點落地／水面、天氣漸變、暫停套用及室內恢復通過。Node10單元／7整合、真Chrome雨雪／操作存檔多城1000人／視覺快取／住宅及109無略過美術通過；模擬21來源hash未變，沿用先前三seed10/35/60與120天結果，不重跑相同長模擬。基底main07dec680560e02625c06416033ec4de8f1c48de9；109PNG、入口、部署、經濟與存檔格式保持，先驗公開再完成。

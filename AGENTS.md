@@ -100,3 +100,8 @@
 
 ## 已驗證批次合入main的明確授權（使用者2026-11-23最新答覆）
 使用者已答覆「合入 main，繼續檢查剩餘素材」。先前自動審核要求的明確授權已取得；目前57份已通過批次可合入main，52待件繼續disabled／fallback。後續依相同授權完成相應驗證與續接點後分批發布，不重問同一授權。舊等待授權記錄為歷史，完整109終驗仍是整體完成條件。
+
+## 雨雪動畫工程（2026-11-23）
+- js/art.js的createWeather管理獨立視覺亂數／368個有界粒子池與淡入淡出；js/render.js只合成既有ChatGPT雨雪PNG的完整單顆來源矩形，不重新編碼或代畫。不要用世界Math.random或把粒子寫入存檔。
+- 使用art.now；暫停／背景／跳越不追趕，室內hold，世界／讀檔時計重設須清舊粒子；暫停套用新天氣要可見。保持原天氣模擬及入口載入順序，NodeVM的window模組掛載與精簡Canvas context仍相容。
+- 修改時跑tests/weather-effects.test.js、weather-browser.cjs的真Chrome（GENESIS_TEST_URL可驗公開），含來源完整性、真選單、轉場／風／鏡頭／室內、snapshot不變、1000人與390px；另跑既有browser／visual-assets／art-browser。PNG未變的775來源格檢視沿用，新增來源矩形另驗四邊。

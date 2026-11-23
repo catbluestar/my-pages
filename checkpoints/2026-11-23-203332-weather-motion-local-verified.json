@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-11-23-203332-weather-motion-local-verified",
+  "recordedAt": "2026-11-23T20:33:32+08:00",
+  "kind": "weather-motion-local-verified-regression-and-public-pending",
+  "overallComplete": false,
+  "scope": "weather-animation-upgrade",
+  "previousCheckpoint": {
+    "schemaVersion": 1,
+    "id": "2026-11-23-194557-art109-public-complete",
+    "snapshot": "checkpoints/2026-11-23-194557-art109-public-complete.json",
+    "sha256": "608dc56ac82939938bccacc45a436af533ae73e3a56f7b7325facbd71d1898f4",
+    "recordedAt": "2026-11-23T19:45:57+08:00"
+  },
+  "git": {
+    "repository": "catbluestar/my-pages",
+    "baseMain": "07dec680560e02625c06416033ec4de8f1c48de9",
+    "baseTree": "15f3f3ae330d41e56e527a579c9552ec670a1a5c",
+    "engineeringBranch": "work/genesis-art-integration-20261122"
+  },
+  "retained": {
+    "artFiles": 109,
+    "readyDefinitions": 217,
+    "pendingArt": 0,
+    "newOrChangedPngs": 0,
+    "homePresenceFix": "830500e4430263a6dae900edaf38828134fc2d53",
+    "indexAndDeploymentUnchanged": true
+  },
+  "validation": {
+    "nodeUnitSuites": 10,
+    "nodeIntegrationSuites": [
+      {
+        "test": "regions-integration.cjs",
+        "exitCode": 0,
+        "seconds": 0.59
+      },
+      {
+        "test": "interaction.cjs",
+        "exitCode": 0,
+        "seconds": 0.59
+      },
+      {
+        "test": "city-consistency.cjs",
+        "exitCode": 0,
+        "seconds": 0.17
+      },
+      {
+        "test": "v08-integration.cjs",
+        "exitCode": 0,
+        "seconds": 0.12
+      },
+      {
+        "test": "rivers-integration.cjs",
+        "exitCode": 0,
+        "seconds": 0.67
+      },
+      {
+        "test": "village-integration.cjs",
+        "exitCode": 0,
+        "seconds": 0.45
+      },
+      {
+        "test": "stress.cjs",
+        "exitCode": 0,
+        "seconds": 0.57
+      }
+    ],
+    "actualChromeWeather": {
+      "status": "passed",
+      "url": "http://127.0.0.1:58030",
+      "scope": "actual Chrome; manually arranged isolated art village and short1000residentfixture",
+      "audit": {
+        "ready": 217,
+        "loading": 0,
+        "waiting": 0,
+        "error": 0
+      },
+      "sourceCrops": [
+        {
+          "id": "rain",
+          "source": [
+            24,
+            2,
+            6,
+            14
+          ],
+          "visible": 21
+        },
+        {
+          "id": "snow",
+          "source": [
+            21,
+            7,
+            7,
+            9
+          ],
+          "visible": 22
+        },
+        {
+          "id": "snow",
+          "source": [
+            42,
+            2,
+            7,
+            11
+          ],
+          "visible": 30
+        },
+        {
+          "id": "snow",
+          "source": [
+            82,
+            6,
+            7,
+            10
+          ],
+          "visible": 30
+        },
+        {
+          "id": "snow",
+          "source": [
+            102,
+            2,
+            6,
+            9
+          ],
+          "visible": 18
+        }
+      ],
+      "scenes": [
+        {
+          "type": "rain",
+          "rain": 150,
+          "snow": 0,
+          "layers": [
+            0,
+            1,
+            2
+          ],
+          "wind": -19.519874346548924,
+          "poolCapacity": 368
+        },
+        {
+          "type": "storm",
+          "rain": 210,
+          "snow": 0,
+          "layers": [
+            0,
+            1,
+            2
+          ],
+          "wind": -142.081741100004,
+          "poolCapacity": 368
+        },
+        {
+          "type": "snow",
+          "rain": 0,
+          "snow": 126,
+          "layers": [
+            0,
+            1,
+            2
+          ],
+          "wind": -37.57042535304162,
+          "poolCapacity": 368
+        }
+      ],
+      "pause": "passed",
+      "pausedManualWeatherControl": "passed",
+      "background": "passed",
+      "crossFade": "passed",
+      "cameraParallax": "passed",
+      "indoorAndResume": "passed",
+      "clear": "passed",
+      "saveAndSimulationUntouched": "passed",
+      "additionalPngRequests": 0,
+      "performanceSample": {
+        "population": 1000,
+        "clearMeanMs": 4.229999987284343,
+        "stormMeanMs": 4.710000006357829
+      },
+      "mobile390": "passed",
+      "pageErrors": [],
+      "httpErrors": [],
+      "video": "/Users/pablo/Documents/ChatGPT/虛擬世界發展/weather-review/local-v3/weather-preview.webm"
+    },
+    "manualImagesActuallyViewed": [
+      "weather-review/local-v3/rain.png",
+      "weather-review/local-v3/storm.png",
+      "weather-review/local-v3/snow.png"
+    ],
+    "sourcePngsUnchanged": true,
+    "functionalChrome": "running-session113-placeholder-do-not-claim-passed",
+    "visualAndArtChrome": "pending",
+    "public": "not-published"
+  },
+  "runtimeSha256": {
+    "index.html": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76",
+    "assets/manifest.js": "87e08837d407c657affe955659a7872c8f7b17fda980882e340be81435017ac4",
+    "js/art.js": "1433d2e25b9b9a2b374b3204e6cf519ee2ce239e29cfb1a20f972a8e4b412aa1",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "js/chunks.js": "d259cc450f786677fdf9d627189eb799714e95e048be4bcdd91c0e8ed071a394",
+    "js/city.js": "4564580e38359e0e072fdd0984813f02b2c04fc698fea5d3fcd1cb4fba52ceab",
+    "js/civilization.js": "67986bc99598a91cc0ccdfb310bf60edd9268a7e2318effbfe314f4ebacb6fbc",
+    "js/clock.js": "f6e2870169854018044605a5ed818ec949fd1a83de41a06f1b165c01ad4c26b0",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/economy.js": "1d85d44a03b04e329ac6325fdf86aa2206eab48253450aeeffcf4ba72b365f9f",
+    "js/game.js": "85ad170d88f54c679220dbc2a388b1883b12fb95c522e0c04c7742953aed0d98",
+    "js/input.js": "a79be5bddfc519636c1495b286af5c66a1026efe9f2eb14d269706f804df142c",
+    "js/interface.js": "4a23fc85f4860d2e3d2f353102060315c8f6c59a9e523c6ce299492fe7b9172b",
+    "js/motion.js": "21fe790d6226614406379f836765b702f36b153eb407d570f157972ae3132a0f",
+    "js/player-life.js": "51878d4739d19afe4af95a25174b8c4c872b19c27cfef27d018f7d3e94d8c582",
+    "js/regions.js": "9ef8b7a033648e27891b10b40d62101a45244fd041134d2a7a6751be1135853c",
+    "js/render.js": "a3d630669dfd3841dd012a03b644b4fc1cc8845db4014b618ef3069606c873ba",
+    "js/scenes.js": "d3b8d870d99cabf93e77a36356ec6e31e58130851aae1b158ae35d622c561b34",
+    "js/simulation.js": "3e51d5ea822f10fe3a83d1c56b3f571134688e09c2d9bc1f501e5fdb2f7d7c4a",
+    "js/storage.js": "c23d8d41e8a99fbc22e71a7470aa992a7a649cef7ac7f5f597051df43e119111",
+    "js/village.js": "73ffb44e1e6af7c2a4a681eb54580900df77f0902454b69a298a8ae62d1e7591",
+    "js/world-index.js": "2cf61c6520e9fd9271530ef63dbcb9df29fedce1a9fd350c87b1917697f63487",
+    "js/worldgen.js": "384585e552f154eaa20e31908324890bdc07834d3b21e4f07c5878a239870038",
+    "styles/game.css": "ee9232ca1478f30c7dcded82d519924d7d3a2e3ea3546e76e32bcda2222ae63f"
+  },
+  "resumeSteps": [
+    "Keep existing109formalPNGs unchanged; final code onlyjs/art.js andjs/render.js plus focusedtests.",
+    "Weather unit10/integration7 and actual localChrome all passed; clear/rain/storm/snow/pausedselector/background/indoor/camera/snapshot/mobile390/368pooledobjects.",
+    "Complete functional Chrome, visualassets and no-skipart109. SourcePNGs/crop775 unchanged; five new isolated source rects have actual alpha-zero borders.",
+    "Record reviewed payload and checkpoint, publish to engineering/main with explicit prior authorization after checks.",
+    "Verify realpublicupdatedsourceSHA and weather-browser; onlythen completioncheckpoint and finalcommit."
+  ]
+}

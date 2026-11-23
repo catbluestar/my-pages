@@ -4,6 +4,9 @@ function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
 // props and residents live. 96 canvases * 384² * 4 is about 54 MiB of pixel data.
 const overviewGroundCache=new Map(),overviewGroundStats={builds:0,hits:0};
 let overviewGroundSignature='',overviewGroundWorld=null;
+const weatherEffects=(typeof window==='undefined'?globalThis:window).GenesisArt.createWeather();
+const weatherView={width:960,height:576,x:0,y:0,zoom:1,seed:1,worldKey:null,surfaceAt:weatherSurface};
+let weatherVeil=null;
 function invalidateRenderTerrain(){overviewGroundCache.clear();overviewGroundSignature='';overviewGroundWorld=null}
 function groundColor(t){
  const shade=Number.isFinite(t.shade)?Math.max(0,Math.min(.99999,t.shade)):.5;
@@ -36,7 +39,7 @@ function drawRockAsset(t,x,y,g=ctx,size=S){
 }
 function draw(){
  art.tick(performance.now(),paused||jumping||document.hidden||transitioning);
- if(room){drawInterior();return}
+ if(room){weatherEffects.hold(art.now);drawInterior();return}
  rect(0,0,960,576,'#26382c');
  if(mode==='player'){const follow=motion.sample(player,performance.now(),130,false);cam.x=follow.x+.5;cam.y=follow.y+.5}
  const view=getView(),objects=[],lamps=[],overview=cam.z<.5;
@@ -113,14 +116,50 @@ function draw(){
   for(let ty=Math.max(0,Math.floor(view.y));ty<Math.min(H,Math.ceil(view.y+24/cam.z));ty++)for(let tx=Math.max(0,Math.floor(view.x));tx<Math.min(W,Math.ceil(view.x+40/cam.z));tx++)if(at(tx,ty).type==='house'||isShop(at(tx,ty).type))rect((tx-view.x)*S*cam.z+3*cam.z,(ty-view.y)*S*cam.z+12*cam.z,4*cam.z,4*cam.z,'#eac982');
   for(const {x,y} of lamps)lightStreetLamp((x-view.x*S)*cam.z,(y-view.y*S)*cam.z,cam.z);
  }
- if(['cloud','rain','storm','snow'].includes(weather))rect(0,0,960,576,'rgba(116,146,165,.12)');
- if(['rain','storm','snow'].includes(weather)){
-  const snow=weather==='snow',now=art.now/1000;ctx.fillStyle=snow?'#ffffffdb':'#a9d4f1b0';
-  for(let i=0;i<(snow?48:70);i++){
-   const y=(i*79+now*(snow?35:260))%576,x=(i*137+Math.sin(i+now)*(snow?12:2)+960)%960,size=snow?12:16;
-   if(!assets.frame(ctx,'effects',snow?'snow':'rain',art.frame(8,4,i*81),0,x,y,size,size))ctx.fillRect(x,y,snow?3:1,snow?3:10);
+ drawWeather(view);
+}
+function weatherSurface(x,y){
+ const tx=Math.floor(weatherView.x+x/(S*weatherView.zoom)),ty=Math.floor(weatherView.y+y/(S*weatherView.zoom));
+ if(!inside(tx,ty))return null;
+ const type=at(tx,ty).type;
+ return type==='water'?'water':['grass','sand','soil','road','bridge','farm'].includes(type)?'ground':null;
+}
+function drawWeather(view){
+ weatherView.x=view.x;weatherView.y=view.y;weatherView.zoom=cam.z;weatherView.seed=seed;weatherView.worldKey=world;
+ weatherView.frozen=paused||jumping||document.hidden||transitioning;
+ const state=weatherEffects.update(art.now,weather,weatherView),levels=state.levels;
+ if(levels.cloud<.001&&state.rainCount===0&&state.snowCount===0)return;
+ const rain=assets.get('effects','rain'),snow=assets.get('effects','snow');
+ ctx.save();
+ try{
+  if(!weatherVeil){
+   const gradient=ctx.createLinearGradient?.(0,0,0,576);
+   if(gradient&&typeof gradient.addColorStop==='function'){
+    gradient.addColorStop(0,'#3b4f68');gradient.addColorStop(1,'#748e9c');weatherVeil=gradient;
+   }else weatherVeil='#607b91';
   }
- }
+  ctx.globalAlpha=levels.cloud*.055+levels.rain*.08+levels.storm*.1+levels.snow*.01;
+  ctx.fillStyle=weatherVeil;ctx.fillRect(0,0,960,576);
+  const crop=GenesisArt.weatherSprites.rain;
+  if(rain)for(const p of state.splashes){
+   if(p.age>=p.life)continue;
+   const progress=p.age/p.life;ctx.globalAlpha=(1-progress)*levels.rain*.42;
+   if(p.kind==='water')ctx.drawImage(rain.image,...crop,p.x-2-progress*4,p.y,4+progress*8,1.6);
+   else for(const side of [-1,1])ctx.drawImage(rain.image,...crop,p.x+side*progress*7,p.y-Math.sin(progress*Math.PI)*3,1.8,2.8*(1-progress)+.5);
+  }
+  for(let layer=0;layer<3;layer++)for(const [particles,count,isSnow] of [[state.rain,state.rainCount,false],[state.snow,state.snowCount,true]]){
+   const asset=isSnow?snow:rain;
+   for(let i=0;i<count;i++){
+    const p=particles[i];if(p.layer!==layer||p.alpha<.001)continue;
+    const source=isSnow?GenesisArt.weatherSprites.snow[p.variant]:crop;
+    const h=p.height,w=h*source[2]/source[3];ctx.save();
+    ctx.globalAlpha=p.alpha;ctx.translate(p.x,p.y);ctx.rotate(p.angle);
+    if(asset)ctx.drawImage(asset.image,...source,-w/2,-h/2,w,h);
+    else{ctx.fillStyle=isSnow?'#e5f2ff':'#accde5';ctx.fillRect(-.5,-h/2,isSnow?2:1,isSnow?2:h)}
+    ctx.restore();
+   }
+  }
+ }finally{ctx.restore()}
 }
 function residentArtAction(n){
  const kind=n.action==='耕作'||n.action==='採收糧食'?'farm':n.action==='採集木材'?'chop':n.action==='開採礦石'?'mine':null;
