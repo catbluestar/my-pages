@@ -2,7 +2,7 @@
   "shop": "smith",
   "branch": "art/genesis-v09-20261122",
   "partial": true,
-  "materialVersion": "2026-11-23-smith-extra-counter-palette",
+  "materialVersion": "2026-11-23-smith-rug-delivered",
   "items": [
     {
       "id": "smith.left",
@@ -115,10 +115,10 @@
       "path": "assets/interiors/smith/rug.png",
       "width": 160,
       "height": 96,
-      "bytes": 25501,
-      "sha256": "5de0f441a2f937a39f5a5d14880dfd33a1dd6f56595a22f3b8f665efdf0d4582",
-      "blob": null,
-      "sourceCommit": null,
+      "bytes": 4989,
+      "sha256": "f384f2f8ab118af32bbafa2a75ec293996f8bf70ed0cb8ef6e46ad9f5fecab0b",
+      "blob": "2c7d65795ebd60a82405620978207186987c1a3f",
+      "sourceCommit": "742de73a6d40f44cb5f2881ff2b06a5e7236c249",
       "original": {
         "path": "本對話備份 smith/rug-source.png",
         "width": 483,
@@ -127,13 +127,16 @@
         "sha256": "b80a9aadf9fe3c2492bc324495aae383271414da38e1ad950bcf7ef92370877d"
       },
       "artReview": {
-        "decision": "採用（本地美術）",
-        "details": "暖赭紅地毯四角金色飾紋、連續織邊、左右流蘇及雙鎚中央紋完整",
-        "fourEdgeAlphaZero": true
+        "decision": "採用",
+        "details": "原稿、RGBA及P64放大目視：四角金色紋飾、上下連續織邊、左右流蘇及中央雙鎚麥穗完整；無鄰格碎片，減色有色階改變，並非原RGBA逐像素無損",
+        "fourEdgeAlphaZero": true,
+        "originalAlphaExact": true,
+        "quantization": "64 colors without dithering; palette indexed transparency"
       },
       "originalReceivedByEngineering": false,
-      "format": "RGBA PNG",
-      "deliveryStatus": "locally-created-not-uploaded"
+      "format": "P (64 indexed colors, tRNS transparency)",
+      "deliveryStatus": "uploaded-and-GitHub-readback-verified",
+      "colors": 64
     },
     {
       "id": "smith.window",
