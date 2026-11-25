@@ -199,11 +199,13 @@ function workLocalFreight(n){
 function updateLocalFreightPositions(){
  localCargoVisual=new WeakMap();
  for(const city of Object.values(cities)){const state=city.logistics;if(!state)continue;for(const s of state.shipments)if(s.status==='carrying'&&s.carrier!=null){const n=npcIndex.get(s.carrier);if(n){s.location={x:n.x,y:n.y};localCargoVisual.set(n,s)}}}
+ advanceLocalFreightArrivals();
 }
+
 function localLogistics(){
  const city=cities[activeCity],state=GenesisLogistics.ensure(city);developWarehouses();
  // Existing v0.10 timed deliveries finish exactly once after migration.
- for(const sh of Object.values(shops))if((sh.city||'capital')===activeCity&&sh.delivery&&Number.isFinite(sh.delivery.arrives)&&sh.delivery.arrives<=time){sh.materials??={};for(const [key,q]of Object.entries(sh.delivery.goods))sh.materials[key]=(sh.materials[key]||0)+q;sh.delivery=null}
+ for(const sh of Object.values(shops))if((sh.city||'capital')===activeCity){sh.materials??={};if(sh.delivery&&Number.isFinite(sh.delivery.arrives)&&sh.delivery.arrives<=time){for(const [key,q]of Object.entries(sh.delivery.goods))sh.materials[key]=(sh.materials[key]||0)+q;sh.delivery=null}}
  if(time%36!==0)return;
  for(const wh of state.warehouses)if(localWarehouseAvailable(wh))orderWarehouseSupplies(wh);
  for(const [id,sh]of Object.entries(shops))if((sh.city||'capital')===activeCity&&!sh.delivery)orderShopSupplies(id);
@@ -211,4 +213,14 @@ function localLogistics(){
 function recoverWarehouseFood(){
  if(food>=npcs.length*2)return;const state=GenesisLogistics.ensure(cities[activeCity]);
  for(const wh of state.warehouses){const quantity=Math.min(Math.max(0,npcs.length*3-food),wh.stock.food);if(!quantity||state.shipments.some(s=>s.from.kind==='warehouse'&&s.from.id===wh.id&&s.to.kind==='reserve'))continue;GenesisLogistics.order(cities[activeCity],wh.stock,localShipmentPoint('warehouse',wh.id),localShipmentPoint('reserve',activeCity),{food:quantity},time,null,12)}
+}
+
+function advanceLocalFreightArrivals(){
+ for(const city of Object.values(cities)){
+  if(!city.research.unlocked.includes('roads'))continue;
+  for(const shipment of [...(city.logistics?.shipments||[])]){
+   const n=npcIndex.get(shipment.carrier),point=shipment.status==='carrying'?shipment.to:shipment.from;
+   if(n&&n.job==='運輸員'&&!n.shop&&(n.city||'capital')===city.id&&(adjacent(n,point)||sameHome(n,point)))withCity(city.id,()=>workLocalFreight(n));
+  }
+ }
 }

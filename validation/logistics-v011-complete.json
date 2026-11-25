@@ -1,0 +1,493 @@
+{
+  "recordedAt": "2026-11-25T11:57:18.651599+08:00",
+  "status": "full-local-pass-public-pending",
+  "baseEngineeringCommit": "739a68159601dd39ff948e496292e1f352b82706",
+  "corrections": [
+    "Legacy materials initialized even before first physical order",
+    "Old timed packets finish once; new orders require physical warehouse/courier",
+    "Roads research loads/unloads on actual minute arrival; no timer teleport"
+  ],
+  "unitScripts": 12,
+  "node": [
+    {
+      "test": "units",
+      "exit": 0
+    },
+    {
+      "test": "logistics-integration.cjs",
+      "exit": 0
+    },
+    {
+      "test": "agriculture-integration.cjs",
+      "exit": 0
+    },
+    {
+      "test": "interaction.cjs",
+      "exit": 0
+    },
+    {
+      "test": "regions-integration.cjs",
+      "exit": 0
+    },
+    {
+      "test": "rivers-integration.cjs",
+      "exit": 0
+    },
+    {
+      "test": "v08-integration.cjs",
+      "exit": 0
+    },
+    {
+      "test": "village-integration.cjs",
+      "exit": 0
+    },
+    {
+      "test": "city-consistency.cjs",
+      "exit": 0
+    },
+    {
+      "test": "stress.cjs",
+      "exit": 0
+    }
+  ],
+  "chrome": [
+    {
+      "test": "logistics-browser.cjs",
+      "exit": 0
+    },
+    {
+      "test": "agriculture-browser.cjs",
+      "exit": 0
+    },
+    {
+      "test": "browser.cjs",
+      "exit": 0
+    },
+    {
+      "test": "visual-assets.cjs",
+      "exit": 0
+    },
+    {
+      "test": "art-browser.cjs",
+      "exit": 0
+    },
+    {
+      "test": "art-crops.cjs",
+      "exit": 0
+    },
+    {
+      "test": "home-presence-browser.cjs",
+      "exit": 0
+    },
+    {
+      "test": "weather-browser.cjs",
+      "exit": 0
+    }
+  ],
+  "art": {
+    "files": 127,
+    "sourceCells": 913,
+    "newSourceFrames": 18,
+    "ready": 235,
+    "waiting": 0,
+    "errors": 0
+  },
+  "multiseed": [
+    {
+      "seed": 1,
+      "days": 10,
+      "elapsedMs": null,
+      "result": {
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 3,
+          "animals": 9,
+          "feed": 682
+        },
+        "lamps": 10,
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          0
+        ],
+        "day": 11,
+        "population": 32,
+        "shops": 8,
+        "food": 797,
+        "wood": 248,
+        "ore": 410,
+        "fiber": 112,
+        "treasury": 2257
+      }
+    },
+    {
+      "seed": 1,
+      "days": 35,
+      "elapsedMs": null,
+      "result": {
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 8,
+          "animals": 44,
+          "feed": 5078
+        },
+        "lamps": 17,
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          3
+        ],
+        "day": 36,
+        "population": 94,
+        "shops": 8,
+        "food": 11768,
+        "wood": 721,
+        "ore": 1663,
+        "fiber": 2318,
+        "treasury": 21705
+      }
+    },
+    {
+      "seed": 1,
+      "days": 60,
+      "elapsedMs": null,
+      "result": {
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 18,
+          "animals": 86,
+          "feed": 9085
+        },
+        "lamps": 43,
+        "width": 64,
+        "height": 64,
+        "cities": 2,
+        "research": [
+          4,
+          0
+        ],
+        "day": 61,
+        "population": 220,
+        "shops": 15,
+        "food": 3863,
+        "wood": 1751,
+        "ore": 8935,
+        "fiber": 7920,
+        "treasury": 86542
+      }
+    },
+    {
+      "seed": 2,
+      "days": 10,
+      "elapsedMs": null,
+      "result": {
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 3,
+          "animals": 13,
+          "feed": 618
+        },
+        "lamps": 9,
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          0
+        ],
+        "day": 11,
+        "population": 32,
+        "shops": 8,
+        "food": 717,
+        "wood": 248,
+        "ore": 519,
+        "fiber": 76,
+        "treasury": 2685
+      }
+    },
+    {
+      "seed": 2,
+      "days": 35,
+      "elapsedMs": null,
+      "result": {
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 8,
+          "animals": 40,
+          "feed": 5155
+        },
+        "lamps": 20,
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          4
+        ],
+        "day": 36,
+        "population": 93,
+        "shops": 8,
+        "food": 12518,
+        "wood": 720,
+        "ore": 1780,
+        "fiber": 2024,
+        "treasury": 23309
+      }
+    },
+    {
+      "seed": 2,
+      "days": 60,
+      "elapsedMs": null,
+      "result": {
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 16,
+          "animals": 92,
+          "feed": 12924
+        },
+        "lamps": 36,
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          4
+        ],
+        "day": 61,
+        "population": 226,
+        "shops": 14,
+        "food": 26279,
+        "wood": 2461,
+        "ore": 7901,
+        "fiber": 6684,
+        "treasury": 97332
+      }
+    },
+    {
+      "seed": 3,
+      "days": 10,
+      "elapsedMs": null,
+      "result": {
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 3,
+          "animals": 13,
+          "feed": 649
+        },
+        "lamps": 11,
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          1
+        ],
+        "day": 11,
+        "population": 32,
+        "shops": 8,
+        "food": 726,
+        "wood": 248,
+        "ore": 433,
+        "fiber": 109,
+        "treasury": 3091
+      }
+    },
+    {
+      "seed": 3,
+      "days": 35,
+      "elapsedMs": null,
+      "result": {
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 8,
+          "animals": 44,
+          "feed": 5838
+        },
+        "lamps": 19,
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          4
+        ],
+        "day": 36,
+        "population": 91,
+        "shops": 8,
+        "food": 13067,
+        "wood": 704,
+        "ore": 1567,
+        "fiber": 2014,
+        "treasury": 23070
+      }
+    },
+    {
+      "seed": 3,
+      "days": 60,
+      "elapsedMs": null,
+      "result": {
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 19,
+          "animals": 91,
+          "feed": 12082
+        },
+        "lamps": 37,
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          4
+        ],
+        "day": 61,
+        "population": 220,
+        "shops": 13,
+        "food": 13191,
+        "wood": 1965,
+        "ore": 8556,
+        "fiber": 6580,
+        "treasury": 87025
+      }
+    }
+  ],
+  "long120": [
+    {
+      "seed": 1,
+      "days": 60,
+      "elapsedMs": 17534,
+      "result": {
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 18,
+          "animals": 86,
+          "feed": 9085
+        },
+        "width": 64,
+        "height": 64,
+        "cities": 2,
+        "research": [
+          4,
+          0
+        ],
+        "day": 61,
+        "population": 220,
+        "shops": 15,
+        "food": 3863,
+        "wood": 1751,
+        "ore": 8935,
+        "fiber": 7920,
+        "treasury": 86542
+      }
+    },
+    {
+      "seed": 1,
+      "days": 90,
+      "elapsedMs": 33869,
+      "result": {
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 32,
+          "animals": 178,
+          "feed": 24580
+        },
+        "width": 64,
+        "height": 64,
+        "cities": 2,
+        "research": [
+          4,
+          3
+        ],
+        "day": 91,
+        "population": 390,
+        "shops": 29,
+        "food": 41536,
+        "wood": 2514,
+        "ore": 31289,
+        "fiber": 20520,
+        "treasury": 219913
+      }
+    },
+    {
+      "seed": 1,
+      "days": 100,
+      "elapsedMs": 13199,
+      "result": {
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 35,
+          "animals": 200,
+          "feed": 30188
+        },
+        "width": 64,
+        "height": 64,
+        "cities": 2,
+        "research": [
+          4,
+          4
+        ],
+        "day": 101,
+        "population": 430,
+        "shops": 29,
+        "food": 30839,
+        "wood": 2844,
+        "ore": 38743,
+        "fiber": 24923,
+        "treasury": 288648
+      }
+    },
+    {
+      "seed": 1,
+      "days": 120,
+      "elapsedMs": 32100,
+      "result": {
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 44,
+          "animals": 248,
+          "feed": 45210
+        },
+        "width": 96,
+        "height": 64,
+        "cities": 3,
+        "research": [
+          4,
+          4,
+          2
+        ],
+        "day": 121,
+        "population": 558,
+        "shops": 39,
+        "food": 17146,
+        "wood": 5443,
+        "ore": 57579,
+        "fiber": 34607,
+        "treasury": 418126
+      }
+    }
+  ],
+  "runtimeSha256": {
+    "assets/manifest.js": "5adedd5178a5d781959c072d48a2a742172b5aa1f2fab6f0e61baf235bb739fa",
+    "js/art.js": "0eafd08d603cd3b4ead276fa05bcc500b81cdc404cafd69548bda246867787ef",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "js/chunks.js": "d259cc450f786677fdf9d627189eb799714e95e048be4bcdd91c0e8ed071a394",
+    "js/city.js": "b9fbd2d4294cd5c53c0790e8bd565f12850ef64d6883a7eca63e807c0919f0c3",
+    "js/civilization.js": "bf591bc147f255daeb31961a183111e54070a32fef4e15aa2ce52d1598a22156",
+    "js/clock.js": "f6e2870169854018044605a5ed818ec949fd1a83de41a06f1b165c01ad4c26b0",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/economy.js": "ce93c449cc755430c807882a08eb17c16a94eac3900cd1278b972f2050a5cfde",
+    "js/game.js": "8df2e4e2cffc175bf485434d774d8c8ce77d742b3c7966c0bbf956213e72872a",
+    "js/input.js": "a79be5bddfc519636c1495b286af5c66a1026efe9f2eb14d269706f804df142c",
+    "js/interface.js": "4a23fc85f4860d2e3d2f353102060315c8f6c59a9e523c6ce299492fe7b9172b",
+    "js/motion.js": "21fe790d6226614406379f836765b702f36b153eb407d570f157972ae3132a0f",
+    "js/player-life.js": "5729c1e4359ddb6d1a54755a024e46ff505795a44822a9d226a258150f87c236",
+    "js/regions.js": "5d6a5db84fd13f9914c6c8b44eaeb8b049afed61a6bd205455a3c740d9d22351",
+    "js/render.js": "f2d60eabe1202dbcba4cdb9a407296224bb5b9094db996bfdceb2ebf16ac5efc",
+    "js/scenes.js": "d3b8d870d99cabf93e77a36356ec6e31e58130851aae1b158ae35d622c561b34",
+    "js/simulation.js": "3e51d5ea822f10fe3a83d1c56b3f571134688e09c2d9bc1f501e5fdb2f7d7c4a",
+    "js/storage.js": "c23d8d41e8a99fbc22e71a7470aa992a7a649cef7ac7f5f597051df43e119111",
+    "js/village.js": "71fee232ad83142128616c28f4e6e9648618438ed1bfc38570cf32cea0711d46",
+    "js/world-index.js": "2cf61c6520e9fd9271530ef63dbcb9df29fedce1a9fd350c87b1917697f63487",
+    "js/worldgen.js": "384585e552f154eaa20e31908324890bdc07834d3b21e4f07c5878a239870038"
+  },
+  "limits": [
+    "120days is NodeVM, not longChrome",
+    "All7projectgroups stilltracked; physical logistics release is onebatch"
+  ]
+}
