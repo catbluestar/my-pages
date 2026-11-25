@@ -4,110 +4,141 @@
   "authorizedAt": "2026-11-25T11:02:44.476156+08:00",
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
   "status": "active",
-  "currentBatch": "v0.11 實體物流與商業經濟",
+  "currentBatch": "v0.12-local-pass-awaiting-public",
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "items": [
     {
       "id": "logistics",
       "title": "實體物流",
-      "status": "in_progress",
+      "status": "complete",
       "acceptance": [
         {
           "requirement": "獨立可建造倉庫建物及實際容量／庫存歸屬",
-          "status": "targeted_passed",
+          "status": "complete",
           "evidence": [
             "tests/logistics.test.js",
             "tests/logistics-integration.cjs",
-            "tests/logistics-browser.cjs"
+            "tests/logistics-browser.cjs",
+            "validation/logistics-v011-complete.json",
+            "validation/logistics-v011-public.json"
           ]
         },
         {
           "requirement": "城內運輸居民、實際取貨／步行路線／到貨",
-          "status": "targeted_passed",
+          "status": "complete",
           "evidence": [
             "tests/logistics.test.js",
             "tests/logistics-integration.cjs",
-            "tests/logistics-browser.cjs"
+            "tests/logistics-browser.cjs",
+            "validation/logistics-v011-complete.json",
+            "validation/logistics-v011-public.json"
           ]
         },
         {
           "requirement": "堵路、店鋪關閉、運輸者離世及存讀檔時貨款／物資守恆",
-          "status": "targeted_passed",
+          "status": "complete",
           "evidence": [
             "tests/logistics.test.js",
             "tests/logistics-integration.cjs",
-            "tests/logistics-browser.cjs"
+            "tests/logistics-browser.cjs",
+            "validation/logistics-v011-complete.json",
+            "validation/logistics-v011-public.json"
           ]
         }
       ],
       "implementation": "implemented",
-      "verification": "targeted Node and Chrome passed; full regression and publication pending"
+      "verification": "full local and public passed",
+      "publishedCommit": "8feee2707db46b23b6a5b89a690c58fc1204d333"
     },
     {
       "id": "commerce",
       "title": "完整商業競爭",
-      "status": "pending",
+      "status": "verified",
       "acceptance": [
         {
           "requirement": "有原因、可恢復的虧損／破產／停業與縮編",
-          "status": "pending",
-          "evidence": []
+          "status": "complete",
+          "evidence": [
+            "validation/commerce-life-civic-v012.json"
+          ]
         },
         {
           "requirement": "跨城商家競爭與實際供需／成本／價格回饋",
-          "status": "pending",
-          "evidence": []
+          "status": "complete",
+          "evidence": [
+            "validation/commerce-life-civic-v012.json"
+          ]
         },
         {
           "requirement": "長期物資與金流平衡，實際收支報表",
-          "status": "pending",
-          "evidence": []
+          "status": "complete",
+          "evidence": [
+            "validation/commerce-life-civic-v012.json"
+          ]
         }
-      ]
+      ],
+      "implementation": "implemented",
+      "verification": "full local passed; public pending"
     },
     {
       "id": "npc_life",
       "title": "NPC生活深度",
-      "status": "pending",
+      "status": "verified",
       "acceptance": [
         {
           "requirement": "可解釋的需求評估／工作及休閒決策",
-          "status": "pending",
-          "evidence": []
+          "status": "complete",
+          "evidence": [
+            "validation/commerce-life-civic-v012.json"
+          ]
         },
         {
           "requirement": "成年同意的伴侶／婚姻、家庭及監護資料相容（不含成人內容）",
-          "status": "pending",
-          "evidence": []
+          "status": "complete",
+          "evidence": [
+            "validation/commerce-life-civic-v012.json"
+          ]
         },
         {
           "requirement": "實際工作熟練、職涯發展與可分支生活對話",
-          "status": "pending",
-          "evidence": []
+          "status": "complete",
+          "evidence": [
+            "validation/commerce-life-civic-v012.json"
+          ]
         }
-      ]
+      ],
+      "implementation": "implemented",
+      "verification": "full local passed; public pending"
     },
     {
       "id": "governance",
       "title": "自主治理",
-      "status": "pending",
+      "status": "verified",
       "acceptance": [
         {
           "requirement": "可查詢的糧食、健康、住房、就業、服務與公庫民生指標",
-          "status": "pending",
-          "evidence": []
+          "status": "complete",
+          "evidence": [
+            "validation/commerce-life-civic-v012.json"
+          ]
         },
         {
           "requirement": "城市依民生調整政策／公共預算，保留玩家手動管理",
-          "status": "pending",
-          "evidence": []
+          "status": "complete",
+          "evidence": [
+            "validation/commerce-life-civic-v012.json"
+          ]
         },
         {
           "requirement": "治理決策須實際扣款、可說明原因並可持久保存",
-          "status": "pending",
-          "evidence": []
+          "status": "complete",
+          "evidence": [
+            "validation/commerce-life-civic-v012.json"
+          ]
         }
-      ]
+      ],
+      "implementation": "implemented",
+      "verification": "full local passed; public pending"
     },
     {
       "id": "world_scale",
@@ -139,19 +170,25 @@
     {
       "id": "modularity",
       "title": "全面模組化",
-      "status": "pending",
+      "status": "verified",
       "acceptance": [
         {
           "requirement": "主程式只保留啟動／狀態連接，世界、NPC、建設、UI及存檔有清楚責任界線",
-          "status": "pending",
-          "evidence": []
+          "status": "complete",
+          "evidence": [
+            "validation/commerce-life-civic-v012.json"
+          ]
         },
         {
           "requirement": "保留現有入口、部署與舊存檔，相容既有NodeVM／Chrome檢查",
-          "status": "pending",
-          "evidence": []
+          "status": "complete",
+          "evidence": [
+            "validation/commerce-life-civic-v012.json"
+          ]
         }
-      ]
+      ],
+      "implementation": "implemented",
+      "verification": "full local passed; public pending"
     },
     {
       "id": "audio_polish",
@@ -172,7 +209,7 @@
     }
   ],
   "alreadyAccepted": [
-    "現行124份正式素材／895來源格，不重做",
+    "現行127份正式素材／913來源格不重做（包括新倉庫、運輸員與貨箱）",
     "分鐘時鐘、平滑四向動畫、分支河網、多城／科技／貿易",
     "IndexedDB多存檔、自動存檔、備份、十作物／五畜牧及雨雪／住宅修正"
   ],

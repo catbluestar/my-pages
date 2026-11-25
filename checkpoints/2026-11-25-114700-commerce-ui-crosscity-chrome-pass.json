@@ -1,0 +1,36 @@
+{
+  "label": "commerce-ui-crosscity-chrome-pass",
+  "verified": [
+    "商業真Chrome已通過：真實按鈕停業店40G重整、資產與金流守恆、NPC實際走到外城商店買鋤頭、外城收入帳存IndexedDB、390px無頁面／HTTP錯誤",
+    "商業純規則／整合及新增儲備容量下的農牧單元／整合通過；滿倉畜產品保留在牧場緩衝，不丟失",
+    "獨立v0.11修正副本三seed與120天新長測通過，8支Chrome最後回歸中；後續用修正hash，不沿用先前定時物流假設"
+  ],
+  "nextStep": "完成固定v0.11修正版發布及公共驗證，再持續NPC／治理／世界與效能／模組化／聲音；架構筆記在continuation-tools/ARCHITECTURE_NOTES.md，主工作目錄的commerce尚未提交，不得誤發成v011。",
+  "evidence": [
+    "commerce-review/commerce-browser-report.json (workspace)",
+    "tests/commerce.test.js",
+    "tests/commerce-integration.cjs",
+    "BACKLOG.md"
+  ],
+  "schemaVersion": 1,
+  "id": "2026-11-25-114700-commerce-ui-crosscity-chrome-pass",
+  "recordedAt": "2026-11-25T11:47:00.121524+08:00",
+  "status": "active",
+  "baseMain": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
+  "engineeringHead": "739a68159601dd39ff948e496292e1f352b82706",
+  "overallPending": [
+    "logistics",
+    "commerce",
+    "npc_life",
+    "governance",
+    "world_scale",
+    "modularity",
+    "audio_polish"
+  ],
+  "scope": "all seven original backlog groups; this is a partial checkpoint",
+  "doNotRedo": [
+    "現行124份正式素材／895來源格，不重做",
+    "分鐘時鐘、平滑四向動畫、分支河網、多城／科技／貿易",
+    "IndexedDB多存檔、自動存檔、備份、十作物／五畜牧及雨雪／住宅修正"
+  ]
+}

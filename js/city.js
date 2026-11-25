@@ -8,8 +8,8 @@ function daily(shops,treasury,policy){let tax=0,spent=0;const rate={low:.05,norm
  for(const sh of Object.values(shops)){
   const sales=sh.sales||0,delta=Math.max(0,sales-(sh.previousSales||0));sh.previousSales=sales;
   const stock=Object.values(sh.stock).reduce((a,b)=>a+b,0);sh.priceFactor=Math.max(.8,Math.min(1.2,(sh.priceFactor||1)+(delta>8?.03:stock>8?-.03:0)));
-  const levy=Math.floor(Math.max(0,sh.cash-40)*rate);sh.cash-=levy;treasury+=levy;tax+=levy;
-  if(['school','clinic','library'].includes(sh.type)){const grant=Math.min(budget,treasury);treasury-=grant;sh.cash+=grant;spent+=grant;const upkeep=Math.min(2,sh.cash);sh.cash-=upkeep;}
+  const levy=Math.floor(Math.max(0,sh.cash-40)*rate);sh.cash-=levy;treasury+=levy;tax+=levy;if(root.GenesisCommerce)root.GenesisCommerce.record(sh,'tax',levy);
+  if(['school','clinic','library'].includes(sh.type)){const grant=Math.min(budget,treasury);treasury-=grant;sh.cash+=grant;spent+=grant;if(root.GenesisCommerce)root.GenesisCommerce.record(sh,'grants',grant);const upkeep=Math.min(2,sh.cash);sh.cash-=upkeep;treasury+=upkeep;if(root.GenesisCommerce)root.GenesisCommerce.record(sh,'maintenance',upkeep);}
  }
  return {treasury,tax,spent};
 }
@@ -105,9 +105,10 @@ root.GenesisCity={zones,zoneFor,preferred,accepts,daily};
     const index=pen.animals.findIndex(n=>n.age>=d.mature&&['female','male'].every(sex=>pen.animals.some(o=>o!==n&&o.sex===sex&&o.age>=d.mature&&o.health>40)));
     if(index<0)return false;pen.animals.splice(index,1);pen.products.meat+=d.meat;return true;
   }
-  function collect(pen){
-    const products={...pen.products};for(const key of Object.keys(products))pen.products[key]=0;
-    return {products,food:products.eggs+products.milk*2+products.meat*3,fiber:products.wool*2};
+  function collect(pen,limits={food:Infinity,fiber:Infinity}){
+    const products=emptyProducts(),result={products,food:0,fiber:0};
+    for(const [key,resource,ratio]of [['eggs','food',1],['milk','food',2],['meat','food',3],['wool','fiber',2]]){const quantity=Math.min(pen.products[key],Math.max(0,Math.floor((limits[resource]-result[resource])/ratio)));products[key]=quantity;pen.products[key]-=quantity;result[resource]+=quantity*ratio}
+    return result;
   }
   function validState(data){
     const finite=n=>Number.isFinite(n)&&n>=0,integer=n=>Number.isSafeInteger(n)&&n>=0;
@@ -135,3 +136,375 @@ root.GenesisCity={zones,zoneFor,preferred,accepts,daily};
   }
   root.GenesisAgriculture={crops,livestock,productNames,emptyProducts,crop,ensureCity,growth,harvest,choose,createPen,dailyFeed,tickPen,cull,collect,validState};
 })(typeof window==='undefined'?globalThis:window);
+
+(function(root){
+ 'use strict';
+ const privateTypes=['bakery','smith','tailor','inn'];
+ const income=['sales','grants','refunds'],expenses=['purchases','wages','tax','maintenance'];
+ const empty=()=>Object.fromEntries([...income,...expenses,'foreignRevenue'].map(k=>[k,0]));
+ function ensure(shop,tick=0){const defaults={status:'open',openedAt:tick,lastReviewDay:-1,badDays:0,lastSales:shop.sales||0,period:empty(),history:[],closedAt:null,closedPopulation:0,lastReopenedDay:-1},c=shop.commerce??={};for(const [key,value]of Object.entries(defaults))c[key]??=value;for(const key of Object.keys(empty()))c.period[key]??=0;return c}
+ function record(shop,key,amount,tick=0){if(![...income,...expenses,'foreignRevenue'].includes(key)||!Number.isFinite(amount)||amount<0)return;ensure(shop,tick).period[key]+=amount}
+ function review(shop,tick,population){
+  const c=ensure(shop,tick),day=Math.floor(tick/144);if(c.lastReviewDay===day||c.status==='closed')return null;
+  c.lastReviewDay=day;const revenue=income.reduce((n,k)=>n+c.period[k],0),spent=expenses.reduce((n,k)=>n+c.period[k],0),flow=revenue-spent,sales=(shop.sales||0)-c.lastSales;c.lastSales=shop.sales||0;
+  c.history.push({day,income:revenue,expenses:spent,cashFlow:flow,sales,foreignRevenue:c.period.foreignRevenue,cash:shop.cash});c.history=c.history.slice(-14);c.period=empty();
+  if(!privateTypes.includes(shop.type)){c.status='open';c.badDays=0;return {closed:false,flow}}
+  c.badDays=sales===0||flow<0?c.badDays+1:Math.max(0,c.badDays-1);
+  if(tick-c.openedAt>=3*144&&c.badDays>=5&&shop.cash<8){c.status='closed';c.closedAt=tick;c.closedPopulation=population;return {closed:true,flow}}
+  c.status=shop.cash<20||c.badDays>=3?'at_risk':'open';return {closed:false,flow};
+ }
+ function reopen(shop,tick){const c=ensure(shop,tick),day=Math.floor(tick/144);if(c.status!=='closed'||c.lastReopenedDay===day)return false;c.status='open';c.openedAt=tick;c.badDays=0;c.lastReopenedDay=day;c.lastReviewDay=day;return true}
+ function validState(data){
+  for(const sh of Object.values(data.shops||{})){
+   const c=sh?.commerce;if(c==null)continue;
+   if(!['open','at_risk','closed'].includes(c.status)||!Number.isSafeInteger(c.openedAt)||c.openedAt<0||!Number.isSafeInteger(c.lastReviewDay)||!Number.isSafeInteger(c.badDays)||c.badDays<0||!Number.isFinite(c.lastSales)||c.lastSales<0||!c.period||[...income,...expenses,'foreignRevenue'].some(k=>!Number.isFinite(c.period[k])||c.period[k]<0)||!Array.isArray(c.history)||c.history.length>14||c.history.some(d=>!d||!['day','income','expenses','sales','foreignRevenue','cash'].every(k=>Number.isFinite(d[k])&&d[k]>=0)||!Number.isFinite(d.cashFlow))||c.closedAt!=null&&(!Number.isSafeInteger(c.closedAt)||c.closedAt<0)||!Number.isFinite(c.closedPopulation)||c.closedPopulation<0||!Number.isSafeInteger(c.lastReopenedDay))return false;
+  }
+  for(const city of Object.values(data.cities||{}))if(city.finance&&(!Number.isFinite(city.finance.externalGold)||city.finance.externalGold<0||!Number.isFinite(city.finance.exportRevenue)||city.finance.exportRevenue<0||!Number.isFinite(city.finance.constructionWages)||city.finance.constructionWages<0))return false;
+  return true;
+ }
+ function worldCash(data){return Object.values(data.cities||{}).reduce((sum,c)=>sum+(c.treasury||0)+(c.finance?.externalGold||0)+(c.logistics?.shipments||[]).reduce((n,s)=>n+(s.escrow||0),0),0)+(data.npcs||[]).reduce((sum,n)=>sum+(n.money||0),0)+Object.values(data.shops||{}).reduce((sum,s)=>sum+(s.cash||0),0)+(data.player?.gold||0)+(data.player?.contract?.reward||0)}
+ root.GenesisCommerce={privateTypes,ensure,record,review,reopen,validState,worldCash};
+})(typeof window==='undefined'?globalThis:window);
+
+(function(root){
+ 'use strict';
+ function ensure(city,legacy=false){return city.governance??={mode:legacy?'manual':'auto',priority:'balanced',lastDecisionDay:-1,reasons:[],history:[],metrics:null}}
+ function measure(city,residents,shops,capacity){
+  const pop=residents.length,adults=residents.filter(n=>n.age>=18&&n.age<65),stores=shops.filter(s=>s.commerce?.status!=='closed'),availableFood=city.food+(city.logistics?.warehouses||[]).reduce((n,w)=>n+w.stock.food,0);
+  return {population:pop,foodDays:pop?availableFood/(pop*2):0,health:pop?residents.reduce((n,p)=>n+p.health,0)/pop:100,hungry:residents.filter(n=>n.hunger>65).length,capacity,homeless:residents.filter(n=>!n.home).length,working:adults.filter(n=>n.job&&n.job!=='待業').length,adults:adults.length,openShops:stores.length,riskShops:shops.filter(s=>s.commerce?.status==='at_risk').length,clinics:stores.filter(s=>s.type==='clinic'&&s.owner!=null).length,schools:stores.filter(s=>s.type==='school'&&s.owner!=null).length,treasury:city.treasury};
+ }
+ function decide(metrics){
+  const m=metrics,reasons=[];let tax='normal',services='normal',priority='balanced';
+  if(m.treasury<Math.max(40,m.population*2)){tax='high';services='low';priority='finance';reasons.push('公庫儲備偏低，先維持必要支出')}
+  else if(m.riskShops>Math.max(1,m.openShops/3)){tax='low';reasons.push('部分商鋪收支吃緊，降低稅負')}
+  if(m.population&&m.foodDays<3){priority='food';reasons.push('糧食不足三天，優先農業與補給')}
+  if(m.health<65){priority='health';if(m.treasury>m.population*4)services='high';reasons.push('居民健康偏低，優先照護與診所')}
+  else if(m.population>=m.capacity||m.homeless>0){if(priority==='balanced')priority='housing';reasons.push('住房吃緊，優先安排住宅')}
+  if(!reasons.length)reasons.push('民生與公庫平穩，維持目前基本政策');
+  return {tax,services,priority,reasons};
+ }
+ function apply(city,metrics,day){
+  const g=ensure(city);g.metrics=metrics;if(g.mode!=='auto'||g.lastDecisionDay===day)return false;g.lastDecisionDay=day;const decision=decide(metrics);city.policy.tax=decision.tax;city.policy.services=decision.services;g.priority=decision.priority;g.reasons=decision.reasons;g.history.push({day,tax:decision.tax,services:decision.services,priority:decision.priority,reasons:decision.reasons});g.history=g.history.slice(-14);return true;
+ }
+ function validState(data){for(const city of Object.values(data.cities||{})){const g=city.governance;if(g==null)continue;if(!['manual','auto'].includes(g.mode)||!['balanced','food','health','housing','finance'].includes(g.priority)||!Number.isSafeInteger(g.lastDecisionDay)||g.lastDecisionDay< -1||!Array.isArray(g.reasons)||g.reasons.length>6||g.reasons.some(x=>typeof x!=='string'||x.length>300)||!Array.isArray(g.history)||g.history.length>14||g.history.some(h=>!h||!Number.isSafeInteger(h.day)||h.day<0||!['low','normal','high'].includes(h.tax)||!['low','normal','high'].includes(h.services)))return false;if(g.metrics&&Object.values(g.metrics).some(n=>!Number.isFinite(n)||n<0))return false}return true}
+ root.GenesisCivic={ensure,measure,decide,apply,validState};
+})(typeof window==='undefined'?globalThis:window);
+
+// Runtime adapter: extracted without changing function bodies or shared state.
+const shopDefs={
+bakery:{name:'麵包店',goods:[{key:'bread',name:'麵包',cost:4}],cost:20,pop:8,delay:30,job:'麵包師',color:'#af6546'},
+smith:{name:'鐵匠鋪',goods:[{key:'hoe',name:'農用鋤頭',cost:18},{key:'axe',name:'採集斧',cost:22}],cost:40,pop:10,delay:90,job:'鐵匠',color:'#535c65'},
+market:{name:'市集',goods:[{key:'food',name:'糧食',cost:3},{key:'wood',name:'木材',cost:3},{key:'fiber',name:'纖維',cost:4},{key:'feed',name:'飼料',cost:2}],cost:45,pop:15,delay:144,job:'商人',color:'#60805d'},
+tailor:{name:'裁縫店',goods:[{key:'coat',name:'保暖外套',cost:16}],cost:50,pop:18,delay:288,job:'裁縫師',color:'#966a8a'},
+inn:{name:'旅館',goods:[{key:'rest',name:'住宿休息',cost:12}],cost:65,pop:21,delay:432,job:'旅店主人',color:'#b18b4f'},
+library:{name:'圖書館',goods:[{key:'study',name:'閱讀學習',cost:0}],cost:75,pop:24,delay:576,job:'管理員',color:'#697d9d'},school:{name:'學校',goods:[{key:'lesson',name:'課程學習',cost:0}],cost:55,pop:22,delay:432,job:'教師',color:'#977f52'},clinic:{name:'診所',goods:[{key:'care',name:'健康照護',cost:5}],cost:60,pop:28,delay:576,job:'醫師',color:'#638f85'}};
+
+function homeList(){return targets('house')}
+
+function homeCap(h){return [4,6,8][clamp((at(h.x,h.y).level||1)-1,0,2)]+(cities[cityAt(h.x,h.y)]?.research.unlocked.includes('housing')?2:0)}
+
+function housingCapacity(){return homeList().reduce((n,h)=>n+homeCap(h),0)}
+
+function buildingCells(x,y,size) {
+  const cells=[];
+  for(let b=y-size+1;b<=y;b++)for(let a=x;a<x+size;a++)cells.push({x:a,y:b});
+  return cells;
+}
+
+function housingReservation(x,y,ignore) {
+  for(let b=y;b<=y+1;b++)for(let a=x-1;a<=x;a++){
+    if(!inside(a,b)||sameHome(ignore,{x:a,y:b}))continue;
+    const tile=at(a,b);
+    if(tile.type==='house'&&tile.plannedSize===2)return true;
+  }
+  return false;
+}
+
+function nextToHousing(x,y) {
+  return housingReservation(x,y) || moves.some(([dx,dy])=> {
+    const a=x+dx,b=y+dy;
+    return inside(a,b) && (housingReservation(a,b)||['house','building-part'].includes(at(a,b).type));
+  });
+}
+
+function housingStreet(x,y,occupied,allowWoodland=false) {
+  const limit=allowWoodland?7:4;
+  for(const [dx,dy] of [[0,1],[-1,0]]){
+    const extension=[];
+    for(let i=1;i<=limit;i++){
+      const a=x+dx*i,b=y+dy*i;
+      if(!inside(a,b))break;
+      const tile=at(a,b);
+      if(isRoad(tile.type)&&reachableTiles()[b*W+a])return extension;
+      if(i===limit||cityAt(a,b)!==activeCity||tile.type!=='grass'&&!(allowWoodland&&tile.type==='tree')||tile.streetLamp||
+         (tile.zone&&tile.zone!=='auto')||occupied.has(b*W+a)||housingReservation(a,b))break;
+      extension.push({x:a,y:b});
+    }
+  }
+  return null;
+}
+
+function residentialLot(x,y,size,city,occupied,clearTrees=false) {
+  return canPlaceBuilding(x,y,size,'house',city,occupied,null,clearTrees)&&
+    buildingCells(x,y,size).every(p=>!nextToHousing(p.x,p.y));
+}
+
+function canPlaceBuilding(x,y,size,type,city,occupied,clearedFarm,clearTrees=false) {
+  return buildingCells(x,y,size).every(({x:a,y:b}) => {
+    if (!inside(a,b)||(city!=null&&cityAt(a,b)!==city)) return false;
+    const t=at(a,b);
+    if (a===x&&b===y&&type==='house'&&t.type==='house') return true;
+    if (t.type==='building-part'&&t.anchorX===x&&t.anchorY===y) return true;
+    return !housingReservation(a,b,{x,y})&&!pastureReservation(a,b)&&!occupied.has(b*W+a)&&(t.type==='grass'||clearTrees&&t.type==='tree'||t.type==='farm'&&sameHome(clearedFarm,{x:a,y:b}))&&!t.streetLamp&&GenesisCity.accepts(t,type);
+  });
+}
+
+function placeBuilding(x,y,city,type,size) {
+  for(const cell of buildingCells(x,y,size)){
+    if(cell.x===x&&cell.y===y)continue;
+    Object.assign(at(cell.x,cell.y),{type:'building-part',anchorX:x,anchorY:y,growth:0,city});
+  }
+  Object.assign(at(x,y),{type,footprint:size,growth:0,level:type==='house'?size:1,city});
+}
+
+function occupiedCells() {
+  const occupied=new Set();
+  for(const n of npcIndex.values())occupied.add(n.y*W+n.x);
+  occupied.add(player.y*W+player.x);
+  return occupied;
+}
+
+function editMapTile(x,y,type) {
+  const tile = at(x,y);
+  if(type==='warehouse'){withCity(cityAt(x,y),()=>buildWarehouse({x,y}));$('hint').textContent=logisticsMessage;return}
+  if(tile.type==='warehouse'){$('hint').textContent='倉庫仍保管物資及訂單，請使用搬遷保留整個倉庫。';return}
+  if(type==='pasture'){withCity(cityAt(x,y),()=>buildPasture(player.livestockChoice,{x,y}));$('hint').textContent=agricultureMessage;return}
+  if(tile.type==='pasture'){if(!withCity(cityAt(x,y),()=>removeEmptyPasture({x,y}))){$('hint').textContent=agricultureMessage;return}}
+  if(pastureReservation(x,y)&&!['grass','sand','road','bridge','farm','lamp'].includes(type)){$('hint').textContent='這一格是牧場南側入口，請保留通行。';return}
+  if (type === 'lamp') {
+    if (walk(x,y) && (tile.streetLamp||!housingReservation(x,y)) && ['grass','sand','road','bridge'].includes(tile.type)) {tile.streetLamp = !tile.streetLamp;invalidate(false)}
+    return;
+  }
+  if (isShop(tile.type) || ['building-part','hall'].includes(tile.type) || occupiedAt(x,y)) return;
+  if (tile.type!=='house' && housingReservation(x,y)) {
+    $('hint').textContent='此空地預留給住宅升級。可先搬遷住宅，再改用這塊地。';
+    return;
+  }
+  const size={house:1,house2:2,house3:3}[type];
+  if (size) {
+    const city=cityAt(x,y);
+    if (tile.type!=='grass' || !canPlaceBuilding(x,y,Math.max(2,size),'house',city,occupiedCells())) {
+      $('hint').textContent = '住宅需 '+Math.max(2,size)+'×'+Math.max(2,size)+' 同城空地（含升級預留），請點左下角。';
+      return;
+    }
+    placeBuilding(x,y,city,'house',size);
+    if(size===1)at(x,y).plannedSize=2;
+    $('hint').textContent = '已放置 '+size+' 級住宅（'+size+'×'+size+'）。';
+  } else {
+    if (['fence','wall'].includes(type) && !['grass','sand','fence','wall'].includes(tile.type)) return;
+    if (tile.type === 'house') {
+      if (npcs.some(n => sameHome(n.home,{x,y}))) {
+        $('hint').textContent = '這棟住宅仍有居民入住。';
+        return;
+      }
+      for (const cell of buildingCells(x,y,tile.footprint||1)) {
+        if (!inside(cell.x,cell.y)) continue;
+        const part=at(cell.x,cell.y);
+        if(part.type==='building-part'&&part.anchorX===x&&part.anchorY===y){
+          part.type='grass';
+          delete part.anchorX;
+          delete part.anchorY;
+        }
+      }
+      delete tile.footprint;
+      delete tile.plannedSize;
+    }
+    const crossing = type==='road'&&tile.type==='water' || type==='water'&&isRoad(tile.type);
+    const nextType = crossing || type==='road'&&tile.type==='bridge' ? 'bridge' : type;
+    const streetLamp = tile.streetLamp && ['grass','sand','road','bridge'].includes(nextType);
+    const bridgeAxis = nextType==='bridge' ? tile.bridgeAxis || crossingAxis(x,y) : undefined;
+    Object.assign(tile,{type:nextType,growth:0,stock:24,city:cityAt(x,y),streetLamp,bridgeAxis});
+    if(nextType==='farm'){tile.cropId=player.cropChoice;tile.cropLocked=true}else{delete tile.cropId;delete tile.cropLocked}
+  }
+  invalidate();
+}
+
+function findConstructionSite(type,occupied,houseSize=2,allowWoodland=false) {
+  const commercial=isShop(type), existing=Object.values(shops),city=cities[activeCity];
+  const distance=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
+  const homes=commercial?homeList():[], reachable=reachableTiles();
+  let best=null;const pastureSites=[];
+  for(let y=3;y<H-2;y++)for(let x=15;x<W-2;x++){
+    const p={x,y},tile=at(x,y);
+    const woodland=(commercial||allowWoodland)&&tile.type==='tree'&&(!tile.zone||tile.zone==='auto');
+    if(cityAt(x,y)!==activeCity||(tile.type!=='grass'&&!woodland)||tile.streetLamp||occupied.has(y*W+x)||
+       !GenesisCity.accepts(tile,type)||housingReservation(x,y))continue;
+    let street=[];
+    if(type==='house'){
+      if(!residentialLot(x,y,houseSize,activeCity,occupied,allowWoodland))continue;
+      street=housingStreet(x,y,occupied,allowWoodland);
+      if(!street)continue;
+    }else{
+      if(type==='farm'&&nextToHousing(x,y)||['hall','pasture','warehouse'].includes(type)&&!canPlaceBuilding(x,y,2,type,activeCity,occupied))continue;
+      if(['pasture','warehouse'].includes(type)?!walk(x,y+1)||!reachable[(y+1)*W+x]:!around(p).some(q=>reachable[q.y*W+q.x]))continue;
+    }
+    if(commercial&&existing.some(sh=>distance(p,sh)<(sh.type===type?10:5)))continue;
+    if(commercial){street=serviceStreet(x,y,occupied);if(!street)continue;}
+    const road=around(p).some(q=>isRoad(at(q.x,q.y).type));
+    const dx=Math.abs(x-city.x);
+    let score=['farm','pasture'].includes(type)?Math.abs(y-(city.y-4))+dx*.4:
+      type==='house'?Math.abs(y-(city.y+3))+dx*.4+street.length*3:
+      (road?0:9)+Math.min(16,homes.reduce((m,h)=>Math.min(m,distance(h,p)),30))*.5+Math.abs(y-city.y)*.15+dx*.1;
+    if(preferredZone(x,y)!==GenesisCity.zoneFor(type))score+=12;
+    if(commercial)score+=street.length*3;
+    if(commercial&&woodland)score+=18;
+    if(type==='house'&&allowWoodland){
+      score+=8*[...buildingCells(x,y,houseSize),...street].filter(p=>at(p.x,p.y).type==='tree').length;
+    }
+    if(['pasture','warehouse'].includes(type))pastureSites.push({x,y,score,street});
+    else if(!best||score<best.score)best={x,y,score,street};
+  }
+  return ['pasture','warehouse'].includes(type)?pastureSites.sort((a,b)=>a.score-b.score).find(p=>pastureAccess(p.x,p.y))||null:best;
+}
+
+function paveHousingStreet(street,city) {
+  for(const p of street)Object.assign(at(p.x,p.y),{type:'road',city});
+}
+
+function construct(type,cost) {
+  if(wood<cost){cities[activeCity].constructionStatus='等待建材：需 '+cost+' 木材';return null;}
+  const occupied=occupiedCells();
+  const site=findConstructionSite(type,occupied)||(type==='house'?findConstructionSite(type,occupied,2,true):null);
+  if(!site){cities[activeCity].constructionStatus='等待合適建地與連通街道';return null;}
+  const {x,y,street}=site;
+  const roadCost=street.length;
+  if(wood<cost+roadCost){cities[activeCity].constructionStatus='等待建材：建築與支路共需 '+(cost+roadCost)+' 木材';return null;}
+  wood-=cost+roadCost;
+  if(type==='house'){
+    for(const p of buildingCells(x,y,2)){
+      const tile=at(p.x,p.y);
+      if(tile.type==='tree')tile.type='grass';
+    }
+    placeBuilding(x,y,activeCity,'house',1);
+    at(x,y).plannedSize=2;
+    paveHousingStreet(street,activeCity);
+  }else if(type==='hall')placeBuilding(x,y,activeCity,'hall',2);
+  else Object.assign(at(x,y),{type,growth:0,level:1,city:activeCity,...(type==='farm'?{cropId:cropForNewField(x,y)}:{})});
+  if(isShop(type))paveHousingStreet(street,activeCity);
+  cities[activeCity].constructionStatus='近期工程：'+(shopDefs[type]?.name||({'house':'住宅','farm':'農田','hall':'議事廳'})[type]||type)+(roadCost?'，延伸 '+roadCost+' 格支路':'');
+  invalidate(type!=='farm');
+  return site;
+}
+
+function relocateBuilding(source,x,y) {
+  const original=at(source.x,source.y),type=original.type,city=cityAt(source.x,source.y);
+  const shop=Object.values(shops).find(s=>s.x===source.x&&s.y===source.y);
+  if(type!=='house'&&type!=='farm'&&type!=='pasture'&&type!=='warehouse'&&type!=='hall'&&!shop)return false;
+  const access=['pasture','warehouse'].includes(type)?withCity(city,()=>pastureAccess(x,y)):null;
+  if(['pasture','warehouse'].includes(type)&&(!access||(city===activeCity?wood:cities[city].wood)<pastureRoadCost(access)))return false;
+  const size=original.footprint||1, occupied=occupiedCells();
+  const copy={...original};
+  const plannedSize=type==='house'&&(original.level||1)===1?2:0;
+  if(!canPlaceBuilding(x,y,Math.max(size,plannedSize),type,city,occupied)||
+     at(x,y).type!=='grass'||type==='farm'&&nextToHousing(x,y))return false;
+  if(shop&&Object.values(shops).some(other=>other!==shop&&
+     Math.abs(x-other.x)+Math.abs(y-other.y)<(other.type===shop.type?10:5)))return false;
+  if(!around({x,y}).some(q=>q.x<x||q.y>y)&&size>1)return false;
+  for(const p of buildingCells(source.x,source.y,size)){
+    const tile=at(p.x,p.y);
+    tile.type='grass';
+    for(const k of ['anchorX','anchorY','footprint','plannedSize','level','growth','cropId','cropLocked','ranch','warehouseId'])delete tile[k];
+  }
+  if(['house','hall','pasture','warehouse'].includes(type))placeBuilding(x,y,city,type,size);
+  const destination=at(x,y);
+  Object.assign(destination,{type,city,growth:copy.growth??0,level:copy.level||1});
+  if(type==='farm'){destination.cropId=copy.cropId||'wheat';destination.cropLocked=!!copy.cropLocked}if(type==='pasture'){destination.ranch=copy.ranch;withCity(city,()=>connectPastureAccess(access))}
+  if(type==='warehouse'){destination.warehouseId=copy.warehouseId;const wh=GenesisLogistics.ensure(cities[city]).warehouses.find(w=>w.id===copy.warehouseId);wh.x=x;wh.y=y;withCity(city,()=>connectWarehouseAccess(access))}
+  if(plannedSize)destination.plannedSize=plannedSize;
+  if(shop){shop.x=x;shop.y=y;branchListSignature='';}
+  if(type==='house')for(const resident of npcIndex.values()){
+    if(sameHome(resident.home,source))resident.home={x,y};
+  }
+  travelIntents=new WeakMap();
+  invalidate();
+  return true;
+}
+
+function improveHousing() {
+  if (housingCapacity()>=npcs.length+10) return;
+  if (wood>=30&&Math.floor(time/24)%2===0) {
+    const occupancy=new Map(),occupied=occupiedCells(),relocationSites=new Map();
+    for(const n of npcs)if(n.home){
+      const k=n.home.y*W+n.home.x;
+      occupancy.set(k,(occupancy.get(k)||0)+1);
+    }
+    for(const home of homeList()){
+      const {x,y}=home,level=at(x,y).level||1;
+      if(level>=3||(occupancy.get(y*W+x)||0)<homeCap(home)-1)continue;
+      let target=home;
+      if(!canPlaceBuilding(x,y,level+1,'house',activeCity,occupied)){
+        const lot=buildingCells(x,y,level+1).filter(p=>inside(p.x,p.y));
+        const farm=lot.find(p=>at(p.x,p.y).type==='farm');
+        const farmSite=farm&&canPlaceBuilding(x,y,level+1,'house',activeCity,occupied,farm)
+          ?findConstructionSite('farm',occupied):null;
+        if(farmSite&&!lot.some(p=>sameHome(p,farmSite))&&relocateBuilding(farm,farmSite.x,farmSite.y)){
+          note('居民搬遷農田，騰出住宅升級空間');
+        }else{
+          if(at(x,y).plannedSize)continue;
+          if(!relocationSites.has(level))relocationSites.set(level,findConstructionSite('house',occupied,level+1));
+          const site=relocationSites.get(level);
+          if(!site||!relocateBuilding(home,site.x,site.y))continue;
+          paveHousingStreet(site.street,activeCity);
+          target=site;
+        }
+      }
+      placeBuilding(target.x,target.y,activeCity,'house',level+1);
+      delete at(target.x,target.y).plannedSize;
+      wood-=30;
+      invalidate();
+      note('住宅升級至 '+(level+1)+'×'+(level+1));
+      return;
+    }
+  }
+  if(construct('house',24))note('居民合力建成新住宅');
+}
+
+function buildStreetLamp() {
+  const city=cities[activeCity],cost=8,housingReserve=24,today=Math.floor(minutes()/1440);
+  const wait=reason=>{city.streetLightingStatus=reason;return false};
+  if(city.lastStreetLampDay===today)return wait('今日已裝設，明日續建');
+  if(wood<cost+housingReserve)return wait('需 32 木材（花費 8，保留 24）');
+  if(!npcs.some(n=>(n.city||'capital')===activeCity&&n.age>=18&&n.age<65))return wait('等待成年居民');
+  const roads=targets('road');
+  if(!roads.length)return wait('等待城市道路');
+  const reachable=reachableTiles();let best=null,connected=false,nearBuilding=false;
+  for(const p of roads){
+    if(!reachable[p.y*W+p.x])continue;
+    connected=true;
+    if(at(p.x,p.y).streetLamp)continue;
+    let nearbyBuildings=0,nearbyLamp=false;
+    for(let dy=-4;dy<=4;dy++)for(let dx=-4+Math.abs(dy);dx<=4-Math.abs(dy);dx++){
+      const x=p.x+dx,y=p.y+dy;
+      if(!inside(x,y))continue;
+      const tile=at(x,y);
+      if(tile.streetLamp)nearbyLamp=true;
+      if(Math.abs(dx)+Math.abs(dy)<=2&&cityAt(x,y)===activeCity&&
+         (tile.type==='house'||tile.type==='building-part'||isShop(tile.type)))nearbyBuildings++;
+    }
+    if(nearbyBuildings)nearBuilding=true;
+    if(!nearbyLamp&&nearbyBuildings&&(!best||nearbyBuildings>best.nearbyBuildings))best={...p,nearbyBuildings};
+  }
+  if(!best)return wait(!connected?'道路尚未連通居住區':!nearBuilding?'等待住宅或商鋪旁的街道':'鄰近街道已有照明，待街區擴展');
+  at(best.x,best.y).streetLamp=true;ensureWorldIndex().lamp(best.x,best.y,true);wood-=cost;city.lastStreetLampDay=today;city.streetLightingStatus='今日已裝設，明日續建';
+  note(city.name+' 的居民在街道裝設路燈');return true;
+}
+
+function buildTownHall() {
+  if(npcs.length<50||treasury<120||targets('hall').length)return;
+  if(construct('hall',80)){
+    payConstruction(120);
+    note(cities[activeCity].name+' 建成城邦議事廳');
+  }
+}
+
+function stage(){return npcs.length>=250?'區域都會':npcs.length>=100?'成熟城鎮':npcs.length>=50?'商業城鎮':shops.library?'繁榮村鎮':shops.smith?'商業村落':shops.bakery?'發展中村落':'初始聚落'}

@@ -13,3 +13,12 @@ function create(indexedDB,local){
 }
 root.GenesisStorage={create};
 })(typeof window==='undefined'?globalThis:window);
+
+// Runtime adapter: extracted without changing function bodies or shared state.
+function snapshot(){syncCity();return JSON.parse(JSON.stringify({gameVersion:GENESIS_VERSION,simulationMode,cities,selectedCity,nextCity,caravans,lastFounded,minutePart,terrainVersion,policy,budgetReport,world,npcs,player,food,wood,time,price,logs,weather,weatherOverride,ore,shops,fiber,treasury,nextId,W,H,seed,nextShop,cam:godCamera||cam,census,lastExpansion,bridgeVersion:1}))}
+
+async function refreshSlots(){try{const records=await saveStore.list();for(const option of $('saveSlot').options){const record=records.find(r=>r.id===option.value);option.textContent=(option.value==='auto'?'自動存檔':'存檔 '+option.value.slice(-1))+(record?' · '+record.name+' · '+new Date(record.updatedAt).toLocaleString('zh-TW'):' · 空白')}}catch(e){$('saveStatus').textContent='讀取存檔清單失敗：'+e.message}}
+
+async function saveCurrent(auto=false){if(saving||jumping||transitioning)return;saving=true;try{const id=auto?'auto':$('saveSlot').value,name=auto?'自動存檔':($('saveName').value.trim()||'第 '+day()+' 天');await saveStore.save(id,name,snapshot());$('saveStatus').textContent=(auto?'自動':'')+'儲存成功 · '+saveStore.backend;await refreshSlots()}catch(e){$('saveStatus').textContent='儲存失敗：'+e.message;note('儲存失敗，請匯出備份')}finally{saving=false}}
+
+let slotNameRequest = 0;

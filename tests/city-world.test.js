@@ -7,6 +7,6 @@ assert.equal(GenesisCity.accepts({zone:'green'},'house'),false);
 assert.equal(GenesisCity.accepts({zone:'industry'},'smith'),true);
 const shops={clinic:{type:'clinic',cash:100,sales:10,stock:{care:0}}};
 const before=shops.clinic.cash+100;const out=GenesisCity.daily(shops,100,{tax:'high',services:'high'});
-assert.equal(out.tax,13);assert.equal(out.spent,12);assert.equal(shops.clinic.cash+out.treasury,before-2);
+assert.equal(out.tax,13);assert.equal(out.spent,12);assert.equal(shops.clinic.cash+out.treasury,before);
 assert(shops.clinic.priceFactor>1);assert(shops.clinic.cash>=0);assert(out.treasury>=0);
 console.log('seeded geography, zoning, public budgets and price feedback: passed');

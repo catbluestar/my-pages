@@ -34,7 +34,9 @@ vm.runInContext(`init();paused=true;`,sandbox);
 assert(vm.runInContext("homeList().every(({x,y})=>at(x,y).plannedSize===2&&isRoad(at(x,y+1).type)&&buildingCells(x,y,2).filter(p=>p.x!==x||p.y!==y).every(p=>housingReservation(p.x,p.y)))",sandbox));
 vm.runInContext(`editMapTile(18,14,'farm');for(const n of npcs)n.home={x:17,y:15};wood=100;improveHousing();`,sandbox);
 assert.equal(vm.runInContext("at(17,15).level===2&&at(18,14).type==='building-part'",sandbox),true);
-vm.runInContext(`at(33,16).type='grass';at(34,16).type='grass';at(33,15).type='grass';at(34,15).type='grass';invalidate();`,sandbox);
+// Give the moved house an explicit accessible south-facing entrance. Its
+// destination may otherwise be surrounded by the seeded river/rocks.
+vm.runInContext(`at(33,16).type='grass';at(34,16).type='grass';at(33,15).type='grass';at(34,15).type='grass';at(33,17).type='road';invalidate();`,sandbox);
 assert.equal(vm.runInContext("relocateBuilding({x:17,y:15},33,16)",sandbox),true);
 assert(vm.runInContext("npcs.every(n=>n.home.x===33&&n.home.y===16)&&at(34,15).anchorX===33&&at(18,14).type==='grass'",sandbox));
 vm.runInContext(`at(35,9).type='grass';at(19,7).growth=74;invalidate();`,sandbox);

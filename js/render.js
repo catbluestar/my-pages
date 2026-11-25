@@ -384,3 +384,24 @@ function drawCarriedCargo(n,x,y){
  const cargo=localCargoVisual.get(n);if(!cargo||cargo.status!=='carrying')return;
  if(!assets.frame(ctx,'props','cargo-crate',0,0,x+S*.8,y+S*.9,S*.45,S*.45))assets.frame(ctx,'ui','logistics',0,0,x+S*.65,y+S*.6,S*.35,S*.35);
 }
+
+// Runtime adapter: extracted without changing function bodies or shared state.
+function sprite(entity, x, y, size, moving, direction) {
+  if(!entity)return false;
+  const person=entity===room?player:entity;
+  const portrait=GenesisArt.portrait(person,coldWeather(),person===player);
+  const action=art.action(person,moving)||(!moving&&person!==player?residentArtAction(person):null);
+  direction=room&&action?(person===player?'up':'down'):GenesisArt.facing(person,action?.target,direction);
+  const body=action&&GenesisArt.workBody(portrait,action.kind);
+  const candidates=[body,portrait,...GenesisVillage.appearance(person,person===player,person.coat&&coldWeather())].filter(Boolean);
+  for(const id of candidates){
+    const d=GENESIS_ASSETS.characters[id];if(!d?.enabled)continue;
+    const column=moving||id===body?d.walkFrames[art.frame(d.fps,d.walkFrames.length,(person.id||0)*47)]:d.idleFrame;
+    const pixelScale=size/(d.referenceHeight||d.frameHeight);
+    if(assets.frame(ctx,'characters',id,column,d.directions[direction]??0,x+size/2,y+size,d.frameWidth*pixelScale,d.frameHeight*pixelScale)){
+      if(action)drawActionArt(action,id===body,direction,x,y,size);
+      return true;
+    }
+  }
+  return false;
+}

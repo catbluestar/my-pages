@@ -1,7 +1,7 @@
 (function(root){
 'use strict';
 const technologies={agriculture:{name:'灌溉農法',cost:40,requires:[],description:'農田生長 +25%'},housing:{name:'磚石建築',cost:70,requires:['agriculture'],description:'每棟住宅容量 +2'},roads:{name:'驛站運輸',cost:90,requires:['agriculture'],description:'商鋪原料配送時間縮短'},academy:{name:'學院制度',cost:120,requires:['housing'],description:'研究效率 +50%'}};
-function city(id,name,x,y){return {id,name,x,y,waterSupply:100,food:0,wood:0,ore:0,fiber:0,treasury:0,price:5,policy:{tax:'normal',services:'normal'},budgetReport:{tax:0,spent:0},research:{target:'agriculture',points:0,unlocked:[]},culture:0,festivals:0,lastLessons:0}}
+function city(id,name,x,y){return {id,name,x,y,waterSupply:100,food:0,wood:0,ore:0,fiber:0,treasury:0,price:5,policy:{tax:'normal',services:'normal'},budgetReport:{tax:0,spent:0},research:{target:'agriculture',points:0,unlocked:[]},culture:0,festivals:0,lastLessons:0,governance:{mode:'auto',priority:'balanced',lastDecisionDay:-1,reasons:[],history:[],metrics:null}}}
 function daily(city,residents,shops){const r=city.research,education=residents.reduce((s,n)=>s+(n.learn||0),0),libraries=shops.filter(s=>s.type==='library').length,schools=shops.filter(s=>s.type==='school').length;
  const lessons=Math.max(0,education-(city.lastLessons||0));city.lastLessons=education;
  const points=(.5+lessons+libraries*2+schools+education/100)*(r.unlocked.includes('academy')?1.5:1);
@@ -14,6 +14,9 @@ function inventory(city,key,delta=0){if(key==='feed'){const a=root.GenesisAgricu
 function order(from,to,key,quantity,path){if(!['food','wood','ore','fiber','feed'].includes(key)||from.id===to.id||!Number.isInteger(quantity)||quantity<1||!path||path.length<2)return null;const price=key==='food'?Math.max(1,from.price):key==='ore'?3:key==='feed'?1:2,cost=quantity*price;if(inventory(from,key)<quantity||to.treasury<cost)return null;inventory(from,key,-quantity);to.treasury-=cost;from.treasury+=cost;return {from:from.id,to:to.id,key,quantity,cost,path,index:0}}
 function advance(shipments,cities,walk){const remaining=[];for(const s of shipments){const next=s.path[s.index+1];if(!next||!cities[s.to]){if(!next&&cities[s.to])inventory(cities[s.to],s.key,s.quantity);else remaining.push(s);continue}if(!walk(next.x,next.y)){s.blocked=true;remaining.push(s);continue}s.blocked=false;s.index++;if(s.index===s.path.length-1)inventory(cities[s.to],s.key,s.quantity);else remaining.push(s)}return remaining}
 function validState(d){
+ if(root.GenesisCivic&&!root.GenesisCivic.validState(d))return false;
+ if(root.GenesisLife&&!root.GenesisLife.validState(d))return false;
+ if(root.GenesisCommerce&&!root.GenesisCommerce.validState(d))return false;
  if(root.GenesisLogistics&&!root.GenesisLogistics.validState(d))return false;
  if(root.GenesisAgriculture&&!root.GenesisAgriculture.validState(d))return false;
  if(root.GenesisVillage&&!root.GenesisVillage.validState(d))return false;

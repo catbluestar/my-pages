@@ -1,6 +1,6 @@
 'use strict';
 // Runtime integration with the existing simulation. All persistent data stays plain JSON.
-function localOfType(type){return ofType(type).filter(id=>(shops[id].city||'capital')===activeCity)}
+function localOfType(type){return ofType(type).filter(id=>(shops[id].city||'capital')===activeCity&&shops[id].commerce?.status!=='closed')}
 let territoryOwner=null,territoryWidth=0,territoryHeight=0,territoryKeys=[],territoryCells;
 function cityAt(x,y){const owner=world?.[y*W+x]?.city;if(owner&&cities[owner])return owner;
  if(territoryOwner!==cities||territoryWidth!==W||territoryHeight!==H){territoryOwner=cities;territoryWidth=W;territoryHeight=H;territoryKeys=Object.keys(cities);territoryCells=new Uint32Array(W*H);const list=Object.values(cities);for(let y=0;y<H;y++)for(let x=0;x<W;x++){let best=0,distance=Infinity;for(let i=0;i<list.length;i++){const d=Math.abs(x-list[i].x)+Math.abs(y-list[i].y);if(d<distance){best=i;distance=d}}territoryCells[y*W+x]=best}}
@@ -79,7 +79,7 @@ function developSettlements() {
   }
 }
 
-function festival(id=selectedCity){syncCity();const c=cities[id];if(!c||c.treasury<20)return false;c.treasury-=20;c.culture+=10;c.festivals++;for(const n of npcs)if((n.city||'capital')===id){n.affinity=Math.min(100,(n.affinity||0)+5);n.energy=Math.min(100,n.energy+10)}loadCity(cities[activeCity]);note(c.name+' 舉辦文化節慶');return true}
+function festival(id=selectedCity){syncCity();const c=cities[id];if(!c||c.treasury<20)return false;withCity(id,()=>payConstruction(20));c.culture+=10;c.festivals++;for(const n of npcs)if((n.city||'capital')===id){n.affinity=Math.min(100,(n.affinity||0)+5);n.energy=Math.min(100,n.energy+10)}loadCity(cities[activeCity]);note(c.name+' 舉辦文化節慶');return true}
 let cityMenuSignature='',researchMenuSignature='';
 function renderCivilization(){syncCity();if(!cities[selectedCity])selectedCity='capital';const ids=Object.keys(cities),signature=ids.join('|');if(signature!==cityMenuSignature){cityMenuSignature=signature;$('citySelect').replaceChildren();for(const c of Object.values(cities)){const op=document.createElement('option');op.value=c.id;op.textContent=c.name;$('citySelect').append(op)}}$('citySelect').value=selectedCity;const c=cities[selectedCity],r=c.research,tech=GenesisCivilization.technologies[r.target];const researchSig=selectedCity+'|'+r.unlocked.join(',');if(researchMenuSignature!==researchSig){researchMenuSignature=researchSig;$('researchSelect').replaceChildren();for(const [key,d] of Object.entries(GenesisCivilization.technologies)){const op=document.createElement('option');op.value=key;op.textContent=d.name+' · '+d.description;op.disabled=r.unlocked.includes(key)||!d.requires.every(k=>r.unlocked.includes(k));$('researchSelect').append(op)}}$('researchSelect').value=r.target;
  $('researchReport').textContent=c.name+'\n'+(tech?tech.name+' '+Math.floor(r.points)+' / '+tech.cost:'全部完成')+'\n已研發：'+(r.unlocked.map(k=>GenesisCivilization.technologies[k]?.name||k).join('、')||'無');
@@ -89,3 +89,15 @@ function renderCivilization(){syncCity();if(!cities[selectedCity])selectedCity='
  const capacity=index.cells('house').reduce((total,i)=>cityAt(i%W,Math.floor(i/W))===c.id?total+homeCap({x:i%W,y:Math.floor(i/W)}):total,0);
  const hall=index.cells('hall').some(i=>world[i].city===c.id);
  $('civilizationReport').textContent='人口 '+residents.length+'｜公庫 '+Math.floor(c.treasury)+' G\n糧食 '+Math.floor(c.food)+'｜木材 '+Math.floor(c.wood)+'｜礦石 '+Math.floor(c.ore)+'｜纖維 '+Math.floor(c.fiber)+'\n文化 '+Math.floor(c.culture)+'｜節慶 '+c.festivals+' 次\n住房容量 '+capacity+' 人｜空位 '+Math.max(0,capacity-residents.length)+'\n水源 '+Math.round(c.waterSupply??100)+'%｜生病 '+sick+' 人\n議事廳 '+(hall?'已建成':'人口達 50 可興建')+'\n路燈 '+lampCount+' 盞｜'+(c.streetLightingStatus||'等待居民評估街道')+'\n商隊 '+caravans.length+'（受阻 '+caravans.filter(s=>s.blocked).length+'）\n疆域 '+W+' × '+H+' 地塊';for(const id of ['foundCity','festival','tradeOrder','researchSelect'])$(id).disabled=mode!=='god'||jumping;}
+
+function initializeGovernance(newWorld=false){for(const c of Object.values(cities))GenesisCivic.ensure(c,!newWorld)}
+function cityWellbeing(id=activeCity){
+ syncCity();const city=cities[id],residents=npcs.filter(n=>(n.city||'capital')===id),stores=Object.values(shops).filter(sh=>(sh.city||'capital')===id),capacity=ensureWorldIndex().cells('house').reduce((n,i)=>(world[i].city||cityAt(i%W,Math.floor(i/W)))===id?n+homeCap({x:i%W,y:Math.floor(i/W)}):n,0);return GenesisCivic.measure(city,residents,stores,capacity);
+}
+function updateCityGovernance(){
+ const city=cities[activeCity];syncCity();const metrics=cityWellbeing(activeCity);GenesisCivic.apply(city,metrics,Math.floor(minutes()/1440));
+}
+function setGovernanceMode(id,modeValue){
+ if(!['auto','manual'].includes(modeValue)||!cities[id])return false;
+ return withCity(id,()=>{const g=GenesisCivic.ensure(cities[id]);g.mode=modeValue;if(modeValue==='auto'){g.lastDecisionDay=-1;updateCityGovernance()}return true});
+}

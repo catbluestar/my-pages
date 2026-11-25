@@ -130,3 +130,78 @@ function tile(seed,x,y,version=4){
 }
 root.GenesisWorld={noise,tile,riverPlan};
 })(typeof window==='undefined'?globalThis:window);
+
+// Runtime adapter: extracted without changing function bodies or shared state.
+const weatherNames={clear:'晴天',cloud:'陰天',rain:'下雨',storm:'雷陣雨',snow:'下雪',drought:'乾旱'};
+
+const seasonNames=['春季','夏季','秋季','冬季'];
+
+const growthRate={clear:3,cloud:2.5,rain:5,storm:4,snow:.6,drought:.25};
+
+function climateAt(gameMinutes,worldSeed) {
+  const date=Math.floor(gameMinutes/1440);
+  const season=Math.floor(date/30)%4;
+  const localHour=Math.floor(gameMinutes%1440/60);
+  const sample=GenesisWorld.noise(worldSeed,date,410);
+  const drySpell=GenesisWorld.noise(worldSeed,Math.floor(date/5),411);
+  let type='clear';
+  if(season===1&&drySpell<.3)type='drought';
+  else if(season===1&&localHour>=14&&localHour<17&&sample<.65)type='storm';
+  else if(season===3&&sample<.5)type='snow';
+  else if(season!==3&&sample<.24)type='rain';
+  else if(sample<.62)type='cloud';
+  return {season,type};
+}
+
+function updateWeather() {
+  if(weatherOverride&&minutes()>=weatherOverride.until)weatherOverride=null;
+  weather=weatherOverride?.type||climateAt(minutes(),seed).type;
+}
+
+function coldWeather() {
+  return weather==='snow'||Math.floor(minutes()/43200)%4===3;
+}
+
+function updateWaterSupplies() {
+  const dailyChange=weather==='drought'?-27:weather==='rain'||weather==='storm'?30:coldWeather()?5:9;
+  for(const city of Object.values(cities))city.waterSupply=clamp((city.waterSupply??100)+dailyChange/144,0,100);
+}
+
+function legacyTile(x,y){let n=Math.imul(x+seed,374761393)^Math.imul(y+seed,668265263);n=Math.imul(n^(n>>>13),1274126177);let shade=((n^(n>>>16))>>>0)/4294967296,d=Math.abs(x-11-Math.sin(y*.32)*2),forest=x<7||x>32||y<4||y>20,type=d<1.5?'water':d<2.5?'sand':forest&&shade<.24?'tree':forest&&shade>.965?'rock':'grass';if(y===12||x>=40&&y%16===12||y>=24&&x%16===8)type=type==='water'?'bridge':'road';return {type,growth:0,shade,stock:24}}
+
+function generateTile(x,y){return terrainVersion===1?legacyTile(x,y):GenesisWorld.tile(seed,x,y,terrainVersion)}
+
+function expandWorld(direction=W<=H*1.7?'east':'south',accept=()=>true) {
+  const old=world, width=W, height=H;
+  if(direction==='east')W+=32;
+  else H+=32;
+  world=[];
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)
+    world.push(x<width&&y<height?old[y*width+x]:generateTile(x,y));
+  chunkWorld.rebuild(world,W,H);
+  let result;
+  try{
+    result=accept({width,height});
+  }finally{
+    if(!result){
+      W=width;H=height;world=old;
+      chunkWorld.rebuild(world,W,H);
+      territoryOwner=null;
+    }
+  }
+  if(!result)return false;
+  lastExpansion=time;
+  invalidate();
+  note('新區域開放：'+W+' × '+H);
+  return result;
+}
+
+function crossingAxis(x,y) {
+  const score=(dx,dy)=>{
+    if(!inside(x+dx,y+dy))return 0;
+    const t=at(x+dx,y+dy);
+    if(isRoad(t.type))return t.type==='bridge'&&t.bridgeAxis&&t.bridgeAxis!==(dx?'horizontal':'vertical')?0:2;
+    return t.type==='water'?-1:0;
+  };
+  return score(0,-1)+score(0,1)>score(-1,0)+score(1,0)?'vertical':'horizontal';
+}

@@ -9,3 +9,8 @@ function create(){let types=new Map(),lamps=new Set(),width=0;const stats={rebui
 };}
 root.GenesisWorldIndex={create};
 })(typeof window==='undefined'?globalThis:window);
+
+// Runtime adapter: extracted without changing function bodies or shared state.
+function ensureWorldIndex(){if(worldIndexDirty){worldIndex.rebuild(world,W);worldIndexDirty=false}return worldIndex}
+
+function targets(type,ready=false){const key=activeCity+':'+type;let list=cache[key];if(!list)cache[key]=list=ensureWorldIndex().positions(type,cityAt,activeCity);return ready?list.filter(t=>at(t.x,t.y).growth>=100):list}

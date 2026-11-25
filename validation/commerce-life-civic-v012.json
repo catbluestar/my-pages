@@ -1,0 +1,556 @@
+{
+  "schemaVersion": 1,
+  "version": "0.12",
+  "recordedAt": "2026-11-25T12:46:04.827220+08:00",
+  "status": "complete-local; public verification pending",
+  "scope": [
+    "commerce",
+    "npc_life",
+    "governance",
+    "modularity"
+  ],
+  "baseCommit": "8feee2707db46b23b6a5b89a690c58fc1204d333",
+  "node": [
+    {
+      "test": "agriculture.test.js",
+      "exit": 0,
+      "summary": "ten crops, seasonal/water yield, five livestock, feed/birth/production conservation, protected breeding and migration: passed\n"
+    },
+    {
+      "test": "art.test.js",
+      "exit": 0,
+      "summary": "atlas regions share images, bounds errors stay local, visual pause/resume, transient work and portraits: passed\n"
+    },
+    {
+      "test": "assets-motion.test.js",
+      "exit": 0,
+      "summary": "asset cache, atlas, errors, motion and reset: passed\n"
+    },
+    {
+      "test": "city-world.test.js",
+      "exit": 0,
+      "summary": "seeded geography, zoning, public budgets and price feedback: passed\n"
+    },
+    {
+      "test": "civilization.test.js",
+      "exit": 0,
+      "summary": "partial chunks, shared tile identity, trade conservation/blocking, technology and culture: passed\n"
+    },
+    {
+      "test": "clock.test.js",
+      "exit": 0,
+      "summary": "clock cadence, speed changes, overload and resume: passed\n"
+    },
+    {
+      "test": "commerce.test.js",
+      "exit": 0,
+      "summary": "commerce lifecycle: bounded daily accounts, actual cash-flow states, closure/reopen guard and public-service protection passed\n"
+    },
+    {
+      "test": "governance.test.js",
+      "exit": 0,
+      "summary": "civic metrics, health/food/finance priorities, actual policy changes, manual override and bounded decision history passed\n"
+    },
+    {
+      "test": "life.test.js",
+      "exit": 0,
+      "summary": "life: adult mutual households, child guardians/orphan recovery, kinship protection, bounded relationships and needs-based choices passed\n"
+    },
+    {
+      "test": "logistics.test.js",
+      "exit": 0,
+      "summary": "local logistics: physical pickup/arrival, no duplicate delivery, escrow/refund, dropped-cargo recovery and capacity conservation passed\n"
+    },
+    {
+      "test": "rivers.test.js",
+      "exit": 0,
+      "summary": "branching river continuity, distinct mouths, 30 seeds, shared seams, cache order and v2/v3 compatibility: passed\n"
+    },
+    {
+      "test": "storage.test.js",
+      "exit": 0,
+      "summary": "independent slots, auto slot and legacy localStorage fallback: passed\n"
+    },
+    {
+      "test": "v08.test.js",
+      "exit": 0,
+      "summary": "v0.8 indexes, held input, city tiers and contract escrow/expiry: passed\n"
+    },
+    {
+      "test": "village.test.js",
+      "exit": 0,
+      "summary": "personalities, staggered routines, co-resident guardians, town character, age-safe appearance and save validation: passed\n"
+    },
+    {
+      "test": "weather-effects.test.js",
+      "exit": 0,
+      "summary": "weather: continuous depth/wind, fade, freeze/resume, bounded pools, camera, reset and independent RNG passed\n"
+    },
+    {
+      "test": "logistics-integration.cjs",
+      "exit": 0,
+      "summary": "v0.11 local freight: paid connected warehouse, NPC reserve/warehouse/shop walking, escrow/closure refunds, real death recovery, carrying saves, relocation and player trade passed\n"
+    },
+    {
+      "test": "agriculture-integration.cjs",
+      "exit": 0,
+      "summary": "v0.10 agriculture: 10 harvests, five paid pens, NPC care, feed/food/cash conservation, births clock, relocation, player controls and legacy saves passed\n"
+    },
+    {
+      "test": "interaction.cjs",
+      "exit": 0,
+      "summary": "save/load, jump cancellation, minute clock, delivery and independent collision-safe walking: passed\n"
+    },
+    {
+      "test": "regions-integration.cjs",
+      "exit": 0,
+      "summary": "city founding, size limits, footprints, bridge, street props, civic hall and saves: passed\n"
+    },
+    {
+      "test": "rivers-integration.cjs",
+      "exit": 0,
+      "summary": "river-separated cities, bridge-only trade, blocked cargo conservation, expansion order and v2/v3/v4 save/load: passed\n"
+    },
+    {
+      "test": "v08-integration.cjs",
+      "exit": 0,
+      "summary": "v0.8 commissions, escrow saves/expiry, mining, talk cooldown, shared indexes and far-city decisions: passed\n"
+    },
+    {
+      "test": "village-integration.cjs",
+      "exit": 0,
+      "summary": "village routines/social/family/careers, real gift/donation conservation, daily limits, service roads and legacy saves: passed\nhome arrival/rendering, levels 1–3, last-step interpolation, outdoor activities, interaction and save/load: passed\n"
+    },
+    {
+      "test": "city-consistency.cjs",
+      "exit": 0,
+      "summary": "lighting reachability, intercity isolation, budget retries, daily limit/save and winter consistency: passed\n"
+    },
+    {
+      "test": "stress.cjs",
+      "exit": 0,
+      "summary": "[{\"mode\":\"full\",\"population\":1000,\"cities\":8,\"near\":8,\"far\":0,\"plans\":5193,\"ms\":185},{\"mode\":\"auto\",\"population\":1000,\"cities\":8,\"near\":1,\"far\":7,\"plans\":2116,\"ms\":145}]\nevening village {\"population\":1000,\"socialResidents\":268,\"familyResidents\":250,\"plans\":1398,\"ms\":139}\n"
+    },
+    {
+      "test": "commerce-integration.cjs",
+      "exit": 0,
+      "summary": "commerce: real shop closure/reopening, preserved inventory/worker release, cross-city choice/sales, finite external wallet, reserve capacity and construction wage conservation passed\n"
+    },
+    {
+      "test": "life-integration.cjs",
+      "exit": 0,
+      "summary": "NPC life: persistent adult partnership/guardians, widow care, actual-work rank, useful choices, branched dialogue, paid daily coaching and real player career harvest passed\n"
+    },
+    {
+      "test": "governance-integration.cjs",
+      "exit": 0,
+      "summary": "governance: measured food/health/housing/jobs, actual autonomous policy/clinic priority, manual override, independent cities and saved decisions passed\n"
+    }
+  ],
+  "chrome": [
+    {
+      "test": "commerce-browser.cjs",
+      "exit": 0,
+      "seconds": 4.37
+    },
+    {
+      "test": "life-governance-browser.cjs",
+      "exit": 0,
+      "seconds": 3.91
+    },
+    {
+      "test": "logistics-browser.cjs",
+      "exit": 0,
+      "seconds": 3.16
+    },
+    {
+      "test": "agriculture-browser.cjs",
+      "exit": 0,
+      "seconds": 3.95
+    },
+    {
+      "test": "browser.cjs",
+      "exit": 0,
+      "seconds": 17.21
+    },
+    {
+      "test": "visual-assets.cjs",
+      "exit": 0,
+      "seconds": 1.83
+    },
+    {
+      "test": "art-browser.cjs",
+      "exit": 0,
+      "seconds": 3.84
+    },
+    {
+      "test": "art-crops.cjs",
+      "exit": 0,
+      "seconds": 5.89
+    },
+    {
+      "test": "weather-browser.cjs",
+      "exit": 0,
+      "seconds": 6.64
+    },
+    {
+      "test": "home-presence-browser.cjs",
+      "exit": 0,
+      "note": "correct filename executed separately; actual Chrome home levels 1/2/3, saves and 390px passed"
+    }
+  ],
+  "threeSeed10_35_60": [
+    {
+      "currency": 2010,
+      "agriculture": {
+        "cropKinds": 10,
+        "pens": 1,
+        "animals": 6,
+        "feed": 111
+      },
+      "lamps": 10,
+      "width": 64,
+      "height": 32,
+      "cities": 1,
+      "research": [
+        0
+      ],
+      "day": 11,
+      "population": 32,
+      "shops": 8,
+      "food": 698,
+      "wood": 339,
+      "ore": 125,
+      "fiber": 172,
+      "treasury": 36
+    },
+    {
+      "currency": 2010,
+      "agriculture": {
+        "cropKinds": 10,
+        "pens": 1,
+        "animals": 8,
+        "feed": 111
+      },
+      "lamps": 19,
+      "width": 64,
+      "height": 32,
+      "cities": 1,
+      "research": [
+        1
+      ],
+      "day": 36,
+      "population": 91,
+      "shops": 14,
+      "food": 1923,
+      "wood": 1844,
+      "ore": 302,
+      "fiber": 408,
+      "treasury": 55
+    },
+    {
+      "currency": 2010,
+      "agriculture": {
+        "cropKinds": 10,
+        "pens": 1,
+        "animals": 8,
+        "feed": 113
+      },
+      "lamps": 26,
+      "width": 64,
+      "height": 32,
+      "cities": 1,
+      "research": [
+        4
+      ],
+      "day": 61,
+      "population": 198,
+      "shops": 26,
+      "food": 4197,
+      "wood": 4352,
+      "ore": 662,
+      "fiber": 888,
+      "treasury": 0
+    },
+    {
+      "currency": 2010,
+      "agriculture": {
+        "cropKinds": 10,
+        "pens": 1,
+        "animals": 6,
+        "feed": 117
+      },
+      "lamps": 8,
+      "width": 64,
+      "height": 32,
+      "cities": 1,
+      "research": [
+        0
+      ],
+      "day": 11,
+      "population": 32,
+      "shops": 8,
+      "food": 646,
+      "wood": 759,
+      "ore": 125,
+      "fiber": 142,
+      "treasury": 30
+    },
+    {
+      "currency": 2010,
+      "agriculture": {
+        "cropKinds": 10,
+        "pens": 1,
+        "animals": 8,
+        "feed": 117
+      },
+      "lamps": 13,
+      "width": 64,
+      "height": 32,
+      "cities": 1,
+      "research": [
+        2
+      ],
+      "day": 36,
+      "population": 93,
+      "shops": 14,
+      "food": 1846,
+      "wood": 1972,
+      "ore": 305,
+      "fiber": 412,
+      "treasury": 56
+    },
+    {
+      "currency": 2010,
+      "agriculture": {
+        "cropKinds": 10,
+        "pens": 1,
+        "animals": 8,
+        "feed": 119
+      },
+      "lamps": 21,
+      "width": 64,
+      "height": 32,
+      "cities": 1,
+      "research": [
+        3
+      ],
+      "day": 61,
+      "population": 192,
+      "shops": 23,
+      "food": 3730,
+      "wood": 3992,
+      "ore": 608,
+      "fiber": 816,
+      "treasury": 43
+    },
+    {
+      "currency": 2010,
+      "agriculture": {
+        "cropKinds": 10,
+        "pens": 1,
+        "animals": 6,
+        "feed": 116
+      },
+      "lamps": 8,
+      "width": 64,
+      "height": 32,
+      "cities": 1,
+      "research": [
+        0
+      ],
+      "day": 11,
+      "population": 32,
+      "shops": 8,
+      "food": 699,
+      "wood": 780,
+      "ore": 125,
+      "fiber": 43,
+      "treasury": 16
+    },
+    {
+      "currency": 2010,
+      "agriculture": {
+        "cropKinds": 10,
+        "pens": 1,
+        "animals": 8,
+        "feed": 110
+      },
+      "lamps": 16,
+      "width": 64,
+      "height": 32,
+      "cities": 1,
+      "research": [
+        1
+      ],
+      "day": 36,
+      "population": 91,
+      "shops": 14,
+      "food": 1889,
+      "wood": 1932,
+      "ore": 299,
+      "fiber": 218,
+      "treasury": 22
+    },
+    {
+      "currency": 2010,
+      "agriculture": {
+        "cropKinds": 10,
+        "pens": 1,
+        "animals": 8,
+        "feed": 114
+      },
+      "lamps": 26,
+      "width": 64,
+      "height": 32,
+      "cities": 1,
+      "research": [
+        3
+      ],
+      "day": 61,
+      "population": 237,
+      "shops": 26,
+      "food": 4776,
+      "wood": 4872,
+      "ore": 740,
+      "fiber": 978,
+      "treasury": 23
+    }
+  ],
+  "seed1_60_90_100_120": [
+    {
+      "currency": 2010,
+      "agriculture": {
+        "cropKinds": 10,
+        "pens": 1,
+        "animals": 8,
+        "feed": 113
+      },
+      "width": 64,
+      "height": 32,
+      "cities": 1,
+      "research": [
+        4
+      ],
+      "day": 61,
+      "population": 198,
+      "shops": 26,
+      "food": 4197,
+      "wood": 4352,
+      "ore": 662,
+      "fiber": 888,
+      "treasury": 0
+    },
+    {
+      "currency": 2010,
+      "agriculture": {
+        "cropKinds": 10,
+        "pens": 1,
+        "animals": 8,
+        "feed": 113
+      },
+      "width": 64,
+      "height": 32,
+      "cities": 1,
+      "research": [
+        4
+      ],
+      "day": 91,
+      "population": 216,
+      "shops": 28,
+      "food": 4318,
+      "wood": 4472,
+      "ore": 680,
+      "fiber": 912,
+      "treasury": 8
+    },
+    {
+      "currency": 2010,
+      "agriculture": {
+        "cropKinds": 10,
+        "pens": 1,
+        "animals": 8,
+        "feed": 109
+      },
+      "width": 64,
+      "height": 32,
+      "cities": 1,
+      "research": [
+        4
+      ],
+      "day": 101,
+      "population": 218,
+      "shops": 28,
+      "food": 4350,
+      "wood": 4520,
+      "ore": 686,
+      "fiber": 920,
+      "treasury": 55
+    },
+    {
+      "currency": 2010,
+      "agriculture": {
+        "cropKinds": 10,
+        "pens": 1,
+        "animals": 8,
+        "feed": 113
+      },
+      "width": 64,
+      "height": 32,
+      "cities": 1,
+      "research": [
+        4
+      ],
+      "day": 121,
+      "population": 220,
+      "shops": 28,
+      "food": 4380,
+      "wood": 4560,
+      "ore": 692,
+      "fiber": 928,
+      "treasury": 116
+    }
+  ],
+  "currency": "all13 long-run samples exactly2010G across public/resident/shop/external/escrow/player accounts",
+  "art": {
+    "png": 127,
+    "sourceCells": 913,
+    "ready": 235,
+    "waiting": 0,
+    "errors": 0,
+    "allowPending": false
+  },
+  "runtimeSha256": {
+    "js/art.js": "0eafd08d603cd3b4ead276fa05bcc500b81cdc404cafd69548bda246867787ef",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "js/chunks.js": "d259cc450f786677fdf9d627189eb799714e95e048be4bcdd91c0e8ed071a394",
+    "js/city.js": "328b8915209890102a60ffa821adf754278ce6a46edfe47b5b42646dd38ff1ae",
+    "js/civilization.js": "8f8f46b74ebc7879a1d618193f270bcdc2b573d48ffbfd12a364f62384fb0d5e",
+    "js/clock.js": "ed4e4c8c5a2081350c9c50f09083ac02325dcaaf7f76e6c84376793e04465c6c",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/economy.js": "9e5a8a1efa4d8feaa27bb09e22499d406b9efb4e0f9fdb9235906775d8edbab9",
+    "js/game.js": "bcaa4f9ab8b68abea04ad55d12efc660058aed209a41f4fd3e30be3b0804e75e",
+    "js/input.js": "9c73cf28837e3a3b600ef06d5aa6a14f1b59696d4a80d5d10cdaf67bf790e68e",
+    "js/interface.js": "4a23fc85f4860d2e3d2f353102060315c8f6c59a9e523c6ce299492fe7b9172b",
+    "js/motion.js": "c87ff52ef93512d0dd4253cd11daa0760641eb030925a9c5afc0bb2bee2655d9",
+    "js/player-life.js": "395d26c0cce8abf98f9ee5f5e1c8ff6fc066ca08c1378b458cddbe8188b665ad",
+    "js/regions.js": "784428fe40f68d9bbc40a4949a356a39bd005b37847dbe32bdcb5a670e424030",
+    "js/render.js": "255562e82ab28f9c56a1d3f6769d7f52070116db9275576633850226ce2cdf80",
+    "js/scenes.js": "55cc83502cbdc5b2e2c8542de74207ca9979dfc080fb3d1d4babfe34fbdd5b7b",
+    "js/simulation.js": "38a020e34553954d28c5eaae2119ee4ea77553a6e669612d84e6f45e1e59a7ef",
+    "js/storage.js": "7320c64f388763a8db733f52f0199aae63855aa1547b987b52f8c4209168fb2b",
+    "js/village.js": "277b21fd1cfc364022aaeedcf66370d1fe6ee5fff597b56f4ecadeb928724767",
+    "js/world-index.js": "d074b525a3e4fa4b9259aaaa849e65f642a9d6968e2b0df947adc593b4dc7a77",
+    "js/worldgen.js": "2d179e49287ecfaebdc45540f935132029875efae9b60b36288c6b199f4b9642"
+  },
+  "limits": [
+    "Long simulation is Node VM; actual Chrome checks are flow and short stress, not browser endurance.",
+    "world streaming, remote cohorts, offline evolution, sound and final large-scale acceptance remain separate work."
+  ],
+  "regressionsFixed": [
+    "Death refreshes household relations even when the daily review already ran.",
+    "Adults release active guardianship; historical parents remain.",
+    "Housing relocation fixture explicitly provides an accessible entrance.",
+    "Birth requires an explicit mutual adult partner; unrelated migrants are tested separately."
+  ]
+}

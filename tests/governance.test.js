@@ -1,0 +1,5 @@
+const assert=require('node:assert/strict');require('../js/city.js');const G=GenesisCivic;
+const residents=[{age:25,health:50,hunger:70,job:'農夫',home:null}],city={food:2,treasury:100,policy:{tax:'normal',services:'normal'}},m=G.measure(city,residents,[],0);assert.equal(m.foodDays,1);assert.equal(m.health,50);assert.equal(m.homeless,1);assert.equal(G.decide(m).priority,'health');assert.equal(G.decide(m).services,'high');assert(G.apply(city,m,0));assert.equal(city.policy.services,'high');assert(!G.apply(city,m,0));
+city.governance.mode='manual';city.policy.tax='low';assert(!G.apply(city,{...m,treasury:0},1));assert.equal(city.policy.tax,'low');assert.equal(G.decide({...m,health:100,foodDays:5,capacity:10,homeless:0,treasury:0}).tax,'high');
+for(let i=1;i<40;i++){city.governance.mode='auto';G.apply(city,m,i)}assert.equal(city.governance.history.length,14);assert(G.validState({cities:{c:city}}));
+console.log('civic metrics, health/food/finance priorities, actual policy changes, manual override and bounded decision history passed');

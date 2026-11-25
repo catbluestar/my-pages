@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');const {run,el}=require('./helpers/game-vm.cjs')();
 (async()=>{
 assert.equal(run('new Set(world.filter(t=>t.type==="farm").map(t=>t.cropId)).size'),10);
-assert.equal(run('snapshot().gameVersion'),'0.11');
+assert.equal(run('snapshot().gameVersion'),'0.12');
 // Real player harvest: every crop, no double stock, actual fodder inventory.
 run("mode='player';player.x=25;player.y=12;player.energy=100;player.food=0;player.feed=0");
 for(const id of run('Object.keys(GenesisAgriculture.crops)')){
@@ -23,7 +23,7 @@ run("for(const [x,y] of [[44,19],[46,19],[45,20]])at(x,y).type='water';invalidat
 run("const cow=at(30,8).ranch;const chicken=at(18,8).ranch;GenesisAgriculture.ensureCity(cities.capital).feed=.4;cow.feed=0;const grainBefore=food;const feedBefore=cities.capital.agriculture.feed;const supplied=fillPasture(cow)");
 assert(run('Number.isInteger(food)'));assert(Math.abs(run('grainBefore-food+feedBefore-cities.capital.agriculture.feed-supplied'))<1e-8);
 // NPCs care for actual herds; births/products use exactly one economic tick.
-run(`time=1;const herder=npcs[0];herder.job=herder.baseJob='畜牧人';herder.shop=null;herder.age=30;herder.hunger=10;herder.energy=100;herder.health=100;herder.x=18;herder.y=9;herder.routine='work';food=2000;chicken.feed=0;workPasture(herder)`);assert(run('chicken.feed>0'));
+run(`time=1;const herder=npcs[0];herder.job=herder.baseJob='畜牧人';herder.shop=null;herder.age=30;herder.hunger=10;herder.energy=100;herder.health=100;herder.x=18;herder.y=9;herder.routine='work';food=100;chicken.feed=0;workPasture(herder)`);assert(run('chicken.feed>0'));
 run('for(const p of agricultureOverview().pens)p.tile.ranch.lastCare=100;chicken.lastCare=-1;chicken.products.eggs=2;const oldCityFood=food;workPasture(herder)');assert.equal(run('food-oldCityFood'),2);assert.equal(run('chicken.products.eggs'),0);
 run('const oldAges=chicken.animals[0].age;tickCityPastures()');assert.equal(run('chicken.animals[0].age-oldAges'),1);
 // Save and load preserves real herds, products, feed, crop selection and buffers.
