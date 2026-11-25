@@ -11,7 +11,7 @@ let commissionMenuSignature='';
 function renderPlayerLife(){if(!player||!cities.capital)return;syncCity();const c=playerCity(),order=player.contract,pop=npcs.filter(n=>(n.city||'capital')===c.id).length,offers=GenesisContracts.offers(c,pop,time),signature=c.id+'|'+offers.map(o=>o.key+o.quantity+o.reward+(c.treasury>=o.reward)).join('|');if(signature!==commissionMenuSignature){const previous=$('commissionGood').value;commissionMenuSignature=signature;$('commissionGood').replaceChildren();for(const o of offers){const op=document.createElement('option');op.value=o.key;op.textContent=GenesisContracts.names[o.key]+' '+o.quantity+' → '+o.reward+' G'+(c.treasury<o.reward?'（公庫不足）':'');op.disabled=c.treasury<o.reward;$('commissionGood').append(op)}if(offers.some(o=>o.key===previous))$('commissionGood').value=previous}
  $('lifeReport').textContent=c.name+'｜聲望 '+(player.reputation?.[c.id]||0)+'\n背包：糧食 '+player.food+'、木材 '+player.wood+'、礦石 '+(player.ore||0)+'、纖維 '+player.fiber+'\n金幣 '+player.gold+' G｜體力 '+Math.round(player.energy)+'｜健康 '+Math.round(player.health??100)+'\n'+(order?'委託：'+cities[order.city].name+' 需要 '+GenesisContracts.names[order.key]+' '+order.quantity+'｜酬金 '+order.reward+' G\n剩餘 '+Math.max(0,order.expires-minutes())+' 遊戲分鐘':'目前沒有承接委託。'+(!offers.length?'本城物資充足，暫無採購需求。':''));
  const enabled=mode==='player'&&!jumping&&!transitioning,board=atCommissionBoard();$('acceptCommission').disabled=!enabled||!board||!!order||!offers.some(o=>o.key===$('commissionGood').value&&c.treasury>=o.reward)||c.lastContractDay===Math.floor(minutes()/1440);$('deliverCommission').disabled=!enabled||!board||!order||order.city!==c.id;$('cancelCommission').disabled=!order||jumping;$('talkResident').disabled=!enabled;const recipient=interactionResident(),giftDone=recipient?.lastGiftDay===Math.floor(minutes()/1440);$('giftResident').disabled=!enabled||!recipient||player.food<1||giftDone;$('giftResident').textContent=giftDone?'今天已送過禮物':'贈送附近居民 1 份糧食';$('donateResource').disabled=!enabled||!board;renderNearbyContext();$('boardHint').textContent=mode!=='player'?'降臨世界後可接取委託與交談。':board?'可在此辦理委託。':'到城市中心、議事廳旁或市集櫃台辦理委託。';}
-function setupPlayerLife(){setupAgricultureUI(); $('giftResident').onclick=giftResident;$('donateResource').onclick=donateResource; $('acceptCommission').onclick=acceptCommission;$('deliverCommission').onclick=deliverCommission;$('cancelCommission').onclick=cancelCommission;$('talkResident').onclick=()=>talkToResident()}
+function setupPlayerLife(){setupAgricultureUI();setupFreightUI(); $('giftResident').onclick=giftResident;$('donateResource').onclick=donateResource; $('acceptCommission').onclick=acceptCommission;$('deliverCommission').onclick=deliverCommission;$('cancelCommission').onclick=cancelCommission;$('talkResident').onclick=()=>talkToResident()}
 
 function interactionResident(){
  if(room)return atCounter()&&ownerPresent(room.id)?npcIndex.get(shops[room.id].owner):null;
@@ -117,4 +117,49 @@ function renderAgriculture(){
  $('locatePasture').disabled=mode!=='god'||!point;
  for(const key of ['feedPasture','collectPasture','cullPasture'])$(key).disabled=!enabled;
  $('agricultureMessage').textContent=agricultureMessage;
+}
+
+const freightResourceNames={food:'糧食',wood:'木材',ore:'礦石',fiber:'纖維',feed:'飼料'};
+function setupFreightUI(){
+ const section=document.createElement('section');section.className='agriculture-panel';section.id='freightPanel';
+ section.innerHTML='<h3>倉庫與貨運</h3><p id="freightReport" class="report"></p><details><summary>倉庫管理與現場交易</summary><button id="buildWarehouse">選位置建造倉庫</button><p class="muted">2×2工坊空地，木材48、礦石4、公庫40G；新增支路每格1木材。倉庫容量320，貨物由運輸員實際搬運。</p><label>本城倉庫<select id="warehouseSelect" aria-label="本城倉庫"></select></label><p id="warehouseReport" class="report"></p><div class="agriculture-actions"><button id="locateWarehouse">查看倉庫</button><button id="restockWarehouse">安排補貨</button><button id="toggleWarehouse">暫停新訂單</button></div><p id="freightTasks" class="report"></p><label>現場物資<select id="warehouseGood" aria-label="倉庫交易物資"></select></label><label>數量<input id="warehouseQuantity" type="number" min="1" max="100" value="5" inputmode="numeric"></label><div class="agriculture-actions"><button id="depositWarehouse">捐入倉庫</button><button id="buyWarehouse">購買物資</button></div><p class="muted">降臨後走到倉庫入口旁操作。捐入實扣背包；購買由倉庫出貨、金幣付入當地公庫，每次成功操作消耗2體力。</p></details><p id="freightMessage" role="status"></p>';
+ const panel=$('panel-economy');if(panel.prepend)panel.prepend(section);else panel.append(section);
+ for(const [key,name]of Object.entries(freightResourceNames)){const option=document.createElement('option');option.value=key;option.textContent=name;$('warehouseGood').append(option)}
+ $('warehouseSelect').onchange=renderFreight;
+ $('buildWarehouse').onclick=()=>{if(mode!=='god'||jumping)return;tool='warehouse';controls();$('hint').textContent='請點2×2工坊空地的左下角，南側入口必須連通城市。'};
+ $('locateWarehouse').onclick=()=>{const wh=selectedWarehouse();if(wh&&mode==='god'){cam.x=wh.x+.5;cam.y=wh.y+.5;cam.z=Math.max(1,cam.z)}};
+ $('restockWarehouse').onclick=()=>{if(mode!=='god'||jumping)return;const wh=selectedWarehouse();if(wh)withCity(selectedCity,()=>{orderWarehouseSupplies(wh);logisticsMessage='已依城市可用儲備安排補貨，等待運輸員取貨。'});renderFreight()};
+ $('toggleWarehouse').onclick=()=>{const wh=selectedWarehouse();if(wh&&mode==='god'&&!jumping){wh.enabled=!wh.enabled;renderFreight()}};
+ $('depositWarehouse').onclick=()=>playerWarehouseTrade('deposit');$('buyWarehouse').onclick=()=>playerWarehouseTrade('buy');
+ const brand=document.querySelector?.('.brand p');if(brand)brand.textContent='文明起源 ／ 物流與商業 · v0.11';
+}
+function selectedWarehouse(){const city=cities[mode==='god'?selectedCity:playerCity().id];return GenesisLogistics.ensure(city).warehouses.find(w=>w.id===$('warehouseSelect').value)||null}
+function nearbyWarehouse(){
+ for(const [dx,dy]of [[0,0],...moves]){const x=player.x+dx,y=player.y+dy;if(!inside(x,y))continue;const t=at(x,y);if(t.type==='warehouse'){const city=cities[t.city||cityAt(x,y)],wh=GenesisLogistics.ensure(city).warehouses.find(w=>w.id===t.warehouseId);if(wh)return {wh,city}}}
+ return null;
+}
+function playerWarehouseTrade(action){
+ if(mode!=='player'||room||jumping||transitioning)return false;
+ const site=nearbyWarehouse(),key=$('warehouseGood').value,quantity=Number($('warehouseQuantity').value);
+ if(!site||player.energy<2||!Object.hasOwn(freightResourceNames,key)||!Number.isInteger(quantity)||quantity<1||quantity>100){logisticsMessage='請到倉庫入口旁，選1–100份物資並保留2體力。';renderFreight();return false}
+ const {wh,city}=site,state=GenesisLogistics.ensure(city),unitPrice=GenesisLogistics.prices[key]+1;
+ if(action==='deposit'){
+  if((player[key]||0)<quantity||GenesisLogistics.space(state,wh)<quantity){logisticsMessage='背包物資不足，或倉庫沒有足夠空位。';renderFreight();return false}
+  player[key]-=quantity;wh.stock[key]+=quantity;logisticsMessage='已捐入'+freightResourceNames[key]+quantity+'份。';
+ }else{
+  if(wh.stock[key]<quantity||player.gold<quantity*unitPrice){logisticsMessage='倉庫庫存或金幣不足；單價'+unitPrice+'G。';renderFreight();return false}
+  wh.stock[key]-=quantity;player[key]=(player[key]||0)+quantity;player.gold-=quantity*unitPrice;withCity(city.id,()=>treasury+=quantity*unitPrice);logisticsMessage='購入'+freightResourceNames[key]+quantity+'份，共'+quantity*unitPrice+'G。';
+ }
+ player.energy-=2;art.trigger(player,'trade',{x:wh.x,y:wh.y});note(logisticsMessage);renderFreight();return true;
+}
+function renderFreight(){
+ if(!player||!cities.capital)return;
+ const id=mode==='god'?selectedCity:playerCity().id,city=cities[id],state=GenesisLogistics.ensure(city),warehouses=state.warehouses,total=warehouses.reduce((n,w)=>n+GenesisLogistics.sum(w.stock),0),capacity=warehouses.reduce((n,w)=>n+w.capacity,0),carrying=state.shipments.filter(s=>s.status==='carrying').length;
+ $('freightReport').textContent=city.name+'｜倉庫 '+warehouses.length+' 座｜庫存 '+total+' / '+capacity+'\n待運 '+(state.shipments.length-carrying)+' 批｜運送中 '+carrying+' 批\n累計送達 '+state.stats.deliveredUnits+' 份｜退回 '+state.stats.returnedUnits+' 份\n城市儲備與倉庫分開保管，貨物抵達才入庫。';
+ const select=$('warehouseSelect'),previous=select.value,signature=id+'|'+warehouses.map(w=>w.id).join('|');
+ if(select.dataset.signature!==signature){select.dataset.signature=signature;select.replaceChildren();for(const wh of warehouses){const option=document.createElement('option');option.value=wh.id;option.textContent='倉庫 ('+wh.x+','+wh.y+')';select.append(option)}select.value=warehouses.some(w=>w.id===previous)?previous:warehouses[0]?.id||''}
+ const wh=selectedWarehouse();$('warehouseReport').textContent=wh?Object.entries(wh.stock).map(([key,q])=>freightResourceNames[key]+' '+q).join('、')+'\n新訂單 '+(wh.enabled?'開放':'暫停')+'｜已預留入庫 '+GenesisLogistics.incoming(state,wh.id)+' 份':'尚無倉庫，城市有人力與足夠資源時會自行籌建。';
+ $('freightTasks').textContent=state.shipments.slice(0,6).map(s=>(s.returning?'退貨':s.status==='carrying'?'運送中':s.retryAt>time?'等道路':'待取貨')+'｜'+Object.entries(s.goods).map(([key,q])=>freightResourceNames[key]+q).join('、')+'｜'+(s.carrier==null?'等待運輸員':npcIndex.get(s.carrier)?.name||'待接手')).join('\n');
+ const god=mode==='god'&&!jumping&&!transitioning;$('buildWarehouse').disabled=!god;$('locateWarehouse').disabled=!god||!wh;$('restockWarehouse').disabled=!god||!wh||!wh.enabled;$('toggleWarehouse').disabled=!god||!wh;if(wh)$('toggleWarehouse').textContent=wh.enabled?'暫停新訂單':'恢復新訂單';
+ const enabled=mode==='player'&&!room&&!jumping&&!transitioning&&player.energy>=2&&!!nearbyWarehouse();$('depositWarehouse').disabled=!enabled;$('buyWarehouse').disabled=!enabled;$('freightMessage').textContent=logisticsMessage;
 }

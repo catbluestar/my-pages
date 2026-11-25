@@ -1,7 +1,7 @@
 (function(root){
   'use strict';
   const directions={down:0,left:1,right:2,up:3};
-  const jobs={'麵包師':'baker','鐵匠':'blacksmith','商人':'merchant','裁縫師':'tailor','旅店主人':'innkeeper','管理員':'librarian','教師':'teacher','醫師':'healer','採集者':'gatherer'};
+  const jobs={'麵包師':'baker','鐵匠':'blacksmith','商人':'merchant','運輸員':'porter','裁縫師':'tailor','旅店主人':'innkeeper','管理員':'librarian','教師':'teacher','醫師':'healer','採集者':'gatherer'};
   function facing(from,to,fallback='down'){
     if(!to)return fallback;
     const dx=to.x-from.x,dy=to.y-from.y;

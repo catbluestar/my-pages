@@ -1,7 +1,7 @@
 (function(root){
 'use strict';
 const zones={auto:{name:'自動規劃',color:'#a8b49b'},residential:{name:'住宅',color:'#6fa876'},agriculture:{name:'農業',color:'#d7ba61'},commercial:{name:'商業',color:'#7d9ed4'},industry:{name:'工坊',color:'#ba8f68'},public:{name:'公共設施',color:'#b18bca'},green:{name:'保留綠地',color:'#42855d'}};
-const zoneFor=type=>type==='house'?'residential':['farm','pasture'].includes(type)?'agriculture':type==='smith'||type==='tailor'?'industry':['hall','library','school','clinic'].includes(type)?'public':'commercial';
+const zoneFor=type=>type==='house'?'residential':['farm','pasture'].includes(type)?'agriculture':type==='warehouse'||type==='smith'||type==='tailor'?'industry':['hall','library','school','clinic'].includes(type)?'public':'commercial';
 function preferred(x,y){if(y<10)return 'agriculture';if(y>14)return 'residential';return x>30?'industry':'commercial'}
 function accepts(tile,type){return !tile.zone||tile.zone==='auto'||tile.zone===zoneFor(type)}
 function daily(shops,treasury,policy){let tax=0,spent=0;const rate={low:.05,normal:.12,high:.22}[policy.tax]??.12,budget={low:0,normal:5,high:12}[policy.services]??5;

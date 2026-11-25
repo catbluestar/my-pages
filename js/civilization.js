@@ -14,6 +14,7 @@ function inventory(city,key,delta=0){if(key==='feed'){const a=root.GenesisAgricu
 function order(from,to,key,quantity,path){if(!['food','wood','ore','fiber','feed'].includes(key)||from.id===to.id||!Number.isInteger(quantity)||quantity<1||!path||path.length<2)return null;const price=key==='food'?Math.max(1,from.price):key==='ore'?3:key==='feed'?1:2,cost=quantity*price;if(inventory(from,key)<quantity||to.treasury<cost)return null;inventory(from,key,-quantity);to.treasury-=cost;from.treasury+=cost;return {from:from.id,to:to.id,key,quantity,cost,path,index:0}}
 function advance(shipments,cities,walk){const remaining=[];for(const s of shipments){const next=s.path[s.index+1];if(!next||!cities[s.to]){if(!next&&cities[s.to])inventory(cities[s.to],s.key,s.quantity);else remaining.push(s);continue}if(!walk(next.x,next.y)){s.blocked=true;remaining.push(s);continue}s.blocked=false;s.index++;if(s.index===s.path.length-1)inventory(cities[s.to],s.key,s.quantity);else remaining.push(s)}return remaining}
 function validState(d){
+ if(root.GenesisLogistics&&!root.GenesisLogistics.validState(d))return false;
  if(root.GenesisAgriculture&&!root.GenesisAgriculture.validState(d))return false;
  if(root.GenesisVillage&&!root.GenesisVillage.validState(d))return false;
  if(!d.cities)return true;

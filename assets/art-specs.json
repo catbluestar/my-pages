@@ -295,6 +295,26 @@
       ]
     },
     {
+      "path": "assets/characters/porter.png",
+      "batch": "F",
+      "width": 128,
+      "height": 192,
+      "alpha": true,
+      "regions": [
+        {
+          "group": "characters",
+          "id": "porter",
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 48,
+          "columns": 4,
+          "rows": 4,
+          "safeInset": 2
+        }
+      ]
+    },
+    {
       "path": "assets/terrain/sand.png",
       "batch": "D",
       "width": 128,
@@ -386,6 +406,26 @@
           "height": 32,
           "columns": 16,
           "rows": 1
+        }
+      ]
+    },
+    {
+      "path": "assets/buildings/warehouse.png",
+      "batch": "F",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "regions": [
+        {
+          "group": "buildings",
+          "id": "warehouse-original",
+          "x": 0,
+          "y": 0,
+          "width": 128,
+          "height": 128,
+          "columns": 1,
+          "rows": 1,
+          "safeInset": 4
         }
       ]
     },
@@ -2915,6 +2955,26 @@
           "height": 32,
           "columns": 8,
           "rows": 1
+        }
+      ]
+    },
+    {
+      "path": "assets/props/cargo-crate.png",
+      "batch": "F",
+      "width": 32,
+      "height": 32,
+      "alpha": true,
+      "regions": [
+        {
+          "group": "props",
+          "id": "cargo-crate",
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 32,
+          "columns": 1,
+          "rows": 1,
+          "safeInset": 2
         }
       ]
     },

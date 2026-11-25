@@ -1,6 +1,6 @@
 # GENESIS — Codex 專案指引
 
-適用範圍：整個 repository。溝通語言：繁體中文。接續 v0.5，而非重做遊戲。每次開始或重新接續，先讀 CHECKPOINT.md、checkpoints/latest.json 指向的快照，再閱讀 GAME_DESIGN.md、ROADMAP.md、ART_GUIDELINES.md、CHANGELOG.md、VERSION_LOG.md，核對實際程式與 GitHub 狀態。
+適用範圍：整個 repository。每次續接先讀現行BACKLOG.md及PROJECT_STATUS.json；2026-11-25使用者授權持續完成七類原規劃，不得因一批版本驗收便把整體待辦清空。溝通語言：繁體中文。接續 v0.5，而非重做遊戲。每次開始或重新接續，先讀 CHECKPOINT.md、checkpoints/latest.json 指向的快照，再閱讀 GAME_DESIGN.md、ROADMAP.md、ART_GUIDELINES.md、CHANGELOG.md、VERSION_LOG.md，核對實際程式與 GitHub 狀態。
 
 ## 部分驗證後必須保存續接點（使用者 2026-11-23）
 - 每驗證完一批素材、一組功能或一輪測試，立即新增checkpoints/<時間>-<範圍>.json，更新CHECKPOINT.md及checkpoints/latest.json。保留舊快照，不覆寫歷史；未完成整體任務也要保存已驗證成果。

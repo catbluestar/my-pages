@@ -103,6 +103,12 @@ artManifest.animals=Object.fromEntries(animalIds.map(id=>[id,artFile('E','assets
  safeInset:2,anchorX:16,anchorY:30,fps:6,directions:{down:0,left:1,right:2,up:3},idleFrame:0,walkFrames:[0,1,2,3]
 })]));
 
+// v0.11 original ChatGPT PNGs: bytes/CRC/native cells verified locally.
+for(const path of ['assets/buildings/warehouse.png','assets/characters/porter.png','assets/props/cargo-crate.png'])receivedArtFiles.add(path);
+artManifest.buildings['warehouse-original']=artFile('F','assets/buildings/warehouse.png',128,128,1,1,{anchorX:64,anchorY:128,safeInset:4});
+artManifest.characters.porter=artFile('F','assets/characters/porter.png',32,48,4,4,{anchorX:16,anchorY:48,safeInset:2,fps:8,directions:{down:0,left:1,right:2,up:3},idleFrame:0,walkFrames:[0,1,2,3]});
+artManifest.props['cargo-crate']=artFile('F','assets/props/cargo-crate.png',32,32,1,1,{anchorX:16,anchorY:30,safeInset:2});
+
 const artSpecs=[];window.GENESIS_ART_FILES=artSpecs;
 for(const [group,entries] of Object.entries(artManifest))for(const [id,d] of Object.entries(entries))if(d.batch){
   let file=artSpecs.find(f=>f.path===d.src);

@@ -1,0 +1,38 @@
+{
+  "label": "warehouse-real-delivery-integration",
+  "verified": [
+    "物流整合通過：付費2×2倉庫與保留通路、實際居民城市儲備→倉庫→商店取貨步行到貨",
+    "關店貨款退款一次、貨物實際退回；運輸者移除後在最後分鐘位置留貨並由另一人走到現場接手，無瞬移／重複到貨",
+    "帶貨存讀檔、倉庫搬遷保留庫存與訂單、玩家現場捐入／購買金流、畸形訂單輸入檢查通過",
+    "既有農牧、村莊家庭／住宅整合通過；新倉庫等3美術仍等指定ChatGPT交圖，127需求尚非127接受"
+  ],
+  "nextStep": "跑物流正常發展／實際Chrome操作與堵路案例，接收3張新正式PNG；繼續商業競爭及其餘六類，整體任務維持active。",
+  "evidence": [
+    "tests/logistics.test.js",
+    "tests/logistics-integration.cjs",
+    "tests/agriculture-integration.cjs",
+    "tests/village-integration.cjs",
+    "BACKLOG.md"
+  ],
+  "schemaVersion": 1,
+  "id": "2026-11-25-111641-warehouse-real-delivery-integration",
+  "recordedAt": "2026-11-25T11:16:41.282873+08:00",
+  "status": "active",
+  "baseMain": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
+  "engineeringHead": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
+  "overallPending": [
+    "logistics",
+    "commerce",
+    "npc_life",
+    "governance",
+    "world_scale",
+    "modularity",
+    "audio_polish"
+  ],
+  "scope": "all seven original backlog groups; this is a partial checkpoint",
+  "doNotRedo": [
+    "現行124份正式素材／895來源格，不重做",
+    "分鐘時鐘、平滑四向動畫、分支河網、多城／科技／貿易",
+    "IndexedDB多存檔、自動存檔、備份、十作物／五畜牧及雨雪／住宅修正"
+  ]
+}

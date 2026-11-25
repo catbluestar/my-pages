@@ -1,0 +1,34 @@
+{
+  "label": "logistics-ledger-core",
+  "verified": [
+    "物流純規則單元測試：取貨／到貨距離、貨物唯一歸屬、付款託管／關店退款一次、運輸者失效後原地貨物回收、容量與金流守恆通過",
+    "既有農牧整合在新物流適配初接後通過；完整物流UI／NPC路徑及長測仍待驗"
+  ],
+  "nextStep": "完成倉庫／運輸員畫面及操作介面，跑實際居民取貨到貨、堵路／離世／關店／搬遷／舊檔物流整合；接收指定ChatGPT三份新正式PNG。",
+  "evidence": [
+    "tests/logistics.test.js",
+    "tests/agriculture-integration.cjs",
+    "PROJECT_STATUS.json"
+  ],
+  "schemaVersion": 1,
+  "id": "2026-11-25-111235-logistics-ledger-core",
+  "recordedAt": "2026-11-25T11:12:35.407124+08:00",
+  "status": "active",
+  "baseMain": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
+  "engineeringHead": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
+  "overallPending": [
+    "logistics",
+    "commerce",
+    "npc_life",
+    "governance",
+    "world_scale",
+    "modularity",
+    "audio_polish"
+  ],
+  "scope": "all seven original backlog groups; this is a partial checkpoint",
+  "doNotRedo": [
+    "現行124份正式素材／895來源格，不重做",
+    "分鐘時鐘、平滑四向動畫、分支河網、多城／科技／貿易",
+    "IndexedDB多存檔、自動存檔、備份、十作物／五畜牧及雨雪／住宅修正"
+  ]
+}

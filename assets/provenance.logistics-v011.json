@@ -1,0 +1,80 @@
+{
+  "version": "0.11-logistics",
+  "recordedAt": "2026-11-25T11:25:35.815469+08:00",
+  "status": "3 new original PNGs: source/native and actual game-scale review passed; targeted Chrome passed; full regression/publication pending",
+  "sourceLedger": "art-review/deliveries/logistics-v011.json",
+  "sourceCommit": "fe2438944e2613b0583f8212088c549d9847feab",
+  "artistConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+  "originalMasters": "Retained and reviewed in artist environment; not received by engineering",
+  "files": [
+    {
+      "path": "assets/buildings/warehouse.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 3103,
+      "sha256": "a5685df93786bcc005b9e2f19dda2085d03790d5327fdd13f499da7479cc7e11",
+      "blob": "22f11fd7d62960dbdbe99e32a5c2a30c81d609d6",
+      "sourceCommit": "c3b75197c2e4a81ef92f405a0cdb5cca0a9ffa57",
+      "artReview": {
+        "decision": "採用",
+        "details": "單一完整木石倉庫，屋頂雙坡瓦片、前立面木梁、南側雙門、箱與麻袋及燈。原生128×128畫布未整體放大；圖像bbox=(10,10,119,124)，各邊透明≥4px，無土地底板、字樣及截斷構件。已核對原生圖及4倍最近鄰預覽；實際遊戲縮放尚待工程驗收。"
+      }
+    },
+    {
+      "path": "assets/characters/porter.png",
+      "width": 128,
+      "height": 192,
+      "bytes": 2306,
+      "sha256": "b9fbab81cd746c32cfe6c4fcfc68b983a8e03865e416f81a41c1aa42287a543f",
+      "blob": "8991e60e5164a74cd3e65134b194339db5e070ae",
+      "sourceCommit": "c3b75197c2e4a81ef92f405a0cdb5cca0a9ffa57",
+      "artReview": {
+        "decision": "採用",
+        "details": "棕髮、米色襯衫與棕藍背心、肩帶、小背包的成年運輸居民。列為下/左/右/上，欄為idle、踏步、過渡、另一腳，8FPS。16格非空、每格透明≥2px、每方向四幀不重複，腳底bbox下緣[45,44,45,44]，方向內變動1px。發現左右方向過渡幀原與待機重複後已修正並重驗；已原生與4倍圖審視，無地面底板與額外貨箱。"
+      }
+    },
+    {
+      "path": "assets/props/cargo-crate.png",
+      "width": 32,
+      "height": 32,
+      "bytes": 470,
+      "sha256": "42df49f95174f01cec5c2c3b707621813f6872d92155611cb613af5e8fc8bd6a",
+      "blob": "371279978098ec4cc7ab672600fa625e1060f364",
+      "sourceCommit": "c3b75197c2e4a81ef92f405a0cdb5cca0a9ffa57",
+      "artReview": {
+        "decision": "採用",
+        "details": "單件木質斜視貨箱，木板線條與交叉綁繩完整。非空像素bbox=(5,7,27,29)，可見寬22px，四邊透明≥2px，無地面、背景或文字。已以原生及8倍最近鄰圖審視。"
+      }
+    }
+  ],
+  "engineeringVisualReview": [
+    "complete warehouse rooftop/doors/sacks/crate; original contact viewed",
+    "16 porter frames viewed: consistent brown-blue body, four directions and feet stable",
+    "cargo-crate full22px body viewed; actual game carrying overlay verified",
+    "warehouse, porter/cargo and390px real game screenshots personally viewed"
+  ],
+  "targetedChrome": {
+    "url": "http://127.0.0.1:49279",
+    "audit": {
+      "ready": 235,
+      "waiting": 0,
+      "error": 0
+    },
+    "sourceFrames": 18,
+    "physicalFreight": {
+      "units": 48,
+      "loads": 4,
+      "movedSteps": 28,
+      "saveUnchanged": true
+    },
+    "playerTrade": "passed",
+    "indexedDB": {
+      "version": "0.11",
+      "warehouses": 1,
+      "delivered": 48
+    },
+    "mobile390": "passed",
+    "errors": [],
+    "httpErrors": []
+  }
+}

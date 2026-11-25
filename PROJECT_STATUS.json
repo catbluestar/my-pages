@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "objective": "延續GENESIS現有遊戲，完成2026-11-25確認的七類原始未完成項目；每批驗收／提交／續接，全部完成前不宣稱整體結案。",
+  "authorizedAt": "2026-11-25T11:02:44.476156+08:00",
+  "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
+  "status": "active",
+  "currentBatch": "v0.11 實體物流與商業經濟",
+  "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+  "items": [
+    {
+      "id": "logistics",
+      "title": "實體物流",
+      "status": "in_progress",
+      "acceptance": [
+        {
+          "requirement": "獨立可建造倉庫建物及實際容量／庫存歸屬",
+          "status": "targeted_passed",
+          "evidence": [
+            "tests/logistics.test.js",
+            "tests/logistics-integration.cjs",
+            "tests/logistics-browser.cjs"
+          ]
+        },
+        {
+          "requirement": "城內運輸居民、實際取貨／步行路線／到貨",
+          "status": "targeted_passed",
+          "evidence": [
+            "tests/logistics.test.js",
+            "tests/logistics-integration.cjs",
+            "tests/logistics-browser.cjs"
+          ]
+        },
+        {
+          "requirement": "堵路、店鋪關閉、運輸者離世及存讀檔時貨款／物資守恆",
+          "status": "targeted_passed",
+          "evidence": [
+            "tests/logistics.test.js",
+            "tests/logistics-integration.cjs",
+            "tests/logistics-browser.cjs"
+          ]
+        }
+      ],
+      "implementation": "implemented",
+      "verification": "targeted Node and Chrome passed; full regression and publication pending"
+    },
+    {
+      "id": "commerce",
+      "title": "完整商業競爭",
+      "status": "pending",
+      "acceptance": [
+        {
+          "requirement": "有原因、可恢復的虧損／破產／停業與縮編",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "requirement": "跨城商家競爭與實際供需／成本／價格回饋",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "requirement": "長期物資與金流平衡，實際收支報表",
+          "status": "pending",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "npc_life",
+      "title": "NPC生活深度",
+      "status": "pending",
+      "acceptance": [
+        {
+          "requirement": "可解釋的需求評估／工作及休閒決策",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "requirement": "成年同意的伴侶／婚姻、家庭及監護資料相容（不含成人內容）",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "requirement": "實際工作熟練、職涯發展與可分支生活對話",
+          "status": "pending",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "governance",
+      "title": "自主治理",
+      "status": "pending",
+      "acceptance": [
+        {
+          "requirement": "可查詢的糧食、健康、住房、就業、服務與公庫民生指標",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "requirement": "城市依民生調整政策／公共預算，保留玩家手動管理",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "requirement": "治理決策須實際扣款、可說明原因並可持久保存",
+          "status": "pending",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "world_scale",
+      "title": "大型世界與效能",
+      "status": "pending",
+      "acceptance": [
+        {
+          "requirement": "遠方城市整體聚合，近景切回保留居民／庫存／進度",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "requirement": "按區塊載入／卸載的可持續探索世界及舊圖遷移",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "requirement": "可控制的關閉後離線演化與重複結算防護",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "requirement": "萬人人工壓力及長時間真Chrome耐久測試，記錄條件與實際瓶頸",
+          "status": "pending",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "modularity",
+      "title": "全面模組化",
+      "status": "pending",
+      "acceptance": [
+        {
+          "requirement": "主程式只保留啟動／狀態連接，世界、NPC、建設、UI及存檔有清楚責任界線",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "requirement": "保留現有入口、部署與舊存檔，相容既有NodeVM／Chrome檢查",
+          "status": "pending",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "audio_polish",
+      "title": "聲音與整體驗收",
+      "status": "pending",
+      "acceptance": [
+        {
+          "requirement": "遊戲音效與天氣／環境聲，可開關、調音量，經使用者操作才啟動",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "requirement": "完整舊功能、可玩流程、手機、長期經濟及版本文件驗收",
+          "status": "pending",
+          "evidence": []
+        }
+      ]
+    }
+  ],
+  "alreadyAccepted": [
+    "現行124份正式素材／895來源格，不重做",
+    "分鐘時鐘、平滑四向動畫、分支河網、多城／科技／貿易",
+    "IndexedDB多存檔、自動存檔、備份、十作物／五畜牧及雨雪／住宅修正"
+  ],
+  "rules": [
+    "正式視覺素材僅交指定ChatGPT，不向程式專案發想傳新指令",
+    "只完成一個批次不能將七類整體任務標complete",
+    "每部分測試後保存不可變checkpoint；來源未變沿用已過測試",
+    "生產／經濟變更要新跑三seed10/35/60及120天；瀏覽器耐久另驗不混稱",
+    "無任意人口上限，不重做整個遊戲"
+  ]
+}

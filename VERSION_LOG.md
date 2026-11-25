@@ -290,3 +290,7 @@ art-browser與art-crops均未設ART_ALLOW_PENDING；全庫218PNG／775來源及�
 功能提交[7e7d8bd0](https://github.com/catbluestar/my-pages/commit/7e7d8bd06505719b1dd267cf8eb70bea538291e3)已發布main與工程分支（台灣時間2026-11-23 22:57:47）。[正式GENESIS](https://genesis.catbluestar0416.workers.dev/)真Chrome驗收十作物與雞／鴨／羊／牛／豬、5付費牧場、120格完整來源、平滑動畫／暫停／存檔不變、玩家餵養／收取／保留種畜出欄、種植採收、IndexedDB與備份、390px全通過；232ready／0waiting／0error、無頁面或素材HTTP錯誤。38份腳本／15新PNG／入口／樣式的線上完整SHA與已測試提交一致。
 
 本機11支JS單元、8支Node整合、7Python案例、7支真Chrome及124檔／895來源格無略過檢查通過；新三seed10／35／60與120天Node模擬均通過，120天3城553人、46牧場258隻。這些長測是NodeVM，Chrome另驗真實流程與短期1000人場景，不宣稱120天Chrome耐久。既有109素材、雨雪與住宅修正保留，正式新增15PNG由指定ChatGPT製作，工程未代畫或搬入原稿。結果與來源hash見[validation/agriculture-v010.json](validation/agriculture-v010.json)，本次任務完成，保存續接點後等待使用者指令。
+
+## v0.11 實體物流與原規劃續接（2026-11-25，開發中）
+
+使用者已授權持續完成七類未完成工作，現行清單移至BACKLOG.md與PROJECT_STATUS.json，歷史版本完成不代表整體完成。已實作2×2付費倉庫、320容量、真實居民取貨／步行／到貨、貨款託管、關店退貨退款、運輸者離世現場留貨／接手、倉庫搬遷、現場捐入／購買及帶貨存讀檔；舊定時物流只完成既有包裹，不新增抽象配送。新3PNG由指定ChatGPT原bytes接收，18原格／透明／CRC／SHA及原生與實際遊戲目視通過；127需求／235載入，原124不變。物流單元／整合、既有農牧／家庭及真Chrome專項、390px、IndexedDB通過；全版回歸與發布尚待完成。商業、NPC、治理、世界／效能、模組化及音效仍在現行清單中，不能清空。

@@ -1,0 +1,38 @@
+{
+  "recordedAt": "2026-11-25T11:25:35.815469+08:00",
+  "status": "targeted_passed_full_regression_pending",
+  "node": [
+    "tests/logistics.test.js",
+    "tests/logistics-integration.cjs",
+    "tests/agriculture-integration.cjs",
+    "tests/village-integration.cjs"
+  ],
+  "chrome": {
+    "url": "http://127.0.0.1:49279",
+    "audit": {
+      "ready": 235,
+      "waiting": 0,
+      "error": 0
+    },
+    "sourceFrames": 18,
+    "physicalFreight": {
+      "units": 48,
+      "loads": 4,
+      "movedSteps": 28,
+      "saveUnchanged": true
+    },
+    "playerTrade": "passed",
+    "indexedDB": {
+      "version": "0.11",
+      "warehouses": 1,
+      "delivered": 48
+    },
+    "mobile390": "passed",
+    "errors": [],
+    "httpErrors": []
+  },
+  "sourceFrames": 18,
+  "sourceQA": "assets/provenance.logistics-v011.json",
+  "backlog": "PROJECT_STATUS.json",
+  "mainPublished": false
+}

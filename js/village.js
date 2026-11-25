@@ -48,7 +48,7 @@
     if(n.age<18)return ['child'];
     if(n.age>=65)return ['elder'];
     if(n.coat&&cold)return ['adult-coat'];
-    return [n.shop?'merchant':({'農夫':'farmer','畜牧人':'farmer','伐木工':'woodcutter','礦工':'miner'})[n.job]||'adult-npc','adult-npc'];
+    return [n.shop?'merchant':({'農夫':'farmer','畜牧人':'farmer','運輸員':'gatherer','伐木工':'woodcutter','礦工':'miner'})[n.job]||'adult-npc','adult-npc'];
   }
   function validState(d){
     const finite=n=>Number.isFinite(n)&&n>=0;
@@ -266,7 +266,7 @@ function collectPasture(pen,actor=null){
  if(actor){actor.food+=result.food;actor.fiber+=result.fiber}else{food+=result.food;fiber+=result.fiber}
  return result;
 }
-function pastureReservation(x,y){return !!at(x,y)?.pastureAccess||inside(x,y-1)&&at(x,y-1).type==='pasture'}
+function pastureReservation(x,y){return !!at(x,y)?.pastureAccess||!!at(x,y)?.logisticsAccess||inside(x,y-1)&&['pasture','warehouse'].includes(at(x,y-1).type)}
 // Check access with the future 2x2 footprint already excluded. A tile reachable
 // through the proposed pen itself is not a usable entrance after construction.
 function pastureAccess(x,y){
