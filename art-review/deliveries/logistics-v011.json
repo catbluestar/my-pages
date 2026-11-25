@@ -1,0 +1,134 @@
+{
+  "version": "GENESIS v0.11",
+  "batch": "logistics-v011",
+  "partial": false,
+  "branch": "art/genesis-v09-20261122",
+  "parentArtHead": "d38458d9d0549e737f6829ac6603cdbf63cc33e2",
+  "assetUploadCommit": "c3b75197c2e4a81ef92f405a0cdb5cca0a9ffa57",
+  "deliveryStatus": "png-uploaded-git-blob-readback-verified-awaiting-engineering-ack",
+  "items": [
+    {
+      "id": "warehouse",
+      "path": "assets/buildings/warehouse.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 3103,
+      "sha256": "a5685df93786bcc005b9e2f19dda2085d03790d5327fdd13f499da7479cc7e11",
+      "blob": "22f11fd7d62960dbdbe99e32a5c2a30c81d609d6",
+      "totalChars": 4140,
+      "cellWidth": 128,
+      "cellHeight": 128,
+      "columns": 1,
+      "rows": 1,
+      "anchor": [
+        64,
+        128
+      ],
+      "expectedBlob": "22f11fd7d62960dbdbe99e32a5c2a30c81d609d6",
+      "transferParts": [],
+      "sourceCommit": "c3b75197c2e4a81ef92f405a0cdb5cca0a9ffa57",
+      "sourceReferences": [
+        {
+          "path": "/mnt/data/logistics-v011/originals/warehouse.png",
+          "sha256": "a5685df93786bcc005b9e2f19dda2085d03790d5327fdd13f499da7479cc7e11",
+          "bytes": 3103,
+          "width": 128,
+          "height": 128,
+          "retainedIn": "original Python environment"
+        },
+        {
+          "path": "/mnt/data/logistics-v011/author.py",
+          "sha256": "ee49fcc48d4ff6ba716d4d90534686f8159a32b3730338146bc9ee8f8e70b341",
+          "role": "ChatGPT-authored pixel geometry and compositing source",
+          "retainedIn": "original Python environment"
+        }
+      ],
+      "artReview": {
+        "decision": "採用",
+        "details": "單一完整木石倉庫，屋頂雙坡瓦片、前立面木梁、南側雙門、箱與麻袋及燈。原生128×128畫布未整體放大；圖像bbox=(10,10,119,124)，各邊透明≥4px，無土地底板、字樣及截斷構件。已核對原生圖及4倍最近鄰預覽；實際遊戲縮放尚待工程驗收。"
+      }
+    },
+    {
+      "id": "porter",
+      "path": "assets/characters/porter.png",
+      "width": 128,
+      "height": 192,
+      "bytes": 2306,
+      "sha256": "b9fbab81cd746c32cfe6c4fcfc68b983a8e03865e416f81a41c1aa42287a543f",
+      "blob": "8991e60e5164a74cd3e65134b194339db5e070ae",
+      "totalChars": 3076,
+      "cellWidth": 32,
+      "cellHeight": 48,
+      "columns": 4,
+      "rows": 4,
+      "anchor": [
+        16,
+        48
+      ],
+      "expectedBlob": "8991e60e5164a74cd3e65134b194339db5e070ae",
+      "transferParts": [],
+      "sourceCommit": "c3b75197c2e4a81ef92f405a0cdb5cca0a9ffa57",
+      "sourceReferences": [
+        {
+          "path": "/mnt/data/logistics-v011/originals/porter.png",
+          "sha256": "b9fbab81cd746c32cfe6c4fcfc68b983a8e03865e416f81a41c1aa42287a543f",
+          "bytes": 2306,
+          "width": 128,
+          "height": 192,
+          "retainedIn": "original Python environment"
+        },
+        {
+          "path": "/mnt/data/logistics-v011/author.py",
+          "sha256": "ee49fcc48d4ff6ba716d4d90534686f8159a32b3730338146bc9ee8f8e70b341",
+          "role": "ChatGPT-authored pixel geometry and compositing source",
+          "retainedIn": "original Python environment"
+        }
+      ],
+      "artReview": {
+        "decision": "採用",
+        "details": "棕髮、米色襯衫與棕藍背心、肩帶、小背包的成年運輸居民。列為下/左/右/上，欄為idle、踏步、過渡、另一腳，8FPS。16格非空、每格透明≥2px、每方向四幀不重複，腳底bbox下緣[45,44,45,44]，方向內變動1px。發現左右方向過渡幀原與待機重複後已修正並重驗；已原生與4倍圖審視，無地面底板與額外貨箱。"
+      }
+    },
+    {
+      "id": "cargo-crate",
+      "path": "assets/props/cargo-crate.png",
+      "width": 32,
+      "height": 32,
+      "bytes": 470,
+      "sha256": "42df49f95174f01cec5c2c3b707621813f6872d92155611cb613af5e8fc8bd6a",
+      "blob": "371279978098ec4cc7ab672600fa625e1060f364",
+      "totalChars": 628,
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "anchor": [
+        16,
+        30
+      ],
+      "expectedBlob": "371279978098ec4cc7ab672600fa625e1060f364",
+      "transferParts": [],
+      "sourceCommit": "c3b75197c2e4a81ef92f405a0cdb5cca0a9ffa57",
+      "sourceReferences": [
+        {
+          "path": "/mnt/data/logistics-v011/originals/cargo-crate.png",
+          "sha256": "42df49f95174f01cec5c2c3b707621813f6872d92155611cb613af5e8fc8bd6a",
+          "bytes": 470,
+          "width": 32,
+          "height": 32,
+          "retainedIn": "original Python environment"
+        },
+        {
+          "path": "/mnt/data/logistics-v011/author.py",
+          "sha256": "ee49fcc48d4ff6ba716d4d90534686f8159a32b3730338146bc9ee8f8e70b341",
+          "role": "ChatGPT-authored pixel geometry and compositing source",
+          "retainedIn": "original Python environment"
+        }
+      ],
+      "artReview": {
+        "decision": "採用",
+        "details": "單件木質斜視貨箱，木板線條與交叉綁繩完整。非空像素bbox=(5,7,27,29)，可見寬22px，四邊透明≥2px，無地面、背景或文字。已以原生及8倍最近鄰圖審視。"
+      }
+    }
+  ]
+}
