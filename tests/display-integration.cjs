@@ -4,6 +4,7 @@ assert(run('stableDraw===JSON.stringify(snapshot())'));assert.equal(run('overvie
 assert(run('overviewGroundStats.pixels<=groundPixelBudget'));
 run(`const loadsBeforeHiddenCity=GenesisStream.store(world).stats.loads;cities={...cities,hidden:GenesisCivilization.city('hidden','畫面外城市',150000,50000)};draw()`);
 assert.equal(run('GenesisStream.store(world).stats.loads'),run('loadsBeforeHiddenCity'),'off-screen city labels cannot generate terrain');
+run(`Object.assign(at(150000,50000),{type:'farm',city:'hidden',growth:40});invalidate(false);const buildsBeforeFarChange=overviewGroundStats.builds;draw()`);assert.equal(run('overviewGroundStats.builds'),run('buildsBeforeFarChange'),'far-city farming must not rebuild visible static ground');
 run(`Object.assign(at(24,12),{type:'road',streetLamp:true});const beforeLampDraw=overviewGroundStats.builds;draw()`);
 assert(run('overviewGroundStats.builds>beforeLampDraw'));assert(run('[...overviewGroundCache.values()].some(c=>c.scene.lamps.some(p=>p.x===24*S&&p.y===12*S))'));
 run(`const untouchedWorld=GenesisStream.create({version:1,width:200000,height:100000,seed:19,terrainVersion:4,patches:[{x:100000,y:50000,values:{type:'house',level:2},removed:[]}]},GenesisWorld.terrainTile),untouchedStore=GenesisStream.store(untouchedWorld),unchangedPatches=JSON.stringify(untouchedStore.encode()),displayEntries=[...untouchedStore.displayEntries()]`);

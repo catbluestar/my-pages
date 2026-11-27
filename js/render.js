@@ -18,7 +18,7 @@ function groundColor(t){
 function overviewGround(chunk,resolution=12){
  const ids=['grass-original','soil-original','road-original','rock-original','sand-original','grass-drought-original','grass-snow-original','road-connections'];
  const ready=ids.map(id=>!!assets.get('terrain',id)).join(',');
- const signature=worldRevision+'|'+(['snow','drought'].includes(weather)?weather:'normal')+'|'+ready;
+ const signature=(GenesisStream.is(world)?W+'x'+H:worldRevision)+'|'+(['snow','drought'].includes(weather)?weather:'normal')+'|'+ready;
  if(overviewGroundWorld!==world||overviewGroundSignature!==signature){invalidateRenderTerrain();overviewGroundWorld=world;overviewGroundSignature=signature}
  const key=chunk.x+','+chunk.y+':'+resolution,version=GenesisStream.store(world)?.visualRevision(chunk.x,chunk.y)||0;
  let canvas=overviewGroundCache.get(key);
@@ -31,19 +31,23 @@ function overviewGround(chunk,resolution=12){
  const records=canvas.scene={water:[],farms:[],props:[],lamps:[],windows:[],bridges:[]};
  for(let y=0;y<32;y++)for(let x=0;x<32;x++){
   const t=chunk.tiles[y*32+x];if(!t)continue;overviewGroundStats.tilesVisited++;
-  const tx=chunk.x*32+x,ty=chunk.y*32+y,p={x:tx*S,y:ty*S,t,depth:(ty+1)*S};
+  const tx=chunk.x*32+x,ty=chunk.y*32+y;
   g.fillStyle=groundColor(t)||'#83a667';g.fillRect(x*resolution,y*resolution,resolution,resolution);
   if(!['water','bridge'].includes(t.type)){
    const ready=drawStaticGround(g,t,tx,ty,x*resolution,y*resolution,resolution);
    if(!ready&&resolution===S){g.save();g.translate(x*resolution,y*resolution);terrainDetail(t,tx,ty,0,0,g);g.restore()}
    if(t.type==='rock')drawRockAsset(t,x*resolution,y*resolution,g,resolution);
   }
-  if(t.type==='water'||t.type==='bridge')records.water.push(p);
-  if(t.type==='bridge')records.bridges.push(p);
-  if(t.type==='farm')records.farms.push(p);
-  if(['house','hall','pasture','warehouse','tree','fence','wall'].includes(t.type)||isShop(t.type))records.props.push(p);
-  if(t.streetLamp)records.lamps.push({x:p.x,y:p.y,lamp:true,depth:p.depth});
-  if(t.type==='house'||isShop(t.type))records.windows.push(p);
+  const prop=['house','hall','pasture','warehouse','tree','fence','wall'].includes(t.type)||isShop(t.type);
+  if(prop||t.streetLamp||['water','bridge','farm'].includes(t.type)){
+   const p={x:tx*S,y:ty*S,t,depth:(ty+1)*S};
+   if(t.type==='water'||t.type==='bridge')records.water.push(p);
+   if(t.type==='bridge')records.bridges.push(p);
+   if(t.type==='farm')records.farms.push(p);
+   if(prop)records.props.push(p);
+   if(t.streetLamp)records.lamps.push({x:p.x,y:p.y,lamp:true,depth:p.depth});
+   if(t.type==='house'||isShop(t.type))records.windows.push(p);
+  }
  }
  overviewGroundCache.set(key,canvas);overviewGroundStats.pixels+=pixels;overviewGroundStats.builds++;return canvas;
 }

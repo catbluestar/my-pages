@@ -1,0 +1,65 @@
+{
+  "status": "passed; final timed runs pending",
+  "scope": "local visual invalidation and lower-allocation scene compile, following first display-only engineering checkpoint",
+  "runtimeSha256": {
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "js/chunks.js": "f71b5f40ee71161ffcb27e86a3a5d0a3a0723abff9dfcfc7732850332d042958",
+    "js/city.js": "266b3eb0054eab349f720b9d76ad7fba751924ac03e493a3e19c1c76cc3537c7",
+    "js/civilization.js": "1a48bc41f8b7a9f8592cd10cc8348a6b8a739a32dbe1203daf7eab70d95f0197",
+    "js/clock.js": "52358a12bf04eb2cea402beaa340fd2b5497b2648ac58687c3e858487a6836aa",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/economy.js": "669e8d25f45f75c41d850a2c2f56bbe8b130ff0e9b77f84ce6a06005c1791f0f",
+    "js/game.js": "76e6eef3046518dba2b2eef1ef57afaa3f2a66e76ab1c08c5cad6922b76d9e9c",
+    "js/input.js": "99006c1d6302098dd93c97c6e305f0f58f53e8c57285a376e9e7cf870ca04e46",
+    "js/interface.js": "314c68c82b59cfff23ce8abdba3fbe01c22de53a9e20d850de2e734b06150333",
+    "js/motion.js": "6a5a9cd870560c8fbe69509019caaa25976b5761abc212a19465c5f512867722",
+    "js/player-life.js": "964c96872f1536751db0f2917ab8e751ecbfae86b987a6d8d8a8fae45a6fab9a",
+    "js/regions.js": "2be7375186205a99c9a1aa57466631be7290dd44defb20dfb22a5e7d74d70c70",
+    "js/render.js": "e19545407eb964eef3d33d0aed2bb0117dfa63aa05a549cde17b357726c1a07c",
+    "js/scenes.js": "3ad906ccdfaab0f33b8db186cc23a1c2632589563e30d68a53f44e559a125d0c",
+    "js/simulation.js": "4551464c94942cd58b7662e2d58c19f66f426ca0df4239689eb64d8c7e029beb",
+    "js/storage.js": "c6bb28ac937a95b7c7a5642489410300818b3624e8d0fd4e6281d2f5a89a5b8f",
+    "js/village.js": "bae70e41f679e9d9c8648e5ebb046bca121d213038000d7a4c7b70fd6f8f4ab5",
+    "js/world-index.js": "d8f554b198970e16d838c6086bd6a22ae2124045ab7f986b166eb73b707107b3",
+    "js/worldgen.js": "3ad040ae7ebb1743cbcc52042b40be20a4f7b2d069388991a371734e6ea661e6"
+  },
+  "chromeFollowUp": [
+    {
+      "test": "display-ui-browser.cjs",
+      "exit": 0,
+      "seconds": 5.15
+    },
+    {
+      "test": "visual-assets.cjs",
+      "exit": 0,
+      "seconds": 1.34
+    },
+    {
+      "test": "art-browser.cjs",
+      "exit": 0,
+      "seconds": 3.99
+    },
+    {
+      "test": "weather-browser.cjs",
+      "exit": 0,
+      "seconds": 4.66
+    },
+    {
+      "test": "browser.cjs",
+      "exit": 0,
+      "seconds": 17.16
+    }
+  ],
+  "nodeFollowUp": {
+    "test": "tests/display-integration.cjs",
+    "exit": 0,
+    "assertions": [
+      "off-screen farming changes do not rebuild current terrain",
+      "visible terrain/lamp mutations still invalidate",
+      "render/saved patches unchanged"
+    ]
+  },
+  "reused": "display-regression-v0131.json for source paths unaffected by the final two rendering changes; no economy/population/routing changes",
+  "cssChange": "preserve line breaks only in population and treasury explanation paragraphs"
+}

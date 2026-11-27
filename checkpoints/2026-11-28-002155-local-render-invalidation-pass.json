@@ -1,0 +1,29 @@
+{
+  "label": "local-render-invalidation-pass",
+  "verified": [
+    "修正遠方農田／建設不再全清串流地面快取；局部type／路燈／季節仍即時重建，移除純地面不會用到的場景物件配置",
+    "新Node專項及5項真Chrome補測通過，含一般玩法／127正式素材八室／遮擋／天氣／390px人口公庫說明",
+    "21份最終JS已凍結；人口、財政及模擬規則未改。工程26af7a98是第一階段保存，不冒稱已含最後局部快取修正"
+  ],
+  "evidence": [
+    "validation/display-local-invalidation-v0131.json",
+    "tests/display-integration.cjs"
+  ],
+  "nextStep": "完成最終自然490人兩分鐘比較，再用相同既有scale-browser做15分鐘萬人耐久；來源不改，更新實測及版本文件後發布main與正式站驗證。",
+  "schemaVersion": 1,
+  "id": "2026-11-28-002155-local-render-invalidation-pass",
+  "recordedAt": "2026-11-28T00:21:55.980667+08:00",
+  "status": "active",
+  "baseMain": "b25747c31bb851d83a8bc0d919903f8813a8798e",
+  "engineeringHead": "26af7a9894348b44de97bc32def9302a3445ce1d",
+  "overallPending": [
+    "display_performance",
+    "population_after120"
+  ],
+  "scope": "display performance and post120-day natural population follow-ups",
+  "doNotRedo": [
+    "現行127份正式素材／913來源格不重做（包括新倉庫、運輸員與貨箱）",
+    "分鐘時鐘、平滑四向動畫、分支河網、多城／科技／貿易",
+    "IndexedDB多存檔、自動存檔、備份、十作物／五畜牧及雨雪／住宅修正"
+  ]
+}

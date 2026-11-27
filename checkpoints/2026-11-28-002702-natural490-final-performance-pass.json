@@ -1,0 +1,29 @@
+{
+  "label": "natural490-final-performance-pass",
+  "verified": [
+    "最終凍結來源用同一自然第278天490人存檔跑2分鐘：人口490、2010G、存檔有效、零跳分鐘及0個超50ms長任務",
+    "最終近景draw平均1.075ms，原版2.033ms；最長RAF50ms，原版66.7ms。此為自然測試種子，非使用者506人原檔",
+    "局部快取已通過Node與5項Chrome補測；不因遠方建設重建目前視野，人口／公庫說明已目視分行與390px"
+  ],
+  "evidence": [
+    "validation/display-natural-final-v0131.json",
+    "validation/display-local-invalidation-v0131.json"
+  ],
+  "nextStep": "等待現在執行的15分鐘人工萬人既有scale-browser耐久結束；保持21份JS凍結，彙整實測後發布main與核公開。工程26af7a98保留第一階段，最後2JS／CSS修正準備另存。",
+  "schemaVersion": 1,
+  "id": "2026-11-28-002702-natural490-final-performance-pass",
+  "recordedAt": "2026-11-28T00:27:02.979300+08:00",
+  "status": "active",
+  "baseMain": "b25747c31bb851d83a8bc0d919903f8813a8798e",
+  "engineeringHead": "26af7a9894348b44de97bc32def9302a3445ce1d",
+  "overallPending": [
+    "display_performance",
+    "population_after120"
+  ],
+  "scope": "display performance and post120-day natural population follow-ups",
+  "doNotRedo": [
+    "現行127份正式素材／913來源格不重做（包括新倉庫、運輸員與貨箱）",
+    "分鐘時鐘、平滑四向動畫、分支河網、多城／科技／貿易",
+    "IndexedDB多存檔、自動存檔、備份、十作物／五畜牧及雨雪／住宅修正"
+  ]
+}

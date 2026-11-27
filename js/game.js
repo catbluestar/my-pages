@@ -30,7 +30,7 @@ const stamp=()=>String(hour()).padStart(2,'0')+':'+String(minutes()%60).padStart
 const at=(x,y)=>chunkWorld.get(x,y)||world[y*W+x], inside=(x,y)=>x>=0&&y>=0&&x<W&&y<H, walk=(x,y)=>inside(x,y)&&!blocked.includes(at(x,y).type);
 
 function note(t){logs.unshift(t);logs=logs.slice(0,18)}
-function invalidate(blockingChanged=true){invalidateRenderTerrain();worldIndexDirty=true;worldRevision++;cache={};if(blockingChanged){flows.clear();terrainRevision++}}
+function invalidate(blockingChanged=true){if(!GenesisStream.is(world))invalidateRenderTerrain();worldIndexDirty=true;worldRevision++;cache={};if(blockingChanged){flows.clear();terrainRevision++}}
 
 const sameHome=(a,b)=>a&&b&&a.x===b.x&&a.y===b.y;
 

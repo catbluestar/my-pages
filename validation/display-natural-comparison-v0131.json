@@ -1,0 +1,3062 @@
+{
+  "status": "passed",
+  "scope": "same natural gameDay278save with490residents, two2minute realChrome runs; not user exact506save",
+  "baseline": {
+    "status": "passed",
+    "scope": "same deterministic80-city10000-resident fixture; instrumented realChrome; RAF is callback timing, not renderFPS",
+    "built": {
+      "population": 490,
+      "cities": 2,
+      "gameDay": 278,
+      "virtualCells": 4096,
+      "chunks": 4,
+      "currency": 2010,
+      "kind": "natural simulation save"
+    },
+    "durationRequested": 120000,
+    "actualMilliseconds": 120234,
+    "paused": [
+      {
+        "zoom": 1,
+        "coldDrawMs": 2.5,
+        "warmMeanMs": 2.0333332220713296,
+        "warmMaxMs": 2.3000001907348633,
+        "snapshotUnchanged": true,
+        "heap": 19009968,
+        "chunks": 4
+      },
+      {
+        "zoom": 0.35,
+        "coldDrawMs": 11.399999618530273,
+        "warmMeanMs": 2.1750001112620034,
+        "warmMaxMs": 2.3000001907348633,
+        "snapshotUnchanged": true,
+        "heap": 22802099,
+        "chunks": 4
+      },
+      {
+        "zoom": 0.15,
+        "coldDrawMs": 2.1000003814697266,
+        "warmMeanMs": 2.0583329995473227,
+        "warmMaxMs": 2.299999237060547,
+        "snapshotUnchanged": true,
+        "heap": 23308363,
+        "chunks": 4
+      }
+    ],
+    "panel": {
+      "meanMs": 0.625,
+      "maxMs": 1.2000007629394531,
+      "functions": {
+        "updateSimulationFocus": {
+          "calls": 41,
+          "totalMs": 2,
+          "maxMs": 0.39999961853027344
+        },
+        "renderCivilization": {
+          "calls": 14,
+          "totalMs": 1.100001335144043,
+          "maxMs": 0.20000076293945312
+        },
+        "renderAgriculture": {
+          "calls": 14,
+          "totalMs": 0.6999998092651367,
+          "maxMs": 0.19999980926513672
+        },
+        "renderFreight": {
+          "calls": 14,
+          "totalMs": 0.19999980926513672,
+          "maxMs": 0.10000038146972656
+        },
+        "renderBusiness": {
+          "calls": 14,
+          "totalMs": 0.5000009536743164,
+          "maxMs": 0.10000038146972656
+        },
+        "renderGovernance": {
+          "calls": 14,
+          "totalMs": 1.3000001907348633,
+          "maxMs": 0.19999980926513672
+        },
+        "commercePanel": {
+          "calls": 14,
+          "totalMs": 1.1000003814697266,
+          "maxMs": 0.19999980926513672
+        },
+        "renderVillageOverview": {
+          "calls": 14,
+          "totalMs": 0.899998664855957,
+          "maxMs": 0.19999980926513672
+        },
+        "drawMini": {
+          "calls": 14,
+          "totalMs": 0.39999961853027344,
+          "maxMs": 0.10000038146972656
+        },
+        "refresh": {
+          "calls": 14,
+          "totalMs": 11,
+          "maxMs": 1.3999996185302734
+        },
+        "draw": {
+          "calls": 57,
+          "totalMs": 132.89999675750732,
+          "maxMs": 11.399999618530273
+        }
+      }
+    },
+    "samples": [
+      {
+        "minute": 399409,
+        "population": 490,
+        "heap": 28726535,
+        "chunks": 4,
+        "loads": 0,
+        "frames": 601,
+        "maxGap": 66.70000000000005,
+        "maxTask": 0,
+        "functions": {
+          "updateSimulationFocus": {
+            "calls": 601,
+            "totalMs": 35.699989318847656,
+            "maxMs": 0.39999961853027344
+          },
+          "draw": {
+            "calls": 226,
+            "totalMs": 769.0000104904175,
+            "maxMs": 5
+          },
+          "renderCivilization": {
+            "calls": 48,
+            "totalMs": 7.600001335144043,
+            "maxMs": 0.3000001907348633
+          },
+          "renderAgriculture": {
+            "calls": 48,
+            "totalMs": 3.3000030517578125,
+            "maxMs": 0.20000076293945312
+          },
+          "renderFreight": {
+            "calls": 48,
+            "totalMs": 0.9000024795532227,
+            "maxMs": 0.10000038146972656
+          },
+          "renderBusiness": {
+            "calls": 48,
+            "totalMs": 2.299999237060547,
+            "maxMs": 0.10000038146972656
+          },
+          "renderGovernance": {
+            "calls": 48,
+            "totalMs": 5.5,
+            "maxMs": 0.3000001907348633
+          },
+          "commercePanel": {
+            "calls": 48,
+            "totalMs": 7.099998474121094,
+            "maxMs": 0.20000076293945312
+          },
+          "renderVillageOverview": {
+            "calls": 48,
+            "totalMs": 4.299997329711914,
+            "maxMs": 0.20000076293945312
+          },
+          "drawMini": {
+            "calls": 48,
+            "totalMs": 1.2000017166137695,
+            "maxMs": 0.10000038146972656
+          },
+          "refresh": {
+            "calls": 48,
+            "totalMs": 64.80000495910645,
+            "maxMs": 1.8000001907348633
+          },
+          "path": {
+            "calls": 266,
+            "totalMs": 16.29999828338623,
+            "maxMs": 2.1999998092651367
+          },
+          "reachableTiles": {
+            "calls": 4,
+            "totalMs": 2.3000001907348633,
+            "maxMs": 2.1999998092651367
+          },
+          "updateCityEconomy": {
+            "calls": 8,
+            "totalMs": 64.89999961853027,
+            "maxMs": 34.69999980926514
+          },
+          "sparseRoute": {
+            "calls": 13,
+            "totalMs": 3.5000009536743164,
+            "maxMs": 3.1000003814697266
+          }
+        },
+        "wallMs": 10009
+      },
+      {
+        "minute": 399458,
+        "population": 490,
+        "heap": 18535487,
+        "chunks": 4,
+        "loads": 0,
+        "frames": 1203,
+        "maxGap": 66.70000000000005,
+        "maxTask": 0,
+        "functions": {
+          "updateSimulationFocus": {
+            "calls": 1203,
+            "totalMs": 83.49997997283936,
+            "maxMs": 0.40000057220458984
+          },
+          "draw": {
+            "calls": 453,
+            "totalMs": 1435.5000085830688,
+            "maxMs": 5.699999809265137
+          },
+          "renderCivilization": {
+            "calls": 95,
+            "totalMs": 15.400003433227539,
+            "maxMs": 0.40000057220458984
+          },
+          "renderAgriculture": {
+            "calls": 95,
+            "totalMs": 6.300000190734863,
+            "maxMs": 0.20000076293945312
+          },
+          "renderFreight": {
+            "calls": 95,
+            "totalMs": 1.4000024795532227,
+            "maxMs": 0.10000038146972656
+          },
+          "renderBusiness": {
+            "calls": 95,
+            "totalMs": 4.2999982833862305,
+            "maxMs": 0.20000076293945312
+          },
+          "renderGovernance": {
+            "calls": 95,
+            "totalMs": 12.500005722045898,
+            "maxMs": 0.5
+          },
+          "commercePanel": {
+            "calls": 95,
+            "totalMs": 13.499999046325684,
+            "maxMs": 0.3000001907348633
+          },
+          "renderVillageOverview": {
+            "calls": 95,
+            "totalMs": 7.699999809265137,
+            "maxMs": 0.39999961853027344
+          },
+          "drawMini": {
+            "calls": 95,
+            "totalMs": 2.2000036239624023,
+            "maxMs": 0.10000038146972656
+          },
+          "refresh": {
+            "calls": 95,
+            "totalMs": 125.10000801086426,
+            "maxMs": 3.09999942779541
+          },
+          "path": {
+            "calls": 484,
+            "totalMs": 22.600000381469727,
+            "maxMs": 2.1999998092651367
+          },
+          "reachableTiles": {
+            "calls": 9,
+            "totalMs": 2.3000001907348633,
+            "maxMs": 2.1999998092651367
+          },
+          "updateCityEconomy": {
+            "calls": 18,
+            "totalMs": 98.49999904632568,
+            "maxMs": 34.69999980926514
+          },
+          "sparseRoute": {
+            "calls": 30,
+            "totalMs": 4.800000190734863,
+            "maxMs": 3.1000003814697266
+          }
+        },
+        "wallMs": 20077
+      },
+      {
+        "minute": 399508,
+        "population": 490,
+        "heap": 22477806,
+        "chunks": 4,
+        "loads": 0,
+        "frames": 1805,
+        "maxGap": 66.70000000000005,
+        "maxTask": 0,
+        "functions": {
+          "updateSimulationFocus": {
+            "calls": 1805,
+            "totalMs": 126.49996662139893,
+            "maxMs": 0.40000057220458984
+          },
+          "draw": {
+            "calls": 682,
+            "totalMs": 2132.5000076293945,
+            "maxMs": 5.699999809265137
+          },
+          "renderCivilization": {
+            "calls": 142,
+            "totalMs": 21.20000171661377,
+            "maxMs": 0.40000057220458984
+          },
+          "renderAgriculture": {
+            "calls": 142,
+            "totalMs": 9.399999618530273,
+            "maxMs": 0.20000076293945312
+          },
+          "renderFreight": {
+            "calls": 142,
+            "totalMs": 2.700002670288086,
+            "maxMs": 0.10000038146972656
+          },
+          "renderBusiness": {
+            "calls": 142,
+            "totalMs": 6.19999885559082,
+            "maxMs": 0.20000076293945312
+          },
+          "renderGovernance": {
+            "calls": 142,
+            "totalMs": 19.200007438659668,
+            "maxMs": 0.5
+          },
+          "commercePanel": {
+            "calls": 142,
+            "totalMs": 20.30000400543213,
+            "maxMs": 0.40000057220458984
+          },
+          "renderVillageOverview": {
+            "calls": 142,
+            "totalMs": 11.299997329711914,
+            "maxMs": 0.39999961853027344
+          },
+          "drawMini": {
+            "calls": 142,
+            "totalMs": 3.3000011444091797,
+            "maxMs": 0.10000038146972656
+          },
+          "refresh": {
+            "calls": 142,
+            "totalMs": 184.10000610351562,
+            "maxMs": 3.09999942779541
+          },
+          "path": {
+            "calls": 778,
+            "totalMs": 42.89999580383301,
+            "maxMs": 5.399999618530273
+          },
+          "reachableTiles": {
+            "calls": 14,
+            "totalMs": 2.3000001907348633,
+            "maxMs": 2.1999998092651367
+          },
+          "updateCityEconomy": {
+            "calls": 28,
+            "totalMs": 141.00000095367432,
+            "maxMs": 34.69999980926514
+          },
+          "sparseRoute": {
+            "calls": 59,
+            "totalMs": 15.500000953674316,
+            "maxMs": 3.59999942779541
+          }
+        },
+        "wallMs": 30100
+      },
+      {
+        "minute": 399557,
+        "population": 490,
+        "heap": 29388814,
+        "chunks": 4,
+        "loads": 0,
+        "frames": 2406,
+        "maxGap": 66.70000000000005,
+        "maxTask": 0,
+        "functions": {
+          "updateSimulationFocus": {
+            "calls": 2406,
+            "totalMs": 164.79995441436768,
+            "maxMs": 0.40000057220458984
+          },
+          "draw": {
+            "calls": 911,
+            "totalMs": 2856.0000143051147,
+            "maxMs": 5.699999809265137
+          },
+          "renderCivilization": {
+            "calls": 189,
+            "totalMs": 27.60000228881836,
+            "maxMs": 0.40000057220458984
+          },
+          "renderAgriculture": {
+            "calls": 189,
+            "totalMs": 12.999995231628418,
+            "maxMs": 0.20000076293945312
+          },
+          "renderFreight": {
+            "calls": 189,
+            "totalMs": 3.600004196166992,
+            "maxMs": 0.10000038146972656
+          },
+          "renderBusiness": {
+            "calls": 189,
+            "totalMs": 8.000000953674316,
+            "maxMs": 0.20000076293945312
+          },
+          "renderGovernance": {
+            "calls": 189,
+            "totalMs": 26.600008010864258,
+            "maxMs": 0.5
+          },
+          "commercePanel": {
+            "calls": 189,
+            "totalMs": 27.900002479553223,
+            "maxMs": 0.40000057220458984
+          },
+          "renderVillageOverview": {
+            "calls": 189,
+            "totalMs": 14.699999809265137,
+            "maxMs": 0.39999961853027344
+          },
+          "drawMini": {
+            "calls": 189,
+            "totalMs": 4.80000114440918,
+            "maxMs": 0.19999980926513672
+          },
+          "refresh": {
+            "calls": 189,
+            "totalMs": 246.90000438690186,
+            "maxMs": 3.09999942779541
+          },
+          "path": {
+            "calls": 1024,
+            "totalMs": 70.89999485015869,
+            "maxMs": 5.399999618530273
+          },
+          "reachableTiles": {
+            "calls": 19,
+            "totalMs": 2.3000001907348633,
+            "maxMs": 2.1999998092651367
+          },
+          "updateCityEconomy": {
+            "calls": 38,
+            "totalMs": 189.60000228881836,
+            "maxMs": 34.69999980926514
+          },
+          "sparseRoute": {
+            "calls": 105,
+            "totalMs": 34.999999046325684,
+            "maxMs": 3.59999942779541
+          }
+        },
+        "wallMs": 40109
+      },
+      {
+        "minute": 399606,
+        "population": 490,
+        "heap": 23404258,
+        "chunks": 4,
+        "loads": 0,
+        "frames": 3007,
+        "maxGap": 66.70000000000005,
+        "maxTask": 0,
+        "functions": {
+          "updateSimulationFocus": {
+            "calls": 3007,
+            "totalMs": 208.49994373321533,
+            "maxMs": 0.40000057220458984
+          },
+          "draw": {
+            "calls": 1140,
+            "totalMs": 3595.600019454956,
+            "maxMs": 5.699999809265137
+          },
+          "renderCivilization": {
+            "calls": 237,
+            "totalMs": 34.499999046325684,
+            "maxMs": 0.40000057220458984
+          },
+          "renderAgriculture": {
+            "calls": 237,
+            "totalMs": 17.09999179840088,
+            "maxMs": 0.20000076293945312
+          },
+          "renderFreight": {
+            "calls": 237,
+            "totalMs": 4.500004768371582,
+            "maxMs": 0.10000038146972656
+          },
+          "renderBusiness": {
+            "calls": 237,
+            "totalMs": 10.200003623962402,
+            "maxMs": 0.20000076293945312
+          },
+          "renderGovernance": {
+            "calls": 237,
+            "totalMs": 34.600008964538574,
+            "maxMs": 0.5
+          },
+          "commercePanel": {
+            "calls": 237,
+            "totalMs": 34.40000915527344,
+            "maxMs": 0.40000057220458984
+          },
+          "renderVillageOverview": {
+            "calls": 237,
+            "totalMs": 18.89999485015869,
+            "maxMs": 0.39999961853027344
+          },
+          "drawMini": {
+            "calls": 237,
+            "totalMs": 6.200002670288086,
+            "maxMs": 0.19999980926513672
+          },
+          "refresh": {
+            "calls": 237,
+            "totalMs": 312.70000171661377,
+            "maxMs": 3.09999942779541
+          },
+          "path": {
+            "calls": 1268,
+            "totalMs": 95.39999008178711,
+            "maxMs": 5.399999618530273
+          },
+          "reachableTiles": {
+            "calls": 42,
+            "totalMs": 4.399999618530273,
+            "maxMs": 2.1999998092651367
+          },
+          "updateCityEconomy": {
+            "calls": 48,
+            "totalMs": 267.1000032424927,
+            "maxMs": 34.69999980926514
+          },
+          "sparseRoute": {
+            "calls": 168,
+            "totalMs": 52.99999809265137,
+            "maxMs": 3.59999942779541
+          },
+          "findConstructionSite": {
+            "calls": 16,
+            "totalMs": 22.099998474121094,
+            "maxMs": 3.6999998092651367
+          }
+        },
+        "wallMs": 50121
+      },
+      {
+        "minute": 399656,
+        "population": 490,
+        "heap": 21486803,
+        "chunks": 4,
+        "loads": 0,
+        "frames": 3607,
+        "maxGap": 66.70000000000005,
+        "maxTask": 0,
+        "functions": {
+          "updateSimulationFocus": {
+            "calls": 3607,
+            "totalMs": 251.29994010925293,
+            "maxMs": 0.40000057220458984
+          },
+          "draw": {
+            "calls": 1368,
+            "totalMs": 4289.90002822876,
+            "maxMs": 6.699999809265137
+          },
+          "renderCivilization": {
+            "calls": 284,
+            "totalMs": 41.599995613098145,
+            "maxMs": 0.40000057220458984
+          },
+          "renderAgriculture": {
+            "calls": 284,
+            "totalMs": 20.399995803833008,
+            "maxMs": 0.20000076293945312
+          },
+          "renderFreight": {
+            "calls": 284,
+            "totalMs": 6.200006484985352,
+            "maxMs": 0.10000038146972656
+          },
+          "renderBusiness": {
+            "calls": 284,
+            "totalMs": 12.600004196166992,
+            "maxMs": 0.2999992370605469
+          },
+          "renderGovernance": {
+            "calls": 284,
+            "totalMs": 41.90000629425049,
+            "maxMs": 0.5
+          },
+          "commercePanel": {
+            "calls": 284,
+            "totalMs": 40.60000705718994,
+            "maxMs": 0.40000057220458984
+          },
+          "renderVillageOverview": {
+            "calls": 284,
+            "totalMs": 22.29999542236328,
+            "maxMs": 0.39999961853027344
+          },
+          "drawMini": {
+            "calls": 284,
+            "totalMs": 7.999999046325684,
+            "maxMs": 0.19999980926513672
+          },
+          "refresh": {
+            "calls": 284,
+            "totalMs": 374.9999990463257,
+            "maxMs": 3.09999942779541
+          },
+          "path": {
+            "calls": 1465,
+            "totalMs": 119.0999870300293,
+            "maxMs": 5.399999618530273
+          },
+          "reachableTiles": {
+            "calls": 45,
+            "totalMs": 4.399999618530273,
+            "maxMs": 2.1999998092651367
+          },
+          "updateCityEconomy": {
+            "calls": 58,
+            "totalMs": 312.3000030517578,
+            "maxMs": 34.69999980926514
+          },
+          "sparseRoute": {
+            "calls": 209,
+            "totalMs": 70.49999713897705,
+            "maxMs": 3.59999942779541
+          },
+          "findConstructionSite": {
+            "calls": 16,
+            "totalMs": 22.099998474121094,
+            "maxMs": 3.6999998092651367
+          }
+        },
+        "wallMs": 60135
+      },
+      {
+        "minute": 399705,
+        "population": 490,
+        "heap": 25761900,
+        "chunks": 4,
+        "loads": 0,
+        "frames": 4206,
+        "maxGap": 66.70000000000005,
+        "maxTask": 0,
+        "functions": {
+          "updateSimulationFocus": {
+            "calls": 4206,
+            "totalMs": 294.39994049072266,
+            "maxMs": 0.40000057220458984
+          },
+          "draw": {
+            "calls": 1598,
+            "totalMs": 4974.400031089783,
+            "maxMs": 6.699999809265137
+          },
+          "renderCivilization": {
+            "calls": 331,
+            "totalMs": 48.09999370574951,
+            "maxMs": 0.40000057220458984
+          },
+          "renderAgriculture": {
+            "calls": 331,
+            "totalMs": 23.79999351501465,
+            "maxMs": 0.20000076293945312
+          },
+          "renderFreight": {
+            "calls": 331,
+            "totalMs": 7.200006484985352,
+            "maxMs": 0.10000038146972656
+          },
+          "renderBusiness": {
+            "calls": 331,
+            "totalMs": 14.000003814697266,
+            "maxMs": 0.2999992370605469
+          },
+          "renderGovernance": {
+            "calls": 331,
+            "totalMs": 50.00000762939453,
+            "maxMs": 0.5
+          },
+          "commercePanel": {
+            "calls": 331,
+            "totalMs": 47.7000093460083,
+            "maxMs": 0.40000057220458984
+          },
+          "renderVillageOverview": {
+            "calls": 331,
+            "totalMs": 26.29999351501465,
+            "maxMs": 0.39999961853027344
+          },
+          "drawMini": {
+            "calls": 331,
+            "totalMs": 9.19999885559082,
+            "maxMs": 0.19999980926513672
+          },
+          "refresh": {
+            "calls": 331,
+            "totalMs": 436.39999866485596,
+            "maxMs": 3.09999942779541
+          },
+          "path": {
+            "calls": 1754,
+            "totalMs": 153.89998722076416,
+            "maxMs": 5.399999618530273
+          },
+          "reachableTiles": {
+            "calls": 50,
+            "totalMs": 4.399999618530273,
+            "maxMs": 2.1999998092651367
+          },
+          "updateCityEconomy": {
+            "calls": 68,
+            "totalMs": 369.6000051498413,
+            "maxMs": 34.69999980926514
+          },
+          "sparseRoute": {
+            "calls": 283,
+            "totalMs": 102.99999618530273,
+            "maxMs": 3.59999942779541
+          },
+          "findConstructionSite": {
+            "calls": 16,
+            "totalMs": 22.099998474121094,
+            "maxMs": 3.6999998092651367
+          }
+        },
+        "wallMs": 70139
+      },
+      {
+        "minute": 399754,
+        "population": 490,
+        "heap": 23803423,
+        "chunks": 4,
+        "loads": 0,
+        "frames": 4806,
+        "maxGap": 66.70000000000005,
+        "maxTask": 0,
+        "functions": {
+          "updateSimulationFocus": {
+            "calls": 4806,
+            "totalMs": 340.4999084472656,
+            "maxMs": 0.40000057220458984
+          },
+          "draw": {
+            "calls": 1824,
+            "totalMs": 5583.70001411438,
+            "maxMs": 6.699999809265137
+          },
+          "renderCivilization": {
+            "calls": 379,
+            "totalMs": 54.09999752044678,
+            "maxMs": 0.40000057220458984
+          },
+          "renderAgriculture": {
+            "calls": 379,
+            "totalMs": 26.799988746643066,
+            "maxMs": 0.20000076293945312
+          },
+          "renderFreight": {
+            "calls": 379,
+            "totalMs": 8.300006866455078,
+            "maxMs": 0.10000038146972656
+          },
+          "renderBusiness": {
+            "calls": 379,
+            "totalMs": 16.100003242492676,
+            "maxMs": 0.2999992370605469
+          },
+          "renderGovernance": {
+            "calls": 379,
+            "totalMs": 56.90000915527344,
+            "maxMs": 0.5
+          },
+          "commercePanel": {
+            "calls": 379,
+            "totalMs": 54.0000114440918,
+            "maxMs": 0.40000057220458984
+          },
+          "renderVillageOverview": {
+            "calls": 379,
+            "totalMs": 29.799994468688965,
+            "maxMs": 0.39999961853027344
+          },
+          "drawMini": {
+            "calls": 379,
+            "totalMs": 10.29999828338623,
+            "maxMs": 0.19999980926513672
+          },
+          "refresh": {
+            "calls": 379,
+            "totalMs": 493.79999923706055,
+            "maxMs": 3.09999942779541
+          },
+          "path": {
+            "calls": 1972,
+            "totalMs": 157.69998741149902,
+            "maxMs": 5.399999618530273
+          },
+          "reachableTiles": {
+            "calls": 55,
+            "totalMs": 4.399999618530273,
+            "maxMs": 2.1999998092651367
+          },
+          "updateCityEconomy": {
+            "calls": 78,
+            "totalMs": 395.30000495910645,
+            "maxMs": 34.69999980926514
+          },
+          "sparseRoute": {
+            "calls": 292,
+            "totalMs": 105.59999561309814,
+            "maxMs": 3.59999942779541
+          },
+          "findConstructionSite": {
+            "calls": 16,
+            "totalMs": 22.099998474121094,
+            "maxMs": 3.6999998092651367
+          }
+        },
+        "wallMs": 80146
+      },
+      {
+        "minute": 399804,
+        "population": 490,
+        "heap": 25955624,
+        "chunks": 4,
+        "loads": 0,
+        "frames": 5407,
+        "maxGap": 66.70000000000005,
+        "maxTask": 0,
+        "functions": {
+          "updateSimulationFocus": {
+            "calls": 5407,
+            "totalMs": 386.2998924255371,
+            "maxMs": 0.40000057220458984
+          },
+          "draw": {
+            "calls": 2053,
+            "totalMs": 6272.600022315979,
+            "maxMs": 7
+          },
+          "renderCivilization": {
+            "calls": 426,
+            "totalMs": 61.4999942779541,
+            "maxMs": 0.40000057220458984
+          },
+          "renderAgriculture": {
+            "calls": 426,
+            "totalMs": 29.999987602233887,
+            "maxMs": 0.20000076293945312
+          },
+          "renderFreight": {
+            "calls": 426,
+            "totalMs": 9.7000093460083,
+            "maxMs": 0.10000038146972656
+          },
+          "renderBusiness": {
+            "calls": 426,
+            "totalMs": 18.000001907348633,
+            "maxMs": 0.2999992370605469
+          },
+          "renderGovernance": {
+            "calls": 426,
+            "totalMs": 64.5000057220459,
+            "maxMs": 0.5
+          },
+          "commercePanel": {
+            "calls": 426,
+            "totalMs": 60.10001468658447,
+            "maxMs": 0.40000057220458984
+          },
+          "renderVillageOverview": {
+            "calls": 426,
+            "totalMs": 34.19999122619629,
+            "maxMs": 0.5
+          },
+          "drawMini": {
+            "calls": 426,
+            "totalMs": 11.499999046325684,
+            "maxMs": 0.19999980926513672
+          },
+          "refresh": {
+            "calls": 426,
+            "totalMs": 558.999997138977,
+            "maxMs": 3.09999942779541
+          },
+          "path": {
+            "calls": 2092,
+            "totalMs": 159.69998741149902,
+            "maxMs": 5.399999618530273
+          },
+          "reachableTiles": {
+            "calls": 60,
+            "totalMs": 4.399999618530273,
+            "maxMs": 2.1999998092651367
+          },
+          "updateCityEconomy": {
+            "calls": 88,
+            "totalMs": 417.9000072479248,
+            "maxMs": 34.69999980926514
+          },
+          "sparseRoute": {
+            "calls": 321,
+            "totalMs": 105.7999963760376,
+            "maxMs": 3.59999942779541
+          },
+          "findConstructionSite": {
+            "calls": 16,
+            "totalMs": 22.099998474121094,
+            "maxMs": 3.6999998092651367
+          }
+        },
+        "wallMs": 90156
+      },
+      {
+        "minute": 399853,
+        "population": 490,
+        "heap": 26807184,
+        "chunks": 4,
+        "loads": 0,
+        "frames": 6007,
+        "maxGap": 66.70000000000005,
+        "maxTask": 0,
+        "functions": {
+          "updateSimulationFocus": {
+            "calls": 6007,
+            "totalMs": 428.2998857498169,
+            "maxMs": 0.40000057220458984
+          },
+          "draw": {
+            "calls": 2282,
+            "totalMs": 7082.200016975403,
+            "maxMs": 7
+          },
+          "renderCivilization": {
+            "calls": 473,
+            "totalMs": 68.0999927520752,
+            "maxMs": 0.40000057220458984
+          },
+          "renderAgriculture": {
+            "calls": 473,
+            "totalMs": 33.199989318847656,
+            "maxMs": 0.20000076293945312
+          },
+          "renderFreight": {
+            "calls": 473,
+            "totalMs": 11.50001049041748,
+            "maxMs": 0.10000038146972656
+          },
+          "renderBusiness": {
+            "calls": 473,
+            "totalMs": 19.700000762939453,
+            "maxMs": 0.2999992370605469
+          },
+          "renderGovernance": {
+            "calls": 473,
+            "totalMs": 72.40000438690186,
+            "maxMs": 0.5
+          },
+          "commercePanel": {
+            "calls": 473,
+            "totalMs": 68.20001697540283,
+            "maxMs": 0.40000057220458984
+          },
+          "renderVillageOverview": {
+            "calls": 473,
+            "totalMs": 38.09998893737793,
+            "maxMs": 0.5
+          },
+          "drawMini": {
+            "calls": 473,
+            "totalMs": 12.599996566772461,
+            "maxMs": 0.19999980926513672
+          },
+          "refresh": {
+            "calls": 473,
+            "totalMs": 626.8999948501587,
+            "maxMs": 3.09999942779541
+          },
+          "path": {
+            "calls": 2167,
+            "totalMs": 160.4999885559082,
+            "maxMs": 5.399999618530273
+          },
+          "reachableTiles": {
+            "calls": 85,
+            "totalMs": 4.399999618530273,
+            "maxMs": 2.1999998092651367
+          },
+          "updateCityEconomy": {
+            "calls": 98,
+            "totalMs": 462.70000743865967,
+            "maxMs": 34.69999980926514
+          },
+          "sparseRoute": {
+            "calls": 344,
+            "totalMs": 105.89999675750732,
+            "maxMs": 3.59999942779541
+          },
+          "findConstructionSite": {
+            "calls": 34,
+            "totalMs": 40.099998474121094,
+            "maxMs": 3.6999998092651367
+          }
+        },
+        "wallMs": 100161
+      },
+      {
+        "minute": 399903,
+        "population": 490,
+        "heap": 25185858,
+        "chunks": 4,
+        "loads": 0,
+        "frames": 6608,
+        "maxGap": 66.70000000000005,
+        "maxTask": 0,
+        "functions": {
+          "updateSimulationFocus": {
+            "calls": 6608,
+            "totalMs": 467.1999044418335,
+            "maxMs": 0.40000057220458984
+          },
+          "draw": {
+            "calls": 2514,
+            "totalMs": 7931.600018501282,
+            "maxMs": 7
+          },
+          "renderCivilization": {
+            "calls": 521,
+            "totalMs": 76.39999008178711,
+            "maxMs": 0.40000057220458984
+          },
+          "renderAgriculture": {
+            "calls": 521,
+            "totalMs": 36.699992179870605,
+            "maxMs": 0.20000076293945312
+          },
+          "renderFreight": {
+            "calls": 521,
+            "totalMs": 13.600011825561523,
+            "maxMs": 0.19999980926513672
+          },
+          "renderBusiness": {
+            "calls": 521,
+            "totalMs": 21.999999046325684,
+            "maxMs": 0.2999992370605469
+          },
+          "renderGovernance": {
+            "calls": 521,
+            "totalMs": 81.20000267028809,
+            "maxMs": 0.5
+          },
+          "commercePanel": {
+            "calls": 521,
+            "totalMs": 76.4000186920166,
+            "maxMs": 0.40000057220458984
+          },
+          "renderVillageOverview": {
+            "calls": 521,
+            "totalMs": 42.49999237060547,
+            "maxMs": 0.5
+          },
+          "drawMini": {
+            "calls": 521,
+            "totalMs": 13.499999046325684,
+            "maxMs": 0.19999980926513672
+          },
+          "refresh": {
+            "calls": 521,
+            "totalMs": 702.0999927520752,
+            "maxMs": 3.09999942779541
+          },
+          "path": {
+            "calls": 2234,
+            "totalMs": 164.19998931884766,
+            "maxMs": 5.399999618530273
+          },
+          "reachableTiles": {
+            "calls": 90,
+            "totalMs": 4.399999618530273,
+            "maxMs": 2.1999998092651367
+          },
+          "updateCityEconomy": {
+            "calls": 108,
+            "totalMs": 489.80000591278076,
+            "maxMs": 34.69999980926514
+          },
+          "sparseRoute": {
+            "calls": 349,
+            "totalMs": 105.99999618530273,
+            "maxMs": 3.59999942779541
+          },
+          "findConstructionSite": {
+            "calls": 34,
+            "totalMs": 40.099998474121094,
+            "maxMs": 3.6999998092651367
+          }
+        },
+        "wallMs": 110168
+      },
+      {
+        "minute": 399951,
+        "population": 490,
+        "heap": 44142770,
+        "chunks": 4,
+        "loads": 0,
+        "frames": 7198,
+        "maxGap": 66.70000000000005,
+        "maxTask": 0,
+        "functions": {
+          "updateSimulationFocus": {
+            "calls": 7198,
+            "totalMs": 500.49990367889404,
+            "maxMs": 0.40000057220458984
+          },
+          "draw": {
+            "calls": 2740,
+            "totalMs": 8723.800012588501,
+            "maxMs": 7
+          },
+          "renderCivilization": {
+            "calls": 567,
+            "totalMs": 83.89999580383301,
+            "maxMs": 0.40000057220458984
+          },
+          "renderAgriculture": {
+            "calls": 567,
+            "totalMs": 39.49998664855957,
+            "maxMs": 0.20000076293945312
+          },
+          "renderFreight": {
+            "calls": 567,
+            "totalMs": 15.300008773803711,
+            "maxMs": 0.19999980926513672
+          },
+          "renderBusiness": {
+            "calls": 567,
+            "totalMs": 24.600003242492676,
+            "maxMs": 0.2999992370605469
+          },
+          "renderGovernance": {
+            "calls": 567,
+            "totalMs": 88.80000400543213,
+            "maxMs": 0.5
+          },
+          "commercePanel": {
+            "calls": 567,
+            "totalMs": 83.80002021789551,
+            "maxMs": 0.40000057220458984
+          },
+          "renderVillageOverview": {
+            "calls": 567,
+            "totalMs": 46.9999942779541,
+            "maxMs": 0.5
+          },
+          "drawMini": {
+            "calls": 567,
+            "totalMs": 15.19999885559082,
+            "maxMs": 0.19999980926513672
+          },
+          "refresh": {
+            "calls": 567,
+            "totalMs": 770.8999948501587,
+            "maxMs": 3.09999942779541
+          },
+          "path": {
+            "calls": 2330,
+            "totalMs": 165.69999027252197,
+            "maxMs": 5.399999618530273
+          },
+          "reachableTiles": {
+            "calls": 95,
+            "totalMs": 4.399999618530273,
+            "maxMs": 2.1999998092651367
+          },
+          "updateCityEconomy": {
+            "calls": 118,
+            "totalMs": 515.1000070571899,
+            "maxMs": 34.69999980926514
+          },
+          "sparseRoute": {
+            "calls": 357,
+            "totalMs": 107.69999694824219,
+            "maxMs": 3.59999942779541
+          },
+          "findConstructionSite": {
+            "calls": 34,
+            "totalMs": 40.099998474121094,
+            "maxMs": 3.6999998092651367
+          }
+        },
+        "wallMs": 120005
+      }
+    ],
+    "final": {
+      "functions": {
+        "updateSimulationFocus": {
+          "calls": 7201,
+          "totalMs": 500.6999034881592,
+          "maxMs": 0.40000057220458984
+        },
+        "draw": {
+          "calls": 2741,
+          "totalMs": 8725.800012588501,
+          "maxMs": 7
+        },
+        "renderCivilization": {
+          "calls": 567,
+          "totalMs": 83.89999580383301,
+          "maxMs": 0.40000057220458984
+        },
+        "renderAgriculture": {
+          "calls": 567,
+          "totalMs": 39.49998664855957,
+          "maxMs": 0.20000076293945312
+        },
+        "renderFreight": {
+          "calls": 567,
+          "totalMs": 15.300008773803711,
+          "maxMs": 0.19999980926513672
+        },
+        "renderBusiness": {
+          "calls": 567,
+          "totalMs": 24.600003242492676,
+          "maxMs": 0.2999992370605469
+        },
+        "renderGovernance": {
+          "calls": 567,
+          "totalMs": 88.80000400543213,
+          "maxMs": 0.5
+        },
+        "commercePanel": {
+          "calls": 567,
+          "totalMs": 83.80002021789551,
+          "maxMs": 0.40000057220458984
+        },
+        "renderVillageOverview": {
+          "calls": 567,
+          "totalMs": 46.9999942779541,
+          "maxMs": 0.5
+        },
+        "drawMini": {
+          "calls": 567,
+          "totalMs": 15.19999885559082,
+          "maxMs": 0.19999980926513672
+        },
+        "refresh": {
+          "calls": 567,
+          "totalMs": 770.8999948501587,
+          "maxMs": 3.09999942779541
+        },
+        "path": {
+          "calls": 2330,
+          "totalMs": 165.69999027252197,
+          "maxMs": 5.399999618530273
+        },
+        "reachableTiles": {
+          "calls": 95,
+          "totalMs": 4.399999618530273,
+          "maxMs": 2.1999998092651367
+        },
+        "updateCityEconomy": {
+          "calls": 118,
+          "totalMs": 515.1000070571899,
+          "maxMs": 34.69999980926514
+        },
+        "sparseRoute": {
+          "calls": 357,
+          "totalMs": 107.69999694824219,
+          "maxMs": 3.59999942779541
+        },
+        "findConstructionSite": {
+          "calls": 34,
+          "totalMs": 40.099998474121094,
+          "maxMs": 3.6999998092651367
+        }
+      },
+      "slow": [],
+      "frames": 7201,
+      "meanRafMs": 16.680474933983966,
+      "maxRafMs": 66.70000000000005,
+      "longTasks": 0,
+      "maxTaskMs": 0,
+      "skipped": 0,
+      "minute": 399951,
+      "population": 490,
+      "valid": true,
+      "cash": 2010,
+      "chunks": 4,
+      "heap": 56080750
+    },
+    "cpuSelf": [
+      {
+        "function": "(idle)",
+        "url": "",
+        "line": 0,
+        "milliseconds": 99655.34799999977
+      },
+      {
+        "function": "(program)",
+        "url": "",
+        "line": 0,
+        "milliseconds": 9498.75200000003
+      },
+      {
+        "function": "drawImage",
+        "url": "",
+        "line": 0,
+        "milliseconds": 2081.964000000005
+      },
+      {
+        "function": "draw",
+        "url": "http://127.0.0.1:50180/js/render.js",
+        "line": 40,
+        "milliseconds": 840.8539999999986
+      },
+      {
+        "function": "drawGroundAsset",
+        "url": "http://127.0.0.1:50180/js/render.js",
+        "line": 207,
+        "milliseconds": 637.5089999999984
+      },
+      {
+        "function": "drawImage",
+        "url": "",
+        "line": 0,
+        "milliseconds": 565.8819999999985
+      },
+      {
+        "function": "validRegion",
+        "url": "http://127.0.0.1:50180/js/assets.js",
+        "line": 5,
+        "milliseconds": 449.1290000000001
+      },
+      {
+        "function": "fillRect",
+        "url": "",
+        "line": 0,
+        "milliseconds": 383.64199999999965
+      },
+      {
+        "function": "drawImage",
+        "url": "",
+        "line": 0,
+        "milliseconds": 338.48399999999936
+      },
+      {
+        "function": "(garbage collector)",
+        "url": "",
+        "line": 0,
+        "milliseconds": 283.44899999999996
+      },
+      {
+        "function": "globalThis.<computed>",
+        "url": "",
+        "line": 5,
+        "milliseconds": 272.0979999999999
+      },
+      {
+        "function": "simulationFocus",
+        "url": "http://127.0.0.1:50180/js/simulation.js",
+        "line": 74,
+        "milliseconds": 267.48799999999994
+      },
+      {
+        "function": "get",
+        "url": "http://127.0.0.1:50180/js/assets.js",
+        "line": 11,
+        "milliseconds": 236.2089999999999
+      },
+      {
+        "function": "rect",
+        "url": "http://127.0.0.1:50180/js/render.js",
+        "line": 2,
+        "milliseconds": 218.58299999999997
+      },
+      {
+        "function": "drawImage",
+        "url": "",
+        "line": 0,
+        "milliseconds": 217.76999999999987
+      },
+      {
+        "function": "updateSimulationFocus",
+        "url": "http://127.0.0.1:50180/js/simulation.js",
+        "line": 57,
+        "milliseconds": 163.62999999999988
+      },
+      {
+        "function": "groundColor",
+        "url": "http://127.0.0.1:50180/js/render.js",
+        "line": 11,
+        "milliseconds": 139.98700000000002
+      },
+      {
+        "function": "sprite",
+        "url": "http://127.0.0.1:50180/js/render.js",
+        "line": 389,
+        "milliseconds": 121.802
+      },
+      {
+        "function": "drawTree",
+        "url": "http://127.0.0.1:50180/js/render.js",
+        "line": 255,
+        "milliseconds": 116.61900000000001
+      },
+      {
+        "function": "validRegion",
+        "url": "http://127.0.0.1:50180/js/assets.js",
+        "line": 5,
+        "milliseconds": 109.27200000000002
+      },
+      {
+        "function": "drawImage",
+        "url": "",
+        "line": 0,
+        "milliseconds": 98.76800000000004
+      },
+      {
+        "function": "frame",
+        "url": "http://127.0.0.1:50180/js/assets.js",
+        "line": 28,
+        "milliseconds": 88.83900000000007
+      },
+      {
+        "function": "person",
+        "url": "http://127.0.0.1:50180/js/render.js",
+        "line": 381,
+        "milliseconds": 85.747
+      },
+      {
+        "function": "loop",
+        "url": "http://127.0.0.1:50180/js/game.js",
+        "line": 47,
+        "milliseconds": 75.11800000000002
+      },
+      {
+        "function": "",
+        "url": "http://127.0.0.1:50180/js/render.js",
+        "line": 87,
+        "milliseconds": 69.483
+      },
+      {
+        "function": "fillText",
+        "url": "",
+        "line": 0,
+        "milliseconds": 67.95500000000003
+      },
+      {
+        "function": "audit",
+        "url": "http://127.0.0.1:50180/js/assets.js",
+        "line": 51,
+        "milliseconds": 66.81899999999999
+      },
+      {
+        "function": "validRegion",
+        "url": "http://127.0.0.1:50180/js/assets.js",
+        "line": 5,
+        "milliseconds": 66.77299999999998
+      },
+      {
+        "function": "textAt",
+        "url": "http://127.0.0.1:50180/js/scenes.js",
+        "line": 52,
+        "milliseconds": 64.493
+      },
+      {
+        "function": "validRegion",
+        "url": "http://127.0.0.1:50180/js/assets.js",
+        "line": 5,
+        "milliseconds": 62.851
+      },
+      {
+        "function": "ofType",
+        "url": "http://127.0.0.1:50180/js/economy.js",
+        "line": 269,
+        "milliseconds": 59.64500000000001
+      },
+      {
+        "function": "setArtIcon",
+        "url": "http://127.0.0.1:50180/js/player-life.js",
+        "line": 49,
+        "milliseconds": 57.30600000000001
+      },
+      {
+        "function": "drawImage",
+        "url": "",
+        "line": 0,
+        "milliseconds": 56.33200000000001
+      },
+      {
+        "function": "coverage",
+        "url": "http://127.0.0.1:50180/js/assets.js",
+        "line": 62,
+        "milliseconds": 51.67200000000001
+      },
+      {
+        "function": "",
+        "url": "http://127.0.0.1:50180/js/render.js",
+        "line": 214,
+        "milliseconds": 49.455999999999996
+      }
+    ],
+    "cpuInclusive": [
+      {
+        "function": "(root)",
+        "url": "",
+        "line": 0,
+        "milliseconds": 120077.43599999929
+      },
+      {
+        "function": "(idle)",
+        "url": "",
+        "line": 0,
+        "milliseconds": 99655.34799999977
+      },
+      {
+        "function": "loop",
+        "url": "http://127.0.0.1:50180/js/game.js",
+        "line": 47,
+        "milliseconds": 10477.01999999995
+      },
+      {
+        "function": "globalThis.<computed>",
+        "url": "",
+        "line": 5,
+        "milliseconds": 9789.349999999964
+      },
+      {
+        "function": "(program)",
+        "url": "",
+        "line": 0,
+        "milliseconds": 9498.75200000003
+      },
+      {
+        "function": "draw",
+        "url": "http://127.0.0.1:50180/js/render.js",
+        "line": 40,
+        "milliseconds": 8316.513999999994
+      },
+      {
+        "function": "drawGroundAsset",
+        "url": "http://127.0.0.1:50180/js/render.js",
+        "line": 207,
+        "milliseconds": 3598.5180000000155
+      },
+      {
+        "function": "frame",
+        "url": "http://127.0.0.1:50180/js/assets.js",
+        "line": 28,
+        "milliseconds": 2856.1410000000174
+      },
+      {
+        "function": "drawImage",
+        "url": "",
+        "line": 0,
+        "milliseconds": 2081.964000000005
+      },
+      {
+        "function": "refresh",
+        "url": "http://127.0.0.1:50180/js/player-life.js",
+        "line": 320,
+        "milliseconds": 748.1239999999979
+      },
+      {
+        "function": "frame",
+        "url": "http://127.0.0.1:50180/js/assets.js",
+        "line": 28,
+        "milliseconds": 735.4229999999983
+      },
+      {
+        "function": "get",
+        "url": "http://127.0.0.1:50180/js/assets.js",
+        "line": 11,
+        "milliseconds": 685.3379999999986
+      },
+      {
+        "function": "person",
+        "url": "http://127.0.0.1:50180/js/render.js",
+        "line": 381,
+        "milliseconds": 662.000999999998
+      },
+      {
+        "function": "rect",
+        "url": "http://127.0.0.1:50180/js/render.js",
+        "line": 2,
+        "milliseconds": 602.224999999999
+      },
+      {
+        "function": "drawTree",
+        "url": "http://127.0.0.1:50180/js/render.js",
+        "line": 255,
+        "milliseconds": 585.709999999999
+      },
+      {
+        "function": "drawImage",
+        "url": "",
+        "line": 0,
+        "milliseconds": 565.8819999999985
+      },
+      {
+        "function": "advanceMinuteAsync",
+        "url": "http://127.0.0.1:50180/js/clock.js",
+        "line": 39,
+        "milliseconds": 559.5599999999993
+      },
+      {
+        "function": "sprite",
+        "url": "http://127.0.0.1:50180/js/render.js",
+        "line": 389,
+        "milliseconds": 540.3959999999988
+      },
+      {
+        "function": "simulationSteps",
+        "url": "http://127.0.0.1:50180/js/simulation.js",
+        "line": 9,
+        "milliseconds": 497.1179999999993
+      },
+      {
+        "function": "globalThis.<computed>",
+        "url": "",
+        "line": 5,
+        "milliseconds": 474.4449999999993
+      },
+      {
+        "function": "",
+        "url": "http://127.0.0.1:50180/js/simulation.js",
+        "line": 17,
+        "milliseconds": 474.4449999999993
+      },
+      {
+        "function": "withCity",
+        "url": "http://127.0.0.1:50180/js/regions.js",
+        "line": 24,
+        "milliseconds": 474.4449999999993
+      },
+      {
+        "function": "updateCityEconomy",
+        "url": "http://127.0.0.1:50180/js/economy.js",
+        "line": 2,
+        "milliseconds": 473.0099999999993
+      },
+      {
+        "function": "frame",
+        "url": "http://127.0.0.1:50180/js/assets.js",
+        "line": 28,
+        "milliseconds": 468.181999999999
+      },
+      {
+        "function": "validRegion",
+        "url": "http://127.0.0.1:50180/js/assets.js",
+        "line": 5,
+        "milliseconds": 449.1290000000001
+      },
+      {
+        "function": "updateSimulationFocus",
+        "url": "http://127.0.0.1:50180/js/simulation.js",
+        "line": 57,
+        "milliseconds": 436.15099999999944
+      },
+      {
+        "function": "fillRect",
+        "url": "",
+        "line": 0,
+        "milliseconds": 383.64199999999965
+      },
+      {
+        "function": "globalThis.<computed>",
+        "url": "",
+        "line": 5,
+        "milliseconds": 360.403
+      },
+      {
+        "function": "drawImage",
+        "url": "",
+        "line": 0,
+        "milliseconds": 338.48399999999936
+      },
+      {
+        "function": "frame",
+        "url": "http://127.0.0.1:50180/js/assets.js",
+        "line": 28,
+        "milliseconds": 307.0389999999998
+      },
+      {
+        "function": "(garbage collector)",
+        "url": "",
+        "line": 0,
+        "milliseconds": 283.44899999999996
+      },
+      {
+        "function": "simulationFocus",
+        "url": "http://127.0.0.1:50180/js/simulation.js",
+        "line": 74,
+        "milliseconds": 268.7419999999999
+      },
+      {
+        "function": "renderAssetStatus",
+        "url": "http://127.0.0.1:50180/js/player-life.js",
+        "line": 44,
+        "milliseconds": 242.32799999999975
+      },
+      {
+        "function": "drawImage",
+        "url": "",
+        "line": 0,
+        "milliseconds": 217.76999999999987
+      },
+      {
+        "function": "drawBuilding",
+        "url": "http://127.0.0.1:50180/js/render.js",
+        "line": 260,
+        "milliseconds": 205.39199999999994
+      }
+    ],
+    "errors": [],
+    "httpErrors": []
+  },
+  "updated": {
+    "status": "passed",
+    "scope": "same deterministic80-city10000-resident fixture; instrumented realChrome; RAF is callback timing, not renderFPS",
+    "built": {
+      "population": 490,
+      "cities": 2,
+      "gameDay": 278,
+      "virtualCells": 4096,
+      "chunks": 4,
+      "currency": 2010,
+      "kind": "natural simulation save"
+    },
+    "durationRequested": 120000,
+    "actualMilliseconds": 120305,
+    "paused": [
+      {
+        "zoom": 1,
+        "coldDrawMs": 1.6999998092651367,
+        "warmMeanMs": 1.1000000635782878,
+        "warmMaxMs": 1.5,
+        "snapshotUnchanged": true,
+        "heap": 20307447,
+        "chunks": 4
+      },
+      {
+        "zoom": 0.35,
+        "coldDrawMs": 13.800000190734863,
+        "warmMeanMs": 1.974999984105428,
+        "warmMaxMs": 2.3000001907348633,
+        "snapshotUnchanged": true,
+        "heap": 22421029,
+        "chunks": 4
+      },
+      {
+        "zoom": 0.15,
+        "coldDrawMs": 1.9000005722045898,
+        "warmMeanMs": 1.908333381017049,
+        "warmMaxMs": 2.6000003814697266,
+        "snapshotUnchanged": true,
+        "heap": 21714803,
+        "chunks": 4
+      }
+    ],
+    "panel": {
+      "meanMs": 0.1499999761581421,
+      "maxMs": 0.2999992370605469,
+      "functions": {
+        "updateSimulationFocus": {
+          "calls": 40,
+          "totalMs": 0.7000007629394531,
+          "maxMs": 0.6000003814697266
+        },
+        "renderVillageOverview": {
+          "calls": 13,
+          "totalMs": 0.6999998092651367,
+          "maxMs": 0.19999980926513672
+        },
+        "drawMini": {
+          "calls": 13,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "refresh": {
+          "calls": 13,
+          "totalMs": 3.3999996185302734,
+          "maxMs": 0.6999998092651367
+        },
+        "draw": {
+          "calls": 55,
+          "totalMs": 106.7000036239624,
+          "maxMs": 13.800000190734863
+        }
+      }
+    },
+    "samples": [
+      {
+        "minute": 399409,
+        "population": 490,
+        "heap": 25180012,
+        "chunks": 4,
+        "loads": 0,
+        "frames": 601,
+        "maxGap": 50.09999999999991,
+        "maxTask": 56,
+        "functions": {
+          "updateSimulationFocus": {
+            "calls": 601,
+            "totalMs": 14.600000381469727,
+            "maxMs": 0.40000057220458984
+          },
+          "draw": {
+            "calls": 226,
+            "totalMs": 532.1999950408936,
+            "maxMs": 4.600000381469727
+          },
+          "renderVillageOverview": {
+            "calls": 48,
+            "totalMs": 6.1999969482421875,
+            "maxMs": 0.3000001907348633
+          },
+          "drawMini": {
+            "calls": 48,
+            "totalMs": 2.2000017166137695,
+            "maxMs": 0.19999980926513672
+          },
+          "refresh": {
+            "calls": 48,
+            "totalMs": 27.300002098083496,
+            "maxMs": 1.3999996185302734
+          },
+          "path": {
+            "calls": 266,
+            "totalMs": 19.899995803833008,
+            "maxMs": 2.1000003814697266
+          },
+          "reachableTiles": {
+            "calls": 4,
+            "totalMs": 2.6999998092651367,
+            "maxMs": 2.6999998092651367
+          },
+          "updateCityEconomy": {
+            "calls": 8,
+            "totalMs": 88,
+            "maxMs": 48
+          },
+          "sparseRoute": {
+            "calls": 13,
+            "totalMs": 5.19999885559082,
+            "maxMs": 4.40000057220459
+          }
+        },
+        "wallMs": 10020
+      },
+      {
+        "minute": 399458,
+        "population": 490,
+        "heap": 18954377,
+        "chunks": 4,
+        "loads": 0,
+        "frames": 1205,
+        "maxGap": 50.09999999999991,
+        "maxTask": 56,
+        "functions": {
+          "updateSimulationFocus": {
+            "calls": 1205,
+            "totalMs": 29.5000057220459,
+            "maxMs": 0.40000057220458984
+          },
+          "draw": {
+            "calls": 451,
+            "totalMs": 1090.699987411499,
+            "maxMs": 5.300000190734863
+          },
+          "renderVillageOverview": {
+            "calls": 95,
+            "totalMs": 12.299997329711914,
+            "maxMs": 0.3000001907348633
+          },
+          "drawMini": {
+            "calls": 95,
+            "totalMs": 4.700002670288086,
+            "maxMs": 0.19999980926513672
+          },
+          "refresh": {
+            "calls": 95,
+            "totalMs": 61.60000514984131,
+            "maxMs": 1.4000005722045898
+          },
+          "path": {
+            "calls": 484,
+            "totalMs": 27.899993896484375,
+            "maxMs": 2.1000003814697266
+          },
+          "reachableTiles": {
+            "calls": 9,
+            "totalMs": 2.8000001907348633,
+            "maxMs": 2.6999998092651367
+          },
+          "updateCityEconomy": {
+            "calls": 18,
+            "totalMs": 134.80000114440918,
+            "maxMs": 48
+          },
+          "sparseRoute": {
+            "calls": 30,
+            "totalMs": 7.099998474121094,
+            "maxMs": 4.40000057220459
+          }
+        },
+        "wallMs": 20101
+      },
+      {
+        "minute": 399508,
+        "population": 490,
+        "heap": 17888345,
+        "chunks": 4,
+        "loads": 0,
+        "frames": 1808,
+        "maxGap": 50.09999999999991,
+        "maxTask": 56,
+        "functions": {
+          "updateSimulationFocus": {
+            "calls": 1808,
+            "totalMs": 41.90000057220459,
+            "maxMs": 0.5
+          },
+          "draw": {
+            "calls": 682,
+            "totalMs": 1644.0999851226807,
+            "maxMs": 5.300000190734863
+          },
+          "renderVillageOverview": {
+            "calls": 143,
+            "totalMs": 17.80000114440918,
+            "maxMs": 0.3000001907348633
+          },
+          "drawMini": {
+            "calls": 143,
+            "totalMs": 7.199999809265137,
+            "maxMs": 0.20000076293945312
+          },
+          "refresh": {
+            "calls": 143,
+            "totalMs": 90.3000020980835,
+            "maxMs": 1.4000005722045898
+          },
+          "path": {
+            "calls": 778,
+            "totalMs": 48.49999523162842,
+            "maxMs": 4.199999809265137
+          },
+          "reachableTiles": {
+            "calls": 14,
+            "totalMs": 2.8000001907348633,
+            "maxMs": 2.6999998092651367
+          },
+          "updateCityEconomy": {
+            "calls": 28,
+            "totalMs": 189.30000114440918,
+            "maxMs": 48
+          },
+          "sparseRoute": {
+            "calls": 59,
+            "totalMs": 14.199996948242188,
+            "maxMs": 4.40000057220459
+          }
+        },
+        "wallMs": 30168
+      },
+      {
+        "minute": 399558,
+        "population": 490,
+        "heap": 25313400,
+        "chunks": 4,
+        "loads": 0,
+        "frames": 2413,
+        "maxGap": 50.09999999999991,
+        "maxTask": 56,
+        "functions": {
+          "updateSimulationFocus": {
+            "calls": 2413,
+            "totalMs": 55.80000019073486,
+            "maxMs": 0.5
+          },
+          "draw": {
+            "calls": 915,
+            "totalMs": 2171.5999755859375,
+            "maxMs": 7.40000057220459
+          },
+          "renderVillageOverview": {
+            "calls": 190,
+            "totalMs": 22.999999046325684,
+            "maxMs": 0.3000001907348633
+          },
+          "drawMini": {
+            "calls": 190,
+            "totalMs": 9.600001335144043,
+            "maxMs": 0.20000076293945312
+          },
+          "refresh": {
+            "calls": 190,
+            "totalMs": 123.10000038146973,
+            "maxMs": 3.8999996185302734
+          },
+          "path": {
+            "calls": 1024,
+            "totalMs": 73.40000247955322,
+            "maxMs": 4.199999809265137
+          },
+          "reachableTiles": {
+            "calls": 19,
+            "totalMs": 2.8000001907348633,
+            "maxMs": 2.6999998092651367
+          },
+          "updateCityEconomy": {
+            "calls": 38,
+            "totalMs": 237.3000020980835,
+            "maxMs": 48
+          },
+          "sparseRoute": {
+            "calls": 105,
+            "totalMs": 31.899996757507324,
+            "maxMs": 4.40000057220459
+          }
+        },
+        "wallMs": 40243
+      },
+      {
+        "minute": 399607,
+        "population": 490,
+        "heap": 25015808,
+        "chunks": 4,
+        "loads": 0,
+        "frames": 3016,
+        "maxGap": 50.09999999999991,
+        "maxTask": 56,
+        "functions": {
+          "updateSimulationFocus": {
+            "calls": 3016,
+            "totalMs": 68.89999771118164,
+            "maxMs": 0.5
+          },
+          "draw": {
+            "calls": 1141,
+            "totalMs": 2693.1999769210815,
+            "maxMs": 7.40000057220459
+          },
+          "renderVillageOverview": {
+            "calls": 238,
+            "totalMs": 28.200000762939453,
+            "maxMs": 0.3000001907348633
+          },
+          "drawMini": {
+            "calls": 238,
+            "totalMs": 11.799999237060547,
+            "maxMs": 0.20000076293945312
+          },
+          "refresh": {
+            "calls": 238,
+            "totalMs": 153.29999828338623,
+            "maxMs": 3.8999996185302734
+          },
+          "path": {
+            "calls": 1268,
+            "totalMs": 104.00000095367432,
+            "maxMs": 4.199999809265137
+          },
+          "reachableTiles": {
+            "calls": 42,
+            "totalMs": 4.5,
+            "maxMs": 2.6999998092651367
+          },
+          "updateCityEconomy": {
+            "calls": 48,
+            "totalMs": 334.00000286102295,
+            "maxMs": 48
+          },
+          "sparseRoute": {
+            "calls": 168,
+            "totalMs": 53.39999866485596,
+            "maxMs": 4.40000057220459
+          },
+          "findConstructionSite": {
+            "calls": 16,
+            "totalMs": 21.50000286102295,
+            "maxMs": 4.100000381469727
+          }
+        },
+        "wallMs": 50315
+      },
+      {
+        "minute": 399656,
+        "population": 490,
+        "heap": 18930382,
+        "chunks": 4,
+        "loads": 0,
+        "frames": 3618,
+        "maxGap": 50.09999999999991,
+        "maxTask": 56,
+        "functions": {
+          "updateSimulationFocus": {
+            "calls": 3618,
+            "totalMs": 80.50000286102295,
+            "maxMs": 0.5
+          },
+          "draw": {
+            "calls": 1366,
+            "totalMs": 3268.6999683380127,
+            "maxMs": 7.40000057220459
+          },
+          "renderVillageOverview": {
+            "calls": 286,
+            "totalMs": 34.900001525878906,
+            "maxMs": 0.3000001907348633
+          },
+          "drawMini": {
+            "calls": 286,
+            "totalMs": 14.40000057220459,
+            "maxMs": 0.20000076293945312
+          },
+          "refresh": {
+            "calls": 286,
+            "totalMs": 187.2000036239624,
+            "maxMs": 3.8999996185302734
+          },
+          "path": {
+            "calls": 1465,
+            "totalMs": 148.49999809265137,
+            "maxMs": 4.199999809265137
+          },
+          "reachableTiles": {
+            "calls": 45,
+            "totalMs": 4.5,
+            "maxMs": 2.6999998092651367
+          },
+          "updateCityEconomy": {
+            "calls": 58,
+            "totalMs": 414.2000036239624,
+            "maxMs": 48
+          },
+          "sparseRoute": {
+            "calls": 209,
+            "totalMs": 87.19999694824219,
+            "maxMs": 4.40000057220459
+          },
+          "findConstructionSite": {
+            "calls": 16,
+            "totalMs": 21.50000286102295,
+            "maxMs": 4.100000381469727
+          }
+        },
+        "wallMs": 60336
+      },
+      {
+        "minute": 399706,
+        "population": 490,
+        "heap": 26801897,
+        "chunks": 4,
+        "loads": 0,
+        "frames": 4219,
+        "maxGap": 50.09999999999991,
+        "maxTask": 56,
+        "functions": {
+          "updateSimulationFocus": {
+            "calls": 4219,
+            "totalMs": 92.39999961853027,
+            "maxMs": 0.5
+          },
+          "draw": {
+            "calls": 1599,
+            "totalMs": 3824.8999671936035,
+            "maxMs": 7.40000057220459
+          },
+          "renderVillageOverview": {
+            "calls": 333,
+            "totalMs": 39.90000057220459,
+            "maxMs": 0.3000001907348633
+          },
+          "drawMini": {
+            "calls": 333,
+            "totalMs": 16.90000057220459,
+            "maxMs": 0.20000076293945312
+          },
+          "refresh": {
+            "calls": 333,
+            "totalMs": 216.7000026702881,
+            "maxMs": 3.8999996185302734
+          },
+          "path": {
+            "calls": 1754,
+            "totalMs": 191.59999752044678,
+            "maxMs": 4.199999809265137
+          },
+          "reachableTiles": {
+            "calls": 50,
+            "totalMs": 4.5,
+            "maxMs": 2.6999998092651367
+          },
+          "updateCityEconomy": {
+            "calls": 68,
+            "totalMs": 485.60000228881836,
+            "maxMs": 48
+          },
+          "sparseRoute": {
+            "calls": 283,
+            "totalMs": 126.39999580383301,
+            "maxMs": 4.40000057220459
+          },
+          "findConstructionSite": {
+            "calls": 16,
+            "totalMs": 21.50000286102295,
+            "maxMs": 4.100000381469727
+          }
+        },
+        "wallMs": 70408
+      },
+      {
+        "minute": 399755,
+        "population": 490,
+        "heap": 25014517,
+        "chunks": 4,
+        "loads": 0,
+        "frames": 4824,
+        "maxGap": 50.09999999999991,
+        "maxTask": 56,
+        "functions": {
+          "updateSimulationFocus": {
+            "calls": 4824,
+            "totalMs": 103.29999542236328,
+            "maxMs": 0.5
+          },
+          "draw": {
+            "calls": 1835,
+            "totalMs": 4357.299983024597,
+            "maxMs": 7.40000057220459
+          },
+          "renderVillageOverview": {
+            "calls": 381,
+            "totalMs": 45.5,
+            "maxMs": 0.3000001907348633
+          },
+          "drawMini": {
+            "calls": 381,
+            "totalMs": 18.900001525878906,
+            "maxMs": 0.20000076293945312
+          },
+          "refresh": {
+            "calls": 381,
+            "totalMs": 244.60000228881836,
+            "maxMs": 3.8999996185302734
+          },
+          "path": {
+            "calls": 1972,
+            "totalMs": 196.7999963760376,
+            "maxMs": 4.199999809265137
+          },
+          "reachableTiles": {
+            "calls": 55,
+            "totalMs": 4.5,
+            "maxMs": 2.6999998092651367
+          },
+          "updateCityEconomy": {
+            "calls": 78,
+            "totalMs": 524.6000022888184,
+            "maxMs": 48
+          },
+          "sparseRoute": {
+            "calls": 292,
+            "totalMs": 129.69999599456787,
+            "maxMs": 4.40000057220459
+          },
+          "findConstructionSite": {
+            "calls": 16,
+            "totalMs": 21.50000286102295,
+            "maxMs": 4.100000381469727
+          }
+        },
+        "wallMs": 80470
+      },
+      {
+        "minute": 399807,
+        "population": 490,
+        "heap": 31689342,
+        "chunks": 4,
+        "loads": 0,
+        "frames": 5448,
+        "maxGap": 50.09999999999991,
+        "maxTask": 56,
+        "functions": {
+          "updateSimulationFocus": {
+            "calls": 5448,
+            "totalMs": 118.29999160766602,
+            "maxMs": 0.5
+          },
+          "draw": {
+            "calls": 2070,
+            "totalMs": 4924.99998664856,
+            "maxMs": 7.40000057220459
+          },
+          "renderVillageOverview": {
+            "calls": 431,
+            "totalMs": 52.90000057220459,
+            "maxMs": 0.40000057220458984
+          },
+          "drawMini": {
+            "calls": 431,
+            "totalMs": 22.09999656677246,
+            "maxMs": 0.20000076293945312
+          },
+          "refresh": {
+            "calls": 431,
+            "totalMs": 281.6999969482422,
+            "maxMs": 3.8999996185302734
+          },
+          "path": {
+            "calls": 2092,
+            "totalMs": 200.09999656677246,
+            "maxMs": 4.199999809265137
+          },
+          "reachableTiles": {
+            "calls": 60,
+            "totalMs": 4.5,
+            "maxMs": 2.6999998092651367
+          },
+          "updateCityEconomy": {
+            "calls": 88,
+            "totalMs": 557.000002861023,
+            "maxMs": 48
+          },
+          "sparseRoute": {
+            "calls": 321,
+            "totalMs": 129.89999675750732,
+            "maxMs": 4.40000057220459
+          },
+          "findConstructionSite": {
+            "calls": 16,
+            "totalMs": 21.50000286102295,
+            "maxMs": 4.100000381469727
+          }
+        },
+        "wallMs": 90919
+      },
+      {
+        "minute": 399856,
+        "population": 490,
+        "heap": 25160281,
+        "chunks": 4,
+        "loads": 0,
+        "frames": 6050,
+        "maxGap": 50.09999999999991,
+        "maxTask": 56,
+        "functions": {
+          "updateSimulationFocus": {
+            "calls": 6050,
+            "totalMs": 129.79998874664307,
+            "maxMs": 1.3999996185302734
+          },
+          "draw": {
+            "calls": 2294,
+            "totalMs": 5411.2999839782715,
+            "maxMs": 21.800000190734863
+          },
+          "renderVillageOverview": {
+            "calls": 478,
+            "totalMs": 58.5,
+            "maxMs": 0.40000057220458984
+          },
+          "drawMini": {
+            "calls": 478,
+            "totalMs": 24.699996948242188,
+            "maxMs": 0.20000076293945312
+          },
+          "refresh": {
+            "calls": 478,
+            "totalMs": 311.399995803833,
+            "maxMs": 3.8999996185302734
+          },
+          "path": {
+            "calls": 2167,
+            "totalMs": 201.19999504089355,
+            "maxMs": 4.199999809265137
+          },
+          "reachableTiles": {
+            "calls": 85,
+            "totalMs": 4.600000381469727,
+            "maxMs": 2.6999998092651367
+          },
+          "updateCityEconomy": {
+            "calls": 98,
+            "totalMs": 619.3000030517578,
+            "maxMs": 48
+          },
+          "sparseRoute": {
+            "calls": 344,
+            "totalMs": 130.09999561309814,
+            "maxMs": 4.40000057220459
+          },
+          "findConstructionSite": {
+            "calls": 34,
+            "totalMs": 43.600003242492676,
+            "maxMs": 4.100000381469727
+          }
+        },
+        "wallMs": 100952
+      },
+      {
+        "minute": 399906,
+        "population": 490,
+        "heap": 20118182,
+        "chunks": 4,
+        "loads": 0,
+        "frames": 6652,
+        "maxGap": 50.09999999999991,
+        "maxTask": 56,
+        "functions": {
+          "updateSimulationFocus": {
+            "calls": 6652,
+            "totalMs": 139.5999937057495,
+            "maxMs": 1.3999996185302734
+          },
+          "draw": {
+            "calls": 2519,
+            "totalMs": 5941.799980163574,
+            "maxMs": 21.800000190734863
+          },
+          "renderVillageOverview": {
+            "calls": 526,
+            "totalMs": 65.30000305175781,
+            "maxMs": 0.40000057220458984
+          },
+          "drawMini": {
+            "calls": 526,
+            "totalMs": 27.799994468688965,
+            "maxMs": 0.3000001907348633
+          },
+          "refresh": {
+            "calls": 526,
+            "totalMs": 344.79999351501465,
+            "maxMs": 3.8999996185302734
+          },
+          "path": {
+            "calls": 2234,
+            "totalMs": 204.9999942779541,
+            "maxMs": 4.199999809265137
+          },
+          "reachableTiles": {
+            "calls": 90,
+            "totalMs": 4.600000381469727,
+            "maxMs": 2.6999998092651367
+          },
+          "updateCityEconomy": {
+            "calls": 108,
+            "totalMs": 645.6000032424927,
+            "maxMs": 48
+          },
+          "sparseRoute": {
+            "calls": 349,
+            "totalMs": 130.09999561309814,
+            "maxMs": 4.40000057220459
+          },
+          "findConstructionSite": {
+            "calls": 34,
+            "totalMs": 43.600003242492676,
+            "maxMs": 4.100000381469727
+          }
+        },
+        "wallMs": 110959
+      },
+      {
+        "minute": 399950,
+        "population": 490,
+        "heap": 35890781,
+        "chunks": 4,
+        "loads": 0,
+        "frames": 7195,
+        "maxGap": 50.09999999999991,
+        "maxTask": 56,
+        "functions": {
+          "updateSimulationFocus": {
+            "calls": 7195,
+            "totalMs": 150.69999408721924,
+            "maxMs": 1.3999996185302734
+          },
+          "draw": {
+            "calls": 2726,
+            "totalMs": 6371.199982643127,
+            "maxMs": 25.5
+          },
+          "renderVillageOverview": {
+            "calls": 569,
+            "totalMs": 70.10000514984131,
+            "maxMs": 0.40000057220458984
+          },
+          "drawMini": {
+            "calls": 569,
+            "totalMs": 29.59999656677246,
+            "maxMs": 0.3000001907348633
+          },
+          "refresh": {
+            "calls": 569,
+            "totalMs": 369.3999910354614,
+            "maxMs": 3.8999996185302734
+          },
+          "path": {
+            "calls": 2329,
+            "totalMs": 207.09999179840088,
+            "maxMs": 4.199999809265137
+          },
+          "reachableTiles": {
+            "calls": 95,
+            "totalMs": 4.600000381469727,
+            "maxMs": 2.6999998092651367
+          },
+          "updateCityEconomy": {
+            "calls": 118,
+            "totalMs": 673.4000015258789,
+            "maxMs": 48
+          },
+          "sparseRoute": {
+            "calls": 357,
+            "totalMs": 132.399995803833,
+            "maxMs": 4.40000057220459
+          },
+          "findConstructionSite": {
+            "calls": 34,
+            "totalMs": 43.600003242492676,
+            "maxMs": 4.100000381469727
+          }
+        },
+        "wallMs": 120015
+      }
+    ],
+    "final": {
+      "functions": {
+        "updateSimulationFocus": {
+          "calls": 7200,
+          "totalMs": 150.69999408721924,
+          "maxMs": 1.3999996185302734
+        },
+        "draw": {
+          "calls": 2728,
+          "totalMs": 6373.299983024597,
+          "maxMs": 25.5
+        },
+        "renderVillageOverview": {
+          "calls": 570,
+          "totalMs": 70.10000514984131,
+          "maxMs": 0.40000057220458984
+        },
+        "drawMini": {
+          "calls": 570,
+          "totalMs": 29.59999656677246,
+          "maxMs": 0.3000001907348633
+        },
+        "refresh": {
+          "calls": 570,
+          "totalMs": 369.699990272522,
+          "maxMs": 3.8999996185302734
+        },
+        "path": {
+          "calls": 2329,
+          "totalMs": 207.09999179840088,
+          "maxMs": 4.199999809265137
+        },
+        "reachableTiles": {
+          "calls": 95,
+          "totalMs": 4.600000381469727,
+          "maxMs": 2.6999998092651367
+        },
+        "updateCityEconomy": {
+          "calls": 118,
+          "totalMs": 673.4000015258789,
+          "maxMs": 48
+        },
+        "sparseRoute": {
+          "calls": 357,
+          "totalMs": 132.399995803833,
+          "maxMs": 4.40000057220459
+        },
+        "findConstructionSite": {
+          "calls": 34,
+          "totalMs": 43.600003242492676,
+          "maxMs": 4.100000381469727
+        }
+      },
+      "slow": [
+        {
+          "name": "updateCityEconomy",
+          "ms": 48,
+          "phase": "live",
+          "minute": 399370,
+          "city": "capital"
+        },
+        {
+          "name": "updateCityEconomy",
+          "ms": 40.89999961853027,
+          "phase": "live",
+          "minute": 399670,
+          "city": "city-1"
+        }
+      ],
+      "frames": 7200,
+      "meanRafMs": 16.687958333333334,
+      "maxRafMs": 50.09999999999991,
+      "longTasks": 2,
+      "maxTaskMs": 56,
+      "skipped": 0,
+      "minute": 399950,
+      "population": 490,
+      "valid": true,
+      "cash": 2010,
+      "chunks": 4,
+      "heap": 47535534
+    },
+    "cpuSelf": [
+      {
+        "function": "(idle)",
+        "url": "",
+        "line": 0,
+        "milliseconds": 105365.1510000061
+      },
+      {
+        "function": "(program)",
+        "url": "",
+        "line": 0,
+        "milliseconds": 6467.463000000023
+      },
+      {
+        "function": "draw",
+        "url": "http://127.0.0.1:50422/js/render.js",
+        "line": 55,
+        "milliseconds": 836.1889999999986
+      },
+      {
+        "function": "drawImage",
+        "url": "",
+        "line": 0,
+        "milliseconds": 769.5219999999989
+      },
+      {
+        "function": "drawImage",
+        "url": "",
+        "line": 0,
+        "milliseconds": 524.8089999999999
+      },
+      {
+        "function": "globalThis.<computed>",
+        "url": "",
+        "line": 5,
+        "milliseconds": 517.2159999999996
+      },
+      {
+        "function": "drawImage",
+        "url": "",
+        "line": 0,
+        "milliseconds": 341.3829999999994
+      },
+      {
+        "function": "(garbage collector)",
+        "url": "",
+        "line": 0,
+        "milliseconds": 274.488
+      },
+      {
+        "function": "sprite",
+        "url": "http://127.0.0.1:50422/js/render.js",
+        "line": 401,
+        "milliseconds": 201.52399999999992
+      },
+      {
+        "function": "drawTree",
+        "url": "http://127.0.0.1:50422/js/render.js",
+        "line": 267,
+        "milliseconds": 190.87899999999993
+      },
+      {
+        "function": "drawImage",
+        "url": "",
+        "line": 0,
+        "milliseconds": 153.94000000000003
+      },
+      {
+        "function": "person",
+        "url": "http://127.0.0.1:50422/js/render.js",
+        "line": 393,
+        "milliseconds": 142.77700000000004
+      },
+      {
+        "function": "validRegion",
+        "url": "http://127.0.0.1:50422/js/assets.js",
+        "line": 5,
+        "milliseconds": 129.66600000000003
+      },
+      {
+        "function": "",
+        "url": "http://127.0.0.1:50422/js/render.js",
+        "line": 99,
+        "milliseconds": 115.27500000000003
+      },
+      {
+        "function": "get",
+        "url": "http://127.0.0.1:50422/js/assets.js",
+        "line": 11,
+        "milliseconds": 114.07100000000003
+      },
+      {
+        "function": "validRegion",
+        "url": "http://127.0.0.1:50422/js/assets.js",
+        "line": 5,
+        "milliseconds": 113.82999999999998
+      },
+      {
+        "function": "loop",
+        "url": "http://127.0.0.1:50422/js/game.js",
+        "line": 47,
+        "milliseconds": 104.004
+      },
+      {
+        "function": "indoorNPC",
+        "url": "http://127.0.0.1:50422/js/scenes.js",
+        "line": 21,
+        "milliseconds": 101.527
+      },
+      {
+        "function": "fillText",
+        "url": "",
+        "line": 0,
+        "milliseconds": 101.27499999999998
+      },
+      {
+        "function": "sample",
+        "url": "http://127.0.0.1:50422/js/motion.js",
+        "line": 5,
+        "milliseconds": 85.52800000000003
+      },
+      {
+        "function": "textAt",
+        "url": "http://127.0.0.1:50422/js/scenes.js",
+        "line": 52,
+        "milliseconds": 84.64299999999997
+      },
+      {
+        "function": "requestAnimationFrame",
+        "url": "",
+        "line": 0,
+        "milliseconds": 78.46300000000001
+      },
+      {
+        "function": "drawImage",
+        "url": "",
+        "line": 0,
+        "milliseconds": 77.10199999999999
+      },
+      {
+        "function": "validRegion",
+        "url": "http://127.0.0.1:50422/js/assets.js",
+        "line": 5,
+        "milliseconds": 69.18700000000001
+      },
+      {
+        "function": "frame",
+        "url": "http://127.0.0.1:50422/js/assets.js",
+        "line": 28,
+        "milliseconds": 63.223
+      },
+      {
+        "function": "get",
+        "url": "http://127.0.0.1:50422/js/assets.js",
+        "line": 11,
+        "milliseconds": 62.001999999999995
+      },
+      {
+        "function": "drawImage",
+        "url": "",
+        "line": 0,
+        "milliseconds": 61.608000000000025
+      },
+      {
+        "function": "drawImage",
+        "url": "",
+        "line": 0,
+        "milliseconds": 58.597000000000016
+      },
+      {
+        "function": "setArtIcon",
+        "url": "http://127.0.0.1:50422/js/player-life.js",
+        "line": 49,
+        "milliseconds": 54.092
+      },
+      {
+        "function": "",
+        "url": "http://127.0.0.1:50422/js/economy.js",
+        "line": 269,
+        "milliseconds": 53.384
+      },
+      {
+        "function": "visible",
+        "url": "http://127.0.0.1:50422/js/render.js",
+        "line": 64,
+        "milliseconds": 52.695
+      },
+      {
+        "function": "drawImage",
+        "url": "",
+        "line": 0,
+        "milliseconds": 50.592999999999996
+      },
+      {
+        "function": "advanceMinute",
+        "url": "http://127.0.0.1:50422/js/clock.js",
+        "line": 23,
+        "milliseconds": 50.440999999999995
+      },
+      {
+        "function": "updateSimulationFocus",
+        "url": "http://127.0.0.1:50422/js/simulation.js",
+        "line": 58,
+        "milliseconds": 49.861999999999995
+      },
+      {
+        "function": "travel",
+        "url": "http://127.0.0.1:50422/js/motion.js",
+        "line": 55,
+        "milliseconds": 46.07599999999999
+      }
+    ],
+    "cpuInclusive": [
+      {
+        "function": "(root)",
+        "url": "",
+        "line": 0,
+        "milliseconds": 120092.1200000064
+      },
+      {
+        "function": "(idle)",
+        "url": "",
+        "line": 0,
+        "milliseconds": 105365.1510000061
+      },
+      {
+        "function": "loop",
+        "url": "http://127.0.0.1:50422/js/game.js",
+        "line": 47,
+        "milliseconds": 7705.855000000052
+      },
+      {
+        "function": "globalThis.<computed>",
+        "url": "",
+        "line": 5,
+        "milliseconds": 6746.568000000025
+      },
+      {
+        "function": "(program)",
+        "url": "",
+        "line": 0,
+        "milliseconds": 6467.463000000023
+      },
+      {
+        "function": "draw",
+        "url": "http://127.0.0.1:50422/js/render.js",
+        "line": 55,
+        "milliseconds": 5744.587000000013
+      },
+      {
+        "function": "person",
+        "url": "http://127.0.0.1:50422/js/render.js",
+        "line": 393,
+        "milliseconds": 1044.5139999999994
+      },
+      {
+        "function": "frame",
+        "url": "http://127.0.0.1:50422/js/assets.js",
+        "line": 28,
+        "milliseconds": 1024.4129999999989
+      },
+      {
+        "function": "drawTree",
+        "url": "http://127.0.0.1:50422/js/render.js",
+        "line": 267,
+        "milliseconds": 973.5839999999978
+      },
+      {
+        "function": "sprite",
+        "url": "http://127.0.0.1:50422/js/render.js",
+        "line": 401,
+        "milliseconds": 833.5299999999994
+      },
+      {
+        "function": "frame",
+        "url": "http://127.0.0.1:50422/js/assets.js",
+        "line": 28,
+        "milliseconds": 782.7049999999987
+      },
+      {
+        "function": "drawImage",
+        "url": "",
+        "line": 0,
+        "milliseconds": 769.5219999999989
+      },
+      {
+        "function": "advanceMinuteAsync",
+        "url": "http://127.0.0.1:50422/js/clock.js",
+        "line": 39,
+        "milliseconds": 755.3879999999996
+      },
+      {
+        "function": "simulationSteps",
+        "url": "http://127.0.0.1:50422/js/simulation.js",
+        "line": 9,
+        "milliseconds": 608.1509999999993
+      },
+      {
+        "function": "globalThis.<computed>",
+        "url": "",
+        "line": 5,
+        "milliseconds": 575.2129999999995
+      },
+      {
+        "function": "",
+        "url": "http://127.0.0.1:50422/js/simulation.js",
+        "line": 17,
+        "milliseconds": 575.2129999999995
+      },
+      {
+        "function": "withCity",
+        "url": "http://127.0.0.1:50422/js/regions.js",
+        "line": 24,
+        "milliseconds": 575.2129999999995
+      },
+      {
+        "function": "updateCityEconomy",
+        "url": "http://127.0.0.1:50422/js/economy.js",
+        "line": 2,
+        "milliseconds": 568.6559999999995
+      },
+      {
+        "function": "drawImage",
+        "url": "",
+        "line": 0,
+        "milliseconds": 524.8089999999999
+      },
+      {
+        "function": "frame",
+        "url": "http://127.0.0.1:50422/js/assets.js",
+        "line": 28,
+        "milliseconds": 468.81799999999873
+      },
+      {
+        "function": "refresh",
+        "url": "http://127.0.0.1:50422/js/player-life.js",
+        "line": 342,
+        "milliseconds": 352.544
+      },
+      {
+        "function": "drawImage",
+        "url": "",
+        "line": 0,
+        "milliseconds": 341.3829999999994
+      },
+      {
+        "function": "drawBuilding",
+        "url": "http://127.0.0.1:50422/js/render.js",
+        "line": 272,
+        "milliseconds": 311.7699999999998
+      },
+      {
+        "function": "drawShopNameSign",
+        "url": "http://127.0.0.1:50422/js/render.js",
+        "line": 242,
+        "milliseconds": 303.02999999999975
+      },
+      {
+        "function": "(garbage collector)",
+        "url": "",
+        "line": 0,
+        "milliseconds": 274.488
+      },
+      {
+        "function": "frame",
+        "url": "http://127.0.0.1:50422/js/assets.js",
+        "line": 28,
+        "milliseconds": 248.04499999999987
+      },
+      {
+        "function": "get",
+        "url": "http://127.0.0.1:50422/js/assets.js",
+        "line": 11,
+        "milliseconds": 227.90100000000007
+      },
+      {
+        "function": "drawPasture",
+        "url": "http://127.0.0.1:50422/js/render.js",
+        "line": 197,
+        "milliseconds": 224.79299999999995
+      },
+      {
+        "function": "get",
+        "url": "http://127.0.0.1:50422/js/assets.js",
+        "line": 11,
+        "milliseconds": 191.66799999999995
+      },
+      {
+        "function": "textAt",
+        "url": "http://127.0.0.1:50422/js/scenes.js",
+        "line": 52,
+        "milliseconds": 185.91799999999995
+      },
+      {
+        "function": "drawImage",
+        "url": "",
+        "line": 0,
+        "milliseconds": 153.94000000000003
+      },
+      {
+        "function": "chooseResidentActivity",
+        "url": "http://127.0.0.1:50422/js/village.js",
+        "line": 450,
+        "milliseconds": 147.462
+      },
+      {
+        "function": "drawWaterBank",
+        "url": "http://127.0.0.1:50422/js/render.js",
+        "line": 234,
+        "milliseconds": 135.27100000000004
+      },
+      {
+        "function": "validRegion",
+        "url": "http://127.0.0.1:50422/js/assets.js",
+        "line": 5,
+        "milliseconds": 129.66600000000003
+      },
+      {
+        "function": "simulationSteps",
+        "url": "http://127.0.0.1:50422/js/simulation.js",
+        "line": 9,
+        "milliseconds": 123.67400000000004
+      }
+    ],
+    "errors": [],
+    "httpErrors": []
+  },
+  "nearDrawMeanMs": {
+    "baseline": 2.0333332220713296,
+    "updated": 1.1000000635782878,
+    "reductionPercent": 45.90163325725174
+  },
+  "limits": [
+    "RAF callback timing is not game renderFPS, which remains capped30.",
+    "The updated natural run had2longtasks withmaximum56ms while baseline had0; this is retained, not hidden.",
+    "Both runs preserve490population,2010G, validsave and no skippedminutes; differing final minutes reflect scheduler timing.",
+    "A one-rule CSS follow-up preserves line breaks only in population/treasury explanations. These closed panels were not part of the benchmark view; runtimeJS hashes unchanged."
+  ]
+}
