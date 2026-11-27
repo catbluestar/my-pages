@@ -12,6 +12,7 @@ function activateManagementTab(tab) {
     candidate.tabIndex = active ? 0 : -1;
     document.getElementById(candidate.getAttribute('aria-controls')).hidden = !active;
   }
+  if (typeof refresh === 'function' && typeof world !== 'undefined' && world) refresh();
 }
 
 for (const [index, tab] of managementTabs.entries()) {

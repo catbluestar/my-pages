@@ -179,16 +179,20 @@ function branchNeeded(type,ids){
   return homes.some(h=>ids.every(id=>Math.abs(h.x-shops[id].x)+Math.abs(h.y-shops[id].y)>=12))||
     ids.some(id=>shops[id].sales-(shops[id].previousSales||0)>8);
 }
-function renderVillageOverview(){
-  const city=cities[selectedCity],profile=settlementProfile(city);
+function renderVillageOverview(visibleOnly=false){
+  const showCity=!visibleOnly||!$('panel-cities').hidden,showPeople=!visibleOnly||!$('panel-people').hidden;
+  const city=cities[selectedCity];
   const labels={river:'河岸集鎮',woodland:'林業聚落',mining:'礦業聚落',farming:'農耕聚落'};
   const residents=npcs.filter(n=>(n.city||'capital')===city.id);
+  if(showCity){const profile=settlementProfile(city);
   const need=[],capacity=ensureWorldIndex().cells('house').reduce((sum,i)=>cityAt(i%W,Math.floor(i/W))===city.id?sum+homeCap({x:i%W,y:Math.floor(i/W)}):sum,0);
   if(capacity<=residents.length)need.push('住房');
   if(city.food<residents.length*4)need.push('糧食儲備');if(city.wood<32)need.push('建材');
   if((city.waterSupply??100)<40)need.push('水源');
   if(Object.values(shops).some(sh=>(sh.city||'capital')===city.id&&!sh.owner))need.push('店主人力');
   $('settlementReport').textContent=labels[profile.focus]+'｜'+(need.length?'優先需求：'+need.join('、'):'民生供給穩定')+'\n道路沿建築需求延伸；商鋪依人口與服務距離增建。'+(city.constructionStatus?'\n'+city.constructionStatus:'');
+  }
+  if(!showPeople)return;
   const signatures=residents.map(n=>n.id+':'+n.job).join(',');
   if($('residentSelect').dataset.signature!==signatures){
     const previous=$('residentSelect').value;$('residentSelect').dataset.signature=signatures;$('residentSelect').replaceChildren();

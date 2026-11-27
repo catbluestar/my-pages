@@ -516,7 +516,7 @@ function buildStreetLamp() {
     if(!nearbyLamp&&nearbyBuildings&&(!best||nearbyBuildings>best.nearbyBuildings))best={...p,nearbyBuildings};
   }
   if(!best)return wait(!connected?'道路尚未連通居住區':!nearBuilding?'等待住宅或商鋪旁的街道':'鄰近街道已有照明，待街區擴展');
-  at(best.x,best.y).streetLamp=true;ensureWorldIndex().lamp(best.x,best.y,true);wood-=cost;city.lastStreetLampDay=today;city.streetLightingStatus='今日已裝設，明日續建';
+  at(best.x,best.y).streetLamp=true;ensureWorldIndex().lamp(best.x,best.y,true);invalidateRenderTile(best.x,best.y);wood-=cost;city.lastStreetLampDay=today;city.streetLightingStatus='今日已裝設，明日續建';
   note(city.name+' 的居民在街道裝設路燈');return true;
 }
 

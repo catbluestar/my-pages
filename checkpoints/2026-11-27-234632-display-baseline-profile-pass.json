@@ -1,0 +1,28 @@
+{
+  "label": "display-baseline-profile-pass",
+  "verified": [
+    "原版獨立5分鐘80城人工萬人場景通過：世界／800010G／ID／分鐘有效；最長RAF1966.6ms，與先前15分鐘並行壓力5.1秒分開記錄",
+    "近景繪圖平均2.89ms、0.35倍10.16ms、0.15倍61.79ms；小地圖更新共耗30.07秒，顯示整理與GC有明確浪費",
+    "程式未發現500硬上限；開始自然發展120→277→300天人口／住房／公庫／死亡診斷，不以人工測試代替"
+  ],
+  "evidence": [
+    "validation/display-baseline-v013.json"
+  ],
+  "nextStep": "完成自然300天診斷；優先約500人自然場景，繼續可見內容／地面快取／隱藏面板／小地圖分批更新，分清人口與顯示測試後發布。",
+  "schemaVersion": 1,
+  "id": "2026-11-27-234632-display-baseline-profile-pass",
+  "recordedAt": "2026-11-27T23:46:32.307585+08:00",
+  "status": "active",
+  "baseMain": "b25747c31bb851d83a8bc0d919903f8813a8798e",
+  "engineeringHead": "b25747c31bb851d83a8bc0d919903f8813a8798e",
+  "overallPending": [
+    "display_performance",
+    "population_after120"
+  ],
+  "scope": "display performance and post120-day natural population follow-ups",
+  "doNotRedo": [
+    "現行127份正式素材／913來源格不重做（包括新倉庫、運輸員與貨箱）",
+    "分鐘時鐘、平滑四向動畫、分支河網、多城／科技／貿易",
+    "IndexedDB多存檔、自動存檔、備份、十作物／五畜牧及雨雪／住宅修正"
+  ]
+}

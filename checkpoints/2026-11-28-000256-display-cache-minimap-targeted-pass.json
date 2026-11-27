@@ -1,0 +1,29 @@
+{
+  "label": "display-cache-minimap-targeted-pass",
+  "verified": [
+    "新顯示整合：地面快取命中、54MiB像素預算、畫面外城市不生成地塊、路燈即時更新、延遲minimap讀原檔不實體化地塊、隱藏面板及snapshot不變通過",
+    "原17單元＋16整合通過；2支版本字串測試已更新0.13.1並實際重跑通過，舊失敗保留",
+    "真Chrome正式圖格／透明／原生幀／人物樹木遮擋／季節服裝／地面快取通過，235載入0等待錯誤"
+  ],
+  "evidence": [
+    "validation/display-targeted-v0131.json",
+    "tests/display-integration.cjs"
+  ],
+  "nextStep": "完成自然490人兩分鐘前後比較、完整Chrome回歸與額外萬人耐久；核公庫／人口UI，再更新版本日誌及GitHub。",
+  "schemaVersion": 1,
+  "id": "2026-11-28-000256-display-cache-minimap-targeted-pass",
+  "recordedAt": "2026-11-28T00:02:56.754494+08:00",
+  "status": "active",
+  "baseMain": "b25747c31bb851d83a8bc0d919903f8813a8798e",
+  "engineeringHead": "b25747c31bb851d83a8bc0d919903f8813a8798e",
+  "overallPending": [
+    "display_performance",
+    "population_after120"
+  ],
+  "scope": "display performance and post120-day natural population follow-ups",
+  "doNotRedo": [
+    "現行127份正式素材／913來源格不重做（包括新倉庫、運輸員與貨箱）",
+    "分鐘時鐘、平滑四向動畫、分支河網、多城／科技／貿易",
+    "IndexedDB多存檔、自動存檔、備份、十作物／五畜牧及雨雪／住宅修正"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "label": "natural-population-300day-audit-pass",
+  "verified": [
+    "原v0.13 seed1自然模擬至301天：第278天490人、第301天490人；住房362+128全部滿位且無可建住宅址",
+    "全程10個取樣存檔有效、金額2010G；278→301出生10＋移入20－離世30，人口淨增0",
+    "已排除500固定上限或120天斷點；已確認住房／新址與公庫200G的擴張條件，工程未取得使用者506人原檔，不冒稱同一世界"
+  ],
+  "evidence": [
+    "validation/population-after120-v013.json"
+  ],
+  "nextStep": "繼續驗自然490人顯示基準與新版顯示改善、公庫／人口原因介面；完成真Chrome與長時回歸、GitHub及公開核對。暫不改人口速度／財政平衡。",
+  "schemaVersion": 1,
+  "id": "2026-11-27-235856-natural-population-300day-audit-pass",
+  "recordedAt": "2026-11-27T23:58:56.189487+08:00",
+  "status": "active",
+  "baseMain": "b25747c31bb851d83a8bc0d919903f8813a8798e",
+  "engineeringHead": "b25747c31bb851d83a8bc0d919903f8813a8798e",
+  "overallPending": [
+    "display_performance",
+    "population_after120"
+  ],
+  "scope": "display performance and post120-day natural population follow-ups",
+  "doNotRedo": [
+    "現行127份正式素材／913來源格不重做（包括新倉庫、運輸員與貨箱）",
+    "分鐘時鐘、平滑四向動畫、分支河網、多城／科技／貿易",
+    "IndexedDB多存檔、自動存檔、備份、十作物／五畜牧及雨雪／住宅修正"
+  ]
+}

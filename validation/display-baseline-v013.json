@@ -1,0 +1,1415 @@
+{
+  "status": "passed",
+  "scope": "same deterministic80-city10000-resident fixture; instrumented realChrome; RAF is callback timing, not renderFPS",
+  "built": {
+    "population": 10000,
+    "cities": 80,
+    "virtualCells": 559104,
+    "chunks": 96
+  },
+  "durationRequested": 300000,
+  "actualMilliseconds": 301363,
+  "paused": [
+    {
+      "zoom": 1,
+      "coldDrawMs": 3.5,
+      "warmMeanMs": 2.8916664918263755,
+      "warmMaxMs": 4.199999809265137,
+      "snapshotUnchanged": true,
+      "heap": 161107379,
+      "chunks": 96
+    },
+    {
+      "zoom": 0.35,
+      "coldDrawMs": 117.89999961853027,
+      "warmMeanMs": 10.15833338101705,
+      "warmMaxMs": 11,
+      "snapshotUnchanged": true,
+      "heap": 272297911,
+      "chunks": 96
+    },
+    {
+      "zoom": 0.15,
+      "coldDrawMs": 217,
+      "warmMeanMs": 61.791666666666664,
+      "warmMaxMs": 67.5,
+      "snapshotUnchanged": true,
+      "heap": 150762489,
+      "chunks": 96
+    }
+  ],
+  "final": {
+    "functions": {
+      "updateSimulationFocus": {
+        "calls": 13936,
+        "totalMs": 13724.99999332428,
+        "maxMs": 9.299999237060547
+      },
+      "draw": {
+        "calls": 5860,
+        "totalMs": 21183.399980545044,
+        "maxMs": 19.800000190734863
+      },
+      "renderCivilization": {
+        "calls": 1353,
+        "totalMs": 2601.3000135421753,
+        "maxMs": 6.90000057220459
+      },
+      "renderAgriculture": {
+        "calls": 1353,
+        "totalMs": 238.0999984741211,
+        "maxMs": 3.5
+      },
+      "renderFreight": {
+        "calls": 1353,
+        "totalMs": 10.90000057220459,
+        "maxMs": 0.10000038146972656
+      },
+      "renderBusiness": {
+        "calls": 1353,
+        "totalMs": 44.800015449523926,
+        "maxMs": 0.6000003814697266
+      },
+      "renderGovernance": {
+        "calls": 1353,
+        "totalMs": 1468.4999732971191,
+        "maxMs": 4.90000057220459
+      },
+      "commercePanel": {
+        "calls": 1353,
+        "totalMs": 2206.900019645691,
+        "maxMs": 52.30000019073486
+      },
+      "renderVillageOverview": {
+        "calls": 1353,
+        "totalMs": 3316.4999980926514,
+        "maxMs": 1764.3000001907349
+      },
+      "drawMini": {
+        "calls": 1353,
+        "totalMs": 30065.800004959106,
+        "maxMs": 658.8999996185303
+      },
+      "refresh": {
+        "calls": 1353,
+        "totalMs": 40753.0000038147,
+        "maxMs": 1874.6000003814697
+      },
+      "path": {
+        "calls": 83055,
+        "totalMs": 2941.8000059127808,
+        "maxMs": 41.29999923706055
+      },
+      "updateCityEconomy": {
+        "calls": 8320,
+        "totalMs": 48584.19993877411,
+        "maxMs": 779.3999996185303
+      },
+      "sparseRoute": {
+        "calls": 9570,
+        "totalMs": 2215.2000226974487,
+        "maxMs": 41.10000038146973
+      },
+      "reachableTiles": {
+        "calls": 170605,
+        "totalMs": 3877.6000118255615,
+        "maxMs": 96.59999942779541
+      },
+      "findConstructionSite": {
+        "calls": 560,
+        "totalMs": 20168.69999217987,
+        "maxMs": 739.5
+      }
+    },
+    "slow": [
+      {
+        "name": "findConstructionSite",
+        "ms": 49.10000038146973,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-23"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 79.59999942779541,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-23"
+      },
+      {
+        "name": "refresh",
+        "ms": 40.79999923706055,
+        "phase": "live",
+        "minute": 1440,
+        "city": "capital"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 53.10000038146973,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-24"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 84.19999980926514,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-24"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 53.40000057220459,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-25"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 86.19999980926514,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-25"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 57.40000057220459,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-26"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 86.5,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-26"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 57.30000019073486,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-27"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 89.10000038146973,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-27"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 60.09999942779541,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-28"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 90.30000019073486,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-28"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 56.29999923706055,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-29"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 88.5,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-29"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 58.30000019073486,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-30"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 87.59999942779541,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-30"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 56.5,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-31"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 89.30000019073486,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-31"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 54.30000019073486,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-32"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 83.80000019073486,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-32"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 50.19999980926514,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-33"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 84.59999942779541,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-33"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 56.60000038146973,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-34"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 86.90000057220459,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-34"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 51.89999961853027,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-35"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 84,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-35"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 51.09999942779541,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-36"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 82.5,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-36"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 47.09999942779541,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-37"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 77.69999980926514,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-37"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 53.20000076293945,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-38"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 83.19999980926514,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-38"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 50.59999942779541,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-39"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 80.79999923706055,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-39"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 59.30000019073486,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-40"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 87.80000019073486,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-40"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 48.5,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-41"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 77.59999942779541,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-41"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 58.59999942779541,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-42"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 87.40000057220459,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-42"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 49.80000019073486,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-43"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 83.5,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-43"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 58.90000057220459,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-44"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 88.30000019073486,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-44"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 49,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-45"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 81.59999942779541,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-45"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 61,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-46"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 95.39999961853027,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-46"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 50.40000057220459,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-47"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 80.60000038146973,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-47"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 56.60000038146973,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-48"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 88,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-48"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 48,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-49"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 78.09999942779541,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-49"
+      },
+      {
+        "name": "commercePanel",
+        "ms": 52.30000019073486,
+        "phase": "live",
+        "minute": 1440,
+        "city": "capital"
+      },
+      {
+        "name": "renderVillageOverview",
+        "ms": 1764.3000001907349,
+        "phase": "live",
+        "minute": 1440,
+        "city": "capital"
+      },
+      {
+        "name": "refresh",
+        "ms": 1874.6000003814697,
+        "phase": "live",
+        "minute": 1440,
+        "city": "capital"
+      },
+      {
+        "name": "reachableTiles",
+        "ms": 96.59999942779541,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-50"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 130,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-50"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 161.39999961853027,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-50"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 48.19999980926514,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-51"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 79,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-51"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 60.29999923706055,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-52"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 93.09999942779541,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-52"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 43.80000019073486,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-53"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 73,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-53"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 54.19999980926514,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-54"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 85,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-54"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 53.59999942779541,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-55"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 84.60000038146973,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-55"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 58.80000019073486,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-56"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 90.80000019073486,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-56"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 45.30000019073486,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-57"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 75,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-57"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 57.69999980926514,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-58"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 89.19999980926514,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-58"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 51.40000057220459,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-59"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 85.80000019073486,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-59"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 62.89999961853027,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-60"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 94.30000019073486,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-60"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 54,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-61"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 94.10000038146973,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-61"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 57.19999980926514,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-62"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 91.19999980926514,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-62"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 62.5,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-63"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 99.79999923706055,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-63"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 59,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-64"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 91.5,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-64"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 54.80000019073486,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-65"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 89,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-65"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 54.30000019073486,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-66"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 86.10000038146973,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-66"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 50.80000019073486,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-67"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 82.10000038146973,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-67"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 54.20000076293945,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-68"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 82.5,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-68"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 58.39999961853027,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-69"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 91.30000019073486,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-69"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 54.69999980926514,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-70"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 85.30000019073486,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-70"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 57.89999961853027,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-71"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 92.30000019073486,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-71"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 57.70000076293945,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-72"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 88.69999980926514,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-72"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 51,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-73"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 83.19999980926514,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-73"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 55.5,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-74"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 86.20000076293945,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-74"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 45.09999942779541,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-75"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 80.19999980926514,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-75"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 57.09999942779541,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-76"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 92.80000019073486,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-76"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 50.20000076293945,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-77"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 82.59999942779541,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-77"
+      },
+      {
+        "name": "refresh",
+        "ms": 42,
+        "phase": "live",
+        "minute": 1440,
+        "city": "capital"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 65.30000019073486,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-78"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 104.60000038146973,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-78"
+      },
+      {
+        "name": "findConstructionSite",
+        "ms": 56.5,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-79"
+      },
+      {
+        "name": "updateCityEconomy",
+        "ms": 92.90000057220459,
+        "phase": "live",
+        "minute": 1440,
+        "city": "city-79"
+      }
+    ],
+    "frames": 13936,
+    "meanRafMs": 21.55048794493199,
+    "maxRafMs": 1966.5999999999767,
+    "longTasks": 453,
+    "maxTaskMs": 1881,
+    "skipped": 0,
+    "minute": 1520,
+    "population": 10240,
+    "valid": true,
+    "cash": 800010,
+    "chunks": 96,
+    "heap": 400010100
+  },
+  "cpuSelf": [
+    {
+      "function": "(idle)",
+      "url": "",
+      "line": 0,
+      "milliseconds": 130077.23999998684
+    },
+    {
+      "function": "(garbage collector)",
+      "url": "",
+      "line": 0,
+      "milliseconds": 17877.309999999707
+    },
+    {
+      "function": "(program)",
+      "url": "",
+      "line": 0,
+      "milliseconds": 13270.042999999689
+    },
+    {
+      "function": "drawMini",
+      "url": "http://127.0.0.1:49915/js/scenes.js",
+      "line": 107,
+      "milliseconds": 11944.549999999535
+    },
+    {
+      "function": "entries",
+      "url": "http://127.0.0.1:49915/js/chunks.js",
+      "line": 44,
+      "milliseconds": 9108.651999999845
+    },
+    {
+      "function": "updateSimulationFocus",
+      "url": "http://127.0.0.1:49915/js/simulation.js",
+      "line": 57,
+      "milliseconds": 8044.896000000001
+    },
+    {
+      "function": "globalThis.<computed>",
+      "url": "",
+      "line": 5,
+      "milliseconds": 5247.070999999984
+    },
+    {
+      "function": "simulationFocus",
+      "url": "http://127.0.0.1:49915/js/simulation.js",
+      "line": 74,
+      "milliseconds": 4624.248000000011
+    },
+    {
+      "function": "draw",
+      "url": "http://127.0.0.1:49915/js/render.js",
+      "line": 40,
+      "milliseconds": 3925.362000000005
+    },
+    {
+      "function": "riverField",
+      "url": "http://127.0.0.1:49915/js/worldgen.js",
+      "line": 89,
+      "milliseconds": 3705.0380000000023
+    },
+    {
+      "function": "tile",
+      "url": "http://127.0.0.1:49915/js/chunks.js",
+      "line": 37,
+      "milliseconds": 3655.054999999992
+    },
+    {
+      "function": "drawImage",
+      "url": "",
+      "line": 0,
+      "milliseconds": 3102.735000000005
+    },
+    {
+      "function": "get",
+      "url": "http://127.0.0.1:49915/js/chunks.js",
+      "line": 42,
+      "milliseconds": 2947.2840000000137
+    },
+    {
+      "function": "update",
+      "url": "http://127.0.0.1:49915/js/world-index.js",
+      "line": 15,
+      "milliseconds": 2795.4080000000054
+    },
+    {
+      "function": "tile",
+      "url": "http://127.0.0.1:49915/js/chunks.js",
+      "line": 37,
+      "milliseconds": 2785.6049999999973
+    },
+    {
+      "function": "chunk",
+      "url": "http://127.0.0.1:49915/js/chunks.js",
+      "line": 38,
+      "milliseconds": 2010.8120000000126
+    },
+    {
+      "function": "tile",
+      "url": "http://127.0.0.1:49915/js/chunks.js",
+      "line": 37,
+      "milliseconds": 1776.978000000006
+    },
+    {
+      "function": "update",
+      "url": "http://127.0.0.1:49915/js/world-index.js",
+      "line": 15,
+      "milliseconds": 1747.431000000007
+    },
+    {
+      "function": "drawGroundAsset",
+      "url": "http://127.0.0.1:49915/js/render.js",
+      "line": 207,
+      "milliseconds": 1543.3840000000073
+    },
+    {
+      "function": "commercePanel",
+      "url": "http://127.0.0.1:49915/js/player-life.js",
+      "line": 274,
+      "milliseconds": 1403.4140000000007
+    },
+    {
+      "function": "wrap",
+      "url": "http://127.0.0.1:49915/js/chunks.js",
+      "line": 36,
+      "milliseconds": 1369.5610000000063
+    },
+    {
+      "function": "chunk",
+      "url": "http://127.0.0.1:49915/js/chunks.js",
+      "line": 38,
+      "milliseconds": 1342.953000000004
+    },
+    {
+      "function": "update",
+      "url": "http://127.0.0.1:49915/js/world-index.js",
+      "line": 15,
+      "milliseconds": 1307.8060000000012
+    },
+    {
+      "function": "get",
+      "url": "http://127.0.0.1:49915/js/chunks.js",
+      "line": 42,
+      "milliseconds": 1257.7840000000024
+    },
+    {
+      "function": "riverField",
+      "url": "http://127.0.0.1:49915/js/worldgen.js",
+      "line": 89,
+      "milliseconds": 1182.82
+    },
+    {
+      "function": "advanceMinute",
+      "url": "http://127.0.0.1:49915/js/clock.js",
+      "line": 23,
+      "milliseconds": 1145.2829999999972
+    },
+    {
+      "function": "groundColor",
+      "url": "http://127.0.0.1:49915/js/render.js",
+      "line": 11,
+      "milliseconds": 1143.5960000000005
+    },
+    {
+      "function": "chunk",
+      "url": "http://127.0.0.1:49915/js/chunks.js",
+      "line": 38,
+      "milliseconds": 1078.6609999999985
+    },
+    {
+      "function": "req.onsuccess",
+      "url": "http://127.0.0.1:49915/js/storage.js",
+      "line": 10,
+      "milliseconds": 989.2629999999986
+    },
+    {
+      "function": "globalThis.<computed>",
+      "url": "",
+      "line": 5,
+      "milliseconds": 988.5779999999984
+    },
+    {
+      "function": "chunk",
+      "url": "http://127.0.0.1:49915/js/chunks.js",
+      "line": 38,
+      "milliseconds": 864.3919999999965
+    },
+    {
+      "function": "chunk",
+      "url": "http://127.0.0.1:49915/js/chunks.js",
+      "line": 38,
+      "milliseconds": 857.8109999999974
+    },
+    {
+      "function": "wrap",
+      "url": "http://127.0.0.1:49915/js/chunks.js",
+      "line": 36,
+      "milliseconds": 740.2429999999983
+    },
+    {
+      "function": "chunk",
+      "url": "http://127.0.0.1:49915/js/chunks.js",
+      "line": 38,
+      "milliseconds": 717.2559999999979
+    },
+    {
+      "function": "remotePath",
+      "url": "http://127.0.0.1:49915/js/simulation.js",
+      "line": 37,
+      "milliseconds": 716.7729999999979
+    }
+  ],
+  "cpuInclusive": [
+    {
+      "function": "(root)",
+      "url": "",
+      "line": 0,
+      "milliseconds": 300158.7069999512
+    },
+    {
+      "function": "(idle)",
+      "url": "",
+      "line": 0,
+      "milliseconds": 130077.23999998684
+    },
+    {
+      "function": "loop",
+      "url": "http://127.0.0.1:49915/js/game.js",
+      "line": 47,
+      "milliseconds": 88482.14299998945
+    },
+    {
+      "function": "globalThis.<computed>",
+      "url": "",
+      "line": 5,
+      "milliseconds": 69465.97499999331
+    },
+    {
+      "function": "advanceMinuteAsync",
+      "url": "http://127.0.0.1:49915/js/clock.js",
+      "line": 39,
+      "milliseconds": 47043.940999997954
+    },
+    {
+      "function": "simulationSteps",
+      "url": "http://127.0.0.1:49915/js/simulation.js",
+      "line": 9,
+      "milliseconds": 46922.307999997945
+    },
+    {
+      "function": "withCity",
+      "url": "http://127.0.0.1:49915/js/regions.js",
+      "line": 24,
+      "milliseconds": 44069.1369999998
+    },
+    {
+      "function": "globalThis.<computed>",
+      "url": "",
+      "line": 5,
+      "milliseconds": 44052.26199999981
+    },
+    {
+      "function": "",
+      "url": "http://127.0.0.1:49915/js/simulation.js",
+      "line": 17,
+      "milliseconds": 44052.26199999981
+    },
+    {
+      "function": "updateCityEconomy",
+      "url": "http://127.0.0.1:49915/js/economy.js",
+      "line": 2,
+      "milliseconds": 43903.06699999988
+    },
+    {
+      "function": "refresh",
+      "url": "http://127.0.0.1:49915/js/player-life.js",
+      "line": 320,
+      "milliseconds": 35931.28400000447
+    },
+    {
+      "function": "globalThis.<computed>",
+      "url": "",
+      "line": 5,
+      "milliseconds": 35148.55300000438
+    },
+    {
+      "function": "drawMini",
+      "url": "http://127.0.0.1:49915/js/scenes.js",
+      "line": 107,
+      "milliseconds": 22042.170000002243
+    },
+    {
+      "function": "develop",
+      "url": "http://127.0.0.1:49915/js/economy.js",
+      "line": 325,
+      "milliseconds": 21074.223000001857
+    },
+    {
+      "function": "draw",
+      "url": "http://127.0.0.1:49915/js/render.js",
+      "line": 40,
+      "milliseconds": 19790.926999999927
+    },
+    {
+      "function": "advanceMinuteAsync",
+      "url": "http://127.0.0.1:49915/js/clock.js",
+      "line": 39,
+      "milliseconds": 18742.084999999726
+    },
+    {
+      "function": "(garbage collector)",
+      "url": "",
+      "line": 0,
+      "milliseconds": 17877.309999999707
+    },
+    {
+      "function": "advanceMinute",
+      "url": "http://127.0.0.1:49915/js/clock.js",
+      "line": 23,
+      "milliseconds": 16548.469999999194
+    },
+    {
+      "function": "travel",
+      "url": "http://127.0.0.1:49915/js/motion.js",
+      "line": 55,
+      "milliseconds": 15401.929999999269
+    },
+    {
+      "function": "walk",
+      "url": "http://127.0.0.1:49915/js/game.js",
+      "line": 30,
+      "milliseconds": 15011.748999999267
+    },
+    {
+      "function": "get",
+      "url": "http://127.0.0.1:49915/js/chunks.js",
+      "line": 42,
+      "milliseconds": 14879.095999999263
+    },
+    {
+      "function": "get",
+      "url": "http://127.0.0.1:49915/js/chunks.js",
+      "line": 7,
+      "milliseconds": 14879.095999999263
+    },
+    {
+      "function": "at",
+      "url": "http://127.0.0.1:49915/js/game.js",
+      "line": 30,
+      "milliseconds": 14879.095999999263
+    },
+    {
+      "function": "chunk",
+      "url": "http://127.0.0.1:49915/js/chunks.js",
+      "line": 38,
+      "milliseconds": 14190.30899999932
+    },
+    {
+      "function": "(program)",
+      "url": "",
+      "line": 0,
+      "milliseconds": 13270.042999999689
+    },
+    {
+      "function": "updateSimulationFocus",
+      "url": "http://127.0.0.1:49915/js/simulation.js",
+      "line": 57,
+      "milliseconds": 12713.065999999839
+    },
+    {
+      "function": "buildShop",
+      "url": "http://127.0.0.1:49915/js/economy.js",
+      "line": 298,
+      "milliseconds": 11967.319999999683
+    },
+    {
+      "function": "construct",
+      "url": "http://127.0.0.1:49915/js/city.js",
+      "line": 395,
+      "milliseconds": 11942.478999999683
+    },
+    {
+      "function": "globalThis.<computed>",
+      "url": "",
+      "line": 5,
+      "milliseconds": 11722.769999999695
+    },
+    {
+      "function": "findConstructionSite",
+      "url": "http://127.0.0.1:49915/js/city.js",
+      "line": 353,
+      "milliseconds": 11697.6299999997
+    },
+    {
+      "function": "tile",
+      "url": "http://127.0.0.1:49915/js/chunks.js",
+      "line": 37,
+      "milliseconds": 9526.436999999803
+    },
+    {
+      "function": "entries",
+      "url": "http://127.0.0.1:49915/js/chunks.js",
+      "line": 44,
+      "milliseconds": 9108.651999999845
+    },
+    {
+      "function": "around",
+      "url": "http://127.0.0.1:49915/js/motion.js",
+      "line": 43,
+      "milliseconds": 9003.759999999995
+    },
+    {
+      "function": "",
+      "url": "http://127.0.0.1:49915/js/motion.js",
+      "line": 43,
+      "milliseconds": 8985.942999999992
+    },
+    {
+      "function": "walk",
+      "url": "http://127.0.0.1:49915/js/game.js",
+      "line": 30,
+      "milliseconds": 8984.687999999991
+    }
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "sampleCount": 30,
+  "heapRange": [
+    141675517,
+    1145538902
+  ],
+  "baseCommit": "b25747c31bb851d83a8bc0d919903f8813a8798e",
+  "limits": [
+    "80-city10000-resident artificial fixture; not user day277save.",
+    "Instrumented isolated5minute run maxRAF1966.6ms; historical15minute concurrent run5116.4ms is separate, not a directly controlled before/after comparison."
+  ]
+}

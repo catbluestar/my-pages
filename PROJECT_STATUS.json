@@ -3,8 +3,8 @@
   "objective": "延續GENESIS現有遊戲，完成2026-11-25確認的七類原始未完成項目；每批驗收／提交／續接，全部完成前不宣稱整體結案。",
   "authorizedAt": "2026-11-25T11:02:44.476156+08:00",
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
-  "status": "complete",
-  "currentBatch": "all-seven-groups-complete",
+  "status": "active",
+  "currentBatch": "v0.13.1-performance-comparison",
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "items": [
     {
@@ -268,5 +268,38 @@
   "completedAt": "2026-11-27T22:55:00.401801+08:00",
   "latestFeatureCommit": "573be3aeae93471e4f55e3f8f304aa56ab74d811",
   "publicUrl": "https://genesis.catbluestar0416.workers.dev/",
-  "completionScope": "2026-11-25 accepted seven-group backlog, including recorded performance limits; not a claim that all future v1.0 ideas are finished."
+  "completionScope": "2026-11-25 accepted seven-group backlog, including recorded performance limits; not a claim that all future v1.0 ideas are finished.",
+  "followUps": [
+    {
+      "id": "display_performance",
+      "title": "依使用者要求，從顯示方式降低萬人場景長停頓",
+      "status": "in_progress",
+      "requestedAt": "2026-11-27T23:39:06.741103+08:00",
+      "acceptance": [
+        "分開量測繪圖／介面／小地圖／世界運算的最長任務",
+        "只處理可見內容、減少隱藏面板更新與繪圖重建，保留正式圖完整顯示",
+        "同場景比較原版與新版、驗世界資料不被顯示改動",
+        "真Chrome萬人耐久與原有操作／存檔驗證後發布GitHub及公開核對"
+      ]
+    },
+    {
+      "id": "population_after120",
+      "title": "調查第120天後自然人口停在約500人的原因",
+      "status": "verified",
+      "requestedAt": "2026-11-27T23:44:24.457784+08:00",
+      "reportedSave": {
+        "day": 277,
+        "population": 506,
+        "source": "user report; exact save not received"
+      },
+      "acceptance": [
+        "檢查移民／出生／死亡、住房、糧食、公庫及建城條件",
+        "自然模擬延伸至277天以上，逐段記錄人數與阻礙，不以人工萬人場景代替",
+        "若為缺陷則修正並驗守恆與舊存檔；若為規則瓶頸則提供可查詢的實際原因"
+      ],
+      "diagnosis": "housing and city-site/treasury bottleneck, not hard500cap",
+      "localEvidence": "validation/population-after120-v013.json",
+      "verification": "natural300daydiagnosis and explanatory realChrome UI passed; publication pending"
+    }
+  ]
 }

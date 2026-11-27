@@ -1,0 +1,789 @@
+{
+  "status": "targeted passed; fullChrome/performance pending",
+  "programs": [
+    {
+      "test": "agriculture.test.js",
+      "exit": 0,
+      "seconds": 0.26
+    },
+    {
+      "test": "art.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "assets-motion.test.js",
+      "exit": 0,
+      "seconds": 0.03
+    },
+    {
+      "test": "city-world.test.js",
+      "exit": 0,
+      "seconds": 0.06
+    },
+    {
+      "test": "civilization.test.js",
+      "exit": 0,
+      "seconds": 0.03
+    },
+    {
+      "test": "clock.test.js",
+      "exit": 0,
+      "seconds": 0.03
+    },
+    {
+      "test": "commerce.test.js",
+      "exit": 0,
+      "seconds": 0.03
+    },
+    {
+      "test": "governance.test.js",
+      "exit": 0,
+      "seconds": 0.03
+    },
+    {
+      "test": "life.test.js",
+      "exit": 0,
+      "seconds": 0.06
+    },
+    {
+      "test": "logistics.test.js",
+      "exit": 0,
+      "seconds": 0.03
+    },
+    {
+      "test": "offline.test.js",
+      "exit": 0,
+      "seconds": 0.03
+    },
+    {
+      "test": "rivers.test.js",
+      "exit": 0,
+      "seconds": 0.61
+    },
+    {
+      "test": "storage.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "streaming.test.js",
+      "exit": 0,
+      "seconds": 2.1
+    },
+    {
+      "test": "v08.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "village.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "weather-effects.test.js",
+      "exit": 0,
+      "seconds": 0.1
+    },
+    {
+      "test": "streaming-integration.cjs",
+      "exit": 0,
+      "seconds": 1.25
+    },
+    {
+      "test": "remote-integration.cjs",
+      "exit": 0,
+      "seconds": 0.14
+    },
+    {
+      "test": "async-simulation.cjs",
+      "exit": 0,
+      "seconds": 0.38
+    },
+    {
+      "test": "construction-streaming.cjs",
+      "exit": 0,
+      "seconds": 0.24
+    },
+    {
+      "test": "v08-integration.cjs",
+      "exit": 0,
+      "seconds": 0.13
+    },
+    {
+      "test": "city-consistency.cjs",
+      "exit": 0,
+      "seconds": 0.19
+    },
+    {
+      "test": "village-integration.cjs",
+      "exit": 0,
+      "seconds": 0.1,
+      "note": "version assertion updated to0.13.1; actual separate rerun passed"
+    },
+    {
+      "test": "life-integration.cjs",
+      "exit": 0,
+      "seconds": 0.11
+    },
+    {
+      "test": "governance-integration.cjs",
+      "exit": 0,
+      "seconds": 0.09
+    },
+    {
+      "test": "commerce-integration.cjs",
+      "exit": 0,
+      "seconds": 0.09
+    },
+    {
+      "test": "agriculture-integration.cjs",
+      "exit": 0,
+      "seconds": 0.08,
+      "note": "version assertion updated to0.13.1; actual separate rerun passed"
+    },
+    {
+      "test": "logistics-integration.cjs",
+      "exit": 0,
+      "seconds": 0.17
+    },
+    {
+      "test": "interaction.cjs",
+      "exit": 0,
+      "seconds": 0.48
+    },
+    {
+      "test": "regions-integration.cjs",
+      "exit": 0,
+      "seconds": 0.48
+    },
+    {
+      "test": "rivers-integration.cjs",
+      "exit": 0,
+      "seconds": 0.75
+    },
+    {
+      "test": "stress.cjs",
+      "exit": 0,
+      "seconds": 0.7
+    },
+    {
+      "test": "display-integration.cjs",
+      "exit": 0,
+      "scope": "new cached render/minimap/hidden panels/data immutability"
+    }
+  ],
+  "visualAssets": {
+    "audit": {
+      "ready": 235,
+      "loading": 0,
+      "waiting": 0,
+      "error": 0
+    },
+    "characters": [
+      {
+        "id": "adult",
+        "rows": [
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "30266434,1159637459,42918382,2846223779"
+          },
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "3540349277,3055965196,4013499061,3144359136"
+          },
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "189629493,3028000855,2292854673,3703158624"
+          },
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "2176141354,3886555376,384989474,1769832363"
+          }
+        ]
+      },
+      {
+        "id": "adult-npc",
+        "rows": [
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "30266434,1159637459,42918382,2846223779"
+          },
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "3540349277,3055965196,4013499061,3144359136"
+          },
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "189629493,3028000855,2292854673,3703158624"
+          },
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "2176141354,3886555376,384989474,1769832363"
+          }
+        ]
+      },
+      {
+        "id": "farmer",
+        "rows": [
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "1452627208,371975471,2501729804,2924518831"
+          },
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "4071964914,4242033107,3465169875,1614451364"
+          },
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "494406928,2347481269,3399434478,4211983569"
+          },
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "3497511578,3512688502,1461929535,3020353631"
+          }
+        ]
+      },
+      {
+        "id": "woodcutter",
+        "rows": [
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "112091886,934155523,3725563917,1056622223"
+          },
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "3817698166,794307962,4020986662,4272670130"
+          },
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "620812602,3774960607,1450351418,229785246"
+          },
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "1986931642,2186564829,2453327964,2232497290"
+          }
+        ]
+      },
+      {
+        "id": "miner",
+        "rows": [
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "3824224560,3805311738,206578855,64337681"
+          },
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "1559978640,914512544,1694224308,723632499"
+          },
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "2903407091,3392712412,919707895,253453298"
+          },
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "1483738466,2356894823,204404664,801088389"
+          }
+        ]
+      },
+      {
+        "id": "merchant",
+        "rows": [
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "1282368644,775956320,490505856,2495019209"
+          },
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "1059582475,255757836,2119500048,2400920994"
+          },
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "4232365752,1278090387,3952834127,188694127"
+          },
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "4081825967,2560024178,761835773,514550628"
+          }
+        ]
+      },
+      {
+        "id": "child",
+        "rows": [
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "1090382227,1275180852,590807239,3943917894"
+          },
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "2423751723,827511056,4159203444,2555702020"
+          },
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "2896632278,640385482,726288518,1090694387"
+          },
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "2011702320,2926942242,198105379,2571377370"
+          }
+        ]
+      },
+      {
+        "id": "elder",
+        "rows": [
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "3356195901,1855399075,1750651029,1932984713"
+          },
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "2211369434,868608537,440832093,4244718940"
+          },
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "2161730290,1826381281,810080165,1142001758"
+          },
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "4126986530,1112215342,4014217711,2447381509"
+          }
+        ]
+      },
+      {
+        "id": "adult-coat",
+        "rows": [
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "793486335,123546182,2490418661,2606891303"
+          },
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "924349467,1622725228,2899224147,978813770"
+          },
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "3546574678,2873644010,2366699647,2986033957"
+          },
+          {
+            "uniqueFrames": 4,
+            "bottoms": [
+              47,
+              47,
+              47,
+              47
+            ],
+            "signature": "1354098730,787875411,2523540028,2335553233"
+          }
+        ]
+      }
+    ],
+    "materials": [
+      {
+        "group": "terrain",
+        "id": "grass-original",
+        "frames": 4,
+        "seamMean": [
+          0.43,
+          0.43,
+          0.68,
+          0.85
+        ]
+      },
+      {
+        "group": "terrain",
+        "id": "soil-original",
+        "frames": 4,
+        "seamMean": [
+          0,
+          0,
+          0,
+          0.44
+        ]
+      },
+      {
+        "group": "terrain",
+        "id": "road-original",
+        "frames": 4,
+        "seamMean": [
+          0,
+          0,
+          0.48,
+          0.88
+        ]
+      },
+      {
+        "group": "terrain",
+        "id": "rock-original",
+        "frames": 2,
+        "seamMean": [
+          0,
+          0
+        ]
+      },
+      {
+        "group": "terrain",
+        "id": "crops-original",
+        "frames": 4,
+        "seamMean": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "group": "terrain",
+        "id": "water-original",
+        "frames": 4,
+        "seamMean": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "group": "terrain",
+        "id": "tree-original",
+        "frames": 1,
+        "seamMean": [
+          0
+        ]
+      },
+      {
+        "group": "terrain",
+        "id": "pine-original",
+        "frames": 1,
+        "seamMean": [
+          0
+        ]
+      },
+      {
+        "group": "terrain",
+        "id": "tree-snow-original",
+        "frames": 1,
+        "seamMean": [
+          0
+        ]
+      },
+      {
+        "group": "terrain",
+        "id": "pine-snow-original",
+        "frames": 1,
+        "seamMean": [
+          0
+        ]
+      },
+      {
+        "group": "buildings",
+        "id": "bakery-original",
+        "frames": 1,
+        "seamMean": [
+          0
+        ]
+      },
+      {
+        "group": "buildings",
+        "id": "smith-original",
+        "frames": 1,
+        "seamMean": [
+          0
+        ]
+      },
+      {
+        "group": "buildings",
+        "id": "market-original",
+        "frames": 1,
+        "seamMean": [
+          0
+        ]
+      },
+      {
+        "group": "buildings",
+        "id": "tailor-original",
+        "frames": 1,
+        "seamMean": [
+          0
+        ]
+      },
+      {
+        "group": "buildings",
+        "id": "inn-original",
+        "frames": 1,
+        "seamMean": [
+          0
+        ]
+      },
+      {
+        "group": "buildings",
+        "id": "library-original",
+        "frames": 1,
+        "seamMean": [
+          0
+        ]
+      },
+      {
+        "group": "buildings",
+        "id": "school-original",
+        "frames": 1,
+        "seamMean": [
+          0
+        ]
+      },
+      {
+        "group": "buildings",
+        "id": "clinic-original",
+        "frames": 1,
+        "seamMean": [
+          0
+        ]
+      },
+      {
+        "group": "buildings",
+        "id": "hall-original",
+        "frames": 1,
+        "seamMean": [
+          0
+        ]
+      }
+    ],
+    "depthOrder": "passed",
+    "seasonalOutfit": "passed",
+    "groundCache": "passed"
+  },
+  "runtimeSha256": {
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "js/chunks.js": "f71b5f40ee71161ffcb27e86a3a5d0a3a0723abff9dfcfc7732850332d042958",
+    "js/city.js": "266b3eb0054eab349f720b9d76ad7fba751924ac03e493a3e19c1c76cc3537c7",
+    "js/civilization.js": "1a48bc41f8b7a9f8592cd10cc8348a6b8a739a32dbe1203daf7eab70d95f0197",
+    "js/clock.js": "52358a12bf04eb2cea402beaa340fd2b5497b2648ac58687c3e858487a6836aa",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/economy.js": "669e8d25f45f75c41d850a2c2f56bbe8b130ff0e9b77f84ce6a06005c1791f0f",
+    "js/game.js": "d0f1b1fca26e8c764a4d60c2cca750a942350896cac99b1cf6c3bb8b03d071ac",
+    "js/input.js": "99006c1d6302098dd93c97c6e305f0f58f53e8c57285a376e9e7cf870ca04e46",
+    "js/interface.js": "314c68c82b59cfff23ce8abdba3fbe01c22de53a9e20d850de2e734b06150333",
+    "js/motion.js": "6a5a9cd870560c8fbe69509019caaa25976b5761abc212a19465c5f512867722",
+    "js/player-life.js": "964c96872f1536751db0f2917ab8e751ecbfae86b987a6d8d8a8fae45a6fab9a",
+    "js/regions.js": "2be7375186205a99c9a1aa57466631be7290dd44defb20dfb22a5e7d74d70c70",
+    "js/render.js": "53cb4bf660077f32e0b0ed0321feec23cbf533513dbb3bbb7c56cc55f2ec86eb",
+    "js/scenes.js": "3ad906ccdfaab0f33b8db186cc23a1c2632589563e30d68a53f44e559a125d0c",
+    "js/simulation.js": "4551464c94942cd58b7662e2d58c19f66f426ca0df4239689eb64d8c7e029beb",
+    "js/storage.js": "c6bb28ac937a95b7c7a5642489410300818b3624e8d0fd4e6281d2f5a89a5b8f",
+    "js/village.js": "bae70e41f679e9d9c8648e5ebb046bca121d213038000d7a4c7b70fd6f8f4ab5",
+    "js/world-index.js": "d8f554b198970e16d838c6086bd6a22ae2124045ab7f986b166eb73b707107b3",
+    "js/worldgen.js": "3ad040ae7ebb1743cbcc52042b40be20a4f7b2d069388991a371734e6ea661e6"
+  },
+  "originalFailuresPreserved": "private targeted logs retain previous0.13 version-assertion failures; corrected test expectations only"
+}

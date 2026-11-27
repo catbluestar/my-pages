@@ -11,7 +11,7 @@ let commissionMenuSignature='';
 function renderPlayerLife(){if(!player||!cities.capital)return;renderDialogue();syncCity();const c=playerCity(),order=player.contract,pop=npcs.filter(n=>(n.city||'capital')===c.id).length,offers=GenesisContracts.offers(c,pop,time),signature=c.id+'|'+offers.map(o=>o.key+o.quantity+o.reward+(c.treasury>=o.reward)).join('|');if(signature!==commissionMenuSignature){const previous=$('commissionGood').value;commissionMenuSignature=signature;$('commissionGood').replaceChildren();for(const o of offers){const op=document.createElement('option');op.value=o.key;op.textContent=GenesisContracts.names[o.key]+' '+o.quantity+' → '+o.reward+' G'+(c.treasury<o.reward?'（公庫不足）':'');op.disabled=c.treasury<o.reward;$('commissionGood').append(op)}if(offers.some(o=>o.key===previous))$('commissionGood').value=previous}
  $('lifeReport').textContent=c.name+'｜聲望 '+(player.reputation?.[c.id]||0)+'\n背包：糧食 '+player.food+'、木材 '+player.wood+'、礦石 '+(player.ore||0)+'、纖維 '+player.fiber+'\n金幣 '+player.gold+' G｜體力 '+Math.round(player.energy)+'｜健康 '+Math.round(player.health??100)+'\n'+(order?'委託：'+cities[order.city].name+' 需要 '+GenesisContracts.names[order.key]+' '+order.quantity+'｜酬金 '+order.reward+' G\n剩餘 '+Math.max(0,order.expires-minutes())+' 遊戲分鐘':'目前沒有承接委託。'+(!offers.length?'本城物資充足，暫無採購需求。':''));
  const enabled=mode==='player'&&!jumping&&!transitioning,board=atCommissionBoard();$('acceptCommission').disabled=!enabled||!board||!!order||!offers.some(o=>o.key===$('commissionGood').value&&c.treasury>=o.reward)||c.lastContractDay===Math.floor(minutes()/1440);$('deliverCommission').disabled=!enabled||!board||!order||order.city!==c.id;$('cancelCommission').disabled=!order||jumping;$('talkResident').disabled=!enabled;const recipient=interactionResident(),giftDone=recipient?.lastGiftDay===Math.floor(minutes()/1440);$('giftResident').disabled=!enabled||!recipient||player.food<1||giftDone;$('giftResident').textContent=giftDone?'今天已送過禮物':'贈送附近居民 1 份糧食';$('donateResource').disabled=!enabled||!board;renderNearbyContext();$('boardHint').textContent=mode!=='player'?'降臨世界後可接取委託與交談。':board?'可在此辦理委託。':'到城市中心、議事廳旁或市集櫃台辦理委託。';}
-function setupPlayerLife(){setupAgricultureUI();setupFreightUI();setupCommerceUI();setupDialogueUI();setupGovernanceUI();setupWorldScaleUI();setupOfflineUI();setupAudioUI(); $('giftResident').onclick=giftResident;$('donateResource').onclick=donateResource; $('acceptCommission').onclick=acceptCommission;$('deliverCommission').onclick=deliverCommission;$('cancelCommission').onclick=cancelCommission;$('talkResident').onclick=()=>talkToResident()}
+function setupPlayerLife(){setupPopulationUI();setupAgricultureUI();setupFreightUI();setupCommerceUI();setupDialogueUI();setupGovernanceUI();setupWorldScaleUI();setupOfflineUI();setupAudioUI(); $('giftResident').onclick=giftResident;$('donateResource').onclick=donateResource; $('acceptCommission').onclick=acceptCommission;$('deliverCommission').onclick=deliverCommission;$('cancelCommission').onclick=cancelCommission;$('talkResident').onclick=()=>talkToResident()}
 
 function interactionResident(){
  if(room)return atCounter()&&ownerPresent(room.id)?npcIndex.get(shops[room.id].owner):null;
@@ -48,7 +48,7 @@ function renderAssetStatus(){
 }
 function setArtIcon(node,id,group='ui'){
  if(!node?.dataset||!GENESIS_ASSETS[group]?.[id])return;
- node.dataset.artIcon=id;node.dataset.artGroup=group;
+ if(node.dataset.artIcon!==id)node.dataset.artIcon=id;if(node.dataset.artGroup!==group)node.dataset.artGroup=group;
  if(!node.style?.setProperty)return;
  const asset=assets.get(group,id);if(!asset)return;
  const d=asset.def,key=d.src+':'+(d.sourceX||0)+':'+(d.sourceY||0);
@@ -298,7 +298,9 @@ if(signature!==summarySignature){
   }
 }
 let sh=shops[branchKey];$('branchInfo').textContent=sh?def(branchKey).name+'｜'+(shopOpen(branchKey)?'營業中':'休息中')+'\n店主 '+(npcIndex.get(sh.owner)?.name||'待分配')+'｜交易 '+sh.sales+' 次\n資金 '+sh.cash+' G\n'+def(branchKey).goods.map(g=>g.name+' '+sh.stock[g.key]).join(' / ')+'\n原料 '+JSON.stringify(sh.materials||{})+'\n'+(GenesisLogistics.ensure(cities[sh.city||'capital']).shipments.some(s=>s.to.kind==='shop'&&s.to.id===branchKey)?'實體配送中｜待運輸員交貨':sh.delivery?'舊版配送中｜約 '+Math.max(0,sh.delivery.arrives-time)*10+' 分鐘後到貨':'無配送')+'\n價格係數 '+(sh.priceFactor||1).toFixed(2):'尚無設施';$('locateBranch').disabled=!sh||mode!=='god'||jumping||transitioning;$('redistribute').disabled=!ids.length||mode!=='god'||jumping||transitioning;
-let child=npcs.filter(n=>n.age<18).length,elder=npcs.filter(n=>n.age>=65).length,student=npcs.filter(n=>n.age<18&&n.age>=6).length,health=npcs.length?Math.round(npcs.reduce((a,n)=>a+n.health,0)/npcs.length):0;$('socialStats').textContent='孩童 '+child+'｜成人 '+(npcs.length-child-elder)+'｜長者 '+elder+'\n學齡 '+student+'｜平均健康 '+health+'%\n出生 '+census.births+'｜移入 '+census.arrivals+'｜離世 '+census.departures+'\n課程 '+census.lessons+'｜照護 '+census.treatments}
+}
+
+function renderPopulationStats(){let child=npcs.filter(n=>n.age<18).length,elder=npcs.filter(n=>n.age>=65).length,student=npcs.filter(n=>n.age<18&&n.age>=6).length,health=npcs.length?Math.round(npcs.reduce((a,n)=>a+n.health,0)/npcs.length):0;$('socialStats').textContent='孩童 '+child+'｜成人 '+(npcs.length-child-elder)+'｜長者 '+elder+'\n學齡 '+student+'｜平均健康 '+health+'%\n出生 '+census.births+'｜移入 '+census.arrivals+'｜離世 '+census.departures+'\n課程 '+census.lessons+'｜照護 '+census.treatments}
 
 let lastWorldStats = '';
 
@@ -317,7 +319,40 @@ function renderWorldStats() {
   }));
 }
 
-function refresh(){renderCivilization();renderAgriculture();renderFreight();renderBusiness();renderGovernance();renderWorldScale();renderOffline();$('simulationQuality').value=simulationMode;$('simulationReport').textContent=simulationMode==='full'?'所有城市維持完整規劃。':'近景與貨運逐分鐘行走；遠城共用路線、每10分鐘整批結算位置與民生，例行工作每40分鐘評估。庫存與居民保留，定位城市後恢復細節。';if(!$('panel-life').hidden)renderPlayerLife();refreshWeatherStatus();$('taxPolicy').value=(cities[selectedCity]?.policy||policy).tax;$('servicePolicy').value=(cities[selectedCity]?.policy||policy).services;$('cityReport').textContent='世界種子 '+seed+'\n昨日稅收 '+cities[selectedCity].budgetReport.tax+' G｜公共補助 '+cities[selectedCity].budgetReport.spent+' G\n配送中 '+Object.values(shops).filter(s=>s.delivery).length+' 筆\n分區：住宅綠、農業黃、商業藍、工坊棕、公共紫；選停止繪製返回原工具；自動規劃可清除手繪分區。';renderWorldStats();$('clock').textContent='第 '+day()+' 天　'+stamp()+'　'+phase();$('log').textContent=logs.join('\n');commercePanel();let next=Object.keys(shopDefs).find(k=>!shops[k]);$('growth').textContent='地圖 '+W+' × '+H+'｜商鋪 '+Object.keys(shops).length+' 間\n住宅 '+homeList().length+' 棟｜容量 '+housingCapacity()+' 人｜主城農田 '+targets('farm').length+' 塊\n'+(next?'下一設施：'+shopDefs[next].name+'（人口 '+shopDefs[next].pop+'、木材 '+shopDefs[next].cost+'）':'商鋪持續按人口需求擴展');$('log').style.whiteSpace='pre-line';if(selected)$('inspect').textContent=selected.name+'｜'+selected.job+'｜'+selected.action+'｜飢餓 '+Math.round(selected.hunger)+'｜體力 '+Math.round(selected.energy)+'｜金錢 '+selected.money+' G\n年齡 '+selected.age+'｜健康 '+Math.round(selected.health)+'%'+(selected.sickUntil>time?'・生病':'')+'｜住所 '+(selected.home?selected.home.x+','+selected.home.y:'無')+'\n家庭：'+(selected.parents.map(id=>npcs.find(n=>n.id===id)?.name||'未知').join('、')||'無紀錄')+'\n教育 '+selected.learn+'｜好友 '+(npcs.find(n=>n.id===selected.friend)?.name||'尚無')+' ('+(selected.affinity||0)+')';renderSelectedLife();renderVillageOverview();renderAssetStatus();refreshArtUI();$('sceneBadge').textContent=room?def(room.id).name+' · '+(shopOpen(room.id)?'營業中':'休息中'):(cities[mode==='god'?selectedCity:cityAt(player.x,player.y)]?.name||'翠河城')+' · '+(mode==='god'?'上帝模式':'降臨模式');drawMini();if(mode==='player')$('hint').textContent=(room?(roomMessage||'WASD 移動至櫃台前按 E；走到門口按 E 離開。')+'\n':'WASD / 方向鍵移動，靠近商鋪按 E 進入。\n')+'背包：糧食 '+player.food+'、木材 '+player.wood+'、金幣 '+player.gold+'、麵包 '+player.bread+'、纖維 '+player.fiber+'、礦石 '+(player.ore||0)+'\n飢餓 '+Math.round(player.hunger)+'%｜體力 '+Math.round(player.energy)+'%｜健康 '+Math.round(player.health??100)+'%｜知識 '+player.knowledge+'｜工具 '+([player.hoe?'鋤頭':'',player.axe?'採集斧':'',player.coat?'外套':''].filter(Boolean).join('、')||'無')}
+function managementVisible(id){return !$(id)?.hidden}
+function setupPopulationUI(){
+ const details=document.createElement('details');details.id='populationDetails';details.innerHTML='<summary>人口增長原因</summary><p id="populationReport" class="report"></p><p class="muted">每12個遊戲小時評估移民與出生；需有空房及足夠糧食。居民每3個遊戲日增加1歲，退休與離世會分別統計。人口沒有固定500人上限。</p>';$('panel-people').append(details);details.addEventListener?.('toggle',()=>{if(details.open)renderPopulation()});
+ const section=document.createElement('section');section.className='agriculture-panel';section.id='treasuryPanel';section.innerHTML='<h3>公庫與城市發展</h3><p id="treasuryReport" class="report"></p><p class="muted">公庫是本城共同基金，用於城市工作薪資、公共服務補助、部分建設與新城啟動。收入來自商鋪稅收、維護費、公共糧食交易及對外銷售；居民錢包、商鋪資金和物資庫存分開記帳。</p>';$('panel-policy').append(section);
+}
+function populationOverview(id){
+ const c=cities[id],residents=npcs.filter(n=>(n.city||'capital')===id),index=ensureWorldIndex();let capacity=0;
+ for(const i of index.cells('house')){const t=world[i];if((t.city||cityAt(i%W,Math.floor(i/W)))===id)capacity+=homeCap({x:i%W,y:Math.floor(i/W)})}
+ const road=index.cells('road').some(i=>(world[i].city||cityAt(i%W,Math.floor(i/W)))===id&&Math.abs(i%W-c.x)+Math.abs(Math.floor(i/W)-c.y)<8),parents=GenesisLife.parents(residents,homeCap),blocked=[];
+ if(capacity<=residents.length)blocked.push('住房已滿，先等住宅升級或新增可達建地');if(c.food<=residents.length*4)blocked.push('糧食未超過人口的4倍儲備');if(!road)blocked.push('城心附近缺少居民抵達用的道路');
+ return {city:c,population:residents.length,capacity,foodRequired:residents.length*4,eligibleParents:parents.length===2,adultSettlers:residents.filter(n=>n.age>=18&&n.age<65&&!n.shop).length,blocked};
+}
+function renderPopulation(){
+ if(!player||!cities.capital)return;syncCity();const id=mode==='god'?selectedCity:playerCity().id,m=populationOverview(id),c=m.city;
+ $('populationReport').textContent=c.name+'｜人口 '+m.population+'／住房容量 '+m.capacity+'，空位 '+Math.max(0,m.capacity-m.population)+'\n'+(m.blocked.length?'目前受阻：'+m.blocked.join('；'):'移民基本條件已具備，等待下一次評估。')+'\n糧食 '+Math.floor(c.food)+'，移民需超過 '+m.foodRequired+'\n出生家庭：'+(m.eligibleParents?'已有合適伴侶、健康及同住空位':'暫無同時符合成年伴侶、健康與同住空位的家庭')+'\n新城準備：公庫 '+Math.floor(c.treasury)+'/200 G、木材 '+Math.floor(c.wood)+'/126、糧食 '+Math.floor(c.food)+'/120、合適成年人 '+m.adultSettlers+'/8；仍需連通道路及可建新址。\n'+(c.constructionStatus||'尚無近期工程紀錄')+'\n全域開局至今：出生 '+census.births+'、移入 '+census.arrivals+'、離世 '+census.departures+'。';
+}
+function renderTreasurySummary(){
+ if(!player||!cities.capital)return;const c=cities[mode==='god'?selectedCity:playerCity().id],r=c.budgetReport;
+ $('treasuryReport').textContent=c.name+'｜公庫餘額 '+Math.floor(c.treasury)+' G\n昨日店鋪稅 '+r.tax+' G｜昨日公共補助 '+r.spent+' G\n其他交易、薪資與建設直接計入公庫餘額。\n新城啟動需200 G：'+(c.treasury>=200?'資金足夠，另需物資、人員及新址。':'尚差 '+Math.ceil(200-c.treasury)+' G；物資充足也需要籌備這筆資金。');
+}
+function refresh(){
+ syncCity();const people=managementVisible('panel-people'),economy=managementVisible('panel-economy'),city=managementVisible('panel-cities'),research=managementVisible('panel-research'),policyVisible=managementVisible('panel-policy');
+ if(city||research)renderCivilization();
+ if(economy){renderAgriculture();renderFreight();renderBusiness();commercePanel()}
+ if(policyVisible){renderGovernance();renderWorldScale();renderOffline();renderTreasurySummary();$('simulationQuality').value=simulationMode;$('simulationReport').textContent=simulationMode==='full'?'所有城市維持完整規劃。':'近景與貨運逐分鐘行走；遠城共用路線、每10分鐘整批結算位置與民生，例行工作每40分鐘評估。庫存與居民保留，定位城市後恢復細節。';$('taxPolicy').value=(cities[selectedCity]?.policy||policy).tax;$('servicePolicy').value=(cities[selectedCity]?.policy||policy).services;$('cityReport').textContent='世界種子 '+seed+'\n昨日稅收 '+cities[selectedCity].budgetReport.tax+' G｜公共補助 '+cities[selectedCity].budgetReport.spent+' G\n配送中 '+Object.values(shops).filter(s=>s.delivery).length+' 筆\n分區：住宅綠、農業黃、商業藍、工坊棕、公共紫；選停止繪製返回原工具；自動規劃可清除手繪分區。';renderAssetStatus()}
+ if(managementVisible('panel-life'))renderPlayerLife();
+ refreshWeatherStatus();renderWorldStats();$('clock').textContent='第 '+day()+' 天　'+stamp()+'　'+phase();
+ if(city){$('log').textContent=logs.join('\n');$('log').style.whiteSpace='pre-line';const next=Object.keys(shopDefs).find(k=>!shops[k]);$('growth').textContent='地圖 '+W+' × '+H+'｜商鋪 '+Object.keys(shops).length+' 間\n住宅 '+homeList().length+' 棟｜容量 '+housingCapacity()+' 人｜主城農田 '+targets('farm').length+' 塊\n'+(next?'下一設施：'+shopDefs[next].name+'（人口 '+shopDefs[next].pop+'、木材 '+shopDefs[next].cost+'）':'商鋪持續按人口需求擴展')}
+ if(people){renderPopulationStats();if(selected)$('inspect').textContent=selected.name+'｜'+selected.job+'｜'+selected.action+'｜飢餓 '+Math.round(selected.hunger)+'｜體力 '+Math.round(selected.energy)+'｜金錢 '+selected.money+' G\n年齡 '+selected.age+'｜健康 '+Math.round(selected.health)+'%'+(selected.sickUntil>time?'・生病':'')+'｜住所 '+(selected.home?selected.home.x+','+selected.home.y:'無')+'\n家庭：'+(selected.parents.map(id=>npcIndex.get(id)?.name||'未知').join('、')||'無紀錄')+'\n教育 '+selected.learn+'｜好友 '+(npcIndex.get(selected.friend)?.name||'尚無')+' ('+(selected.affinity||0)+')';renderSelectedLife()}
+ if(people||city)renderVillageOverview(true);
+ if(people&&$('populationDetails')?.open)renderPopulation();
+ refreshArtUI();$('sceneBadge').textContent=room?def(room.id).name+' · '+(shopOpen(room.id)?'營業中':'休息中'):(cities[mode==='god'?selectedCity:cityAt(player.x,player.y)]?.name||'翠河城')+' · '+(mode==='god'?'上帝模式':'降臨模式');drawMini();
+ if(mode==='player')$('hint').textContent=(room?(roomMessage||'WASD 移動至櫃台前按 E；走到門口按 E 離開。')+'\n':'WASD / 方向鍵移動，靠近商鋪按 E 進入。\n')+'背包：糧食 '+player.food+'、木材 '+player.wood+'、金幣 '+player.gold+'、麵包 '+player.bread+'、纖維 '+player.fiber+'、礦石 '+(player.ore||0)+'\n飢餓 '+Math.round(player.hunger)+'%｜體力 '+Math.round(player.energy)+'%｜健康 '+Math.round(player.health??100)+'%｜知識 '+player.knowledge+'｜工具 '+([player.hoe?'鋤頭':'',player.axe?'採集斧':'',player.coat?'外套':''].filter(Boolean).join('、')||'無');
+}
 
 function renderSelectedLife(){
  if(!selected)return;const n=selected,partner=npcIndex.get(n.partnerId),guardians=(n.guardianIds||[]).map(id=>npcIndex.get(id)?.name).filter(Boolean);

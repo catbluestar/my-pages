@@ -1,0 +1,31 @@
+{
+  "label": "v0131-full-functional-pass",
+  "verified": [
+    "34支Node及13項真Chrome回歸通過；3支固定版本字串期望已更新為0.13.1並實際重跑，保留舊失敗紀錄",
+    "原自然第278天490人存檔再跑5天，除版本字串外完整JSON與v0.13逐項相同，人口490與2010G守恆",
+    "人口增長原因／公庫定位與200G新城條件介面、隱藏面板即時切換、54MiB地面快取、讀檔／備份／離線／天氣／農牧／八室及390px通過",
+    "真Chrome另跑90+30天至第121天，人口與資金及存讀檔有效；正式127PNG沿用原bytes"
+  ],
+  "evidence": [
+    "validation/display-regression-v0131.json",
+    "validation/display-model-equivalence-v0131.json",
+    "validation/population-after120-v013.json"
+  ],
+  "nextStep": "以凍結來源完成自然490人原版／新版兩分鐘及萬人工景長時比較，記錄實際最長停頓；已驗證功能保存工程分支後再發布main與核公開。",
+  "schemaVersion": 1,
+  "id": "2026-11-28-000714-v0131-full-functional-pass",
+  "recordedAt": "2026-11-28T00:07:14.510820+08:00",
+  "status": "active",
+  "baseMain": "b25747c31bb851d83a8bc0d919903f8813a8798e",
+  "engineeringHead": "b25747c31bb851d83a8bc0d919903f8813a8798e",
+  "overallPending": [
+    "display_performance",
+    "population_after120"
+  ],
+  "scope": "display performance and post120-day natural population follow-ups",
+  "doNotRedo": [
+    "現行127份正式素材／913來源格不重做（包括新倉庫、運輸員與貨箱）",
+    "分鐘時鐘、平滑四向動畫、分支河網、多城／科技／貿易",
+    "IndexedDB多存檔、自動存檔、備份、十作物／五畜牧及雨雪／住宅修正"
+  ]
+}

@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),{run,el}=require('./helpers/game-vm.cjs')(71);
+run(`paused=true;enableStreamWorld();ensureExplorable(200000,100000);cam={x:24,y:12,z:1};draw();const stableDraw=JSON.stringify(snapshot());const cachedBuilds=overviewGroundStats.builds;draw()`);
+assert(run('stableDraw===JSON.stringify(snapshot())'));assert.equal(run('overviewGroundStats.builds'),run('cachedBuilds'));
+assert(run('overviewGroundStats.pixels<=groundPixelBudget'));
+run(`const loadsBeforeHiddenCity=GenesisStream.store(world).stats.loads;cities={...cities,hidden:GenesisCivilization.city('hidden','畫面外城市',150000,50000)};draw()`);
+assert.equal(run('GenesisStream.store(world).stats.loads'),run('loadsBeforeHiddenCity'),'off-screen city labels cannot generate terrain');
+run(`Object.assign(at(24,12),{type:'road',streetLamp:true});const beforeLampDraw=overviewGroundStats.builds;draw()`);
+assert(run('overviewGroundStats.builds>beforeLampDraw'));assert(run('[...overviewGroundCache.values()].some(c=>c.scene.lamps.some(p=>p.x===24*S&&p.y===12*S))'));
+run(`const untouchedWorld=GenesisStream.create({version:1,width:200000,height:100000,seed:19,terrainVersion:4,patches:[{x:100000,y:50000,values:{type:'house',level:2},removed:[]}]},GenesisWorld.terrainTile),untouchedStore=GenesisStream.store(untouchedWorld),unchangedPatches=JSON.stringify(untouchedStore.encode()),displayEntries=[...untouchedStore.displayEntries()]`);
+assert.equal(run('displayEntries.length'),1);assert.equal(run('displayEntries[0][1]'),'house');assert.equal(run('untouchedStore.stats.loads'),0);assert.equal(run('untouchedStore.revision'),0);assert(run('JSON.stringify(untouchedStore.encode())===unchangedPatches'));
+run(`globalThis.hiddenPanelCalls=0;const originalAgricultureView=renderAgriculture;renderAgriculture=()=>hiddenPanelCalls++`);el('panel-people').hidden=false;el('panel-economy').hidden=true;el('panel-cities').hidden=true;el('panel-policy').hidden=true;el('panel-research').hidden=true;el('panel-life').hidden=true;run('refresh()');assert.equal(run('hiddenPanelCalls'),0);run('renderAgriculture=originalAgricultureView');
+run(`const beforeMiniDraw=JSON.stringify(snapshot());for(let i=0;i<200;i++){drawMini();if(!miniMapWork)break}`);assert(run('JSON.stringify(snapshot())===beforeMiniDraw'));assert(run('miniMapStats.maxBatchCells<=2048'));
+run(`selectedCity='capital';renderPopulation();renderTreasurySummary()`);assert.match(el('populationReport').textContent,/住房容量/);assert.match(el('populationReport').textContent,/全域開局至今/);assert.match(el('treasuryReport').textContent,/新城啟動需200 G/);
+console.log('display: read-only cached ground, bounded pixel memory, off-screen terrain culling, live lamps, lazy saved-patch minimap, hidden panels and population/treasury explanations passed');

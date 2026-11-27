@@ -1,5 +1,5 @@
 'use strict';
-const GENESIS_VERSION='0.13';
+const GENESIS_VERSION='0.13.1';
 const assets=GenesisAssets.create(GENESIS_ASSETS, Image), motion=GenesisMotion.create(), indoorMotion=GenesisMotion.create(), clockScheduler=GenesisClock.create(), art=GenesisArt.create(),sound=GenesisAudio.create(window,localStorage);
 
 const $=id=>document.getElementById(id), canvas=$('map'),ctx=canvas.getContext('2d'),S=24;
@@ -44,7 +44,7 @@ const occupiedAt = (x,y) => (player.x === x && player.y === y) || npcs.some(n =>
 
 let jumpPan=null, suppressMapClick=false;
 
-function startGame(){assets.preload();init();let lastUI=0,lastDraw=-Infinity,lastClock='';function loop(){updateSimulationFocus();const now=performance.now();sound.update({now,weather,hour:hour(),indoor:!!room,hidden:document.hidden,jumping,paused});const heldAction=playerInput.next(now,playerInputEnabled());if(heldAction)act(heldAction);if(now-lastAutoSave>=60000&&$('autoSave').checked&&!jumping&&!transitioning&&!document.hidden){lastAutoSave=now;saveCurrent(true)}if(clockScheduler.ready(now,speed,!paused&&!jumping&&!document.hidden&&!simulationBusy))advanceMinuteAsync().catch(e=>{paused=true;note('世界更新中止：'+e.message)});let clockText='第 '+day()+' 天　'+stamp()+'　'+phase();if(clockText!==lastClock){$('clock').textContent=clockText;lastClock=clockText}if(now-lastDraw>=1000/30){draw();lastDraw=now}if(now-lastUI>200){refresh();lastUI=now}requestAnimationFrame(loop)}loop();}
+function startGame(){assets.preload();init();let lastUI=0,lastDraw=-Infinity,lastClock='';function loop(){updateSimulationFocus();const now=performance.now();sound.update({now,weather,hour:hour(),indoor:!!room,hidden:document.hidden,jumping,paused});const heldAction=playerInput.next(now,playerInputEnabled());if(heldAction)act(heldAction);if(now-lastAutoSave>=60000&&$('autoSave').checked&&!jumping&&!transitioning&&!document.hidden){lastAutoSave=now;saveCurrent(true)}if(clockScheduler.ready(now,speed,!paused&&!jumping&&!document.hidden&&!simulationBusy))advanceMinuteAsync().catch(e=>{paused=true;note('世界更新中止：'+e.message)});let clockText='第 '+day()+' 天　'+stamp()+'　'+phase();if(clockText!==lastClock){$('clock').textContent=clockText;lastClock=clockText}if(now-lastDraw>=1000/30){draw();lastDraw=now}if(miniMapWork&&!document.hidden)drawMini();if(now-lastUI>200){refresh();lastUI=now}requestAnimationFrame(loop)}loop();}
 
 // All domain functions are loaded by the existing script order.
 setupGameControls();
