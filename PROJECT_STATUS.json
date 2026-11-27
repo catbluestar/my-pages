@@ -3,8 +3,8 @@
   "objective": "延續GENESIS現有遊戲，完成2026-11-25確認的七類原始未完成項目；每批驗收／提交／續接，全部完成前不宣稱整體結案。",
   "authorizedAt": "2026-11-25T11:02:44.476156+08:00",
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
-  "status": "active",
-  "currentBatch": "v0.13-local-pass-awaiting-public",
+  "status": "complete",
+  "currentBatch": "all-seven-groups-complete",
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "items": [
     {
@@ -155,34 +155,38 @@
     {
       "id": "world_scale",
       "title": "大型世界與效能",
-      "status": "verified",
+      "status": "complete",
       "acceptance": [
         {
           "requirement": "遠方城市整體聚合，近景切回保留居民／庫存／進度",
-          "status": "verified",
+          "status": "complete",
           "evidence": [
-            "validation/world-offline-audio-v013.json"
+            "validation/world-offline-audio-v013.json",
+            "validation/world-offline-audio-v013-public.json"
           ]
         },
         {
           "requirement": "按區塊載入／卸載的可持續探索世界及舊圖遷移",
-          "status": "verified",
+          "status": "complete",
           "evidence": [
-            "validation/world-offline-audio-v013.json"
+            "validation/world-offline-audio-v013.json",
+            "validation/world-offline-audio-v013-public.json"
           ]
         },
         {
           "requirement": "可控制的關閉後離線演化與重複結算防護",
-          "status": "verified",
+          "status": "complete",
           "evidence": [
-            "validation/world-offline-audio-v013.json"
+            "validation/world-offline-audio-v013.json",
+            "validation/world-offline-audio-v013-public.json"
           ]
         },
         {
           "requirement": "萬人人工壓力及長時間真Chrome耐久測試，記錄條件與實際瓶頸",
-          "status": "verified",
+          "status": "complete",
           "evidence": [
-            "validation/world-offline-audio-v013.json"
+            "validation/world-offline-audio-v013.json",
+            "validation/world-offline-audio-v013-public.json"
           ]
         }
       ],
@@ -193,7 +197,8 @@
         "tests/remote-integration.cjs",
         "tests/offline.test.js"
       ],
-      "verification": "complete local passed; main/public pending"
+      "verification": "complete local and public passed",
+      "publishedCommit": "573be3aeae93471e4f55e3f8f304aa56ab74d811"
     },
     {
       "id": "modularity",
@@ -224,25 +229,28 @@
     {
       "id": "audio_polish",
       "title": "聲音與整體驗收",
-      "status": "verified",
+      "status": "complete",
       "acceptance": [
         {
           "requirement": "遊戲音效與天氣／環境聲，可開關、調音量，經使用者操作才啟動",
-          "status": "verified",
+          "status": "complete",
           "evidence": [
-            "validation/world-offline-audio-v013.json"
+            "validation/world-offline-audio-v013.json",
+            "validation/world-offline-audio-v013-public.json"
           ]
         },
         {
           "requirement": "完整舊功能、可玩流程、手機、長期經濟及版本文件驗收",
-          "status": "verified",
+          "status": "complete",
           "evidence": [
-            "validation/world-offline-audio-v013.json"
+            "validation/world-offline-audio-v013.json",
+            "validation/world-offline-audio-v013-public.json"
           ]
         }
       ],
       "implementation": "implemented",
-      "verification": "complete local passed; main/public pending"
+      "verification": "complete local and public passed",
+      "publishedCommit": "573be3aeae93471e4f55e3f8f304aa56ab74d811"
     }
   ],
   "alreadyAccepted": [
@@ -256,5 +264,9 @@
     "每部分測試後保存不可變checkpoint；來源未變沿用已過測試",
     "生產／經濟變更要新跑三seed10/35/60及120天；瀏覽器耐久另驗不混稱",
     "無任意人口上限，不重做整個遊戲"
-  ]
+  ],
+  "completedAt": "2026-11-27T22:55:00.401801+08:00",
+  "latestFeatureCommit": "573be3aeae93471e4f55e3f8f304aa56ab74d811",
+  "publicUrl": "https://genesis.catbluestar0416.workers.dev/",
+  "completionScope": "2026-11-25 accepted seven-group backlog, including recorded performance limits; not a claim that all future v1.0 ideas are finished."
 }

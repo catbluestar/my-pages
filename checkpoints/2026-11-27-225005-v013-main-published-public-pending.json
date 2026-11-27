@@ -1,0 +1,29 @@
+{
+  "label": "v013-main-published-public-pending",
+  "verified": [
+    "v0.13功能提交573be3aeae93471e4f55e3f8f304aa56ab74d811已更新main及工程分支，均使用expected SHA保護，未強制覆寫",
+    "遠端tree af6397b9675c8c7e780d29828c7d0affccca0c36的415份檔案逐份Git blob完全吻合預期，零新增遺漏；入口／部署與所有PNG原bytes不變",
+    "完整本機驗收證據及歷次續接點已包含於功能提交"
+  ],
+  "evidence": [
+    "validation/world-offline-audio-v013.json",
+    "https://github.com/catbluestar/my-pages/commit/573be3aeae93471e4f55e3f8f304aa56ab74d811"
+  ],
+  "nextStep": "核正式網站24份來源SHA，再跑真Chrome線上世界／聲音／離線／備份／既有遊戲流程；通過後寫完整公開證據與完成快照，將七類狀態標complete並提交。公開未驗之前維持active。",
+  "schemaVersion": 1,
+  "id": "2026-11-27-225005-v013-main-published-public-pending",
+  "recordedAt": "2026-11-27T22:50:05.198238+08:00",
+  "status": "active",
+  "baseMain": "573be3aeae93471e4f55e3f8f304aa56ab74d811",
+  "engineeringHead": "573be3aeae93471e4f55e3f8f304aa56ab74d811",
+  "overallPending": [
+    "world_scale",
+    "audio_polish"
+  ],
+  "scope": "all seven original backlog groups; this is a partial checkpoint",
+  "doNotRedo": [
+    "現行127份正式素材／913來源格不重做（包括新倉庫、運輸員與貨箱）",
+    "分鐘時鐘、平滑四向動畫、分支河網、多城／科技／貿易",
+    "IndexedDB多存檔、自動存檔、備份、十作物／五畜牧及雨雪／住宅修正"
+  ]
+}

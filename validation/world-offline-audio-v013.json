@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "version": "0.13",
   "recordedAt": "2026-11-27T22:47:46.622222+08:00",
-  "status": "complete local acceptance; main publication and public verification pending",
+  "status": "complete local acceptance; public verification passed separately",
   "scope": [
     "world_scale",
     "audio_polish"
@@ -2341,5 +2341,10 @@
     "maximumFrameMs": "Maximum callback interval across whole run.",
     "maxTaskMs": "Maximum synchronous browser long task across whole run.",
     "inputRoundTripMs": "Playwright zoom-in plus zoom-out round trip, includes tool/browser delay."
+  },
+  "publicVerification": {
+    "status": "passed",
+    "evidence": "validation/world-offline-audio-v013-public.json",
+    "featureCommit": "573be3aeae93471e4f55e3f8f304aa56ab74d811"
   }
 }

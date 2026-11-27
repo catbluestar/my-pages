@@ -1,0 +1,28 @@
+{
+  "label": "v013-public-world-offline-pass",
+  "verified": [
+    "正式網站24份入口／JS／CSS／manifest完整SHA全部與573be3ae吻合",
+    "公開Chrome世界／聲音／巨大世界全覽與鏡頭遷移／可見人物逐分鐘／390px通過，零頁面或素材HTTP錯誤",
+    "公開Chrome兩分頁真實離線10分鐘競爭只提交一次，輸方讀回一致並續跑另10分鐘；2010G與匯出／重設／匯入／讀檔通過"
+  ],
+  "evidence": [
+    "validation/v013-public-progress.json"
+  ],
+  "nextStep": "完成仍在跑的其餘6項公開Chrome回歸，再寫完整公開證據、七項complete及完成快照並提交GitHub。",
+  "schemaVersion": 1,
+  "id": "2026-11-27-225433-v013-public-world-offline-pass",
+  "recordedAt": "2026-11-27T22:54:33.755927+08:00",
+  "status": "active",
+  "baseMain": "573be3aeae93471e4f55e3f8f304aa56ab74d811",
+  "engineeringHead": "573be3aeae93471e4f55e3f8f304aa56ab74d811",
+  "overallPending": [
+    "world_scale",
+    "audio_polish"
+  ],
+  "scope": "all seven original backlog groups; this is a partial checkpoint",
+  "doNotRedo": [
+    "現行127份正式素材／913來源格不重做（包括新倉庫、運輸員與貨箱）",
+    "分鐘時鐘、平滑四向動畫、分支河網、多城／科技／貿易",
+    "IndexedDB多存檔、自動存檔、備份、十作物／五畜牧及雨雪／住宅修正"
+  ]
+}
