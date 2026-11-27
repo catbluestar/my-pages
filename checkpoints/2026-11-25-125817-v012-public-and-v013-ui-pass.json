@@ -1,0 +1,28 @@
+{
+  "label": "v012-public-and-v013-ui-pass",
+  "verified": [
+    "v0.12已發布f2bc63b6；公開24來源SHA、商業／家庭／治理真Chrome均通過，七項中五項已完成",
+    "v0.13真Chrome：200億虛擬格、96區上限、顯示不改存檔、實際音訊／靜音／不自動播放、離線取消48分鐘並保存、續跑／略過、不同分頁CAS只一份成功、IndexedDB與390px通過"
+  ],
+  "evidence": [
+    "validation/commerce-life-civic-v012-public.json",
+    "tests/world-offline-audio-browser.cjs"
+  ],
+  "nextStep": "萬人場景首次耗時異常，正用有時限CPU分析找原因；修正後再驗1萬人／長時Chrome與全版v0.13新長測，不能宣稱萬人已通過。",
+  "schemaVersion": 1,
+  "id": "2026-11-25-125817-v012-public-and-v013-ui-pass",
+  "recordedAt": "2026-11-25T12:58:17.371113+08:00",
+  "status": "active",
+  "baseMain": "f2bc63b68bb2cc3480bafb8b11e4afd7c67bef43",
+  "engineeringHead": "f2bc63b68bb2cc3480bafb8b11e4afd7c67bef43",
+  "overallPending": [
+    "world_scale",
+    "audio_polish"
+  ],
+  "scope": "all seven original backlog groups; this is a partial checkpoint",
+  "doNotRedo": [
+    "現行127份正式素材／913來源格不重做（包括新倉庫、運輸員與貨箱）",
+    "分鐘時鐘、平滑四向動畫、分支河網、多城／科技／貿易",
+    "IndexedDB多存檔、自動存檔、備份、十作物／五畜牧及雨雪／住宅修正"
+  ]
+}

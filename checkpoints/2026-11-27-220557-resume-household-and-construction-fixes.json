@@ -1,0 +1,36 @@
+{
+  "label": "resume-household-and-construction-fixes",
+  "verified": [
+    "GitHub main與工程分支仍為f2bc63b6；本機／凍結來源一致，入口與部署未變",
+    "家庭信任進度保持0–3、等待雙方完成；v0.12歷史超額值讀取後修復，單元及實際存讀檔整合通過",
+    "修正後三種子10／35／60及120天Node金流守恆通過（建設範圍修改後正再跑新dense／streaming長測）",
+    "新建設搜尋在200億虛擬格僅檢查已開發街區；遠方有人居住分區仍可繼續擴張，路燈及城市／遠景整合通過"
+  ],
+  "evidence": [
+    "tests/life.test.js",
+    "tests/life-integration.cjs",
+    "tests/construction-streaming.cjs",
+    "tests/city-consistency.cjs"
+  ],
+  "limitations": [
+    "前一次萬人耐久揭露全圖建設掃描卡頓，該輪停止不算通過；保留endurance-attempt-1證據",
+    "120天Chrome前一次僅因測試未展開時間選單而停止，已修測試並啟動新一輪"
+  ],
+  "nextStep": "等待並檢查本輪120天Chrome、15分鐘萬人耐久、dense／streaming多seed及120天新長測；補全回歸、文件與工程提交，正式公開驗證通過後才結案。",
+  "schemaVersion": 1,
+  "id": "2026-11-27-220557-resume-household-and-construction-fixes",
+  "recordedAt": "2026-11-27T22:05:57.712155+08:00",
+  "status": "active",
+  "baseMain": "f2bc63b68bb2cc3480bafb8b11e4afd7c67bef43",
+  "engineeringHead": "f2bc63b68bb2cc3480bafb8b11e4afd7c67bef43",
+  "overallPending": [
+    "world_scale",
+    "audio_polish"
+  ],
+  "scope": "all seven original backlog groups; this is a partial checkpoint",
+  "doNotRedo": [
+    "現行127份正式素材／913來源格不重做（包括新倉庫、運輸員與貨箱）",
+    "分鐘時鐘、平滑四向動畫、分支河網、多城／科技／貿易",
+    "IndexedDB多存檔、自動存檔、備份、十作物／五畜牧及雨雪／住宅修正"
+  ]
+}

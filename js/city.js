@@ -120,8 +120,7 @@ root.GenesisCity={zones,zoneFor,preferred,accepts,daily};
       if(!a||typeof a!=='object'||Array.isArray(a)||!finite(a.feed)||!integer(a.nextPenId)||a.nextPenId<1||!products(a.production)||!a.harvests||Array.isArray(a.harvests)||Object.entries(a.harvests).some(([id,n])=>!isCrop(id)||!finite(n))||!Number.isSafeInteger(a.lastPastureDay)||a.lastPastureDay< -1)return false;
     }
     if(data.player?.feed!=null&&!finite(data.player.feed)||data.player?.cropChoice!=null&&!isCrop(data.player.cropChoice)||data.player?.livestockChoice!=null&&!isSpecies(data.player.livestockChoice))return false;
-    for(let i=0;i<(data.world?.length||0);i++){
-      const tile=data.world[i];if(!tile||typeof tile!=='object'||Array.isArray(tile))return false;
+    for(const [i,tile]of (data.world||[]).entries()){if(!tile||typeof tile!=='object'||Array.isArray(tile))return false;
       if(tile.pastureAccess!=null&&typeof tile.pastureAccess!=='boolean')return false;
       if(tile.cropId!=null&&!isCrop(tile.cropId)||tile.cropLocked!=null&&typeof tile.cropLocked!=='boolean')return false;
       if(tile.type!=='pasture')continue;
@@ -329,12 +328,34 @@ function editMapTile(x,y,type) {
   invalidate();
 }
 
+
+// Search developed districts and nearby streets. The windows grow with actual
+// construction, so unexplored world area is irrelevant and distant inhabited
+// districts remain available without a fixed city/population boundary.
+function constructionLayout(){
+ const key=activeCity+':constructionLayout';if(cache[key])return cache[key];
+ const city=cities[activeCity],rows=new Map();
+ function include(x,y,radius){
+  const left=Math.max(15,x-radius),right=Math.min(W-3,x+radius),top=Math.max(3,y-radius),bottom=Math.min(H-3,y+radius);if(left>right||top>bottom)return;
+  for(let b=top;b<=bottom;b++){if(!rows.has(b))rows.set(b,[]);rows.get(b).push([left,right])}
+ }
+ include(city.x,city.y,24);
+ for(const type of ['house','farm','hall','pasture','warehouse'])for(const p of targets(type))include(p.x,p.y,8);
+ for(const shop of Object.values(shops))if((shop.city||'capital')===activeCity)include(shop.x,shop.y,8);
+ for(const p of ensureWorldIndex().claimedPositions('road',activeCity))include(p.x,p.y,2);
+ let cellCount=0;for(const [y,intervals]of rows){const merged=[];for(const interval of intervals.sort((a,b)=>a[0]-b[0]||a[1]-b[1])){const last=merged.at(-1);if(last&&interval[0]<=last[1]+1)last[1]=Math.max(last[1],interval[1]);else merged.push([...interval])}rows.set(y,merged);cellCount+=merged.reduce((sum,p)=>sum+p[1]-p[0]+1,0)}
+ const sortedRows=[...rows.keys()].sort((a,b)=>a-b);
+ return cache[key]={cellCount,contains(x,y){const intervals=rows.get(y);if(!intervals)return false;let low=0,high=intervals.length-1;while(low<=high){const middle=(low+high)>>1,interval=intervals[middle];if(x<interval[0])high=middle-1;else if(x>interval[1])low=middle+1;else return true}return false},*cells(){for(const y of sortedRows)for(const [left,right]of rows.get(y))for(let x=left;x<=right;x++)yield {x,y}}};
+}
+function* constructionCells(){if(GenesisStream.is(world)){yield* constructionLayout().cells();return}for(let y=3;y<H-2;y++)for(let x=15;x<W-2;x++)yield {x,y}}
+const constructionSearchStats={lastCells:0};
+
 function findConstructionSite(type,occupied,houseSize=2,allowWoodland=false) {
   const commercial=isShop(type), existing=Object.values(shops),city=cities[activeCity];
   const distance=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
   const homes=commercial?homeList():[], reachable=reachableTiles();
-  let best=null;const pastureSites=[];
-  for(let y=3;y<H-2;y++)for(let x=15;x<W-2;x++){
+  let best=null;const pastureSites=[];constructionSearchStats.lastCells=0;
+  for(const {x,y}of constructionCells()){constructionSearchStats.lastCells++;
     const p={x,y},tile=at(x,y);
     const woodland=(commercial||allowWoodland)&&tile.type==='tree'&&(!tile.zone||tile.zone==='auto');
     if(cityAt(x,y)!==activeCity||(tile.type!=='grass'&&!woodland)||tile.streetLamp||occupied.has(y*W+x)||

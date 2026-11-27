@@ -1,6 +1,7 @@
 const assert=require('node:assert/strict');const {run,el}=require('./helpers/game-vm.cjs')(11);
 (async()=>{
 run(`paused=true;world=world.map(()=>({type:'grass',city:'capital',zone:'auto'}));chunkWorld.rebuild(world,W,H);for(const n of npcs){n.x=24;n.y=12;n.home=null}player.x=21;player.y=12;food=1000;wood=400;ore=50;treasury=2000;shops={};invalidate();initializeLogistics()`);
+if(process.env.GENESIS_STREAM_TEST==='1')run('enableStreamWorld()');
 assert(run('buildWarehouse({x:30,y:14})'));assert.equal(run('ore'),46);assert.equal(run('treasury'),1960);assert.equal(run("wood+world.filter(t=>t.type==='road').length"),352);assert(!run('walk(30,14)'));assert(run('pastureReservation(30,15)'));
 run("const city=cities.capital,state=city.logistics,wh=state.warehouses[0],carrier=npcs[0];carrier.job='運輸員';carrier.age=30;carrier.shop=null;carrier.x=24;carrier.y=12;const initialFood=food;const task=GenesisLogistics.order(city,cityReserveInventory(),localShipmentPoint('reserve','capital'),localShipmentPoint('warehouse',wh.id),{food:12},time)");
 assert.equal(run('food'),988);assert.equal(run('wh.stock.food'),0);assert(run('workLocalFreight(carrier)'));assert.equal(run('task.status'),'carrying');assert.equal(run('wh.stock.food'),0,'pickup is not warehouse arrival');

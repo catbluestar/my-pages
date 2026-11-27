@@ -1,0 +1,32 @@
+{
+  "label": "v013-long-simulation-and-backup-pass",
+  "verified": [
+    "最終來源33支Node單元／整合通過；dense與streaming各新三seed10／35／60及120天通過，26個長測取樣金流守恆",
+    "真Chrome90+30天、120天IndexedDB讀檔及390px通過；第121天236居民、2010G守恆",
+    "80城萬人Node及建設tick24／48通過，建地候選每城2401格，不再掃54萬格世界",
+    "兩分頁實際離線模擬只提交一份10分鐘結果；失敗方讀回勝方並可續跑；串流世界實際匯出／新世界／匯入另一欄位／讀取通過",
+    "15分鐘萬人Chrome耐久進行中，已越過首日中午／傍晚建設；先前卡頓失敗輪保留，不列為通過"
+  ],
+  "evidence": [
+    "validation/world-v013-progress.json",
+    "tests/offline-race-browser.cjs",
+    "tests/construction-streaming.cjs"
+  ],
+  "nextStep": "保存本批工程分支；等待最終萬人耐久與11組Chrome回歸，更新完整結果後發布main並核對正式網站，不得只停在工程保存。",
+  "schemaVersion": 1,
+  "id": "2026-11-27-221751-v013-long-simulation-and-backup-pass",
+  "recordedAt": "2026-11-27T22:17:51.065558+08:00",
+  "status": "active",
+  "baseMain": "f2bc63b68bb2cc3480bafb8b11e4afd7c67bef43",
+  "engineeringHead": "f2bc63b68bb2cc3480bafb8b11e4afd7c67bef43",
+  "overallPending": [
+    "world_scale",
+    "audio_polish"
+  ],
+  "scope": "all seven original backlog groups; this is a partial checkpoint",
+  "doNotRedo": [
+    "現行127份正式素材／913來源格不重做（包括新倉庫、運輸員與貨箱）",
+    "分鐘時鐘、平滑四向動畫、分支河網、多城／科技／貿易",
+    "IndexedDB多存檔、自動存檔、備份、十作物／五畜牧及雨雪／住宅修正"
+  ]
+}

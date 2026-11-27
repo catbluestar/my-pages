@@ -1,0 +1,37 @@
+{
+  "label": "world-stream-remote-targeted-pass",
+  "verified": [
+    "地圖串流純規則：四版生成器、96區LRU、巢狀變更、讀取不改存檔及座標驗證通過",
+    "世界整合：超2^32格虛擬範圍、舊圖逐格相同、跨河橋梁稀疏尋路、顯示不改snapshot與存讀檔通過",
+    "遠城：抵達才採收、路線共用、堵路留置、金流守恆與近景還原通過；同一套實體物流在串流模式完整整合通過",
+    "離線純規則：時間差、時鐘倒退、分段執行、取消及剩餘分鐘續跑通過；CAS與音效真Chrome待驗"
+  ],
+  "evidence": [
+    "tests/streaming.test.js",
+    "tests/streaming-integration.cjs",
+    "tests/remote-integration.cjs",
+    "tests/offline.test.js",
+    "tests/logistics-integration.cjs"
+  ],
+  "nextStep": "發布已凍結且全驗的v0.12；繼續v0.13離線／聲音／分區真Chrome、萬人壓力、長時瀏覽器及新經濟長測。",
+  "schemaVersion": 1,
+  "id": "2026-11-25-124548-world-stream-remote-targeted-pass",
+  "recordedAt": "2026-11-25T12:45:48.788311+08:00",
+  "status": "active",
+  "baseMain": "8feee2707db46b23b6a5b89a690c58fc1204d333",
+  "engineeringHead": "8feee2707db46b23b6a5b89a690c58fc1204d333",
+  "overallPending": [
+    "commerce",
+    "npc_life",
+    "governance",
+    "world_scale",
+    "modularity",
+    "audio_polish"
+  ],
+  "scope": "all seven original backlog groups; this is a partial checkpoint",
+  "doNotRedo": [
+    "現行127份正式素材／913來源格不重做（包括新倉庫、運輸員與貨箱）",
+    "分鐘時鐘、平滑四向動畫、分支河網、多城／科技／貿易",
+    "IndexedDB多存檔、自動存檔、備份、十作物／五畜牧及雨雪／住宅修正"
+  ]
+}

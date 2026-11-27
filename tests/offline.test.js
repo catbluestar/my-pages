@@ -1,0 +1,5 @@
+const assert=require('node:assert/strict');require('../js/clock.js');const O=GenesisOffline;
+(async()=>{
+assert.equal(O.pending({enabled:false,savedAt:0,pendingMinutes:25},100000),0);assert.equal(O.pending({enabled:true,savedAt:10000,pendingMinutes:5},12500),7);assert.equal(O.pending({enabled:true,savedAt:10000,pendingMinutes:5},9000),5);assert(!O.valid({enabled:true,savedAt:-1,pendingMinutes:0}));assert(!O.valid({enabled:true,savedAt:0,pendingMinutes:NaN}));
+let clock=0,advanced=0,cancel=false,yields=0;const first=await O.run({remaining:25,advance(){advanced++;clock+=5},now:()=>clock,stop:()=>cancel,progress(){cancel=true},async yield(){yields++}});assert.equal(first,23);assert.equal(advanced,2);assert.equal(yields,1);cancel=false;assert.equal(await O.run({remaining:first,advance(){advanced++;clock+=5},now:()=>clock,stop:()=>cancel,async yield(){yields++}}),0);assert.equal(advanced,25);assert(yields>1);await assert.rejects(()=>O.run({remaining:Infinity}));console.log('offline: opt-in, elapsed/future clock, bounded slices, cancellation and exact remaining-minute resume passed');
+})().catch(e=>{console.error(e);process.exitCode=1});

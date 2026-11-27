@@ -1,7 +1,7 @@
 {
   "version": "0.11-logistics",
   "recordedAt": "2026-11-25T11:25:35.815469+08:00",
-  "status": "3 new original PNGs: source/native and actual game-scale review passed; targeted Chrome passed; full regression/publication pending",
+  "status": "accepted: original PNG/source review, full local regression and public v0.11 verification passed",
   "sourceLedger": "art-review/deliveries/logistics-v011.json",
   "sourceCommit": "fe2438944e2613b0583f8212088c549d9847feab",
   "artistConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
@@ -76,5 +76,14 @@
     "mobile390": "passed",
     "errors": [],
     "httpErrors": []
+  },
+  "engineeringAcceptance": {
+    "publishedCommit": "8feee2707db46b23b6a5b89a690c58fc1204d333",
+    "evidence": [
+      "validation/logistics-v011-complete.json",
+      "validation/logistics-v011-public.json"
+    ],
+    "statusConfirmedOn": "2026-11-27",
+    "note": "Maintains original PNG bytes and original source ledger; no new art."
   }
 }

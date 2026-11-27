@@ -1,9 +1,15 @@
 # GENESIS 開發續接點
 
-[2026-11-25-124604-v012-full-local-pass](checkpoints/2026-11-25-124604-v012-full-local-pass.json)。
+更新：2026-11-27T22:17:51.065558+08:00。[目前快照](checkpoints/2026-11-27-221751-v013-long-simulation-and-backup-pass.json)。
 
-v0.12商業／生活／治理／模組化完整本機驗證通過，準備發布及公開驗證。現行127PNG／913格保留。
+**原規劃七類未完成工作持續開發中。** 現行清單見[BACKLOG.md](BACKLOG.md)／[PROJECT_STATUS.json](PROJECT_STATUS.json)。
 
-Publish only this v0.12 snapshot, verify public hashes and commerce/life/governance; continue working v0.13 world/offline/audio, 10k and longChrome.
+- 已驗證：最終來源33支Node單元／整合通過；dense與streaming各新三seed10／35／60及120天通過，26個長測取樣金流守恆
+- 已驗證：真Chrome90+30天、120天IndexedDB讀檔及390px通過；第121天236居民、2010G守恆
+- 已驗證：80城萬人Node及建設tick24／48通過，建地候選每城2401格，不再掃54萬格世界
+- 已驗證：兩分頁實際離線模擬只提交一份10分鐘結果；失敗方讀回勝方並可續跑；串流世界實際匯出／新世界／匯入另一欄位／讀取通過
+- 已驗證：15分鐘萬人Chrome耐久進行中，已越過首日中午／傍晚建設；先前卡頓失敗輪保留，不列為通過
 
-BACKLOG.md與PROJECT_STATUS.json保持active，剩餘大型世界／離線／聲音／萬人／長時Chrome未完，不得結案。
+下一步：保存本批工程分支；等待最終萬人耐久與11組Chrome回歸，更新完整結果後發布main並核對正式網站，不得只停在工程保存。
+
+整體待辦：world_scale, audio_polish；單批完成不能清空整體清單。正式視覺只交指定ChatGPT，不再傳舊對話。保留現有127PNG及歷史測試與快照。

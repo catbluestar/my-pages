@@ -14,6 +14,10 @@ function inventory(city,key,delta=0){if(key==='feed'){const a=root.GenesisAgricu
 function order(from,to,key,quantity,path){if(!['food','wood','ore','fiber','feed'].includes(key)||from.id===to.id||!Number.isInteger(quantity)||quantity<1||!path||path.length<2)return null;const price=key==='food'?Math.max(1,from.price):key==='ore'?3:key==='feed'?1:2,cost=quantity*price;if(inventory(from,key)<quantity||to.treasury<cost)return null;inventory(from,key,-quantity);to.treasury-=cost;from.treasury+=cost;return {from:from.id,to:to.id,key,quantity,cost,path,index:0}}
 function advance(shipments,cities,walk){const remaining=[];for(const s of shipments){const next=s.path[s.index+1];if(!next||!cities[s.to]){if(!next&&cities[s.to])inventory(cities[s.to],s.key,s.quantity);else remaining.push(s);continue}if(!walk(next.x,next.y)){s.blocked=true;remaining.push(s);continue}s.blocked=false;s.index++;if(s.index===s.path.length-1)inventory(cities[s.to],s.key,s.quantity);else remaining.push(s)}return remaining}
 function validState(d){
+ if(!d||typeof d!=='object')return false;
+ if(d.streamWorld){try{d={...d,world:root.GenesisStream.view(d)}}catch(e){return false}}
+ if(typeof validRemoteState==='function'&&!validRemoteState(d))return false;
+ if(root.GenesisOffline&&!root.GenesisOffline.valid(d.offline))return false;
  if(root.GenesisCivic&&!root.GenesisCivic.validState(d))return false;
  if(root.GenesisLife&&!root.GenesisLife.validState(d))return false;
  if(root.GenesisCommerce&&!root.GenesisCommerce.validState(d))return false;

@@ -83,7 +83,7 @@ function prepareVillageResidents(residents){
 function nearbyResident(n){
   let best=null,score=Infinity;
   for(let y=Math.floor(n.y/4)-2;y<=Math.floor(n.y/4)+2;y++)for(let x=Math.floor(n.x/4)-2;x<=Math.floor(n.x/4)+2;x++){
-    for(const other of villageBuckets.get(x+','+y)||[]){
+    const neighbours=villageBuckets.get(x+','+y)||[],offset=(n.id+Math.floor(time/144))%Math.max(1,neighbours.length);for(let i=0;i<Math.min(16,neighbours.length);i++){const other=neighbours[(offset+i)%neighbours.length];
       if(other===n||other.shop||other.routine==='sleep')continue;
       const d=Math.abs(other.x-n.x)+Math.abs(other.y-n.y);
       const value=d-(n.friend===other.id?4:0);
@@ -105,7 +105,7 @@ function residentCommunityTime(n){
   if(n.hunger>60||n.health<65||n.energy<30)return false;
   const today=Math.floor(minutes()/1440);
   if(routine==='lunch'){
-    travelIntents.delete(n);n.action='午餐與小憩';n.energy=Math.min(100,n.energy+2);
+    travelIntents.delete(n);delete n.remoteJourney;n.action='午餐與小憩';n.energy=Math.min(100,n.energy+2);
     if(n.hunger>35&&food>=1){food--;n.hunger=Math.max(0,n.hunger-25);const paid=Math.min(n.money,price);n.money-=paid;treasury+=paid}
     return true;
   }
@@ -127,7 +127,7 @@ function residentCommunityTime(n){
   if(other){
     n.action='與 '+other.name+' 交流';
     if(adjacent(n,other)){
-      travelIntents.delete(n);
+      travelIntents.delete(n);delete n.remoteJourney;
       const pair=[n.id,other.id].sort((a,b)=>a-b).join(':');
       if(!villagePairs.has(pair)&&n.lastSocialDay!==today&&other.lastSocialDay!==today){
         villagePairs.add(pair);n.lastSocialDay=other.lastSocialDay=today;n.socialNeed=Math.max(0,n.socialNeed-20);other.socialNeed=Math.max(0,other.socialNeed-20);
@@ -219,6 +219,7 @@ function agricultureOverview(id=activeCity){
  return agricultureCache.cities.get(id)||{counts:{},farms:0,pens:[]};
 }
 function initializeAgriculture(newWorld=false){
+ primeCityTerrain();
  for(const c of Object.values(cities))GenesisAgriculture.ensureCity(c);
  player.feed??=0;player.cropChoice??='wheat';player.livestockChoice??='chicken';
  let i=0;const ids=Object.keys(GenesisAgriculture.crops);
@@ -274,6 +275,7 @@ function pastureReservation(x,y){return !!at(x,y)?.pastureAccess||!!at(x,y)?.log
 function pastureAccess(x,y){
  const city=cities[activeCity],goal={x,y:y+1},blocked=new Set(buildingCells(x,y,2).map(p=>p.y*W+p.x));
  if(!walk(goal.x,goal.y)||!walk(city.x,city.y))return null;
+ if(GenesisStream.is(world))return sparseRoute(city,goal,blocked)?.slice(1).reverse()||null;
  const start=city.y*W+city.x,end=goal.y*W+goal.x,parents=new Int32Array(W*H);parents.fill(-1);
  if(blocked.has(start))return null;const queue=[start];parents[start]=start;
  for(let i=0;i<queue.length;i++){
@@ -374,7 +376,7 @@ function removeEmptyPasture(point){
  'use strict';
  const activities={work:'工作',family:'家庭時光',social:'鄰里交流',study:'學習',rest:'休息'};
  function ensure(n){
-  n.lifeVersion=1;n.partnerId??=null;n.partnerSinceDay??=null;n.widowedDay??=null;n.guardianIds??=[];if(n.age>=18)n.guardianIds=[];n.relations??={};n.courtshipPeer??=null;n.courtshipDays??=0;n.lastCourtshipDay??=-1;n.profession??={rank:Math.min(4,Math.floor((n.skill||0)/25)),actions:0,lastWorkTick:0};return n;
+  n.lifeVersion=1;n.partnerId??=null;n.partnerSinceDay??=null;n.widowedDay??=null;n.guardianIds??=[];if(n.age>=18)n.guardianIds=[];n.relations??={};n.courtshipPeer??=null;n.courtshipDays??=0;if(Number.isSafeInteger(n.courtshipDays)&&n.courtshipDays>3)n.courtshipDays=3;n.lastCourtshipDay??=-1;n.profession??={rank:Math.min(4,Math.floor((n.skill||0)/25)),actions:0,lastWorkTick:0};return n;
  }
  function related(a,b){return a.parents?.includes(b.id)||b.parents?.includes(a.id)||(a.parents||[]).some(id=>b.parents?.includes(id))}
  function relation(a,b,amount){
@@ -402,7 +404,7 @@ function removeEmptyPasture(point){
     if(n.partnerId||n.lastCourtshipDay===day)continue;
     const other=Object.keys(n.relations).map(id=>index.get(Number(id))).filter(o=>o&&adultSet.has(o)).find(o=>o!==n&&!o.partnerId&&!related(n,o)&&Math.abs(n.age-o.age)<=20&&(n.relations[o.id]||0)>=40&&(o.relations[n.id]||0)>=40&&o.lastCourtshipDay!==day);
     if(!other)continue;
-    for(const [a,b]of [[n,other],[other,n]]){a.courtshipDays=a.courtshipPeer===b.id?a.courtshipDays+1:1;a.courtshipPeer=b.id;a.lastCourtshipDay=day}
+    for(const [a,b]of [[n,other],[other,n]]){a.courtshipDays=a.courtshipPeer===b.id?Math.min(3,a.courtshipDays+1):1;a.courtshipPeer=b.id;a.lastCourtshipDay=day}
     if(n.courtshipDays>=3&&other.courtshipDays>=3){for(const [a,b]of [[n,other],[other,n]]){a.partnerId=b.id;a.partnerSinceDay=day;a.courtshipDays=0}formed.push([n.id,other.id])}
    }
    for(const child of group.filter(n=>n.age<18)){const carers=(child.parents||[]).map(id=>index.get(id)).filter(n=>n&&adultSet.has(n));for(const adult of adults.slice(0,2))if(carers.length<2&&!carers.includes(adult))carers.push(adult);child.guardianIds=carers.slice(0,2).map(n=>n.id)}
@@ -422,7 +424,7 @@ function removeEmptyPasture(point){
  function validState(data){
   const list=data.npcs||[],index=new Map(list.map(n=>[n.id,n]));
   for(const n of list){if(n.lifeVersion==null)continue;
-   if(n.lifeVersion!==1||n.partnerId!=null&&(!Number.isSafeInteger(n.partnerId)||n.partnerId===n.id||n.age<18||!index.has(n.partnerId)||index.get(n.partnerId).age<18||index.get(n.partnerId).partnerId!==n.id)||!Array.isArray(n.guardianIds)||n.guardianIds.length>2||n.guardianIds.some(id=>!Number.isSafeInteger(id)||!index.has(id)||index.get(id).age<18)||!n.relations||Array.isArray(n.relations)||Object.keys(n.relations).length>8||Object.entries(n.relations).some(([id,value])=>!/^\d+$/.test(id)||!Number.isFinite(value)||value<0||value>100)||!Number.isInteger(n.courtshipDays)||n.courtshipDays<0||n.courtshipDays>3||!Number.isSafeInteger(n.lastCourtshipDay)||n.lastCourtshipDay< -1||!n.profession||!Number.isInteger(n.profession.rank)||n.profession.rank<0||n.profession.rank>4||!Number.isSafeInteger(n.profession.actions)||n.profession.actions<0||!Number.isSafeInteger(n.profession.lastWorkTick)||n.profession.lastWorkTick<0)return false;
+   if(n.lifeVersion!==1||n.partnerId!=null&&(!Number.isSafeInteger(n.partnerId)||n.partnerId===n.id||n.age<18||!index.has(n.partnerId)||index.get(n.partnerId).age<18||index.get(n.partnerId).partnerId!==n.id)||!Array.isArray(n.guardianIds)||n.guardianIds.length>2||n.guardianIds.some(id=>!Number.isSafeInteger(id)||!index.has(id)||index.get(id).age<18)||!n.relations||Array.isArray(n.relations)||Object.keys(n.relations).length>8||Object.entries(n.relations).some(([id,value])=>!/^\d+$/.test(id)||!Number.isFinite(value)||value<0||value>100)||!Number.isInteger(n.courtshipDays)||n.courtshipDays<0||n.courtshipDays>3&&data.gameVersion!=='0.12'||!Number.isSafeInteger(n.lastCourtshipDay)||n.lastCourtshipDay< -1||!n.profession||!Number.isInteger(n.profession.rank)||n.profession.rank<0||n.profession.rank>4||!Number.isSafeInteger(n.profession.actions)||n.profession.actions<0||!Number.isSafeInteger(n.profession.lastWorkTick)||n.profession.lastWorkTick<0)return false;
   }
   if(data.player?.career&&Object.entries(data.player.career).some(([key,xp])=>!['farming','gathering','mining','husbandry','trade'].includes(key)||!Number.isSafeInteger(xp)||xp<0||xp>1000))return false;
   return true;

@@ -120,3 +120,42 @@
   }
   root.GenesisArt={directions,jobs,facing,pathFacing,connections,portrait,workBody,create,createWeather,weatherSprites};
 })(typeof window==='undefined'?globalThis:window);
+
+(function(root){
+'use strict';
+function create(host,local){
+ let preferences={enabled:false,muted:false,volume:.2};try{const saved=JSON.parse(local.getItem('genesis-audio-v1')||'null');if(saved)preferences={enabled:saved.enabled===true,muted:saved.muted===true,volume:Number.isFinite(saved.volume)?Math.max(0,Math.min(1,saved.volume)):.2}}catch(e){}
+ let context=null,master=null,ambience=null,filter=null,source=null,analyser=null,lastAmbient=-Infinity,lastStep=-Infinity,silent=true;const voices=new Set(),stats={effects:0,peakVoices:0,starts:0,weather:'clear'};
+ const persist=()=>{try{local.setItem('genesis-audio-v1',JSON.stringify(preferences))}catch(e){}};
+ const ramp=(parameter,value,seconds=.08)=>{if(parameter){parameter.cancelScheduledValues(context.currentTime);parameter.setTargetAtTime(value,context.currentTime,seconds)}};
+ function output(){if(context)ramp(master.gain,!preferences.enabled||preferences.muted||silent?0:preferences.volume)}
+ async function arm(){
+  if(!preferences.enabled)return false;
+  const Audio=host.AudioContext||host.webkitAudioContext;if(!Audio)return false;
+  if(!context){context=new Audio();master=context.createGain();master.gain.value=0;analyser=context.createAnalyser();analyser.fftSize=256;master.connect(analyser);analyser.connect(context.destination);ambience=context.createGain();ambience.gain.value=0;filter=context.createBiquadFilter();filter.type='lowpass';filter.frequency.value=800;source=context.createBufferSource();const buffer=context.createBuffer(1,Math.floor(context.sampleRate*2),context.sampleRate),data=buffer.getChannelData(0);let rng=0x61756469;for(let i=0;i<data.length;i++){rng=(Math.imul(rng,1664525)+1013904223)>>>0;const fade=Math.min(1,i/256,(data.length-1-i)/256);data[i]=((rng/4294967296)*2-1)*fade}source.buffer=buffer;source.loop=true;source.connect(filter);filter.connect(ambience);ambience.connect(master);source.start();stats.starts++}
+  try{await context.resume();silent=false;output();return true}catch(e){return false}
+ }
+ function configure(values){if(typeof values.enabled==='boolean')preferences.enabled=values.enabled;if(typeof values.muted==='boolean')preferences.muted=values.muted;if(Number.isFinite(values.volume))preferences.volume=Math.max(0,Math.min(1,values.volume));persist();output();if(!preferences.enabled)stopVoices();return {...preferences}}
+ function stopVoices(){if(!context)return;for(const voice of voices){try{voice.gain.gain.cancelScheduledValues(context.currentTime);voice.gain.gain.setValueAtTime(0,context.currentTime);voice.osc.stop()}catch(e){}voice.osc.disconnect();voice.gain.disconnect()}voices.clear()}
+ function tone(frequency,duration=.12,volume=.12,delay=0){
+  if(!context||context.state!=='running'||!preferences.enabled||preferences.muted||silent||voices.size>=8)return false;
+  const osc=context.createOscillator(),gain=context.createGain(),now=context.currentTime+delay;osc.type='triangle';osc.frequency.setValueAtTime(frequency,now);gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(volume,now+.01);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);osc.connect(gain);gain.connect(master);const voice={osc,gain};voices.add(voice);stats.peakVoices=Math.max(stats.peakVoices,voices.size);osc.onended=()=>{voices.delete(voice);osc.disconnect();gain.disconnect()};osc.start(now);osc.stop(now+duration+.02);return true;
+ }
+ function effect(kind,now=0){
+  if(kind==='step'){if(now-lastStep<110)return false;lastStep=now}
+  const sound={step:[115,.045,.08],farm:[330,.10,.13],chop:[165,.08,.15],mine:[880,.10,.10],trade:[659,.16,.12],build:[220,.15,.15],eat:[392,.08,.09],rest:[262,.24,.08],talk:[440,.08,.08],read:[523,.10,.08]}[kind]||[294,.10,.08];
+  const result=tone(...sound);if(result)stats.effects++;return result;
+ }
+ function update(state){
+  if(!context)return;const stopped=state.hidden||state.jumping||state.paused;
+  if(stopped){if(!silent){silent=true;output();stopVoices();context.suspend().catch(()=>{})}return}
+  if(silent){silent=false;if(preferences.enabled)context.resume().then(output).catch(()=>{})}output();stats.weather=state.weather;
+  const level=state.indoor?.003:state.weather==='storm'?.11:state.weather==='rain'?.06:state.weather==='snow'?.012:state.weather==='cloud'?.006:.002;
+  ramp(ambience.gain,level,.6);ramp(filter.frequency,state.weather==='rain'||state.weather==='storm'?1800:state.weather==='snow'?240:550,.5);
+  if(state.now-lastAmbient>24000){lastAmbient=state.now;const night=state.hour<6||state.hour>=20;tone(night?196:523,.45,.035);tone(night?294:659,.4,.025,.35)}
+ }
+ async function close(){stopVoices();if(source){source.stop();source.disconnect()}if(context)await context.close();context=null;master=null;source=null;analyser=null;stats.starts=0}
+ return {arm,configure,effect,update,close,stats,get preferences(){return {...preferences}},get context(){return context},get analyser(){return analyser},get voices(){return voices.size}};
+}
+root.GenesisAudio={create};
+})(typeof window==='undefined'?globalThis:window);

@@ -1,0 +1,350 @@
+{
+  "schemaVersion": 1,
+  "version": "0.13",
+  "status": "partial verified; endurance and final publication pending",
+  "recordedAt": "2026-11-27T22:14:08.207036+08:00",
+  "baseMain": "f2bc63b68bb2cc3480bafb8b11e4afd7c67bef43",
+  "runtimeSha256": {
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "js/chunks.js": "b01a8d5d5d6166c4d163a9a564f3d45f12272092aaa28de5674faf6a6d534669",
+    "js/city.js": "d76feb2f8612b40b9fcea5903ec03ba5a91ca6d928422ac9c03fec7ff21b680d",
+    "js/civilization.js": "1a48bc41f8b7a9f8592cd10cc8348a6b8a739a32dbe1203daf7eab70d95f0197",
+    "js/clock.js": "52358a12bf04eb2cea402beaa340fd2b5497b2648ac58687c3e858487a6836aa",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/economy.js": "669e8d25f45f75c41d850a2c2f56bbe8b130ff0e9b77f84ce6a06005c1791f0f",
+    "js/game.js": "8bc3871e148035437510112648b3956473f380f7dedb5413a7d1d7d7ad818881",
+    "js/input.js": "db2f3d8c513d60c6b5b268822001b6716b691c68b99edf2ea73291dfae7bdec2",
+    "js/interface.js": "4a23fc85f4860d2e3d2f353102060315c8f6c59a9e523c6ce299492fe7b9172b",
+    "js/motion.js": "6a5a9cd870560c8fbe69509019caaa25976b5761abc212a19465c5f512867722",
+    "js/player-life.js": "2ec8960fdac86df1eddf8beb7b23f65c221e6b83897664f0b25553d44d8ae691",
+    "js/regions.js": "2be7375186205a99c9a1aa57466631be7290dd44defb20dfb22a5e7d74d70c70",
+    "js/render.js": "255562e82ab28f9c56a1d3f6769d7f52070116db9275576633850226ce2cdf80",
+    "js/scenes.js": "539ec4fde21f3308c6a1fcf8f824f8cf0f7070af5043c625fa0940e37ef0a120",
+    "js/simulation.js": "1476be88dd62196f48b13ff57138234e4a070402de51d67f289e182a526d9f21",
+    "js/storage.js": "c6bb28ac937a95b7c7a5642489410300818b3624e8d0fd4e6281d2f5a89a5b8f",
+    "js/village.js": "22b4b824a557681f7f8e0c04498b922efe9dc59522e3394a6359af869da06362",
+    "js/world-index.js": "d8f554b198970e16d838c6086bd6a22ae2124045ab7f986b166eb73b707107b3",
+    "js/worldgen.js": "ddb4d72331a617142834d7a3cb00098810a49eea78b1dbe42ad26f0d5fe5d20a"
+  },
+  "targetedNode": [
+    {
+      "test": "agriculture.test.js",
+      "exit": 0,
+      "seconds": 0.06
+    },
+    {
+      "test": "art.test.js",
+      "exit": 0,
+      "seconds": 0.06
+    },
+    {
+      "test": "assets-motion.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "city-world.test.js",
+      "exit": 0,
+      "seconds": 0.08
+    },
+    {
+      "test": "civilization.test.js",
+      "exit": 0,
+      "seconds": 0.08
+    },
+    {
+      "test": "clock.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "commerce.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "governance.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "life.test.js",
+      "exit": 0,
+      "seconds": 0.07
+    },
+    {
+      "test": "logistics.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "offline.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "rivers.test.js",
+      "exit": 0,
+      "seconds": 1.23
+    },
+    {
+      "test": "storage.test.js",
+      "exit": 0,
+      "seconds": 0.1
+    },
+    {
+      "test": "streaming.test.js",
+      "exit": 0,
+      "seconds": 4.08
+    },
+    {
+      "test": "v08.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "village.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "weather-effects.test.js",
+      "exit": 0,
+      "seconds": 0.14
+    },
+    {
+      "test": "logistics-integration.cjs",
+      "exit": 0,
+      "seconds": 0.19
+    },
+    {
+      "test": "agriculture-integration.cjs",
+      "exit": 0,
+      "seconds": 0.19
+    },
+    {
+      "test": "interaction.cjs",
+      "exit": 0,
+      "seconds": 0.69
+    },
+    {
+      "test": "regions-integration.cjs",
+      "exit": 0,
+      "seconds": 0.67
+    },
+    {
+      "test": "rivers-integration.cjs",
+      "exit": 0,
+      "seconds": 0.99
+    },
+    {
+      "test": "v08-integration.cjs",
+      "exit": 0,
+      "seconds": 0.17
+    },
+    {
+      "test": "village-integration.cjs",
+      "exit": 0,
+      "seconds": 0.69
+    },
+    {
+      "test": "city-consistency.cjs",
+      "exit": 0,
+      "seconds": 0.26
+    },
+    {
+      "test": "stress.cjs",
+      "exit": 0,
+      "seconds": 0.98
+    },
+    {
+      "test": "commerce-integration.cjs",
+      "exit": 0,
+      "seconds": 0.11
+    },
+    {
+      "test": "life-integration.cjs",
+      "exit": 0,
+      "seconds": 0.15
+    },
+    {
+      "test": "governance-integration.cjs",
+      "exit": 0,
+      "seconds": 0.12
+    },
+    {
+      "test": "streaming-integration.cjs",
+      "exit": 0,
+      "seconds": 1.04
+    },
+    {
+      "test": "remote-integration.cjs",
+      "exit": 0,
+      "seconds": 0.13
+    },
+    {
+      "test": "async-simulation.cjs",
+      "exit": 0,
+      "seconds": 0.55
+    },
+    {
+      "test": "construction-streaming.cjs",
+      "exit": 0,
+      "seconds": 0.35
+    }
+  ],
+  "longNode": [
+    {
+      "test": "simulation.cjs",
+      "mode": "dense",
+      "exit": 0,
+      "seconds": 44.19
+    },
+    {
+      "test": "long-simulation.cjs",
+      "mode": "dense",
+      "exit": 0,
+      "seconds": 51.78
+    },
+    {
+      "test": "simulation.cjs",
+      "mode": "streaming",
+      "exit": 0,
+      "seconds": 116.37
+    },
+    {
+      "test": "long-simulation.cjs",
+      "mode": "streaming",
+      "exit": 0,
+      "seconds": 121.36
+    }
+  ],
+  "chrome120days": {
+    "status": "passed",
+    "scope": "real Chrome actual UI 90+30-day time skip using same cooperative minute simulation; not 120 days of real wall time",
+    "wallMilliseconds": 28859,
+    "seed": 507784373,
+    "samples": [
+      {
+        "time": 12960,
+        "day": 91,
+        "population": 228,
+        "cities": 1,
+        "frames": 976,
+        "currency": 2010,
+        "valid": true,
+        "farms": 320,
+        "pastures": 1,
+        "typedFarms": true,
+        "finite": true,
+        "uniqueIds": 228,
+        "heap": 45983123,
+        "wallMilliseconds": 17007
+      },
+      {
+        "time": 17280,
+        "day": 121,
+        "population": 236,
+        "cities": 1,
+        "frames": 1629,
+        "currency": 2010,
+        "valid": true,
+        "farms": 331,
+        "pastures": 1,
+        "typedFarms": true,
+        "finite": true,
+        "uniqueIds": 236,
+        "heap": 43538109,
+        "wallMilliseconds": 10712
+      }
+    ],
+    "indexedDB120DayReload": "passed",
+    "mobile390": "passed",
+    "errors": [],
+    "httpErrors": []
+  },
+  "construction10000Node": [
+    {
+      "fourTicksMs": 7485.306917,
+      "population": 10000,
+      "near": 1,
+      "far": 79,
+      "plans": 1390,
+      "loaded": 96,
+      "routeBuilds": 1185,
+      "routeHits": 6241
+    },
+    {
+      "fourTicksMs": 10028.416667000001,
+      "population": 10000,
+      "near": 1,
+      "far": 79,
+      "plans": 1967,
+      "loaded": 96,
+      "routeBuilds": 1608,
+      "routeHits": 8526
+    },
+    {
+      "fourTicksMs": 8387.80775,
+      "population": 10000,
+      "near": 1,
+      "far": 79,
+      "plans": 2723,
+      "loaded": 96,
+      "routeBuilds": 2278,
+      "routeHits": 12623
+    },
+    {
+      "constructionTick": 24,
+      "milliseconds": 11125.170291999999,
+      "candidateCells": 2401
+    },
+    {
+      "constructionTick": 48,
+      "milliseconds": 19760.729084,
+      "candidateCells": 2401
+    },
+    {
+      "fixtureMs": 3031.327041,
+      "results": [
+        {
+          "fourTicksMs": 7485.306917,
+          "population": 10000,
+          "near": 1,
+          "far": 79,
+          "plans": 1390,
+          "loaded": 96,
+          "routeBuilds": 1185,
+          "routeHits": 6241
+        },
+        {
+          "fourTicksMs": 10028.416667000001,
+          "population": 10000,
+          "near": 1,
+          "far": 79,
+          "plans": 1967,
+          "loaded": 96,
+          "routeBuilds": 1608,
+          "routeHits": 8526
+        },
+        {
+          "fourTicksMs": 8387.80775,
+          "population": 10000,
+          "near": 1,
+          "far": 79,
+          "plans": 2723,
+          "loaded": 96,
+          "routeBuilds": 2278,
+          "routeHits": 12623
+        }
+      ]
+    }
+  ],
+  "pending": [
+    "finish15minute10000Chrome endurance",
+    "final full Chrome flow regression and offline replay/backup checks",
+    "final documents, main release and public verification"
+  ],
+  "art": "127 formal PNGs / 913cells retained byte-for-byte; no new visual art"
+}

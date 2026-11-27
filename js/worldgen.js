@@ -128,7 +128,8 @@ function tile(seed,x,y,version=4){
  if(type==='bridge')result.bridgeAxis=horizontalRoad?'horizontal':'vertical';
  return result;
 }
-root.GenesisWorld={noise,tile,riverPlan};
+function terrainTile(seed,x,y,version){if(version!==1)return tile(seed,x,y,version);let n=Math.imul(x+seed,374761393)^Math.imul(y+seed,668265263);n=Math.imul(n^(n>>>13),1274126177);let shade=((n^(n>>>16))>>>0)/4294967296,d=Math.abs(x-11-Math.sin(y*.32)*2),forest=x<7||x>32||y<4||y>20,type=d<1.5?'water':d<2.5?'sand':forest&&shade<.24?'tree':forest&&shade>.965?'rock':'grass';if(y===12||x>=40&&y%16===12||y>=24&&x%16===8)type=type==='water'?'bridge':'road';return {type,growth:0,shade,stock:24}}
+root.GenesisWorld={noise,tile,riverPlan,terrainTile};
 })(typeof window==='undefined'?globalThis:window);
 
 // Runtime adapter: extracted without changing function bodies or shared state.
@@ -167,25 +168,25 @@ function updateWaterSupplies() {
   for(const city of Object.values(cities))city.waterSupply=clamp((city.waterSupply??100)+dailyChange/144,0,100);
 }
 
-function legacyTile(x,y){let n=Math.imul(x+seed,374761393)^Math.imul(y+seed,668265263);n=Math.imul(n^(n>>>13),1274126177);let shade=((n^(n>>>16))>>>0)/4294967296,d=Math.abs(x-11-Math.sin(y*.32)*2),forest=x<7||x>32||y<4||y>20,type=d<1.5?'water':d<2.5?'sand':forest&&shade<.24?'tree':forest&&shade>.965?'rock':'grass';if(y===12||x>=40&&y%16===12||y>=24&&x%16===8)type=type==='water'?'bridge':'road';return {type,growth:0,shade,stock:24}}
+function legacyTile(x,y){return GenesisWorld.terrainTile(seed,x,y,1)}
 
 function generateTile(x,y){return terrainVersion===1?legacyTile(x,y):GenesisWorld.tile(seed,x,y,terrainVersion)}
 
 function expandWorld(direction=W<=H*1.7?'east':'south',accept=()=>true) {
-  const old=world, width=W, height=H;
+  if(!GenesisStream.is(world)&&(W+32)*(H+32)>16384)enableStreamWorld();
+  const old=world, width=W, height=H,stream=GenesisStream.store(world);
   if(direction==='east')W+=32;
   else H+=32;
-  world=[];
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++)
-    world.push(x<width&&y<height?old[y*width+x]:generateTile(x,y));
-  chunkWorld.rebuild(world,W,H);
+  if(stream)stream.resize(W,H);
+  else {world=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++)world.push(x<width&&y<height?old[y*width+x]:generateTile(x,y))}
+  chunkWorld.rebuild(world,W,H);worldIndexDirty=true;cache={};flows.clear();terrainRevision++;territoryOwner=null;
   let result;
   try{
     result=accept({width,height});
   }finally{
     if(!result){
-      W=width;H=height;world=old;
-      chunkWorld.rebuild(world,W,H);
+      W=width;H=height;world=old;if(stream)stream.resize(W,H);
+      chunkWorld.rebuild(world,W,H);worldIndexDirty=true;cache={};flows.clear();terrainRevision++;
       territoryOwner=null;
     }
   }
@@ -204,4 +205,24 @@ function crossingAxis(x,y) {
     return t.type==='water'?-1:0;
   };
   return score(0,-1)+score(0,1)>score(-1,0)+score(1,0)?'vertical':'horizontal';
+}
+
+
+function enableStreamWorld(){
+ if(GenesisStream.is(world))return false;
+ world=GenesisStream.fromDense(world,W,H,seed,terrainVersion,GenesisWorld.terrainTile);
+ chunkWorld.rebuild(world,W,H);territoryOwner=null;invalidate();primeCityTerrain();note('已啟用分區載入，既有地形與建設保留。');return true;
+}
+function ensureExplorable(x,y){
+ const stream=GenesisStream.store(world);if(!stream||x<0||y<0||x<W&&y<H)return;
+ const width=Math.max(W,Math.ceil((x+33)/32)*32),height=Math.max(H,Math.ceil((y+33)/32)*32);
+ stream.resize(width,height);W=width;H=height;chunkWorld.rebuild(world,W,H);territoryOwner=null;invalidate();
+}
+
+
+const primedCityTerrain=new WeakMap();
+function primeCityTerrain(){
+ const stream=GenesisStream.store(world);if(!stream)return;
+ ensureWorldIndex();let primed=primedCityTerrain.get(stream);if(!primed){primed=new Map();primedCityTerrain.set(stream,primed)}
+ for(const city of Object.values(cities)){const key=city.x+','+city.y;if(primed.get(city.id)===key)continue;stream.visible(Math.max(0,city.x-16),Math.max(0,city.y-16),32,32);primed.set(city.id,key)}
 }

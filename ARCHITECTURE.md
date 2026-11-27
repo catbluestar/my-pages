@@ -19,3 +19,13 @@
 | scenes.js | 商鋪室內、過場、櫃台與交易介面 |
 
 87個函式／設定宣告從主檔以AST範圍原文搬移，沒有以文字猜括號切割；函式本體SHA證據留在本次工程工作區GENESIS_RUNTIME_SPLIT_PROOF.json。主檔由76,455bytes減至6,309bytes（新增版本常數後略增）。NodeVM與瀏覽器沿原載入順序執行；不得在模組頂層提早讀取尚未初始化的世界／玩家狀態。存檔只保留可序列化資料，距離場、DOM與視覺時計不入檔。
+
+## v0.13 串流與排程
+
+js/chunks.js的GenesisStream用Proxy保留座標索引相容層；length是虛擬範圍，entries／迭代器只列已載入及永久變更。禁止依length遍歷或配置W×H陣列；snapshot輸出plain world:[]和streamWorld，載入先驗證並還原，IndexedDB不存Proxy。區塊卸載後只保留實際改造資料，以及城鎮服務範圍內資源／建物的座標索引，不保留所有未探索地形物件。
+
+world-index.js訂閱地塊與區塊載入事件，按城市／類型增量更新；regions.js的歸屬快取按區塊保存候選城市。city.js的constructionLayout合併城心、建物與已建道路的鄰近搜尋範圍，motion.js在同範圍洪泛，支持相隔遠方的已居住街區，不掃未探索空白。
+
+simulationSteps是唯一經濟tick產生器；step同步消耗供Node及舊API，advanceMinuteAsync按8ms預算在城市之間讓出事件迴圈，withCity內保持同步。每個城市完成後先恢復完整居民陣列再yield，存檔等simulationBusy結束。遠城remote.routes保存共用實體座標路線，居民remoteJourney保存路線key／進度／分鐘；運輸員與商隊沿既有分鐘路線，回到近景即還原個別行走。
+
+storage.js的離線控制器使用同一advanceMinuteAsync，保留剩餘分鐘。GenesisStorage.compareAndSave在同一IndexedDB readwrite交易中讀取版本並決定寫入；失敗方還原勝方資料。WebAudio節點與偏好在art.js的GenesisAudio管理，聲音／動畫／快取不寫世界狀態、不使用世界亂數。

@@ -6,14 +6,66 @@ root.GenesisSimulation={tier,due};
 })(typeof window==='undefined'?globalThis:window);
 
 // Runtime adapter: extracted without changing function bodies or shared state.
-function step(){if(!minuteDriven){for(let i=0;i<9;i++){advanceCaravans();travel()}advanceCaravans()}time++;updateWeather();updateWaterSupplies();lifeCycle();updateResidentFamilies(time%144===0);
+function* simulationSteps(){if(!minuteDriven){for(let i=0;i<9;i++){advanceCaravans();travel()}advanceCaravans()}time++;updateWeather();updateWaterSupplies();lifeCycle();updateResidentFamilies(time%144===0);
 const cold=coldWeather(), baseGrowth=growthRate[weather]*(cold&&weather!=='snow'?.65:1);
 const cropGrowth=Object.fromEntries(Object.values(cities).map(city=>[
   city.id,baseGrowth*(.3+.7*(city.waterSupply??100)/100)*(city.research.unlocked.includes('agriculture')?1.25:1)
 ]));
-const index=ensureWorldIndex();for(const i of index.cells('farm')){const t=world[i];t.growth=Math.min(100,t.growth+(cropGrowth[t.city||'capital']??baseGrowth)*GenesisAgriculture.growth(t,Math.floor(minutes()/43200)%4,cities[t.city||'capital']?.waterSupply??100))}for(const i of index.cells('tree')){const t=world[i];t.stock=Math.min(24,(t.stock??24)+.12)}
+const index=ensureWorldIndex();for(const i of index.cells('farm')){const t=world[i];t.growth=Math.min(100,t.growth+(cropGrowth[t.city||'capital']??baseGrowth)*GenesisAgriculture.growth(t,Math.floor(minutes()/43200)%4,cities[t.city||'capital']?.waterSupply??100))}const stream=GenesisStream.store(world),growingTrees=stream?stream.modified('tree').map(p=>p.tile):index.cells('tree').map(i=>world[i]);for(const t of growingTrees)t.stock=Math.min(24,(t.stock??24)+.12)
 if(mode==='player'&&!jumping){player.hunger=clamp(player.hunger+(cold?.22:.15),0,100);player.health=clamp((player.health??100)+(player.hunger>85?-.2:player.hunger<40?.05:0)-(cold&&!player.coat?.04:0)-Math.max(0,(40-(cities[cityAt(player.x,player.y)].waterSupply??100))/40)*.08,1,100);player.energy=clamp(player.energy-(cold&&!player.coat?.15:.07),0,100)}
-const allResidents=npcs,groups=new Map(Object.keys(cities).map(id=>[id,[]]));for(const n of allResidents)groups.get(n.city||'capital')?.push(n);const view=getView(),focus={...view,w:40/cam.z,h:24/cam.z},forced=[...(mode==='player'?[cityAt(player.x,player.y)]:[]),...(room?[shops[room.id].city||'capital']:[]),...(selected?[selected.city||'capital']:[])];simulationStats.near=0;simulationStats.far=0;
-for(const id of Object.keys(cities)){const members=groups.get(id);const count=members.length;currentCityTier=GenesisSimulation.tier(cities[id],focus,forced,simulationMode);routinePlanning=GenesisSimulation.due(id,time,currentCityTier);simulationStats[currentCityTier]++;withCity(id,()=>{npcs=members;updateCityEconomy();if(time%144===0){syncCity();const unlocked=GenesisCivilization.daily(cities[id],npcs,Object.values(shops).filter(sh=>(sh.city||'capital')===id));if(unlocked)note(cities[id].name+' 研發完成：'+GenesisCivilization.technologies[unlocked].name)}});if(members.length>count)allResidents.push(...members.slice(count));npcs=allResidents}currentCityTier='near';routinePlanning=true;expirePlayerContract();
+const allResidents=npcs,groups=new Map(Object.keys(cities).map(id=>[id,[]]));for(const n of allResidents)groups.get(n.city||'capital')?.push(n);const view=getView(),focus={...view,w:40/cam.z,h:24/cam.z},forced=[...(mode==='player'?[cityAt(player.x,player.y)]:[]),...(room?[shops[room.id].city||'capital']:[]),...(selected?[selected.city||'capital']:[])];simulationStats.near=0;simulationStats.far=0;simulationStats.cityWorkMs=0;simulationStats.maxCityMs=0;
+for(const id of Object.keys(cities)){const members=groups.get(id);const count=members.length;currentCityTier=GenesisSimulation.tier(cities[id],focus,forced,simulationMode);routinePlanning=GenesisSimulation.due(id,time,currentCityTier);simulationStats[currentCityTier]++;const cityStarted=performance.now();prepareRemoteCohort(cities[id],members,currentCityTier);try{withCity(id,()=>{npcs=members;updateCityEconomy();if(time%144===0){syncCity();const unlocked=GenesisCivilization.daily(cities[id],npcs,Object.values(shops).filter(sh=>(sh.city||'capital')===id));if(unlocked)note(cities[id].name+' 研發完成：'+GenesisCivilization.technologies[unlocked].name)}})}finally{npcs=allResidents}if(members.length>count)allResidents.push(...members.slice(count));npcs=allResidents;simulationStats.cityWorkMs+=performance.now()-cityStarted;simulationStats.maxCityMs=Math.max(simulationStats.maxCityMs,performance.now()-cityStarted);currentCityTier='near';routinePlanning=true;yield id}currentCityTier='near';routinePlanning=true;expirePlayerContract();
 if(time%144===0){autoTrade();if(time%(7*144)===0&&time-lastFounded>=2016)developSettlements()}
 }
+
+function step(){const iterator=simulationSteps();while(!iterator.next().done){}}
+
+// Remote cities share routes and settle movement in ten-minute cohorts. Needs,
+// work, stock, wages and individuals still use the existing economic rules.
+// Couriers and caravans keep their minute-by-minute physical simulation.
+function remoteState(city){return city.remote??=( {version:1,active:false,nextRoute:1,routes:{},stats:{routesBuilt:0,routeHits:0,cohortUpdates:0}})}
+function remoteEligible(n){return currentCityTier==='far'&&simulationMode==='auto'&&n.job!=='運輸員'}
+function advanceRemoteResident(n,now=minutes()){
+ if(!n.remoteJourney)return;
+ const state=remoteState(cities[n.city||'capital']),trip=n.remoteJourney,route=state.routes[trip.route]?.points;
+ if(!route){delete n.remoteJourney;return}
+ const count=Math.max(0,Math.floor(now-trip.minute));let walked=0;
+ while(walked<count&&trip.index+1<route.length){const p=route[trip.index+1];if(!walk(p.x,p.y)){trip.blocked=true;break}trip.index++;n.x=p.x;n.y=p.y;walked++}
+ trip.minute=now;
+ if(trip.index===route.length-1){delete n.remoteJourney;return}
+}
+function remotePath(n,goals){
+ if(!goals.length)return false;advanceRemoteResident(n);
+ if(n.remoteJourney&&!n.remoteJourney.blocked){const destination=stateForResident(n)?.points.at(-1);if(destination&&goals.some(p=>sameHome(p,destination)))return true;}
+ delete n.remoteJourney;travelIntents.delete(n);const state=remoteState(cities[n.city||'capital']);state.active=true;
+ const ordered=goals.map(p=>({p,d:Math.abs(p.x-n.x)+Math.abs(p.y-n.y)})).sort((a,b)=>a.d-b.d).slice(0,6);
+ for(const {p}of ordered){if(sameHome(n,p))return true;const key=n.x+','+n.y+'>'+p.x+','+p.y;let record=state.routes[key];
+  if(record&&record.revision!==terrainRevision){if(!record.points.every(q=>walk(q.x,q.y)))record=null;else record.revision=terrainRevision}
+  if(record)state.stats.routeHits++;else{const points=sparseRoute(n,p);if(!points)continue;record=state.routes[key]={points,revision:terrainRevision};state.stats.routesBuilt++;simulationStats.plans++}
+  n.remoteJourney={route:key,index:0,minute:minutes(),blocked:false};return true;
+ }
+ return false;
+}
+function prepareRemoteCohort(city,members,detail){
+ const state=remoteState(city);for(const n of members)advanceRemoteResident(n);
+ if(detail==='near'){
+  for(const n of members){const trip=n.remoteJourney;if(!trip)continue;const points=state.routes[trip.route]?.points||[],route=points.slice(trip.index+1);if(route.length)travelIntents.set(n,{goals:[points.at(-1)],route,index:0,revision:terrainRevision});delete n.remoteJourney}
+  state.active=false;
+ }else{state.active=true;state.stats.cohortUpdates++}
+ const used=new Set(members.map(n=>n.remoteJourney?.route).filter(Boolean)),keys=Object.keys(state.routes);let spare=0;for(let i=keys.length-1;i>=0;i--)if(!used.has(keys[i])&&++spare>128)delete state.routes[keys[i]];
+}
+function updateSimulationFocus(){
+ if(simulationMode!=='auto')return;
+ const view=getView(),focus={...view,w:40/cam.z,h:24/cam.z},forced=[...(mode==='player'?[cityAt(player.x,player.y)]:[]),...(room?[shops[room.id].city||'capital']:[]),...(selected?[selected.city||'capital']:[])];
+ for(const city of Object.values(cities))if(city.remote?.active&&GenesisSimulation.tier(city,focus,forced,simulationMode)==='near')prepareRemoteCohort(city,npcs.filter(n=>(n.city||'capital')===city.id),'near');
+}
+function validRemoteState(data){
+ const point=p=>p&&Number.isSafeInteger(p.x)&&Number.isSafeInteger(p.y)&&p.x>=0&&p.y>=0&&p.x<data.W&&p.y<data.H;
+ for(const city of Object.values(data.cities||{})){const r=city.remote;if(!r)continue;if(r.version!==1||typeof r.active!=='boolean'||!r.routes||Array.isArray(r.routes)||!r.stats||['routesBuilt','routeHits','cohortUpdates'].some(k=>!Number.isSafeInteger(r.stats[k])||r.stats[k]<0))return false;
+  for(const record of Object.values(r.routes))if(!record||!Array.isArray(record.points)||!record.points.length||!record.points.every((p,i)=>point(p)&&(!i||Math.abs(p.x-record.points[i-1].x)+Math.abs(p.y-record.points[i-1].y)===1)))return false;
+ }
+ for(const n of data.npcs||[]){const t=n.remoteJourney;if(!t)continue;const r=data.cities?.[n.city||'capital']?.remote?.routes[t.route];if(!r||!Number.isSafeInteger(t.index)||t.index<0||t.index>=r.points.length||!Number.isSafeInteger(t.minute)||t.minute<0||typeof t.blocked!=='boolean'||!sameHome(n,r.points[t.index]))return false}
+ return true;
+}
+
+function stateForResident(n){return cities[n.city||'capital']?.remote?.routes[n.remoteJourney?.route]}

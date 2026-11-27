@@ -2,22 +2,34 @@
 // Runtime integration with the existing simulation. All persistent data stays plain JSON.
 function localOfType(type){return ofType(type).filter(id=>(shops[id].city||'capital')===activeCity&&shops[id].commerce?.status!=='closed')}
 let territoryOwner=null,territoryWidth=0,territoryHeight=0,territoryKeys=[],territoryCells;
-function cityAt(x,y){const owner=world?.[y*W+x]?.city;if(owner&&cities[owner])return owner;
- if(territoryOwner!==cities||territoryWidth!==W||territoryHeight!==H){territoryOwner=cities;territoryWidth=W;territoryHeight=H;territoryKeys=Object.keys(cities);territoryCells=new Uint32Array(W*H);const list=Object.values(cities);for(let y=0;y<H;y++)for(let x=0;x<W;x++){let best=0,distance=Infinity;for(let i=0;i<list.length;i++){const d=Math.abs(x-list[i].x)+Math.abs(y-list[i].y);if(d<distance){best=i;distance=d}}territoryCells[y*W+x]=best}}
- return territoryKeys[territoryCells[y*W+x]]||'capital';}
+const territoryStreamCells=new Map();let territoryList=[];
+function cityAt(x,y){const owner=world?.[y*W+x]?.city;return owner&&cities[owner]?owner:territoryAt(x,y)}
+function territoryAt(x,y){
+ if(territoryOwner!==cities||territoryWidth!==W||territoryHeight!==H){territoryOwner=cities;territoryWidth=W;territoryHeight=H;territoryKeys=Object.keys(cities);territoryList=Object.values(cities);territoryStreamCells.clear();territoryCells=null}
+ if(GenesisStream.is(world)){
+  const cx=Math.floor(x/32),cy=Math.floor(y/32),key=cx+','+cy;let chunk=territoryStreamCells.get(key);
+  if(!chunk){if(territoryStreamCells.size>=128)territoryStreamCells.delete(territoryStreamCells.keys().next().value);const distances=territoryList.map(c=>Math.abs(c.x-(cx*32+15.5))+Math.abs(c.y-(cy*32+15.5))),minimum=Math.min(...distances);chunk={codes:new Uint32Array(1024),candidates:distances.map((d,i)=>({d,i})).filter(p=>p.d<=minimum+62).map(p=>p.i)};territoryStreamCells.set(key,chunk)}
+  const cell=(y-cy*32)*32+x-cx*32;let code=chunk.codes[cell];
+  if(!code){let best=0,distance=Infinity;for(const i of chunk.candidates){const c=territoryList[i],d=Math.abs(c.x-x)+Math.abs(c.y-y);if(d<distance){best=i;distance=d}}code=chunk.codes[cell]=best+1}
+  return territoryKeys[code-1]||'capital';
+ }
+ if(!territoryCells){territoryCells=new Uint32Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){let best=0,distance=Infinity;for(let i=0;i<territoryList.length;i++){const d=Math.abs(x-territoryList[i].x)+Math.abs(y-territoryList[i].y);if(d<distance){best=i;distance=d}}territoryCells[y*W+x]=best}}
+ return territoryKeys[territoryCells[y*W+x]]||'capital';
+}
+
 function preferredZone(x,y){const c=cities[cityAt(x,y)];return villageZone(c,x,y)}
 function cityValues(){return {food,wood,ore,fiber,treasury,price,policy,budgetReport}}
 function loadCity(c){({food,wood,ore,fiber,treasury,price,policy,budgetReport}=c)}
 function syncCity(){if(cities[activeCity])Object.assign(cities[activeCity],cityValues())}
 function withCity(id,fn){if(id===activeCity){try{return fn()}finally{syncCity()}}const previous=activeCity,values=cityValues();syncCity();activeCity=id;loadCity(cities[id]);try{return fn()}finally{syncCity();activeCity=previous;loadCity(values)}}
-function routeBetween(from,to){if(!from||!to||!walk(from.x,from.y)||!walk(to.x,to.y))return null;const start={x:from.x,y:from.y},end=to.y*W+to.x,parents=new Int32Array(W*H);parents.fill(-1);const queue=[start.y*W+start.x];parents[queue[0]]=queue[0];for(let i=0;i<queue.length;i++){const k=queue[i];if(k===end)break;for(const [dx,dy] of moves){const x=k%W+dx,y=Math.floor(k/W)+dy,j=y*W+x;if(walk(x,y)&&parents[j]===-1){parents[j]=k;queue.push(j)}}}if(parents[end]===-1)return null;const path=[];for(let k=end;;k=parents[k]){path.push({x:k%W,y:Math.floor(k/W)});if(parents[k]===k)break}return path.reverse()}
+function routeBetween(from,to){if(GenesisStream.is(world))return sparseRoute(from,to);if(!from||!to||!walk(from.x,from.y)||!walk(to.x,to.y))return null;const start={x:from.x,y:from.y},end=to.y*W+to.x,parents=new Int32Array(W*H);parents.fill(-1);const queue=[start.y*W+start.x];parents[queue[0]]=queue[0];for(let i=0;i<queue.length;i++){const k=queue[i];if(k===end)break;for(const [dx,dy] of moves){const x=k%W+dx,y=Math.floor(k/W)+dy,j=y*W+x;if(walk(x,y)&&parents[j]===-1){parents[j]=k;queue.push(j)}}}if(parents[end]===-1)return null;const path=[];for(let k=end;;k=parents[k]){path.push({x:k%W,y:Math.floor(k/W)});if(parents[k]===k)break}return path.reverse()}
 function orderTrade(destination,key,quantity=10){syncCity();const to=cities[destination];if(!to)return false;const origins=Object.values(cities).filter(c=>c.id!==to.id&&(key==='feed'?(c.agriculture?.feed||0):c[key])>=quantity+(key==='food'?20:key==='feed'?feedReserve(c.id):10)).sort((a,b)=>Math.abs(a.x-to.x)+Math.abs(a.y-to.y)-Math.abs(b.x-to.x)-Math.abs(b.y-to.y));for(const from of origins){const path=routeBetween(from,to),shipment=GenesisCivilization.order(from,to,key,quantity,path);if(shipment){caravans.push(shipment);loadCity(cities[activeCity]);note(from.name+' → '+to.name+'：'+quantity+' 單位 '+({food:'糧食',wood:'木材',ore:'礦石',fiber:'纖維',feed:'飼料'})[key]);return true}}loadCity(cities[activeCity]);return false}
 function advanceCaravans(){if(!caravans.length)return;syncCity();for(const s of caravans)if(s.blocked){const c=s.path[s.index],path=routeBetween(c,cities[s.to]);if(path){s.path=path;s.index=0;s.blocked=false}}caravans=GenesisCivilization.advance(caravans,cities,walk);loadCity(cities[activeCity])}
 function autoTrade(){syncCity();for(const c of Object.values(cities)){const pop=npcs.filter(n=>(n.city||'capital')===c.id).length;for(const key of ['food','wood','feed']){const need=key==='food'?pop*4:key==='feed'?feedReserve(c.id):20;const available=key==='feed'?(c.agriculture?.feed||0):c[key];if(available<need&&!caravans.some(s=>s.to===c.id&&s.key===key))orderTrade(c.id,key,10)}}}
 function findCitySite(origin,frontier) {
  const occupied = occupiedCells();
  let center = null, sites = [];
- for (let y=5;y<H-5&&!center;y++) for (let x=20;x<W-5;x++) {
+ for (let y=GenesisStream.is(world)?Math.max(5,origin.y-96):5;y<Math.min(H-5,GenesisStream.is(world)?origin.y+97:H)&&!center;y++) for (let x=GenesisStream.is(world)?Math.max(20,origin.x-96):20;x<Math.min(W-5,GenesisStream.is(world)?origin.x+97:W);x++) {
    if ((frontier&&(x<frontier.width&&y<frontier.height||Math.abs(origin.x-x)+Math.abs(origin.y-y)>96))||!isRoad(at(x,y).type) || Object.values(cities).some(c => Math.abs(c.x-x)+Math.abs(c.y-y)<32)) continue;
    const homes = [], farms = [], reserved = new Set();
    for (let b=y-4;b<=y+4&&homes.length<3;b++) for (let a=Math.max(1,x-8);a<=Math.min(W-3,x+8)&&homes.length<3;a++) {

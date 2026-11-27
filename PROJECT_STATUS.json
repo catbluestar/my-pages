@@ -4,7 +4,7 @@
   "authorizedAt": "2026-11-25T11:02:44.476156+08:00",
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
   "status": "active",
-  "currentBatch": "v0.12-local-pass-awaiting-public",
+  "currentBatch": "v0.13-final-validation",
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "items": [
     {
@@ -53,159 +53,190 @@
     {
       "id": "commerce",
       "title": "完整商業競爭",
-      "status": "verified",
+      "status": "complete",
       "acceptance": [
         {
           "requirement": "有原因、可恢復的虧損／破產／停業與縮編",
           "status": "complete",
           "evidence": [
-            "validation/commerce-life-civic-v012.json"
+            "validation/commerce-life-civic-v012.json",
+            "validation/commerce-life-civic-v012-public.json"
           ]
         },
         {
           "requirement": "跨城商家競爭與實際供需／成本／價格回饋",
           "status": "complete",
           "evidence": [
-            "validation/commerce-life-civic-v012.json"
+            "validation/commerce-life-civic-v012.json",
+            "validation/commerce-life-civic-v012-public.json"
           ]
         },
         {
           "requirement": "長期物資與金流平衡，實際收支報表",
           "status": "complete",
           "evidence": [
-            "validation/commerce-life-civic-v012.json"
+            "validation/commerce-life-civic-v012.json",
+            "validation/commerce-life-civic-v012-public.json"
           ]
         }
       ],
       "implementation": "implemented",
-      "verification": "full local passed; public pending"
+      "verification": "full local and public passed",
+      "publishedCommit": "f2bc63b68bb2cc3480bafb8b11e4afd7c67bef43"
     },
     {
       "id": "npc_life",
       "title": "NPC生活深度",
-      "status": "verified",
+      "status": "complete",
       "acceptance": [
         {
           "requirement": "可解釋的需求評估／工作及休閒決策",
           "status": "complete",
           "evidence": [
-            "validation/commerce-life-civic-v012.json"
+            "validation/commerce-life-civic-v012.json",
+            "validation/commerce-life-civic-v012-public.json"
           ]
         },
         {
           "requirement": "成年同意的伴侶／婚姻、家庭及監護資料相容（不含成人內容）",
           "status": "complete",
           "evidence": [
-            "validation/commerce-life-civic-v012.json"
+            "validation/commerce-life-civic-v012.json",
+            "validation/commerce-life-civic-v012-public.json"
           ]
         },
         {
           "requirement": "實際工作熟練、職涯發展與可分支生活對話",
           "status": "complete",
           "evidence": [
-            "validation/commerce-life-civic-v012.json"
+            "validation/commerce-life-civic-v012.json",
+            "validation/commerce-life-civic-v012-public.json"
           ]
         }
       ],
       "implementation": "implemented",
-      "verification": "full local passed; public pending"
+      "verification": "full local and public passed",
+      "publishedCommit": "f2bc63b68bb2cc3480bafb8b11e4afd7c67bef43"
     },
     {
       "id": "governance",
       "title": "自主治理",
-      "status": "verified",
+      "status": "complete",
       "acceptance": [
         {
           "requirement": "可查詢的糧食、健康、住房、就業、服務與公庫民生指標",
           "status": "complete",
           "evidence": [
-            "validation/commerce-life-civic-v012.json"
+            "validation/commerce-life-civic-v012.json",
+            "validation/commerce-life-civic-v012-public.json"
           ]
         },
         {
           "requirement": "城市依民生調整政策／公共預算，保留玩家手動管理",
           "status": "complete",
           "evidence": [
-            "validation/commerce-life-civic-v012.json"
+            "validation/commerce-life-civic-v012.json",
+            "validation/commerce-life-civic-v012-public.json"
           ]
         },
         {
           "requirement": "治理決策須實際扣款、可說明原因並可持久保存",
           "status": "complete",
           "evidence": [
-            "validation/commerce-life-civic-v012.json"
+            "validation/commerce-life-civic-v012.json",
+            "validation/commerce-life-civic-v012-public.json"
           ]
         }
       ],
       "implementation": "implemented",
-      "verification": "full local passed; public pending"
+      "verification": "full local and public passed",
+      "publishedCommit": "f2bc63b68bb2cc3480bafb8b11e4afd7c67bef43"
     },
     {
       "id": "world_scale",
       "title": "大型世界與效能",
-      "status": "pending",
+      "status": "in_progress",
       "acceptance": [
         {
           "requirement": "遠方城市整體聚合，近景切回保留居民／庫存／進度",
-          "status": "pending",
-          "evidence": []
+          "status": "verified",
+          "evidence": [
+            "validation/world-v013-progress.json"
+          ]
         },
         {
           "requirement": "按區塊載入／卸載的可持續探索世界及舊圖遷移",
-          "status": "pending",
-          "evidence": []
+          "status": "verified",
+          "evidence": [
+            "validation/world-v013-progress.json"
+          ]
         },
         {
           "requirement": "可控制的關閉後離線演化與重複結算防護",
-          "status": "pending",
-          "evidence": []
+          "status": "verified",
+          "evidence": [
+            "validation/world-v013-progress.json"
+          ]
         },
         {
           "requirement": "萬人人工壓力及長時間真Chrome耐久測試，記錄條件與實際瓶頸",
           "status": "pending",
           "evidence": []
         }
+      ],
+      "implementation": "implemented; construction/household fixes and dense/streaming long tests passed; final endurance/public pending",
+      "targetedEvidence": [
+        "tests/streaming.test.js",
+        "tests/streaming-integration.cjs",
+        "tests/remote-integration.cjs",
+        "tests/offline.test.js"
       ]
     },
     {
       "id": "modularity",
       "title": "全面模組化",
-      "status": "verified",
+      "status": "complete",
       "acceptance": [
         {
           "requirement": "主程式只保留啟動／狀態連接，世界、NPC、建設、UI及存檔有清楚責任界線",
           "status": "complete",
           "evidence": [
-            "validation/commerce-life-civic-v012.json"
+            "validation/commerce-life-civic-v012.json",
+            "validation/commerce-life-civic-v012-public.json"
           ]
         },
         {
           "requirement": "保留現有入口、部署與舊存檔，相容既有NodeVM／Chrome檢查",
           "status": "complete",
           "evidence": [
-            "validation/commerce-life-civic-v012.json"
+            "validation/commerce-life-civic-v012.json",
+            "validation/commerce-life-civic-v012-public.json"
           ]
         }
       ],
       "implementation": "implemented",
-      "verification": "full local passed; public pending"
+      "verification": "full local and public passed",
+      "publishedCommit": "f2bc63b68bb2cc3480bafb8b11e4afd7c67bef43"
     },
     {
       "id": "audio_polish",
       "title": "聲音與整體驗收",
-      "status": "pending",
+      "status": "in_progress",
       "acceptance": [
         {
           "requirement": "遊戲音效與天氣／環境聲，可開關、調音量，經使用者操作才啟動",
-          "status": "pending",
-          "evidence": []
+          "status": "verified",
+          "evidence": [
+            "tests/world-offline-audio-browser.cjs"
+          ]
         },
         {
           "requirement": "完整舊功能、可玩流程、手機、長期經濟及版本文件驗收",
           "status": "pending",
           "evidence": []
         }
-      ]
+      ],
+      "implementation": "implemented; audio/UI targeted Chrome passed; final full regression and publication pending"
     }
   ],
   "alreadyAccepted": [

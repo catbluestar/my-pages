@@ -114,3 +114,12 @@
 - feed保持城市巢狀庫存，不加入activeCity全域資源賦值而誤寫其他城。飼料可有小數，補入糧食／出售數量須整數，不能讓居民food變成小數後減成負數。舊市集補feed=0，未知庫存不得買到NaN或免費物資。商隊feed須守恆、付款一次、抵達一次、受阻不丟失。
 - 動物原PNG以腳底anchor(16,30)整格顯示，animalPose只讀獨立art.now；渲染不得用世界亂數、修改JSON或增加產出。新15檔正式美術僅交指定ChatGPT，來源保留於art-review/deliveries/agriculture-v010.json；現行總清單124／素材定義232。
 - tests/agriculture.test.js、agriculture-integration.cjs、agriculture-browser.cjs驗十收成、五牧場、造價與支路、入口陷阱、居民照料、性別繁殖／飼料守恆、玩家操作、搬遷、feed商隊、舊檔、IndexedDB／備份、真Chrome動畫／暫停／390px。生產規則有改必須新跑三seed10／35／60與120天，驗每塊新農田有cropId、牧場入口不斷線；不能沿用舊版經濟長測宣稱本版通過。保留既有全部回歸與原109素材驗收結果。
+
+## v0.13 工程補充（2026-11-27）
+- 串流地圖length為虛擬範圍；以entries／索引或座標局部查詢，不配置W×H typed arrays，不遍歷整個虛擬陣列。舊v1–v4地形保持原演算法，改造與生產進度另存plain patches，不能把Proxy交給IndexedDB。
+- 世界索引按地塊事件增量更新，保留城內工作資源座標及實際改造，不以重建全圖回應每次載入。constructionLayout以已發展街區／已建道路擴張搜尋範圍；不得恢復全世界建地掃描，也不得用固定人口或城市半徑截斷世界發展。
+- simulationSteps供同步step及分段advanceMinuteAsync共用；只可在城市回呼外yield，先恢復npcs完整陣列。存檔／備份等完整分鐘完成；暫停或取消不得留下半個城市的帳目。
+- 遠城路線與旅程可保存，抵達才工作，受阻保留位置；運輸員／商隊仍逐分鐘。鏡頭或降臨者／室內／選定居民所在城恢復細節，不重建居民或貨物。
+- 離線演化需明確啟用，以實際儲存時間算待補分鐘，使用同一模擬，可取消續跑／略過。IndexedDB原子版本結算防同欄位多分頁重複寫入；localStorage備援不提供離線結算。不要在snapshot／draw放Date.now或世界亂數。
+- WebAudio預設關閉，由使用者操作解鎖；音量／靜音偏好留本機，節點與視覺狀態不進存檔，短音最多8個。正式PNG仍只由指定ChatGPT製作。
+- 測試新增streaming、construction-streaming、remote、async-simulation、offline-race-browser、world-offline-audio-browser、scale-browser及long-browser。GENESIS_STREAM_TEST=1對同一simulation.cjs／long-simulation.cjs檢查串流自然發展。重現過35天家庭進度溢位、80城中午全圖建設卡頓，須保留回歸；萬人短測與15分鐘耐久、Node120天與Chrome120天分別記錄，不互相冒稱。
