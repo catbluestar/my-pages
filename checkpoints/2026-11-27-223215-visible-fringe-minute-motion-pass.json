@@ -1,0 +1,30 @@
+{
+  "label": "visible-fringe-minute-motion-pass",
+  "verified": [
+    "上一輪最終來源通過15分鐘80城萬人耐久：10000→10960、原10000ID保留、800010G守恆、96區、無跳分鐘，完整記錄保留",
+    "補查修正可見的邊緣居民／沿路即將進入視窗者：城心再遠也還原逐分鐘行走；完整模式立即還原",
+    "新增Node與真Chrome回歸驗證1040→1041每分鐘一步、城市邊緣投影、品質切換與有效存檔；同步／分段1450分鐘仍一致"
+  ],
+  "evidence": [
+    "tests/remote-integration.cjs",
+    "tests/world-offline-audio-browser.cjs",
+    "validation/world-v013-progress.json"
+  ],
+  "nextStep": "用加入可見居民細節的新最終來源再驗15分鐘萬人、全回歸與dense／streaming長測；更新完整證據後發布main與公開核對。已存工程b89ca5d8，不要只停在工程保存。",
+  "schemaVersion": 1,
+  "id": "2026-11-27-223215-visible-fringe-minute-motion-pass",
+  "recordedAt": "2026-11-27T22:32:15.347076+08:00",
+  "status": "active",
+  "baseMain": "f2bc63b68bb2cc3480bafb8b11e4afd7c67bef43",
+  "engineeringHead": "b89ca5d86b18ac99e4c704d4dc7b02e6bcde6639",
+  "overallPending": [
+    "world_scale",
+    "audio_polish"
+  ],
+  "scope": "all seven original backlog groups; this is a partial checkpoint",
+  "doNotRedo": [
+    "現行127份正式素材／913來源格不重做（包括新倉庫、運輸員與貨箱）",
+    "分鐘時鐘、平滑四向動畫、分支河網、多城／科技／貿易",
+    "IndexedDB多存檔、自動存檔、備份、十作物／五畜牧及雨雪／住宅修正"
+  ]
+}

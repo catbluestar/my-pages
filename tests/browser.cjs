@@ -149,9 +149,9 @@ const {pathToFileURL}=require('node:url');const path=require('node:path');
  const stress=[];
  for(const quality of ['full','auto'])stress.push(await page.evaluate(quality=>{
    makeStressTown(quality);const start=performance.now();for(let i=0;i<12;i++)step();syncCity();
-   return {mode:quality,population:npcs.length,plans:simulationStats.plans,near:simulationStats.near,far:simulationStats.far,ms:performance.now()-start,valid:Object.values(cities).every(c=>['food','wood','ore','fiber','treasury'].every(k=>Number.isFinite(c[k])&&c[k]>=0))};
+   updateSimulationFocus();const view=getView(),visibleDetailed=npcs.filter(n=>n.x>=view.x&&n.x<=view.x+40/cam.z&&n.y>=view.y&&n.y<=view.y+24/cam.z).every(n=>!n.remoteJourney&&!cities[n.city||'capital'].remote.active);return {visibleDetailed,mode:quality,population:npcs.length,plans:simulationStats.plans,near:simulationStats.near,far:simulationStats.far,ms:performance.now()-start,valid:Object.values(cities).every(c=>['food','wood','ore','fiber','treasury'].every(k=>Number.isFinite(c[k])&&c[k]>=0))};
  },quality));
- assert(stress.every(r=>r.population===1000&&r.valid));assert(stress[1].plans<stress[0].plans);assert.equal(stress[1].far,7);
+ assert(stress.every(r=>r.population===1000&&r.valid));assert(stress[1].plans<stress[0].plans);assert(stress[1].far>0&&stress[1].near>0);assert.equal(stress[1].far+stress[1].near,8);assert(stress.every(r=>r.visibleDetailed),'visible residents must use detailed minute movement');
  const eveningStress=await page.evaluate(()=>{time=60;for(let i=0;i<11;i++)step();cam={x:W/2,y:H/2,z:Math.min(40/W,24/H)};const start=performance.now();for(let i=0;i<6;i++)draw();return {social:npcs.filter(n=>n.lastSocialDay===Math.floor(minutes()/1440)).length,drawMeanMs:(performance.now()-start)/6}});
  assert(eveningStress.social>0);assert(Number.isFinite(eveningStress.drawMeanMs));console.log('Chrome 1000 residents',JSON.stringify({stress,eveningStress}));
   await page.setViewportSize({width:390,height:844});await tab('life');await page.waitForTimeout(300);assert.equal(await page.locator('#donationQuantity').getAttribute('max'),'100');assert.equal(await page.locator('#map').count(),1);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.deepEqual(errors,[]);

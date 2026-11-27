@@ -1,0 +1,2345 @@
+{
+  "schemaVersion": 1,
+  "version": "0.13",
+  "recordedAt": "2026-11-27T22:47:46.622222+08:00",
+  "status": "complete local acceptance; main publication and public verification pending",
+  "scope": [
+    "world_scale",
+    "audio_polish"
+  ],
+  "baseMain": "f2bc63b68bb2cc3480bafb8b11e4afd7c67bef43",
+  "engineeringCheckpoint": "b89ca5d86b18ac99e4c704d4dc7b02e6bcde6639",
+  "runtimeSha256": {
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "js/chunks.js": "b01a8d5d5d6166c4d163a9a564f3d45f12272092aaa28de5674faf6a6d534669",
+    "js/city.js": "d76feb2f8612b40b9fcea5903ec03ba5a91ca6d928422ac9c03fec7ff21b680d",
+    "js/civilization.js": "1a48bc41f8b7a9f8592cd10cc8348a6b8a739a32dbe1203daf7eab70d95f0197",
+    "js/clock.js": "52358a12bf04eb2cea402beaa340fd2b5497b2648ac58687c3e858487a6836aa",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/economy.js": "669e8d25f45f75c41d850a2c2f56bbe8b130ff0e9b77f84ce6a06005c1791f0f",
+    "js/game.js": "8bc3871e148035437510112648b3956473f380f7dedb5413a7d1d7d7ad818881",
+    "js/input.js": "99006c1d6302098dd93c97c6e305f0f58f53e8c57285a376e9e7cf870ca04e46",
+    "js/interface.js": "4a23fc85f4860d2e3d2f353102060315c8f6c59a9e523c6ce299492fe7b9172b",
+    "js/motion.js": "6a5a9cd870560c8fbe69509019caaa25976b5761abc212a19465c5f512867722",
+    "js/player-life.js": "2ec8960fdac86df1eddf8beb7b23f65c221e6b83897664f0b25553d44d8ae691",
+    "js/regions.js": "2be7375186205a99c9a1aa57466631be7290dd44defb20dfb22a5e7d74d70c70",
+    "js/render.js": "255562e82ab28f9c56a1d3f6769d7f52070116db9275576633850226ce2cdf80",
+    "js/scenes.js": "539ec4fde21f3308c6a1fcf8f824f8cf0f7070af5043c625fa0940e37ef0a120",
+    "js/simulation.js": "300c4c929a25962719c73559a25c05280ae393c7fd814c9987194332afb5f8ef",
+    "js/storage.js": "c6bb28ac937a95b7c7a5642489410300818b3624e8d0fd4e6281d2f5a89a5b8f",
+    "js/village.js": "22b4b824a557681f7f8e0c04498b922efe9dc59522e3394a6359af869da06362",
+    "js/world-index.js": "d8f554b198970e16d838c6086bd6a22ae2124045ab7f986b166eb73b707107b3",
+    "js/worldgen.js": "3ad040ae7ebb1743cbcc52042b40be20a4f7b2d069388991a371734e6ea661e6"
+  },
+  "publicSourceSha256": {
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "js/chunks.js": "b01a8d5d5d6166c4d163a9a564f3d45f12272092aaa28de5674faf6a6d534669",
+    "js/city.js": "d76feb2f8612b40b9fcea5903ec03ba5a91ca6d928422ac9c03fec7ff21b680d",
+    "js/civilization.js": "1a48bc41f8b7a9f8592cd10cc8348a6b8a739a32dbe1203daf7eab70d95f0197",
+    "js/clock.js": "52358a12bf04eb2cea402beaa340fd2b5497b2648ac58687c3e858487a6836aa",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/economy.js": "669e8d25f45f75c41d850a2c2f56bbe8b130ff0e9b77f84ce6a06005c1791f0f",
+    "js/game.js": "8bc3871e148035437510112648b3956473f380f7dedb5413a7d1d7d7ad818881",
+    "js/input.js": "99006c1d6302098dd93c97c6e305f0f58f53e8c57285a376e9e7cf870ca04e46",
+    "js/interface.js": "4a23fc85f4860d2e3d2f353102060315c8f6c59a9e523c6ce299492fe7b9172b",
+    "js/motion.js": "6a5a9cd870560c8fbe69509019caaa25976b5761abc212a19465c5f512867722",
+    "js/player-life.js": "2ec8960fdac86df1eddf8beb7b23f65c221e6b83897664f0b25553d44d8ae691",
+    "js/regions.js": "2be7375186205a99c9a1aa57466631be7290dd44defb20dfb22a5e7d74d70c70",
+    "js/render.js": "255562e82ab28f9c56a1d3f6769d7f52070116db9275576633850226ce2cdf80",
+    "js/scenes.js": "539ec4fde21f3308c6a1fcf8f824f8cf0f7070af5043c625fa0940e37ef0a120",
+    "js/simulation.js": "300c4c929a25962719c73559a25c05280ae393c7fd814c9987194332afb5f8ef",
+    "js/storage.js": "c6bb28ac937a95b7c7a5642489410300818b3624e8d0fd4e6281d2f5a89a5b8f",
+    "js/village.js": "22b4b824a557681f7f8e0c04498b922efe9dc59522e3394a6359af869da06362",
+    "js/world-index.js": "d8f554b198970e16d838c6086bd6a22ae2124045ab7f986b166eb73b707107b3",
+    "js/worldgen.js": "3ad040ae7ebb1743cbcc52042b40be20a4f7b2d069388991a371734e6ea661e6",
+    "index.html": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76",
+    "styles/game.css": "7b74d0f95e7477e7b1b2a4365c0702445ccc48dca7ac3c356e39f27703bb9bad",
+    "assets/manifest.js": "5adedd5178a5d781959c072d48a2a742172b5aa1f2fab6f0e61baf235bb739fa"
+  },
+  "sourceCoverage": {
+    "status": "passed; all core hashes unchanged; final overview callback independently verified",
+    "priorRuntimeHashes": {
+      "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+      "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+      "js/chunks.js": "b01a8d5d5d6166c4d163a9a564f3d45f12272092aaa28de5674faf6a6d534669",
+      "js/city.js": "d76feb2f8612b40b9fcea5903ec03ba5a91ca6d928422ac9c03fec7ff21b680d",
+      "js/civilization.js": "1a48bc41f8b7a9f8592cd10cc8348a6b8a739a32dbe1203daf7eab70d95f0197",
+      "js/clock.js": "52358a12bf04eb2cea402beaa340fd2b5497b2648ac58687c3e858487a6836aa",
+      "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+      "js/economy.js": "669e8d25f45f75c41d850a2c2f56bbe8b130ff0e9b77f84ce6a06005c1791f0f",
+      "js/game.js": "8bc3871e148035437510112648b3956473f380f7dedb5413a7d1d7d7ad818881",
+      "js/input.js": "db2f3d8c513d60c6b5b268822001b6716b691c68b99edf2ea73291dfae7bdec2",
+      "js/interface.js": "4a23fc85f4860d2e3d2f353102060315c8f6c59a9e523c6ce299492fe7b9172b",
+      "js/motion.js": "6a5a9cd870560c8fbe69509019caaa25976b5761abc212a19465c5f512867722",
+      "js/player-life.js": "2ec8960fdac86df1eddf8beb7b23f65c221e6b83897664f0b25553d44d8ae691",
+      "js/regions.js": "2be7375186205a99c9a1aa57466631be7290dd44defb20dfb22a5e7d74d70c70",
+      "js/render.js": "255562e82ab28f9c56a1d3f6769d7f52070116db9275576633850226ce2cdf80",
+      "js/scenes.js": "539ec4fde21f3308c6a1fcf8f824f8cf0f7070af5043c625fa0940e37ef0a120",
+      "js/simulation.js": "300c4c929a25962719c73559a25c05280ae393c7fd814c9987194332afb5f8ef",
+      "js/storage.js": "c6bb28ac937a95b7c7a5642489410300818b3624e8d0fd4e6281d2f5a89a5b8f",
+      "js/village.js": "22b4b824a557681f7f8e0c04498b922efe9dc59522e3394a6359af869da06362",
+      "js/world-index.js": "d8f554b198970e16d838c6086bd6a22ae2124045ab7f986b166eb73b707107b3",
+      "js/worldgen.js": "ddb4d72331a617142834d7a3cb00098810a49eea78b1dbe42ad26f0d5fe5d20a"
+    },
+    "finalRuntimeHashes": {
+      "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+      "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+      "js/chunks.js": "b01a8d5d5d6166c4d163a9a564f3d45f12272092aaa28de5674faf6a6d534669",
+      "js/city.js": "d76feb2f8612b40b9fcea5903ec03ba5a91ca6d928422ac9c03fec7ff21b680d",
+      "js/civilization.js": "1a48bc41f8b7a9f8592cd10cc8348a6b8a739a32dbe1203daf7eab70d95f0197",
+      "js/clock.js": "52358a12bf04eb2cea402beaa340fd2b5497b2648ac58687c3e858487a6836aa",
+      "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+      "js/economy.js": "669e8d25f45f75c41d850a2c2f56bbe8b130ff0e9b77f84ce6a06005c1791f0f",
+      "js/game.js": "8bc3871e148035437510112648b3956473f380f7dedb5413a7d1d7d7ad818881",
+      "js/input.js": "99006c1d6302098dd93c97c6e305f0f58f53e8c57285a376e9e7cf870ca04e46",
+      "js/interface.js": "4a23fc85f4860d2e3d2f353102060315c8f6c59a9e523c6ce299492fe7b9172b",
+      "js/motion.js": "6a5a9cd870560c8fbe69509019caaa25976b5761abc212a19465c5f512867722",
+      "js/player-life.js": "2ec8960fdac86df1eddf8beb7b23f65c221e6b83897664f0b25553d44d8ae691",
+      "js/regions.js": "2be7375186205a99c9a1aa57466631be7290dd44defb20dfb22a5e7d74d70c70",
+      "js/render.js": "255562e82ab28f9c56a1d3f6769d7f52070116db9275576633850226ce2cdf80",
+      "js/scenes.js": "539ec4fde21f3308c6a1fcf8f824f8cf0f7070af5043c625fa0940e37ef0a120",
+      "js/simulation.js": "300c4c929a25962719c73559a25c05280ae393c7fd814c9987194332afb5f8ef",
+      "js/storage.js": "c6bb28ac937a95b7c7a5642489410300818b3624e8d0fd4e6281d2f5a89a5b8f",
+      "js/village.js": "22b4b824a557681f7f8e0c04498b922efe9dc59522e3394a6359af869da06362",
+      "js/world-index.js": "d8f554b198970e16d838c6086bd6a22ae2124045ab7f986b166eb73b707107b3",
+      "js/worldgen.js": "3ad040ae7ebb1743cbcc52042b40be20a4f7b2d069388991a371734e6ea661e6"
+    },
+    "changedPaths": [
+      "js/input.js",
+      "js/worldgen.js"
+    ],
+    "reason": "Bounded streaming overview and normalization of pre-existing low camera zoom at activation/load; dense camera and all simulation/generation algorithms unchanged.",
+    "reuseRationale": "The endurance browser loaded the earlier source. Differences are restricted to three camera-normalization/UI paths: streaming overview callback, saved-stream camera normalization, and camera normalization immediately after dense-to-stream conversion. Endurance fixture sets its own safe camera and never calls overview or reload. All simulation, terrain algorithms, movement, audio, storage and renderer bytes/logic are unchanged. Final huge-world Chrome, activation/load, and streaming Node follow-ups exercise the changed paths.",
+    "deltaAssertions": {
+      "baseGitBlobsMatched": true,
+      "inputOnlyOverviewAndSavedCamera": true,
+      "worldgenOnlyCameraNormalization": true,
+      "terrainGenerationAndEconomyUnchanged": true
+    },
+    "finalOverview": {
+      "zoom": 0.15,
+      "x": 5000,
+      "y": 5000,
+      "chunks": 96,
+      "worldUnchanged": true,
+      "wallMs": 373
+    }
+  },
+  "environment": {
+    "chrome": "158.0.8127.37",
+    "os": "macOS",
+    "headless": true,
+    "desktopViewport": [
+      1440,
+      1050
+    ],
+    "mobileLayoutViewport": [
+      390,
+      844
+    ],
+    "concurrentWork": "Some Node long simulations and other short Chrome checks overlapped endurance. Metrics are machine-local observations."
+  },
+  "nodePrograms": [
+    {
+      "test": "agriculture.test.js",
+      "exit": 0,
+      "seconds": 0.06
+    },
+    {
+      "test": "art.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "assets-motion.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "city-world.test.js",
+      "exit": 0,
+      "seconds": 0.06
+    },
+    {
+      "test": "civilization.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "clock.test.js",
+      "exit": 0,
+      "seconds": 0.03
+    },
+    {
+      "test": "commerce.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "governance.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "life.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "logistics.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "offline.test.js",
+      "exit": 0,
+      "seconds": 0.03
+    },
+    {
+      "test": "rivers.test.js",
+      "exit": 0,
+      "seconds": 0.63
+    },
+    {
+      "test": "storage.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "streaming.test.js",
+      "exit": 0,
+      "seconds": 2.04
+    },
+    {
+      "test": "v08.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "village.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "weather-effects.test.js",
+      "exit": 0,
+      "seconds": 0.1
+    },
+    {
+      "test": "logistics-integration.cjs",
+      "exit": 0,
+      "seconds": 0.14
+    },
+    {
+      "test": "agriculture-integration.cjs",
+      "exit": 0,
+      "seconds": 0.14
+    },
+    {
+      "test": "interaction.cjs",
+      "exit": 0,
+      "seconds": 0.47
+    },
+    {
+      "test": "regions-integration.cjs",
+      "exit": 0,
+      "seconds": 0.49
+    },
+    {
+      "test": "rivers-integration.cjs",
+      "exit": 0,
+      "seconds": 0.75
+    },
+    {
+      "test": "v08-integration.cjs",
+      "exit": 0,
+      "seconds": 0.13
+    },
+    {
+      "test": "village-integration.cjs",
+      "exit": 0,
+      "seconds": 0.6
+    },
+    {
+      "test": "city-consistency.cjs",
+      "exit": 0,
+      "seconds": 0.26
+    },
+    {
+      "test": "stress.cjs",
+      "exit": 0,
+      "seconds": 1.27
+    },
+    {
+      "test": "commerce-integration.cjs",
+      "exit": 0,
+      "seconds": 0.1
+    },
+    {
+      "test": "life-integration.cjs",
+      "exit": 0,
+      "seconds": 0.19
+    },
+    {
+      "test": "governance-integration.cjs",
+      "exit": 0,
+      "seconds": 0.11
+    },
+    {
+      "test": "streaming-integration.cjs",
+      "exit": 0,
+      "seconds": 0.85
+    },
+    {
+      "test": "remote-integration.cjs",
+      "exit": 0,
+      "seconds": 0.16
+    },
+    {
+      "test": "async-simulation.cjs",
+      "exit": 0,
+      "seconds": 0.78
+    },
+    {
+      "test": "construction-streaming.cjs",
+      "exit": 0,
+      "seconds": 0.27
+    },
+    {
+      "test": "scale-integration.cjs",
+      "exit": 0,
+      "seconds": 75.31
+    },
+    {
+      "test": "simulation.cjs",
+      "mode": "dense",
+      "exit": 0,
+      "seconds": 53.52
+    },
+    {
+      "test": "long-simulation.cjs",
+      "mode": "dense",
+      "exit": 0,
+      "seconds": 57.39
+    },
+    {
+      "test": "simulation.cjs",
+      "mode": "streaming",
+      "exit": 0,
+      "seconds": 118.38
+    },
+    {
+      "test": "long-simulation.cjs",
+      "mode": "streaming",
+      "exit": 0,
+      "seconds": 132.16
+    },
+    {
+      "test": "art-import.test.py",
+      "exit": 0
+    },
+    {
+      "test": "art-parts.test.py",
+      "exit": 0
+    }
+  ],
+  "nodeSummary": {
+    "unit": 17,
+    "integration": 17,
+    "longConfigurations": 4,
+    "pythonPrograms": 2,
+    "pythonCases": 7
+  },
+  "naturalDevelopmentSamples": {
+    "dense/simulation.cjs": [
+      {
+        "currency": 2010,
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 1,
+          "animals": 6,
+          "feed": 111
+        },
+        "lamps": 10,
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          0
+        ],
+        "day": 11,
+        "population": 32,
+        "shops": 8,
+        "food": 698,
+        "wood": 306,
+        "ore": 125,
+        "fiber": 172,
+        "treasury": 36,
+        "sample": "seed 1 days 10"
+      },
+      {
+        "currency": 2010,
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 1,
+          "animals": 8,
+          "feed": 111
+        },
+        "lamps": 19,
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          1
+        ],
+        "day": 36,
+        "population": 91,
+        "shops": 14,
+        "food": 1922,
+        "wood": 1741,
+        "ore": 302,
+        "fiber": 408,
+        "treasury": 55,
+        "sample": "seed 1 days 35"
+      },
+      {
+        "currency": 2010,
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 1,
+          "animals": 8,
+          "feed": 113
+        },
+        "lamps": 24,
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          4
+        ],
+        "day": 61,
+        "population": 180,
+        "shops": 24,
+        "food": 3881,
+        "wood": 4040,
+        "ore": 614,
+        "fiber": 824,
+        "treasury": 0,
+        "sample": "seed 1 days 60"
+      },
+      {
+        "currency": 2010,
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 1,
+          "animals": 6,
+          "feed": 117
+        },
+        "lamps": 8,
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          0
+        ],
+        "day": 11,
+        "population": 32,
+        "shops": 8,
+        "food": 644,
+        "wood": 747,
+        "ore": 125,
+        "fiber": 153,
+        "treasury": 29,
+        "sample": "seed 2 days 10"
+      },
+      {
+        "currency": 2010,
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 1,
+          "animals": 8,
+          "feed": 117
+        },
+        "lamps": 17,
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          1
+        ],
+        "day": 36,
+        "population": 93,
+        "shops": 13,
+        "food": 1952,
+        "wood": 1972,
+        "ore": 305,
+        "fiber": 412,
+        "treasury": 32,
+        "sample": "seed 2 days 35"
+      },
+      {
+        "currency": 2010,
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 1,
+          "animals": 8,
+          "feed": 119
+        },
+        "lamps": 21,
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          4
+        ],
+        "day": 61,
+        "population": 188,
+        "shops": 23,
+        "food": 3778,
+        "wood": 3920,
+        "ore": 596,
+        "fiber": 800,
+        "treasury": 67,
+        "sample": "seed 2 days 60"
+      },
+      {
+        "currency": 2010,
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 1,
+          "animals": 6,
+          "feed": 116
+        },
+        "lamps": 7,
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          0
+        ],
+        "day": 11,
+        "population": 32,
+        "shops": 8,
+        "food": 698,
+        "wood": 780,
+        "ore": 125,
+        "fiber": 48,
+        "treasury": 20,
+        "sample": "seed 3 days 10"
+      },
+      {
+        "currency": 2010,
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 1,
+          "animals": 8,
+          "feed": 119
+        },
+        "lamps": 14,
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          1
+        ],
+        "day": 36,
+        "population": 92,
+        "shops": 13,
+        "food": 1906,
+        "wood": 1960,
+        "ore": 302,
+        "fiber": 223,
+        "treasury": 15,
+        "sample": "seed 3 days 35"
+      },
+      {
+        "currency": 2010,
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 1,
+          "animals": 8,
+          "feed": 117
+        },
+        "lamps": 22,
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          3
+        ],
+        "day": 61,
+        "population": 200,
+        "shops": 24,
+        "food": 4016,
+        "wood": 4152,
+        "ore": 632,
+        "fiber": 848,
+        "treasury": 34,
+        "sample": "seed 3 days 60"
+      }
+    ],
+    "dense/long-simulation.cjs": [
+      {
+        "currency": 2010,
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 1,
+          "animals": 8,
+          "feed": 113
+        },
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          4
+        ],
+        "day": 61,
+        "population": 180,
+        "shops": 24,
+        "food": 3881,
+        "wood": 4040,
+        "ore": 614,
+        "fiber": 824,
+        "treasury": 0,
+        "sample": "seed 1 days 60 elapsed 15358"
+      },
+      {
+        "currency": 2010,
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 1,
+          "animals": 8,
+          "feed": 113
+        },
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          4
+        ],
+        "day": 91,
+        "population": 228,
+        "shops": 27,
+        "food": 4562,
+        "wood": 4720,
+        "ore": 716,
+        "fiber": 960,
+        "treasury": 2,
+        "sample": "seed 1 days 90 elapsed 21225"
+      },
+      {
+        "currency": 2010,
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 1,
+          "animals": 8,
+          "feed": 109
+        },
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          4
+        ],
+        "day": 101,
+        "population": 232,
+        "shops": 28,
+        "food": 4632,
+        "wood": 4800,
+        "ore": 728,
+        "fiber": 976,
+        "treasury": 30,
+        "sample": "seed 1 days 100 elapsed 6745"
+      },
+      {
+        "currency": 2010,
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 1,
+          "animals": 8,
+          "feed": 113
+        },
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          4
+        ],
+        "day": 121,
+        "population": 236,
+        "shops": 28,
+        "food": 4700,
+        "wood": 4880,
+        "ore": 740,
+        "fiber": 992,
+        "treasury": 97,
+        "sample": "seed 1 days 120 elapsed 13936"
+      }
+    ],
+    "streaming/simulation.cjs": [
+      {
+        "currency": 2010,
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 1,
+          "animals": 6,
+          "feed": 117
+        },
+        "lamps": 10,
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          0
+        ],
+        "day": 11,
+        "population": 32,
+        "shops": 8,
+        "food": 684,
+        "wood": 296,
+        "ore": 125,
+        "fiber": 172,
+        "treasury": 33,
+        "sample": "seed 1 days 10"
+      },
+      {
+        "currency": 2010,
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 1,
+          "animals": 8,
+          "feed": 117
+        },
+        "lamps": 15,
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          1
+        ],
+        "day": 36,
+        "population": 91,
+        "shops": 14,
+        "food": 1904,
+        "wood": 1594,
+        "ore": 299,
+        "fiber": 404,
+        "treasury": 28,
+        "sample": "seed 1 days 35"
+      },
+      {
+        "currency": 2010,
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 1,
+          "animals": 8,
+          "feed": 119
+        },
+        "lamps": 17,
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          2
+        ],
+        "day": 61,
+        "population": 158,
+        "shops": 22,
+        "food": 3273,
+        "wood": 3440,
+        "ore": 524,
+        "fiber": 704,
+        "treasury": 0,
+        "sample": "seed 1 days 60"
+      },
+      {
+        "currency": 2010,
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 1,
+          "animals": 6,
+          "feed": 117
+        },
+        "lamps": 8,
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          0
+        ],
+        "day": 11,
+        "population": 32,
+        "shops": 8,
+        "food": 645,
+        "wood": 747,
+        "ore": 125,
+        "fiber": 154,
+        "treasury": 29,
+        "sample": "seed 2 days 10"
+      },
+      {
+        "currency": 2010,
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 1,
+          "animals": 8,
+          "feed": 117
+        },
+        "lamps": 16,
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          1
+        ],
+        "day": 36,
+        "population": 91,
+        "shops": 13,
+        "food": 1857,
+        "wood": 1932,
+        "ore": 299,
+        "fiber": 404,
+        "treasury": 53,
+        "sample": "seed 2 days 35"
+      },
+      {
+        "currency": 2010,
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 1,
+          "animals": 8,
+          "feed": 119
+        },
+        "lamps": 16,
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          2
+        ],
+        "day": 61,
+        "population": 164,
+        "shops": 19,
+        "food": 3280,
+        "wood": 3440,
+        "ore": 524,
+        "fiber": 704,
+        "treasury": 42,
+        "sample": "seed 2 days 60"
+      },
+      {
+        "currency": 2010,
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 1,
+          "animals": 6,
+          "feed": 115
+        },
+        "lamps": 8,
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          0
+        ],
+        "day": 11,
+        "population": 32,
+        "shops": 8,
+        "food": 702,
+        "wood": 780,
+        "ore": 125,
+        "fiber": 48,
+        "treasury": 22,
+        "sample": "seed 3 days 10"
+      },
+      {
+        "currency": 2010,
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 1,
+          "animals": 8,
+          "feed": 116
+        },
+        "lamps": 15,
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          1
+        ],
+        "day": 36,
+        "population": 91,
+        "shops": 13,
+        "food": 1887,
+        "wood": 1932,
+        "ore": 299,
+        "fiber": 223,
+        "treasury": 22,
+        "sample": "seed 3 days 35"
+      },
+      {
+        "currency": 2010,
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 1,
+          "animals": 8,
+          "feed": 115
+        },
+        "lamps": 18,
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          2
+        ],
+        "day": 61,
+        "population": 174,
+        "shops": 20,
+        "food": 3495,
+        "wood": 3640,
+        "ore": 554,
+        "fiber": 744,
+        "treasury": 45,
+        "sample": "seed 3 days 60"
+      }
+    ],
+    "streaming/long-simulation.cjs": [
+      {
+        "currency": 2010,
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 1,
+          "animals": 8,
+          "feed": 119
+        },
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          2
+        ],
+        "day": 61,
+        "population": 158,
+        "shops": 22,
+        "food": 3273,
+        "wood": 3440,
+        "ore": 524,
+        "fiber": 704,
+        "treasury": 0,
+        "sample": "seed 1 days 60 elapsed 43322"
+      },
+      {
+        "currency": 2010,
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 1,
+          "animals": 8,
+          "feed": 119
+        },
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          3
+        ],
+        "day": 91,
+        "population": 166,
+        "shops": 22,
+        "food": 3323,
+        "wood": 3480,
+        "ore": 530,
+        "fiber": 712,
+        "treasury": 5,
+        "sample": "seed 1 days 90 elapsed 38249"
+      },
+      {
+        "currency": 2010,
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 1,
+          "animals": 8,
+          "feed": 115
+        },
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          4
+        ],
+        "day": 101,
+        "population": 168,
+        "shops": 22,
+        "food": 3352,
+        "wood": 3520,
+        "ore": 536,
+        "fiber": 720,
+        "treasury": 63,
+        "sample": "seed 1 days 100 elapsed 14812"
+      },
+      {
+        "currency": 2010,
+        "agriculture": {
+          "cropKinds": 10,
+          "pens": 1,
+          "animals": 8,
+          "feed": 119
+        },
+        "width": 64,
+        "height": 32,
+        "cities": 1,
+        "research": [
+          4
+        ],
+        "day": 121,
+        "population": 170,
+        "shops": 22,
+        "food": 3384,
+        "wood": 3560,
+        "ore": 542,
+        "fiber": 728,
+        "treasury": 120,
+        "sample": "seed 1 days 120 elapsed 35547"
+      }
+    ]
+  },
+  "naturalCurrency": "All 26 dense/streaming samples retain exactly2010G across every wallet and escrow.",
+  "chromePrograms": [
+    {
+      "test": "world-offline-audio-browser.cjs",
+      "exit": 0,
+      "verification": "Final bounded-overview and continuous analyser sampling rerun passed.",
+      "earlierAttempt": {
+        "test": "world-offline-audio-browser.cjs",
+        "exit": 1,
+        "seconds": 3.36
+      }
+    },
+    {
+      "test": "offline-race-browser.cjs",
+      "exit": 0,
+      "seconds": 4.33
+    },
+    {
+      "test": "commerce-browser.cjs",
+      "exit": 0,
+      "seconds": 2.74
+    },
+    {
+      "test": "life-governance-browser.cjs",
+      "exit": 0,
+      "seconds": 3.77
+    },
+    {
+      "test": "logistics-browser.cjs",
+      "exit": 0,
+      "seconds": 3.71
+    },
+    {
+      "test": "agriculture-browser.cjs",
+      "exit": 0,
+      "seconds": 4.13
+    },
+    {
+      "test": "browser.cjs",
+      "exit": 0,
+      "seconds": 17.19
+    },
+    {
+      "test": "visual-assets.cjs",
+      "exit": 0,
+      "seconds": 1.5
+    },
+    {
+      "test": "art-browser.cjs",
+      "exit": 0,
+      "seconds": 4.17
+    },
+    {
+      "test": "art-crops.cjs",
+      "exit": 0,
+      "seconds": 6.41
+    },
+    {
+      "test": "home-presence-browser.cjs",
+      "exit": 0,
+      "seconds": 1.68
+    },
+    {
+      "test": "weather-browser.cjs",
+      "exit": 0,
+      "seconds": 7.48
+    },
+    {
+      "test": "long-browser.cjs",
+      "exit": 0,
+      "seconds": 35.18
+    }
+  ],
+  "browserProgramCountIncludingEndurance": 14,
+  "worldOfflineAudio": {
+    "url": "http://127.0.0.1:49424",
+    "stream": {
+      "worldArea": 20019204096,
+      "chunks": 96,
+      "evictions": 22,
+      "snapshotUnchanged": true,
+      "valid": true,
+      "overview": {
+        "zoom": 0.15,
+        "x": 5000,
+        "y": 5000,
+        "chunks": 96,
+        "worldUnchanged": true,
+        "wallMs": 373
+      },
+      "cameraMigration": {
+        "activation": "passed",
+        "lowZoomSaveReload": "passed"
+      }
+    },
+    "audio": {
+      "effects": 24,
+      "peakVoices": 8,
+      "rms": 0.13392071067492078,
+      "muteRms": 1.2934126527526196e-06,
+      "optInAndNoAutoplay": "passed",
+      "pauseAndReload": "passed"
+    },
+    "offline": {
+      "cancelled": {
+        "advanced": 58,
+        "calls": 58,
+        "remaining": 4942,
+        "persisted": 4942,
+        "revision": 3
+      },
+      "resume10": "passed",
+      "skipWithoutAdvancing": "passed",
+      "atomicTwoTabRace": "one commit only",
+      "plainIndexedDBStream": "passed"
+    },
+    "visibleFringe": {
+      "enteringX": 1040,
+      "nextMinuteX": 1041,
+      "materialized": true,
+      "fullModeMaterialized": true,
+      "valid": true
+    },
+    "mobile390": "passed",
+    "errors": [],
+    "httpErrors": []
+  },
+  "actualTwoTabOfflineReplayAndBackup": {
+    "status": "passed",
+    "url": "http://127.0.0.1:49248",
+    "twoTabActualReplay": "exactly one 10-minute commit",
+    "loserReload": "matches winning world",
+    "remainingProgressResume": "another10minutes exactly once",
+    "cashConserved": 2010,
+    "streamBackupExportResetImportReload": "passed",
+    "initialRevision": 1,
+    "firstCommittedRevision": 2,
+    "errors": [],
+    "httpErrors": []
+  },
+  "chrome120SimulatedDays": {
+    "status": "passed",
+    "scope": "real Chrome actual UI 90+30-day time skip using same cooperative minute simulation; not 120 days of real wall time",
+    "wallMilliseconds": 33107,
+    "seed": 507784373,
+    "samples": [
+      {
+        "time": 12960,
+        "day": 91,
+        "population": 228,
+        "cities": 1,
+        "frames": 1173,
+        "currency": 2010,
+        "valid": true,
+        "farms": 320,
+        "pastures": 1,
+        "typedFarms": true,
+        "finite": true,
+        "uniqueIds": 228,
+        "heap": 22090505,
+        "wallMilliseconds": 19436
+      },
+      {
+        "time": 17280,
+        "day": 121,
+        "population": 236,
+        "cities": 1,
+        "frames": 1951,
+        "currency": 2010,
+        "valid": true,
+        "farms": 331,
+        "pastures": 1,
+        "typedFarms": true,
+        "finite": true,
+        "uniqueIds": 236,
+        "heap": 37299878,
+        "wallMilliseconds": 12743
+      }
+    ],
+    "indexedDB120DayReload": "passed",
+    "mobile390": "passed",
+    "errors": [],
+    "httpErrors": []
+  },
+  "foreground10000Residents15Minutes": {
+    "status": "passed",
+    "scope": "real foreground Chrome, actual 5x minute scheduler, streamed 80-city artificial scene",
+    "built": {
+      "population": 10000,
+      "cities": 80,
+      "virtualCells": 559104,
+      "chunks": 96,
+      "milliseconds": 1066.6000003814697
+    },
+    "durationRequested": 900000,
+    "samples": [
+      {
+        "wallMs": 15101,
+        "minute": 538,
+        "population": 10000,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 143712990,
+        "frames": 830,
+        "lastTickWallMs": 914.8000001907349,
+        "cityWorkMs": 353.79999828338623,
+        "maxCityMs": 70.79999923706055,
+        "skipped": 0
+      },
+      {
+        "wallMs": 30219.60000038147,
+        "minute": 598,
+        "population": 10000,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 178858097,
+        "frames": 1633,
+        "lastTickWallMs": 461.3999996185303,
+        "cityWorkMs": 277.8000030517578,
+        "maxCityMs": 8.100000381469727,
+        "skipped": 0
+      },
+      {
+        "wallMs": 45308.5,
+        "minute": 656,
+        "population": 10000,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 263386061,
+        "frames": 2428,
+        "lastTickWallMs": 525.3999996185303,
+        "cityWorkMs": 330.6999988555908,
+        "maxCityMs": 61.60000038146973,
+        "skipped": 0
+      },
+      {
+        "wallMs": 60393.20000076294,
+        "minute": 713,
+        "population": 10000,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 192028896,
+        "frames": 3161,
+        "lastTickWallMs": 445.19999980926514,
+        "cityWorkMs": 268.70000076293945,
+        "maxCityMs": 7.90000057220459,
+        "skipped": 0
+      },
+      {
+        "wallMs": 76415.9000005722,
+        "minute": 760,
+        "population": 10000,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 425637231,
+        "frames": 3864,
+        "lastTickWallMs": 491.29999923706055,
+        "cityWorkMs": 351.4000005722046,
+        "maxCityMs": 17.200000762939453,
+        "skipped": 0
+      },
+      {
+        "wallMs": 91590,
+        "minute": 810,
+        "population": 10000,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 139999348,
+        "frames": 4552,
+        "lastTickWallMs": 1698.8999996185303,
+        "cityWorkMs": 533.9000005722046,
+        "maxCityMs": 108.60000038146973,
+        "skipped": 0
+      },
+      {
+        "wallMs": 106673.70000076294,
+        "minute": 862,
+        "population": 10000,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 226219519,
+        "frames": 5262,
+        "lastTickWallMs": 624.8000001907349,
+        "cityWorkMs": 338.4999952316284,
+        "maxCityMs": 29.5,
+        "skipped": 0
+      },
+      {
+        "wallMs": 121836.10000038147,
+        "minute": 913,
+        "population": 10000,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 174186396,
+        "frames": 5885,
+        "lastTickWallMs": 983.3999996185303,
+        "cityWorkMs": 395.49999809265137,
+        "maxCityMs": 79.09999942779541,
+        "skipped": 0
+      },
+      {
+        "wallMs": 138474.20000076294,
+        "minute": 960,
+        "population": 10000,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 319118954,
+        "frames": 6504,
+        "lastTickWallMs": 1844.0999994277954,
+        "cityWorkMs": 2715.099998474121,
+        "maxCityMs": 129.5,
+        "skipped": 0
+      },
+      {
+        "wallMs": 153609.20000076294,
+        "minute": 986,
+        "population": 10000,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 389685263,
+        "frames": 6939,
+        "lastTickWallMs": 673.7000007629395,
+        "cityWorkMs": 356.10000133514404,
+        "maxCityMs": 12.899999618530273,
+        "skipped": 0
+      },
+      {
+        "wallMs": 168709.5,
+        "minute": 1031,
+        "population": 10000,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 202850157,
+        "frames": 7538,
+        "lastTickWallMs": 636.2999992370605,
+        "cityWorkMs": 349.39999866485596,
+        "maxCityMs": 17.300000190734863,
+        "skipped": 0
+      },
+      {
+        "wallMs": 183839.80000019073,
+        "minute": 1083,
+        "population": 10000,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 315140843,
+        "frames": 8173,
+        "lastTickWallMs": 636.5,
+        "cityWorkMs": 331.0000009536743,
+        "maxCityMs": 9.699999809265137,
+        "skipped": 0
+      },
+      {
+        "wallMs": 198985.9000005722,
+        "minute": 1138,
+        "population": 10000,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 473838628,
+        "frames": 8847,
+        "lastTickWallMs": 866.2999992370605,
+        "cityWorkMs": 531.5999975204468,
+        "maxCityMs": 206.89999961853027,
+        "skipped": 0
+      },
+      {
+        "wallMs": 214127.5,
+        "minute": 1195,
+        "population": 10000,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 1199201341,
+        "frames": 9548,
+        "lastTickWallMs": 631.1999998092651,
+        "cityWorkMs": 343.10000133514404,
+        "maxCityMs": 15.600000381469727,
+        "skipped": 0
+      },
+      {
+        "wallMs": 230288.10000038147,
+        "minute": 1200,
+        "population": 10240,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 260794306,
+        "frames": 9728,
+        "lastTickWallMs": 15183.900000572205,
+        "cityWorkMs": 12619.99999332428,
+        "maxCityMs": 5075.10000038147,
+        "skipped": 0
+      },
+      {
+        "wallMs": 245386.30000019073,
+        "minute": 1267,
+        "population": 10240,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 544190058,
+        "frames": 10564,
+        "lastTickWallMs": 40.59999942779541,
+        "cityWorkMs": 24,
+        "maxCityMs": 1.9000005722045898,
+        "skipped": 0
+      },
+      {
+        "wallMs": 260465.80000019073,
+        "minute": 1339,
+        "population": 10240,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 190810924,
+        "frames": 11456,
+        "lastTickWallMs": 68.69999980926514,
+        "cityWorkMs": 32.69999885559082,
+        "maxCityMs": 2.09999942779541,
+        "skipped": 0
+      },
+      {
+        "wallMs": 275535.10000038147,
+        "minute": 1411,
+        "population": 10240,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 191836332,
+        "frames": 12356,
+        "lastTickWallMs": 98,
+        "cityWorkMs": 50.499999046325684,
+        "maxCityMs": 3.8000001907348633,
+        "skipped": 0
+      },
+      {
+        "wallMs": 292225.20000076294,
+        "minute": 1440,
+        "population": 10240,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 447833359,
+        "frames": 12837,
+        "lastTickWallMs": 38.30000019073486,
+        "cityWorkMs": 8207.500005722046,
+        "maxCityMs": 243.5999994277954,
+        "skipped": 0
+      },
+      {
+        "wallMs": 307331.10000038147,
+        "minute": 1506,
+        "population": 10240,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 277383926,
+        "frames": 13645,
+        "lastTickWallMs": 48.40000057220459,
+        "cityWorkMs": 31.90000057220459,
+        "maxCityMs": 2,
+        "skipped": 0
+      },
+      {
+        "wallMs": 322413.60000038147,
+        "minute": 1578,
+        "population": 10240,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 277338054,
+        "frames": 14546,
+        "lastTickWallMs": 94.30000019073486,
+        "cityWorkMs": 44.39999961853027,
+        "maxCityMs": 2.3999996185302734,
+        "skipped": 0
+      },
+      {
+        "wallMs": 337496.60000038147,
+        "minute": 1650,
+        "population": 10240,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 286570858,
+        "frames": 15448,
+        "lastTickWallMs": 63.70000076293945,
+        "cityWorkMs": 31.799999237060547,
+        "maxCityMs": 2.3000001907348633,
+        "skipped": 0
+      },
+      {
+        "wallMs": 352671.30000019073,
+        "minute": 1690,
+        "population": 10240,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 531757217,
+        "frames": 16080,
+        "lastTickWallMs": 6965.300000190735,
+        "cityWorkMs": 77.20000267028809,
+        "maxCityMs": 2.90000057220459,
+        "skipped": 0
+      },
+      {
+        "wallMs": 367832.80000019073,
+        "minute": 1758,
+        "population": 10240,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 755296912,
+        "frames": 16919,
+        "lastTickWallMs": 258.6000003814697,
+        "cityWorkMs": 149.60000133514404,
+        "maxCityMs": 4.40000057220459,
+        "skipped": 0
+      },
+      {
+        "wallMs": 382914.80000019073,
+        "minute": 1818,
+        "population": 10240,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 244552987,
+        "frames": 17754,
+        "lastTickWallMs": 638,
+        "cityWorkMs": 345.49999713897705,
+        "maxCityMs": 21.399999618530273,
+        "skipped": 0
+      },
+      {
+        "wallMs": 398037.30000019073,
+        "minute": 1873,
+        "population": 10240,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 447815915,
+        "frames": 18602,
+        "lastTickWallMs": 1003.2000007629395,
+        "cityWorkMs": 546.600004196167,
+        "maxCityMs": 40.19999980926514,
+        "skipped": 0
+      },
+      {
+        "wallMs": 418584.5,
+        "minute": 1920,
+        "population": 10303,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 302588623,
+        "frames": 19383,
+        "lastTickWallMs": 873.7999992370605,
+        "cityWorkMs": 4112.599997520447,
+        "maxCityMs": 336.19999980926514,
+        "skipped": 0
+      },
+      {
+        "wallMs": 434309.4000005722,
+        "minute": 1924,
+        "population": 10480,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 480262673,
+        "frames": 19511,
+        "lastTickWallMs": 21447.5,
+        "cityWorkMs": 14923.399994850159,
+        "maxCityMs": 498.6000003814697,
+        "skipped": 0
+      },
+      {
+        "wallMs": 449433.70000076294,
+        "minute": 1968,
+        "population": 10480,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 460379139,
+        "frames": 20249,
+        "lastTickWallMs": 1491.1999998092651,
+        "cityWorkMs": 750.9999942779541,
+        "maxCityMs": 31.300000190734863,
+        "skipped": 0
+      },
+      {
+        "wallMs": 464511.20000076294,
+        "minute": 2010,
+        "population": 10480,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 306495439,
+        "frames": 20972,
+        "lastTickWallMs": 974.8000001907349,
+        "cityWorkMs": 542.0999965667725,
+        "maxCityMs": 17.5,
+        "skipped": 0
+      },
+      {
+        "wallMs": 480910.70000076294,
+        "minute": 2060,
+        "population": 10480,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 361182720,
+        "frames": 21691,
+        "lastTickWallMs": 892.3000001907349,
+        "cityWorkMs": 260.40000343322754,
+        "maxCityMs": 125.60000038146973,
+        "skipped": 0
+      },
+      {
+        "wallMs": 496113.4000005722,
+        "minute": 2108,
+        "population": 10480,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 697487395,
+        "frames": 22427,
+        "lastTickWallMs": 1139.1999998092651,
+        "cityWorkMs": 567.0000019073486,
+        "maxCityMs": 23.100000381469727,
+        "skipped": 0
+      },
+      {
+        "wallMs": 511189.60000038147,
+        "minute": 2146,
+        "population": 10480,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 340837255,
+        "frames": 23029,
+        "lastTickWallMs": 937.3999996185303,
+        "cityWorkMs": 478.5,
+        "maxCityMs": 19.200000762939453,
+        "skipped": 0
+      },
+      {
+        "wallMs": 526256.4000005722,
+        "minute": 2185,
+        "population": 10480,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 295138143,
+        "frames": 23672,
+        "lastTickWallMs": 474.3999996185303,
+        "cityWorkMs": 274.49999713897705,
+        "maxCityMs": 15.200000762939453,
+        "skipped": 0
+      },
+      {
+        "wallMs": 541326.1000003815,
+        "minute": 2234,
+        "population": 10480,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 347979976,
+        "frames": 24368,
+        "lastTickWallMs": 769,
+        "cityWorkMs": 425.19999980926514,
+        "maxCityMs": 12.399999618530273,
+        "skipped": 0
+      },
+      {
+        "wallMs": 556504.2000007629,
+        "minute": 2290,
+        "population": 10480,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 809072975,
+        "frames": 25168,
+        "lastTickWallMs": 717,
+        "cityWorkMs": 308.99999713897705,
+        "maxCityMs": 35.59999942779541,
+        "skipped": 0
+      },
+      {
+        "wallMs": 571673.9000005722,
+        "minute": 2339,
+        "population": 10480,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 607866295,
+        "frames": 25857,
+        "lastTickWallMs": 814.5,
+        "cityWorkMs": 507.0999975204468,
+        "maxCityMs": 71.69999980926514,
+        "skipped": 0
+      },
+      {
+        "wallMs": 586787.2000007629,
+        "minute": 2389,
+        "population": 10480,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 541602687,
+        "frames": 26571,
+        "lastTickWallMs": 681.1999998092651,
+        "cityWorkMs": 397.9000015258789,
+        "maxCityMs": 12.199999809265137,
+        "skipped": 0
+      },
+      {
+        "wallMs": 601939.4000005722,
+        "minute": 2420,
+        "population": 10480,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 329984355,
+        "frames": 27056,
+        "lastTickWallMs": 1587.8000001907349,
+        "cityWorkMs": 154.99999904632568,
+        "maxCityMs": 10.199999809265137,
+        "skipped": 0
+      },
+      {
+        "wallMs": 617059.3000001907,
+        "minute": 2472,
+        "population": 10480,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 853475132,
+        "frames": 27809,
+        "lastTickWallMs": 770.6999998092651,
+        "cityWorkMs": 446.10000133514404,
+        "maxCityMs": 20.300000190734863,
+        "skipped": 0
+      },
+      {
+        "wallMs": 632242.7000007629,
+        "minute": 2520,
+        "population": 10480,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 571236064,
+        "frames": 28458,
+        "lastTickWallMs": 808.5999994277954,
+        "cityWorkMs": 332.70000171661377,
+        "maxCityMs": 19.399999618530273,
+        "skipped": 0
+      },
+      {
+        "wallMs": 647416.6000003815,
+        "minute": 2570,
+        "population": 10480,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 453604647,
+        "frames": 29191,
+        "lastTickWallMs": 670.5,
+        "cityWorkMs": 330.1999988555908,
+        "maxCityMs": 15.300000190734863,
+        "skipped": 0
+      },
+      {
+        "wallMs": 662620.2000007629,
+        "minute": 2620,
+        "population": 10480,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 517309019,
+        "frames": 29903,
+        "lastTickWallMs": 1986.6999998092651,
+        "cityWorkMs": 298.10000133514404,
+        "maxCityMs": 24.800000190734863,
+        "skipped": 0
+      },
+      {
+        "wallMs": 677686.8000001907,
+        "minute": 2663,
+        "population": 10720,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 343669159,
+        "frames": 30569,
+        "lastTickWallMs": 204.19999980926514,
+        "cityWorkMs": 166.39999961853027,
+        "maxCityMs": 115.60000038146973,
+        "skipped": 0
+      },
+      {
+        "wallMs": 692775.1000003815,
+        "minute": 2730,
+        "population": 10720,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 364860063,
+        "frames": 31425,
+        "lastTickWallMs": 189.10000038146973,
+        "cityWorkMs": 156.80000019073486,
+        "maxCityMs": 122.19999980926514,
+        "skipped": 0
+      },
+      {
+        "wallMs": 708017.3000001907,
+        "minute": 2800,
+        "population": 10720,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 404787339,
+        "frames": 32295,
+        "lastTickWallMs": 193,
+        "cityWorkMs": 152.99999904632568,
+        "maxCityMs": 117.69999980926514,
+        "skipped": 0
+      },
+      {
+        "wallMs": 723100.9000005722,
+        "minute": 2865,
+        "population": 10720,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 294930876,
+        "frames": 33089,
+        "lastTickWallMs": 187.5999994277954,
+        "cityWorkMs": 153.80000019073486,
+        "maxCityMs": 118.80000019073486,
+        "skipped": 0
+      },
+      {
+        "wallMs": 738184.7000007629,
+        "minute": 2912,
+        "population": 10720,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 560944075,
+        "frames": 33769,
+        "lastTickWallMs": 164.10000038146973,
+        "cityWorkMs": 138.8000020980835,
+        "maxCityMs": 110,
+        "skipped": 0
+      },
+      {
+        "wallMs": 753264.8000001907,
+        "minute": 2980,
+        "population": 10720,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 598113555,
+        "frames": 34633,
+        "lastTickWallMs": 181.4000005722046,
+        "cityWorkMs": 143.69999980926514,
+        "maxCityMs": 110,
+        "skipped": 0
+      },
+      {
+        "wallMs": 768513.3000001907,
+        "minute": 3050,
+        "population": 10720,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 637987931,
+        "frames": 35505,
+        "lastTickWallMs": 181.5,
+        "cityWorkMs": 142.10000038146973,
+        "maxCityMs": 110,
+        "skipped": 0
+      },
+      {
+        "wallMs": 783583.2000007629,
+        "minute": 3115,
+        "population": 10720,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 213305707,
+        "frames": 36294,
+        "lastTickWallMs": 357.6000003814697,
+        "cityWorkMs": 271.50000190734863,
+        "maxCityMs": 218.5,
+        "skipped": 0
+      },
+      {
+        "wallMs": 798664.6000003815,
+        "minute": 3161,
+        "population": 10720,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 457327543,
+        "frames": 36986,
+        "lastTickWallMs": 211.60000038146973,
+        "cityWorkMs": 176.10000038146973,
+        "maxCityMs": 145.69999980926514,
+        "skipped": 0
+      },
+      {
+        "wallMs": 813747.3000001907,
+        "minute": 3224,
+        "population": 10720,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 525451592,
+        "frames": 37843,
+        "lastTickWallMs": 403.1000003814697,
+        "cityWorkMs": 277.80000019073486,
+        "maxCityMs": 110.5,
+        "skipped": 0
+      },
+      {
+        "wallMs": 828946.9000005722,
+        "minute": 3280,
+        "population": 10720,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 294888193,
+        "frames": 38654,
+        "lastTickWallMs": 788.5,
+        "cityWorkMs": 81.29999923706055,
+        "maxCityMs": 9.800000190734863,
+        "skipped": 0
+      },
+      {
+        "wallMs": 844009.8000001907,
+        "minute": 3328,
+        "population": 10720,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 375748240,
+        "frames": 39380,
+        "lastTickWallMs": 1072.5,
+        "cityWorkMs": 648.6999988555908,
+        "maxCityMs": 31.199999809265137,
+        "skipped": 0
+      },
+      {
+        "wallMs": 862325.2000007629,
+        "minute": 3360,
+        "population": 10882,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 920911087,
+        "frames": 39944,
+        "lastTickWallMs": 997.3999996185303,
+        "cityWorkMs": 7410.900001525879,
+        "maxCityMs": 157.79999923706055,
+        "skipped": 0
+      },
+      {
+        "wallMs": 877503.7000007629,
+        "minute": 3390,
+        "population": 10960,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 507232601,
+        "frames": 40485,
+        "lastTickWallMs": 1373.6999998092651,
+        "cityWorkMs": 871.9999961853027,
+        "maxCityMs": 243.30000019073486,
+        "skipped": 0
+      },
+      {
+        "wallMs": 892574.6000003815,
+        "minute": 3435,
+        "population": 10960,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 361764756,
+        "frames": 41210,
+        "lastTickWallMs": 1047.3000001907349,
+        "cityWorkMs": 653.6999988555908,
+        "maxCityMs": 56.59999942779541,
+        "skipped": 0
+      },
+      {
+        "wallMs": 900294.7000007629,
+        "minute": 3459,
+        "population": 10960,
+        "cities": 80,
+        "chunks": 96,
+        "heap": 284253165,
+        "frames": 41521,
+        "lastTickWallMs": 1080.3000001907349,
+        "cityWorkMs": 639.4000005722046,
+        "maxCityMs": 25.90000057220459,
+        "skipped": 0
+      }
+    ],
+    "inputRoundTripMs": [
+      97,
+      112,
+      83,
+      83,
+      207,
+      167,
+      77,
+      155,
+      1467,
+      124,
+      96,
+      125,
+      142,
+      137,
+      1154,
+      90,
+      75,
+      65,
+      1681,
+      98,
+      76,
+      78,
+      168,
+      150,
+      76,
+      116,
+      5537,
+      716,
+      115,
+      73,
+      1396,
+      195,
+      65,
+      63,
+      66,
+      171,
+      166,
+      110,
+      149,
+      115,
+      179,
+      169,
+      198,
+      63,
+      83,
+      239,
+      78,
+      80,
+      75,
+      246,
+      66,
+      70,
+      75,
+      185,
+      59,
+      3130,
+      174,
+      67,
+      264
+    ],
+    "final": {
+      "milliseconds": 900819.5,
+      "frames": 41523,
+      "meanFrameMs": 21.6920405558549,
+      "p95FrameMs": 33.300000000046566,
+      "maximumFrameMs": 5116.399999999994,
+      "longTasks": 1327,
+      "maxTaskMs": 5075,
+      "skippedMinutes": 0,
+      "population": 10960,
+      "uniqueIds": 10960,
+      "retainedFirst10000": 10000,
+      "chunks": 96,
+      "indexedCoordinates": 137392,
+      "valid": true,
+      "cash": 800010,
+      "savedPlainStream": true,
+      "savedValid": true,
+      "heap": 577296121
+    },
+    "mobile390": "passed",
+    "errors": [],
+    "httpErrors": []
+  },
+  "art": {
+    "formalPng": 127,
+    "currentSourceCells": 913,
+    "loadedDefinitions": 235,
+    "allowPending": false,
+    "waiting": 0,
+    "errors": 0,
+    "allPngIncludingHistorical": 236,
+    "registeredImages": 172,
+    "reviewBoards": 25,
+    "originalPngBytesUnchanged": true,
+    "unchangedPngPaths": [
+      "assets/buildings/bakery.png",
+      "assets/buildings/clinic.png",
+      "assets/buildings/hall-original.png",
+      "assets/buildings/house-1.png",
+      "assets/buildings/house-2.png",
+      "assets/buildings/house-3.png",
+      "assets/buildings/inn.png",
+      "assets/buildings/library.png",
+      "assets/buildings/market.png",
+      "assets/buildings/school.png",
+      "assets/buildings/smith.png",
+      "assets/buildings/tailor.png",
+      "assets/characters/adult-chop.png",
+      "assets/characters/adult-coat.png",
+      "assets/characters/adult-farm.png",
+      "assets/characters/adult-mine.png",
+      "assets/characters/adult.png",
+      "assets/characters/baker.png",
+      "assets/characters/blacksmith.png",
+      "assets/characters/child.png",
+      "assets/characters/elder.png",
+      "assets/characters/farmer-work.png",
+      "assets/characters/farmer.png",
+      "assets/characters/gatherer.png",
+      "assets/characters/healer.png",
+      "assets/characters/innkeeper.png",
+      "assets/characters/librarian.png",
+      "assets/characters/merchant.png",
+      "assets/characters/miner-work.png",
+      "assets/characters/miner.png",
+      "assets/characters/tailor.png",
+      "assets/characters/teacher.png",
+      "assets/characters/woodcutter-work.png",
+      "assets/characters/woodcutter.png",
+      "assets/characters/work-tools.png",
+      "assets/effects/flame.png",
+      "assets/effects/life.png",
+      "assets/effects/light.png",
+      "assets/effects/rain.png",
+      "assets/effects/smoke.png",
+      "assets/effects/snow.png",
+      "assets/effects/talk.png",
+      "assets/interiors/bakery-atlas.png",
+      "assets/interiors/bakery/counter.png",
+      "assets/interiors/bakery/decor.png",
+      "assets/interiors/bakery/door.png",
+      "assets/interiors/bakery/extra.png",
+      "assets/interiors/bakery/left.png",
+      "assets/interiors/bakery/right.png",
+      "assets/interiors/bakery/rug.png",
+      "assets/interiors/bakery/window.png",
+      "assets/interiors/clinic-atlas.png",
+      "assets/interiors/clinic/counter.png",
+      "assets/interiors/clinic/decor.png",
+      "assets/interiors/clinic/door.png",
+      "assets/interiors/clinic/extra.png",
+      "assets/interiors/clinic/left.png",
+      "assets/interiors/clinic/right.png",
+      "assets/interiors/clinic/rug.png",
+      "assets/interiors/clinic/window.png",
+      "assets/interiors/inn-atlas.png",
+      "assets/interiors/inn/counter.png",
+      "assets/interiors/inn/decor.png",
+      "assets/interiors/inn/door.png",
+      "assets/interiors/inn/extra.png",
+      "assets/interiors/inn/left.png",
+      "assets/interiors/inn/right.png",
+      "assets/interiors/inn/rug.png",
+      "assets/interiors/inn/window.png",
+      "assets/interiors/library-atlas.png",
+      "assets/interiors/library/counter.png",
+      "assets/interiors/library/decor.png",
+      "assets/interiors/library/door.png",
+      "assets/interiors/library/extra.png",
+      "assets/interiors/library/left.png",
+      "assets/interiors/library/right.png",
+      "assets/interiors/library/rug.png",
+      "assets/interiors/library/window.png",
+      "assets/interiors/market-atlas.png",
+      "assets/interiors/market/counter.png",
+      "assets/interiors/market/decor.png",
+      "assets/interiors/market/door.png",
+      "assets/interiors/market/extra.png",
+      "assets/interiors/market/left.png",
+      "assets/interiors/market/right.png",
+      "assets/interiors/market/rug.png",
+      "assets/interiors/market/window.png",
+      "assets/interiors/school-atlas.png",
+      "assets/interiors/school/counter.png",
+      "assets/interiors/school/decor.png",
+      "assets/interiors/school/door.png",
+      "assets/interiors/school/extra.png",
+      "assets/interiors/school/left.png",
+      "assets/interiors/school/right.png",
+      "assets/interiors/school/rug.png",
+      "assets/interiors/school/window.png",
+      "assets/interiors/smith-atlas.png",
+      "assets/interiors/smith/counter.png",
+      "assets/interiors/smith/decor.png",
+      "assets/interiors/smith/door.png",
+      "assets/interiors/smith/extra.png",
+      "assets/interiors/smith/left.png",
+      "assets/interiors/smith/right.png",
+      "assets/interiors/smith/rug.png",
+      "assets/interiors/smith/window.png",
+      "assets/interiors/tailor-atlas.png",
+      "assets/interiors/tailor/counter.png",
+      "assets/interiors/tailor/decor.png",
+      "assets/interiors/tailor/door.png",
+      "assets/interiors/tailor/extra.png",
+      "assets/interiors/tailor/left.png",
+      "assets/interiors/tailor/right.png",
+      "assets/interiors/tailor/rug.png",
+      "assets/interiors/tailor/window.png",
+      "assets/items/icons.png",
+      "assets/placeholder/building-bakery.png",
+      "assets/placeholder/building-clinic.png",
+      "assets/placeholder/building-house-1.png",
+      "assets/placeholder/building-house-2.png",
+      "assets/placeholder/building-house-3.png",
+      "assets/placeholder/building-inn.png",
+      "assets/placeholder/building-library.png",
+      "assets/placeholder/building-market.png",
+      "assets/placeholder/building-school.png",
+      "assets/placeholder/building-smith.png",
+      "assets/placeholder/building-tailor.png",
+      "assets/placeholder/interior-bakery-counter.png",
+      "assets/placeholder/interior-bakery-extra.png",
+      "assets/placeholder/interior-bakery-left.png",
+      "assets/placeholder/interior-bakery-right.png",
+      "assets/placeholder/interior-clinic-counter.png",
+      "assets/placeholder/interior-clinic-extra.png",
+      "assets/placeholder/interior-clinic-left.png",
+      "assets/placeholder/interior-clinic-right.png",
+      "assets/placeholder/interior-inn-counter.png",
+      "assets/placeholder/interior-inn-extra.png",
+      "assets/placeholder/interior-inn-left.png",
+      "assets/placeholder/interior-inn-right.png",
+      "assets/placeholder/interior-library-counter.png",
+      "assets/placeholder/interior-library-extra.png",
+      "assets/placeholder/interior-library-left.png",
+      "assets/placeholder/interior-library-right.png",
+      "assets/placeholder/interior-market-counter.png",
+      "assets/placeholder/interior-market-extra.png",
+      "assets/placeholder/interior-market-left.png",
+      "assets/placeholder/interior-market-right.png",
+      "assets/placeholder/interior-school-counter.png",
+      "assets/placeholder/interior-school-extra.png",
+      "assets/placeholder/interior-school-left.png",
+      "assets/placeholder/interior-school-right.png",
+      "assets/placeholder/interior-smith-counter.png",
+      "assets/placeholder/interior-smith-extra.png",
+      "assets/placeholder/interior-smith-left.png",
+      "assets/placeholder/interior-smith-right.png",
+      "assets/placeholder/interior-tailor-counter.png",
+      "assets/placeholder/interior-tailor-extra.png",
+      "assets/placeholder/interior-tailor-left.png",
+      "assets/placeholder/interior-tailor-right.png",
+      "assets/placeholder/terrain-pine-snow.png",
+      "assets/placeholder/terrain-pine.png",
+      "assets/placeholder/terrain-tree-snow.png",
+      "assets/placeholder/terrain-tree.png",
+      "assets/props/bridge-atlas.png",
+      "assets/props/caravan.png",
+      "assets/props/city-center.png",
+      "assets/props/fence-atlas.png",
+      "assets/props/lamp-atlas.png",
+      "assets/props/notice-board.png",
+      "assets/props/shop-sign.png",
+      "assets/props/wall-atlas.png",
+      "assets/terrain/batch-01/bush.png",
+      "assets/terrain/batch-01/dirt.png",
+      "assets/terrain/batch-01/farm-bare.png",
+      "assets/terrain/batch-01/farm-berries.png",
+      "assets/terrain/batch-01/farm-cabbage.png",
+      "assets/terrain/batch-01/farm-ripe.png",
+      "assets/terrain/batch-01/farm-sprout.png",
+      "assets/terrain/batch-01/farm-young.png",
+      "assets/terrain/batch-01/grass-dense.png",
+      "assets/terrain/batch-01/grass-dry.png",
+      "assets/terrain/batch-01/grass-flowers.png",
+      "assets/terrain/batch-01/grass.png",
+      "assets/terrain/batch-01/rock-crystal.png",
+      "assets/terrain/batch-01/rock-gold.png",
+      "assets/terrain/batch-01/rock-ore.png",
+      "assets/terrain/batch-01/rock.png",
+      "assets/terrain/batch-01/sand.png",
+      "assets/terrain/batch-01/snow.png",
+      "assets/terrain/batch-01/stone-road.png",
+      "assets/terrain/batch-01/stump.png",
+      "assets/terrain/batch-01/tree-autumn.png",
+      "assets/terrain/batch-01/tree-bare.png",
+      "assets/terrain/batch-01/tree-oak.png",
+      "assets/terrain/batch-01/tree-pine-2.png",
+      "assets/terrain/batch-01/tree-pine.png",
+      "assets/terrain/batch-01/tree-pink.png",
+      "assets/terrain/batch-01/tree-snow.png",
+      "assets/terrain/batch-01/water-0.png",
+      "assets/terrain/batch-01/water-1.png",
+      "assets/terrain/batch-01/water-2.png",
+      "assets/terrain/batch-01/water-shallow.png",
+      "assets/terrain/crops-original.png",
+      "assets/terrain/grass-drought.png",
+      "assets/terrain/grass-snow.png",
+      "assets/terrain/grass.png",
+      "assets/terrain/pine-original.png",
+      "assets/terrain/pine-snow-original.png",
+      "assets/terrain/road-connections.png",
+      "assets/terrain/road.png",
+      "assets/terrain/rock-original.png",
+      "assets/terrain/sand.png",
+      "assets/terrain/shore.png",
+      "assets/terrain/soil.png",
+      "assets/terrain/tree-original.png",
+      "assets/terrain/tree-snow-original.png",
+      "assets/terrain/water-original.png",
+      "assets/ui/icons.png",
+      "assets/ui/town-emblem.png",
+      "tests/fixtures/adult-native-reference.png",
+      "tests/fixtures/work-tools-native-reference.png",
+      "assets/animals/chicken.png",
+      "assets/animals/cow.png",
+      "assets/animals/duck.png",
+      "assets/animals/pig.png",
+      "assets/animals/sheep.png",
+      "assets/crops/cabbage.png",
+      "assets/crops/carrot.png",
+      "assets/crops/corn.png",
+      "assets/crops/fodder.png",
+      "assets/crops/potato.png",
+      "assets/crops/pumpkin.png",
+      "assets/crops/rice.png",
+      "assets/crops/soybean.png",
+      "assets/crops/tomato.png",
+      "assets/crops/wheat.png",
+      "assets/buildings/warehouse.png",
+      "assets/characters/porter.png",
+      "assets/props/cargo-crate.png"
+    ]
+  },
+  "preserved": [
+    "index.html bytes",
+    "deployment settings",
+    "old terrain versions1–4",
+    "formal ChatGPT PNG bytes",
+    "existing agriculture/weather/home rendering",
+    "no arbitrary population or city limit"
+  ],
+  "regressionsFixed": [
+    "v0.12 waiting adult courtship counters above3 are migrated; new counters remain0–3.",
+    "Streamed construction and reachability use merged inhabited district windows, not virtual map area.",
+    "Visible actors and projected arrivals force near detail even with a distant city center; full mode materializes before drawing.",
+    "Streaming overview keeps current center with minimum0.15 zoom; activation/load normalize saved low zoom before drawing.",
+    "Audio browser QA samples the actual analyser signal over500ms; original signal threshold and8-voice assertion retained."
+  ],
+  "limits": [
+    "The 80-city/10000-resident world is an artificial fixture. Population growth during the run is real simulation; it does not prove natural growth to10000.",
+    "Chrome120 simulated days uses the actual90+30-day UI time skip, not120days of wall time.",
+    "The15-minute endurance measures real foreground scheduler/UI responsiveness. requestAnimationFrame callback metrics are not game render FPS; game drawing remains capped30FPS.",
+    "Single-city synchronous operations and garbage collection can still cause pauses. Exact observed maxima, latency and heap samples are retained below; high load slows requested5x rather than skipping clock minutes.",
+    "390px verifies mobile layout in desktop Chrome, not performance on physical phones or other browsers.",
+    "The96-chunk LRU bounds generated terrain, not persistent edited-world data, all residents, save size or total browser memory.",
+    "Remote cohorts retain every resident and true inventory/arrival rules; automatic and full planning are not claimed to have identical long-run trajectories.",
+    "Streaming exploration grows east/south in nonnegative coordinates; this is a procedural sandbox, not geographical hydrology simulation."
+  ],
+  "nodeFollowUp": {
+    "test": "tests/streaming-integration.cjs",
+    "exit": 0,
+    "scope": "final low-zoom activation and saved-camera normalization plus full streaming integration"
+  },
+  "metricsDefinition": {
+    "meanFrameMs": "All requestAnimationFrame callback intervals during run; not game render FPS.",
+    "p95FrameMs": "Final retained5000 requestAnimationFrame intervals, not whole-run percentile.",
+    "maximumFrameMs": "Maximum callback interval across whole run.",
+    "maxTaskMs": "Maximum synchronous browser long task across whole run.",
+    "inputRoundTripMs": "Playwright zoom-in plus zoom-out round trip, includes tool/browser delay."
+  }
+}

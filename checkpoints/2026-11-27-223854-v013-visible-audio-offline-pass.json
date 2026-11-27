@@ -1,0 +1,30 @@
+{
+  "label": "v013-visible-audio-offline-pass",
+  "verified": [
+    "可見邊緣居民及投影路線1040→1041逐分鐘行走，完整品質立即還原，存檔有效",
+    "真Chrome連續取樣確認實際音效輸出、8聲上限、靜音、暫停、重新載入不自動播放",
+    "20,019,204,096虛擬格只保留96區；draw不改snapshot；離線取消／續跑／略過及兩分頁原子寫入通過",
+    "390px探索／離線／聲音面板實際目視及無橫向溢出通過"
+  ],
+  "evidence": [
+    "validation/v013-visible-and-audio.json",
+    "tests/world-offline-audio-browser.cjs"
+  ],
+  "nextStep": "完成正在執行的同來源萬人15分鐘耐久及剩餘streaming長測；補上串流全覽的有界縮放驗證，整合完整證據後發布main及公開驗證。",
+  "schemaVersion": 1,
+  "id": "2026-11-27-223854-v013-visible-audio-offline-pass",
+  "recordedAt": "2026-11-27T22:38:54.537633+08:00",
+  "status": "active",
+  "baseMain": "f2bc63b68bb2cc3480bafb8b11e4afd7c67bef43",
+  "engineeringHead": "b89ca5d86b18ac99e4c704d4dc7b02e6bcde6639",
+  "overallPending": [
+    "world_scale",
+    "audio_polish"
+  ],
+  "scope": "all seven original backlog groups; this is a partial checkpoint",
+  "doNotRedo": [
+    "現行127份正式素材／913來源格不重做（包括新倉庫、運輸員與貨箱）",
+    "分鐘時鐘、平滑四向動畫、分支河網、多城／科技／貿易",
+    "IndexedDB多存檔、自動存檔、備份、十作物／五畜牧及雨雪／住宅修正"
+  ]
+}

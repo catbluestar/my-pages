@@ -123,3 +123,7 @@
 - 離線演化需明確啟用，以實際儲存時間算待補分鐘，使用同一模擬，可取消續跑／略過。IndexedDB原子版本結算防同欄位多分頁重複寫入；localStorage備援不提供離線結算。不要在snapshot／draw放Date.now或世界亂數。
 - WebAudio預設關閉，由使用者操作解鎖；音量／靜音偏好留本機，節點與視覺狀態不進存檔，短音最多8個。正式PNG仍只由指定ChatGPT製作。
 - 測試新增streaming、construction-streaming、remote、async-simulation、offline-race-browser、world-offline-audio-browser、scale-browser及long-browser。GENESIS_STREAM_TEST=1對同一simulation.cjs／long-simulation.cjs檢查串流自然發展。重現過35天家庭進度溢位、80城中午全圖建設卡頓，須保留回歸；萬人短測與15分鐘耐久、Node120天與Chrome120天分別記錄，不互相冒稱。
+
+- 可見居民及沿路線即將進入視野者必須強制近景，不能只看城心座標。完整模式或讀檔後要在繪圖前還原remoteJourney。保留remote-integration與world-offline-audio-browser的城市邊緣／視野投影／品質切換回歸，避免可見角色回到10分鐘才移動。
+
+- 串流世界全覽須有最小縮放0.15並保留當前中心；不要再用40/W、24/H直接把巨大虛擬世界一次繪製。與密集小圖的原全覽分別驗證。音訊瀏覽器測試要連續取樣真analyser訊號，不能因單次取樣漏音而降低門檻或代換成stats檢查。

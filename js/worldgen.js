@@ -211,6 +211,7 @@ function crossingAxis(x,y) {
 function enableStreamWorld(){
  if(GenesisStream.is(world))return false;
  world=GenesisStream.fromDense(world,W,H,seed,terrainVersion,GenesisWorld.terrainTile);
+ cam.z=Math.max(.15,cam.z);if(godCamera)godCamera.z=Math.max(.15,godCamera.z);
  chunkWorld.rebuild(world,W,H);territoryOwner=null;invalidate();primeCityTerrain();note('已啟用分區載入，既有地形與建設保留。');return true;
 }
 function ensureExplorable(x,y){

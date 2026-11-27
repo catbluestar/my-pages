@@ -1,0 +1,37 @@
+{
+  "label": "v013-full-local-pass",
+  "verified": [
+    "完整本機17單元／17整合、4組dense與streaming長測共26取樣、2Python共7案例全部通過",
+    "13項真Chrome流程＋15分鐘80城萬人耐久通過，10000→10960，原10000ID保留、800010G、96區、有效串流IndexedDB、零跳分鐘",
+    "真Chrome90＋30天跳越至第121天、236人、2010G、存讀檔及390px通過",
+    "全部127正式PNG／913來源格無略過、235載入、0等待錯誤；全236PNG含歷史資料原bytes不變",
+    "最後鏡頭正規化差異僅三條UI／載入路徑，來源反向核對及Node／真Chrome獨立補測通過；核心耐久不重跑"
+  ],
+  "evidence": [
+    "validation/world-offline-audio-v013.json",
+    "validation/v013-overview.json",
+    "validation/v013-node-final.json"
+  ],
+  "limits": [
+    "80城萬人是人工壓力場景，非自然成長到萬人；15分鐘真前景Chrome另驗，120遊戲天以時間跳越完成",
+    "最長畫面回呼間隔5116.4ms／單次運算5075ms；仍有單城同步與GC停頓，高負荷放慢不跳分",
+    "平均RAF回呼21.69ms不等於遊戲FPS；遊戲繪圖上限30FPS。390px是桌面Chrome版面檢查"
+  ],
+  "nextStep": "將本機完整通過的v0.13提交至工程分支及main；比對公開24份來源並跑正式網站真Chrome流程，通過後才標七類整體complete並保存完成快照。",
+  "schemaVersion": 1,
+  "id": "2026-11-27-224817-v013-full-local-pass",
+  "recordedAt": "2026-11-27T22:48:17.784639+08:00",
+  "status": "active",
+  "baseMain": "f2bc63b68bb2cc3480bafb8b11e4afd7c67bef43",
+  "engineeringHead": "b89ca5d86b18ac99e4c704d4dc7b02e6bcde6639",
+  "overallPending": [
+    "world_scale",
+    "audio_polish"
+  ],
+  "scope": "all seven original backlog groups; this is a partial checkpoint",
+  "doNotRedo": [
+    "現行127份正式素材／913來源格不重做（包括新倉庫、運輸員與貨箱）",
+    "分鐘時鐘、平滑四向動畫、分支河網、多城／科技／貿易",
+    "IndexedDB多存檔、自動存檔、備份、十作物／五畜牧及雨雪／住宅修正"
+  ]
+}

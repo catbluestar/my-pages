@@ -1,0 +1,33 @@
+{
+  "label": "v013-camera-migration-pass",
+  "verified": [
+    "串流全覽373ms返回：200億虛擬格、0.15倍、保持中心、96區及世界資料不變",
+    "啟用分區時過小的原鏡頭／上帝鏡頭，以及讀取串流舊檔的過小鏡頭，均在繪圖前正規化；Node與真Chrome通過",
+    "同輪聲音實際訊號／靜音、離線取消續跑／原子結算、可見居民1040→1041及390px仍通過"
+  ],
+  "evidence": [
+    "validation/v013-overview.json",
+    "tests/streaming-integration.cjs",
+    "tests/world-offline-audio-browser.cjs"
+  ],
+  "limits": [
+    "耐久已載入較早的來源；後續差異只限串流鏡頭三個操作點，均另驗。核心模擬及地形算法未變，不重跑同一耐久。"
+  ],
+  "nextStep": "讀取萬人15分鐘耐久正式結束結果，執行完整驗收報告彙整，發布main及正式網站驗證。",
+  "schemaVersion": 1,
+  "id": "2026-11-27-224618-v013-camera-migration-pass",
+  "recordedAt": "2026-11-27T22:46:18.016135+08:00",
+  "status": "active",
+  "baseMain": "f2bc63b68bb2cc3480bafb8b11e4afd7c67bef43",
+  "engineeringHead": "b89ca5d86b18ac99e4c704d4dc7b02e6bcde6639",
+  "overallPending": [
+    "world_scale",
+    "audio_polish"
+  ],
+  "scope": "all seven original backlog groups; this is a partial checkpoint",
+  "doNotRedo": [
+    "現行127份正式素材／913來源格不重做（包括新倉庫、運輸員與貨箱）",
+    "分鐘時鐘、平滑四向動畫、分支河網、多城／科技／貿易",
+    "IndexedDB多存檔、自動存檔、備份、十作物／五畜牧及雨雪／住宅修正"
+  ]
+}

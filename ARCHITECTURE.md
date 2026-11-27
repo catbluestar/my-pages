@@ -29,3 +29,7 @@ world-index.js訂閱地塊與區塊載入事件，按城市／類型增量更新
 simulationSteps是唯一經濟tick產生器；step同步消耗供Node及舊API，advanceMinuteAsync按8ms預算在城市之間讓出事件迴圈，withCity內保持同步。每個城市完成後先恢復完整居民陣列再yield，存檔等simulationBusy結束。遠城remote.routes保存共用實體座標路線，居民remoteJourney保存路線key／進度／分鐘；運輸員與商隊沿既有分鐘路線，回到近景即還原個別行走。
 
 storage.js的離線控制器使用同一advanceMinuteAsync，保留剩餘分鐘。GenesisStorage.compareAndSave在同一IndexedDB readwrite交易中讀取版本並決定寫入；失敗方還原勝方資料。WebAudio節點與偏好在art.js的GenesisAudio管理，聲音／動畫／快取不寫世界狀態、不使用世界亂數。
+
+城市細節也由可見居民決定：在視窗內或沿既有路線即將進入視窗者，即使城心在遠方，也先還原逐分鐘行走；切換完整模擬同樣立即還原。回歸涵蓋遠方城心／可見邊緣／投影路線進入視野及品質切換，避免可見人物套用10分鐘批次。
+
+串流全覽限制最小縮放0.15並保留當前中心，世界全域由小地圖定位；密集舊小圖仍可整圖縮放。這個UI回呼不參與模擬／金流，最終驗證採原核心耐久＋新回呼巨大世界專項的來源差異核對。
