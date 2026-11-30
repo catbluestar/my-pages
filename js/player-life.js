@@ -81,7 +81,7 @@ function setupAgricultureUI(){
  section.innerHTML='<h3>田園與牧場</h3><p id="agricultureReport" class="report"></p><details><summary>管理作物與牲畜</summary><div id="agricultureChoices" class="agriculture-choices"></div><p id="cropDescription" class="muted"></p><button id="placePasture">選擇位置建造牧場</button><p id="pastureCost" class="muted"></p><label>本城牧場<select id="pastureSelect" aria-label="本城牧場"></select></label><p id="pastureReport" class="report"></p><div class="agriculture-actions"><button id="locatePasture">查看牧場</button><button id="expandPasture">擴建為4×4</button><button id="feedPasture">餵養</button><button id="collectPasture">收取畜產</button><button id="cullPasture">出欄一隻成畜</button></div><p class="muted">降臨後走到牧場入口旁操作，每次消耗2體力。牧草供應飼料；不足時可用糧食。出欄保留一對成年種畜。</p></details><p id="agricultureMessage" role="status"></p>';
  const panel=$('panel-economy');if(panel.prepend)panel.prepend(section);else panel.append(section);
  const feed=document.createElement('option');feed.value='feed';feed.textContent='飼料';$('tradeGood').append(feed);
- const brand=document.querySelector?.('.brand p');if(brand)brand.textContent='文明起源 ／ 農牧生活 · v0.10';
+ const brand=document.querySelector?.('.brand p');if(brand)brand.textContent='文明起源 ／ 每個世界都有不同的開端 · v'+GENESIS_VERSION;
  $('placePasture').onclick=()=>{if(mode!=='god'||jumping)return;tool='pasture';controls();$('hint').textContent='請點同城4×4空地的左下角建造'+GenesisAgriculture.livestock[player.livestockChoice].building+'。'};
  $('pastureSelect').onchange=()=>renderAgriculture();
  $('expandPasture').onclick=()=>{const p=selectedPasture();if(mode!=='god'||jumping||transitioning||simulationBusy||!p)return;withCity(p.tile.city||'capital',()=>expandPasture(p));renderAgriculture()};
@@ -352,7 +352,7 @@ function refresh(){
  if(people){renderPopulationStats();if(selected)$('inspect').textContent=selected.name+'｜'+selected.job+'｜'+selected.action+'｜飢餓 '+Math.round(selected.hunger)+'｜體力 '+Math.round(selected.energy)+'｜金錢 '+selected.money+' G\n年齡 '+selected.age+'｜健康 '+Math.round(selected.health)+'%'+(selected.sickUntil>time?'・生病':'')+'｜住所 '+(selected.home?selected.home.x+','+selected.home.y:'無')+'\n家庭：'+(selected.parents.map(id=>npcIndex.get(id)?.name||'未知').join('、')||'無紀錄')+'\n教育 '+selected.learn+'｜好友 '+(npcIndex.get(selected.friend)?.name||'尚無')+' ('+(selected.affinity||0)+')';renderSelectedLife()}
  if(people||city)renderVillageOverview(true);
  if(people&&$('populationDetails')?.open)renderPopulation();
- refreshArtUI();$('sceneBadge').textContent=room?def(room.id).name+' · '+(shopOpen(room.id)?'營業中':'休息中'):(cities[mode==='god'?selectedCity:cityAt(player.x,player.y)]?.name||'翠河城')+' · '+(mode==='god'?'上帝模式':'降臨模式');drawMini();
+ refreshArtUI();$('sceneBadge').textContent=room?def(room.id).name+' · '+(shopOpen(room.id)?'營業中':'休息中'):(cities[mode==='god'?selectedCity:cityAt(player.x,player.y)]?.name||'翠河城')+' · '+(mode==='god'?'上帝模式':'降臨模式')+(cities.capital.origin?.generation===5&&terrainVersion>=5?' · '+cities.capital.origin.label:'');drawMini();
  if(mode==='player')$('hint').textContent=(room?(roomMessage||'WASD 移動至櫃台前按 E；走到門口按 E 離開。')+'\n':'WASD / 方向鍵移動。'+(shopEntryInfo()?.message||'靠近商鋪，看到「E 進入」提示後按 E。')+'\n')+'背包：糧食 '+player.food+'、木材 '+player.wood+'、金幣 '+player.gold+'、麵包 '+player.bread+'、纖維 '+player.fiber+'、礦石 '+(player.ore||0)+'\n飢餓 '+Math.round(player.hunger)+'%｜體力 '+Math.round(player.energy)+'%｜健康 '+Math.round(player.health??100)+'%｜知識 '+player.knowledge+'｜工具 '+([player.hoe?'鋤頭':'',player.axe?'採集斧':'',player.coat?'外套':''].filter(Boolean).join('、')||'無');
 }
 
@@ -363,9 +363,12 @@ function renderSelectedLife(){
 
 
 function setupWorldScaleUI(){
+ const origin=document.createElement('section');origin.id='worldOriginPanel';origin.className='agriculture-panel';origin.innerHTML='<h3>這次的世界</h3><p id="worldOriginReport" class="report"></p><p class="muted">每次開啟與建立新世界都重新隨機。地形與聚落會影響可用土地、採集距離和拓城路線；讀取存檔會回到原世界。</p>';$('panel-policy').append(origin);
  const section=document.createElement('section');section.id='worldScalePanel';section.className='agriculture-panel';section.innerHTML='<h3>世界探索</h3><button id="enableStreaming">啟用分區載入</button><p id="worldScaleReport" class="report"></p><p class="muted">啟用後，往東或南移動鏡頭即可繼續探索。未改造地形按需載入，建築、農田、庫存與河網保留；大型地圖會自動啟用。小地圖深色為尚未載入區域。</p>';$('panel-policy').append(section);$('enableStreaming').onclick=()=>{if(mode==='god'&&!simulationBusy&&!jumping&&!transitioning){enableStreamWorld();renderWorldScale()}};
 }
 function renderWorldScale(){
+ const origin=cities.capital?.origin;
+ $('worldOriginReport').textContent=origin?.generation===5&&terrainVersion>=5?origin.label+'｜世界種子 '+seed+'\n開局全圖：水域 '+origin.initialResources.water+' 格、森林 '+origin.initialResources.tree+' 格、礦地 '+origin.initialResources.rock+' 格\n起始聚落依地形選址；上述是開局分布，並非目前可用庫存。':'世界種子 '+seed+'｜原有世界\n保留存檔中的地圖、居民與發展進度。';
  const store=GenesisStream.store(world);$('enableStreaming').disabled=!!store||mode!=='god'||jumping;
  $('worldScaleReport').textContent=store?'分區載入中｜地圖 '+W+' × '+H+'\n已載入 '+store.chunks.size+' / '+store.stats.limit+' 區｜本次已卸載 '+store.stats.evictions+' 區':'目前地圖 '+W+' × '+H+'，保持原地形。';
 }

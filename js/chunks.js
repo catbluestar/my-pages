@@ -19,7 +19,7 @@ const stores=new WeakMap(),SIZE=32,MAX=96,unsafe=new Set(['__proto__','construct
 const validTypes=new Set(['grass','water','sand','road','bridge','farm','pasture','warehouse','tree','house','rock','fence','wall','hall','building-part','bakery','smith','market','tailor','inn','library','school','clinic']);
 function dimensions(w,h){return Number.isSafeInteger(w)&&Number.isSafeInteger(h)&&w>0&&h>0&&Number.isSafeInteger(w*h)}
 function valid(d){
- if(!d||d.version!==1||!dimensions(d.width,d.height)||!Number.isSafeInteger(d.seed)||d.seed<0||![1,2,3,4].includes(d.terrainVersion)||!Array.isArray(d.patches))return false;
+ if(!d||d.version!==1||!dimensions(d.width,d.height)||!Number.isSafeInteger(d.seed)||d.seed<0||![1,2,3,4,5].includes(d.terrainVersion)||!Array.isArray(d.patches))return false;
  const seen=new Set();for(const p of d.patches){if(!p||!Number.isSafeInteger(p.x)||!Number.isSafeInteger(p.y)||p.x<0||p.y<0||p.x>=d.width||p.y>=d.height||!p.values||Array.isArray(p.values)||typeof p.values!=='object'||!Array.isArray(p.removed)||Object.keys(p.values).some(k=>unsafe.has(k))||p.removed.some(k=>typeof k!=='string'||unsafe.has(k))||p.values.type!=null&&!validTypes.has(p.values.type))return false;const key=p.x+','+p.y;if(seen.has(key))return false;seen.add(key)}return true;
 }
 function create(meta,generator,dense=null){

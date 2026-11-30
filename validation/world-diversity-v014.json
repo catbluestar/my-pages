@@ -1,0 +1,1876 @@
+{
+  "status": "complete local; public deployment verification pending",
+  "version": "0.14.0",
+  "recordedAt": "2026-11-30T18:38:06.218467+08:00",
+  "baselineCommit": "eca8b30e80326ef4aa15654a32b4bc86417edbc3",
+  "scope": [
+    "fresh entropy on each opening and new world",
+    "terrainVersion 5 with six parameterized landscapes",
+    "terrain-based starter settlement and reachable resources",
+    "paid connections for natural new-city sites",
+    "named-save preservation, old terrain compatibility and streaming"
+  ],
+  "diagnosis": {
+    "oldOpenings": 6,
+    "distinctOldSeeds": 6,
+    "distinctOldStarterLayouts": 1,
+    "cause": "Fixed clearing, homes, fields, city and roads hid the old random terrain."
+  },
+  "runtimeSHA256": {
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "js/chunks.js": "1dec58bc775992c208f2cbeb2b424bc916baa2754dec0c03c63cb07785fc9d5e",
+    "js/city.js": "96a783d7a86e709bde42d0f1aedfb857822a4969c4c3f647c21d385c8ebff354",
+    "js/civilization.js": "300144950da24e23757528f5149751c7a8e86b0d1febaaf8b26e0a962522773e",
+    "js/clock.js": "52358a12bf04eb2cea402beaa340fd2b5497b2648ac58687c3e858487a6836aa",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/economy.js": "669e8d25f45f75c41d850a2c2f56bbe8b130ff0e9b77f84ce6a06005c1791f0f",
+    "js/game.js": "59d48e3e6a6933bd8be82e4373e64f0b20e05125d1189994c785eb4e2ea81587",
+    "js/input.js": "e7080ba20365a85c6b263c4444348414bad02ad68bf8d1984d7e6df6bbd7d876",
+    "js/interface.js": "314c68c82b59cfff23ce8abdba3fbe01c22de53a9e20d850de2e734b06150333",
+    "js/motion.js": "6a5a9cd870560c8fbe69509019caaa25976b5761abc212a19465c5f512867722",
+    "js/player-life.js": "88662e0f9a9e1fb638d87bd6dedb7d8f4f9441a63cf50afe886bbda702ad6b1a",
+    "js/regions.js": "57e621b18b8142cb629d6f1a12477f07f95270342fcb4437b7db83b5eb7de7c8",
+    "js/render.js": "99b2ac58142d375074675dc3fb6a510569fcb74ff31e580b39cea53dc615a6f4",
+    "js/scenes.js": "b41bec69826209c87885444ac40f8ba1660670c84a9b6f2be92882ad333a4efd",
+    "js/simulation.js": "4551464c94942cd58b7662e2d58c19f66f426ca0df4239689eb64d8c7e029beb",
+    "js/storage.js": "c6bb28ac937a95b7c7a5642489410300818b3624e8d0fd4e6281d2f5a89a5b8f",
+    "js/village.js": "c84c4bfee543d0ccc00ce184d325a041b9c517f4a9501f9bfd041d165045d000",
+    "js/world-index.js": "d8f554b198970e16d838c6086bd6a22ae2124045ab7f986b166eb73b707107b3",
+    "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242"
+  },
+  "nodePrograms": [
+    {
+      "test": "agriculture.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "art.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "assets-motion.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "city-world.test.js",
+      "exit": 0,
+      "seconds": 0.11
+    },
+    {
+      "test": "civilization.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "clock.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "commerce.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "governance.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "life.test.js",
+      "exit": 0,
+      "seconds": 0.07
+    },
+    {
+      "test": "logistics.test.js",
+      "exit": 0,
+      "seconds": 0.06
+    },
+    {
+      "test": "offline.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "rivers.test.js",
+      "exit": 0,
+      "seconds": 0.75
+    },
+    {
+      "test": "storage.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "streaming.test.js",
+      "exit": 0,
+      "seconds": 5.38
+    },
+    {
+      "test": "v08.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "village.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "weather-effects.test.js",
+      "exit": 0,
+      "seconds": 0.11
+    },
+    {
+      "test": "world-diversity.test.js",
+      "exit": 0,
+      "seconds": 0.9
+    },
+    {
+      "test": "agriculture-integration.cjs",
+      "exit": 0,
+      "seconds": 0.28
+    },
+    {
+      "test": "commerce-integration.cjs",
+      "exit": 0,
+      "seconds": 0.11
+    },
+    {
+      "test": "display-integration.cjs",
+      "exit": 0,
+      "seconds": 0.2
+    },
+    {
+      "test": "governance-integration.cjs",
+      "exit": 0,
+      "seconds": 0.18
+    },
+    {
+      "test": "life-integration.cjs",
+      "exit": 0,
+      "seconds": 0.22
+    },
+    {
+      "test": "logistics-integration.cjs",
+      "exit": 0,
+      "seconds": 0.28
+    },
+    {
+      "test": "pasture-space-integration.cjs",
+      "exit": 0,
+      "seconds": 0.22
+    },
+    {
+      "test": "regions-integration.cjs",
+      "exit": 0,
+      "seconds": 0.63
+    },
+    {
+      "test": "remote-integration.cjs",
+      "exit": 0,
+      "seconds": 0.26
+    },
+    {
+      "test": "rivers-integration.cjs",
+      "exit": 0,
+      "seconds": 1.34
+    },
+    {
+      "test": "scale-integration.cjs",
+      "exit": 0,
+      "seconds": 117.12
+    },
+    {
+      "test": "streaming-integration.cjs",
+      "exit": 0,
+      "seconds": 1.68
+    },
+    {
+      "test": "v08-integration.cjs",
+      "exit": 0,
+      "seconds": 0.16
+    },
+    {
+      "test": "village-integration.cjs",
+      "exit": 0,
+      "seconds": 0.29
+    },
+    {
+      "test": "world-diversity-integration.cjs",
+      "exit": 0,
+      "seconds": 0.37
+    },
+    {
+      "test": "interaction.cjs",
+      "exit": 0,
+      "seconds": 0.6
+    },
+    {
+      "test": "dense-simulation.cjs",
+      "exit": 0,
+      "seconds": 89.65
+    },
+    {
+      "test": "dense-long-simulation.cjs",
+      "exit": 0,
+      "seconds": 83.57
+    },
+    {
+      "test": "stream-simulation.cjs",
+      "exit": 0,
+      "seconds": 197.61
+    },
+    {
+      "test": "stream-long-simulation.cjs",
+      "exit": 0,
+      "seconds": 150.7
+    }
+  ],
+  "frozenSourceCheckedAfterAllNodePrograms": true,
+  "longModelRuns": [
+    {
+      "program": "dense-simulation.cjs",
+      "samples": [
+        {
+          "simulationRngSeed": 1,
+          "elapsedGameDays": 10,
+          "worldSeed": 507784373,
+          "terrainVersion": 5,
+          "currency": 2010,
+          "agriculture": {
+            "cropKinds": 10,
+            "pens": 1,
+            "animals": 6,
+            "feed": 113
+          },
+          "lamps": 8,
+          "width": 64,
+          "height": 32,
+          "cities": 1,
+          "research": [
+            0
+          ],
+          "day": 11,
+          "population": 32,
+          "shops": 8,
+          "food": 680,
+          "wood": 668,
+          "ore": 125,
+          "fiber": 127,
+          "treasury": 30
+        },
+        {
+          "simulationRngSeed": 1,
+          "elapsedGameDays": 35,
+          "worldSeed": 507784373,
+          "terrainVersion": 5,
+          "currency": 2010,
+          "agriculture": {
+            "cropKinds": 10,
+            "pens": 1,
+            "animals": 8,
+            "feed": 113
+          },
+          "lamps": 12,
+          "width": 64,
+          "height": 32,
+          "cities": 1,
+          "research": [
+            2
+          ],
+          "day": 36,
+          "population": 90,
+          "shops": 14,
+          "food": 1804,
+          "wood": 759,
+          "ore": 296,
+          "fiber": 400,
+          "treasury": 0
+        },
+        {
+          "simulationRngSeed": 1,
+          "elapsedGameDays": 60,
+          "worldSeed": 507784373,
+          "terrainVersion": 5,
+          "currency": 2010,
+          "agriculture": {
+            "cropKinds": 10,
+            "pens": 1,
+            "animals": 8,
+            "feed": 115
+          },
+          "lamps": 12,
+          "width": 64,
+          "height": 32,
+          "cities": 1,
+          "research": [
+            3
+          ],
+          "day": 61,
+          "population": 113,
+          "shops": 15,
+          "food": 2386,
+          "wood": 2560,
+          "ore": 392,
+          "fiber": 528,
+          "treasury": 43
+        },
+        {
+          "simulationRngSeed": 2,
+          "elapsedGameDays": 10,
+          "worldSeed": 508616636,
+          "terrainVersion": 5,
+          "currency": 2010,
+          "agriculture": {
+            "cropKinds": 10,
+            "pens": 2,
+            "animals": 11,
+            "feed": 114
+          },
+          "lamps": 10,
+          "width": 64,
+          "height": 32,
+          "cities": 1,
+          "research": [
+            0
+          ],
+          "day": 11,
+          "population": 32,
+          "shops": 8,
+          "food": 647,
+          "wood": 780,
+          "ore": 125,
+          "fiber": 74,
+          "treasury": 23
+        },
+        {
+          "simulationRngSeed": 2,
+          "elapsedGameDays": 35,
+          "worldSeed": 508616636,
+          "terrainVersion": 5,
+          "currency": 2010,
+          "agriculture": {
+            "cropKinds": 10,
+            "pens": 3,
+            "animals": 18,
+            "feed": 135
+          },
+          "lamps": 11,
+          "width": 64,
+          "height": 32,
+          "cities": 1,
+          "research": [
+            1
+          ],
+          "day": 36,
+          "population": 66,
+          "shops": 13,
+          "food": 1362,
+          "wood": 1480,
+          "ore": 230,
+          "fiber": 312,
+          "treasury": 83
+        },
+        {
+          "simulationRngSeed": 2,
+          "elapsedGameDays": 60,
+          "worldSeed": 508616636,
+          "terrainVersion": 5,
+          "currency": 2010,
+          "agriculture": {
+            "cropKinds": 10,
+            "pens": 6,
+            "animals": 32,
+            "feed": 288
+          },
+          "lamps": 17,
+          "width": 64,
+          "height": 32,
+          "cities": 1,
+          "research": [
+            2
+          ],
+          "day": 61,
+          "population": 114,
+          "shops": 19,
+          "food": 2268,
+          "wood": 2440,
+          "ore": 374,
+          "fiber": 504,
+          "treasury": 85
+        },
+        {
+          "simulationRngSeed": 3,
+          "elapsedGameDays": 10,
+          "worldSeed": 509448898,
+          "terrainVersion": 5,
+          "currency": 2010,
+          "agriculture": {
+            "cropKinds": 10,
+            "pens": 0,
+            "animals": 0,
+            "feed": 118
+          },
+          "lamps": 4,
+          "width": 64,
+          "height": 32,
+          "cities": 1,
+          "research": [
+            0
+          ],
+          "day": 11,
+          "population": 32,
+          "shops": 7,
+          "food": 668,
+          "wood": 780,
+          "ore": 125,
+          "fiber": 77,
+          "treasury": 20
+        },
+        {
+          "simulationRngSeed": 3,
+          "elapsedGameDays": 35,
+          "worldSeed": 509448898,
+          "terrainVersion": 5,
+          "currency": 2010,
+          "agriculture": {
+            "cropKinds": 10,
+            "pens": 0,
+            "animals": 0,
+            "feed": 118
+          },
+          "lamps": 4,
+          "width": 64,
+          "height": 32,
+          "cities": 1,
+          "research": [
+            3
+          ],
+          "day": 36,
+          "population": 50,
+          "shops": 7,
+          "food": 1012,
+          "wood": 1160,
+          "ore": 182,
+          "fiber": 248,
+          "treasury": 234
+        },
+        {
+          "simulationRngSeed": 3,
+          "elapsedGameDays": 60,
+          "worldSeed": 509448898,
+          "terrainVersion": 5,
+          "currency": 2010,
+          "agriculture": {
+            "cropKinds": 10,
+            "pens": 0,
+            "animals": 0,
+            "feed": 118
+          },
+          "lamps": 4,
+          "width": 64,
+          "height": 32,
+          "cities": 1,
+          "research": [
+            4
+          ],
+          "day": 61,
+          "population": 50,
+          "shops": 7,
+          "food": 1010,
+          "wood": 1160,
+          "ore": 182,
+          "fiber": 248,
+          "treasury": 336
+        }
+      ]
+    },
+    {
+      "program": "dense-long-simulation.cjs",
+      "samples": [
+        {
+          "simulationRngSeed": 1,
+          "elapsedGameDays": 60,
+          "worldSeed": 507784373,
+          "terrainVersion": 5,
+          "currency": 2010,
+          "agriculture": {
+            "cropKinds": 10,
+            "pens": 1,
+            "animals": 8,
+            "feed": 115
+          },
+          "width": 64,
+          "height": 32,
+          "cities": 1,
+          "research": [
+            3
+          ],
+          "day": 61,
+          "population": 113,
+          "shops": 15,
+          "food": 2386,
+          "wood": 2560,
+          "ore": 392,
+          "fiber": 528,
+          "treasury": 43
+        },
+        {
+          "simulationRngSeed": 1,
+          "elapsedGameDays": 90,
+          "worldSeed": 507784373,
+          "terrainVersion": 5,
+          "currency": 2010,
+          "agriculture": {
+            "cropKinds": 10,
+            "pens": 1,
+            "animals": 8,
+            "feed": 115
+          },
+          "width": 64,
+          "height": 32,
+          "cities": 1,
+          "research": [
+            4
+          ],
+          "day": 91,
+          "population": 122,
+          "shops": 15,
+          "food": 2430,
+          "wood": 2592,
+          "ore": 398,
+          "fiber": 536,
+          "treasury": 82
+        },
+        {
+          "simulationRngSeed": 1,
+          "elapsedGameDays": 100,
+          "worldSeed": 507784373,
+          "terrainVersion": 5,
+          "currency": 2010,
+          "agriculture": {
+            "cropKinds": 10,
+            "pens": 1,
+            "animals": 8,
+            "feed": 111
+          },
+          "width": 64,
+          "height": 32,
+          "cities": 1,
+          "research": [
+            4
+          ],
+          "day": 101,
+          "population": 122,
+          "shops": 15,
+          "food": 2424,
+          "wood": 2600,
+          "ore": 398,
+          "fiber": 536,
+          "treasury": 125
+        },
+        {
+          "simulationRngSeed": 1,
+          "elapsedGameDays": 120,
+          "worldSeed": 507784373,
+          "terrainVersion": 5,
+          "currency": 2010,
+          "agriculture": {
+            "cropKinds": 10,
+            "pens": 7,
+            "animals": 24,
+            "feed": 205
+          },
+          "width": 64,
+          "height": 32,
+          "cities": 1,
+          "research": [
+            4
+          ],
+          "day": 121,
+          "population": 122,
+          "shops": 17,
+          "food": 2424,
+          "wood": 2574,
+          "ore": 398,
+          "fiber": 536,
+          "treasury": 147
+        }
+      ]
+    },
+    {
+      "program": "stream-simulation.cjs",
+      "samples": [
+        {
+          "simulationRngSeed": 1,
+          "elapsedGameDays": 10,
+          "worldSeed": 507784373,
+          "terrainVersion": 5,
+          "currency": 2010,
+          "agriculture": {
+            "cropKinds": 10,
+            "pens": 1,
+            "animals": 6,
+            "feed": 107
+          },
+          "lamps": 7,
+          "width": 64,
+          "height": 32,
+          "cities": 1,
+          "research": [
+            0
+          ],
+          "day": 11,
+          "population": 32,
+          "shops": 8,
+          "food": 680,
+          "wood": 573,
+          "ore": 125,
+          "fiber": 111,
+          "treasury": 32
+        },
+        {
+          "simulationRngSeed": 1,
+          "elapsedGameDays": 35,
+          "worldSeed": 507784373,
+          "terrainVersion": 5,
+          "currency": 2010,
+          "agriculture": {
+            "cropKinds": 10,
+            "pens": 1,
+            "animals": 8,
+            "feed": 119
+          },
+          "lamps": 10,
+          "width": 64,
+          "height": 32,
+          "cities": 1,
+          "research": [
+            1
+          ],
+          "day": 36,
+          "population": 80,
+          "shops": 14,
+          "food": 1660,
+          "wood": 900,
+          "ore": 272,
+          "fiber": 368,
+          "treasury": 0
+        },
+        {
+          "simulationRngSeed": 1,
+          "elapsedGameDays": 60,
+          "worldSeed": 507784373,
+          "terrainVersion": 5,
+          "currency": 2010,
+          "agriculture": {
+            "cropKinds": 10,
+            "pens": 1,
+            "animals": 8,
+            "feed": 109
+          },
+          "lamps": 14,
+          "width": 64,
+          "height": 32,
+          "cities": 1,
+          "research": [
+            2
+          ],
+          "day": 61,
+          "population": 158,
+          "shops": 20,
+          "food": 3287,
+          "wood": 3480,
+          "ore": 530,
+          "fiber": 712,
+          "treasury": 0
+        },
+        {
+          "simulationRngSeed": 2,
+          "elapsedGameDays": 10,
+          "worldSeed": 508616636,
+          "terrainVersion": 5,
+          "currency": 2010,
+          "agriculture": {
+            "cropKinds": 10,
+            "pens": 2,
+            "animals": 11,
+            "feed": 114
+          },
+          "lamps": 10,
+          "width": 64,
+          "height": 32,
+          "cities": 1,
+          "research": [
+            0
+          ],
+          "day": 11,
+          "population": 32,
+          "shops": 8,
+          "food": 644,
+          "wood": 780,
+          "ore": 125,
+          "fiber": 73,
+          "treasury": 24
+        },
+        {
+          "simulationRngSeed": 2,
+          "elapsedGameDays": 35,
+          "worldSeed": 508616636,
+          "terrainVersion": 5,
+          "currency": 2010,
+          "agriculture": {
+            "cropKinds": 10,
+            "pens": 3,
+            "animals": 19,
+            "feed": 142
+          },
+          "lamps": 12,
+          "width": 64,
+          "height": 32,
+          "cities": 1,
+          "research": [
+            1
+          ],
+          "day": 36,
+          "population": 70,
+          "shops": 14,
+          "food": 1405,
+          "wood": 1540,
+          "ore": 239,
+          "fiber": 324,
+          "treasury": 65
+        },
+        {
+          "simulationRngSeed": 2,
+          "elapsedGameDays": 60,
+          "worldSeed": 508616636,
+          "terrainVersion": 5,
+          "currency": 2010,
+          "agriculture": {
+            "cropKinds": 10,
+            "pens": 3,
+            "animals": 21,
+            "feed": 177
+          },
+          "lamps": 14,
+          "width": 64,
+          "height": 32,
+          "cities": 1,
+          "research": [
+            2
+          ],
+          "day": 61,
+          "population": 102,
+          "shops": 17,
+          "food": 2038,
+          "wood": 2200,
+          "ore": 338,
+          "fiber": 456,
+          "treasury": 102
+        },
+        {
+          "simulationRngSeed": 3,
+          "elapsedGameDays": 10,
+          "worldSeed": 509448898,
+          "terrainVersion": 5,
+          "currency": 2010,
+          "agriculture": {
+            "cropKinds": 10,
+            "pens": 0,
+            "animals": 0,
+            "feed": 118
+          },
+          "lamps": 5,
+          "width": 64,
+          "height": 32,
+          "cities": 1,
+          "research": [
+            0
+          ],
+          "day": 11,
+          "population": 32,
+          "shops": 8,
+          "food": 698,
+          "wood": 780,
+          "ore": 125,
+          "fiber": 127,
+          "treasury": 31
+        },
+        {
+          "simulationRngSeed": 3,
+          "elapsedGameDays": 35,
+          "worldSeed": 509448898,
+          "terrainVersion": 5,
+          "currency": 2010,
+          "agriculture": {
+            "cropKinds": 10,
+            "pens": 0,
+            "animals": 0,
+            "feed": 118
+          },
+          "lamps": 5,
+          "width": 64,
+          "height": 32,
+          "cities": 1,
+          "research": [
+            3
+          ],
+          "day": 36,
+          "population": 64,
+          "shops": 8,
+          "food": 1294,
+          "wood": 1440,
+          "ore": 224,
+          "fiber": 304,
+          "treasury": 98
+        },
+        {
+          "simulationRngSeed": 3,
+          "elapsedGameDays": 60,
+          "worldSeed": 509448898,
+          "terrainVersion": 5,
+          "currency": 2010,
+          "agriculture": {
+            "cropKinds": 10,
+            "pens": 0,
+            "animals": 0,
+            "feed": 118
+          },
+          "lamps": 5,
+          "width": 64,
+          "height": 32,
+          "cities": 1,
+          "research": [
+            4
+          ],
+          "day": 61,
+          "population": 66,
+          "shops": 8,
+          "food": 1328,
+          "wood": 1480,
+          "ore": 230,
+          "fiber": 312,
+          "treasury": 167
+        }
+      ]
+    },
+    {
+      "program": "stream-long-simulation.cjs",
+      "samples": [
+        {
+          "simulationRngSeed": 1,
+          "elapsedGameDays": 60,
+          "worldSeed": 507784373,
+          "terrainVersion": 5,
+          "currency": 2010,
+          "agriculture": {
+            "cropKinds": 10,
+            "pens": 1,
+            "animals": 8,
+            "feed": 109
+          },
+          "width": 64,
+          "height": 32,
+          "cities": 1,
+          "research": [
+            2
+          ],
+          "day": 61,
+          "population": 158,
+          "shops": 20,
+          "food": 3287,
+          "wood": 3480,
+          "ore": 530,
+          "fiber": 712,
+          "treasury": 0
+        },
+        {
+          "simulationRngSeed": 1,
+          "elapsedGameDays": 90,
+          "worldSeed": 507784373,
+          "terrainVersion": 5,
+          "currency": 2010,
+          "agriculture": {
+            "cropKinds": 10,
+            "pens": 1,
+            "animals": 8,
+            "feed": 109
+          },
+          "width": 64,
+          "height": 32,
+          "cities": 1,
+          "research": [
+            4
+          ],
+          "day": 91,
+          "population": 194,
+          "shops": 25,
+          "food": 3856,
+          "wood": 4040,
+          "ore": 614,
+          "fiber": 824,
+          "treasury": 2
+        },
+        {
+          "simulationRngSeed": 1,
+          "elapsedGameDays": 100,
+          "worldSeed": 507784373,
+          "terrainVersion": 5,
+          "currency": 2010,
+          "agriculture": {
+            "cropKinds": 10,
+            "pens": 1,
+            "animals": 8,
+            "feed": 117
+          },
+          "width": 64,
+          "height": 32,
+          "cities": 1,
+          "research": [
+            4
+          ],
+          "day": 101,
+          "population": 194,
+          "shops": 25,
+          "food": 3856,
+          "wood": 4040,
+          "ore": 614,
+          "fiber": 824,
+          "treasury": 20
+        },
+        {
+          "simulationRngSeed": 1,
+          "elapsedGameDays": 120,
+          "worldSeed": 507784373,
+          "terrainVersion": 5,
+          "currency": 2010,
+          "agriculture": {
+            "cropKinds": 10,
+            "pens": 1,
+            "animals": 8,
+            "feed": 109
+          },
+          "width": 64,
+          "height": 32,
+          "cities": 1,
+          "research": [
+            4
+          ],
+          "day": 121,
+          "population": 194,
+          "shops": 25,
+          "food": 3854,
+          "wood": 4040,
+          "ore": 614,
+          "fiber": 824,
+          "treasury": 76
+        }
+      ]
+    }
+  ],
+  "fullRangeBasicStarterSampling": {
+    "status": "passed",
+    "sampledSeeds": 1024,
+    "range": "positive31-bit multiplicative sequence",
+    "generatorSHA256": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+    "failures": []
+  },
+  "connectivityAndReproducibility": {
+    "status": "passed",
+    "seeds": 131,
+    "program": "tests/world-diversity.test.js",
+    "checks": [
+      "4 homes and upgrade lots",
+      "18 reachable fields",
+      "12 unique reachable spawns",
+      "accessible wood and ore",
+      "131 distinct maps/layouts",
+      "six profiles",
+      "exact seed reproduction for first six seeds"
+    ],
+    "rareSeedRegression": 1783359989
+  },
+  "legacyTerrainCompatibility": {
+    "status": "passed",
+    "baselineCommit": "eca8b30e80326ef4aa15654a32b4bc86417edbc3",
+    "baselineGeneratorBlob": "c5ff83d4a3bbce1c4eb8fb32c95fd02826e605bb",
+    "currentGeneratorSHA256": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+    "coordinates": {
+      "min": -16,
+      "maxExclusive": 96
+    },
+    "samples": [
+      {
+        "version": 1,
+        "seed": 1,
+        "tiles": 12544,
+        "sha256": "fcdd3b58290827196d00f28dc8eb7111bc048ab4bc6e21f7ed314bdc1240a2b0",
+        "exactMatch": true
+      },
+      {
+        "version": 1,
+        "seed": 27,
+        "tiles": 12544,
+        "sha256": "85a7acc968d246c997fe870d641a1f4972eb203bd42af1343c129f9eb0765892",
+        "exactMatch": true
+      },
+      {
+        "version": 1,
+        "seed": 517,
+        "tiles": 12544,
+        "sha256": "03795e51154b9af5798dc7d4f3d33849106941754eba8262ac8d5330bd9e0c3c",
+        "exactMatch": true
+      },
+      {
+        "version": 2,
+        "seed": 1,
+        "tiles": 12544,
+        "sha256": "c895b57c63654f9179bb9b495f6d1b8416bb68ad8e2b15321f64e30bbad539d8",
+        "exactMatch": true
+      },
+      {
+        "version": 2,
+        "seed": 27,
+        "tiles": 12544,
+        "sha256": "d7f3a6b2a3b67931a04c73f7ad28133f0cae4e86e8152e5ee3a8eb0cfdb89bcd",
+        "exactMatch": true
+      },
+      {
+        "version": 2,
+        "seed": 517,
+        "tiles": 12544,
+        "sha256": "2addd2aae7fa2cbb92570166f46d07ec00175f98caa2ecd1bd0b7ecc1302b365",
+        "exactMatch": true
+      },
+      {
+        "version": 3,
+        "seed": 1,
+        "tiles": 12544,
+        "sha256": "c8dcc85f770eac7aa43b0b05b3f229131cca1e992bbb39e26b081f5b81a8834c",
+        "exactMatch": true
+      },
+      {
+        "version": 3,
+        "seed": 27,
+        "tiles": 12544,
+        "sha256": "e99b4ce33d3cafa2cb50de7fdb72650fa68157a66441477585dc31a2c89a4a7e",
+        "exactMatch": true
+      },
+      {
+        "version": 3,
+        "seed": 517,
+        "tiles": 12544,
+        "sha256": "73191cfc3248e569666d88524a15a4ca0ce5b516204a7f1dfa18858b54c0102f",
+        "exactMatch": true
+      },
+      {
+        "version": 4,
+        "seed": 1,
+        "tiles": 12544,
+        "sha256": "8371231c458fff101fa46ebde99da1e6b430b72d4ff91498fad96121cf429c8f",
+        "exactMatch": true
+      },
+      {
+        "version": 4,
+        "seed": 27,
+        "tiles": 12544,
+        "sha256": "53086d5ae3064df7d11f372280bec47184efa018816baff96e83f233472dabd6",
+        "exactMatch": true
+      },
+      {
+        "version": 4,
+        "seed": 517,
+        "tiles": 12544,
+        "sha256": "471492a71935f7a30dc8b8aaa7825076bec7bbf306c8d9c20409a64847fab45f",
+        "exactMatch": true
+      }
+    ]
+  },
+  "geographicDevelopmentOutcomes": {
+    "kind": "Node model, same starting population 12 and same post-init NPC RNG sequence 7",
+    "samples": [
+      {
+        "seed": 1,
+        "origin": {
+          "generation": 5,
+          "landscape": "mineral",
+          "label": "礦脈原野",
+          "initialResources": {
+            "water": 272,
+            "tree": 365,
+            "rock": 239,
+            "grass": 974,
+            "sand": 155
+          },
+          "roads": 21
+        },
+        "samples": [
+          {
+            "worldSeed": 1,
+            "day": 2,
+            "population": 14,
+            "cities": 1,
+            "food": 253,
+            "wood": 43,
+            "ore": 69,
+            "fiber": 30,
+            "treasury": 1264,
+            "housing": 24,
+            "shops": 2,
+            "research": 0,
+            "cash": 2010,
+            "valid": true
+          },
+          {
+            "worldSeed": 1,
+            "day": 6,
+            "population": 22,
+            "cities": 1,
+            "food": 462,
+            "wood": 346,
+            "ore": 116,
+            "fiber": 8,
+            "treasury": 18,
+            "housing": 32,
+            "shops": 5,
+            "research": 0,
+            "cash": 2010,
+            "valid": true
+          },
+          {
+            "worldSeed": 1,
+            "day": 11,
+            "population": 32,
+            "cities": 1,
+            "food": 662,
+            "wood": 215,
+            "ore": 125,
+            "fiber": 118,
+            "treasury": 29,
+            "housing": 42,
+            "shops": 8,
+            "research": 0,
+            "cash": 2010,
+            "valid": true
+          }
+        ]
+      },
+      {
+        "seed": 2,
+        "origin": {
+          "generation": 5,
+          "landscape": "terraces",
+          "label": "乾燥沙地",
+          "initialResources": {
+            "water": 210,
+            "tree": 313,
+            "rock": 164,
+            "grass": 350,
+            "sand": 969
+          },
+          "roads": 20
+        },
+        "samples": [
+          {
+            "worldSeed": 2,
+            "day": 2,
+            "population": 14,
+            "cities": 1,
+            "food": 259,
+            "wood": 28,
+            "ore": 44,
+            "fiber": 27,
+            "treasury": 1206,
+            "housing": 20,
+            "shops": 2,
+            "research": 0,
+            "cash": 2010,
+            "valid": true
+          },
+          {
+            "worldSeed": 2,
+            "day": 6,
+            "population": 22,
+            "cities": 1,
+            "food": 405,
+            "wood": 6,
+            "ore": 120,
+            "fiber": 42,
+            "treasury": 515,
+            "housing": 24,
+            "shops": 3,
+            "research": 0,
+            "cash": 2010,
+            "valid": true
+          },
+          {
+            "worldSeed": 2,
+            "day": 11,
+            "population": 24,
+            "cities": 1,
+            "food": 496,
+            "wood": 6,
+            "ore": 120,
+            "fiber": 160,
+            "treasury": 341,
+            "housing": 24,
+            "shops": 3,
+            "research": 0,
+            "cash": 2010,
+            "valid": true
+          }
+        ]
+      },
+      {
+        "seed": 5,
+        "origin": {
+          "generation": 5,
+          "landscape": "plains",
+          "label": "開闊平原",
+          "initialResources": {
+            "water": 79,
+            "tree": 140,
+            "rock": 64,
+            "grass": 1641,
+            "sand": 78
+          },
+          "roads": 24
+        },
+        "samples": [
+          {
+            "worldSeed": 5,
+            "day": 2,
+            "population": 14,
+            "cities": 1,
+            "food": 276,
+            "wood": 27,
+            "ore": 67,
+            "fiber": 29,
+            "treasury": 1261,
+            "housing": 24,
+            "shops": 2,
+            "research": 0,
+            "cash": 2010,
+            "valid": true
+          },
+          {
+            "worldSeed": 5,
+            "day": 6,
+            "population": 22,
+            "cities": 1,
+            "food": 478,
+            "wood": 348,
+            "ore": 116,
+            "fiber": 8,
+            "treasury": 19,
+            "housing": 32,
+            "shops": 5,
+            "research": 0,
+            "cash": 2010,
+            "valid": true
+          },
+          {
+            "worldSeed": 5,
+            "day": 11,
+            "population": 32,
+            "cities": 1,
+            "food": 696,
+            "wood": 538,
+            "ore": 125,
+            "fiber": 110,
+            "treasury": 32,
+            "housing": 42,
+            "shops": 8,
+            "research": 0,
+            "cash": 2010,
+            "valid": true
+          }
+        ]
+      },
+      {
+        "seed": 7,
+        "origin": {
+          "generation": 5,
+          "landscape": "woodland",
+          "label": "森林原野",
+          "initialResources": {
+            "water": 187,
+            "tree": 848,
+            "rock": 49,
+            "grass": 797,
+            "sand": 122
+          },
+          "roads": 23
+        },
+        "samples": [
+          {
+            "worldSeed": 7,
+            "day": 2,
+            "population": 14,
+            "cities": 1,
+            "food": 400,
+            "wood": 43,
+            "ore": 73,
+            "fiber": 24,
+            "treasury": 1140,
+            "housing": 24,
+            "shops": 2,
+            "research": 0,
+            "cash": 2010,
+            "valid": true
+          },
+          {
+            "worldSeed": 7,
+            "day": 6,
+            "population": 22,
+            "cities": 1,
+            "food": 489,
+            "wood": 128,
+            "ore": 120,
+            "fiber": 29,
+            "treasury": 34,
+            "housing": 32,
+            "shops": 5,
+            "research": 0,
+            "cash": 2010,
+            "valid": true
+          },
+          {
+            "worldSeed": 7,
+            "day": 11,
+            "population": 32,
+            "cities": 1,
+            "food": 676,
+            "wood": 750,
+            "ore": 118,
+            "fiber": 78,
+            "treasury": 30,
+            "housing": 42,
+            "shops": 8,
+            "research": 0,
+            "cash": 2010,
+            "valid": true
+          }
+        ]
+      },
+      {
+        "seed": 9,
+        "origin": {
+          "generation": 5,
+          "landscape": "lakes",
+          "label": "湖畔林地",
+          "initialResources": {
+            "water": 528,
+            "tree": 451,
+            "rock": 21,
+            "grass": 832,
+            "sand": 168
+          },
+          "roads": 26
+        },
+        "samples": [
+          {
+            "worldSeed": 9,
+            "day": 2,
+            "population": 14,
+            "cities": 1,
+            "food": 248,
+            "wood": 51,
+            "ore": 70,
+            "fiber": 30,
+            "treasury": 1264,
+            "housing": 24,
+            "shops": 2,
+            "research": 0,
+            "cash": 2010,
+            "valid": true
+          },
+          {
+            "worldSeed": 9,
+            "day": 6,
+            "population": 22,
+            "cities": 1,
+            "food": 478,
+            "wood": 438,
+            "ore": 116,
+            "fiber": 8,
+            "treasury": 19,
+            "housing": 32,
+            "shops": 5,
+            "research": 0,
+            "cash": 2010,
+            "valid": true
+          },
+          {
+            "worldSeed": 9,
+            "day": 11,
+            "population": 32,
+            "cities": 1,
+            "food": 708,
+            "wood": 725,
+            "ore": 125,
+            "fiber": 116,
+            "treasury": 27,
+            "housing": 44,
+            "shops": 8,
+            "research": 0,
+            "cash": 2010,
+            "valid": true
+          }
+        ]
+      },
+      {
+        "seed": 23,
+        "origin": {
+          "generation": 5,
+          "landscape": "valleys",
+          "label": "支流河谷",
+          "initialResources": {
+            "water": 435,
+            "tree": 522,
+            "rock": 14,
+            "grass": 873,
+            "sand": 156
+          },
+          "roads": 26
+        },
+        "samples": [
+          {
+            "worldSeed": 23,
+            "day": 2,
+            "population": 14,
+            "cities": 1,
+            "food": 317,
+            "wood": 51,
+            "ore": 72,
+            "fiber": 24,
+            "treasury": 1207,
+            "housing": 26,
+            "shops": 2,
+            "research": 0,
+            "cash": 2010,
+            "valid": true
+          },
+          {
+            "worldSeed": 23,
+            "day": 6,
+            "population": 22,
+            "cities": 1,
+            "food": 490,
+            "wood": 455,
+            "ore": 120,
+            "fiber": 8,
+            "treasury": 19,
+            "housing": 34,
+            "shops": 5,
+            "research": 0,
+            "cash": 2010,
+            "valid": true
+          },
+          {
+            "worldSeed": 23,
+            "day": 11,
+            "population": 32,
+            "cities": 1,
+            "food": 678,
+            "wood": 750,
+            "ore": 122,
+            "fiber": 122,
+            "treasury": 30,
+            "housing": 42,
+            "shops": 8,
+            "research": 0,
+            "cash": 2010,
+            "valid": true
+          }
+        ]
+      }
+    ]
+  },
+  "localFreshOpeningChrome": {
+    "status": "passed",
+    "url": "http://127.0.0.1:51435",
+    "openings": [
+      {
+        "seed": 218822110,
+        "terrainVersion": 5,
+        "city": {
+          "x": 44,
+          "y": 10
+        },
+        "landscape": "支流河谷",
+        "counts": {
+          "water": 200,
+          "tree": 457,
+          "rock": 20,
+          "grass": 1270,
+          "sand": 56
+        },
+        "mapHash": "71d09333066773315482bf2feb81b8a8f9a89772acb1d50218419cd239cb0a85",
+        "layoutHash": "3de73d3e0b88f5c9d6bd3eeeab07c12fcb398bffb184d47986876a62bc6bc17a"
+      },
+      {
+        "seed": 389275275,
+        "terrainVersion": 5,
+        "city": {
+          "x": 36,
+          "y": 17
+        },
+        "landscape": "支流河谷",
+        "counts": {
+          "water": 0,
+          "tree": 408,
+          "rock": 43,
+          "grass": 1552,
+          "sand": 0
+        },
+        "mapHash": "670daadad9781c2b5fe1fba999414d596415f0d0a0a14f1e1a147bd0d11b5932",
+        "layoutHash": "e608b59aac14eef1e3d6a84c4e5676d81b3a13a8e164fce3d13439da9c5cc4f1"
+      },
+      {
+        "seed": 1324235234,
+        "terrainVersion": 5,
+        "city": {
+          "x": 41,
+          "y": 12
+        },
+        "landscape": "乾燥沙地",
+        "counts": {
+          "water": 170,
+          "tree": 224,
+          "rock": 93,
+          "grass": 452,
+          "sand": 1061
+        },
+        "mapHash": "32036f03642cc3e4ab7960220df1b925b30d5098b3a4e6aea390252c6a1700a6",
+        "layoutHash": "c78b0f23b23e196e8fb4b609d04b8f0899148ab8e29a697ced360899d5a6b9d7"
+      },
+      {
+        "seed": 241542734,
+        "terrainVersion": 5,
+        "city": {
+          "x": 44,
+          "y": 9
+        },
+        "landscape": "支流河谷",
+        "counts": {
+          "water": 672,
+          "tree": 411,
+          "rock": 22,
+          "grass": 738,
+          "sand": 160
+        },
+        "mapHash": "f11080cd2aad62247deacae5d5d7237c578eb13defbabd2ba5a71bd3d6dac46b",
+        "layoutHash": "6978a3842d4da02172e9c0fc8bb63ac726a5ff26b0d86223499d8b931f910ba7"
+      },
+      {
+        "seed": 809516136,
+        "terrainVersion": 5,
+        "city": {
+          "x": 21,
+          "y": 18
+        },
+        "landscape": "森林原野",
+        "counts": {
+          "water": 229,
+          "tree": 1083,
+          "rock": 25,
+          "grass": 518,
+          "sand": 146
+        },
+        "mapHash": "add04719401ff8c18c60d5cf43bb244391d7263c278d3ba29faf49154e9d6632",
+        "layoutHash": "4f6df8840af78de460250e418fc81bf8aa15fb5a22329d8337295fef2e29d61e"
+      },
+      {
+        "seed": 268094523,
+        "terrainVersion": 5,
+        "city": {
+          "x": 34,
+          "y": 12
+        },
+        "landscape": "支流河谷",
+        "counts": {
+          "water": 223,
+          "tree": 472,
+          "rock": 36,
+          "grass": 1200,
+          "sand": 73
+        },
+        "mapHash": "a1a639e0bb7faf94650d44f7b634405467bde3ca8f9dc5af0fe2299b4b917090",
+        "layoutHash": "cd4c58f0cb3622e879293a5796d298faa45ab4a77f169e14831d52c7ce0e67f6"
+      }
+    ],
+    "allFreshSeeds": true,
+    "allFreshMaps": true,
+    "allFreshLayouts": true,
+    "namedSavePreserved": true,
+    "exactWorldRestored": true,
+    "landscapes": [
+      {
+        "seed": 1,
+        "origin": {
+          "generation": 5,
+          "landscape": "mineral",
+          "label": "礦脈原野",
+          "initialResources": {
+            "water": 272,
+            "tree": 365,
+            "rock": 239,
+            "grass": 974,
+            "sand": 155
+          },
+          "roads": 21
+        },
+        "city": {
+          "x": 27,
+          "y": 21
+        },
+        "valid": true
+      },
+      {
+        "seed": 2,
+        "origin": {
+          "generation": 5,
+          "landscape": "terraces",
+          "label": "乾燥沙地",
+          "initialResources": {
+            "water": 210,
+            "tree": 313,
+            "rock": 164,
+            "grass": 350,
+            "sand": 969
+          },
+          "roads": 20
+        },
+        "city": {
+          "x": 43,
+          "y": 24
+        },
+        "valid": true
+      },
+      {
+        "seed": 5,
+        "origin": {
+          "generation": 5,
+          "landscape": "plains",
+          "label": "開闊平原",
+          "initialResources": {
+            "water": 79,
+            "tree": 140,
+            "rock": 64,
+            "grass": 1641,
+            "sand": 78
+          },
+          "roads": 24
+        },
+        "city": {
+          "x": 42,
+          "y": 11
+        },
+        "valid": true
+      },
+      {
+        "seed": 7,
+        "origin": {
+          "generation": 5,
+          "landscape": "woodland",
+          "label": "森林原野",
+          "initialResources": {
+            "water": 187,
+            "tree": 848,
+            "rock": 49,
+            "grass": 797,
+            "sand": 122
+          },
+          "roads": 23
+        },
+        "city": {
+          "x": 27,
+          "y": 24
+        },
+        "valid": true
+      },
+      {
+        "seed": 9,
+        "origin": {
+          "generation": 5,
+          "landscape": "lakes",
+          "label": "湖畔林地",
+          "initialResources": {
+            "water": 528,
+            "tree": 451,
+            "rock": 21,
+            "grass": 832,
+            "sand": 168
+          },
+          "roads": 26
+        },
+        "city": {
+          "x": 34,
+          "y": 19
+        },
+        "valid": true
+      },
+      {
+        "seed": 23,
+        "origin": {
+          "generation": 5,
+          "landscape": "valleys",
+          "label": "支流河谷",
+          "initialResources": {
+            "water": 435,
+            "tree": 522,
+            "rock": 14,
+            "grass": 873,
+            "sand": 156
+          },
+          "roads": 26
+        },
+        "city": {
+          "x": 35,
+          "y": 24
+        },
+        "valid": true
+      }
+    ],
+    "randomReset": "passed",
+    "mobile390": "passed",
+    "audit": {
+      "ready": 235,
+      "loading": 0,
+      "waiting": 0,
+      "error": 0
+    },
+    "errors": [],
+    "httpErrors": []
+  },
+  "localChromeRegression": [
+    {
+      "test": "browser.cjs",
+      "exit": 0,
+      "seconds": 17.92,
+      "fixtureNote": "Fixed-coordinate legacy fixtures request terrainVersion 4; original assertions retained."
+    },
+    {
+      "test": "agriculture-browser.cjs",
+      "exit": 0,
+      "seconds": 4.84
+    },
+    {
+      "test": "shop-entry-browser.cjs",
+      "exit": 0,
+      "seconds": 13.85
+    },
+    {
+      "test": "pasture-space-browser.cjs",
+      "exit": 0,
+      "seconds": 6.64
+    },
+    {
+      "test": "render-quality-browser.cjs",
+      "exit": 0,
+      "seconds": 8.76
+    },
+    {
+      "test": "art-browser.cjs",
+      "exit": 0,
+      "seconds": 4.53
+    },
+    {
+      "test": "weather-browser.cjs",
+      "exit": 0,
+      "seconds": 4.88
+    },
+    {
+      "test": "logistics-browser.cjs",
+      "exit": 0,
+      "seconds": null,
+      "fixtureNote": "Re-run passed after fixed capital coordinates were set in the hand-built warehouse fixture."
+    },
+    {
+      "test": "life-governance-browser.cjs",
+      "exit": 0,
+      "seconds": 3.83
+    },
+    {
+      "test": "world-offline-audio-browser.cjs",
+      "exit": 0,
+      "seconds": 14.84
+    },
+    {
+      "test": "long-browser.cjs",
+      "exit": 0,
+      "seconds": 15.46
+    }
+  ],
+  "localChromeSourceScope": "Nine unaffected feature programs and the six-opening test passed before the rare-seed fallback/context-cache finalization. Complete browser.cjs passed on the frozen runtime; final public feature programs will run on exact deployed sources.",
+  "chrome120GameDays": {
+    "status": "passed",
+    "scope": "real Chrome actual UI 90+30-day time skip using same cooperative minute simulation; not 120 days of real wall time",
+    "wallMilliseconds": 12756,
+    "seed": 507784374,
+    "samples": [
+      {
+        "time": 12960,
+        "day": 91,
+        "population": 84,
+        "cities": 1,
+        "frames": 503,
+        "currency": 2010,
+        "valid": true,
+        "farms": 101,
+        "pastures": 1,
+        "typedFarms": true,
+        "finite": true,
+        "uniqueIds": 84,
+        "heap": 24204775,
+        "wallMilliseconds": 8290
+      },
+      {
+        "time": 17280,
+        "day": 121,
+        "population": 84,
+        "cities": 1,
+        "frames": 738,
+        "currency": 2010,
+        "valid": true,
+        "farms": 101,
+        "pastures": 1,
+        "typedFarms": true,
+        "finite": true,
+        "uniqueIds": 84,
+        "heap": 40612639,
+        "wallMilliseconds": 3746
+      }
+    ],
+    "indexedDB120DayReload": "passed",
+    "mobile390": "passed",
+    "errors": [],
+    "httpErrors": []
+  },
+  "unchangedProtectedFiles": {
+    "count": 239,
+    "png": 238,
+    "indexHTML": true,
+    "formalDeliveryCount": 127,
+    "enabledAssetDefinitions": 235,
+    "deploymentFilesChanged": false
+  },
+  "limits": [
+    "Sampling does not prove every 31-bit seed or long-term balance.",
+    "Six landscape profiles parameterize continuous maps, not six fixed map templates or six new art sets.",
+    "Initial 64x32 view can contain no river or lake; no new elevation, fertility, erosion or flow simulation.",
+    "Natural expansion remains subject to real reachable land, resources, housing and treasury; no natural 10000-person claim.",
+    "Named saves are preserved; existing automatic save slot keeps its existing replacement behavior.",
+    "Node game-day runs and Chrome UI 120-game-day skip are distinct from real wall-clock endurance.",
+    "No new 15-minute artificial 10000-person endurance run; prior performance limits remain.",
+    "Original user day-277/506-person save still not received.",
+    "Three art-quality candidates remain received but not accepted/enabled."
+  ]
+}

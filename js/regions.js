@@ -22,7 +22,7 @@ function cityValues(){return {food,wood,ore,fiber,treasury,price,policy,budgetRe
 function loadCity(c){({food,wood,ore,fiber,treasury,price,policy,budgetReport}=c)}
 function syncCity(){if(cities[activeCity])Object.assign(cities[activeCity],cityValues())}
 function withCity(id,fn){if(id===activeCity){try{return fn()}finally{syncCity()}}const previous=activeCity,values=cityValues();syncCity();activeCity=id;loadCity(cities[id]);try{return fn()}finally{syncCity();activeCity=previous;loadCity(values)}}
-function routeBetween(from,to){if(GenesisStream.is(world))return sparseRoute(from,to);if(!from||!to||!walk(from.x,from.y)||!walk(to.x,to.y))return null;const start={x:from.x,y:from.y},end=to.y*W+to.x,parents=new Int32Array(W*H);parents.fill(-1);const queue=[start.y*W+start.x];parents[queue[0]]=queue[0];for(let i=0;i<queue.length;i++){const k=queue[i];if(k===end)break;for(const [dx,dy] of moves){const x=k%W+dx,y=Math.floor(k/W)+dy,j=y*W+x;if(walk(x,y)&&parents[j]===-1){parents[j]=k;queue.push(j)}}}if(parents[end]===-1)return null;const path=[];for(let k=end;;k=parents[k]){path.push({x:k%W,y:Math.floor(k/W)});if(parents[k]===k)break}return path.reverse()}
+function routeBetween(from,to,blocked=null){if(GenesisStream.is(world))return sparseRoute(from,to,blocked);if(!from||!to||!walk(from.x,from.y)||!walk(to.x,to.y)||blocked?.has(from.y*W+from.x)||blocked?.has(to.y*W+to.x))return null;const start={x:from.x,y:from.y},end=to.y*W+to.x,parents=new Int32Array(W*H);parents.fill(-1);const queue=[start.y*W+start.x];parents[queue[0]]=queue[0];for(let i=0;i<queue.length;i++){const k=queue[i];if(k===end)break;for(const [dx,dy] of moves){const x=k%W+dx,y=Math.floor(k/W)+dy,j=y*W+x;if(walk(x,y)&&!blocked?.has(j)&&parents[j]===-1){parents[j]=k;queue.push(j)}}}if(parents[end]===-1)return null;const path=[];for(let k=end;;k=parents[k]){path.push({x:k%W,y:Math.floor(k/W)});if(parents[k]===k)break}return path.reverse()}
 function orderTrade(destination,key,quantity=10){syncCity();const to=cities[destination];if(!to)return false;const origins=Object.values(cities).filter(c=>c.id!==to.id&&(key==='feed'?(c.agriculture?.feed||0):c[key])>=quantity+(key==='food'?20:key==='feed'?feedReserve(c.id):10)).sort((a,b)=>Math.abs(a.x-to.x)+Math.abs(a.y-to.y)-Math.abs(b.x-to.x)-Math.abs(b.y-to.y));for(const from of origins){const path=routeBetween(from,to),shipment=GenesisCivilization.order(from,to,key,quantity,path);if(shipment){caravans.push(shipment);loadCity(cities[activeCity]);note(from.name+' → '+to.name+'：'+quantity+' 單位 '+({food:'糧食',wood:'木材',ore:'礦石',fiber:'纖維',feed:'飼料'})[key]);return true}}loadCity(cities[activeCity]);return false}
 function advanceCaravans(){if(!caravans.length)return;syncCity();for(const s of caravans)if(s.blocked){const c=s.path[s.index],path=routeBetween(c,cities[s.to]);if(path){s.path=path;s.index=0;s.blocked=false}}caravans=GenesisCivilization.advance(caravans,cities,walk);loadCity(cities[activeCity])}
 function autoTrade(){syncCity();for(const c of Object.values(cities)){const pop=npcs.filter(n=>(n.city||'capital')===c.id).length;for(const key of ['food','wood','feed']){const need=key==='food'?pop*4:key==='feed'?feedReserve(c.id):20;const available=key==='feed'?(c.agriculture?.feed||0):c[key];if(available<need&&!caravans.some(s=>s.to===c.id&&s.key===key))orderTrade(c.id,key,10)}}}
@@ -52,7 +52,31 @@ function findCitySite(origin,frontier) {
    sites = [...homes,...farms];
    break;
  }
- return center?{center,sites}:null;
+ return center?{center,sites}:terrainVersion>=5?findNaturalCitySite(origin,frontier):null;
+}
+
+// New landscapes have no pre-painted infinite road grid. Founders can fund a
+// real connection to a suitable clearing; existing worlds retain their rules.
+function findNaturalCitySite(origin,frontier){
+ const occupied=occupiedCells(),candidates=[];
+ for(let y=Math.max(5,origin.y-80);y<Math.min(H-5,origin.y+81);y+=3)for(let x=Math.max(20,origin.x-80);x<Math.min(W-7,origin.x+81);x+=3){
+  if(frontier&&x<frontier.width&&y<frontier.height||Object.values(cities).some(c=>Math.abs(c.x-x)+Math.abs(c.y-y)<32))continue;
+  if(!['grass','sand','road'].includes(at(x,y).type))continue;
+  const road=[];for(let a=x-5;a<=x+5;a++)road.push({x:a,y});
+  if(road.some(p=>!inside(p.x,p.y)||!['grass','sand','road','bridge'].includes(at(p.x,p.y).type)||housingReservation(p.x,p.y)||at(p.x,p.y).zone==='green'))continue;
+  const homes=[{x:x-4,y:y-1},{x,y:y-1},{x:x+4,y:y-1}],farms=[{x:x-2,y:y+2},{x,y:y+2},{x:x+2,y:y+2}];
+  if(homes.some(p=>!residentialLot(p.x,p.y,2,null,occupied,true))||farms.some(p=>!inside(p.x,p.y)||occupied.has(p.y*W+p.x)||at(p.x,p.y).type!=='grass'||housingReservation(p.x,p.y)||!GenesisCity.accepts(at(p.x,p.y),'farm')))continue;
+  candidates.push({center:{x,y},sites:[...homes,...farms],road,score:Math.abs(origin.x-x)+Math.abs(origin.y-y)+GenesisWorld.noise(seed+2201,x,y)*12});
+ }
+ candidates.sort((a,b)=>a.score-b.score);
+ for(const plan of candidates.slice(0,24)){
+  const blocked=new Set([...plan.sites.slice(0,3).flatMap(p=>buildingCells(p.x,p.y,2)),...plan.sites.slice(3)].map(p=>p.y*W+p.x));
+  const route=routeBetween(origin,plan.center,blocked);if(!route)continue;
+  if(route.some(p=>!isRoad(at(p.x,p.y).type)&&(housingReservation(p.x,p.y)||at(p.x,p.y).zone==='green')))continue;
+  const roads=new Map();for(const p of [...route,...plan.road])if(['grass','sand'].includes(at(p.x,p.y).type))roads.set(p.y*W+p.x,p);
+  return {center:plan.center,sites:plan.sites,roads:[...roads.values()],roadCost:roads.size};
+ }
+ return null;
 }
 
 function foundCity(source=selectedCity,automatic=false,scout=false){if(!automatic&&(mode!=='god'||jumping))return false;syncCity();const origin=cities[source],adults=npcs.filter(n=>(n.city||'capital')===source&&n.age>=18&&n.age<65&&!n.shop);if(!origin||origin.food<120||origin.wood<126||origin.treasury<200||adults.length<8){if(!automatic)$('civilizationMessage').textContent='建城需要原城市糧食 120、木材 126、公庫 200 G 與至少 8 名成年非店主居民（移居 6 人）。';return false}
@@ -60,7 +84,7 @@ function foundCity(source=selectedCity,automatic=false,scout=false){if(!automati
  if(!plan&&scout&&time-lastExpansion>=28*144&&time-(origin.lastFrontier??-56*144)>=56*144){
    const directions=W<=H*1.7?['east','south']:['south','east'];
    for(const direction of directions){
-     plan=expandWorld(direction,bounds=>findCitySite(origin,bounds));
+     plan=expandWorld(direction,bounds=>{const candidate=findCitySite(origin,bounds);return candidate&&origin.wood>=126+(candidate.roadCost||0)?candidate:false});
      if(plan){origin.lastFrontier=time;break;}
    }
  }
@@ -69,7 +93,9 @@ function foundCity(source=selectedCity,automatic=false,scout=false){if(!automati
    return false;
  }
  const {center,sites}=plan;
- const id='city-'+nextCity++,c=GenesisCivilization.city(id,'新城 '+(nextCity-1),center.x,center.y);origin.food-=120;origin.wood-=126;origin.treasury-=200;c.food=120;c.wood=30;c.treasury=200;cities[id]=c;territoryOwner=null;
+ if(origin.wood<126+(plan.roadCost||0)){if(!automatic)$('civilizationMessage').textContent='建城及實際連接道路需木材 '+(126+(plan.roadCost||0))+'，尚未扣款。';return false}
+ const id='city-'+nextCity++,c=GenesisCivilization.city(id,'新城 '+(nextCity-1),center.x,center.y);origin.food-=120;origin.wood-=126+(plan.roadCost||0);origin.treasury-=200;c.food=120;c.wood=30;c.treasury=200;cities[id]=c;territoryOwner=null;
+ for(const p of plan.roads||[])Object.assign(at(p.x,p.y),{type:'road',city:Math.abs(p.x-center.x)+Math.abs(p.y-center.y)<9?id:origin.id});
  sites.slice(0,3).forEach(({x,y})=>{
    for(const p of buildingCells(x,y,2)){
      const tile=at(p.x,p.y);

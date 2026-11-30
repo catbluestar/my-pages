@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),{run,el}=require('./helpers/game-vm.cjs')(7);
 (async()=>{
- run(`paused=true;mode='god';world=world.map(()=>({type:'grass',zone:'agriculture',city:'capital'}));chunkWorld.rebuild(world,W,H);for(const n of npcs){n.x=24;n.y=12;n.home=null}player.x=21;player.y=12;food=2000;wood=500;treasury=2000;shops={};invalidate();initializeAgriculture(false)`);
+ run(`paused=true;mode='god';Object.assign(cities.capital,{x:24,y:12});territoryOwner=null;world=world.map(()=>({type:'grass',zone:'agriculture',city:'capital'}));chunkWorld.rebuild(world,W,H);for(const n of npcs){n.x=24;n.y=12;n.home=null}player.x=21;player.y=12;food=2000;wood=500;treasury=2000;shops={};invalidate();initializeAgriculture(false)`);
  assert(run("buildPasture('cow',{x:30,y:8})"));assert.equal(run('at(30,8).footprint'),4);assert.equal(run('buildingCells(30,8,4).filter(p=>!walk(p.x,p.y)).length'),16);assert(run('GenesisCivilization.validState(snapshot())'));assert(run('!!pastureAccess(30,8,4)'));
  run(`const wideHerd=at(30,8).ranch;const wideBefore=JSON.stringify(wideHerd);const allMoney=GenesisCommerce.worldCash(snapshot());Object.assign(at(42,6),{type:'road'});invalidate();const blockedBefore=JSON.stringify(snapshot())`);
  assert(!run("buildPasture('pig',{x:40,y:8})"));assert.equal(run('JSON.stringify(snapshot())'),run('blockedBefore'));

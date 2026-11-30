@@ -4,7 +4,7 @@
   "authorizedAt": "2026-11-25T11:02:44.476156+08:00",
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
   "status": "active",
-  "currentBatch": "v0.13.2-published-art-quality-open",
+  "currentBatch": "v0.14-world-diversity",
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "items": [
     {
@@ -446,11 +446,29 @@
         "validation/shop-display-pasture-v0132-public.json"
       ],
       "publishedCommit": "89d117237c5f7e74b51583973311cffeeeaf47e6"
+    },
+    {
+      "id": "world_diversity",
+      "title": "每次開啟不同地圖，環境帶出不同發展可能",
+      "status": "active",
+      "acceptance": [
+        "每次啟動及新世界用新種子，不自動覆寫或重生手動存檔",
+        "地形、河網、資源及聚落佈局具有可見差異，不只改背景",
+        "同種子地形／開局佈局可重現；擴張與串流接縫連續，舊版本1–4保持",
+        "道路／資源可達且開局可玩，差異影響實際採集／建設／自然發展",
+        "多seed長期、瀏覽器重開與存讀檔、公版發布及續接點"
+      ],
+      "implementation": "implemented",
+      "verification": "complete local; publication and public verification pending",
+      "evidence": [
+        "validation/world-diversity-v014.json"
+      ]
     }
   ],
   "priorBatchCompletedAt": "2026-11-30T16:33:33.023868+08:00",
   "overallQualityStatus": "原功能批次已驗收；v1.0整體視覺、操作與自然長期發展品質尚未完成，不提供虛構完成百分比。",
   "goalReview": "PROGRESS_REVIEW.md",
   "goalReviewScope": "本串要求及現有交接文件可核對的完整方向；原ChatGPT最初對話未完整讀回，不冒稱已還原所有早期構想。",
-  "publicVerification": "validation/shop-display-pasture-v0132-public.json"
+  "publicVerification": "validation/shop-display-pasture-v0132-public.json",
+  "updatedAt": "2026-11-30T18:38:06.218467+08:00"
 }

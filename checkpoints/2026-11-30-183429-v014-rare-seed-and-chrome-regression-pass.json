@@ -1,0 +1,29 @@
+{
+  "status": "active",
+  "scope": "rare-seed starter repair and completed local Chrome regression",
+  "verified": [
+    "種子1783359989起始農地不足已修復，當前生成器1024個完整31-bit範圍抽樣皆4住宅／18農地／12出生點",
+    "131種子完整入口／農地／資源連通與重現性通過；版本1–4十二份固定樣本地形雜湊不變",
+    "原完整browser.cjs操作回歸與物流Chrome修正場景均通過；舊座標fixture明確指定地形4而保留原斷言"
+  ],
+  "evidence": [
+    "world-diversity-review/full-range-seeds-final.json",
+    "tests/world-diversity.test.js",
+    "world-diversity-review/chrome/browser-fixed/result.json",
+    "world-diversity-review/chrome/logistics-fixed/logistics-browser-report.json"
+  ],
+  "limits": [
+    "先前181521快照的1024抽樣描述是當時抽查範圍，之後發現1個罕見seed並修復；本快照記錄最終1024全部通過",
+    "密集模式三seed及120天已通過，串流長測仍在執行，尚未發布v0.14"
+  ],
+  "nextStep": "完成凍結來源的串流多seed與120天模型，整理本機證據，發布GitHub再驗正式網站。",
+  "schemaVersion": 1,
+  "id": "2026-11-30-183429-v014-rare-seed-and-chrome-regression-pass",
+  "recordedAt": "2026-11-30T18:34:29.747752+08:00",
+  "baseMain": "eca8b30e80326ef4aa15654a32b4bc86417edbc3",
+  "engineeringHead": "eca8b30e80326ef4aa15654a32b4bc86417edbc3",
+  "overallPending": [
+    "display_quality",
+    "world_diversity"
+  ]
+}

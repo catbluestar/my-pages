@@ -18,7 +18,7 @@ const {pathToFileURL}=require('node:url');const path=require('node:path');
  await page.evaluate(()=>{paused=true;time=0;minutePart=0;clockScheduler.reset();paused=false});
  await page.waitForFunction(()=>minutePart>=1);const first=await page.locator('#clock').innerText();assert(first.includes('08:01'));
  await page.waitForFunction(()=>minutePart>=2);assert((await page.locator('#clock').innerText()).includes('08:02'));
- await page.evaluate(()=>{const n=npcs[0];n.x=16;n.y=12;n.action='耕作';path(n,[{x:24,y:12}])});const walkStart=await page.evaluate(()=>npcs[0].x);await page.waitForFunction(x=>npcs[0].x>=x+2,walkStart);assert(await page.evaluate(()=>time===0));
+ await page.evaluate(()=>{for(let x=16;x<=24;x++)at(x,12).type='road';invalidate();const n=npcs[0];n.x=16;n.y=12;n.action='耕作';path(n,[{x:24,y:12}])});const walkStart=await page.evaluate(()=>npcs[0].x);await page.waitForFunction(x=>npcs[0].x>=x+2,walkStart);assert(await page.evaluate(()=>time===0));
  await page.click('#pause');const frozen=await page.evaluate(()=>minutes());await page.waitForTimeout(1100);assert.equal(await page.evaluate(()=>minutes()),frozen);
  await tab('policy');await page.selectOption('#zonePaint','green');await page.locator('#map').click({position:{x:300,y:200}});assert(await page.evaluate(()=>world.some(t=>t.zone==='green')));
  await page.selectOption('#zonePaint','');await page.selectOption('#taxPolicy','high');await page.selectOption('#servicePolicy','low');
@@ -70,7 +70,7 @@ const {pathToFileURL}=require('node:url');const path=require('node:path');
  await page.waitForFunction(() => !!assets.get('buildings','bakery'));
  assert.equal(await page.evaluate(() => assets.errors.size),0);
  await page.evaluate(() => {
-   init();paused=true;
+   init({terrainVersion:4});paused=true;
    at(19,7).growth=71;
    at(18,5).type='grass';
  });
@@ -104,7 +104,7 @@ const {pathToFileURL}=require('node:url');const path=require('node:path');
  assert(await page.evaluate(()=>world.filter(t=>t.streetLamp).length===1&&cities.capital.streetLightingStatus.includes('今日已裝設')));
  await page.evaluate(()=>{time=192;wood=100;develop();refresh()});assert.equal(await page.evaluate(()=>world.filter(t=>t.streetLamp).length),1);
   // v0.8: simulation preference, funded commissions, mining, conversation and held movement.
- await page.evaluate(()=>{init();paused=true;wood=30;treasury=200;player.x=24;player.y=12;player.wood=10;syncCity()});
+ await page.evaluate(()=>{init({terrainVersion:4});paused=true;wood=30;treasury=200;player.x=24;player.y=12;player.wood=10;syncCity()});
  await tab('policy');await page.selectOption('#simulationQuality','full');assert.equal(await page.evaluate(()=>simulationMode),'full');await page.selectOption('#simulationQuality','auto');
  await page.click('#mode');await page.waitForFunction(()=>mode==='player'&&!transitioning);await tab('life');await page.selectOption('#commissionGood','wood');await page.click('#acceptCommission');assert.equal(await page.evaluate(()=>treasury),180);await page.click('#deliverCommission');assert.equal(await page.evaluate(()=>player.gold),30);assert.equal(await page.evaluate(()=>wood),40);assert.equal(await page.evaluate(()=>player.reputation.capital),2);
  await page.evaluate(()=>{at(25,12).type='rock';invalidate()});await page.getByRole('button',{name:'採礦',exact:true}).click();assert.equal(await page.evaluate(()=>player.ore),1);
@@ -114,7 +114,7 @@ const {pathToFileURL}=require('node:url');const path=require('node:path');
  await page.evaluate(()=>{player.x=24;player.y=12;time=144;wood=0;treasury=200;syncCity()});await page.selectOption('#commissionGood','wood');await page.click('#acceptCommission');assert(await page.evaluate(()=>!!player.contract));await openSaves();await page.selectOption('#saveSlot','slot4');await page.click('#save');await page.waitForFunction(()=>!saving);await page.evaluate(()=>init());await page.click('#load');await page.waitForFunction(()=>!!player.contract);assert.equal(await page.evaluate(()=>simulationMode),'auto');const savedGold=await page.evaluate(()=>player.gold);await closeSaves();await page.evaluate(()=>{time=Math.ceil((player.contract.expires-480)/10);step()});assert.equal(await page.evaluate(()=>player.contract),undefined);assert.equal(await page.evaluate(()=>player.gold),savedGold);
  // A playable village evening: schedules, observation, gifts and public supplies.
  await page.evaluate(()=>{
-   init();paused=true;time=59;
+   init({terrainVersion:4});paused=true;time=59;
    for(const n of npcs){n.age=25;n.shop=null;n.energy=100;n.hunger=0;n.health=100;n.personality='social'}
    const a=npcs[0],b=npcs[1];a.personality=b.personality='family';a.action=b.action='返家陪伴家人';b.home={...a.home};a.x=a.home.x-1;a.y=a.home.y;b.x=a.home.x;b.y=a.home.y+1;
    step();refresh();draw();
@@ -130,7 +130,7 @@ const {pathToFileURL}=require('node:url');const path=require('node:path');
  await tab('policy');assert(await page.evaluate(()=>assets.audit().ready===Object.values(GENESIS_ASSETS).flatMap(g=>Object.values(g)).filter(d=>d.enabled).length&&assets.audit().loading===0&&assets.errors.size===0));
  // Version 4 river network in the rendered game, plus IndexedDB persistence.
  await page.evaluate(()=>{
-   init();paused=true;seed=27;W=128;H=128;
+   init({terrainVersion:4});paused=true;seed=27;W=128;H=128;
    world=Array.from({length:W*H},(_,i)=>generateTile(i%W,Math.floor(i/W)));
    chunkWorld.rebuild(world,W,H);invalidate();cam={x:W/2,y:H/2,z:Math.min(40/W,24/H)};refresh();draw();
  });

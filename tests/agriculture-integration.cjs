@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');const {run,el}=require('./helpers/game-vm.cjs')();
 (async()=>{
 assert.equal(run('new Set(world.filter(t=>t.type==="farm").map(t=>t.cropId)).size'),10);
-assert.equal(run('snapshot().gameVersion'),'0.13.2');
+assert.equal(run('snapshot().gameVersion'),'0.14.0');
 // Real player harvest: every crop, no double stock, actual fodder inventory.
 run("mode='player';player.x=25;player.y=12;player.energy=100;player.food=0;player.feed=0");
 for(const id of run('Object.keys(GenesisAgriculture.crops)')){
@@ -10,7 +10,7 @@ for(const id of run('Object.keys(GenesisAgriculture.crops)')){
 }
 assert.equal(run('player.feed'),12);assert(run('player.food')>0);const originalFood=run('player.food');run("act('harvest')");assert.equal(run('player.food'),originalFood);
 // Open fixture land, with real blockers, costs, indexes and collision.
-run(`mode='god';world=world.map(()=>({type:'grass',zone:'agriculture',city:'capital'}));chunkWorld.rebuild(world,W,H);for(const n of npcs){n.x=24;n.y=12;n.home=null}player.x=21;player.y=12;food=2000;wood=500;treasury=2000;shops={};invalidate();initializeAgriculture(false)`);
+run(`mode='god';Object.assign(cities.capital,{x:24,y:12});territoryOwner=null;world=world.map(()=>({type:'grass',zone:'agriculture',city:'capital'}));chunkWorld.rebuild(world,W,H);for(const n of npcs){n.x=24;n.y=12;n.home=null}player.x=21;player.y=12;food=2000;wood=500;treasury=2000;shops={};invalidate();initializeAgriculture(false)`);
 for(const [i,species] of run('Object.keys(GenesisAgriculture.livestock)').entries()){
  assert(run(`buildPasture('${species}',{x:${18+i*4},y:8})`),species+' failed build');
  assert.equal(run(`at(${18+i*4},8).ranch.animals.length`),2);assert(!run(`walk(${18+i*4},8)`));

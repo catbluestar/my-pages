@@ -1,0 +1,30 @@
+{
+  "status": "active",
+  "scope": "seeded geography and starter settlement variety",
+  "verified": [
+    "128種子產生128張不同完整地圖與128組不同開局聚落，六地貌均出現",
+    "同種子地形／聚落可重現，4住宅／18農田／12居民點、入口／農地與木礦可達",
+    "密集及串流存讀檔、舊v4世界原資料保留通過",
+    "版本1–4共12組固定座標地形SHA與改前完全一致",
+    "新地形沒有免費街道網；新城道路按真實地格成本扣木材，資金不足不動世界"
+  ],
+  "evidence": [
+    "tests/world-diversity.test.js",
+    "tests/world-diversity-integration.cjs",
+    "world-diversity-review/legacy-terrain-hashes.json"
+  ],
+  "limits": [
+    "目前是模型／受控存讀檔驗證，還未宣稱真瀏覽器重開或長期發展通過",
+    "美術品質候選仍未接受；本輪沿用正式PNG"
+  ],
+  "nextStep": "完成真Chrome多次重新開啟、手動存檔保留與畫面比對；修正舊固定座標測試的場景設定，再跑多seed長測與發布。",
+  "schemaVersion": 1,
+  "id": "2026-11-30-180833-v014-diverse-world-model-pass",
+  "recordedAt": "2026-11-30T18:08:33.717719+08:00",
+  "baseMain": "eca8b30e80326ef4aa15654a32b4bc86417edbc3",
+  "engineeringHead": "eca8b30e80326ef4aa15654a32b4bc86417edbc3",
+  "overallPending": [
+    "display_quality",
+    "world_diversity"
+  ]
+}

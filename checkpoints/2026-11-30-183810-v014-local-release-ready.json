@@ -1,0 +1,34 @@
+{
+  "status": "active",
+  "scope": "complete local v0.14 verification",
+  "verified": [
+    "凍結21份runtime未變，34功能／整合及4長期程式全部通過，密集／串流26個長期樣本2010G守恆",
+    "131種子完整連通、1024種子基本配置及舊地形12組精確比對通過",
+    "六次真Chrome新開局／命名存檔、11項回歸與UI120遊戲日通過，範圍分開記錄",
+    "六地貌相同12人與後續居民亂數的10天模型有不同發展結果；原239受保護檔案不變"
+  ],
+  "evidence": [
+    "validation/world-diversity-v014.json"
+  ],
+  "limits": [
+    "Sampling does not prove every 31-bit seed or long-term balance.",
+    "Six landscape profiles parameterize continuous maps, not six fixed map templates or six new art sets.",
+    "Initial 64x32 view can contain no river or lake; no new elevation, fertility, erosion or flow simulation.",
+    "Natural expansion remains subject to real reachable land, resources, housing and treasury; no natural 10000-person claim.",
+    "Named saves are preserved; existing automatic save slot keeps its existing replacement behavior.",
+    "Node game-day runs and Chrome UI 120-game-day skip are distinct from real wall-clock endurance.",
+    "No new 15-minute artificial 10000-person endurance run; prior performance limits remain.",
+    "Original user day-277/506-person save still not received.",
+    "Three art-quality candidates remain received but not accepted/enabled."
+  ],
+  "nextStep": "核對GitHub全tree後發布main；等待24份正式站來源吻合，再跑公開新世界／存檔及舊功能Chrome驗收。",
+  "schemaVersion": 1,
+  "id": "2026-11-30-183810-v014-local-release-ready",
+  "recordedAt": "2026-11-30T18:38:10.707322+08:00",
+  "baseMain": "eca8b30e80326ef4aa15654a32b4bc86417edbc3",
+  "engineeringHead": "eca8b30e80326ef4aa15654a32b4bc86417edbc3",
+  "overallPending": [
+    "display_quality",
+    "world_diversity"
+  ]
+}

@@ -1,6 +1,6 @@
 // A labelled visual acceptance scene, separate from autonomous growth tests.
 function prepareArtTown(){
- init();paused=true;mode='god';time=24;minutePart=0;weather='clear';
+ init({terrainVersion:4});paused=true;mode='god';time=24;minutePart=0;weather='clear';
  for(let y=0;y<H;y++)for(let x=0;x<W;x++)Object.assign(at(x,y),{type:'grass',growth:0,shade:((x*13+y*7)%97)/97,zone:'auto',stock:24});
  for(const tile of world){delete tile.anchorX;delete tile.anchorY;delete tile.footprint;delete tile.streetLamp;delete tile.level}
  for(let y=0;y<H;y++)for(let x=36;x<=39;x++)at(x,y).type='water';

@@ -45,3 +45,11 @@ storage.js的離線控制器使用同一advanceMinuteAsync，保留剩餘分鐘�
 mapSurface在ResizeObserver／resize／螢幕密度變更才量測，draw以邏輯960×576設定transform，最大2400×1440 backing；不改getView與滑鼠的CSS座標映射。近景32px、普通24px與總覽12px共用原54MiB地面預算。playerShopCache只快取位置／世界版本的鄰近候選，營業狀態即時選擇；clearRoom清除舊世界強引用。進入判定容許最多2格的可通行接近，不能隔牆。
 
 牧場footprint支援2／4，新的自動選址與入口路徑先排除整個4×4未來佔地；倉庫仍2×2。擴建先完整檢查位置、居民／道路／農地、資源與路線，再一次扣料；原ranch物件不替換。animalPose以個體ID與牧場ID作獨立視覺序列、停留與緩進緩出，不使用Math.random、不寫牲畜資料；drawPasture按footprint組合原ChatGPT fence圖格，後欄／動物／前欄排序。
+
+## v0.14 開局與地形版本5
+
+worldgen.js保留tile(seed,x,y,version=4)的原預設與版本1–4分支，新增variedTile／profile／start／newSeed。地形5的連續噪聲、河網座標旋轉／平移與湖泊依絕對座標及seed決定，不依擴圖順序；每seed上下文快取最多32筆。start以有界64×32資料規劃城心、加權路徑、可升級住宅及可達農地，缺少農地的狹窄地形追加小型田地連接，不重抽seed或把自然地圖整片清空。
+
+game.js的init負責選seed並接入opening，不把DOM／世界亂數放進純地形規劃。cities.capital.origin為可序列化開局摘要，civilization.js驗證版本、profile與非負整數計數；舊存檔無origin仍有效。input.js載入及init同時清除territoryOwner／villageProfiles，防止新城心沿用前世界的歸屬／偏好。
+
+regions.js先保留原建城候選流程，地形5無候選時findNaturalCitySite找空地、預留未來住宅／農地及計算可通行連接；routeBetween可接收blocked集合，確保未建房屋不會堵死新城入口。foundCity完整核對126＋roadCost木材等條件後一次建路、扣款及搬入既有居民。沒有新增任意地形穿越或自動跨森林橋路算法。新世界的物資／貨幣與原規則相同，初始總貨幣2010G。

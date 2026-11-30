@@ -1,0 +1,29 @@
+{
+  "status": "active",
+  "scope": "real fresh world starts and saved-world preservation",
+  "verified": [
+    "真Chrome連續6次重新開啟，6個種子／完整地圖／聚落佈局均不同",
+    "同一命名存檔在重新開啟及建立新世界後原記錄仍一致；讀取回原種子／地圖／開局資料",
+    "6種地貌受控畫面、實際主畫布與390px地貌說明通過，沿用235ready正式素材",
+    "6個相同12人開局的世界各自然模擬10天，實際人口／店舖／木材等出現不同結果，金流全部2010G守恆"
+  ],
+  "evidence": [
+    "tests/world-diversity-browser.cjs",
+    "world-diversity-review/browser/report.json",
+    "world-diversity-review/outcomes.json"
+  ],
+  "limits": [
+    "六次重開不是所有種子全域證明；另有128種子連通性及1024種子基本配置抽樣",
+    "原127正式PNG保持；本輪沒有把美術候選啟用"
+  ],
+  "nextStep": "完成密集／串流三seed長測與既有Chrome回歸；凍結來源後GitHub及正式網站重開驗收。",
+  "schemaVersion": 1,
+  "id": "2026-11-30-181521-v014-fresh-opening-browser-pass",
+  "recordedAt": "2026-11-30T18:15:21.657339+08:00",
+  "baseMain": "eca8b30e80326ef4aa15654a32b4bc86417edbc3",
+  "engineeringHead": "eca8b30e80326ef4aa15654a32b4bc86417edbc3",
+  "overallPending": [
+    "display_quality",
+    "world_diversity"
+  ]
+}
