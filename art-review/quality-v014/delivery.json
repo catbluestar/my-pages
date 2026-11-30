@@ -242,5 +242,117 @@
         "nextDirection": "Add coherent 3-4 shadow/light foliage groups, controlled leaf highlights, branch overlap, trunk bark texture while keeping world-scale silhouette."
       }
     }
-  ]
+  ],
+  "refinedCandidates": [
+    {
+      "id": "grass-refined",
+      "path": "art-review/quality-v014/grass-refined.png",
+      "width": 256,
+      "height": 64,
+      "columns": 4,
+      "rows": 1,
+      "cellWidth": 64,
+      "cellHeight": 64,
+      "anchor": [
+        0,
+        0
+      ],
+      "mode": "P",
+      "opaque": true,
+      "bytes": 4492,
+      "sha256": "55b9ccd44eada0490e1ecc6eedae1e642b731315297de9b285ea733f3475dbdd",
+      "expectedBlob": "748676da3331ae501d144ad06f148a12e85bc827",
+      "blob": "748676da3331ae501d144ad06f148a12e85bc827",
+      "sourceCommit": "ccd9665f76e4adfa5ed11b6acf4497efea3bfc74",
+      "sourceReferences": [
+        {
+          "kind": "original-native-RGBA",
+          "path": "art-review/quality-v014/source/grass-refined-source-rgba.png",
+          "bytes": 6420,
+          "sha256": "dbc3f851c19349b3edf958c49b6d9bc9507b30c00aa2944d38b35a45c4e5fb00",
+          "expectedBlob": "49c515165793b4593a215349d382072dbbdc1bea",
+          "githubUploaded": true,
+          "githubCommit": "ccd9665f76e4adfa5ed11b6acf4497efea3bfc74",
+          "width": 256,
+          "height": 64,
+          "mode": "RGBA",
+          "alsoRetainedLocal": "/mnt/data/quality-v014/source/grass-refined-source-rgba.png"
+        },
+        {
+          "kind": "reproducible-native-art-code",
+          "path": "art-review/quality-v014/source/refine_grass.py",
+          "sha256": "7ab34c1cf9dcb5f924aa7a1b4612b1abb7b75a43c3b25a91c4246a6d2ff60352",
+          "blob": "ad95ca5cd6a15c4a3eb9fdb7b459a87ad87c2b95",
+          "githubUploaded": true,
+          "githubCommit": "ccd9665f76e4adfa5ed11b6acf4497efea3bfc74"
+        },
+        {
+          "kind": "baseline-v014-candidate",
+          "path": "art-review/quality-v014/grass.png",
+          "sha256": "49038d27e54a2b05340eaaefb4bb0732d8edfcf1f70e7ac54a31dc53f19431b6",
+          "blob": "2e91680603e40ebe8397c64cac7b7d37b37ffb83"
+        },
+        {
+          "kind": "main-original",
+          "path": "assets/terrain/grass.png",
+          "githubBlob": "e83022bd9ad903eaf40e1481dc32bcf996f0dc67",
+          "mainPinned": "89d117237c5f7e74b51583973311cffeeeaf47e6"
+        }
+      ],
+      "creationMethod": "Independently reauthored at final 256x64 native pixels using Pillow: 4 different interior low-frequency smooth variation fields with sin^2 boundary fade, spatially irregular 1–2 tiny blade groupings per tile, sparse value patches, only two muted little flowers across four variants, shared seamless boundary field. P-mode palette conversion preserves each native RGBA pixel exactly. No filtering/upscaling of either baseline.",
+      "checks": {
+        "pillowDecoded": true,
+        "dimensions": [
+          256,
+          64
+        ],
+        "actualAlphaValues": [
+          255
+        ],
+        "distinctVariants": 4,
+        "paletteColorCount": 41,
+        "rgbaSourceIdenticalToDecodedP": true,
+        "all16OrderedVariantPairsHorizontallyAndVerticallyExactEdgePixelMatch": true,
+        "mixed36TilePreviews": [
+          {
+            "path": "art-review/quality-v014/grass-refined-6x6-seed26011.png",
+            "sha256": "49be45c06274298a59760096fa3e8d6a22cff82000b5aed9bd1943196ff7118f",
+            "blob": "0aabaa3d2225bf82bfd43c30e7e5afc53c3e55d2",
+            "bytes": 10021,
+            "layoutSeed": 26011,
+            "seamMismatchHorizontal": 0,
+            "seamMismatchVertical": 0
+          },
+          {
+            "path": "art-review/quality-v014/grass-refined-6x6-seed42417.png",
+            "sha256": "bb051c62b4cdda0b331ebe48ca25e3d10231791eef3045da7c621507545746b2",
+            "blob": "0a52db383705aadbd7af7332b2342aa1410dc8fc",
+            "bytes": 10483,
+            "layoutSeed": 42417,
+            "seamMismatchHorizontal": 0,
+            "seamMismatchVertical": 0
+          }
+        ],
+        "verificationRecord": "art-review/quality-v014/grass-refined-verification.json"
+      },
+      "artReview": {
+        "decision": "候選－本地原生審查完成，尚待真 Chrome 遊戲與工程視覺接受",
+        "observedStrengths": "Compared with first v0.14 candidate, less grid-aligned tuft/patch placement, muted leaf accents and soft moss material layers; 6x6 previews inspected at native tile scale.",
+        "limits": "Four finite source variants must recur across a large field. Even though all seams match exactly, repeated motifs remain perceptible in two 6x6 previews; no assertion of proven visual quality or deployment readiness.",
+        "engineeringAcceptance": false
+      }
+    }
+  ],
+  "latestQualityFeedback": {
+    "receivedFromEngineering": true,
+    "baselineCandidatesAccepted": false,
+    "grass": "First grass candidate visually too grid-regular even though technically seamless; refined only one new candidate, requires 6x6 and real-world review.",
+    "bakery": "Original v0.14 roof/stone/wood texture appears too flat beside existing smithy; next art-only experiment should add restrained tile bevel/edge, masonry mortar/shadow and wood grain at 128px game-scale without scaling all buildings.",
+    "tree": "Original v0.14 foliage too flat; next art-only experiment should add coherent clustered depth, overlapping leaves and light/shadow organization while keeping trunk/roots readable at world scale.",
+    "formalPathsUntouched": true,
+    "mainUntouched": true,
+    "manifestUntouched": true,
+    "deploymentUntouched": true
+  },
+  "deliveryStatus": "First three candidates delivered but not accepted; refined grass PNG + 2 real 6x6 preview PNGs staged as new visual-only candidate; awaiting engineering readback and real-game quality comparison"
 }
