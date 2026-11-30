@@ -1,0 +1,246 @@
+{
+  "project": "GENESIS",
+  "version": "v0.14-quality-review",
+  "type": "candidate-only-art-provenance",
+  "partial": false,
+  "branch": "art/genesis-v09-20261122",
+  "previousCandidateCommit": "6a7ba0de13447d3172387bdcf513e6c3dd9b4e7f",
+  "candidateAlreadyReceivedByEngineering": true,
+  "engineeringVisualAcceptance": false,
+  "formalAssetsUnchanged": true,
+  "status": "All 3 original-byte candidate PNGs received and technical checks passed; visual quality upgrade NOT accepted. Engineering real-Chrome equal-world-scale comparison rejects current grass regularity and bakery/tree material flatness; keep candidate only.",
+  "sourceMethod": "Authored with Pillow at each target native canvas using integer-aligned polygon/rectangle/line drawing and layered limited palette. Grass generated with a periodic 64x64 low-contrast base plus four separately seeded clump/flower arrangements, then boundary pixels explicitly matched; bakery independently drawn roof/stone/timber/door/stall; tree independently constructed trunk/roots/faceted leaf masses. None was produced by resizing, interpolation, or sharpening a baseline PNG. RGBA native source was exported losslessly to indexed PNG; decoded per-pixel RGBA equality was verified.",
+  "sourceScripts": [
+    {
+      "localPath": "/mnt/data/quality-v014/create_quality.py",
+      "sha256": "67045bd50412cfe45265beb1edca414be09e9b6fc2d10902d3a22fa9068a33b4",
+      "availableToEngineering": false
+    },
+    {
+      "localPath": "/mnt/data/quality-v014/palette_export.py",
+      "sha256": "54b8b9e03a7210c1da6a69562148c1e6f1ec73adfdef284ffef5c6577e7a5043",
+      "availableToEngineering": false
+    },
+    {
+      "localPath": "/mnt/data/quality-v014/finalize_delivery.py",
+      "sha256": "b59252d8bbd1706b381d3b1ac0d7af0e1adb695929a4fd0f21b85f3c65e4d138",
+      "availableToEngineering": false
+    }
+  ],
+  "comparisonEvidence": {
+    "path": "art-review/quality-v014/comparison.html",
+    "githubBlob": "6352e05d818a5b8618acfa89dc1329d128b0d1ed",
+    "description": "Self-contained HTML with 6 actual Base64-embedded PNG bytes: 3 main baseline PNGs and 3 uploaded candidate PNGs, displayed at matching WORLD-scale image sizes; this is not a query-generated illustrative image.",
+    "embeddedPNGCount": 6,
+    "otherLocalFiles": [
+      "/mnt/data/quality-v014/candidate-preview.png",
+      "/mnt/data/quality-v014/comparison-local.html"
+    ],
+    "currentGameScreenshot": "No direct browser/canvas screenshot captured by ChatGPT in this environment; engineering performed the real-Chrome comparison independently."
+  },
+  "engineeringFeedback": {
+    "grass": "Less high-frequency visual noise, but equidistant repeating grass clumps and patches produce a visibly regular 64px tile grid.",
+    "bakery": "Wall/timber materials appear flatter than adjacent existing smithy and world assets; larger size is not the same as better art.",
+    "tree": "Canopy shading and texture read flat compared with the existing detailed world tree/buildings.",
+    "decision": "Do not replace official 127 assets; only refined grass is authorized for next experimental candidate, bakery/tree remain candidates."
+  },
+  "items": [
+    {
+      "id": "grass",
+      "path": "art-review/quality-v014/grass.png",
+      "width": 256,
+      "height": 64,
+      "grid": {
+        "columns": 4,
+        "rows": 1,
+        "cellWidth": 64,
+        "cellHeight": 64
+      },
+      "anchor": [
+        0,
+        0
+      ],
+      "mode": "P",
+      "bytes": 1650,
+      "sha256": "49038d27e54a2b05340eaaefb4bb0732d8edfcf1f70e7ac54a31dc53f19431b6",
+      "expectedBlob": "2e91680603e40ebe8397c64cac7b7d37b37ffb83",
+      "blob": "2e91680603e40ebe8397c64cac7b7d37b37ffb83",
+      "sourceCommit": "6a7ba0de13447d3172387bdcf513e6c3dd9b4e7f",
+      "sourceReferences": {
+        "originalRGBA": {
+          "localPath": "/mnt/data/quality-v014/source/grass-source-rgba.png",
+          "sha256": "ebc02c9f8eafad0506d56c0ea408fefea02fbb52073d645b85fb52e7843a9387",
+          "bytes": 2878,
+          "width": 256,
+          "height": 64,
+          "mode": "RGBA",
+          "locallyPreserved": true,
+          "githubUploaded": false,
+          "engineeringReceived": false
+        },
+        "baselineMain": {
+          "path": "assets/terrain/grass.png",
+          "gitBlob": "e83022bd9ad903eaf40e1481dc32bcf996f0dc67",
+          "ref": "main"
+        }
+      },
+      "creation": "Original native pixel canvas rendered independently in Pillow; no reuse, enlargement, interpolation or sharpening of main PNG.",
+      "checks": {
+        "pngDecodeVerified": true,
+        "sourceToCandidatePixelEquality": true,
+        "alpha": {
+          "fullyOpaque": true
+        },
+        "seams": {
+          "all4HorizontalAndVerticalEdgePixelsMatch": true,
+          "crossVariantVerticalEdgePixelsMatch": true,
+          "method": "Pillow RGBA pixel equality: 64 rows per boundary and 64 columns per boundary; this verifies seams but not large-area perceived repetition."
+        },
+        "issue": "Periodic grass clumps and broad patches produce grid repetition when multiple tiles are mixed.",
+        "nextReview": "Test varied irregular small clumps and soft-value fields on 6x6 mixed tile layouts, compare to world-road contrasts."
+      },
+      "artReview": {
+        "decision": "Candidate only; independent art review and real-game comparison does not approve official replacement.",
+        "qualityImprovement": "Calmer ground values make road/people easier to see in isolation.",
+        "remainingProblem": "Periodic grass clumps and broad patches produce grid repetition when multiple tiles are mixed.",
+        "nextDirection": "Test varied irregular small clumps and soft-value fields on 6x6 mixed tile layouts, compare to world-road contrasts."
+      }
+    },
+    {
+      "id": "bakery",
+      "path": "art-review/quality-v014/bakery.png",
+      "width": 256,
+      "height": 256,
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "cellWidth": 256,
+        "cellHeight": 256
+      },
+      "anchor": [
+        128,
+        256
+      ],
+      "mode": "P",
+      "bytes": 2853,
+      "sha256": "946556685864d6c4f8e90436e802eef1a7aaa3556d9d100b95528e08fe7b7b9e",
+      "expectedBlob": "b1634cafd4472a006f52ff6fc0ce6d11e47365e0",
+      "blob": "b1634cafd4472a006f52ff6fc0ce6d11e47365e0",
+      "sourceCommit": "6a7ba0de13447d3172387bdcf513e6c3dd9b4e7f",
+      "sourceReferences": {
+        "originalRGBA": {
+          "localPath": "/mnt/data/quality-v014/source/bakery-source-rgba.png",
+          "sha256": "501499a768a8f68122742371a020de5b0ed2b29ae5ad53ecb7f5bc2873582fee",
+          "bytes": 5567,
+          "width": 256,
+          "height": 256,
+          "mode": "RGBA",
+          "locallyPreserved": true,
+          "githubUploaded": false,
+          "engineeringReceived": false
+        },
+        "baselineMain": {
+          "path": "assets/buildings/bakery.png",
+          "gitBlob": "574572e25166d383012f8385ff0c7377184b67b5",
+          "ref": "main"
+        }
+      },
+      "creation": "Original native pixel canvas rendered independently in Pillow; no reuse, enlargement, interpolation or sharpening of main PNG.",
+      "checks": {
+        "pngDecodeVerified": true,
+        "sourceToCandidatePixelEquality": true,
+        "alpha": {
+          "bbox": [
+            16,
+            36,
+            235,
+            240
+          ],
+          "transparentMarginsPx": [
+            16,
+            36,
+            21,
+            16
+          ],
+          "required": 8
+        },
+        "issue": "More readable door/roof outline but weak material microstructure at same game display scale.",
+        "nextReview": "Compare with neighboring existing smithy 128x128 for roof course rhythms, stone-grout spacing, timber edge highlights, and shadow planes, adjusting material detail without blind enlargement."
+      },
+      "artReview": {
+        "decision": "Candidate only; independent art review and real-game comparison does not approve official replacement.",
+        "qualityImprovement": "Stronger overall roof and separate entrance shape.",
+        "remainingProblem": "More readable door/roof outline but weak material microstructure at same game display scale.",
+        "nextDirection": "Compare with neighboring existing smithy 128x128 for roof course rhythms, stone-grout spacing, timber edge highlights, and shadow planes, adjusting material detail without blind enlargement."
+      }
+    },
+    {
+      "id": "tree",
+      "path": "art-review/quality-v014/tree.png",
+      "width": 128,
+      "height": 192,
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "cellWidth": 128,
+        "cellHeight": 192
+      },
+      "anchor": [
+        64,
+        192
+      ],
+      "mode": "P",
+      "bytes": 2039,
+      "sha256": "b868f85a181e46b63521b1a1adc01a3c904cbb166d5e0674f75654eb749e0326",
+      "expectedBlob": "f5b768dba337e2e812306bfcdbb1c32389125680",
+      "blob": "f5b768dba337e2e812306bfcdbb1c32389125680",
+      "sourceCommit": "6a7ba0de13447d3172387bdcf513e6c3dd9b4e7f",
+      "sourceReferences": {
+        "originalRGBA": {
+          "localPath": "/mnt/data/quality-v014/source/tree-source-rgba.png",
+          "sha256": "90294f348fee2acae3fb788b5ec550fd64baa962ff60b696ccb50d079c5eff9f",
+          "bytes": 4862,
+          "width": 128,
+          "height": 192,
+          "mode": "RGBA",
+          "locallyPreserved": true,
+          "githubUploaded": false,
+          "engineeringReceived": false
+        },
+        "baselineMain": {
+          "path": "assets/terrain/tree-original.png",
+          "gitBlob": "4d459cd1e46a05d087bef9707dbff46366536014",
+          "ref": "main"
+        }
+      },
+      "creation": "Original native pixel canvas rendered independently in Pillow; no reuse, enlargement, interpolation or sharpening of main PNG.",
+      "checks": {
+        "pngDecodeVerified": true,
+        "sourceToCandidatePixelEquality": true,
+        "alpha": {
+          "bbox": [
+            10,
+            10,
+            117,
+            188
+          ],
+          "transparentMarginsPx": [
+            10,
+            10,
+            11,
+            4
+          ],
+          "required": 4
+        },
+        "issue": "Leaf-crown planes too uniform; depth and texture inferior to neighboring detailed existing assets.",
+        "nextReview": "Add coherent 3-4 shadow/light foliage groups, controlled leaf highlights, branch overlap, trunk bark texture while keeping world-scale silhouette."
+      },
+      "artReview": {
+        "decision": "Candidate only; independent art review and real-game comparison does not approve official replacement.",
+        "qualityImprovement": "Clearer visible trunk and main crown outline.",
+        "remainingProblem": "Leaf-crown planes too uniform; depth and texture inferior to neighboring detailed existing assets.",
+        "nextDirection": "Add coherent 3-4 shadow/light foliage groups, controlled leaf highlights, branch overlap, trunk bark texture while keeping world-scale silhouette."
+      }
+    }
+  ]
+}
