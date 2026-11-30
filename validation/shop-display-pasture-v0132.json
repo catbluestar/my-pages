@@ -1,5 +1,5 @@
 {
-  "status": "complete local passed; public pending",
+  "status": "complete local and public passed",
   "version": "0.13.2",
   "recordedAt": "2026-11-30T17:27:37.684440+08:00",
   "scope": [
@@ -1237,14 +1237,23 @@
           "seam": []
         }
       ],
-      "formalManifestUnchanged": true
+      "formalManifestUnchanged": true,
+      "status": "received-not-accepted",
+      "sourceCommit": "6a7ba0de13447d3172387bdcf513e6c3dd9b4e7f",
+      "ledgerCommit": "3fea7b74b5ce5b21e7e1d009a340bc3ee7c8bbf6",
+      "ledgerBlob": "5b9b18794db030cb1f46244ead35f6ba8481bc60",
+      "engineeringDecision": "technical checks passed; repeated grass pattern and flat material style are not accepted as an overall quality upgrade",
+      "newCandidate": "grass-refined.png not received",
+      "originals": "retained only in original ChatGPT environment, not received"
     },
     "findings": [
       "grass tufts/patches repeat regularly at actual game scale",
       "bakery and tree are flatter than detailed existing neighbors; coherent quality upgrade not established"
     ],
     "formalAssetsChanged": false,
-    "originals": "high-resolution originals not transferred; readable provenance ledger requested"
+    "originals": "high-resolution originals not transferred; readable provenance ledger requested",
+    "ledgerCommit": "3fea7b74b5ce5b21e7e1d009a340bc3ee7c8bbf6",
+    "sourceLedger": "received and verified: art-review/deliveries/v014-quality-candidates.json"
   },
   "protectedFiles": {
     "checked": 239,
@@ -1257,5 +1266,7 @@
     "natural490 / artificial10000 / user506 remain distinct; user save not received",
     "historical v0.13.1 artificial10000 maxRAF2016.6ms was not rerun as a new15minute v0.13.2 test",
     "24 audited goal directions do not prove every original ChatGPT goal was recovered; readable old thread contains only later art handoff"
-  ]
+  ],
+  "publishedCommit": "89d117237c5f7e74b51583973311cffeeeaf47e6",
+  "publicEvidence": "validation/shop-display-pasture-v0132-public.json"
 }

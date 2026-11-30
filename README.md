@@ -1,7 +1,7 @@
 # my-pages
 [開啟 GENESIS](https://genesis.catbluestar0416.workers.dev/)
 
-目前正式版：v0.13.1；v0.13.2本機驗收通過，待公開驗證。
+目前正式版：v0.13.2。
 
 ## GENESIS 專案文件
 
@@ -36,6 +36,8 @@ v0.13於先前已發布；分區／效能／離線／聲音已發布，24份公�
 
 [本輪測試](validation/display-performance-v0131.json)／[公開驗證](validation/display-performance-v0131-public.json)／[功能提交5319bf2f](https://github.com/catbluestar/my-pages/commit/5319bf2f37ce748d5af12610a1a5187466ff0f7c)。
 
-## v0.13.2 工程驗收通過，待發布
+## v0.13.2 已發布及公開驗證
 
 修正商鋪附近實體E鍵與可達入口，顯示營業／打烊／停業原因；改善高密度螢幕清晰度；新牧場4×4，舊牧場可安全付費擴建，牲畜在圍欄內走動及停留。完整目標與差距見[PROGRESS_REVIEW.md](PROGRESS_REVIEW.md)，三件新美術候選尚未接受，不當成整體美術完成。
+
+[功能提交89d11723](https://github.com/catbluestar/my-pages/commit/89d117237c5f7e74b51583973311cffeeeaf47e6)／[公開驗證](validation/shop-display-pasture-v0132-public.json)／[完整目標與差距](PROGRESS_REVIEW.md)。正式24來源與8組瀏覽器操作通過；原PNG、入口及部署保持。請先保存目前世界再重新整理網站載入新版。
