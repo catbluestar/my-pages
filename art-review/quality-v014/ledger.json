@@ -1,0 +1,158 @@
+{
+  "project": "GENESIS",
+  "materialVersion": "v0.14-quality-comparison-candidates",
+  "partial": false,
+  "branch": "art/genesis-v09-20261122",
+  "deliverableStatus": "three-candidates-staged-awaiting-engineering-readback-and-visual-acceptance",
+  "engineeringAccepted": false,
+  "sourceCommit": "6a7ba0de13447d3172387bdcf513e6c3dd9b4e7f",
+  "baselineRef": "main",
+  "visualReview": {
+    "decision": "候選－ChatGPT 原生像素審定通過；尚非正式遊戲素材",
+    "summary": "不以像素總量等同品質。草地改用低噪點與可平鋪分布、建築凸顯屋簷與門口、樹木凸顯冠層與樹幹，色系統一苔綠／麥金／胡桃。",
+    "limitations": "已檢視 main 的三張原圖；由於此工作環境無法存取公開遊戲的互動 canvas 截圖，並未宣稱已檢視真實 Chrome 遊戲畫面或通過工程驗收。"
+  },
+  "items": [
+    {
+      "id": "grass",
+      "path": "art-review/quality-v014/grass.png",
+      "width": 256,
+      "height": 64,
+      "mode": "P",
+      "grid": {
+        "columns": 4,
+        "rows": 1,
+        "cellWidth": 64,
+        "cellHeight": 64
+      },
+      "anchor": [
+        0,
+        0
+      ],
+      "bytes": 1650,
+      "sha256": "49038d27e54a2b05340eaaefb4bb0732d8edfcf1f70e7ac54a31dc53f19431b6",
+      "blob": "2e91680603e40ebe8397c64cac7b7d37b37ffb83",
+      "expectedBlob": "2e91680603e40ebe8397c64cac7b7d37b37ffb83",
+      "sourceCommit": "6a7ba0de13447d3172387bdcf513e6c3dd9b4e7f",
+      "sourceReferences": [
+        {
+          "kind": "original-native-RGBA",
+          "path": "/mnt/data/quality-v014/source/grass-source-rgba.png",
+          "sha256": "ebc02c9f8eafad0506d56c0ea408fefea02fbb52073d645b85fb52e7843a9387",
+          "width": 256,
+          "height": 64,
+          "mode": "RGBA",
+          "bytes": 2878,
+          "retainedIn": "ChatGPT Python workspace"
+        },
+        {
+          "kind": "current-main-baseline",
+          "path": "assets/terrain/grass.png",
+          "blob": "e83022bd9ad903eaf40e1481dc32bcf996f0dc67",
+          "ref": "main"
+        }
+      ],
+      "artReview": {
+        "decision": "候選（本地採用，待工程 ACK）",
+        "details": "4 種獨立稀疏草叢與少量小花；穩定苔綠底色、低對比大面積塊，64px 各上下左右接縫逐像素相同，4 組橫向混排接縫一致；無高反差雜訊。"
+      },
+      "transferMethod": "direct-original-PNG-Git-blob",
+      "transferParts": [],
+      "totalChars": null
+    },
+    {
+      "id": "bakery",
+      "path": "art-review/quality-v014/bakery.png",
+      "width": 256,
+      "height": 256,
+      "mode": "P",
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "cellWidth": 256,
+        "cellHeight": 256
+      },
+      "anchor": [
+        128,
+        256
+      ],
+      "bytes": 2853,
+      "sha256": "946556685864d6c4f8e90436e802eef1a7aaa3556d9d100b95528e08fe7b7b9e",
+      "blob": "b1634cafd4472a006f52ff6fc0ce6d11e47365e0",
+      "expectedBlob": "b1634cafd4472a006f52ff6fc0ce6d11e47365e0",
+      "sourceCommit": "6a7ba0de13447d3172387bdcf513e6c3dd9b4e7f",
+      "sourceReferences": [
+        {
+          "kind": "original-native-RGBA",
+          "path": "/mnt/data/quality-v014/source/bakery-source-rgba.png",
+          "sha256": "501499a768a8f68122742371a020de5b0ed2b29ae5ad53ecb7f5bc2873582fee",
+          "width": 256,
+          "height": 256,
+          "mode": "RGBA",
+          "bytes": 5567,
+          "retainedIn": "ChatGPT Python workspace"
+        },
+        {
+          "kind": "current-main-baseline",
+          "path": "assets/buildings/bakery.png",
+          "blob": "574572e25166d383012f8385ff0c7377184b67b5",
+          "ref": "main"
+        }
+      ],
+      "artReview": {
+        "decision": "候選（本地採用，待工程 ACK）",
+        "details": "原創三分之四視角雙坡暖瓦屋頂、木構石牆、烤爐煙囪、三顆麵包攤位；門口以深色拱門與亮石框明確分離，保留 8px 透明四邊（實測 bbox [16,36,235,240]）；無地面與文字。"
+      },
+      "transferMethod": "direct-original-PNG-Git-blob",
+      "transferParts": [],
+      "totalChars": null
+    },
+    {
+      "id": "tree",
+      "path": "art-review/quality-v014/tree.png",
+      "width": 128,
+      "height": 192,
+      "mode": "P",
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "cellWidth": 128,
+        "cellHeight": 192
+      },
+      "anchor": [
+        64,
+        192
+      ],
+      "bytes": 2039,
+      "sha256": "b868f85a181e46b63521b1a1adc01a3c904cbb166d5e0674f75654eb749e0326",
+      "blob": "f5b768dba337e2e812306bfcdbb1c32389125680",
+      "expectedBlob": "f5b768dba337e2e812306bfcdbb1c32389125680",
+      "sourceCommit": "6a7ba0de13447d3172387bdcf513e6c3dd9b4e7f",
+      "sourceReferences": [
+        {
+          "kind": "original-native-RGBA",
+          "path": "/mnt/data/quality-v014/source/tree-source-rgba.png",
+          "sha256": "90294f348fee2acae3fb788b5ec550fd64baa962ff60b696ccb50d079c5eff9f",
+          "width": 128,
+          "height": 192,
+          "mode": "RGBA",
+          "bytes": 4862,
+          "retainedIn": "ChatGPT Python workspace"
+        },
+        {
+          "kind": "current-main-baseline",
+          "path": "assets/terrain/tree-original.png",
+          "blob": "4d459cd1e46a05d087bef9707dbff46366536014",
+          "ref": "main"
+        }
+      ],
+      "artReview": {
+        "decision": "候選（本地採用，待工程 ACK）",
+        "details": "原創多層闊葉樹冠，控制葉叢明暗與光源方向一致；胡桃樹幹與根部完整、至少 4px 透明四邊（bbox [10,10,117,188]）、無背景或地面。"
+      },
+      "transferMethod": "direct-original-PNG-Git-blob",
+      "transferParts": [],
+      "totalChars": null
+    }
+  ]
+}
