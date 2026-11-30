@@ -1,7 +1,7 @@
 # my-pages
 [開啟 GENESIS](https://genesis.catbluestar0416.workers.dev/)
 
-目前已發布版：v0.13.2；v0.14隨機世界更新完成本機驗證後發布。
+目前正式版：v0.14.0。
 
 ## GENESIS 專案文件
 
@@ -42,8 +42,10 @@ v0.13於先前已發布；分區／效能／離線／聲音已發布，24份公�
 
 [功能提交89d11723](https://github.com/catbluestar/my-pages/commit/89d117237c5f7e74b51583973311cffeeeaf47e6)／[公開驗證](validation/shop-display-pasture-v0132-public.json)／[完整目標與差距](PROGRESS_REVIEW.md)。正式24來源與8組瀏覽器操作通過；原PNG、入口及部署保持。請先保存目前世界再重新整理網站載入新版。
 
-## v0.14 每次不同的世界（本機驗證通過／待正式站驗證）
+## v0.14 每次不同的世界（已發布及公開驗證）
 
 每次開啟遊戲或在存檔管理選「建立隨機新世界」，都會產生新地圖。河湖、森林、礦脈、空地與起始聚落的位置／道路會隨seed改變，資源和可用土地也會影響後續採集、建設及城市發展。治理→「這次的世界」可查看地貌、seed及開局分布。
 
 請先將想保留的世界存到命名欄位，再重新開啟；讀取存檔會回到原地圖與進度。新開局不改寫命名存檔，自動存檔仍使用原自動欄位。舊地形版本1–4繼續支援，不套新版重生。原正式美術及部署沿用，整體美術品質追蹤仍保留。
+
+正式發布：[62515200](https://github.com/catbluestar/my-pages/commit/62515200281c0d83ce762b63494e10ff59dab54f)。正式網站24份來源完整雜湊及8項真Chrome流程全部通過，含六次實際重開／地圖差異／命名存檔保留及原圖還原。公開證據見[validation/world-diversity-v014-public.json](validation/world-diversity-v014-public.json)。本批地圖功能完成，美術品質與其他長期體驗差距保持開放。

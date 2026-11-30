@@ -4,7 +4,7 @@
   "authorizedAt": "2026-11-25T11:02:44.476156+08:00",
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
   "status": "active",
-  "currentBatch": "v0.14-world-diversity",
+  "currentBatch": "v0.14-world-diversity-complete-art-quality-open",
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "items": [
     {
@@ -265,7 +265,7 @@
     "生產／經濟變更要新跑三seed10/35/60及120天；瀏覽器耐久另驗不混稱",
     "無任意人口上限，不重做整個遊戲"
   ],
-  "latestFeatureCommit": "89d117237c5f7e74b51583973311cffeeeaf47e6",
+  "latestFeatureCommit": "62515200281c0d83ce762b63494e10ff59dab54f",
   "publicUrl": "https://genesis.catbluestar0416.workers.dev/",
   "completionScope": "2026-11-25 accepted seven-group backlog, including recorded performance limits; not a claim that all future v1.0 ideas are finished.",
   "followUps": [
@@ -450,7 +450,7 @@
     {
       "id": "world_diversity",
       "title": "每次開啟不同地圖，環境帶出不同發展可能",
-      "status": "active",
+      "status": "complete",
       "acceptance": [
         "每次啟動及新世界用新種子，不自動覆寫或重生手動存檔",
         "地形、河網、資源及聚落佈局具有可見差異，不只改背景",
@@ -459,9 +459,53 @@
         "多seed長期、瀏覽器重開與存讀檔、公版發布及續接點"
       ],
       "implementation": "implemented",
-      "verification": "complete local; publication and public verification pending",
+      "verification": "complete local and public passed",
       "evidence": [
-        "validation/world-diversity-v014.json"
+        "validation/world-diversity-v014.json",
+        "validation/world-diversity-v014-public.json"
+      ],
+      "publishedCommit": "62515200281c0d83ce762b63494e10ff59dab54f",
+      "acceptanceResults": [
+        {
+          "requirement": "每次啟動及新世界用新種子，不自動覆寫或重生手動存檔",
+          "status": "complete",
+          "evidence": [
+            "validation/world-diversity-v014.json",
+            "validation/world-diversity-v014-public.json"
+          ]
+        },
+        {
+          "requirement": "地形、河網、資源及聚落佈局具有可見差異，不只改背景",
+          "status": "complete",
+          "evidence": [
+            "validation/world-diversity-v014.json",
+            "validation/world-diversity-v014-public.json"
+          ]
+        },
+        {
+          "requirement": "同種子地形／開局佈局可重現；擴張與串流接縫連續，舊版本1–4保持",
+          "status": "complete",
+          "evidence": [
+            "validation/world-diversity-v014.json",
+            "validation/world-diversity-v014-public.json"
+          ]
+        },
+        {
+          "requirement": "道路／資源可達且開局可玩，差異影響實際採集／建設／自然發展",
+          "status": "complete",
+          "evidence": [
+            "validation/world-diversity-v014.json",
+            "validation/world-diversity-v014-public.json"
+          ]
+        },
+        {
+          "requirement": "多seed長期、瀏覽器重開與存讀檔、公版發布及續接點",
+          "status": "complete",
+          "evidence": [
+            "validation/world-diversity-v014.json",
+            "validation/world-diversity-v014-public.json"
+          ]
+        }
       ]
     }
   ],
@@ -470,5 +514,5 @@
   "goalReview": "PROGRESS_REVIEW.md",
   "goalReviewScope": "本串要求及現有交接文件可核對的完整方向；原ChatGPT最初對話未完整讀回，不冒稱已還原所有早期構想。",
   "publicVerification": "validation/shop-display-pasture-v0132-public.json",
-  "updatedAt": "2026-11-30T18:38:06.218467+08:00"
+  "updatedAt": "2026-11-30T18:43:00.830403+08:00"
 }

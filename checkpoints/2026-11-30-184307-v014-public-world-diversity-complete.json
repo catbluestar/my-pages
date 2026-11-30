@@ -1,0 +1,38 @@
+{
+  "status": "batch complete; art quality remains open",
+  "scope": "fresh random worlds and geography-driven possibilities",
+  "publishedCommit": "62515200281c0d83ce762b63494e10ff59dab54f",
+  "verified": [
+    "GitHub main功能提交62515200281c0d83ce762b63494e10ff59dab54f，464份遠端blob與預期一致",
+    "正式網站24份來源吻合；8項公開Chrome流程全部通過",
+    "正式站真亂數六次重開得到六個seed／地圖／聚落，命名存檔未改寫且原世界精確還原",
+    "凍結來源38個Node程式、26長期樣本、131完整連通／1024基本配置及舊版12組地形通過",
+    "六地貌同初始人口／同後續居民亂數10天模型確有不同發展，原239受保護檔案不變"
+  ],
+  "evidence": [
+    "validation/world-diversity-v014.json",
+    "validation/world-diversity-v014-public.json",
+    "https://github.com/catbluestar/my-pages/commit/62515200281c0d83ce762b63494e10ff59dab54f"
+  ],
+  "limits": [
+    "Sampled seeds and game-day model runs do not prove every world is balanced or naturally reaches 10000 residents.",
+    "Initial map can have no visible river/lake; no new elevation, soil fertility, water flow or exclusive climate engine.",
+    "Automatic save slot retains the existing replacement policy; save a wanted world in a named slot before refreshing.",
+    "Prior long-task performance limits and the missing original day-277/506-person save remain.",
+    "Art quality candidates remain received but not accepted/enabled; this release does not complete the whole project."
+  ],
+  "nextStep": "本輪地圖要求已完成，驗收資料與續接點提交後等待使用者指令；美術品質仍未接受，不向舊對話傳任何新指令。",
+  "doNotRedo": [
+    "已發布的v0.14程式與通過驗證不重做；來源hash未變沿用證據",
+    "不重畫127正式交付、不啟用未接受候選、不重跑已完成萬人耐久代替推進",
+    "讀檔不改seed、terrainVersion、地圖或居民發展，不自動清除命名欄位"
+  ],
+  "schemaVersion": 1,
+  "id": "2026-11-30-184307-v014-public-world-diversity-complete",
+  "recordedAt": "2026-11-30T18:43:07.937825+08:00",
+  "baseMain": "62515200281c0d83ce762b63494e10ff59dab54f",
+  "engineeringHead": "62515200281c0d83ce762b63494e10ff59dab54f",
+  "overallPending": [
+    "display_quality"
+  ]
+}
