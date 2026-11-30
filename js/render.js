@@ -1,5 +1,25 @@
 'use strict';
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+const mapSurface={scale:1,width:960,height:576,cssWidth:960,dpr:1,dirty:true,measure:true};
+function setupMapSurface(){
+ if(typeof window.ResizeObserver==='function'){
+  const observer=new window.ResizeObserver(entries=>{const width=entries[0]?.contentRect.width;if(width>0){mapSurface.cssWidth=width;mapSurface.measure=false;mapSurface.dirty=true}});
+  observer.observe(canvas);
+ }
+ window.addEventListener('resize',()=>{mapSurface.measure=true;mapSurface.dirty=true});
+}
+function prepareMapSurface(){
+ const dpr=Math.max(1,Math.min(2,Number(window.devicePixelRatio)||1));
+ if(mapSurface.dirty||mapSurface.dpr!==dpr){
+  if(mapSurface.measure){const width=canvas.getBoundingClientRect?.().width;if(width>0)mapSurface.cssWidth=width;mapSurface.measure=false}
+  // Retain the 960x576 logical view and exact5:3 aspect ratio. Bound only the
+  // backing pixels, so higher density cannot multiply simulation or cache size.
+  const width=Math.max(960,Math.min(2400,Math.ceil(mapSurface.cssWidth*dpr/5)*5)),height=width*3/5;
+  if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+  Object.assign(mapSurface,{width,height,scale:width/960,dpr,dirty:false});
+ }
+ ctx.setTransform(mapSurface.scale,0,0,mapSurface.scale,0,0);ctx.imageSmoothingEnabled=false;
+}
 // Static ground and scene records share a54MiB pixel budget across close and
 // overview zooms. Water, crops, residents, animal poses and effects stay live.
 const overviewGroundCache=new Map(),overviewGroundStats={builds:0,hits:0,pixels:0,tilesVisited:0};
@@ -35,7 +55,7 @@ function overviewGround(chunk,resolution=12){
   g.fillStyle=groundColor(t)||'#83a667';g.fillRect(x*resolution,y*resolution,resolution,resolution);
   if(!['water','bridge'].includes(t.type)){
    const ready=drawStaticGround(g,t,tx,ty,x*resolution,y*resolution,resolution);
-   if(!ready&&resolution===S){g.save();g.translate(x*resolution,y*resolution);terrainDetail(t,tx,ty,0,0,g);g.restore()}
+   if(!ready&&resolution>=S){g.save();g.translate(x*resolution,y*resolution);g.scale(resolution/S,resolution/S);terrainDetail(t,tx,ty,0,0,g);g.restore()}
    if(t.type==='rock')drawRockAsset(t,x*resolution,y*resolution,g,resolution);
   }
   const prop=['house','hall','pasture','warehouse','tree','fence','wall'].includes(t.type)||isShop(t.type);
@@ -57,6 +77,7 @@ function drawRockAsset(t,x,y,g=ctx,size=S){
  for(const [a,b,w,h,color] of [[4,7,17,14,'#7a8587'],[8,3,10,6,'#a5ada7'],[13,12,5,4,'#b48b66']]){g.fillStyle=color;g.fillRect(a,b,w,h)}g.restore();
 }
 function draw(){
+ prepareMapSurface();
  art.tick(performance.now(),paused||jumping||document.hidden||transitioning);
  if(room){weatherEffects.hold(art.now);drawInterior();return}
  rect(0,0,960,576,'#26382c');
@@ -67,7 +88,7 @@ function draw(){
  const windows=[],right=view.x+40/cam.z+2,bottom=view.y+24/cam.z+3;
  const visible=p=>p.x/S>=left&&p.x/S<right&&p.y/S>=top&&p.y/S<bottom;
  for(const chunk of chunkWorld.visible(left,top,view.x-left+40/cam.z+2,view.y-top+24/cam.z+3)){
-  const ground=overviewGround(chunk,overview?12:S),records=ground.scene;
+  const ground=overviewGround(chunk,overview?12:cam.z*mapSurface.scale>=1.25?32:S),records=ground.scene;
   ctx.drawImage(ground,chunk.x*32*S,chunk.y*32*S,32*S,32*S);
   for(const p of records.water)if(visible(p)){
    if(!drawGroundAsset(p.t,p.x,p.y))terrainDetail(p.t,p.x/S,p.y/S,p.x,p.y);
@@ -111,7 +132,7 @@ function draw(){
   else if(object.shipment)drawCaravan(object.shipment,x,y);
   else if(t.type==='tree')drawTree(x,y,t);
   else if(t.type==='hall')drawTownHall(x,y);
-  else if(t.type==='pasture')drawPasture(x,y,t.ranch);
+  else if(t.type==='pasture')drawPasture(x,y,t.ranch,t.footprint||2);
   else if(t.type==='fence'||t.type==='wall')drawStreetTile(x/S,y/S,t);
   else{
    drawBuilding(x,y,t,(t.footprint||1)*S);
@@ -134,6 +155,15 @@ function draw(){
   for(const {x,y} of lamps)lightStreetLamp((x-view.x*S)*cam.z,(y-view.y*S)*cam.z,cam.z);
  }
  drawWeather(view);
+ if(mode==='player'&&!transitioning)drawShopEntryHint(view);
+}
+function drawShopEntryHint(view){
+ const entry=shopEntryInfo();if(!entry)return;
+ const sh=shops[entry.id];ctx.save();ctx.font='bold 13px system-ui, sans-serif';
+ const width=Math.min(530,ctx.measureText(entry.label).width+20),height=27;
+ const x=clamp((sh.x+.5-view.x)*S*cam.z-width/2,8,952-width),y=clamp((sh.y-1-view.y)*S*cam.z-height-8,8,540);
+ rect(x,y,width,height,entry.open?'#263b2ff2':'#493327f2');ctx.strokeStyle=entry.open?'#c5d392':'#c99d76';ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,width-1,height-1);
+ ctx.fillStyle='#fff0c9';ctx.textAlign='center';ctx.fillText(entry.label,x+width/2,y+18);ctx.restore();
 }
 function weatherSurface(x,y){
  const tx=Math.floor(weatherView.x+x/(S*weatherView.zoom)),ty=Math.floor(weatherView.y+y/(S*weatherView.zoom));
@@ -191,24 +221,27 @@ function residentArtAction(n){
  return null;
 }
 // Visual-only roaming uses the animation clock, never world RNG or herd state.
-function animalPose(animal,now=art.now){
- const clock=(now/1000+animal.id*2.73)/7,index=Math.floor(clock),phase=clock-index;
- const waypoint=i=>({x:1+Math.sin(i*2.41+animal.id*3.7)*.57,y:1.38+Math.cos(i*1.73+animal.id*2.1)*.35});
- const a=waypoint(index),b=waypoint(index+1),moving=phase>.22,f=moving?(phase-.22)/.78:0;
+function animalPose(animal,now=art.now,size=2,penId=''){
+ let salt=animal.id;for(let i=0;i<penId.length;i++)salt=(Math.imul(salt,31)+penId.charCodeAt(i))>>>0;
+ const clock=(now/1000+salt%101*.73)/(5.5+animal.id%3*.6),index=Math.floor(clock),phase=clock-index;
+ const margin=size>=4?.95:.65,minY=size>=4?1.35:1.2;
+ const waypoint=i=>({x:margin+(Math.sin(i*2.41+salt*3.7)*.5+.5)*(size-margin*2),y:minY+(Math.cos(i*1.73+salt*2.1)*.5+.5)*(size-.65-minY)});
+ const a=waypoint(index),b=waypoint(index+1),moving=phase>.18,progress=moving?(phase-.18)/.82:0,f=progress*progress*(3-2*progress);
  const dx=b.x-a.x,dy=b.y-a.y,direction=Math.abs(dx)>Math.abs(dy)?dx>0?2:1:dy>0?0:3;
  return {x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,direction,frame:moving?Math.floor(now*6/1000+animal.id)%4:0};
 }
-function drawPasture(x,y,pen){
+function drawPasture(x,y,pen,size=2){
  if(!pen)return;
  // Reuse complete ChatGPT fence tiles; pens introduce no painted formal art.
- const fence=(col,row,mask)=>drawConnectedProp('fence',mask,x+col*S,y+(row-1)*S);
- fence(0,0,6);fence(1,0,12);
- const animals=pen.animals.map(animal=>({animal,pose:animalPose(animal)})).sort((a,b)=>a.pose.y-b.pose.y);
+ const top=y-(size-1)*S,fence=(col,row,mask)=>drawConnectedProp('fence',mask,x+col*S,top+row*S);
+ for(let col=0;col<size;col++)fence(col,0,col===0?6:col===size-1?12:10);
+ for(let row=1;row<size-1;row++){fence(0,row,5);fence(size-1,row,5)}
+ const animals=pen.animals.map(animal=>({animal,pose:animalPose(animal,art.now,size,pen.id)})).sort((a,b)=>a.pose.y-b.pose.y);
  for(const {animal,pose} of animals){
-  const size=S*(animal.age<GenesisAgriculture.livestock[pen.species].mature?.72:1),footX=x+pose.x*S,footY=y-S+pose.y*S;
-  if(!assets.frame(ctx,'animals',pen.species,pose.frame,pose.direction,footX,footY,size,size))textAt(GenesisAgriculture.livestock[pen.species].name,x+pose.x*S,y-S+pose.y*S,9,'#fff');
+  const spriteSize=S*(animal.age<GenesisAgriculture.livestock[pen.species].mature?.72:1),footX=x+pose.x*S,footY=top+pose.y*S;
+  if(!assets.frame(ctx,'animals',pen.species,pose.frame,pose.direction,footX,footY,spriteSize,spriteSize))textAt(GenesisAgriculture.livestock[pen.species].name,footX,footY,9,'#fff');
  }
- fence(0,1,3);fence(1,1,9);
+ for(let col=0;col<size;col++)fence(col,size-1,col===0?1:col===size-1?9:col===1?2:10);
 }
 function drawActionArt(action,bodyDrawn,direction,x,y,size){
  const tools={farm:0,chop:4,mine:8},row=tools[action.kind];

@@ -39,3 +39,9 @@ storage.js的離線控制器使用同一advanceMinuteAsync，保留剩餘分鐘�
 近／遠景共享54MiB地面像素LRU（32×32格、來源24px或12px）；場景清單保留live tile references，人物與建築仍依腳底排序。GenesisStream.visualRevision只作瞬時視覺失效，不進encode；displayEntries是小地圖專用唯讀走訪，不實體化存檔patch或改變經濟索引。小地圖以typed colors／priority逐批掃描及繪製，每批最多2048項並以2ms為目標，舊地圖保留至新底圖完成；頻繁revision變化合併處理，不影響鏡頭與城市標記。主迴圈補完待處理批次，隱藏面板只在開啟時算報表。focusRevision在完整城市回呼外遞增，避免重複掃居民但保留可見邊緣與入鏡還原。
 
 串流地圖的invalidate仍更新語意索引及尋路版本，但不全清畫面；地面依各區visualRevision局部重建，世界／尺寸／季節／素材狀態改變才整批失效。非串流舊圖沿用原整批規則。場景編譯只為動態／前景項目配置記錄，純地面不配置用不到的物件。
+
+## v0.13.2 顯示及牧場界線
+
+mapSurface在ResizeObserver／resize／螢幕密度變更才量測，draw以邏輯960×576設定transform，最大2400×1440 backing；不改getView與滑鼠的CSS座標映射。近景32px、普通24px與總覽12px共用原54MiB地面預算。playerShopCache只快取位置／世界版本的鄰近候選，營業狀態即時選擇；clearRoom清除舊世界強引用。進入判定容許最多2格的可通行接近，不能隔牆。
+
+牧場footprint支援2／4，新的自動選址與入口路徑先排除整個4×4未來佔地；倉庫仍2×2。擴建先完整檢查位置、居民／道路／農地、資源與路線，再一次扣料；原ranch物件不替換。animalPose以個體ID與牧場ID作獨立視覺序列、停留與緩進緩出，不使用Math.random、不寫牲畜資料；drawPasture按footprint組合原ChatGPT fence圖格，後欄／動物／前欄排序。

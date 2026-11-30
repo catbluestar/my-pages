@@ -1,0 +1,31 @@
+{
+  "status": "active",
+  "scope": "larger real pasture footprint and visible livestock roaming",
+  "verified": [
+    "新牧場4×4真佔地與碰撞；2×2及4×4舊新存檔混合保存／搬遷／清空通過",
+    "舊2×2牧場在完整空地付24木材擴建；受阻不扣料，不覆蓋建物／道路／農田",
+    "真Chrome五種牲畜走動／四方向四幀、實際時間移動、暫停、UI擴建、IndexedDB及390px通過",
+    "牲畜繪圖不改世界快照／世界亂數，不額外生產或餵養"
+  ],
+  "evidence": [
+    "tests/pasture-space-integration.cjs",
+    "tests/pasture-space-browser.cjs",
+    "shop-quality-review/pasture/report.json"
+  ],
+  "limits": [
+    "外部ChatGPT三件品質候選仍待接收／驗收；素材不因本工程修正宣稱完成升級",
+    "本輪原規劃完整清單見PROGRESS_REVIEW.md，五項僅是優先順序"
+  ],
+  "nextStep": "完成新三seed10／35／60及120天、既有Chrome回歸；寫版本日誌後發布並驗正式站。",
+  "schemaVersion": 1,
+  "id": "2026-11-30-171931-wide-pastures-local-pass",
+  "recordedAt": "2026-11-30T17:19:31.670583+08:00",
+  "baseMain": "7bb6b66bb2310306fcfb542f4a8216317605305b",
+  "engineeringHead": "7bb6b66bb2310306fcfb542f4a8216317605305b",
+  "overallPending": [
+    "shop_entry",
+    "display_quality",
+    "pasture_space_roaming"
+  ],
+  "priorFeatureBatches": "seven groups and v0.13.1 follow-ups remain historically accepted; not v1.0 quality completion"
+}

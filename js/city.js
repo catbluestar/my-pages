@@ -125,11 +125,11 @@ root.GenesisCity={zones,zoneFor,preferred,accepts,daily};
       if(tile.cropId!=null&&!isCrop(tile.cropId)||tile.cropLocked!=null&&typeof tile.cropLocked!=='boolean')return false;
       if(tile.type!=='pasture')continue;
       const p=tile.ranch,d=isSpecies(p?.species)?livestock[p.species]:null;
-      if(!d||tile.footprint!==2||typeof p.id!=='string'||!p.id||!finite(p.feed)||!finite(p.breedProgress)||p.breedProgress>d.gestation||!integer(p.nextAnimalId)||!integer(p.deaths)||!products(p.products)||!Array.isArray(p.animals)||p.animals.length>d.capacity)return false;
+      if(!d||![2,4].includes(tile.footprint)||typeof p.id!=='string'||!p.id||!finite(p.feed)||!finite(p.breedProgress)||p.breedProgress>d.gestation||!integer(p.nextAnimalId)||!integer(p.deaths)||!products(p.products)||!Array.isArray(p.animals)||p.animals.length>d.capacity)return false;
       if(new Set(p.animals.map(n=>n?.id)).size!==p.animals.length||p.animals.some(n=>!n||!integer(n.id)||n.id<1||n.id>=p.nextAnimalId||!['female','male'].includes(n.sex)||!integer(n.age)||!finite(n.hunger)||n.hunger>100||!finite(n.health)||n.health>100||!integer(n.cycle)||n.cycle>d.period))return false;
       const x=i%data.W,y=Math.floor(i/data.W);
-      if(x+1>=data.W||y<1)return false;
-      for(const [dx,dy] of [[0,-1],[1,-1],[1,0]]){const t=data.world[(y+dy)*data.W+x+dx];if(t?.type!=='building-part'||t.anchorX!==x||t.anchorY!==y)return false}
+      const size=tile.footprint;if(x+size>data.W||y<size-1)return false;
+      for(let dy=1-size;dy<=0;dy++)for(let dx=0;dx<size;dx++){if(dx===0&&dy===0)continue;const t=data.world[(y+dy)*data.W+x+dx];if(t?.type!=='building-part'||t.anchorX!==x||t.anchorY!==y)return false}
     }
     return true;
   }
@@ -248,11 +248,12 @@ function residentialLot(x,y,size,city,occupied,clearTrees=false) {
     buildingCells(x,y,size).every(p=>!nextToHousing(p.x,p.y));
 }
 
-function canPlaceBuilding(x,y,size,type,city,occupied,clearedFarm,clearTrees=false) {
+function canPlaceBuilding(x,y,size,type,city,occupied,clearedFarm,clearTrees=false,expandingPasture=false) {
   return buildingCells(x,y,size).every(({x:a,y:b}) => {
     if (!inside(a,b)||(city!=null&&cityAt(a,b)!==city)) return false;
     const t=at(a,b);
     if (a===x&&b===y&&type==='house'&&t.type==='house') return true;
+    if (a===x&&b===y&&type==='pasture'&&t.type==='pasture'&&expandingPasture) return true;
     if (t.type==='building-part'&&t.anchorX===x&&t.anchorY===y) return true;
     return !housingReservation(a,b,{x,y})&&!pastureReservation(a,b)&&!occupied.has(b*W+a)&&(t.type==='grass'||clearTrees&&t.type==='tree'||t.type==='farm'&&sameHome(clearedFarm,{x:a,y:b}))&&!t.streetLamp&&GenesisCity.accepts(t,type);
   });
@@ -366,7 +367,7 @@ function findConstructionSite(type,occupied,houseSize=2,allowWoodland=false) {
       street=housingStreet(x,y,occupied,allowWoodland);
       if(!street)continue;
     }else{
-      if(type==='farm'&&nextToHousing(x,y)||['hall','pasture','warehouse'].includes(type)&&!canPlaceBuilding(x,y,2,type,activeCity,occupied))continue;
+      if(type==='farm'&&nextToHousing(x,y)||['hall','pasture','warehouse'].includes(type)&&!canPlaceBuilding(x,y,type==='pasture'?4:2,type,activeCity,occupied))continue;
       if(['pasture','warehouse'].includes(type)?!walk(x,y+1)||!reachable[(y+1)*W+x]:!around(p).some(q=>reachable[q.y*W+q.x]))continue;
     }
     if(commercial&&existing.some(sh=>distance(p,sh)<(sh.type===type?10:5)))continue;
@@ -385,7 +386,7 @@ function findConstructionSite(type,occupied,houseSize=2,allowWoodland=false) {
     if(['pasture','warehouse'].includes(type))pastureSites.push({x,y,score,street});
     else if(!best||score<best.score)best={x,y,score,street};
   }
-  return ['pasture','warehouse'].includes(type)?pastureSites.sort((a,b)=>a.score-b.score).find(p=>pastureAccess(p.x,p.y))||null:best;
+  return ['pasture','warehouse'].includes(type)?pastureSites.sort((a,b)=>a.score-b.score).find(p=>pastureAccess(p.x,p.y,type==='pasture'?4:2))||null:best;
 }
 
 function paveHousingStreet(street,city) {
@@ -421,9 +422,10 @@ function relocateBuilding(source,x,y) {
   const original=at(source.x,source.y),type=original.type,city=cityAt(source.x,source.y);
   const shop=Object.values(shops).find(s=>s.x===source.x&&s.y===source.y);
   if(type!=='house'&&type!=='farm'&&type!=='pasture'&&type!=='warehouse'&&type!=='hall'&&!shop)return false;
-  const access=['pasture','warehouse'].includes(type)?withCity(city,()=>pastureAccess(x,y)):null;
+  const size=original.footprint||1;
+  const access=['pasture','warehouse'].includes(type)?withCity(city,()=>pastureAccess(x,y,type==='pasture'?size:2)):null;
   if(['pasture','warehouse'].includes(type)&&(!access||(city===activeCity?wood:cities[city].wood)<pastureRoadCost(access)))return false;
-  const size=original.footprint||1, occupied=occupiedCells();
+  const occupied=occupiedCells();
   const copy={...original};
   const plannedSize=type==='house'&&(original.level||1)===1?2:0;
   if(!canPlaceBuilding(x,y,Math.max(size,plannedSize),type,city,occupied)||

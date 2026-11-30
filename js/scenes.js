@@ -26,7 +26,7 @@ function indoorNPC(n,sample=null){
  const home=n.home;
  return !!(home&&homeIndoorActions.has(n.action)&&inside(home.x,home.y)&&at(home.x,home.y)?.type==='house'&&adjacent(n,home)&&!sample?.moving);
 }
-function clearRoom(){playerInput.clear();transitionToken++;transitioning=false;room=null;roomMessage='';openShop=null;shopSignature='';if($('shop').open)$('shop').close();$('sceneFade').classList.remove('visible')}
+function clearRoom(){playerShopCache=null;playerInput.clear();transitionToken++;transitioning=false;room=null;roomMessage='';openShop=null;shopSignature='';if($('shop').open)$('shop').close();$('sceneFade').classList.remove('visible')}
 async function sceneTransition(label,change){if(transitioning)return false;playerInput.clear();art.cancel(player);let token=++transitionToken;transitioning=true;$('sceneFade').textContent=label;$('sceneFade').classList.add('visible');await new Promise(r=>setTimeout(r,280));if(token!==transitionToken)return false;change();draw();controls();$('sceneFade').classList.remove('visible');await new Promise(r=>setTimeout(r,280));if(token!==transitionToken)return false;transitioning=false;canvas.focus();return true}
 function restoreGodView() {
   mode='god';
@@ -46,7 +46,42 @@ function toggleWorldMode() {
   });
 }
 
-async function enterShop(id){let sh=shops[id];if(mode!=='player'||room||!sh||!adjacent(player,sh)||jumping||transitioning)return false;if(!shopOpen(id)){note(def(id).name+' 已休息');return false}return sceneTransition('進入 · '+def(id).name,()=>{room={id,x:9,y:10};roomMessage='';note('降臨者進入'+def(id).name)})}
+let playerShopCache=null;
+function playerShopDistance(sh){
+ const distance=Math.abs(player.x-sh.x)+Math.abs(player.y-sh.y);
+ if(distance<=1)return distance;
+ if(distance>2||!walk(player.x,player.y))return Infinity;
+ // A player one step from a walkable entrance can interact, including a
+ // diagonal approach. The intermediate tile must exist: never reach through walls.
+ return moves.some(([dx,dy])=>walk(player.x+dx,player.y+dy)&&adjacent({x:player.x+dx,y:player.y+dy},sh))?distance:Infinity;
+}
+function playerShopTarget(){
+ if(!player)return null;
+ if(!playerShopCache||playerShopCache.world!==world||playerShopCache.shops!==shops||playerShopCache.revision!==worldRevision||playerShopCache.x!==player.x||playerShopCache.y!==player.y){
+  const candidates=[];
+  for(const id in shops){const distance=playerShopDistance(shops[id]);if(Number.isFinite(distance))candidates.push({id,distance})}
+  candidates.sort((a,b)=>a.distance-b.distance||a.id.localeCompare(b.id));
+  playerShopCache={world,shops,revision:worldRevision,x:player.x,y:player.y,candidates};
+ }
+ let target=null,bestDistance=Infinity;
+ for(const {id,distance}of playerShopCache.candidates){
+  if(!shops[id])continue;
+  if(distance>bestDistance)break;
+  if(!target||!shopOpen(target)&&shopOpen(id)){target=id;bestDistance=distance}
+ }
+ return target;
+}
+function shopEntryInfo(id=playerShopTarget()){
+ if(!id||!shops[id])return null;
+ const name=def(id).name,closed=shops[id].commerce?.status==='closed',open=shopOpen(id);
+ const hours=kind(id)==='inn'?'05:00–翌日02:00':'07:00–20:00';
+ return {id,name,open,label:open?'E 進入 · '+name:name+' · '+(closed?'停業整頓':'打烊'),message:open?'按 E 進入'+name+'，到櫃台前再按 E 交易。':closed?name+'停業整頓中，請到經濟分頁查看營運原因。':name+'已打烊，營業時間 '+hours+'。'};
+}
+async function enterShop(id){
+ const sh=shops[id];if(mode!=='player'||room||!sh||!Number.isFinite(playerShopDistance(sh))||jumping||transitioning)return false;
+ const entry=shopEntryInfo(id);if(!entry.open){note(entry.message);$('hint').textContent=entry.message;return false}
+ return sceneTransition('進入 · '+def(id).name,()=>{room={id,x:9,y:10};roomMessage='';note('降臨者進入'+def(id).name)});
+}
 async function leaveShop(toGod=false){if(!room||transitioning)return false;let id=room.id;if(!toGod&&!atDoor()){roomMessage='請走到下方出口再按 E。';return false}return sceneTransition('返回 · '+(cities[shops[id]?.city||'capital']?.name||'翠河城'),()=>{room=null;roomMessage='';if(toGod)restoreGodView();note('離開'+def(id).name)})}
 function actInterior(a){let dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};if(dirs[a]){let [dx,dy]=dirs[a],x=room.x+dx,y=room.y+dy;if(roomWalk(x,y)){room.x=x;room.y=y;roomMessage=''}return}if(a==='leave'||a==='interact'&&atDoor()){leaveShop();return}if(a==='interact'){if(!atCounter()){roomMessage='請走到櫃台正前方與店主互動。';return}if(!shopOpen(room.id)){roomMessage='商鋪已打烊，可從出口離開。';return}if(!ownerPresent(room.id)){roomMessage='店主暫時不在櫃台，請稍候。';return}showShop(room.id)}if(a==='eat'&&player.bread>0){player.bread--;player.hunger=Math.max(0,player.hunger-45);art.trigger(player,'eat')}if(a==='meal'&&player.food>0){player.food--;player.hunger=Math.max(0,player.hunger-30);art.trigger(player,'eat')}}
 function textAt(t,x,y,size=16,color='#f6dfaf'){ctx.fillStyle=color;ctx.font='bold '+size+'px sans-serif';ctx.textAlign='center';ctx.fillText(t,x,y);ctx.textAlign='start'}

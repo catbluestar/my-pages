@@ -1,16 +1,14 @@
 # GENESIS 開發續接點
 
-更新：2026-11-30T16:33:33.023868+08:00。[完成快照](checkpoints/2026-11-30-163333-v0131-followups-complete.json)。
+更新：2026-11-30T17:27:37.802698+08:00。[目前快照](checkpoints/2026-11-30-172737-v0132-full-local-pass.json)。
 
-**本輪顯示效能及人口／公庫說明已完成、發布及公開驗證。** 先前七類完成紀錄保留；[完整狀態](PROJECT_STATUS.json)／[清單](BACKLOG.md)。
+本輪：商鋪E鍵進入／清楚提示、高密度顯示與五大目標差距檢視。現況見[PROGRESS_REVIEW.md](PROGRESS_REVIEW.md)、[BACKLOG.md](BACKLOG.md)及[PROJECT_STATUS.json](PROJECT_STATUS.json)。
 
-- 34Node／13Chrome功能、最終局部快取補測、自然300天診斷及5天模型完整等價通過
-- 同一自然490人兩分鐘最長RAF50.0ms、人口／2010G／存檔／分鐘有效
-- 最終15分鐘人工萬人10000→10960，原10000ID保留、800010G、96區、有效IndexedDB，最長RAF2016.60ms
-- main公開24來源與7Chrome通過，127正式PNG、入口及部署保持
+- 已驗證：17單元／15整合及密集／串流26長期取樣全部通過
+- 已驗證：11既有Chrome及商鋪／DPR／牧場專項通過，120遊戲天Chrome有效且2010G守恆
+- 已驗證：原PNG、index.html與部署保持；新版21JS凍結
+- 已驗證：ChatGPT3品質候選原bytes接收並真遊戲比較，但品質未接受／未啟用
 
-功能提交[5319bf2f](https://github.com/catbluestar/my-pages/commit/5319bf2f37ce748d5af12610a1a5187466ff0f7c)。
+下一步：發布v0.13.2功能到main，核正式網站24份來源及商鋪／大牧場／顯示／存檔；品質美術仍開放，接續指定ChatGPT改良候選。
 
-使用者原存檔尚未取得；490自然測試與10000人工場景分開。人口無500固定上限，實際受住房／糧食／新址及建城200G等條件約束；舊規則保留，新增原因說明。其餘條件與限制見完整報告。
-
-本輪顯示效能與人口／公庫說明已完成並發布；等待使用者下一指令。原規則與已驗收素材不重做。
+未完成：shop_entry, display_quality, pasture_space_roaming。正式美術僅交ChatGPT「圖書館素材上傳驗證」；品質樣張未收到／未接受不可標完成。原PNG、入口及部署保持；先前功能批次完成不等同整體品質達標。

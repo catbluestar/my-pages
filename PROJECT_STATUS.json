@@ -3,8 +3,8 @@
   "objective": "延續GENESIS現有遊戲，完成2026-11-25確認的七類原始未完成項目；每批驗收／提交／續接，全部完成前不宣稱整體結案。",
   "authorizedAt": "2026-11-25T11:02:44.476156+08:00",
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
-  "status": "complete",
-  "currentBatch": "v0.13.1-display-and-population-followups-complete",
+  "status": "active",
+  "currentBatch": "v0.13.2-local-pass-public-pending",
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "items": [
     {
@@ -265,7 +265,6 @@
     "生產／經濟變更要新跑三seed10/35/60及120天；瀏覽器耐久另驗不混稱",
     "無任意人口上限，不重做整個遊戲"
   ],
-  "completedAt": "2026-11-30T16:33:33.023868+08:00",
   "latestFeatureCommit": "5319bf2f37ce748d5af12610a1a5187466ff0f7c",
   "publicUrl": "https://genesis.catbluestar0416.workers.dev/",
   "completionScope": "2026-11-25 accepted seven-group backlog, including recorded performance limits; not a claim that all future v1.0 ideas are finished.",
@@ -380,6 +379,57 @@
           ]
         }
       ]
+    },
+    {
+      "id": "shop_entry",
+      "title": "修正商鋪附近E鍵無法進入與失敗原因提示",
+      "status": "active",
+      "acceptance": [
+        "英文／中文鍵盤實體E與方向移動、鄰近入口及不可穿牆",
+        "營業／打烊／停業原因、櫃台交易、返回與舊存檔",
+        "真Chrome及公開驗證後提交"
+      ],
+      "implementation": "implemented",
+      "verification": "complete local passed; public pending",
+      "evidence": [
+        "validation/shop-display-pasture-v0132.json"
+      ]
+    },
+    {
+      "id": "display_quality",
+      "title": "改善高密度螢幕顯示並重新審查整體美術品質",
+      "status": "active",
+      "acceptance": [
+        "主畫布適應顯示密度而不改邏輯座標及碰撞",
+        "近景保留地形原生來源細節並限制像素快取",
+        "指定ChatGPT提供品質樣張；未收與未接受不標完成"
+      ],
+      "implementation": "high-density rendering implemented; formal art quality still open",
+      "verification": "rendering local passed;3 art candidates received-not-accepted",
+      "artCommit": "6a7ba0de13447d3172387bdcf513e6c3dd9b4e7f",
+      "evidence": [
+        "validation/shop-display-pasture-v0132.json",
+        "ART_QUALITY_BRIEF.md"
+      ]
+    },
+    {
+      "id": "pasture_space_roaming",
+      "title": "牧場擴大與圍欄內牲畜可見走動",
+      "status": "active",
+      "acceptance": [
+        "新牧場4×4且入口不經未來佔地；舊2×2只在安全空地付費擴建",
+        "完整保留牲畜／飼料／產品／搬遷與舊存檔；實際佔地與碰撞一致",
+        "個體在範圍內平滑走動、停留及四向動畫，暫停／背景停止，不改生產或世界亂數"
+      ],
+      "implementation": "implemented",
+      "verification": "complete local passed; public pending",
+      "evidence": [
+        "validation/shop-display-pasture-v0132.json"
+      ]
     }
-  ]
+  ],
+  "priorBatchCompletedAt": "2026-11-30T16:33:33.023868+08:00",
+  "overallQualityStatus": "原功能批次已驗收；v1.0整體視覺、操作與自然長期發展品質尚未完成，不提供虛構完成百分比。",
+  "goalReview": "PROGRESS_REVIEW.md",
+  "goalReviewScope": "本串要求及現有交接文件可核對的完整方向；原ChatGPT最初對話未完整讀回，不冒稱已還原所有早期構想。"
 }

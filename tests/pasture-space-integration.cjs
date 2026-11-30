@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict'),{run,el}=require('./helpers/game-vm.cjs')(7);
+(async()=>{
+ run(`paused=true;mode='god';world=world.map(()=>({type:'grass',zone:'agriculture',city:'capital'}));chunkWorld.rebuild(world,W,H);for(const n of npcs){n.x=24;n.y=12;n.home=null}player.x=21;player.y=12;food=2000;wood=500;treasury=2000;shops={};invalidate();initializeAgriculture(false)`);
+ assert(run("buildPasture('cow',{x:30,y:8})"));assert.equal(run('at(30,8).footprint'),4);assert.equal(run('buildingCells(30,8,4).filter(p=>!walk(p.x,p.y)).length'),16);assert(run('GenesisCivilization.validState(snapshot())'));assert(run('!!pastureAccess(30,8,4)'));
+ run(`const wideHerd=at(30,8).ranch;const wideBefore=JSON.stringify(wideHerd);const allMoney=GenesisCommerce.worldCash(snapshot());Object.assign(at(42,6),{type:'road'});invalidate();const blockedBefore=JSON.stringify(snapshot())`);
+ assert(!run("buildPasture('pig',{x:40,y:8})"));assert.equal(run('JSON.stringify(snapshot())'),run('blockedBefore'));
+ assert(run("buildPasture('chicken',{x:16,y:8},2)"));run('const legacyHerd=at(16,8).ranch;legacyHerd.products.eggs=3;const legacyBefore=JSON.stringify(legacyHerd);const woodBeforeExpand=wood');
+ assert(run('expandPasture({x:16,y:8})'));assert.equal(run('at(16,8).footprint'),4);assert(run('at(16,8).ranch===legacyHerd'));assert.equal(run('JSON.stringify(legacyHerd)'),run('legacyBefore'));assert.equal(run('woodBeforeExpand-wood'),24);assert(run('GenesisCivilization.validState(snapshot())'));
+ assert(run("buildPasture('sheep',{x:44,y:24},2)"));run("at(46,22).type='house';invalidate();const beforeUnsafeExpand=JSON.stringify(snapshot())");assert(!run('expandPasture({x:44,y:24})'));assert.equal(run('JSON.stringify(snapshot())'),run('beforeUnsafeExpand'));
+ assert(run('relocateBuilding({x:30,y:8},30,22)'));assert(run('at(30,22).ranch===wideHerd'));assert.equal(run('at(30,22).footprint'),4);assert.equal(run('at(33,19).anchorX'),30);assert(run('GenesisCivilization.validState(snapshot())'));
+ run(`const beforeDrawing=JSON.stringify(snapshot());const samples=[];for(let ms=0;ms<120000;ms+=100){samples.push(animalPose(wideHerd.animals[0],ms,4,wideHerd.id))}draw()`);
+ assert.equal(run('JSON.stringify(snapshot())'),run('beforeDrawing'));assert(run('samples.every(p=>p.x>=.95&&p.x<=3.05&&p.y>=1.35&&p.y<=3.35)'));assert(run('Math.max(...samples.map(p=>p.x))-Math.min(...samples.map(p=>p.x))>1.8'));assert.equal(run('new Set(samples.map(p=>p.direction)).size'),4);assert.equal(run('new Set(samples.map(p=>p.frame)).size'),4);
+ el('saveSlot').value='slot1';await el('save').onclick();run('init()');await el('load').onclick();assert.equal(el('saveStatus').textContent,'讀取成功');assert.equal(run('at(30,22).footprint'),4);assert.equal(run('at(44,24).footprint'),2);assert.equal(run('at(16,8).ranch.products.eggs'),3);assert(run('GenesisCivilization.validState(snapshot())'));
+ run('at(30,22).ranch.animals=[]');assert(run('removeEmptyPasture({x:30,y:22})'));assert(run("buildingCells(30,22,4).every(p=>at(p.x,p.y).type==='grass')"));
+ console.log('4x4 real pasture footprint, blocked-site atomicity, paid legacy expansion, exact herd preservation, relocation, bounded four-way roaming and mixed-size save round trip passed');
+})().catch(e=>{console.error(e);process.exitCode=1});
