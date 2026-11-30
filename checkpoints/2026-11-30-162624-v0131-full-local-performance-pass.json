@@ -1,0 +1,33 @@
+{
+  "label": "v0131-full-local-performance-pass",
+  "verified": [
+    "34Node／13Chrome功能與最終局部快取補測通過；自然300天診斷及5天模型等價證據保留",
+    "自然490人兩分鐘：draw1.075ms、最長RAF50.0ms、零跳分／長任務及2010G",
+    "人工萬人15分鐘：10000→10960，原10000ID保留、800010G、96區、有效存檔，最長RAF2016.60ms",
+    "21份JS凍結且未變；127正式PNG、入口與部署保持"
+  ],
+  "evidence": [
+    "validation/display-performance-v0131.json",
+    "validation/population-after120-v013.json"
+  ],
+  "limits": [
+    "自然與人工場景、歷史不同並行負載分別記錄，不宣稱全裝置零停頓。"
+  ],
+  "nextStep": "將最終驗收成果合入main，核正式網站24份來源與人口／公庫／顯示、原有玩法、存檔與正式素材。公開通過後完成本輪followUps及保存完成快照。",
+  "schemaVersion": 1,
+  "id": "2026-11-30-162624-v0131-full-local-performance-pass",
+  "recordedAt": "2026-11-30T16:26:24.395946+08:00",
+  "status": "active",
+  "baseMain": "b25747c31bb851d83a8bc0d919903f8813a8798e",
+  "engineeringHead": "a971fd864f395799cd83d5db39b5d880196bf520",
+  "overallPending": [
+    "display_performance",
+    "population_after120"
+  ],
+  "scope": "display performance and post120-day natural population follow-ups",
+  "doNotRedo": [
+    "現行127份正式素材／913來源格不重做（包括新倉庫、運輸員與貨箱）",
+    "分鐘時鐘、平滑四向動畫、分支河網、多城／科技／貿易",
+    "IndexedDB多存檔、自動存檔、備份、十作物／五畜牧及雨雪／住宅修正"
+  ]
+}
