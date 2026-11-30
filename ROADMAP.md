@@ -19,7 +19,7 @@
 | v0.11 | 已發布8feee270／公開通過 | 實體倉庫、居民配送與127正式PNG |
 | v0.12 | 已發布f2bc63b6／公開通過 | 商業、居民生活、自主治理與模組整理 |
 | v0.13 | 已發布573be3ae／公開通過 | 真正分區載入、遠城聚合、離線演化、聲音及大型驗收 |
-| v0.13.1 | 完整本機通過／待公開驗證 | 顯示快取、分批小地圖、隱藏面板及自然人口／公庫解釋 |
+| v0.13.1 | 已發布5319bf2f／公開通過 | 顯示快取、分批小地圖、隱藏面板及自然人口／公庫解釋 |
 | v1.0 | 目標 | 穩定可玩的文明沙盒 |
 
 ## 歷史 v0.6 初始驗收清單（當時狀態；後續完成項目見下方各版本）
@@ -259,3 +259,9 @@ art-browser與art-crops均未設ART_ALLOW_PENDING；全庫218PNG／775來源及�
 [573be3ae](https://github.com/catbluestar/my-pages/commit/573be3aeae93471e4f55e3f8f304aa56ab74d811)已發布main與工程分支。[正式GENESIS](https://genesis.catbluestar0416.workers.dev/)的24份入口／腳本／樣式／manifest完整SHA與測試版本相同；8項真Chrome流程通過：分區探索與舊鏡頭遷移、逐分鐘可見居民、聲音及靜音、離線停止／續跑／略過、兩分頁實際結算、IndexedDB與匯出／重設／匯入、既有玩法與商業／家庭／治理／物流／農牧，以及127PNG完整載入／八室／動畫。390px與零頁面／資產HTTP錯誤通過。證據見validation/world-offline-audio-v013-public.json。
 
 本輪七類原規劃驗收已全部完成，保存完成續接點後等待使用者指令。15分鐘萬人耐久／120遊戲天Chrome及完整Node長測見本機報告；極大人工場景約5.1秒最長停頓與高負荷降速等限制仍如實保留，不宣稱所有未來v1.0構想或所有裝置效能已完成。
+
+### v0.13.1 正式發布及公開驗證
+
+[5319bf2f](https://github.com/catbluestar/my-pages/commit/5319bf2f37ce748d5af12610a1a5187466ff0f7c)已發布main及工程分支；[正式GENESIS](https://genesis.catbluestar0416.workers.dev/)24份來源完整SHA與已測版本相同，7項真Chrome通過人口／公庫／390px、世界／聲音／離線、兩分頁真結算／備份還原、一般玩法、農牧、家庭／治理與127正式素材八室。公開報告：validation/display-performance-v0131-public.json。
+
+最終自然490人存檔兩分鐘近景draw 2.033→1.075ms，最長RAF 66.7→50.0ms；15分鐘人工萬人最長RAF 2016.60ms、最長同步工作 1914.00ms。這些是指定條件的本機樣本；歷史5116ms有其他工作並行，不宣稱完全同環境的百分比改善或所有裝置零停頓。人口與經濟規則保留；本輪新增實際原因說明，先前七類及本輪兩項followUps已驗收完成。

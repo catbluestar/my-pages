@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "version": "0.13.1",
   "recordedAt": "2026-11-30T16:26:24.231028+08:00",
-  "status": "complete local; main/public pending",
+  "status": "complete local and public passed",
   "baseMain": "b25747c31bb851d83a8bc0d919903f8813a8798e",
   "runtimeSha256": {
     "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
@@ -8991,5 +8991,9 @@
     "Single-city synchronous simulation and garbage collection can still delay input; actual maximum is retained rather than claiming zero stutter.",
     "Terrain pixels are bounded54MiB; resident data, edited terrain, saves and total browser memory are not bounded by that number.",
     "Game drawing remains capped30FPS; RAF callback timing is not a renderFPS claim.390px is desktopChrome layout, not physical-phone performance."
-  ]
+  ],
+  "publicVerification": {
+    "featureCommit": "5319bf2f37ce748d5af12610a1a5187466ff0f7c",
+    "evidence": "display-performance-v0131-public.json"
+  }
 }
