@@ -577,7 +577,7 @@
     {
       "id": "city_sandbox_world_events_v016",
       "title": "城市自然成長、地形操作與影響居民及物價的世界事件",
-      "status": "active",
+      "status": "complete",
       "acceptance": [
         "依需求與地形實際延伸街道，公開住宅／生產／服務發展原因，保留資源成本與無人口硬上限",
         "地形／分區筆刷、拖曳、預覽與有衝突保護的復原／重做；可畫島嶼、湖泊、水道及森林",
@@ -587,11 +587,61 @@
         "分批存檔點、版本紀錄、GitHub及正式站驗收"
       ],
       "implementation": "implemented",
-      "verification": "complete local; public pending",
+      "verification": "complete local and public passed",
       "evidence": [
         "validation/city-sandbox-world-events-v016.json",
-        "validation/city-sandbox-v016-browser-phase.json",
-        "validation/city-sandbox-v016-node-phase.json"
+        "validation/city-sandbox-world-events-v016-public.json"
+      ],
+      "publishedCommit": "22230a493075abdd7ef674ae040033040c5b9857",
+      "acceptanceResults": [
+        {
+          "requirement": "依需求與地形實際延伸街道，公開住宅／生產／服務發展原因，保留資源成本與無人口硬上限",
+          "status": "complete",
+          "evidence": [
+            "validation/city-sandbox-world-events-v016.json",
+            "validation/city-sandbox-world-events-v016-public.json"
+          ]
+        },
+        {
+          "requirement": "地形／分區筆刷、拖曳、預覽與有衝突保護的復原／重做；可畫島嶼、湖泊、水道及森林",
+          "status": "complete",
+          "evidence": [
+            "validation/city-sandbox-world-events-v016.json",
+            "validation/city-sandbox-world-events-v016-public.json"
+          ]
+        },
+        {
+          "requirement": "可手動觸發／自動發生的全世界虛構疫情，真實健康、休養、出勤及生產影響",
+          "status": "complete",
+          "evidence": [
+            "validation/city-sandbox-world-events-v016.json",
+            "validation/city-sandbox-world-events-v016-public.json"
+          ]
+        },
+        {
+          "requirement": "供應壓力與物價、真實NPC／玩家交易、復原期、城市應對成本與金流守恆",
+          "status": "complete",
+          "evidence": [
+            "validation/city-sandbox-world-events-v016.json",
+            "validation/city-sandbox-world-events-v016-public.json"
+          ]
+        },
+        {
+          "requirement": "舊檔遷移、IndexedDB與備份、密集／串流、多seed長期及Chrome可操作驗收",
+          "status": "complete",
+          "evidence": [
+            "validation/city-sandbox-world-events-v016.json",
+            "validation/city-sandbox-world-events-v016-public.json"
+          ]
+        },
+        {
+          "requirement": "分批存檔點、版本紀錄、GitHub及正式站驗收",
+          "status": "complete",
+          "evidence": [
+            "validation/city-sandbox-world-events-v016.json",
+            "validation/city-sandbox-world-events-v016-public.json"
+          ]
+        }
       ]
     }
   ],
@@ -600,5 +650,5 @@
   "goalReview": "PROGRESS_REVIEW.md",
   "goalReviewScope": "本串要求及現有交接文件可核對的完整方向；原ChatGPT最初對話未完整讀回，不冒稱已還原所有早期構想。",
   "publicVerification": "validation/shop-display-pasture-v0132-public.json",
-  "updatedAt": "2026-12-02T01:29:00.847558+08:00"
+  "updatedAt": "2026-12-02T01:35:02.774237+08:00"
 }

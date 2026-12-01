@@ -1,7 +1,7 @@
 # my-pages
 [開啟 GENESIS](https://genesis.catbluestar0416.workers.dev/)
 
-目前工程版本：v0.16.0，正式網站發布與公開驗證中。
+目前正式版：v0.16.0。
 
 ## GENESIS 專案文件
 
@@ -62,4 +62,6 @@ v0.13於先前已發布；分區／效能／離線／聲音已發布，24份公�
 
 治理→「世界事件」可引發流感潮、未知熱症、瘟疫，調整程度與天數、開關自動事件，並按城選照護／輪休。居民會生病休養、店主暫歇、生產與供應減少，NPC與玩家實際支付的商品價格也受影響；面板會顯示病例、少出勤、糧價、參考價及公庫照護支出。轉入復原期後逐步恢復，不會瞬間治癒。舊存檔預設不自動新增事件，可自行啟用；讀檔保留原圖與活動事件。這是遊戲內的抽象規則。
 
-本機完整功能／瀏覽器及新26樣本長測已通過，[驗收證據](validation/city-sandbox-world-events-v016.json)。GitHub發布與正式網站驗收中；原美術、入口與部署保持。
+本機完整功能／瀏覽器及新26樣本長測已通過，[驗收證據](validation/city-sandbox-world-events-v016.json)。GitHub及正式網站驗收已完成；原美術、入口與部署保持。
+
+正式發布：[22230a49](https://github.com/catbluestar/my-pages/commit/22230a493075abdd7ef674ae040033040c5b9857)；工程分支與main均已讀回。正式網站24份來源完整SHA與本機凍結版本一致，11個真Chrome流程全部通過，含新地形／分區拖畫、安全復原、全世界兩城事件、實際漲價交易、照護支出、事件IndexedDB重載及逐步恢復；既有農牧、物流、天氣、畫面／手機與隨機地圖保持。公開證據：[validation/city-sandbox-world-events-v016-public.json](validation/city-sandbox-world-events-v016-public.json)。本批工程完成，長期平衡、建物／樹木精修與整體美術／文明品質持續開放。

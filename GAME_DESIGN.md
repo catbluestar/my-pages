@@ -240,3 +240,5 @@ PROGRESS_REVIEW.md補列可核對的24類完整方向；五大方向是優先順
 新世界地形5預設開啟自動事件；至少第7遊戲天且24人後才有低頻隨機事件，事件後另有8天冷卻。沒有worldEvents的舊檔預設關閉，不改寫原地圖；玩家可再自行啟用。事件、居民狀態、需求與應對隨IndexedDB多存檔、自動存檔及JSON備份保存，既有地形1–5、降臨、交易、離線與分鐘時計保留。
 
 本批沿用既有正式美術、index.html及部署設定，未產生新PNG或向舊美術對話傳訊。可畫地表不代表新增高度、地形侵蝕、水流／洪水或完整水文；沒有宣稱達到Cities: Skylines全套城市系統或v1.0品質。
+
+正式發布：[22230a49](https://github.com/catbluestar/my-pages/commit/22230a493075abdd7ef674ae040033040c5b9857)；工程分支與main均已讀回。正式網站24份來源完整SHA與本機凍結版本一致，11個真Chrome流程全部通過，含新地形／分區拖畫、安全復原、全世界兩城事件、實際漲價交易、照護支出、事件IndexedDB重載及逐步恢復；既有農牧、物流、天氣、畫面／手機與隨機地圖保持。公開證據：[validation/city-sandbox-world-events-v016-public.json](validation/city-sandbox-world-events-v016-public.json)。本批工程完成，長期平衡、建物／樹木精修與整體美術／文明品質持續開放。

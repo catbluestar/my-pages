@@ -315,8 +315,10 @@ PROGRESS_REVIEW.md補列可核對的24類完整方向；五大方向是優先順
 
 ## v0.16 城市沙盒與世界事件（2026-12-02）
 
-本批實作城市需求／付費自然支路、地形與分區筆刷、具有健康／出勤／供應／實際物價影響的全世界事件及城市應對。功能與兩城真Chrome流程已通過，完整回歸與新多seed密集／串流長測已通過，GitHub及公開驗證待完成。詳見GAME_DESIGN.md的規則與限制；正式美術品質與文明深度仍維持開放，不以這批完成整體結案。
+本批實作城市需求／付費自然支路、地形與分區筆刷、具有健康／出勤／供應／實際物價影響的全世界事件及城市應對。功能與兩城真Chrome流程已通過，完整回歸與新多seed密集／串流長測已通過，GitHub及正式網站驗收已完成。詳見GAME_DESIGN.md的規則與限制；正式美術品質與文明深度仍維持開放，不以這批完成整體結案。
 
 本機完整驗收通過：凍結23份來源後，40個Node功能／整合程式及額外8城1000人短期回歸、16個真Chrome程式全部通過。新跑密集與串流各三seed10／35／60天及單seed60／90／100／120天，共26個自然模型取樣，貨幣均2010G守恆；包含自動疫情、恢復、實際建設、作物／牧場入口及有效存檔檢查。本次規則已變，沒有沿用v0.15的模型等價當本版長測。真Chrome另通過90+30遊戲日UI跳越及IndexedDB重載，非120天現實耐久。兩城事件櫃台糧價1→2G並按新價扣款、照護支出與恢復到零壓力已驗；健康農夫4份收成對病中0份，資金守恆。全素材917來源格及八類室內／四向動畫、DPR／390px通過，未使用ART_ALLOW_PENDING。
 
-原240張PNG、index.html及部署設定保持，沒有新增正式美術。事件會實際造成居民損失，所有seed的長期平衡未證明；自然萬人、實體手機及全美術品質仍未完成。證據：[validation/city-sandbox-world-events-v016.json](validation/city-sandbox-world-events-v016.json)。GitHub發布及正式網站驗收待完成。
+原240張PNG、index.html及部署設定保持，沒有新增正式美術。事件會實際造成居民損失，所有seed的長期平衡未證明；自然萬人、實體手機及全美術品質仍未完成。證據：[validation/city-sandbox-world-events-v016.json](validation/city-sandbox-world-events-v016.json)。GitHub及正式網站驗收已完成。
+
+正式發布：[22230a49](https://github.com/catbluestar/my-pages/commit/22230a493075abdd7ef674ae040033040c5b9857)；工程分支與main均已讀回。正式網站24份來源完整SHA與本機凍結版本一致，11個真Chrome流程全部通過，含新地形／分區拖畫、安全復原、全世界兩城事件、實際漲價交易、照護支出、事件IndexedDB重載及逐步恢復；既有農牧、物流、天氣、畫面／手機與隨機地圖保持。公開證據：[validation/city-sandbox-world-events-v016-public.json](validation/city-sandbox-world-events-v016-public.json)。本批工程完成，長期平衡、建物／樹木精修與整體美術／文明品質持續開放。
