@@ -38,7 +38,7 @@ function moveBuildingTool(x,y) {
 
 function redistributeShops(){if(mode!=='god'||jumping||transitioning||room)return;let ids=Object.keys(shops),done=[],moved=0,remaining=0;const conflict=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y)<(a.type===b.type?10:5);for(const id of ids){let sh=shops[id];if(done.some(other=>conflict(sh,shops[other]))){let old={x:sh.x,y:sh.y};const p=construct(sh.type,0);if(p){Object.assign(at(old.x,old.y),{type:'grass',growth:0,level:1});sh.x=p.x;sh.y=p.y;invalidate();moved++}else remaining++}done.push(id)}branchListSignature='';$('redistributeInfo').textContent='已搬遷 '+moved+' 間'+(remaining?'；尚有 '+remaining+' 間待安排，請開拓區域後再操作。':'；間距符合新規則。');if(moved)note('城市重新規劃：'+moved+' 間設施遷址，原有店主與庫存保留');commercePanel();return {moved,remaining}}
 
-function controls(){$('mode').textContent=mode==='god'?'降臨世界':'返回上帝模式';$('tools').replaceChildren();const options=mode==='god'?[['inspect','觀察'],['relocate','搬遷'],['grass','草地'],['water','河道／護城河'],['tree','森林'],['farm','農田'],['pasture','牧場 4×4'],['warehouse','倉庫 2×2'],['house','住宅 1×1'],['house2','住宅 2×2'],['house3','住宅 3×3'],['road','道路／橋'],['fence','圍欄'],['wall','城市圍牆'],['lamp','路燈'],['rock','礦石區'],['npc','新增居民'],['food','投放糧食']]:room?[['up','↑'],['left','←'],['down','↓'],['right','→'],['interact','E 交易 / 互動'],['leave','門口離開'],['eat','吃麵包'],['meal','吃糧食']]:[['up','↑'],['left','←'],['down','↓'],['right','→'],['plant','種植'],['harvest','採收'],['feedAnimals','餵養牲畜'],['collectAnimals','收取畜產'],['gather','採集'],['mine','採礦'],['interact','互動'],['trade','出售糧食'],['eat','吃麵包'],['meal','吃糧食'],['rest','休息']];for(const [id,label] of options){let b=document.createElement('button');b.textContent=label;setArtIcon(b,({house:'housing',house2:'housing',house3:'housing',road:'logistics',tree:'gather',npc:'people',lamp:'weather',grass:'weather',water:'weather',rock:'mine',food:'eat',relocate:'relocate',interact:'talk',meal:'eat',harvest:'harvest',gather:'gather',mine:'mine',trade:'trade',rest:'rest',plant:'plant',inspect:'inspect'})[id]||id);if(mode==='god'){b.classList.toggle('active',id===tool);b.setAttribute('aria-pressed',String(id===tool))}b.onclick=()=>{if(mode==='player')act(id);else{tool=id;moveSelection=null;zoneBrush='';$('zonePaint').value='';controls()}};$('tools').append(b)}addAgricultureControls();if(mode==='god'){addWeatherControls();$('hint').textContent=tool==='relocate'?'點選住宅、農田或設施，再點同城空地搬遷。':'道路跨河會成為橋。住宅從左下角放置，居民新建住宅會預留升級空間。'}}
+function controls(){$('mode').textContent=mode==='god'?'降臨世界':'返回上帝模式';$('tools').replaceChildren();const options=mode==='god'?[['inspect','觀察'],['relocate','搬遷'],['grass','草地'],['water','河道／護城河'],['lake','湖泊'],['island','島嶼'],['sand','沙灘'],['tree','森林'],['farm','農田'],['pasture','牧場 4×4'],['warehouse','倉庫 2×2'],['house','住宅 1×1'],['house2','住宅 2×2'],['house3','住宅 3×3'],['road','道路／橋'],['fence','圍欄'],['wall','城市圍牆'],['lamp','路燈'],['rock','礦石區'],['npc','新增居民'],['food','投放糧食']]:room?[['up','↑'],['left','←'],['down','↓'],['right','→'],['interact','E 交易 / 互動'],['leave','門口離開'],['eat','吃麵包'],['meal','吃糧食']]:[['up','↑'],['left','←'],['down','↓'],['right','→'],['plant','種植'],['harvest','採收'],['feedAnimals','餵養牲畜'],['collectAnimals','收取畜產'],['gather','採集'],['mine','採礦'],['interact','互動'],['trade','出售糧食'],['eat','吃麵包'],['meal','吃糧食'],['rest','休息']];for(const [id,label] of options){let b=document.createElement('button');b.textContent=label;setArtIcon(b,({house:'housing',house2:'housing',house3:'housing',road:'logistics',tree:'gather',npc:'people',lamp:'weather',grass:'weather',water:'weather',rock:'mine',food:'eat',relocate:'relocate',interact:'talk',meal:'eat',harvest:'harvest',gather:'gather',mine:'mine',trade:'trade',rest:'rest',plant:'plant',inspect:'inspect'})[id]||id);if(mode==='god'){b.classList.toggle('active',id===tool);b.setAttribute('aria-pressed',String(id===tool))}b.onclick=()=>{if(mode==='player')act(id);else{tool=id;moveSelection=null;zoneBrush='';$('zonePaint').value='';controls()}};$('tools').append(b)}addAgricultureControls();if(mode==='god'){addWeatherControls();$('hint').textContent=tool==='relocate'?'點選住宅、農田或設施，再點同城空地搬遷。':'道路跨河會成為橋。住宅從左下角放置，居民新建住宅會預留升級空間。'}}
 
 function act(a){if(jumping||transitioning||$('shop').open||$('saveManager').open)return;if(room){actInterior(a);return}if(['feedAnimals','collectAnimals','cullAnimal'].includes(a)){playerPastureAction(({feedAnimals:'feed',collectAnimals:'collect',cullAnimal:'cull'})[a]);return}let dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};if(dirs[a]){let [dx,dy]=dirs[a];ensureExplorable(player.x+dx,player.y+dy);if(walk(player.x+dx,player.y+dy)){player.x+=dx;player.y+=dy;sound.effect('step',performance.now())}return}let near=nearPlayerTiles();if(a==='plant'){let t=at(player.x,player.y);if(t.type==='grass'&&!t.streetLamp&&!housingReservation(player.x,player.y)){Object.assign(t,{type:'farm',growth:0,cropId:player.cropChoice,cropLocked:true,city:cityAt(player.x,player.y)});invalidate();art.trigger(player,'farm',{x:player.x,y:player.y})}}
 if(a==='harvest'){let f=near.find(o=>o.t.type==='farm'&&o.t.growth>=100);if(f&&player.energy>=2){const result=harvestField(f.t,(player.hoe?6:4)+careerRank('farming'),player);player.energy-=2;art.trigger(player,'farm',f);gainCareer('farming');note('玩家採收'+GenesisAgriculture.crop(result.id).name+'，取得'+(result.feed?result.feed+'飼料':result.food+'糧食'))}}
@@ -93,7 +93,7 @@ canvas.addEventListener('pointermove',event=>{
 canvas.addEventListener('lostpointercapture',event=>{
   if(jumpPan?.id===event.pointerId)jumpPan=null;
 });
-canvas.onclick=e=>{if(suppressMapClick)return;let r=canvas.getBoundingClientRect(),v=getView(),x=Math.floor(v.x+(e.clientX-r.left)/r.width*40/cam.z),y=Math.floor(v.y+(e.clientY-r.top)/r.height*24/cam.z);if(jumping||transitioning||simulationBusy&&tool!=='inspect'||!inside(x,y)||mode!=='god')return;if(zoneBrush){if(!housingReservation(x,y)||['auto','residential'].includes(zoneBrush))at(x,y).zone=zoneBrush;return}if(tool==='inspect'){selected=npcs.find(n=>!indoorNPC(n)&&n.x===x&&n.y===y)||null;$('inspect').textContent=selected?'':'此處沒有居民'}else if(tool==='npc')withCity(cityAt(x,y),()=>spawn(x,y));else if(tool==='food'){withCity(cityAt(x,y),()=>food+=20);note('玩家投入糧食')}else if(tool==='relocate')moveBuildingTool(x,y);else{const before=worldRevision;editMapTile(x,y,tool);if(worldRevision!==before)sound.effect('build',performance.now())}};
+canvas.onclick=e=>{if(suppressMapClick)return;let r=canvas.getBoundingClientRect(),v=getView(),x=Math.floor(v.x+(e.clientX-r.left)/r.width*40/cam.z),y=Math.floor(v.y+(e.clientY-r.top)/r.height*24/cam.z);if(jumping||transitioning||simulationBusy&&tool!=='inspect'||!inside(x,y)||mode!=='god')return;if(zoneBrush){if(!housingReservation(x,y)||['auto','residential'].includes(zoneBrush))at(x,y).zone=zoneBrush;return}if(tool==='inspect'){selected=npcs.find(n=>!indoorNPC(n)&&n.x===x&&n.y===y)||null;$('inspect').textContent=selected?'':'此處沒有居民'}else if(tool==='npc')withCity(cityAt(x,y),()=>spawn(x,y));else if(tool==='food'){withCity(cityAt(x,y),()=>food+=20);note('玩家投入糧食')}else if(tool==='relocate')moveBuildingTool(x,y);else if(terrainBrushTools.has(tool)){if(beginTerrainStroke(x,y))finishTerrainStroke()}else{const before=worldRevision;editMapTile(x,y,tool);if(worldRevision!==before)sound.effect('build',performance.now())}};
 $('zoomIn').onclick=()=>cam.z=clamp(cam.z*1.3,.15,3);
 $('zoomOut').onclick=()=>cam.z=clamp(cam.z/1.3,.15,3);
 $('overview').onclick=()=>{const zoom=Math.min(40/W,24/H);if(GenesisStream.is(world))cam.z=Math.max(.15,zoom);else cam={x:W/2,y:H/2,z:zoom}};
@@ -128,6 +128,7 @@ $('load').onclick=async()=>{if(transitioning||jumping||saving||simulationBusy)re
 $('reset').onclick=()=>{if(transitioning||jumping||simulationBusy)return;if(confirm('建立新世界？目前未儲存的進度將消失。'))init()};
 $('jump').onclick=()=>{if(mode!=='god'){$('jumpNotice').textContent='請先返回上帝模式再跳越';return}let n=Number($('jumpDays').value);if(!Number.isInteger(n)||n<1||n>90){$('jumpNotice').textContent='請輸入 1–90 的整數天數';return}jumpDays(n).catch(e=>{$('jumpNotice').textContent='模擬中斷：'+e.message})};
 $('cancelJump').onclick=()=>{cancelJump=true};
+setupTerrainBrushUI();
 }
 
 
@@ -137,11 +138,110 @@ function validWorldShape(data){
  return data.world.length===(data.W||40)*(data.H||24);
 }
 
-function applySavedRecord(record){let d=record?.data;if(!d||!validWorldShape(d)||!GenesisCivilization.validState(d))throw Error();art.reset();simulationMode=d.simulationMode==='auto'?'auto':'full';worldIndexDirty=true;worldRevision++;nearestShopLists.clear();playerInput.clear();minutePart=Number.isInteger(d.minutePart)&&d.minutePart>=0&&d.minutePart<10?d.minutePart:0;terrainVersion=d.terrainVersion||1;policy={tax:'normal',services:'normal',...d.policy};budgetReport=d.budgetReport||{tax:0,spent:0};travelIntents=new WeakMap();clockScheduler.reset();motion.reset();indoorMotion.reset();W=d.W||40;H=d.H||24;seed=d.seed||1;nextShop=d.nextShop||1;cam=d.cam||{x:20,y:12,z:1};godCamera=null;moveSelection=null;shopSiteFailures.clear();invalidate();({world,npcs,player,food,wood,time,price,logs,weather,ore,shops,fiber,treasury,nextId}=d);if(d.streamWorld){world=GenesisStream.view(d);cam.z=Math.max(.15,cam.z)}clearRoom();if(mode==='player'){godCamera={...cam};cam={x:player.x+.5,y:player.y+.5,z:2}}if(!d.bridgeVersion)for(const [i,tile]of world.entries()){if(tile.type==='road'){const generated=generateTile(i%W,Math.floor(i/W));if(generated.type==='bridge')Object.assign(world[i],{type:'bridge',bridgeAxis:generated.bridgeAxis})}}chunkWorld.rebuild(world,W,H);cities=d.cities||{capital:GenesisCivilization.city('capital','翠河城',24,12)};territoryOwner=null;villageProfiles.clear();if(!d.cities)GenesisCivic.ensure(cities.capital).mode='manual';weatherOverride=d.weatherOverride&&Object.hasOwn(weatherNames,d.weatherOverride.type)&&Number.isSafeInteger(d.weatherOverride.until)?d.weatherOverride:null;updateWeather();activeCity='capital';selectedCity=cities[d.selectedCity]?d.selectedCity:'capital';nextCity=d.nextCity||1;caravans=d.caravans||[];lastFounded=d.lastFounded??time;for(const n of npcs)n.city=d.cities?(n.city||'capital'):'capital';for(const sh of Object.values(shops))sh.city=d.cities?(sh.city||'capital'):'capital';syncCity();npcIndex.clear();for(const n of npcs)npcIndex.set(n.id,n);census=d.census||{births:0,arrivals:0,departures:0,retired:0,treatments:0,lessons:0};lastExpansion=d.lastExpansion??-144;branchListSignature='';branchKey='';player.health??=100;player.ore??=0;for(const n of npcs){GenesisVillage.ensure(n,seed);n.ageTick??=time;n.lifespan??=78+n.id%13;n.friend??=null;n.affinity??=0;n.lastLesson??=-144;n.lastCare??=-144;if(n.age>=65&&n.job!=='退休居民')retire(n)}for(const id of Object.keys(shops))shops[id].type=shops[id].type||id;selected=null;$('inspect').textContent='點擊居民查看狀態';syncCity();initializeAgriculture(false);initializeLogistics();initializeCommerce();initializeLife();initializeGovernance(false);controls();$('saveName').value=record.name;$('saveStatus').textContent='讀取成功';note('讀取成功')}
+function applySavedRecord(record){let d=record?.data;if(!d||!validWorldShape(d)||!GenesisCivilization.validState(d))throw Error();art.reset();simulationMode=d.simulationMode==='auto'?'auto':'full';worldIndexDirty=true;worldRevision++;nearestShopLists.clear();playerInput.clear();minutePart=Number.isInteger(d.minutePart)&&d.minutePart>=0&&d.minutePart<10?d.minutePart:0;terrainVersion=d.terrainVersion||1;policy={tax:'normal',services:'normal',...d.policy};budgetReport=d.budgetReport||{tax:0,spent:0};travelIntents=new WeakMap();clockScheduler.reset();motion.reset();indoorMotion.reset();W=d.W||40;H=d.H||24;seed=d.seed||1;nextShop=d.nextShop||1;cam=d.cam||{x:20,y:12,z:1};godCamera=null;moveSelection=null;shopSiteFailures.clear();invalidate();({world,npcs,player,food,wood,time,price,logs,weather,ore,shops,fiber,treasury,nextId}=d);if(d.streamWorld){world=GenesisStream.view(d);cam.z=Math.max(.15,cam.z)}clearRoom();if(mode==='player'){godCamera={...cam};cam={x:player.x+.5,y:player.y+.5,z:2}}if(!d.bridgeVersion)for(const [i,tile]of world.entries()){if(tile.type==='road'){const generated=generateTile(i%W,Math.floor(i/W));if(generated.type==='bridge')Object.assign(world[i],{type:'bridge',bridgeAxis:generated.bridgeAxis})}}chunkWorld.rebuild(world,W,H);cities=d.cities||{capital:GenesisCivilization.city('capital','翠河城',24,12)};territoryOwner=null;villageProfiles.clear();if(!d.cities)GenesisCivic.ensure(cities.capital).mode='manual';weatherOverride=d.weatherOverride&&Object.hasOwn(weatherNames,d.weatherOverride.type)&&Number.isSafeInteger(d.weatherOverride.until)?d.weatherOverride:null;updateWeather();activeCity='capital';selectedCity=cities[d.selectedCity]?d.selectedCity:'capital';nextCity=d.nextCity||1;caravans=d.caravans||[];lastFounded=d.lastFounded??time;for(const n of npcs)n.city=d.cities?(n.city||'capital'):'capital';for(const sh of Object.values(shops))sh.city=d.cities?(sh.city||'capital'):'capital';syncCity();npcIndex.clear();for(const n of npcs)npcIndex.set(n.id,n);census=d.census||{births:0,arrivals:0,departures:0,retired:0,treatments:0,lessons:0};lastExpansion=d.lastExpansion??-144;branchListSignature='';branchKey='';player.health??=100;player.ore??=0;for(const n of npcs){GenesisVillage.ensure(n,seed);n.ageTick??=time;n.lifespan??=78+n.id%13;n.friend??=null;n.affinity??=0;n.lastLesson??=-144;n.lastCare??=-144;if(n.age>=65&&n.job!=='退休居民')retire(n)}for(const id of Object.keys(shops))shops[id].type=shops[id].type||id;selected=null;$('inspect').textContent='點擊居民查看狀態';syncCity();initializeAgriculture(false);initializeLogistics();initializeCommerce();initializeLife();initializeGovernance(false);initializeWorldEvents(d.worldEvents,false);initializeGrowthPlanning(true);resetTerrainHistory();controls();$('saveName').value=record.name;$('saveStatus').textContent='讀取成功';note('讀取成功')}
 
 
 let simulationLockedControls=[];
 function setSimulationLock(locked){
- if(locked){simulationLockedControls=[...document.querySelectorAll('#reset,#load,#expand,#foundCity,#mode,#jump,#offlineEnabled,#resumeOffline,#skipOffline')].map(element=>({element,disabled:element.disabled}));for(const item of simulationLockedControls)item.element.disabled=true}
+ if(locked){simulationLockedControls=[...document.querySelectorAll('#reset,#load,#expand,#foundCity,#mode,#jump,#offlineEnabled,#resumeOffline,#skipOffline,#triggerWorldEvent,#stopWorldEvent,#autoWorldEvents,#eventResponse,#terrainSize,#terrainShape,#terrainUndo,#terrainRedo,#paintResidential,#paintCommercial,#paintIndustry')].map(element=>({element,disabled:element.disabled}));for(const item of simulationLockedControls)item.element.disabled=true}
  else{for(const item of simulationLockedControls)item.element.disabled=item.disabled;simulationLockedControls=[]}
+}
+
+const terrainBrushTools=new Set(['grass','sand','water','tree','rock','road','lake','island']);
+const terrainEditor={size:1,shape:'circle',hover:null,stroke:null,pan:null,space:false,history:[],redo:[],world:null,occupied:null,occupiedAt:-Infinity};
+function resetTerrainHistory(){terrainEditor.history=[];terrainEditor.redo=[];terrainEditor.stroke=null;terrainEditor.hover=null;terrainEditor.world=null;terrainEditor.occupied=null}
+function terrainBrushActive(){return mode==='god'&&!room&&!jumping&&!transitioning&&!simulationBusy&&!$('saveManager').open&&!$('shop').open&&(!!zoneBrush||terrainBrushTools.has(tool))}
+function terrainPointer(event){const r=canvas.getBoundingClientRect(),v=getView();return {x:Math.floor(v.x+(event.clientX-r.left)/r.width*40/cam.z),y:Math.floor(v.y+(event.clientY-r.top)/r.height*24/cam.z)}}
+function terrainOccupied(){const now=performance.now();if(!terrainEditor.occupied||now-terrainEditor.occupiedAt>150){terrainEditor.occupied=occupiedCells();terrainEditor.occupiedAt=now}return terrainEditor.occupied}
+function terrainBrushCells(x,y){
+ const r=(terrainEditor.size-1)/2,cells=[];
+ for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){
+  const distance=Math.hypot(dx,dy);if(terrainEditor.shape==='circle'&&distance>r+.3)continue;
+  let type=tool;if(type==='lake')type=r&&distance>r-.8?'sand':'water';if(type==='island')type=r&&distance>r-.8?'sand':'grass';
+  cells.push({x:x+dx,y:y+dy,type});
+ }
+ return cells;
+}
+function terrainCellAllowed(p,occupied=terrainOccupied()){
+ if(!inside(p.x,p.y))return false;const tile=at(p.x,p.y);
+ if(zoneBrush)return !housingReservation(p.x,p.y)||['auto','residential'].includes(zoneBrush);
+ if(occupied.has(p.y*W+p.x)||['house','hall','pasture','warehouse','building-part','fence','wall'].includes(tile.type)||isShop(tile.type))return false;
+ if(housingReservation(p.x,p.y))return false;
+ const next=p.type==='water'&&isRoad(tile.type)?'bridge':p.type;
+ if(pastureReservation(p.x,p.y)&&!['grass','sand','road','bridge'].includes(next))return false;
+ if(tile.streetLamp&&!['grass','sand','road','bridge'].includes(next))return false;
+ return !(tile.type==='water'&&['tree','rock'].includes(next));
+}
+function terrainSignature(tile,fields){return JSON.stringify(fields.map(k=>[k,tile[k]??null]))}
+function terrainHistoryApply(command,undo){
+ if(command.world!==world)return false;const occupied=occupiedCells();
+ for(const e of command.entries){if(!inside(e.x,e.y)||terrainSignature(at(e.x,e.y),e.fields)!==terrainSignature(undo?e.after:e.before,e.fields))return false;const source=undo?e.before:e.after;if(e.fields.includes('type')&&blocked.includes(source.type)&&(occupied.has(e.y*W+e.x)||housingReservation(e.x,e.y)||pastureReservation(e.x,e.y)))return false}
+ for(const e of command.entries){const tile=at(e.x,e.y),source=undo?e.before:e.after;for(const key of e.fields){if(Object.hasOwn(source,key))tile[key]=source[key];else delete tile[key]}}
+ invalidate();return true;
+}
+function undoTerrain(redo=false){
+ if(mode!=='god'||room||transitioning||jumping||simulationBusy||terrainEditor.stroke||$('saveManager').open||$('shop').open)return false;
+ const from=redo?terrainEditor.redo:terrainEditor.history,to=redo?terrainEditor.history:terrainEditor.redo,command=from.at(-1);if(!command)return false;
+ if(!terrainHistoryApply(command,!redo)){$('terrainNotice').textContent='這一筆之後已有生產或建設，保留目前世界，無法復原。';return false}
+ from.pop();to.push(command);$('terrainNotice').textContent=redo?'已重做這筆地形。':'已復原這筆地形。';refreshTerrainEditorUI();return true;
+}
+function paintTerrainDab(x,y){
+ const stroke=terrainEditor.stroke;if(!stroke||stroke.world!==world)return;let count=0;
+ for(const p of terrainBrushCells(x,y)){
+  if(stroke.entries.size>=1024)break;if(!terrainCellAllowed(p,stroke.occupied))continue;
+  const tile=at(p.x,p.y),fields=zoneBrush?['zone']:['type','growth','stock','city','streetLamp','bridgeAxis','cropId','cropLocked'];
+  const key=p.x+','+p.y,before=Object.fromEntries(fields.filter(k=>tile[k]!==undefined).map(k=>[k,tile[k]]));
+  if(zoneBrush)tile.zone=zoneBrush;
+  else{
+   const crossing=p.type==='water'&&isRoad(tile.type)||p.type==='road'&&['water','bridge'].includes(tile.type),type=crossing?'bridge':p.type;
+   Object.assign(tile,{type,growth:0,stock:24,city:cityAt(p.x,p.y),streetLamp:!!tile.streetLamp&&['grass','sand','road','bridge'].includes(type)});
+   if(type==='bridge')tile.bridgeAxis=tile.bridgeAxis||crossingAxis(p.x,p.y);else delete tile.bridgeAxis;
+   delete tile.cropId;delete tile.cropLocked;
+  }
+  const after=Object.fromEntries(fields.filter(k=>tile[k]!==undefined).map(k=>[k,tile[k]]));
+  if(terrainSignature(before,fields)===terrainSignature(after,fields))continue;
+  const old=stroke.entries.get(key);stroke.entries.set(key,{x:p.x,y:p.y,fields,before:old?.before||before,after});count++;
+ }
+ if(count)invalidate();stroke.last={x,y};$('terrainNotice').textContent='本筆已整理 '+stroke.entries.size+' 格'+(stroke.entries.size>=1024?'，放開後可繼續。':'；建築、入口及居民位置會保留。');
+}
+function beginTerrainStroke(x,y){
+ if(!terrainBrushActive())return false;if(terrainEditor.world!==world){resetTerrainHistory();terrainEditor.world=world}
+ terrainEditor.occupied=null;terrainEditor.stroke={world,paused,entries:new Map(),occupied:terrainOccupied(),last:{x,y}};paused=true;suppressMapClick=true;paintTerrainDab(x,y);return true;
+}
+function finishTerrainStroke(cancel=false){
+ const s=terrainEditor.stroke;if(!s)return;
+ if(s.entries.size){const command={world:s.world,entries:[...s.entries.values()]};if(cancel)terrainHistoryApply(command,true);else{terrainEditor.history.push(command);if(terrainEditor.history.length>12)terrainEditor.history.shift();terrainEditor.redo=[]}}
+ terrainEditor.stroke=null;paused=s.paused;suppressMapClick=true;refreshTerrainEditorUI();
+}
+function refreshTerrainEditorUI(){
+ if(!$('terrainBrushPanel'))return;$('terrainBrushPanel').hidden=mode!=='god'||!!room;
+ $('terrainUndo').disabled=!terrainEditor.history.length||!!terrainEditor.stroke||jumping||simulationBusy;
+ $('terrainRedo').disabled=!terrainEditor.redo.length||!!terrainEditor.stroke||jumping||simulationBusy;
+}
+function setupTerrainBrushUI(){
+ const panel=document.createElement('section');panel.id='terrainBrushPanel';panel.className='terrain-brush-panel';
+ panel.innerHTML='<label>筆刷範圍<select id="terrainSize"><option value="1">1 格</option><option value="3">3 格</option><option value="5">5 格</option><option value="9">9 格</option></select></label><label>形狀<select id="terrainShape"><option value="circle">圓形</option><option value="square">方形</option></select></label><button id="terrainUndo">復原地形</button><button id="terrainRedo">重做地形</button><span id="terrainNotice" role="status">選地形後拖曳繪製；觀察工具拖曳可移動鏡頭，空白鍵或中鍵也可拖曳。</span>';
+ if(typeof $('tools').after==='function')$('tools').after(panel);else $('panel-policy').append(panel);
+ $('terrainSize').value='1';$('terrainShape').value='circle';$('terrainSize').onchange=()=>{const n=Number($('terrainSize').value);terrainEditor.size=[1,3,5,9].includes(n)?n:1};$('terrainShape').onchange=()=>terrainEditor.shape=$('terrainShape').value==='square'?'square':'circle';$('terrainUndo').onclick=()=>undoTerrain();$('terrainRedo').onclick=()=>undoTerrain(true);
+ canvas.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||mode!=='god'||room||jumping||transitioning||simulationBusy)return;
+  canvas.focus({preventScroll:true});
+  if(e.button===1||e.button===2||terrainEditor.space||tool==='inspect'&&!zoneBrush){const r=canvas.getBoundingClientRect();terrainEditor.pan={id:e.pointerId,x:e.clientX,y:e.clientY,camX:cam.x,camY:cam.y,sx:40/(cam.z*r.width),sy:24/(cam.z*r.height),moved:false};canvas.setPointerCapture(e.pointerId);return}
+  if(e.button!==0)return;const p=terrainPointer(e);if(beginTerrainStroke(p.x,p.y)){canvas.setPointerCapture(e.pointerId);e.preventDefault()}
+ });
+ canvas.addEventListener('pointermove',e=>{
+  if(!e.isPrimary)return;const p=terrainPointer(e);terrainEditor.hover=p;
+  const pan=terrainEditor.pan;if(pan?.id===e.pointerId){if(Math.hypot(e.clientX-pan.x,e.clientY-pan.y)>4)pan.moved=true;if(pan.moved){suppressMapClick=true;cam.x=clamp(pan.camX-(e.clientX-pan.x)*pan.sx,0,W);cam.y=clamp(pan.camY-(e.clientY-pan.y)*pan.sy,0,H)}return}
+  const stroke=terrainEditor.stroke;if(!stroke)return;const previous=stroke.last,distance=Math.max(Math.abs(p.x-previous.x),Math.abs(p.y-previous.y)),steps=Math.min(64,distance);
+  for(let i=1;i<=steps;i++)paintTerrainDab(Math.round(previous.x+(p.x-previous.x)*i/steps),Math.round(previous.y+(p.y-previous.y)*i/steps));
+ });
+ const release=e=>{if(terrainEditor.pan?.id===e.pointerId){suppressMapClick=terrainEditor.pan.moved||e.button!==0;terrainEditor.pan=null}finishTerrainStroke();if(canvas.hasPointerCapture?.(e.pointerId))canvas.releasePointerCapture(e.pointerId)};
+ canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',e=>{finishTerrainStroke(true);terrainEditor.pan=null});canvas.addEventListener('pointerleave',()=>{if(!terrainEditor.stroke&&!terrainEditor.pan)terrainEditor.hover=null});
+ canvas.addEventListener('contextmenu',e=>{if(mode==='god')e.preventDefault()});
+ window.addEventListener('keydown',e=>{if(mode!=='god'||e.altKey||$('saveManager').open||$('shop').open||['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName))return;if(e.code==='Space'&&!e.ctrlKey&&!e.metaKey){terrainEditor.space=true;e.preventDefault()}if((e.ctrlKey||e.metaKey)&&['z','y'].includes(e.key.toLowerCase())){e.preventDefault();undoTerrain(e.key.toLowerCase()==='y'||e.shiftKey)}if(e.key==='Escape')finishTerrainStroke(true)});
+ window.addEventListener('keyup',e=>{if(e.code==='Space')terrainEditor.space=false});window.addEventListener('blur',()=>{terrainEditor.space=false;finishTerrainStroke();terrainEditor.pan=null});
+}
+function drawTerrainBrushPreview(view){
+ if(!terrainBrushActive()||!terrainEditor.hover)return;const occupied=terrainOccupied();ctx.save();ctx.lineWidth=1;ctx.globalAlpha=.65;
+ for(const p of terrainBrushCells(terrainEditor.hover.x,terrainEditor.hover.y)){if(!inside(p.x,p.y))continue;ctx.strokeStyle=terrainCellAllowed(p,occupied)?'#ffe39b':'#d77b70';ctx.strokeRect((p.x-view.x)*S*cam.z+.5,(p.y-view.y)*S*cam.z+.5,S*cam.z-1,S*cam.z-1)}ctx.restore();
 }

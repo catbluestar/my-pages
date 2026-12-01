@@ -59,7 +59,7 @@ function findCitySite(origin,frontier) {
 // real connection to a suitable clearing; existing worlds retain their rules.
 function findNaturalCitySite(origin,frontier){
  const occupied=occupiedCells(),candidates=[];
- for(let y=Math.max(5,origin.y-80);y<Math.min(H-5,origin.y+81);y+=3)for(let x=Math.max(20,origin.x-80);x<Math.min(W-7,origin.x+81);x+=3){
+ for(let y=Math.max(5,origin.y-80);y<Math.min(H-5,origin.y+81);y+=3)for(let x=Math.max(terrainVersion>=5?6:20,origin.x-80);x<Math.min(W-7,origin.x+81);x+=3){
   if(frontier&&x<frontier.width&&y<frontier.height||Object.values(cities).some(c=>Math.abs(c.x-x)+Math.abs(c.y-y)<32))continue;
   if(!['grass','sand','road'].includes(at(x,y).type))continue;
   const road=[];for(let a=x-5;a<=x+5;a++)road.push({x:a,y});

@@ -195,6 +195,7 @@ function draw(){
   for(const {x,y} of lamps)lightStreetLamp((x-view.x*S)*cam.z,(y-view.y*S)*cam.z,cam.z);
  }
  drawWeather(view);
+ drawTerrainBrushPreview(view);
  if(mode==='player'&&!transitioning)drawShopEntryHint(view);
 }
 function drawShopEntryHint(view){

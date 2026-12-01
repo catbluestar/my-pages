@@ -1,0 +1,221 @@
+{
+  "status": "passed",
+  "scope": "v0.16 local real Chrome; long Node simulations and publication still pending",
+  "programs": [
+    {
+      "test": "city-sandbox-browser.cjs",
+      "exit": 0,
+      "seconds": 6.41,
+      "source": "local frozen source"
+    },
+    {
+      "test": "visual-polish-browser.cjs",
+      "exit": 0,
+      "seconds": 5.35,
+      "source": "local frozen source"
+    },
+    {
+      "test": "render-quality-browser.cjs",
+      "exit": 0,
+      "seconds": 8.34,
+      "source": "local frozen source"
+    },
+    {
+      "test": "shop-entry-browser.cjs",
+      "exit": 0,
+      "seconds": 14.05,
+      "source": "local frozen source"
+    },
+    {
+      "test": "pasture-space-browser.cjs",
+      "exit": 0,
+      "seconds": 5.96,
+      "source": "local frozen source"
+    },
+    {
+      "test": "agriculture-browser.cjs",
+      "exit": 0,
+      "seconds": 3.75,
+      "source": "local frozen source"
+    },
+    {
+      "test": "weather-browser.cjs",
+      "exit": 0,
+      "seconds": 5.53,
+      "source": "local frozen source"
+    },
+    {
+      "test": "logistics-browser.cjs",
+      "exit": 0,
+      "seconds": 3.67,
+      "source": "local frozen source"
+    },
+    {
+      "test": "life-governance-browser.cjs",
+      "exit": 0,
+      "seconds": 4.03,
+      "source": "local frozen source"
+    },
+    {
+      "test": "world-offline-audio-browser.cjs",
+      "exit": 0,
+      "seconds": 13.11,
+      "source": "local frozen source"
+    },
+    {
+      "test": "world-diversity-browser.cjs",
+      "exit": 0,
+      "seconds": 10.72,
+      "source": "local frozen source"
+    },
+    {
+      "test": "browser.cjs",
+      "exit": 0,
+      "seconds": 18.99,
+      "source": "local frozen source"
+    },
+    {
+      "test": "art-browser.cjs",
+      "exit": 0,
+      "seconds": 5.21,
+      "source": "local frozen source"
+    },
+    {
+      "test": "art-crops.cjs",
+      "exit": 0,
+      "seconds": 7.13,
+      "source": "local frozen source"
+    },
+    {
+      "test": "visual-assets.cjs",
+      "exit": 0,
+      "seconds": 1.87,
+      "source": "local frozen source"
+    },
+    {
+      "test": "long-browser.cjs",
+      "exit": 0,
+      "seconds": 50.3,
+      "source": "local frozen source"
+    }
+  ],
+  "eventsAndTerrain": {
+    "status": "passed",
+    "url": "http://127.0.0.1:62099",
+    "scope": "real terrain mouse/keyboard controls and a controlled two-city event, not natural population growth",
+    "terrain": {
+      "lakeIslandDrag": true,
+      "undoRedoKeyboard": true,
+      "previewPure": true,
+      "inspectPan": true,
+      "zonePlanning": true
+    },
+    "towns": {
+      "cities": [
+        "capital",
+        "city-1"
+      ],
+      "market": "market",
+      "quote": 1,
+      "cash": 2010
+    },
+    "effects": {
+      "cash": 2010,
+      "cases": 4,
+      "ill": 2,
+      "lostWork": 48,
+      "spending": 1,
+      "valid": true
+    },
+    "trade": {
+      "raisedQuote": 2,
+      "realCounterPurchase": true,
+      "moneyConserved": true
+    },
+    "activeEventIndexedDBRestore": true,
+    "recoveryToBaselinePressure": true,
+    "mobile390": true,
+    "audit": {
+      "ready": 236,
+      "loading": 0,
+      "waiting": 0,
+      "error": 0
+    },
+    "errors": [],
+    "httpErrors": []
+  },
+  "chrome120GameDays": {
+    "status": "passed",
+    "scope": "real Chrome actual UI 90+30-day time skip using same cooperative minute simulation; not 120 days of real wall time",
+    "wallMilliseconds": 47296,
+    "seed": 507784374,
+    "samples": [
+      {
+        "time": 12960,
+        "day": 91,
+        "population": 394,
+        "cities": 1,
+        "frames": 1635,
+        "currency": 2010,
+        "valid": true,
+        "farms": 196,
+        "pastures": 1,
+        "typedFarms": true,
+        "finite": true,
+        "uniqueIds": 394,
+        "heap": 25558903,
+        "wallMilliseconds": 27132
+      },
+      {
+        "time": 17280,
+        "day": 121,
+        "population": 198,
+        "cities": 1,
+        "frames": 2789,
+        "currency": 2010,
+        "valid": true,
+        "farms": 196,
+        "pastures": 1,
+        "typedFarms": true,
+        "finite": true,
+        "uniqueIds": 198,
+        "heap": 34251431,
+        "wallMilliseconds": 18936
+      }
+    ],
+    "indexedDB120DayReload": "passed",
+    "mobile390": "passed",
+    "errors": [],
+    "httpErrors": []
+  },
+  "sourceSHA256": {
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "js/chunks.js": "1dec58bc775992c208f2cbeb2b424bc916baa2754dec0c03c63cb07785fc9d5e",
+    "js/city.js": "ec8f4128480d81270e5024d81b196a22abf5d9fd34e5f2eeba7d49577e8a4cb8",
+    "js/civilization.js": "f6d884cbcca0786471a4ec2c089d9f87a0ffa53578136a74eb757478c670b2f7",
+    "js/clock.js": "52358a12bf04eb2cea402beaa340fd2b5497b2648ac58687c3e858487a6836aa",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/economy.js": "f21e105a889f0b260a7c3fb8735e7066237ebb86057a6a5ab4c3114a34eee144",
+    "js/game.js": "aa96d5d27b0685d77b19d1f48c5b88ab3ff5d915005bf9bd1481aadc048acf74",
+    "js/input.js": "24413069d328c6ae38738926b1cf79c979287f73c19829bcbae8a624f17d98f2",
+    "js/interface.js": "314c68c82b59cfff23ce8abdba3fbe01c22de53a9e20d850de2e734b06150333",
+    "js/motion.js": "6a5a9cd870560c8fbe69509019caaa25976b5761abc212a19465c5f512867722",
+    "js/player-life.js": "86e4950f2130003fb5b51aea9b7eec9a53618b1a34270efffddbfa5592baa8f7",
+    "js/regions.js": "1d22cd7c63527d2a464c6ae48184244661c0623e90fab3a6e3a0eb1f7799c201",
+    "js/render.js": "57c09f94568936f9d938894bab945dd62c67df8fc1749baa7e4b6a9a719f5de0",
+    "js/scenes.js": "d44785d99d8c6d3ec8bb3cb9dca33ae50cfd0e98042c7e58585e9d94aad4686f",
+    "js/simulation.js": "68d75b16eab1b6b18fcfcb4ca49aa0effd2f21008c3de080644b1ff798608bfe",
+    "js/storage.js": "e875a1b24b049962066136facdd3d7aa4e79691f9021d6dc5cbb9581f5334773",
+    "js/village.js": "f238eadc24833091c227ad41eb289ee1a7bb48d5c1683a8c0d76be9c4991fb66",
+    "js/world-index.js": "d8f554b198970e16d838c6086bd6a22ae2124045ab7f986b166eb73b707107b3",
+    "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+    "assets/manifest.js": "6289ac5a618c7e1988d55e789e1d9bbe2bae4641da7ea1965c6f2f34d2cd2576",
+    "styles/game.css": "77aa484a2512d826f569d2636be2fb7b2c2500ce9b16bfa5c71437cd2d05fa69"
+  },
+  "limits": [
+    "120 game-day UI skip, not 120 real days",
+    "390px desktop Chrome emulation, not physical phone performance",
+    "No new artificial 10000-person endurance claim"
+  ]
+}

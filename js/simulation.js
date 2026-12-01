@@ -6,7 +6,7 @@ root.GenesisSimulation={tier,due};
 })(typeof window==='undefined'?globalThis:window);
 
 // Runtime adapter: extracted without changing function bodies or shared state.
-function* simulationSteps(){if(!minuteDriven){for(let i=0;i<9;i++){advanceCaravans();travel()}advanceCaravans()}time++;updateWeather();updateWaterSupplies();lifeCycle();updateResidentFamilies(time%144===0);
+function* simulationSteps(){if(!minuteDriven){for(let i=0;i<9;i++){advanceCaravans();travel()}advanceCaravans()}time++;scheduleWorldEvents();updateWeather();updateWaterSupplies();lifeCycle();updateResidentFamilies(time%144===0);
 const cold=coldWeather(), baseGrowth=growthRate[weather]*(cold&&weather!=='snow'?.65:1);
 const cropGrowth=Object.fromEntries(Object.values(cities).map(city=>[
   city.id,baseGrowth*(.3+.7*(city.waterSupply??100)/100)*(city.research.unlocked.includes('agriculture')?1.25:1)
@@ -14,7 +14,7 @@ const cropGrowth=Object.fromEntries(Object.values(cities).map(city=>[
 const index=ensureWorldIndex();for(const i of index.cells('farm')){const t=world[i];t.growth=Math.min(100,t.growth+(cropGrowth[t.city||'capital']??baseGrowth)*GenesisAgriculture.growth(t,Math.floor(minutes()/43200)%4,cities[t.city||'capital']?.waterSupply??100))}const stream=GenesisStream.store(world),growingTrees=stream?stream.modified('tree').map(p=>p.tile):index.cells('tree').map(i=>world[i]);for(const t of growingTrees)t.stock=Math.min(24,(t.stock??24)+.12)
 if(mode==='player'&&!jumping){player.hunger=clamp(player.hunger+(cold?.22:.15),0,100);player.health=clamp((player.health??100)+(player.hunger>85?-.2:player.hunger<40?.05:0)-(cold&&!player.coat?.04:0)-Math.max(0,(40-(cities[cityAt(player.x,player.y)].waterSupply??100))/40)*.08,1,100);player.energy=clamp(player.energy-(cold&&!player.coat?.15:.07),0,100)}
 const allResidents=npcs,groups=new Map(Object.keys(cities).map(id=>[id,[]]));for(const n of allResidents)groups.get(n.city||'capital')?.push(n);const {focus,forced}=simulationFocus(allResidents);simulationStats.near=0;simulationStats.far=0;simulationStats.cityWorkMs=0;simulationStats.maxCityMs=0;
-for(const id of Object.keys(cities)){const members=groups.get(id);const count=members.length;currentCityTier=GenesisSimulation.tier(cities[id],focus,forced,simulationMode);routinePlanning=GenesisSimulation.due(id,time,currentCityTier);simulationStats[currentCityTier]++;const cityStarted=performance.now();prepareRemoteCohort(cities[id],members,currentCityTier);try{withCity(id,()=>{npcs=members;updateCityEconomy();if(time%144===0){syncCity();const unlocked=GenesisCivilization.daily(cities[id],npcs,Object.values(shops).filter(sh=>(sh.city||'capital')===id));if(unlocked)note(cities[id].name+' 研發完成：'+GenesisCivilization.technologies[unlocked].name)}})}finally{npcs=allResidents}if(members.length>count)allResidents.push(...members.slice(count));npcs=allResidents;simulationStats.focusRevision=(simulationStats.focusRevision||0)+1;simulationStats.cityWorkMs+=performance.now()-cityStarted;simulationStats.maxCityMs=Math.max(simulationStats.maxCityMs,performance.now()-cityStarted);currentCityTier='near';routinePlanning=true;yield id}currentCityTier='near';routinePlanning=true;expirePlayerContract();
+for(const id of Object.keys(cities)){const members=groups.get(id);const count=members.length;currentCityTier=GenesisSimulation.tier(cities[id],focus,forced,simulationMode);routinePlanning=GenesisSimulation.due(id,time,currentCityTier);simulationStats[currentCityTier]++;const cityStarted=performance.now();prepareRemoteCohort(cities[id],members,currentCityTier);try{withCity(id,()=>{npcs=members;updateCityEconomy();if(time%144===0){syncCity();const unlocked=GenesisCivilization.daily(cities[id],npcs,Object.values(shops).filter(sh=>(sh.city||'capital')===id));if(unlocked)note(cities[id].name+' 研發完成：'+GenesisCivilization.technologies[unlocked].name)}})}finally{npcs=allResidents}if(members.length>count)allResidents.push(...members.slice(count));npcs=allResidents;simulationStats.focusRevision=(simulationStats.focusRevision||0)+1;simulationStats.cityWorkMs+=performance.now()-cityStarted;simulationStats.maxCityMs=Math.max(simulationStats.maxCityMs,performance.now()-cityStarted);currentCityTier='near';routinePlanning=true;yield id}currentCityTier='near';routinePlanning=true;if(GenesisWorldEvents.finish(worldEvents,time))note('世界事件結束，各城供應與生活逐步恢復');expirePlayerContract();
 if(time%144===0){autoTrade();if(time%(7*144)===0&&time-lastFounded>=2016)developSettlements()}
 }
 
@@ -83,4 +83,42 @@ function simulationFocus(residents=npcs){
   if(position.x>=focus.x-6&&position.x<=focus.x+focus.w+6&&position.y>=focus.y-6&&position.y<=focus.y+focus.h+6)forced.add(n.city||'capital');
  }
  return {focus,forced:[...forced]};
+}
+
+let worldEventMessage='';
+function initializeWorldEvents(saved=null,newWorld=false){
+ worldEvents=saved||GenesisWorldEvents.create(newWorld&&terrainVersion>=5);worldEventMessage='';
+ for(const city of Object.values(cities))GenesisWorldEvents.ensureCity(city);
+}
+function eventNoise(id,tick){return GenesisWorld.noise(seed+5107+worldEvents.nextId*731,id,tick)}
+function beginWorldEvent(kind,strength=1,days=3,automatic=false){
+ if(!automatic&&(mode!=='god'||simulationBusy||jumping||transitioning||room||$('saveManager').open))return false;
+ if(!GenesisWorldEvents.start(worldEvents,kind,strength,days,time))return false;
+ const groups=new Map(Object.keys(cities).map(id=>[id,[]]));for(const n of npcs)groups.get(n.city||'capital')?.push(n);
+ syncCity();
+ for(const city of Object.values(cities)){
+  const members=groups.get(city.id);GenesisWorldEvents.seedCity(worldEvents,city,members,time,eventNoise);
+  const market=GenesisWorldEvents.market(worldEvents,city.id);market.population=members.length;market.ill=members.filter(n=>GenesisWorldEvents.ill(n,time)).length;
+  const base=clamp(Math.round(30*members.length/(city.food+20)*(coldWeather()?1.32:1)),1,15);city.price=GenesisWorldEvents.foodPrice(worldEvents,city.id,base);
+  for(const n of members)if(GenesisWorldEvents.ill(n,time)){travelIntents.delete(n);delete n.remoteJourney}
+ }
+ price=cities[activeCity].price;worldEventMessage='全世界進入'+GenesisWorldEvents.kinds[kind].name+'，各城將面臨休養、供應與物價壓力。';note(worldEventMessage);return true;
+}
+function scheduleWorldEvents(){
+ if(!worldEvents.auto||worldEvents.active||time%144!==0||time<7*144||time<worldEvents.cooldownUntil||npcs.length<24)return;
+ const day=Math.floor(time/144);if(GenesisWorld.noise(seed+5201,day,0)>=.08)return;
+ const choices=['influenza','fever',...(npcs.length>=100&&Object.values(shops).some(s=>s.type==='clinic')?['plague']:[])];
+ const kind=choices[Math.floor(GenesisWorld.noise(seed+5202,day,0)*choices.length)];beginWorldEvent(kind,1,3,true);
+}
+function updateCityOutbreak(){
+ const city=cities[activeCity],health=GenesisWorldEvents.ensureCity(city);
+ if(worldEvents.active&&health.response==='care'&&health.fundedUntil<=time){
+  const cost=Math.max(1,Math.ceil(npcs.length/50)),recipient=npcs.find(n=>n.age>=18&&!GenesisWorldEvents.ill(n,time)&&n.shop&&shops[n.shop]?.type==='clinic')||npcs.find(n=>n.age>=18&&!GenesisWorldEvents.ill(n,time));
+  if(recipient&&treasury>=cost){treasury-=cost;recipient.money+=cost;health.spent+=cost;health.fundedUntil=time+24}
+ }
+ GenesisWorldEvents.tickCity(worldEvents,city,npcs,time,eventNoise);
+}
+function residentWorkPaused(n){
+ if(GenesisWorldEvents.ill(n,time))return true;
+ return !!worldEvents.active&&GenesisWorldEvents.effectiveResponse(cities[n.city||'capital'],time)==='distance'&&(n.id+time)%5===0;
 }

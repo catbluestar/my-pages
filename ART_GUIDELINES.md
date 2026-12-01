@@ -186,3 +186,7 @@ ChatGPT 產出素材後由使用者或可用工具交給 Codex 工作區；未�
 本批只接受ChatGPT的第二版grass-refined：256×64、四個64×64不透明格，原bytes從d0cdc65bec3c3184174c2d055f6d81b239babb2e接收；完整RGBA原稿也已實際接收，工程像素完全一致、16組跨變體接縫通過。原地面／建築／森林旁的同倍率遊戲比較較能襯出人物與入口，採用2×2世界表面，未重新編碼。新路徑assets/terrain/grass-refined.png；原稿art-review/quality-v015/source/grass-refined-source-rgba.png。現行需求128檔、啟用236定義；原127需求與所有舊PNG原樣保留。
 
 新bakery-refined／tree-refined及完整RGBA原稿來自指定ChatGPT提交7d5bfc7786dcf5a57f395ead453c4ec1460b481e。CRC、blob、尺寸、8px／4px透明邊通過，但實際世界倍率下建物仍較簡化、樹冠偏幾何，沒有品質接受及啟用。保持原正式建物／樹木，原稿與候選留在真素材提交，不能以「已接收」冒稱已升級。完整來源及個別決定見art-review/deliveries/visual-polish-v015.json。
+
+## v0.16 城市沙盒與世界事件（2026-12-02）
+
+本批沒有新增正式美術需求，所有PNG沿用v0.15原bytes。湖泊／島嶼／沙岸／森林使用現有地形，筆刷範圍與有效／保護格為工程操作提示，不是另製正式圖。世界事件以既有居民動畫、室內休養與介面狀態表達，不替換原角色／家具或裁切室內物件。後續若需新事件特效或地貌正式圖，仍只交指定「圖書館素材上傳驗證」，未收件驗收不得宣稱完成。建物／樹木精修候選仍未接受。

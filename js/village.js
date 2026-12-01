@@ -158,7 +158,7 @@ function settlementProfile(city){
   villageProfiles.set(city.id,{revision:worldRevision,city,profile});return profile;
 }
 function villageZone(city,x,y){return GenesisVillage.zone(x-city.x,y-city.y,settlementProfile(city))}
-function serviceStreet(x,y,occupied){
+function serviceStreet(x,y,occupied,type='bakery'){
   let best=null;
   for(const [dx,dy] of moves){
     const route=[];
@@ -171,7 +171,7 @@ function serviceStreet(x,y,occupied){
       route.push({x:a,y:b});
     }
   }
-  return best;
+  return best||(terrainVersion>=5?organicStreet(x,y,1,type,occupied):null);
 }
 function branchNeeded(type,ids){
   if(!ids.length)return true;

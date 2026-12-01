@@ -240,7 +240,7 @@ function housingStreet(x,y,occupied,allowWoodland=false) {
       extension.push({x:a,y:b});
     }
   }
-  return null;
+  return terrainVersion>=5?organicStreet(x,y,2,'house',occupied,allowWoodland):null;
 }
 
 function residentialLot(x,y,size,city,occupied,clearTrees=false) {
@@ -337,7 +337,7 @@ function constructionLayout(){
  const key=activeCity+':constructionLayout';if(cache[key])return cache[key];
  const city=cities[activeCity],rows=new Map();
  function include(x,y,radius){
-  const left=Math.max(15,x-radius),right=Math.min(W-3,x+radius),top=Math.max(3,y-radius),bottom=Math.min(H-3,y+radius);if(left>right||top>bottom)return;
+  const left=Math.max(terrainVersion>=5?1:15,x-radius),right=Math.min(W-3,x+radius),top=Math.max(terrainVersion>=5?2:3,y-radius),bottom=Math.min(H-3,y+radius);if(left>right||top>bottom)return;
   for(let b=top;b<=bottom;b++){if(!rows.has(b))rows.set(b,[]);rows.get(b).push([left,right])}
  }
  include(city.x,city.y,24);
@@ -348,7 +348,7 @@ function constructionLayout(){
  const sortedRows=[...rows.keys()].sort((a,b)=>a-b);
  return cache[key]={cellCount,contains(x,y){const intervals=rows.get(y);if(!intervals)return false;let low=0,high=intervals.length-1;while(low<=high){const middle=(low+high)>>1,interval=intervals[middle];if(x<interval[0])high=middle-1;else if(x>interval[1])low=middle+1;else return true}return false},*cells(){for(const y of sortedRows)for(const [left,right]of rows.get(y))for(let x=left;x<=right;x++)yield {x,y}}};
 }
-function* constructionCells(){if(GenesisStream.is(world)){yield* constructionLayout().cells();return}for(let y=3;y<H-2;y++)for(let x=15;x<W-2;x++)yield {x,y}}
+function* constructionCells(){if(GenesisStream.is(world)){yield* constructionLayout().cells();return}for(let y=terrainVersion>=5?2:3;y<H-2;y++)for(let x=terrainVersion>=5?1:15;x<W-2;x++)yield {x,y}}
 const constructionSearchStats={lastCells:0};
 
 function findConstructionSite(type,occupied,houseSize=2,allowWoodland=false) {
@@ -371,12 +371,13 @@ function findConstructionSite(type,occupied,houseSize=2,allowWoodland=false) {
       if(['pasture','warehouse'].includes(type)?!walk(x,y+1)||!reachable[(y+1)*W+x]:!around(p).some(q=>reachable[q.y*W+q.x]))continue;
     }
     if(commercial&&existing.some(sh=>distance(p,sh)<(sh.type===type?10:5)))continue;
-    if(commercial){street=serviceStreet(x,y,occupied);if(!street)continue;}
+    if(commercial){street=serviceStreet(x,y,occupied,type);if(!street)continue;}
     const road=around(p).some(q=>isRoad(at(q.x,q.y).type));
     const dx=Math.abs(x-city.x);
     let score=['farm','pasture'].includes(type)?Math.abs(y-(city.y-4))+dx*.4:
       type==='house'?Math.abs(y-(city.y+3))+dx*.4+street.length*3:
       (road?0:9)+Math.min(16,homes.reduce((m,h)=>Math.min(m,distance(h,p)),30))*.5+Math.abs(y-city.y)*.15+dx*.1;
+    if(type==='house'&&terrainVersion>=5)score=distance(p,city)*.3+street.length*2.5+GenesisWorld.noise(seed+5401,x,y)*2;
     if(preferredZone(x,y)!==GenesisCity.zoneFor(type))score+=12;
     if(commercial)score+=street.length*3;
     if(commercial&&woodland)score+=18;
@@ -390,6 +391,7 @@ function findConstructionSite(type,occupied,houseSize=2,allowWoodland=false) {
 }
 
 function paveHousingStreet(street,city) {
+  if(cities[city]?.growth)cities[city].growth.roadsBuilt+=street.filter(p=>!isRoad(at(p.x,p.y).type)).length;
   for(const p of street)Object.assign(at(p.x,p.y),{type:'road',city});
 }
 
@@ -531,3 +533,55 @@ function buildTownHall() {
 }
 
 function stage(){return npcs.length>=250?'區域都會':npcs.length>=100?'成熟城鎮':npcs.length>=50?'商業城鎮':shops.library?'繁榮村鎮':shops.smith?'商業村落':shops.bakery?'發展中村落':'初始聚落'}
+
+// Each search shares a distance field from actual reachable streets. Its bounds
+// follow developed districts; there is no W*H allocation or fixed city radius.
+function organicStreet(x,y,size,type,occupied,allowTrees=false){
+ const city=cities[activeCity],usage=GenesisCity.zoneFor(type),key=activeCity+':organic:'+usage+':'+allowTrees;
+ let field=cache[key];
+ if(!field||field.tick!==time){
+  const parents=new Map(),distance=new Map(),queue=[],layout=constructionLayout(),reachable=reachableTiles();
+  for(const p of [...targets('road'),...targets('bridge')]){const k=p.y*W+p.x;if(reachable[k]&&!parents.has(k)){parents.set(k,k);distance.set(k,0);queue.push(k)}}
+  for(let i=0;i<queue.length;i++){
+   const k=queue[i],depth=distance.get(k);if(depth>=8)continue;
+   for(const [dx,dy]of moves){const a=k%W+dx,b=Math.floor(k/W)+dy,n=b*W+a;if(!inside(a,b)||parents.has(n)||!layout.contains(a,b)||cityAt(a,b)!==city.id)continue;
+    const t=at(a,b);if(!['grass','sand'].includes(t.type)&&!(allowTrees&&t.type==='tree')||t.streetLamp||housingReservation(a,b)||occupied.has(n)||t.zone&& !['auto',usage].includes(t.zone))continue;
+    parents.set(n,k);distance.set(n,depth+1);queue.push(n);
+   }
+  }
+  field=cache[key]={tick:time,parents,distance};
+ }
+ const blocked=new Set(buildingCells(x,y,size).map(p=>p.y*W+p.x)),starts=type==='house'?[{x,y:y+1}]:around({x,y});let best=null;
+ for(const start of starts){
+  const first=start.y*W+start.x;if(!inside(start.x,start.y)||blocked.has(first))continue;
+  // Alternate first steps allow routes around the future footprint without
+  // running a new BFS for each prospective building.
+  const options=[first,...moves.map(([dx,dy])=>(start.y+dy)*W+start.x+dx)];
+  for(const entry of options){if(!field.parents.has(entry)||Math.abs(entry%W-start.x)+Math.abs(Math.floor(entry/W)-start.y)>1)continue;const route=entry===first?[]:[first];let k=entry,valid=true;
+   if(!field.parents.has(first))continue;
+   while(k!==field.parents.get(k)){if(blocked.has(k)||route.includes(k)){valid=false;break}route.push(k);k=field.parents.get(k)}
+   if(!valid||route.length>8||route.some(k=>blocked.has(k)))continue;
+   if(!best||route.length<best.length)best=route.map(k=>({x:k%W,y:Math.floor(k/W)}));
+  }
+ }
+ return best;
+}
+function cityGrowthDemand(population,capacity,food,wood,ore,children,clinic,school,ill){
+ const limit=v=>Math.max(0,Math.min(100,Math.round(v)));
+ const housing=population?limit((1-(capacity-population)/Math.max(1,population*.25))*100):0;
+ const production=population?limit((1-food/Math.max(1,population*8))*100):0;
+ const industry=population?limit((1-Math.min(wood/Math.max(1,population*2),ore/Math.max(4,population*.25)))*80):0;
+ const services=ill&&!clinic?100:children&&!school?80:population>=22&&!clinic?65:0;
+ const values={housing,production,industry,services},priority=Object.keys(values).sort((a,b)=>values[b]-values[a])[0];
+ const reasons={housing:'空房不足，優先住宅與通路',production:'糧食儲備偏低，優先生產與農地',industry:'建材供應偏低，優先採集與工坊',services:ill?'居民休養增加，需要照護服務':'學齡居民或人口增加，需要公共服務'};
+ return {...values,priority:values[priority]>0?priority:'balanced',reason:values[priority]>0?reasons[priority]:'供需暫時平穩，保留土地與建材'};
+}
+function updateCityGrowthPlan(){
+ const city=cities[activeCity],previous=city.growth;
+ const demand=cityGrowthDemand(npcs.length,housingCapacity(),food,wood,ore,npcs.filter(n=>n.age>=6&&n.age<18).length,localOfType('clinic').length,localOfType('school').length,worldEvents.markets[activeCity]?.ill||0);
+ city.growth={version:1,lastTick:time,roadsBuilt:previous?.roadsBuilt||0,...demand};return city.growth;
+}
+function initializeGrowthPlanning(missingOnly=false){
+ const all=npcs,groups=new Map(Object.keys(cities).map(id=>[id,[]]));for(const n of all)groups.get(n.city||'capital')?.push(n);
+ for(const city of Object.values(cities))try{if(missingOnly&&city.growth)continue;withCity(city.id,()=>{npcs=groups.get(city.id);updateCityGrowthPlan()})}finally{npcs=all}
+}

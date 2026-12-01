@@ -21,7 +21,7 @@ root.GenesisStorage={create};
 })(typeof window==='undefined'?globalThis:window);
 
 // Runtime adapter: extracted without changing function bodies or shared state.
-function snapshot(){syncCity();return JSON.parse(JSON.stringify({gameVersion:GENESIS_VERSION,simulationMode,cities,selectedCity,nextCity,caravans,lastFounded,minutePart,terrainVersion,policy,budgetReport,world:GenesisStream.is(world)?[]:world,streamWorld:GenesisStream.store(world)?.encode(),npcs,player,food,wood,time,price,logs,weather,weatherOverride,ore,shops,fiber,treasury,nextId,W,H,seed,nextShop,cam:godCamera||cam,census,lastExpansion,offline:{...offlineState},bridgeVersion:1}))}
+function snapshot(){syncCity();return JSON.parse(JSON.stringify({gameVersion:GENESIS_VERSION,simulationMode,cities,selectedCity,nextCity,caravans,lastFounded,minutePart,terrainVersion,policy,budgetReport,world:GenesisStream.is(world)?[]:world,streamWorld:GenesisStream.store(world)?.encode(),npcs,player,food,wood,time,price,logs,weather,weatherOverride,worldEvents,ore,shops,fiber,treasury,nextId,W,H,seed,nextShop,cam:godCamera||cam,census,lastExpansion,offline:{...offlineState},bridgeVersion:1}))}
 
 async function refreshSlots(){try{const records=await saveStore.list();for(const option of $('saveSlot').options){const record=records.find(r=>r.id===option.value);option.textContent=(option.value==='auto'?'自動存檔':'存檔 '+option.value.slice(-1))+(record?' · '+record.name+' · '+new Date(record.updatedAt).toLocaleString('zh-TW'):' · 空白')}}catch(e){$('saveStatus').textContent='讀取存檔清單失敗：'+e.message}}
 

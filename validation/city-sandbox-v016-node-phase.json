@@ -1,0 +1,240 @@
+{
+  "status": "passed",
+  "scope": "v0.16 Node functional regressions, long simulations still separate",
+  "programs": [
+    {
+      "test": "agriculture.test.js",
+      "exit": 0,
+      "seconds": 0.15
+    },
+    {
+      "test": "art.test.js",
+      "exit": 0,
+      "seconds": 0.03
+    },
+    {
+      "test": "assets-motion.test.js",
+      "exit": 0,
+      "seconds": 0.03
+    },
+    {
+      "test": "city-world.test.js",
+      "exit": 0,
+      "seconds": 0.06
+    },
+    {
+      "test": "civilization.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "clock.test.js",
+      "exit": 0,
+      "seconds": 0.03
+    },
+    {
+      "test": "commerce.test.js",
+      "exit": 0,
+      "seconds": 0.03
+    },
+    {
+      "test": "governance.test.js",
+      "exit": 0,
+      "seconds": 0.03
+    },
+    {
+      "test": "life.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "logistics.test.js",
+      "exit": 0,
+      "seconds": 0.03
+    },
+    {
+      "test": "offline.test.js",
+      "exit": 0,
+      "seconds": 0.03
+    },
+    {
+      "test": "rivers.test.js",
+      "exit": 0,
+      "seconds": 0.6
+    },
+    {
+      "test": "storage.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "streaming.test.js",
+      "exit": 0,
+      "seconds": 4.65
+    },
+    {
+      "test": "v08.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "village.test.js",
+      "exit": 0,
+      "seconds": 0.03
+    },
+    {
+      "test": "weather-effects.test.js",
+      "exit": 0,
+      "seconds": 0.1
+    },
+    {
+      "test": "world-diversity.test.js",
+      "exit": 0,
+      "seconds": 0.7
+    },
+    {
+      "test": "world-events.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "agriculture-integration.cjs",
+      "exit": 0,
+      "seconds": 0.23
+    },
+    {
+      "test": "city-sandbox-integration.cjs",
+      "exit": 0,
+      "seconds": 0.21
+    },
+    {
+      "test": "commerce-integration.cjs",
+      "exit": 0,
+      "seconds": 0.1
+    },
+    {
+      "test": "display-integration.cjs",
+      "exit": 0,
+      "seconds": 0.18
+    },
+    {
+      "test": "governance-integration.cjs",
+      "exit": 0,
+      "seconds": 0.15
+    },
+    {
+      "test": "life-integration.cjs",
+      "exit": 0,
+      "seconds": 0.19
+    },
+    {
+      "test": "logistics-integration.cjs",
+      "exit": 0,
+      "seconds": 0.23
+    },
+    {
+      "test": "pasture-space-integration.cjs",
+      "exit": 0,
+      "seconds": 0.18
+    },
+    {
+      "test": "regions-integration.cjs",
+      "exit": 0,
+      "seconds": 0.7
+    },
+    {
+      "test": "remote-integration.cjs",
+      "exit": 0,
+      "seconds": 0.32
+    },
+    {
+      "test": "rivers-integration.cjs",
+      "exit": 0,
+      "seconds": 1.36
+    },
+    {
+      "test": "scale-integration.cjs",
+      "exit": 0,
+      "seconds": 160.39
+    },
+    {
+      "test": "streaming-integration.cjs",
+      "exit": 0,
+      "seconds": 2.13
+    },
+    {
+      "test": "v08-integration.cjs",
+      "exit": 0,
+      "seconds": 0.2
+    },
+    {
+      "test": "village-integration.cjs",
+      "exit": 0,
+      "seconds": 0.37
+    },
+    {
+      "test": "world-diversity-integration.cjs",
+      "exit": 0,
+      "seconds": 0.47
+    },
+    {
+      "test": "world-events-integration.cjs",
+      "exit": 0,
+      "seconds": 0.38
+    },
+    {
+      "test": "interaction.cjs",
+      "exit": 0,
+      "seconds": 0.8
+    },
+    {
+      "test": "city-consistency.cjs",
+      "exit": 0,
+      "seconds": 0.46
+    },
+    {
+      "test": "construction-streaming.cjs",
+      "exit": 0,
+      "seconds": 0.45
+    },
+    {
+      "test": "async-simulation.cjs",
+      "exit": 0,
+      "seconds": 0.54
+    }
+  ],
+  "extraStress": {
+    "test": "stress.cjs",
+    "exit": 0,
+    "scope": "8-city 1000-resident short artificial full/auto and evening regression, not long endurance",
+    "samples": [
+      {
+        "mode": "full",
+        "population": 1000,
+        "cities": 8,
+        "near": 8,
+        "far": 0,
+        "plans": 5166,
+        "ms": 257
+      },
+      {
+        "mode": "auto",
+        "population": 1000,
+        "cities": 8,
+        "near": 2,
+        "far": 6,
+        "plans": 1436,
+        "ms": 224
+      }
+    ],
+    "evening": {
+      "population": 1000,
+      "socialResidents": 282,
+      "familyResidents": 250,
+      "plans": 977,
+      "ms": 190
+    }
+  },
+  "syntaxFiles": 22,
+  "fixtureCorrection": "The manually constructed pre-city legacy fixture now deletes worldEvents as well as cities; retaining a newer event market referring to a removed city correctly fails state validation. All original load and map assertions preserved."
+}

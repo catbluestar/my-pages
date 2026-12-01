@@ -155,3 +155,11 @@ origin只記錄開局地貌、全圖地塊數及起始道路，跟隨城市存�
 worldPixelGrid讓地塊／區塊共用實際畫布像素邊界，邏輯世界及點選座標保持；不是更改地形。接地陰影只畫可見景物／人物，總覽省略；canopyFades是以地塊為弱引用的瞬時淡化，只針對降臨者或選取居民的實際遮擋，不改碰撞、尋路、角色室內判定。顯示偏好保存在本機genesis-visual-style，不進世界JSON，不因重新開局或讀檔清除。地面快取仍共用54MiB預算，未增加整張世界底圖。
 
 修改此批範圍跑visual-polish-browser、render-quality-browser、visual-assets、art-browser／art-crops及既有操作／存檔回歸；最終不得ART_ALLOW_PENDING。用圖像實際差異、原稿像素與世界JSON不變驗收。只改渲染時，沿用hash未變的v0.14長測並加三seed完整模型等價，不冒稱本批重跑26個長期樣本或萬人15分鐘。
+
+## v0.16 城市沙盒與世界事件（2026-12-02）
+
+- 世界事件純資料規則在既有civilization.js尾端的GenesisWorldEvents；simulation.js接入每城經濟tick、低頻自動排程與公庫支援，economy.js統一工作中止／報價／交易。不得用畫面加價代替真實扣款，care／lesson／study／rest不加事件附加價；公庫照護只可移轉給真居民，不能創造貨幣。
+- 新增事件必須保留曝光／生病／恢復、復原價壓、有效應對成本、每tick冪等及O(N)空間桶；索引／渲染／面板不可消耗世界亂數。舊檔沒有worldEvents時預設auto=false，新世界地形5才auto=true；不可重生原圖。
+- 自然支路使用已發展街區的有界共享路線搜尋，每格1木材連同建物造價完整檢查；保護未來footprint、綠地、分區、入口、5／10格商鋪間距。局部單段路長不是人口或世界發展半徑限制。
+- input.js的terrainEditor在世界快照外，最多12筆×1024格；整筆比對更動欄位且拒絕覆蓋後續生產／建設或困住新居民。保留地塊共用物件，完成筆畫才恢復模擬；讀檔／新世界清除歷史，存檔／跳越／彈窗期間不得編輯。
+- 跑world-events.test.js、world-events-integration.cjs、city-sandbox-integration.cjs及city-sandbox-browser.cjs；跨城暴發、真實收成下降、店主休養、櫃台漲價、照護無錢不生效、貨幣守恆、事件存讀檔、復原及地形復原保護均須驗。生產／建設規則已改，必須新跑密集及串流三seed10／35／60天與120天，不能沿用v0.15模型等價。舊無城市fixture須同步去除新worldEvents，不能留下不存在城市的事件資料冒充有效舊檔。

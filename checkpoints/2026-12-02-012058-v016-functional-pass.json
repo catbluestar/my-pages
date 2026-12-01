@@ -1,0 +1,28 @@
+{
+  "scope": "v0.16事件與城市／地形功能，尚待完整回歸及新長測",
+  "verified": [
+    "純事件模型、兩城工程整合及地形／付費自然街道整合通過",
+    "真Chrome地形拖曳／湖島／復原、兩城事件、櫃台漲價交易、照護支出與IndexedDB還原及恢復通過",
+    "事件對照實測健康農夫收成4份、病中農夫0份；資金2010G守恆"
+  ],
+  "evidence": [
+    "tests/world-events.test.js",
+    "tests/world-events-integration.cjs",
+    "tests/city-sandbox-integration.cjs",
+    "tests/city-sandbox-browser.cjs"
+  ],
+  "limits": [
+    "尚未發布；完整Node／Chrome／新多seed密集及串流長期經濟驗收待完成",
+    "本批事件為遊戲抽象規則；非真實醫療模型"
+  ],
+  "nextStep": "凍結23份來源，完成全回歸與新26樣本長測，再更新版本文件及發布。",
+  "schemaVersion": 1,
+  "id": "2026-12-02-012058-v016-functional-pass",
+  "recordedAt": "2026-12-02T01:20:58.237973+08:00",
+  "baseMain": "3a21eeadb2aa9761d4143d972c31bdacf79b99bc",
+  "engineeringHead": "3a21eeadb2aa9761d4143d972c31bdacf79b99bc",
+  "overallPending": [
+    "display_quality",
+    "city_sandbox_world_events_v016"
+  ]
+}

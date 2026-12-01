@@ -1,0 +1,29 @@
+{
+  "status": "active",
+  "scope": "abstract event model and runtime economic connection",
+  "verified": [
+    "純資料模型通過接觸／家庭傳播、逐tick冪等、健康影響、價格上限、照護與復原、舊檔及損壞資料檢查",
+    "現有遊戲已接入疫情、病中休養、店主暫歇、生產／貨運出勤與真實購買價格",
+    "初步12tick事件模擬有效存檔，總貨幣2010G守恆"
+  ],
+  "evidence": [
+    "tests/world-events.test.js",
+    "js/civilization.js",
+    "js/simulation.js",
+    "js/economy.js"
+  ],
+  "limits": [
+    "地形筆刷、城市自然成長與操作UI仍未完成",
+    "完整舊功能與多seed長期／Chrome／GitHub發布尚待"
+  ],
+  "nextStep": "完成地形筆刷預覽／拖曳／復原與自然街道／需求；接入事件應對UI，再做整合與瀏覽器驗收。",
+  "schemaVersion": 1,
+  "id": "2026-12-02-005144-v016-event-model-pass",
+  "recordedAt": "2026-12-02T00:51:44.224679+08:00",
+  "baseMain": "3a21eeadb2aa9761d4143d972c31bdacf79b99bc",
+  "engineeringHead": "3a21eeadb2aa9761d4143d972c31bdacf79b99bc",
+  "overallPending": [
+    "display_quality",
+    "city_sandbox_world_events_v016"
+  ]
+}

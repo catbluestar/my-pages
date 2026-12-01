@@ -4,7 +4,7 @@
   "authorizedAt": "2026-11-25T11:02:44.476156+08:00",
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
   "status": "active",
-  "currentBatch": "v0.15-complete-art-quality-open",
+  "currentBatch": "v0.16-city-sandbox-world-events",
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "items": [
     {
@@ -573,6 +573,26 @@
           ]
         }
       ]
+    },
+    {
+      "id": "city_sandbox_world_events_v016",
+      "title": "城市自然成長、地形操作與影響居民及物價的世界事件",
+      "status": "active",
+      "acceptance": [
+        "依需求與地形實際延伸街道，公開住宅／生產／服務發展原因，保留資源成本與無人口硬上限",
+        "地形／分區筆刷、拖曳、預覽與有衝突保護的復原／重做；可畫島嶼、湖泊、水道及森林",
+        "可手動觸發／自動發生的全世界虛構疫情，真實健康、休養、出勤及生產影響",
+        "供應壓力與物價、真實NPC／玩家交易、復原期、城市應對成本與金流守恆",
+        "舊檔遷移、IndexedDB與備份、密集／串流、多seed長期及Chrome可操作驗收",
+        "分批存檔點、版本紀錄、GitHub及正式站驗收"
+      ],
+      "implementation": "implemented",
+      "verification": "complete local; public pending",
+      "evidence": [
+        "validation/city-sandbox-world-events-v016.json",
+        "validation/city-sandbox-v016-browser-phase.json",
+        "validation/city-sandbox-v016-node-phase.json"
+      ]
     }
   ],
   "priorBatchCompletedAt": "2026-11-30T16:33:33.023868+08:00",
@@ -580,5 +600,5 @@
   "goalReview": "PROGRESS_REVIEW.md",
   "goalReviewScope": "本串要求及現有交接文件可核對的完整方向；原ChatGPT最初對話未完整讀回，不冒稱已還原所有早期構想。",
   "publicVerification": "validation/shop-display-pasture-v0132-public.json",
-  "updatedAt": "2026-12-02T00:14:17.042346+08:00"
+  "updatedAt": "2026-12-02T01:29:00.847558+08:00"
 }

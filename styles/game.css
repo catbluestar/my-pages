@@ -187,3 +187,6 @@ dialog::backdrop { background: #17120ec4 }
 .agriculture-panel input[type=number]{background:#fff4da;color:#332718;border:1px solid #bfa575;border-radius:5px;padding:8px;max-width:100%;width:90px}
 
 #populationReport, #treasuryReport { white-space: pre-line; }
+
+.terrain-brush-panel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px;border-top:1px solid #806347;background:#332e25;color:#efddb9}.terrain-brush-panel[hidden]{display:none}.terrain-brush-panel label{display:flex;align-items:center;gap:5px}.terrain-brush-panel select{max-width:110px}.terrain-brush-panel span{flex:1 1 260px;font-size:12px;line-height:1.5}
+.growth-demand{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.growth-demand label{display:flex;flex-direction:column;gap:4px;font-size:12px}.growth-demand meter{width:100%;height:14px}#worldEventReport,#eventResponseReport,#cityGrowthReport{white-space:pre-line;overflow-wrap:anywhere}#worldEventNotice{font-size:12px;line-height:1.5}

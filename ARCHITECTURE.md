@@ -59,3 +59,7 @@ regions.js先保留原建城候選流程，地形5無候選時findNaturalCitySit
 render.js的drawWorldImage把相鄰世界格的邊界映射到同一實際畫布像素，避免地塊間的半透明縫；只對水面與地面區塊使用，不取代完整家具／建物合成。worldPixelGrid每次世界draw依目前鏡頭與mapSurface更新，室內仍走原完整物件渲染。草地按絕對2格座標選源圖，再取32px象限，保持區塊接縫、串流及擴圖順序無關。
 
 canopyFades以WeakMap保存瞬時alpha／上一畫面時間；遮擋判定用人物插值位置及樹冠顯示範圍，淡化不回寫角色或地形。drawContactShadow只作用可見物件與逐幀人物；overview省略額外陰影，不新增全世界掃描。visualPreferences在setupVisualUI讀取／保存本機，地表風格納入既有地面快取簽名，54MiB像素LRU不擴大。sceneDetailStats僅是可驗證的渲染統計，不入存檔或經濟迴圈。
+
+## v0.16 城市沙盒與世界事件（2026-12-02）
+
+不增加入口腳本。GenesisWorldEvents與validState沿civilization.js載入，simulation.js在每個城市經濟步前更新並統一在步末結束事件；city.js負責需求與共享自然街道，village.js／regions.js接入已有建設／建城。input.js管理世界之外的筆刷歷史，render.js僅畫預覽，player-life.js動態加入現有城市／治理分頁；事件讀取與快照沿input.js／storage.js。UI只在可見分頁讀每城匯總，不掃全NPC；傳播空間桶每城一次，未發生事件走快速路徑。既有索引、串流plain patches、同步withCity及分鐘邊界規則保持。
