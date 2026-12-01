@@ -1,0 +1,155 @@
+{
+  "project": "GENESIS",
+  "version": "quality-v015",
+  "partial": false,
+  "branch": "art/genesis-v09-20261122",
+  "formatAccepted": true,
+  "engineeringAccepted": false,
+  "enabledInGame": false,
+  "status": "two-original-RGBA-candidates-staged-for-review-not-live",
+  "originCommit": "d0cdc65bec3c3184174c2d055f6d81b239babb2e",
+  "assetCommit": "55e4d5ca12cc49ec247a25a50a68758998b1de79",
+  "method": "ChatGPT-authored native integer-coordinate pixel drawing using Pillow (draw_v015.py); layered silhouettes, faceted shadows, tile courses and timber/stone contours. Existing art used for visual benchmark only; no resampling, stretching, sharpening, or repainting official main PNG. Source RGBA is retained and byte-identical to candidate PNG by design.",
+  "sourceScript": {
+    "path": "art-review/quality-v015/source/draw_v015.py",
+    "localPath": "/mnt/data/quality-v015/source/draw_v015.py",
+    "sha256": "e02f591fb885e30f51180104e01129b54a2a6f529ba3f9742cc7e77c9810a458"
+  },
+  "comparison": {
+    "path": "art-review/quality-v015/compare-real-assets.html",
+    "description": "Self-contained HTML with 7 embedded original-byte GitHub PNGs: 5 main refs including smith, house-2, grass plus two v015 candidates; pixelated 48x48 building and 36x54 tree equal-world-size comparison; plus full resolution original visual inspection; not a Chrome game screenshot",
+    "embeddedPNGCount": 7,
+    "sourceType": "real-GitHub-PNG-bytes"
+  },
+  "mainUnchanged": true,
+  "manifestUnchanged": true,
+  "programUnchanged": true,
+  "deploymentUnchanged": true,
+  "prior127AssetsIntact": true,
+  "grassRefinedUnchanged": true,
+  "items": [
+    {
+      "id": "bakery-refined",
+      "path": "art-review/quality-v015/bakery-refined.png",
+      "sourcePath": "art-review/quality-v015/source/bakery-refined-source-rgba.png",
+      "baselinePath": "assets/buildings/bakery.png",
+      "benchmarkPaths": [
+        "assets/buildings/smith.png",
+        "assets/buildings/house-2.png"
+      ],
+      "width": 256,
+      "height": 256,
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "cellWidth": 256,
+        "cellHeight": 256
+      },
+      "anchor": [
+        128,
+        256
+      ],
+      "mode": "RGBA",
+      "bytes": 7422,
+      "sha256": "a77a3c38c62d65d33d9a404028cf446f983dbd4959a75a6be03bfb1d6f3ae1b9",
+      "expectedBlob": "ced00e565f0a02ad6ce92d97fd0a6287b050657f",
+      "blob": "ced00e565f0a02ad6ce92d97fd0a6287b050657f",
+      "sourceCommit": "55e4d5ca12cc49ec247a25a50a68758998b1de79",
+      "original": {
+        "path": "art-review/quality-v015/source/bakery-refined-source-rgba.png",
+        "localPath": "/mnt/data/quality-v015/source/bakery-refined-source-rgba.png",
+        "size": [
+          256,
+          256
+        ],
+        "bytes": 7422,
+        "sha256": "a77a3c38c62d65d33d9a404028cf446f983dbd4959a75a6be03bfb1d6f3ae1b9",
+        "blob": "ced00e565f0a02ad6ce92d97fd0a6287b050657f",
+        "receivedByEngineering": false
+      },
+      "checks": {
+        "alphaBBoxHalfOpen": [
+          15,
+          41,
+          240,
+          234
+        ],
+        "transparentMarginsPx": {
+          "left": 15,
+          "top": 41,
+          "right": 16,
+          "bottom": 22
+        },
+        "requiredMarginPx": 8,
+        "rgbaSourcePixelIdentical": true,
+        "noResizeOrSharpenOldAsset": true
+      },
+      "artReview": {
+        "decision": "候選—待工程同倍率真 Chrome 視覺審查",
+        "details": "以 256×256 原生透明畫布逐筆設計原創暖瓦雙坡屋頂、方向一致的瓦片分層、石材砌縫及左上亮／右下暗的木梁邊緣；南側門口以深色拱門、亮石框和門把區分，煙囪完整，沒有地面底板與文字。",
+        "comparison": "相較 v0.14 平面色塊，新增屋頂瓦片轉折、牆面石材橫縫、木梁受光邊緣與更有層次的入口；參考 main 鐵匠鋪較細緻的屋頂與牆材。",
+        "limitations": "256px 中可見的瓦縫縮到 48px 未必仍清楚；門口偏右、屋頂前景佔比大，尚未獲工程實際場景接受，與 smith/house-2 的色彩節奏需要再確認。"
+      }
+    },
+    {
+      "id": "tree-refined",
+      "path": "art-review/quality-v015/tree-refined.png",
+      "sourcePath": "art-review/quality-v015/source/tree-refined-source-rgba.png",
+      "baselinePath": "assets/terrain/tree-original.png",
+      "benchmarkPaths": [],
+      "width": 128,
+      "height": 192,
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "cellWidth": 128,
+        "cellHeight": 192
+      },
+      "anchor": [
+        64,
+        192
+      ],
+      "mode": "RGBA",
+      "bytes": 5563,
+      "sha256": "943207da4754a1b9463f413ecdeb7b2b0793d78becac3286468f16f0cf00377f",
+      "expectedBlob": "2139a7b5bae60fd7496739e7fe6608767447bc87",
+      "blob": "2139a7b5bae60fd7496739e7fe6608767447bc87",
+      "sourceCommit": "55e4d5ca12cc49ec247a25a50a68758998b1de79",
+      "original": {
+        "path": "art-review/quality-v015/source/tree-refined-source-rgba.png",
+        "localPath": "/mnt/data/quality-v015/source/tree-refined-source-rgba.png",
+        "size": [
+          128,
+          192
+        ],
+        "bytes": 5563,
+        "sha256": "943207da4754a1b9463f413ecdeb7b2b0793d78becac3286468f16f0cf00377f",
+        "blob": "2139a7b5bae60fd7496739e7fe6608767447bc87",
+        "receivedByEngineering": false
+      },
+      "checks": {
+        "alphaBBoxHalfOpen": [
+          4,
+          5,
+          123,
+          188
+        ],
+        "transparentMarginsPx": {
+          "left": 4,
+          "top": 5,
+          "right": 5,
+          "bottom": 4
+        },
+        "requiredMarginPx": 4,
+        "rgbaSourcePixelIdentical": true,
+        "noResizeOrSharpenOldAsset": true
+      },
+      "artReview": {
+        "decision": "候選—待工程同倍率真 Chrome 視覺審查",
+        "details": "原創 13 群前後層疊闊葉冠、四階苔綠至麥金受光面；樹枝在樹冠間可見，樹皮與根部加亮邊及陰影；控制葉片面狀小組數，不使用全冠高頻雜點。",
+        "comparison": "比 v0.14 候選加強冠層陰影分群、前後枝幹交錯與樹皮受光方向，保留完整根部。",
+        "limitations": "36×54px 下部分小葉紋會消失；群集輪廓可能偏幾何與暗，仍可能不及 main 既有樹的細膩自然度，不應提前替換正式 PNG。"
+      }
+    }
+  ]
+}
