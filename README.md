@@ -1,7 +1,7 @@
 # my-pages
 [開啟 GENESIS](https://genesis.catbluestar0416.workers.dev/)
 
-目前正式版：v0.14.0。
+目前正式版：v0.15.0。
 
 ## GENESIS 專案文件
 
@@ -50,6 +50,8 @@ v0.13於先前已發布；分區／效能／離線／聲音已發布，24份公�
 
 正式發布：[62515200](https://github.com/catbluestar/my-pages/commit/62515200281c0d83ce762b63494e10ff59dab54f)。正式網站24份來源完整雜湊及8項真Chrome流程全部通過，含六次實際重開／地圖差異／命名存檔保留及原圖還原。公開證據見[validation/world-diversity-v014-public.json](validation/world-diversity-v014-public.json)。本批地圖功能完成，美術品質與其他長期體驗差距保持開放。
 
-## v0.15 畫面改善（本機驗證中）
+## v0.15 畫面改善（已發布及公開驗證）
 
 新增柔和田園草地、景物接地陰影，以及擋住角色時的樹冠淡化；改善縮放與鏡頭移動時的地表細縫。治理→「畫面風格」可切換柔和田園／原有草地，以及樹冠淡化，選擇會留在這個瀏覽器。原世界、存檔、分鐘時計與既有玩法保留。正式新圖來自指定ChatGPT，建物／樹木精修仍未接受，不把本批當全遊戲美術完成。
+
+正式發布：[017e1780](https://github.com/catbluestar/my-pages/commit/017e1780f15508deac67518a626375a9d4403bfb)。正式網站26份來源／新PNG完整雜湊與已測版本相同，10項真Chrome流程全部通過；新草地原稿像素、樹冠圖像差異、存檔、地圖重開、DPR、農牧、天氣與物流正常。公開證據：[validation/visual-polish-v015-public.json](validation/visual-polish-v015-public.json)。本批完成，建物／樹木及整體美術品質保持開放。

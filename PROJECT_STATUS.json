@@ -4,7 +4,7 @@
   "authorizedAt": "2026-11-25T11:02:44.476156+08:00",
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
   "status": "active",
-  "currentBatch": "v0.15-visual-polish",
+  "currentBatch": "v0.15-complete-art-quality-open",
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "items": [
     {
@@ -265,7 +265,7 @@
     "生產／經濟變更要新跑三seed10/35/60及120天；瀏覽器耐久另驗不混稱",
     "無任意人口上限，不重做整個遊戲"
   ],
-  "latestFeatureCommit": "62515200281c0d83ce762b63494e10ff59dab54f",
+  "latestFeatureCommit": "017e1780f15508deac67518a626375a9d4403bfb",
   "publicUrl": "https://genesis.catbluestar0416.workers.dev/",
   "completionScope": "2026-11-25 accepted seven-group backlog, including recorded performance limits; not a claim that all future v1.0 ideas are finished.",
   "followUps": [
@@ -407,11 +407,14 @@
         "指定ChatGPT提供品質樣張；未收與未接受不標完成"
       ],
       "implementation": "high-density rendering implemented; formal art quality still open",
-      "verification": "rendering complete local and public; formal art quality not accepted",
+      "verification": "v0.15 rendering complete local and public; one refined grass accepted; full scene art quality remains open",
       "artCommit": "6a7ba0de13447d3172387bdcf513e6c3dd9b4e7f",
       "evidence": [
         "validation/shop-display-pasture-v0132.json",
-        "ART_QUALITY_BRIEF.md"
+        "ART_QUALITY_BRIEF.md",
+        "validation/visual-polish-v015.json",
+        "validation/visual-polish-v015-public.json",
+        "art-review/deliveries/visual-polish-v015.json"
       ],
       "publishedRenderingCommit": "89d117237c5f7e74b51583973311cffeeeaf47e6",
       "artLedgerCommit": "3fea7b74b5ce5b21e7e1d009a340bc3ee7c8bbf6",
@@ -426,9 +429,11 @@
         },
         {
           "requirement": "指定ChatGPT提供品質樣張；未收與未接受不標完成",
-          "status": "received-not-accepted"
+          "status": "partially accepted; refined grass accepted, refined buildings/tree not accepted"
         }
-      ]
+      ],
+      "latestVisualPolishCommit": "017e1780f15508deac67518a626375a9d4403bfb",
+      "refinedCandidateCommit": "7d5bfc7786dcf5a57f395ead453c4ec1460b481e"
     },
     {
       "id": "pasture_space_roaming",
@@ -511,7 +516,7 @@
     {
       "id": "visual_polish_v015",
       "title": "改善地表、景物層次與人物可見性",
-      "status": "active",
+      "status": "complete",
       "acceptance": [
         "正式新素材原bytes及原稿像素／實際遊戲接受，保護原127份正式交付",
         "自然地表2x2分布、縮放細縫與接地陰影",
@@ -520,9 +525,53 @@
         "分批續接點、GitHub及正式網站驗證"
       ],
       "implementation": "implemented",
-      "verification": "complete local; public pending",
+      "verification": "complete local and public passed",
       "evidence": [
-        "validation/visual-polish-v015.json"
+        "validation/visual-polish-v015.json",
+        "validation/visual-polish-v015-public.json"
+      ],
+      "publishedCommit": "017e1780f15508deac67518a626375a9d4403bfb",
+      "acceptanceResults": [
+        {
+          "requirement": "正式新素材原bytes及原稿像素／實際遊戲接受，保護原127份正式交付",
+          "status": "complete",
+          "evidence": [
+            "validation/visual-polish-v015.json",
+            "validation/visual-polish-v015-public.json"
+          ]
+        },
+        {
+          "requirement": "自然地表2x2分布、縮放細縫與接地陰影",
+          "status": "complete",
+          "evidence": [
+            "validation/visual-polish-v015.json",
+            "validation/visual-polish-v015-public.json"
+          ]
+        },
+        {
+          "requirement": "降臨者／選取居民的樹冠遮擋處理與可保存的畫面偏好",
+          "status": "complete",
+          "evidence": [
+            "validation/visual-polish-v015.json",
+            "validation/visual-polish-v015-public.json"
+          ]
+        },
+        {
+          "requirement": "世界資料／亂數不變、舊存檔、手機、效能與既有回歸",
+          "status": "complete",
+          "evidence": [
+            "validation/visual-polish-v015.json",
+            "validation/visual-polish-v015-public.json"
+          ]
+        },
+        {
+          "requirement": "分批續接點、GitHub及正式網站驗證",
+          "status": "complete",
+          "evidence": [
+            "validation/visual-polish-v015.json",
+            "validation/visual-polish-v015-public.json"
+          ]
+        }
       ]
     }
   ],
@@ -531,5 +580,5 @@
   "goalReview": "PROGRESS_REVIEW.md",
   "goalReviewScope": "本串要求及現有交接文件可核對的完整方向；原ChatGPT最初對話未完整讀回，不冒稱已還原所有早期構想。",
   "publicVerification": "validation/shop-display-pasture-v0132-public.json",
-  "updatedAt": "2026-12-02T00:05:53.411912+08:00"
+  "updatedAt": "2026-12-02T00:14:17.042346+08:00"
 }
