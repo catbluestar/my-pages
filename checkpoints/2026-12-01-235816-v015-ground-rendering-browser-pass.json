@@ -1,0 +1,29 @@
+{
+  "status": "active",
+  "scope": "accepted grass and rendering-only improvements",
+  "verified": [
+    "新草地原bytes／Git blob／CRC、完整RGBA原稿及16組跨變體接縫通過；同一城鎮與三種自然地貌已實際目視接受草地",
+    "新地表四個世界格可完整重組一個64px原格，無遺漏或重繪PNG",
+    "真Chrome樹冠遮擋前後像素有變、顯示偏好持久保存、IndexedDB精確還原及390px通過",
+    "非整數縮放1.317與小數鏡頭下8x8水面沒有地表漏縫；30次draw世界JSON一致、無世界亂數消耗、54MiB快取預算保持"
+  ],
+  "evidence": [
+    "tests/visual-polish-browser.cjs",
+    "visual-refresh-review/browser/report.json",
+    "art-review/deliveries/visual-polish-v015.json"
+  ],
+  "limits": [
+    "只接受草地本批，不將原未接受建物／樹木視為通過；新兩候選已交付，接續獨立目視",
+    "完整既有回歸與GitHub／公開驗收尚未完成"
+  ],
+  "nextStep": "評估新建物／樹木同倍率品質，凍結本批來源，完成模型等價及既有回歸後分批發布。",
+  "schemaVersion": 1,
+  "id": "2026-12-01-235816-v015-ground-rendering-browser-pass",
+  "recordedAt": "2026-12-01T23:58:16.638334+08:00",
+  "baseMain": "0e741201ec4e333db7e5087925dac0d803236215",
+  "engineeringHead": "0e741201ec4e333db7e5087925dac0d803236215",
+  "overallPending": [
+    "display_quality",
+    "visual_polish_v015"
+  ]
+}

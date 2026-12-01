@@ -1,0 +1,32 @@
+{
+  "status": "active",
+  "scope": "complete local visual polish verification",
+  "verified": [
+    "凍結23來源一致，34Node與15Chrome全部通過",
+    "原127正式交付及全舊PNG／入口不變；新草地原bytes與完整RGBA原稿接收／品質接受",
+    "三seed五天完整模型JSON與v0.14相同，沿用未變模型26長測；真Chrome另跑120遊戲日UI",
+    "八室完整顯示、動畫、DPR、手機、存檔、六次新地圖及畫面資料不變通過"
+  ],
+  "evidence": [
+    "validation/visual-polish-v015.json",
+    "art-review/deliveries/visual-polish-v015.json"
+  ],
+  "limits": [
+    "Only refined grass is visually accepted; two refined object candidates remain unaccepted and disabled.",
+    "Four finite ground variants still repeat; the two-by-two layout reduces close repetitions, not all repetition.",
+    "No claim of complete world art quality, all 127 source assets upgraded, or final v1.0 completion.",
+    "30-draw timing is a small paused acceptance scene, not universal FPS or long endurance.",
+    "120 Chrome game days are UI time skip, not 120 real days. No new 15-minute artificial 10000-person endurance run.",
+    "Historical single-city/GC performance limits and the missing user day-277/506-person save remain."
+  ],
+  "nextStep": "保護原PNG與入口，只追加兩個已核對圖檔及工程／文件；核對GitHub完整tree後發布，再驗正式站來源／素材及Chrome。",
+  "schemaVersion": 1,
+  "id": "2026-12-02-000614-v015-local-ready",
+  "recordedAt": "2026-12-02T00:06:14.525733+08:00",
+  "baseMain": "0e741201ec4e333db7e5087925dac0d803236215",
+  "engineeringHead": "0e741201ec4e333db7e5087925dac0d803236215",
+  "overallPending": [
+    "display_quality",
+    "visual_polish_v015"
+  ]
+}

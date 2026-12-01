@@ -53,3 +53,9 @@ worldgen.js保留tile(seed,x,y,version=4)的原預設與版本1–4分支，新�
 game.js的init負責選seed並接入opening，不把DOM／世界亂數放進純地形規劃。cities.capital.origin為可序列化開局摘要，civilization.js驗證版本、profile與非負整數計數；舊存檔無origin仍有效。input.js載入及init同時清除territoryOwner／villageProfiles，防止新城心沿用前世界的歸屬／偏好。
 
 regions.js先保留原建城候選流程，地形5無候選時findNaturalCitySite找空地、預留未來住宅／農地及計算可通行連接；routeBetween可接收blocked集合，確保未建房屋不會堵死新城入口。foundCity完整核對126＋roadCost木材等條件後一次建路、扣款及搬入既有居民。沒有新增任意地形穿越或自動跨森林橋路算法。新世界的物資／貨幣與原規則相同，初始總貨幣2010G。
+
+## v0.15 顯示狀態界線
+
+render.js的drawWorldImage把相鄰世界格的邊界映射到同一實際畫布像素，避免地塊間的半透明縫；只對水面與地面區塊使用，不取代完整家具／建物合成。worldPixelGrid每次世界draw依目前鏡頭與mapSurface更新，室內仍走原完整物件渲染。草地按絕對2格座標選源圖，再取32px象限，保持區塊接縫、串流及擴圖順序無關。
+
+canopyFades以WeakMap保存瞬時alpha／上一畫面時間；遮擋判定用人物插值位置及樹冠顯示範圍，淡化不回寫角色或地形。drawContactShadow只作用可見物件與逐幀人物；overview省略額外陰影，不新增全世界掃描。visualPreferences在setupVisualUI讀取／保存本機，地表風格納入既有地面快取簽名，54MiB像素LRU不擴大。sceneDetailStats僅是可驗證的渲染統計，不入存檔或經濟迴圈。

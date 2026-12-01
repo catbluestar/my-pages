@@ -1,0 +1,71 @@
+{
+  "project": "GENESIS",
+  "batch": "v0.15-visual-polish",
+  "status": "ground accepted; refined bakery/tree received and technically valid but visually not accepted",
+  "sourceCommit": "d0cdc65bec3c3184174c2d055f6d81b239babb2e",
+  "artistConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+  "items": [
+    {
+      "path": "assets/terrain/grass-refined.png",
+      "sourcePath": "art-review/quality-v014/grass-refined.png",
+      "sourceBlob": "748676da3331ae501d144ad06f148a12e85bc827",
+      "sha256": "55b9ccd44eada0490e1ecc6eedae1e642b731315297de9b285ea733f3475dbdd",
+      "bytes": 4492,
+      "width": 256,
+      "height": 64,
+      "columns": 4,
+      "rows": 1,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "sourceRGBA": {
+        "path": "art-review/quality-v015/source/grass-refined-source-rgba.png",
+        "sourcePath": "art-review/quality-v014/source/grass-refined-source-rgba.png",
+        "sourceBlob": "49c515165793b4593a215349d382072dbbdc1bea",
+        "sha256": "dbc3f851c19349b3edf958c49b6d9bc9507b30c00aa2944d38b35a45c4e5fb00",
+        "actuallyReceived": true
+      },
+      "technicalReview": {
+        "pngCRC": true,
+        "originalBytes": true,
+        "sourceRGBAEqualsDecodedCandidate": true,
+        "opaque": true,
+        "orderedVariantPairsSeamless": 16
+      },
+      "visualReview": {
+        "reviewer": "Codex",
+        "decision": "accepted-ground-only",
+        "scenes": [
+          "same arranged town",
+          "seed5 plains",
+          "seed7 woodland",
+          "seed9 lakes"
+        ],
+        "method": "Actual Chrome equal-world-scale baseline/single-cell/2x2-surface comparison, original PNG bytes unchanged",
+        "improvement": "Lower high-frequency ground noise and fewer repeated grass tufts; people, doors and shops separate more clearly from terrain. Use the full 64px source across 2x2 world cells.",
+        "limits": "Only four source variants; motifs can recur. Ground improvement is not acceptance of the first bakery/tree candidates or proof of complete art quality."
+      }
+    }
+  ],
+  "candidateSourceCommit": "7d5bfc7786dcf5a57f395ead453c4ec1460b481e",
+  "unacceptedCandidates": [
+    {
+      "id": "bakery-refined",
+      "sourcePath": "art-review/quality-v015/bakery-refined.png",
+      "sha256": "a77a3c38c62d65d33d9a404028cf446f983dbd4959a75a6be03bfb1d6f3ae1b9",
+      "sourceCommit": "7d5bfc7786dcf5a57f395ead453c4ec1460b481e",
+      "technicalValidation": "Git blob, PNG CRC, decoded dimensions and transparent safety inset passed; original RGBA files also received",
+      "visualDecision": "received-not-accepted",
+      "reason": "Bakery materials and silhouette are simpler than the original at game scale; tree crown clusters remain geometric and less naturally detailed. Actual equal-world-scale Chrome comparison retained original formal assets."
+    },
+    {
+      "id": "tree-refined",
+      "sourcePath": "art-review/quality-v015/tree-refined.png",
+      "sha256": "943207da4754a1b9463f413ecdeb7b2b0793d78becac3286468f16f0cf00377f",
+      "sourceCommit": "7d5bfc7786dcf5a57f395ead453c4ec1460b481e",
+      "technicalValidation": "Git blob, PNG CRC, decoded dimensions and transparent safety inset passed; original RGBA files also received",
+      "visualDecision": "received-not-accepted",
+      "reason": "Bakery materials and silhouette are simpler than the original at game scale; tree crown clusters remain geometric and less naturally detailed. Actual equal-world-scale Chrome comparison retained original formal assets."
+    }
+  ],
+  "updatedAt": "2026-12-01T23:59:36.151759+08:00"
+}

@@ -109,6 +109,10 @@ artManifest.buildings['warehouse-original']=artFile('F','assets/buildings/wareho
 artManifest.characters.porter=artFile('F','assets/characters/porter.png',32,48,4,4,{anchorX:16,anchorY:48,safeInset:2,fps:8,directions:{down:0,left:1,right:2,up:3},idleFrame:0,walkFrames:[0,1,2,3]});
 artManifest.props['cargo-crate']=artFile('F','assets/props/cargo-crate.png',32,32,1,1,{anchorX:16,anchorY:30,safeInset:2});
 
+// v0.15 accepted ChatGPT grass: native original bytes, sampled as a 2x2 surface.
+receivedArtFiles.add('assets/terrain/grass-refined.png');
+artManifest.terrain['grass-refined']=artFile('G','assets/terrain/grass-refined.png',64,64,4,1,{needsAlpha:false,approvedUsage:'2x2-world-surface'});
+
 const artSpecs=[];window.GENESIS_ART_FILES=artSpecs;
 for(const [group,entries] of Object.entries(artManifest))for(const [id,d] of Object.entries(entries))if(d.batch){
   let file=artSpecs.find(f=>f.path===d.src);
