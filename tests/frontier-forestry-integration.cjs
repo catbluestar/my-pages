@@ -38,6 +38,25 @@ for(const streamed of [false,true]){
  console.log('Forestry lifecycle, exact maturity, safe occupation, save/reload, conservation and rendering: '+(streamed?'stream':'dense'));
 }
 
+// North/south separation must receive a vertical bridge, using the same daily
+// simulation and funding rules rather than a horizontal-only special case.
+for(const streamed of [false,true]){
+ const {run}=create(7);
+ run(`init({seed:5});paused=true;for(const t of world){for(const k of Object.keys(t))delete t[k];Object.assign(t,{type:'grass',stock:24,growth:0,shade:.5,zone:'auto'})}
+  shops={};cities={capital:GenesisCivilization.city('capital','南向試驗城',22,8)};activeCity=selectedCity='capital';territoryOwner=null;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(y<14)at(x,y).zone='green';if(y>=14&&y<=21)at(x,y).type='water'}
+  for(let y=8;y<14;y++)Object.assign(at(22,y),{type:'road',city:'capital'});
+  for(const x of [10,14,18]){placeBuilding(x,12,'capital','house',1);at(x,12).plannedSize=2}
+  for(const [i,n]of npcs.entries()){n.x=22;n.y=8;n.home={x:10+Math.floor(i/4)*4,y:12};n.shop=null;n.city='capital';n.hunger=10;n.health=100;n.energy=90}
+  player.x=22;player.y=8;food=2000;wood=500;treasury=1880;syncCity();invalidate();initializeAgriculture(false);initializeLogistics();initializeCommerce();initializeLife();initializeGovernance(false);initializeWorldEvents(null,false);initializeForestry();
+  ${streamed?'enableStreamWorld();':''}time=143;minutePart=9;advanceMinute();syncCity()`);
+ assert.equal(run('cities.capital.pioneering.bridgeTiles'),8);
+ assert(run("Array.from({length:8},(_,i)=>at(22,14+i)).every(t=>t.type==='bridge'&&t.bridgeAxis==='vertical')"));
+ assert(run('homeList().some(p=>p.y>=22)'));assert(run('GenesisCivilization.validState(snapshot())'));
+ assert.equal(run('GenesisCommerce.worldCash(snapshot())'),2010);
+ console.log('Autonomous vertical sea crossing and funded southern bridgehead: '+(streamed?'stream':'dense'));
+}
+
 for(const streamed of [false,true]){
  const {run}=create(7);
  run(`init({seed:5});paused=true;for(const t of world){for(const k of Object.keys(t))delete t[k];Object.assign(t,{type:'grass',stock:24,growth:0,shade:.5,zone:'auto'})}

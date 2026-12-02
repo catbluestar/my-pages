@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-02-133519-v017-regression-progress",
+  "recordedAt": "2026-12-02T13:35:19.919320+08:00",
+  "engineeringHead": "620858da34a11e20b849fc6e742aae7b46377953",
+  "mainHead": "df16a75c88844e9dac322cb448b93ac724fd1dd6",
+  "verified": [
+    "45項Node回歸均通過；受超長探勘影響的整合及專項已重跑",
+    "最新專項新增密集／串流南北8格水域橋頭亦通過",
+    "18項Chrome已通過（僅已完成項目）",
+    "seed2自然12人起，97天過千、127天1429人，完整季節與達標後30天通過",
+    "工程分支620858da及521blob已讀回驗證；240PNG與入口未變"
+  ],
+  "pending": [
+    "其他正常seed／串流自然千人及26標準長測",
+    "未完成的Chrome尾段與公開網站",
+    "main發布及最後GitHub回讀",
+    "8份正式幼樹未接收，現用完整舊PNG縮放"
+  ],
+  "evidence": [
+    "validation/frontier-forestry-targeted-v017.json",
+    "validation/frontier-forestry-progress-v017.json"
+  ],
+  "nextStep": "監看frontier-forestry-review/natural-final及long；完成後由frontier-forestry-tools彙整、提交工程分支與main，驗公開24來源及14Chrome。未來來信／城鎮仍是設計。"
+}
