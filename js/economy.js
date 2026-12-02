@@ -14,7 +14,7 @@ n.hunger=clamp(n.hunger+(cold?(n.coat?.64:.76):.55),0,100);
 n.energy=clamp(n.energy-(cold&&!n.coat?.8:.45)-waterStress*.2,0,100);if(!n.home||at(n.home.x,n.home.y)?.type!=='house')n.home=chooseHome();n.health=clamp(n.health+(n.hunger>85?-.35:n.hunger<45?.22:0)-(cold&&!n.coat?.12:0)-(n.age>=65?.025:0)-waterStress*.135-(sick?.10:0),0,100);
 let breadShop=n.hunger>50&&n.hunger<85?nearestShop(n,'bakery','bread'):null;if(breadShop){travelIntents.delete(n);n.action='前往麵包店';if(approach(n,shops[breadShop])&&buy(n,breadShop,'bread')){n.bread--;n.hunger=Math.max(0,n.hunger-45);n.action='購買並食用麵包'}continue}
 if(n.hunger>65&&food>0){travelIntents.delete(n);delete n.remoteJourney;food--;n.hunger=Math.max(0,n.hunger-38);let paid=Math.min(n.money,price);n.money-=paid;treasury+=paid;n.action='用餐';continue}
-let clinic=(n.health<65||GenesisWorldEvents.ill(n,time))&&time-(n.lastCare??-144)>=72?nearestShop(n,'clinic','care'):null;if(clinic){travelIntents.delete(n);n.action='前往診所';if(approach(n,shops[clinic]))buy(n,clinic,'care');continue}
+let clinic=(n.health<65||GenesisWorldEvents.ill(n,time)&&n.health<80)&&time-(n.lastCare??-144)>=72?nearestShop(n,'clinic','care'):null;if(clinic){travelIntents.delete(n);n.action='前往診所';if(approach(n,shops[clinic]))buy(n,clinic,'care');continue}
 if(residentWorkPaused(n)){travelIntents.delete(n);delete n.remoteJourney;n.routine='home';n.action=GenesisWorldEvents.ill(n,time)?'病中居家休養':'減少聚集・輪休';if(!n.home||approach(n,n.home))n.energy=Math.min(100,n.energy+3);continue}
 if(night&&!(n.shop&&shopOpen(n.shop))||n.energy<24){travelIntents.delete(n);n.routine=night?'sleep':n.routine;n.action=night?'回家休息':'休息';if(!n.home||approach(n,n.home))n.energy=Math.min(100,n.energy+10);continue}
 let tailor=cold&&!n.coat?nearestShop(n,'tailor','coat'):null;if(tailor){travelIntents.delete(n);n.action='購買外套';if(approach(n,shops[tailor]))buy(n,tailor,'coat');continue}
@@ -345,7 +345,7 @@ function develop() {
     for(const id of ids){assignOwner(id);produce(id);}
   }
 if(time%24===0){exportCitySurplus();improveHousing();buildStreetLamp();if(time%144===0)buildTownHall();if(terrainVersion<5?targets('farm').length<npcs.length*1.4:food<npcs.length*8||targets('farm').length<Math.ceil(npcs.length*.55))construct('farm',8);developAgriculture()}
-if(time%72===0&&housingCapacity()>npcs.length&&food>npcs.length*4){let p=targets('road').find(t=>Math.abs(t.x-cities[activeCity].x)+Math.abs(t.y-cities[activeCity].y)<8),family=GenesisVillage.parents(npcs,homeCap),child=time%144===0&&family.length===2;if(p){let count=Math.min(4,Math.max(1,Math.floor(npcs.length/35)),housingCapacity()-npcs.length,child?homeCap(npcIndex.get(family[0]).home)-npcs.filter(n=>sameHome(n.home,npcIndex.get(family[0]).home)).length:Infinity);for(let j=0;j<count;j++)spawn(p.x,p.y,child,child?family:[]);note(child?'新一代居民誕生':'旅人移居村莊')}}}
+if(time%48===0&&housingCapacity()>npcs.length&&food>=4*(npcs.length+1)){let p=targets('road').find(t=>Math.abs(t.x-cities[activeCity].x)+Math.abs(t.y-cities[activeCity].y)<8),family=GenesisVillage.parents(npcs,homeCap),child=time%144===0&&family.length===2;if(p){let count=Math.min(GenesisVillage.growthWave(npcs.length,housingCapacity(),food),child?homeCap(npcIndex.get(family[0]).home)-npcs.filter(n=>sameHome(n.home,npcIndex.get(family[0]).home)).length:Infinity);for(let j=0;j<count;j++)spawn(p.x,p.y,child,child?family:[]);if(count)note(child?'新一代居民誕生':'旅人移居村莊')}}}
 
 
 function resourceCandidates(type,accept=()=>true){

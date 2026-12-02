@@ -1,7 +1,7 @@
 # my-pages
 [開啟 GENESIS](https://genesis.catbluestar0416.workers.dev/)
 
-目前正式版：v0.16.0。
+目前工程版本：v0.16.1，發布與公開驗證中。
 
 ## GENESIS 專案文件
 
@@ -65,3 +65,9 @@ v0.13於先前已發布；分區／效能／離線／聲音已發布，24份公�
 本機完整功能／瀏覽器及新26樣本長測已通過，[驗收證據](validation/city-sandbox-world-events-v016.json)。GitHub及正式網站驗收已完成；原美術、入口與部署保持。
 
 正式發布：[22230a49](https://github.com/catbluestar/my-pages/commit/22230a493075abdd7ef674ae040033040c5b9857)；工程分支與main均已讀回。正式網站24份來源完整SHA與本機凍結版本一致，11個真Chrome流程全部通過，含新地形／分區拖畫、安全復原、全世界兩城事件、實際漲價交易、照護支出、事件IndexedDB重載及逐步恢復；既有農牧、物流、天氣、畫面／手機與隨機地圖保持。公開證據：[validation/city-sandbox-world-events-v016-public.json](validation/city-sandbox-world-events-v016-public.json)。本批工程完成，長期平衡、建物／樹木精修與整體美術／文明品質持續開放。
+
+## v0.16.1 分批發布時的驗收狀態
+
+已修正事件過量傷害與重複感染，人口50起每新增50人僅以5%機率判定一次；加快有糧有房的8小時人口波次，並解除原城拓展與農田阻路的矛盾。44個功能／整合、18個Chrome與正常三種子＋串流共4組自然千人／完整季節已通過。標準模型已完成22／26取樣，剩餘4個及公開驗證繼續執行；這是分批發布時的紀錄，最終狀態見CHECKPOINT及後續驗收。
+
+「未來來信」已記入ROADMAP，作為期末特色提案，尚未實作。

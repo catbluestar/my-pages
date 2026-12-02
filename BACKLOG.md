@@ -124,3 +124,7 @@ v0.13.2功能提交89d117237c5f7e74b51583973311cffeeeaf47e6已main發布；24來
 原240張PNG、index.html及部署設定保持，沒有新增正式美術。事件會實際造成居民損失，所有seed的長期平衡未證明；自然萬人、實體手機及全美術品質仍未完成。證據：[validation/city-sandbox-world-events-v016.json](validation/city-sandbox-world-events-v016.json)。GitHub及正式網站驗收已完成。
 
 正式發布：[22230a49](https://github.com/catbluestar/my-pages/commit/22230a493075abdd7ef674ae040033040c5b9857)；工程分支與main均已讀回。正式網站24份來源完整SHA與本機凍結版本一致，11個真Chrome流程全部通過，含新地形／分區拖畫、安全復原、全世界兩城事件、實際漲價交易、照護支出、事件IndexedDB重載及逐步恢復；既有農牧、物流、天氣、畫面／手機與隨機地圖保持。公開證據：[validation/city-sandbox-world-events-v016-public.json](validation/city-sandbox-world-events-v016-public.json)。本批工程完成，長期平衡、建物／樹木精修與整體美術／文明品質持續開放。
+
+## v0.16.1 偶發事件與自然千人成長（2026-12-02）
+
+新增epidemic_balance_natural1000追蹤，包含暴跌修正、5%里程碑判定、依資源加快成長、原城／農田道路矛盾、正常千人及30天／完整季節、GitHub與公開驗證。已保存失敗試跑與分段續接點；第一個千人樣本通過14天，擴充觀察與回歸進行中。先前完成歷史保留，QA的自然千人要求成為往後每次更新的固定規範。

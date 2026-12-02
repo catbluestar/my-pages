@@ -87,13 +87,13 @@ function simulationFocus(residents=npcs){
 
 let worldEventMessage='';
 function initializeWorldEvents(saved=null,newWorld=false){
- worldEvents=saved||GenesisWorldEvents.create(newWorld&&terrainVersion>=5);worldEventMessage='';
+ worldEvents=saved||GenesisWorldEvents.create(newWorld&&terrainVersion>=5,npcs.length);const migration=GenesisWorldEvents.migrate(worldEvents,npcs,time);worldEventMessage=migration.migrated?'已套用事件平衡修正：舊事件轉入復原、仍在世的病患清理過量傷害，人口抽籤從新的里程碑開始。':'';
  for(const city of Object.values(cities))GenesisWorldEvents.ensureCity(city);
 }
 function eventNoise(id,tick){return GenesisWorld.noise(seed+5107+worldEvents.nextId*731,id,tick)}
 function beginWorldEvent(kind,strength=1,days=3,automatic=false){
  if(!automatic&&(mode!=='god'||simulationBusy||jumping||transitioning||room||$('saveManager').open))return false;
- if(!GenesisWorldEvents.start(worldEvents,kind,strength,days,time))return false;
+ if(!GenesisWorldEvents.start(worldEvents,kind,strength,days,time,automatic))return false;
  const groups=new Map(Object.keys(cities).map(id=>[id,[]]));for(const n of npcs)groups.get(n.city||'capital')?.push(n);
  syncCity();
  for(const city of Object.values(cities)){
@@ -105,10 +105,9 @@ function beginWorldEvent(kind,strength=1,days=3,automatic=false){
  price=cities[activeCity].price;worldEventMessage='全世界進入'+GenesisWorldEvents.kinds[kind].name+'，各城將面臨休養、供應與物價壓力。';note(worldEventMessage);return true;
 }
 function scheduleWorldEvents(){
- if(!worldEvents.auto||worldEvents.active||time%144!==0||time<7*144||time<worldEvents.cooldownUntil||npcs.length<24)return;
- const day=Math.floor(time/144);if(GenesisWorld.noise(seed+5201,day,0)>=.08)return;
- const choices=['influenza','fever',...(npcs.length>=100&&Object.values(shops).some(s=>s.type==='clinic')?['plague']:[])];
- const kind=choices[Math.floor(GenesisWorld.noise(seed+5202,day,0)*choices.length)];beginWorldEvent(kind,1,3,true);
+ const threshold=GenesisWorldEvents.checkAuto(worldEvents,npcs.length,time,milestone=>GenesisWorld.noise(seed+5201,milestone,0));
+ if(threshold==null)return;
+ const kind=GenesisWorld.noise(seed+5202,threshold,0)<.75?'influenza':'fever';beginWorldEvent(kind,1,2,true);
 }
 function updateCityOutbreak(){
  const city=cities[activeCity],health=GenesisWorldEvents.ensureCity(city);

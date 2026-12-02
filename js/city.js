@@ -377,7 +377,7 @@ function findConstructionSite(type,occupied,houseSize=2,allowWoodland=false) {
     let score=['farm','pasture'].includes(type)?Math.abs(y-(city.y-4))+dx*.4:
       type==='house'?Math.abs(y-(city.y+3))+dx*.4+street.length*3:
       (road?0:9)+Math.min(16,homes.reduce((m,h)=>Math.min(m,distance(h,p)),30))*.5+Math.abs(y-city.y)*.15+dx*.1;
-    if(type==='house'&&terrainVersion>=5)score=distance(p,city)*.3+street.length*2.5+GenesisWorld.noise(seed+5401,x,y)*2;
+    if(type==='house'&&terrainVersion>=5)score=distance(p,city)*.3+streetConstructionCost(street)*2.5+GenesisWorld.noise(seed+5401,x,y)*2;
     if(preferredZone(x,y)!==GenesisCity.zoneFor(type))score+=12;
     if(commercial)score+=street.length*3;
     if(commercial&&woodland)score+=18;
@@ -387,9 +387,28 @@ function findConstructionSite(type,occupied,houseSize=2,allowWoodland=false) {
     if(['pasture','warehouse'].includes(type))pastureSites.push({x,y,score,street});
     else if(!best||score<best.score)best={x,y,score,street};
   }
+  if(type==='house'&&best){best.works=planStreetWorks(best.street,best,houseSize,true);if(!best.works)return null;}
   return ['pasture','warehouse'].includes(type)?pastureSites.sort((a,b)=>a.score-b.score).find(p=>pastureAccess(p.x,p.y,type==='pasture'?4:2))||null:best;
 }
 
+function streetConstructionCost(street){return street.reduce((sum,p)=>sum+(isRoad(at(p.x,p.y).type)?0:at(p.x,p.y).type==='farm'?9:1),0)}
+function planStreetWorks(street,site,size=1,house=false){
+ const occupied=occupiedCells(),moves=[];
+ for(const p of [...street,...buildingCells(site.x,site.y,size)])occupied.add(p.y*W+p.x);
+ if(house)for(const p of buildingCells(site.x,site.y,size))for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(inside(p.x+dx,p.y+dy))occupied.add((p.y+dy)*W+p.x+dx);
+ for(const from of street)if(at(from.x,from.y).type==='farm'){
+  const tile=at(from.x,from.y);if(tile.pastureAccess||tile.logisticsAccess)return null;
+  const to=findConstructionSite('farm',occupied)||findConstructionSite('farm',occupied,2,true);if(!to)return null;
+  occupied.add(to.y*W+to.x);moves.push({from,to,tile:{...tile}});
+ }
+ return {moves,cost:streetConstructionCost(street)};
+}
+function applyStreetWorks(plan){
+ for(const move of plan.moves){
+  Object.assign(at(move.to.x,move.to.y),move.tile);
+  const old=at(move.from.x,move.from.y);Object.assign(old,{type:'grass',growth:0});delete old.cropId;delete old.cropLocked;
+ }
+}
 function paveHousingStreet(street,city) {
   if(cities[city]?.growth)cities[city].growth.roadsBuilt+=street.filter(p=>!isRoad(at(p.x,p.y).type)).length;
   for(const p of street)Object.assign(at(p.x,p.y),{type:'road',city});
@@ -401,9 +420,11 @@ function construct(type,cost) {
   const site=findConstructionSite(type,occupied)||(type==='house'?findConstructionSite(type,occupied,2,true):null);
   if(!site){cities[activeCity].constructionStatus='等待合適建地與連通街道';return null;}
   const {x,y,street}=site;
-  const roadCost=street.length;
+  const works=site.works||planStreetWorks(street,site,type==='house'?2:1,type==='house');
+  if(!works){cities[activeCity].constructionStatus='等待可遷移農田的空地，保留原作物與街道';return null;}
+  const roadCost=works.cost;
   if(wood<cost+roadCost){cities[activeCity].constructionStatus='等待建材：建築與支路共需 '+(cost+roadCost)+' 木材';return null;}
-  wood-=cost+roadCost;
+  wood-=cost+roadCost;applyStreetWorks(works);
   if(type==='house'){
     for(const p of buildingCells(x,y,2)){
       const tile=at(p.x,p.y);
@@ -478,8 +499,9 @@ function improveHousing() {
           if(at(x,y).plannedSize)continue;
           if(!relocationSites.has(level))relocationSites.set(level,findConstructionSite('house',occupied,level+1));
           const site=relocationSites.get(level);
-          if(!site||!relocateBuilding(home,site.x,site.y))continue;
-          paveHousingStreet(site.street,activeCity);
+          if(!site)continue;const works=planStreetWorks(site.street,site,level+1,true);
+          if(!works||wood<30+works.cost||!relocateBuilding(home,site.x,site.y))continue;
+          wood-=works.cost;applyStreetWorks(works);paveHousingStreet(site.street,activeCity);
           target=site;
         }
       }
@@ -536,8 +558,8 @@ function stage(){return npcs.length>=250?'區域都會':npcs.length>=100?'成熟
 
 // Each search shares a distance field from actual reachable streets. Its bounds
 // follow developed districts; there is no W*H allocation or fixed city radius.
-function organicStreet(x,y,size,type,occupied,allowTrees=false){
- const city=cities[activeCity],usage=GenesisCity.zoneFor(type),key=activeCity+':organic:'+usage+':'+allowTrees;
+function organicStreet(x,y,size,type,occupied,allowTrees=false,moveFarms=false){
+ const city=cities[activeCity],usage=GenesisCity.zoneFor(type),key=activeCity+':organic:'+usage+':'+allowTrees+':'+moveFarms;
  let field=cache[key];
  if(!field||field.tick!==time){
   const parents=new Map(),distance=new Map(),queue=[],layout=constructionLayout(),reachable=reachableTiles();
@@ -545,7 +567,7 @@ function organicStreet(x,y,size,type,occupied,allowTrees=false){
   for(let i=0;i<queue.length;i++){
    const k=queue[i],depth=distance.get(k);if(depth>=8)continue;
    for(const [dx,dy]of moves){const a=k%W+dx,b=Math.floor(k/W)+dy,n=b*W+a;if(!inside(a,b)||parents.has(n)||!layout.contains(a,b)||cityAt(a,b)!==city.id)continue;
-    const t=at(a,b);if(!['grass','sand'].includes(t.type)&&!(allowTrees&&t.type==='tree')||t.streetLamp||housingReservation(a,b)||occupied.has(n)||t.zone&& !['auto',usage].includes(t.zone))continue;
+    const t=at(a,b);if(!['grass','sand'].includes(t.type)&&!(allowTrees&&t.type==='tree')&&!(moveFarms&&t.type==='farm'&&!t.pastureAccess&&!t.logisticsAccess)||t.streetLamp||housingReservation(a,b)||occupied.has(n)||t.zone&& !['auto',usage].includes(t.zone))continue;
     parents.set(n,k);distance.set(n,depth+1);queue.push(n);
    }
   }
@@ -564,7 +586,7 @@ function organicStreet(x,y,size,type,occupied,allowTrees=false){
    if(!best||route.length<best.length)best=route.map(k=>({x:k%W,y:Math.floor(k/W)}));
   }
  }
- return best;
+ return best||(!moveFarms?organicStreet(x,y,size,type,occupied,allowTrees,true):null);
 }
 function cityGrowthDemand(population,capacity,food,wood,ore,children,clinic,school,ill){
  const limit=v=>Math.max(0,Math.min(100,Math.round(v)));

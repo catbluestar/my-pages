@@ -107,11 +107,35 @@ function foundCity(source=selectedCity,automatic=false,scout=false){if(!automati
  GenesisAgriculture.ensureCity(c);sites.slice(3).forEach((p,i)=>Object.assign(at(p.x,p.y),{type:'farm',city:id,level:1,growth:0,cropId:Object.keys(GenesisAgriculture.crops)[i%10]}));
  const chosen=[];for(const job of jobs){const n=adults.find(n=>n.baseJob===job&&!chosen.includes(n));if(n)chosen.push(n)}for(const n of adults)if(chosen.length<6&&!chosen.includes(n))chosen.push(n);
  chosen.forEach((n,i)=>{travelIntents.delete(n);n.city=id;n.x=center.x;n.y=center.y;n.home={...sites[i%3]};n.action='探索'});loadCity(cities[activeCity]);lastFounded=time;invalidate();note(origin.name+' 的居民建立了 '+c.name);$('civilizationMessage').textContent=c.name+' 已建立，6 名居民攜帶資源移居。';return true}
+// Extending an existing border district uses its normal house/road materials.
+// It must not depend on collecting the separate 200 G new-city startup fund.
+function expandHousingFrontier(city,population){
+ if(terrainVersion<5||city.food<4*(population+1)||city.wood<24||time-lastExpansion<7*144||time-(city.lastHousingFrontier??-7*144)<7*144)return false;
+ return withCity(city.id,()=>{
+  if(housingCapacity()>population+4)return false;
+  const occupied=occupiedCells();if(findConstructionSite('house',occupied,2,true))return false;
+  const developed=[...homeList(),...ensureWorldIndex().claimedPositions('road',city.id)],directions=[];
+  if(developed.some(p=>p.x>=W-10))directions.push('east');
+  if(developed.some(p=>p.y>=H-10))directions.push('south');
+  directions.sort((a,b)=>(a==='east'?W:H)-(b==='east'?W:H));
+  for(const direction of directions){
+   const built=expandWorld(direction,()=>{
+    const site=findConstructionSite('house',occupiedCells(),2,true);
+    if(!site||wood<24+streetConstructionCost(site.street))return false;
+    return construct('house',24);
+   });
+   if(built){city.lastHousingFrontier=time;city.constructionStatus='原城住宅區向'+(direction==='east'?'東':'南')+'延伸；新增住宅及實際付費支路';return true}
+  }
+  return false;
+ });
+}
 function developSettlements() {
   const occupied=occupiedCells();
   for(const city of Object.values(cities)){
     const population=npcs.filter(n=>(n.city||'capital')===city.id).length;
-    if(population<50||city.food<120||city.wood<126||city.treasury<200)continue;
+    if(population<50)continue;
+    if(expandHousingFrontier(city,population))return;
+    if(city.food<120||city.wood<126||city.treasury<200)continue;
     const pressure=withCity(city.id,()=>housingCapacity()<=population+4&&!findConstructionSite('house',occupied,2,true));
     if((population>=100||pressure)&&foundCity(city.id,true,pressure))return;
   }
@@ -122,7 +146,7 @@ let cityMenuSignature='',researchMenuSignature='';
 function renderCivilization(){syncCity();if(!cities[selectedCity])selectedCity='capital';const ids=Object.keys(cities),signature=ids.join('|');if(signature!==cityMenuSignature){cityMenuSignature=signature;$('citySelect').replaceChildren();for(const c of Object.values(cities)){const op=document.createElement('option');op.value=c.id;op.textContent=c.name;$('citySelect').append(op)}}$('citySelect').value=selectedCity;const c=cities[selectedCity],r=c.research,tech=GenesisCivilization.technologies[r.target];const researchSig=selectedCity+'|'+r.unlocked.join(',');if(researchMenuSignature!==researchSig){researchMenuSignature=researchSig;$('researchSelect').replaceChildren();for(const [key,d] of Object.entries(GenesisCivilization.technologies)){const op=document.createElement('option');op.value=key;op.textContent=d.name+' · '+d.description;op.disabled=r.unlocked.includes(key)||!d.requires.every(k=>r.unlocked.includes(k));$('researchSelect').append(op)}}$('researchSelect').value=r.target;
  $('researchReport').textContent=c.name+'\n'+(tech?tech.name+' '+Math.floor(r.points)+' / '+tech.cost:'全部完成')+'\n已研發：'+(r.unlocked.map(k=>GenesisCivilization.technologies[k]?.name||k).join('、')||'無');
  const residents=npcs.filter(n=>(n.city||'capital')===c.id);
- const sick=residents.filter(n=>n.sickUntil>time).length;
+ const sick=residents.filter(n=>n.sickUntil>time||GenesisWorldEvents.ill(n,time)).length;
  const index=ensureWorldIndex();const lampCount=index.lamps().filter(i=>cityAt(i%W,Math.floor(i/W))===c.id).length;
  const capacity=index.cells('house').reduce((total,i)=>cityAt(i%W,Math.floor(i/W))===c.id?total+homeCap({x:i%W,y:Math.floor(i/W)}):total,0);
  const hall=index.cells('hall').some(i=>world[i].city===c.id);

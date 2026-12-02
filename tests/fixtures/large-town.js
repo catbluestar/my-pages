@@ -41,6 +41,7 @@ n.age=25;
 n.hunger=0;
 n.energy=100;
 n.health=100}});
+initializeWorldEvents(null,false);
 simulationMode=quality;
 weatherOverride={type:'clear',until:minutes()+1000};
 simulationStats.plans=0;

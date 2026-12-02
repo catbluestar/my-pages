@@ -1,0 +1,29 @@
+{
+  "scope": "疫情損傷／機率、舊檔與成長矛盾修正分段驗證",
+  "verified": [
+    "重現舊模型120人工病患全部健康歸零；新9類型／程度組合的有限傷害與免疫通過",
+    "2000個固定seed機率試驗112次命中，落空／人口回升／冷卻無重抽；自動重瘟疫拒絕",
+    "舊活動事件遷移保留地圖、居民ID與2010G，不重複修復；8小時成長與糧食限制通過",
+    "原城零公庫邊境住宅、失敗原子還原、付費遷田保留作物進度與材料成本通過"
+  ],
+  "evidence": [
+    "tests/epidemic-balance.test.js",
+    "tests/epidemic-balance-integration.cjs",
+    "tests/housing-frontier-integration.cjs",
+    "tests/farm-street-integration.cjs"
+  ],
+  "limits": [
+    "首次自然試跑因住房／公庫矛盾在第144天僅742人，已保存失敗證據",
+    "新修正的自然千人、完整回歸、26樣本與公開驗證未完成"
+  ],
+  "nextStep": "用正常新世界新跑自然千人及14天維持；完成功能／Chrome與新密集串流長測，再提交及公開驗證。",
+  "schemaVersion": 1,
+  "id": "2026-12-02-081636-v0161-functional-pass",
+  "recordedAt": "2026-12-02T08:16:36.528867+08:00",
+  "baseMain": "483d35447a6c30d0123efe36de2ffbeb9873e47d",
+  "engineeringHead": "483d35447a6c30d0123efe36de2ffbeb9873e47d",
+  "overallPending": [
+    "display_quality",
+    "epidemic_balance_natural1000"
+  ]
+}

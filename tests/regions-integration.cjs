@@ -78,7 +78,7 @@ vm.runInContext(`init({terrainVersion:4});time=576;food=10;wood=1000;ore=0;
  develop();`,sandbox);
 assert(vm.runInContext("ofType('clinic').length===1&&ofType('school').length===1&&!ofType('bakery').length&&!ofType('smith').length",sandbox));
 vm.runInContext(`commercePanel();`,sandbox);
-vm.runInContext(`init({terrainVersion:4});time=72;
+vm.runInContext(`init({terrainVersion:4});time=96;
  for(const tile of world)Object.assign(tile,{type:'rock',zone:'auto'});
  at(24,16).type='road';
  for(let i=0;i<41;i++)placeBuilding(38+(i%20),3+Math.floor(i/20),'capital','house',1);

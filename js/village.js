@@ -44,6 +44,9 @@
     }
     return [];
   }
+  function growthWave(population,capacity,food){
+    return Math.max(0,Math.min(6,Math.max(1,Math.ceil(population/40)),capacity-population,Math.floor(food/4)-population));
+  }
   function appearance(n,playerEntity,cold=true){
     if(playerEntity)return n.coat&&cold?['adult-coat']:['adult'];
     if(n.age<18)return ['child'];
@@ -64,7 +67,7 @@
     }
     return true;
   }
-  root.GenesisVillage={personalities,ensure,routine,character,zone,parents,appearance,validState};
+  root.GenesisVillage={personalities,ensure,routine,character,zone,parents,growthWave,appearance,validState};
 })(typeof window==='undefined'?globalThis:window);
 
 // Runtime adapters retain the existing minute movement, city accounts and paths.

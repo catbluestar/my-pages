@@ -63,3 +63,9 @@ canopyFades以WeakMap保存瞬時alpha／上一畫面時間；遮擋判定用人
 ## v0.16 城市沙盒與世界事件（2026-12-02）
 
 不增加入口腳本。GenesisWorldEvents與validState沿civilization.js載入，simulation.js在每個城市經濟步前更新並統一在步末結束事件；city.js負責需求與共享自然街道，village.js／regions.js接入已有建設／建城。input.js管理世界之外的筆刷歷史，render.js僅畫預覽，player-life.js動態加入現有城市／治理分頁；事件讀取與快照沿input.js／storage.js。UI只在可見分頁讀每城匯總，不掃全NPC；傳播空間桶每城一次，未發生事件走快速路徑。既有索引、串流plain patches、同步withCity及分鐘邊界規則保持。
+
+## v0.16.1 偶發事件與自然千人成長（2026-12-02）
+
+GenesisWorldEvents升級version2，populationChecks記錄單調門檻／判定結果，居民epidemic保存有限傷害；initializeWorldEvents負責驗證後的version1遷移。人口純規則GenesisVillage.growthWave與面板共用，economy每48個10分鐘tick評估。regions的expandHousingFrontier只讓已有建物／道路接近實際邊界的城市按正常材料延伸；city的planStreetWorks先規劃農田合法遷址與全額成本，完成檢查才搬田、鋪路及建物，沒有新增世界掃描或人口硬上限。
+
+新增epidemic-balance純規則／工程／Chrome、housing-frontier及farm-street整合、natural-population長期驗收。自然測試逐日記錄與週期存檔，可明示從正常測試存檔延續完整季節；每批保存來源SHA及人口守恆。人工scale-town會明確停用自然事件並初始化里程碑，允許正常新增居民，但嚴格核對ID唯一、人口增減帳及貨幣守恆；不能用固定10000斷言掩蓋新8小時移民。
