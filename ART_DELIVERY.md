@@ -212,3 +212,10 @@ art-browser與art-crops均未設ART_ALLOW_PENDING；全庫218PNG／775來源及�
 ## v0.17幼樹第一次工程接收（2026-12-02）
 
 已從素材提交5097a37f417f3694ce5e106ecfcbd4796b1d37e2接收8候選PNG、8原生RGBA稿、gzip繪製來源及ledger，Git blob身份逐檔吻合；尚未接受／啟用。獨立RGBA及CRC發現4筆bytes／SHA紀錄不符、pine-young的IDAT CRC錯誤與真Chrome青色破碎輪廓、tree-young底邊僅3px且常雪alpha不一致。已回指定ChatGPT修正，未自行代畫或覆寫正式PNG。證據：[第一次接收](validation/forest-art-v017-first-review.json)。現行工程仍完整沿用成熟樹PNG縮放。
+
+
+## v0.17 幼樹修復重驗（2026-12-02）
+
+指定ChatGPT素材分支8e41497a26a02f19317ea10ab9a39f6a29956784已真實收到19份原bytes（8PNG、8RGBA原稿、完整壓縮繪製來源、ledger及比較頁）。獨立重算全部Git blob、CRC／zlib／RGBA、實際bytes與SHA256、bbox及4px邊界、原稿逐像素與bytes、普通／雪景alpha均通過；未執行美術繪製程式。修正前5097a37f缺陷證據保留。
+
+真Chrome在原尺寸及36×54旁列原成熟樹檢視：新幼樹輪廓完整，但葉叢／樹幹材質較平、雪帶偏幾何，尚未品質接受及啟用。這是品質候選，不宣稱正式美術升級；本版沿用已接受完整樹PNG按生長縮放。來源／逐件重驗：[validation/forest-art-v017-corrected-review.json](validation/forest-art-v017-corrected-review.json)。

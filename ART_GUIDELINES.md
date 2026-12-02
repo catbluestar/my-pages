@@ -203,3 +203,10 @@ ChatGPT 產出素材後由使用者或可用工具交給 Codex 工作區；未�
 建議正式交件：tree-sapling、tree-young、pine-sapling、pine-young各加-snow版本，共8份獨立透明PNG；每份64×96，單幀、腳底中心錨點(32,96)，保留完整樹冠、樹幹及根部且四邊有透明留白。依現有原圖風格畫真正幼樹階段，不能只把成熟樹切掉或拉伸。仍只交指定ChatGPT『圖書館素材上傳驗證』製作，收到真實GitHub bytes後另做四邊／原稿／實景驗收才啟用。
 
 城鎮廣場、街屋、前院與產業街景仍屬ROADMAP設計提案；先完成一個可玩街坊的版型及尺寸契約再開正式交件，不宣稱全遊戲美術已完成。
+
+
+## v0.17 幼樹修復重驗（2026-12-02）
+
+指定ChatGPT素材分支8e41497a26a02f19317ea10ab9a39f6a29956784已真實收到19份原bytes（8PNG、8RGBA原稿、完整壓縮繪製來源、ledger及比較頁）。獨立重算全部Git blob、CRC／zlib／RGBA、實際bytes與SHA256、bbox及4px邊界、原稿逐像素與bytes、普通／雪景alpha均通過；未執行美術繪製程式。修正前5097a37f缺陷證據保留。
+
+真Chrome在原尺寸及36×54旁列原成熟樹檢視：新幼樹輪廓完整，但葉叢／樹幹材質較平、雪帶偏幾何，尚未品質接受及啟用。這是品質候選，不宣稱正式美術升級；本版沿用已接受完整樹PNG按生長縮放。來源／逐件重驗：[validation/forest-art-v017-corrected-review.json](validation/forest-art-v017-corrected-review.json)。
