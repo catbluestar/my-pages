@@ -24,7 +24,9 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
    }return count;
   });assert.equal(cells,120);
   await page.evaluate(()=>{
-   paused=true;weather='clear';world=world.map(()=>({type:'grass',shade:.5,city:'capital',zone:'agriculture'}));chunkWorld.rebuild(world,W,H);for(const n of npcs){n.x=24;n.y=14;n.home=null}player.x=21;player.y=14;food=2500;wood=500;treasury=2000;shops={};invalidate();initializeAgriculture(false);cam={x:28,y:12,z:1.35};
+   // This fixed five-pen layout needs the matching fixed legacy city centre.
+   // A random v5 centre can legitimately route an earlier pen across a later lot.
+   init({terrainVersion:4});paused=true;weather='clear';world=world.map(()=>({type:'grass',shade:.5,city:'capital',zone:'agriculture'}));chunkWorld.rebuild(world,W,H);for(const n of npcs){n.x=24;n.y=14;n.home=null}player.x=21;player.y=14;food=2500;wood=500;treasury=2000;shops={};invalidate();initializeAgriculture(false);cam={x:28,y:12,z:1.35};
    let i=0;for(const id of Object.keys(GenesisAgriculture.crops)){Object.assign(at(16+i*2,2),{type:'farm',growth:100,cropId:id,cropLocked:true});i++}invalidate();refresh();draw();
   });
   await page.locator('#tab-economy').click();await page.locator('#agriculturePanel summary').click();await page.locator('#livestockChoice').selectOption('cow');await page.locator('#placePasture').click();

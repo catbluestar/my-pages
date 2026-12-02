@@ -647,7 +647,7 @@
     {
       "id": "epidemic_balance_natural1000",
       "title": "突發事件平衡及自然千人驗收",
-      "status": "active",
+      "status": "complete",
       "acceptance": [
         "人口50起每新增50人以5%機率判定一次，已判門檻不重抽、恢復至少30天、自動事件僅溫和",
         "修正重複健康扣減、長時間全城停工及重複感染；保留實際供應與物價影響",
@@ -662,11 +662,68 @@
         "原城邊境住宅按真實材料延伸，不受另建新城200G限制",
         "道路規劃能付費遷移擋路農田，保留作物／生長／鎖定；費用不足不部分動工"
       ],
-      "verification": "feature and four natural120-day profiles passed; final standard stream samples and public pending",
+      "verification": "complete local and public passed",
       "evidence": [
-        "validation/epidemic-balance-v0161-published-phase.json",
-        "validation/natural1000-v0161-phase.json",
-        "validation/epidemic-balance-v0161-browser-phase.json"
+        "validation/epidemic-balance-natural1000-v0161.json",
+        "validation/natural-population-v0161.json",
+        "validation/epidemic-balance-natural1000-v0161-public.json"
+      ],
+      "publishedCommit": "29113005b7b649c48e14b3fc719b9a9966af3a9b",
+      "acceptanceResults": [
+        {
+          "requirement": "人口50起每新增50人以5%機率判定一次，已判門檻不重抽、恢復至少30天、自動事件僅溫和",
+          "status": "complete",
+          "evidence": [
+            "validation/epidemic-balance-natural1000-v0161.json",
+            "validation/natural-population-v0161.json",
+            "validation/epidemic-balance-natural1000-v0161-public.json"
+          ]
+        },
+        {
+          "requirement": "修正重複健康扣減、長時間全城停工及重複感染；保留實際供應與物價影響",
+          "status": "complete",
+          "evidence": [
+            "validation/epidemic-balance-natural1000-v0161.json",
+            "validation/natural-population-v0161.json",
+            "validation/epidemic-balance-natural1000-v0161-public.json"
+          ]
+        },
+        {
+          "requirement": "舊v0.16事件與受傷居民安全遷移，不重生地圖或新增人口／資源",
+          "status": "complete",
+          "evidence": [
+            "validation/epidemic-balance-natural1000-v0161.json",
+            "validation/natural-population-v0161.json",
+            "validation/epidemic-balance-natural1000-v0161-public.json"
+          ]
+        },
+        {
+          "requirement": "正常出生／移民／資源／建設自然成長至1000人，若卡住記錄並修正城市矛盾",
+          "status": "complete",
+          "evidence": [
+            "validation/epidemic-balance-natural1000-v0161.json",
+            "validation/natural-population-v0161.json",
+            "validation/epidemic-balance-natural1000-v0161-public.json"
+          ]
+        },
+        {
+          "requirement": "往後每版固定追蹤千人成長與人口跌幅，不能只驗存檔／金流",
+          "status": "complete",
+          "evidence": [
+            "validation/epidemic-balance-natural1000-v0161.json",
+            "validation/natural-population-v0161.json",
+            "validation/epidemic-balance-natural1000-v0161-public.json"
+          ]
+        },
+        {
+          "requirement": "相應長期、Chrome、GitHub、公開與續接點驗證",
+          "status": "complete",
+          "evidence": [
+            "validation/epidemic-balance-natural1000-v0161.json",
+            "validation/natural-population-v0161.json",
+            "validation/epidemic-balance-natural1000-v0161-public.json"
+          ]
+        }
       ]
     }
   ],
@@ -675,7 +732,7 @@
   "goalReview": "PROGRESS_REVIEW.md",
   "goalReviewScope": "本串要求及現有交接文件可核對的完整方向；原ChatGPT最初對話未完整讀回，不冒稱已還原所有早期構想。",
   "publicVerification": "validation/shop-display-pasture-v0132-public.json",
-  "updatedAt": "2026-12-02T01:35:02.774237+08:00",
+  "updatedAt": "2026-12-02T09:14:03.448313+08:00",
   "proposals": [
     {
       "id": "future_letters",
@@ -685,5 +742,16 @@
       "concept": "由同一套居民／城市模擬產生可拜訪的未來，從未來居民來信找到寄信者及生活故事；回到現在改變地形、道路或產業，再比較分歧未來與信件。可用同種子向同學展示一項選擇造成兩種城市未來。",
       "scopeGuard": "先完成人口與事件修正；此提案不算已實作或已承諾排程。"
     }
-  ]
+  ],
+  "regressionRequirements": {
+    "natural1000": {
+      "mandatoryForEveryUpdate": true,
+      "initialPopulation": 12,
+      "minimumElapsedDays": 120,
+      "minimumPost1000Days": 30,
+      "forbidInjectedPopulationOrResources": true,
+      "dailyPopulationFlowAccounting": true,
+      "inspectHousingFoodTreasuryRoadsHealthEventsOnFailure": true
+    }
+  }
 }
