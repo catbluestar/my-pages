@@ -1,616 +1,399 @@
 {
   "project": "GENESIS",
-  "batch": "forest-v017",
+  "version": "forest-v017-quality-revision-02",
   "branch": "art/genesis-v09-20261122",
+  "previousRevision": "8e41497a26a02f19317ea10ab9a39f6a29956784",
   "partial": false,
-  "status": "Corrected original-byte PNG/source package staged; independent engineering revalidation pending; not approved or enabled",
-  "engineeringAccepted": false,
-  "gameEnabled": false,
-  "formalMainOrManifestChanged": false,
-  "baselineMainRef": "main",
-  "originalComparisons": [
-    {
-      "id": "tree-original",
-      "path": "assets/terrain/tree-original.png",
-      "blob": "4d459cd1e46a05d087bef9707dbff46366536014"
-    },
-    {
-      "id": "pine-original",
-      "path": "assets/terrain/pine-original.png",
-      "blob": "1832a0f9e2bcbce86e764cae4cf27f67a453781e"
-    },
-    {
-      "id": "tree-snow-original",
-      "path": "assets/terrain/tree-snow-original.png",
-      "blob": "bb5db6842dc9cb6862c94d552c6a36fc35afcb05"
-    },
-    {
-      "id": "pine-snow-original",
-      "path": "assets/terrain/pine-snow-original.png",
-      "blob": "cfea792e3708042ccd1bbe64fe950b303f572057"
-    }
-  ],
-  "authorship": "New ChatGPT-authored native pixel art. Pillow image drawing at final 64×96 resolution; no scaling/cropping of mature source PNGs.",
+  "engineeringReceived": false,
+  "engineeringQualityAccepted": false,
+  "formalAssetsUpdated": false,
+  "mainModified": false,
+  "historyPreserved": true,
+  "qualityWork": "畫布64×96原生RGBA獨立逐像素繪製：不規則闊葉小團、分叉細枝、方向性光影與木紋；松樹使用不對稱下垂針葉、非等距的局部覆雪，雪景僅重繪RGB不改Alpha；沒有裁切或縮小已接受成熟樹。",
   "sourceCode": {
-    "path": "art-review/forest-v017/source/draw_forest_v017.py.gz",
-    "encoding": "gzip of UTF-8 Python source",
-    "originalFileName": "draw_forest_v017.py",
-    "originalBytes": 8753,
-    "originalSha256": "c7ad34b64b3f5a9593407137c80283dff0441ec03f5e51b1558b108e5681329f",
-    "compressedBytes": 3586,
-    "compressedSha256": "66df2135ffe0bbd4239e9aaed04a70f840d6072cc62519269cb7a673107d310b",
-    "expectedBlob": "2c0f7f564982d64df3fe756c0a5fcc405f519c35",
-    "recovery": "gzip -dc draw_forest_v017.py.gz > draw_forest_v017.py"
-  },
-  "previews": {
-    "path": "art-review/forest-v017/comparison.html",
-    "type": "Direct references to eight actual candidate PNGs at native 64×96 and CSS-nearest 36×54; not a game screenshot.",
-    "localOriginalComparisonFiles": [
-      "/mnt/data/forest-v017/native-comparison.png",
-      "/mnt/data/forest-v017/native-comparison-snow.png",
-      "/mnt/data/forest-v017/world-comparison.png",
-      "/mnt/data/forest-v017/world-comparison-snow.png"
-    ]
+    "path": "art-review/forest-v017/source/draw_forest_v017_quality.py.gz",
+    "gitBlob": "c8c0f8a9c3f1c82783a05b2d58dc0e172fc59a7c",
+    "gzipBytes": 3600,
+    "gzipSha256": "1307df567e79837a66102538c9b58ff26b2a9ebe042777b188c638b7ec3e2769",
+    "decompressedBytes": 8865,
+    "decompressedSha256": "2061ee4bb64f3eef7d7362219a4e855c6d903381b18d6fe7ea79bf799dac8410",
+    "sourceCommit": "95de3dfdb061385911d6971aabf46e6c539bb9b1"
   },
   "checks": {
-    "all8RGBA": true,
-    "all8Dimensions": [
+    "localPNGChunkCRC": "全部8張PNG與8張source通過",
+    "localZlibAndFullRGBADecode": "通過",
+    "sourcePNGByteIdentity": "8/8相同",
+    "alphaPairs": "4/4完全相同",
+    "transparentMargin": "各邊>=4px",
+    "remoteGitBlobReadback": "8張PNG與8張source一致",
+    "matureVisibleHeight": "需以 pinned main 成熟樹的Alpha實際bbox獨立量測；不以96px畫布充作成熟樹高，不冒稱已有精確成熟樹高百分比"
+  },
+  "comparison": {
+    "path": "art-review/forest-v017/compare-mature-v2.html",
+    "displayNative": [
       64,
       96
     ],
-    "anchor": [
-      32,
-      96
+    "displayWorld": [
+      36,
+      54
     ],
-    "minimumTransparentBorderPx": 4,
-    "snowAlphaIdenticalToNonSnow": true,
-    "artifactSourcePixelIdentical": true,
-    "sourcePNGOriginalBytesReadbackVerified": true,
-    "sideAndTopComplete": true,
-    "nativeReview": "Saplings have slimmer exposed forked trunks and uneven early leaf or needle masses; young stage has a larger yet non-mature canopy and defined supporting bark and roots. Snow cap recolors existing upper leaf regions without adding pixels.",
-    "worldReview": "Reviewed native and reduced-size 36×54 contact sheets locally; silhouette and seasonal cues remain distinguishable, but sapling details are extremely fine at game scale, pending independent Chrome comparison to the mature assets.",
-    "all8PNGCRCVerified": true,
-    "all8IDATZlibVerified": true,
-    "all8FullRGBADecodeVerified": true,
-    "all8NativeSourceByteIdentical": true,
-    "all8FourEdgeMarginsMin4Px": true,
-    "allFourSeasonPairsPixelExactAlpha": true,
-    "all16RemoteFileGitBlobsVerified": true,
-    "allEightRemoteSourcePNGBase64Identical": true
+    "images": "真實已固定commit PNG，不是搜尋示意或真Chrome場景截圖",
+    "matureRef": "df16a75c88844e9dac322cb448b93ac724fd1dd6",
+    "candidateRef": "699bc58bc3354147c1a32f2d6a10b0fce100712f"
   },
   "items": [
     {
       "id": "tree-sapling",
       "path": "art-review/forest-v017/tree-sapling.png",
-      "sourcePath": "art-review/forest-v017/source/tree-sapling-source-rgba.png",
-      "originalPath": "art-review/forest-v017/source/tree-sapling-source-rgba.png",
-      "originalSha256": "10b3929d975a767faa7edd5e50b78e94ee03b0d0ffc0c50235f7ae72c07923a2",
-      "originalDimensions": [
-        64,
-        96
-      ],
-      "originalFormat": "RGBA",
-      "originalRetainedOnGitHub": true,
+      "originalSourcePath": "art-review/forest-v017/source/tree-sapling-source-rgba.png",
       "width": 64,
       "height": 96,
       "grid": {
         "columns": 1,
-        "rows": 1,
-        "cellWidth": 64,
-        "cellHeight": 96
+        "rows": 1
       },
-      "mode": "RGBA",
       "anchor": [
         32,
         96
       ],
-      "bytes": 716,
-      "sha256": "10b3929d975a767faa7edd5e50b78e94ee03b0d0ffc0c50235f7ae72c07923a2",
-      "expectedBlob": "60bbded62dfef591126a5601e83484b5e331c732",
-      "blob": "60bbded62dfef591126a5601e83484b5e331c732",
-      "sourceCommit": "22c9b54ff01d0260661e70f84a717a647ecbf857",
+      "mode": "RGBA",
+      "bytes": 817,
+      "sha256": "757c05e2fa93513f3cbae80115ea4b6ba70f55b5041d7da69f10965e90c059b9",
+      "gitBlob": "e0ab619896700e09824f33535e9bb121d9850b9d",
+      "expectedBlob": "e0ab619896700e09824f33535e9bb121d9850b9d",
+      "sourceBytes": 817,
+      "sourceSha256": "757c05e2fa93513f3cbae80115ea4b6ba70f55b5041d7da69f10965e90c059b9",
+      "sourceBlob": "e0ab619896700e09824f33535e9bb121d9850b9d",
+      "sourceCommit": "958f3c78e42b367b036b962b4aac0bb4cb647ff0",
       "bbox": [
-        21,
-        60,
+        17,
+        63,
         46,
-        92
+        91
       ],
-      "margins": [
-        21,
-        60,
+      "visibleHeight": 28,
+      "transparentMargins": [
+        17,
+        63,
         18,
-        4
+        5
       ],
-      "visibleHeight": 32,
-      "referenceHeight": 96,
-      "footprintPreservedFromCorrespondingNoSnow": false,
-      "transparentMarginsPassed": true,
-      "transferMethod": "original PNG Git blob, source PNG blob byte-identical",
-      "transferParts": [],
-      "artReview": {
-        "decision": "候選（工程未審定）",
-        "details": "Native juvenile deciduous layered branches; thin early growth; winter not applied; natural uneven leaf-group layout rather than cropped mature tree; lower trunk and roots remain within the original anchor.",
-        "limitations": "At 36×54, thin branches and small leaf highlights can merge; does not prove superiority to existing mature art or Chrome appearance."
+      "qualityDecision": "候選待工程視覺審查；僅完成技術驗證",
+      "matureReference": {
+        "path": "assets/terrain/tree-original.png",
+        "ref": "df16a75c88844e9dac322cb448b93ac724fd1dd6",
+        "blob": "4d459cd1e46a05d087bef9707dbff46366536014"
       },
-      "verifyFinal": {
-        "pngCRC32AllChunksValid": true,
-        "idatZlibDecompressValid": true,
-        "pillowFullRGBADecodeValid": true,
-        "allMarginsAtLeast4": true,
-        "sourcePNGBytesIdentical": true,
-        "githubBlobShaRecomputedMatches": true,
-        "githubPNGandSourceBase64ReadbackIdentical": true
-      }
-    },
-    {
-      "id": "tree-young",
-      "path": "art-review/forest-v017/tree-young.png",
-      "sourcePath": "art-review/forest-v017/source/tree-young-source-rgba.png",
-      "originalPath": "art-review/forest-v017/source/tree-young-source-rgba.png",
-      "originalSha256": "250642745052e8e55e81363350bb8eedf532aa196fc4abfa13922a48e7e34dfa",
-      "originalDimensions": [
-        64,
-        96
-      ],
-      "originalFormat": "RGBA",
-      "originalRetainedOnGitHub": true,
-      "width": 64,
-      "height": 96,
-      "grid": {
-        "columns": 1,
-        "rows": 1,
-        "cellWidth": 64,
-        "cellHeight": 96
-      },
-      "mode": "RGBA",
-      "anchor": [
-        32,
-        96
-      ],
-      "bytes": 1582,
-      "sha256": "250642745052e8e55e81363350bb8eedf532aa196fc4abfa13922a48e7e34dfa",
-      "expectedBlob": "99408e57fd0e8ca9e616eb4316091ad9e9419a93",
-      "blob": "99408e57fd0e8ca9e616eb4316091ad9e9419a93",
-      "sourceCommit": "22c9b54ff01d0260661e70f84a717a647ecbf857",
-      "bbox": [
-        11,
-        27,
-        56,
-        90
-      ],
-      "margins": [
-        11,
-        27,
-        8,
-        6
-      ],
-      "visibleHeight": 63,
-      "referenceHeight": 96,
-      "footprintPreservedFromCorrespondingNoSnow": false,
-      "transparentMarginsPassed": true,
-      "transferMethod": "original PNG Git blob, source PNG blob byte-identical",
-      "transferParts": [],
-      "artReview": {
-        "decision": "候選（工程未審定）",
-        "details": "Native juvenile deciduous layered branches; juvenile developing crown; winter not applied; natural uneven leaf-group layout rather than cropped mature tree; lower trunk and roots remain within the original anchor.",
-        "limitations": "At 36×54, thin branches and small leaf highlights can merge; does not prove superiority to existing mature art or Chrome appearance."
-      },
-      "verifyFinal": {
-        "pngCRC32AllChunksValid": true,
-        "idatZlibDecompressValid": true,
-        "pillowFullRGBADecodeValid": true,
-        "allMarginsAtLeast4": true,
-        "sourcePNGBytesIdentical": true,
-        "githubBlobShaRecomputedMatches": true,
-        "githubPNGandSourceBase64ReadbackIdentical": true
-      }
-    },
-    {
-      "id": "pine-sapling",
-      "path": "art-review/forest-v017/pine-sapling.png",
-      "sourcePath": "art-review/forest-v017/source/pine-sapling-source-rgba.png",
-      "originalPath": "art-review/forest-v017/source/pine-sapling-source-rgba.png",
-      "originalSha256": "d701c763ab34c2441b319f78e38359c4a1259f9256dde2fa53261209cf877575",
-      "originalDimensions": [
-        64,
-        96
-      ],
-      "originalFormat": "RGBA",
-      "originalRetainedOnGitHub": true,
-      "width": 64,
-      "height": 96,
-      "grid": {
-        "columns": 1,
-        "rows": 1,
-        "cellWidth": 64,
-        "cellHeight": 96
-      },
-      "mode": "RGBA",
-      "anchor": [
-        32,
-        96
-      ],
-      "bytes": 595,
-      "sha256": "d701c763ab34c2441b319f78e38359c4a1259f9256dde2fa53261209cf877575",
-      "expectedBlob": "a821156d94a92f96d1574aa59a130952183f72b1",
-      "blob": "a821156d94a92f96d1574aa59a130952183f72b1",
-      "sourceCommit": "f26c5eb9cffe71c1f6decf978d8563227458564f",
-      "bbox": [
-        26,
-        59,
-        39,
-        92
-      ],
-      "margins": [
-        26,
-        59,
-        25,
-        4
-      ],
-      "visibleHeight": 33,
-      "referenceHeight": 96,
-      "footprintPreservedFromCorrespondingNoSnow": false,
-      "transparentMarginsPassed": true,
-      "transferMethod": "original PNG Git blob, source PNG blob byte-identical",
-      "transferParts": [],
-      "artReview": {
-        "decision": "候選（工程未審定）",
-        "details": "Native juvenile conifer needles; thin early growth; winter not applied; natural uneven leaf-group layout rather than cropped mature tree; lower trunk and roots remain within the original anchor.",
-        "limitations": "At 36×54, thin branches and small leaf highlights can merge; does not prove superiority to existing mature art or Chrome appearance."
-      },
-      "verifyFinal": {
-        "pngCRC32AllChunksValid": true,
-        "idatZlibDecompressValid": true,
-        "pillowFullRGBADecodeValid": true,
-        "allMarginsAtLeast4": true,
-        "sourcePNGBytesIdentical": true,
-        "githubBlobShaRecomputedMatches": true,
-        "githubPNGandSourceBase64ReadbackIdentical": true
-      }
-    },
-    {
-      "id": "pine-young",
-      "path": "art-review/forest-v017/pine-young.png",
-      "sourcePath": "art-review/forest-v017/source/pine-young-source-rgba.png",
-      "originalPath": "art-review/forest-v017/source/pine-young-source-rgba.png",
-      "originalSha256": "ef7d080608fc1718327f9ec49f35992f5dc0af76abf7f2c73446f20564f98019",
-      "originalDimensions": [
-        64,
-        96
-      ],
-      "originalFormat": "RGBA",
-      "originalRetainedOnGitHub": true,
-      "width": 64,
-      "height": 96,
-      "grid": {
-        "columns": 1,
-        "rows": 1,
-        "cellWidth": 64,
-        "cellHeight": 96
-      },
-      "mode": "RGBA",
-      "anchor": [
-        32,
-        96
-      ],
-      "bytes": 1210,
-      "sha256": "ef7d080608fc1718327f9ec49f35992f5dc0af76abf7f2c73446f20564f98019",
-      "expectedBlob": "1fc9c58a5eff24c3a65626ab3453db686237b5d4",
-      "blob": "1fc9c58a5eff24c3a65626ab3453db686237b5d4",
-      "sourceCommit": "e0be4b1f6283af7b8d723c696e73ad0bcc49ab88",
-      "bbox": [
-        16,
-        27,
-        48,
-        90
-      ],
-      "margins": [
-        16,
-        27,
-        16,
-        6
-      ],
-      "visibleHeight": 63,
-      "referenceHeight": 96,
-      "footprintPreservedFromCorrespondingNoSnow": false,
-      "transparentMarginsPassed": true,
-      "transferMethod": "original PNG Git blob, source PNG blob byte-identical",
-      "transferParts": [],
-      "artReview": {
-        "decision": "候選（工程未審定）",
-        "details": "Native juvenile conifer needles; juvenile developing crown; winter not applied; natural uneven leaf-group layout rather than cropped mature tree; lower trunk and roots remain within the original anchor.",
-        "limitations": "At 36×54, thin branches and small leaf highlights can merge; does not prove superiority to existing mature art or Chrome appearance."
-      },
-      "verifyFinal": {
-        "pngCRC32AllChunksValid": true,
-        "idatZlibDecompressValid": true,
-        "pillowFullRGBADecodeValid": true,
-        "allMarginsAtLeast4": true,
-        "sourcePNGBytesIdentical": true,
-        "githubBlobShaRecomputedMatches": true,
-        "githubPNGandSourceBase64ReadbackIdentical": true
-      }
+      "artReview": "纖細胡桃色枝幹、方向性明暗、小團不對稱葉片與互相遮擋，取代上一版規則菱形葉團與硬線條；雪保留同一Alpha輪廓。"
     },
     {
       "id": "tree-sapling-snow",
       "path": "art-review/forest-v017/tree-sapling-snow.png",
-      "sourcePath": "art-review/forest-v017/source/tree-sapling-snow-source-rgba.png",
-      "originalPath": "art-review/forest-v017/source/tree-sapling-snow-source-rgba.png",
-      "originalSha256": "a09e330fcf3bd20b6cca4803da95b0e2c697138ecfabdca966db139d7736e15d",
-      "originalDimensions": [
-        64,
-        96
-      ],
-      "originalFormat": "RGBA",
-      "originalRetainedOnGitHub": true,
+      "originalSourcePath": "art-review/forest-v017/source/tree-sapling-snow-source-rgba.png",
       "width": 64,
       "height": 96,
       "grid": {
         "columns": 1,
-        "rows": 1,
-        "cellWidth": 64,
-        "cellHeight": 96
+        "rows": 1
       },
-      "mode": "RGBA",
       "anchor": [
         32,
         96
       ],
-      "bytes": 702,
-      "sha256": "a09e330fcf3bd20b6cca4803da95b0e2c697138ecfabdca966db139d7736e15d",
-      "expectedBlob": "30f1fc9f8fd59ed0a9a293500bde8d129b57288d",
-      "blob": "30f1fc9f8fd59ed0a9a293500bde8d129b57288d",
-      "sourceCommit": "e0be4b1f6283af7b8d723c696e73ad0bcc49ab88",
+      "mode": "RGBA",
+      "bytes": 917,
+      "sha256": "22aa5aff82d8f08d7757bdcda4090b234f5e2e814632a8649b471ff4f0d77c40",
+      "gitBlob": "238e072d422ddf5de0f9afdc3356b517bcc37519",
+      "expectedBlob": "238e072d422ddf5de0f9afdc3356b517bcc37519",
+      "sourceBytes": 917,
+      "sourceSha256": "22aa5aff82d8f08d7757bdcda4090b234f5e2e814632a8649b471ff4f0d77c40",
+      "sourceBlob": "238e072d422ddf5de0f9afdc3356b517bcc37519",
+      "sourceCommit": "958f3c78e42b367b036b962b4aac0bb4cb647ff0",
       "bbox": [
-        21,
-        60,
+        17,
+        63,
         46,
-        92
+        91
       ],
-      "margins": [
-        21,
-        60,
+      "visibleHeight": 28,
+      "transparentMargins": [
+        17,
+        63,
         18,
-        4
+        5
       ],
-      "visibleHeight": 32,
-      "referenceHeight": 96,
-      "footprintPreservedFromCorrespondingNoSnow": true,
-      "transparentMarginsPassed": true,
-      "transferMethod": "original PNG Git blob, source PNG blob byte-identical",
-      "transferParts": [],
-      "artReview": {
-        "decision": "候選（工程未審定）",
-        "details": "Native juvenile deciduous layered branches; thin early growth; winter snow highlights fit original opaque silhouette; natural uneven leaf-group layout rather than cropped mature tree; lower trunk and roots remain within the original anchor.",
-        "limitations": "At 36×54, thin branches and small leaf highlights can merge; does not prove superiority to existing mature art or Chrome appearance."
+      "qualityDecision": "候選待工程視覺審查；僅完成技術驗證",
+      "matureReference": {
+        "path": "assets/terrain/tree-snow-original.png",
+        "ref": "df16a75c88844e9dac322cb448b93ac724fd1dd6",
+        "blob": null
       },
-      "verifyFinal": {
-        "pngCRC32AllChunksValid": true,
-        "idatZlibDecompressValid": true,
-        "pillowFullRGBADecodeValid": true,
-        "allMarginsAtLeast4": true,
-        "sourcePNGBytesIdentical": true,
-        "githubBlobShaRecomputedMatches": true,
-        "githubPNGandSourceBase64ReadbackIdentical": true
-      }
+      "artReview": "纖細胡桃色枝幹、方向性明暗、小團不對稱葉片與互相遮擋，取代上一版規則菱形葉團與硬線條；雪保留同一Alpha輪廓。"
+    },
+    {
+      "id": "tree-young",
+      "path": "art-review/forest-v017/tree-young.png",
+      "originalSourcePath": "art-review/forest-v017/source/tree-young-source-rgba.png",
+      "width": 64,
+      "height": 96,
+      "grid": {
+        "columns": 1,
+        "rows": 1
+      },
+      "anchor": [
+        32,
+        96
+      ],
+      "mode": "RGBA",
+      "bytes": 1592,
+      "sha256": "7c7f8e242f23918cd58fbafb8712547b31af669bac730b9b9f25e1d86bab10c2",
+      "gitBlob": "2a40602f8584de6c3bbacea278796c8938f30f56",
+      "expectedBlob": "2a40602f8584de6c3bbacea278796c8938f30f56",
+      "sourceBytes": 1592,
+      "sourceSha256": "7c7f8e242f23918cd58fbafb8712547b31af669bac730b9b9f25e1d86bab10c2",
+      "sourceBlob": "2a40602f8584de6c3bbacea278796c8938f30f56",
+      "sourceCommit": "8b0301543af8edcb4d057fbae9ded4a6c0d6cce7",
+      "bbox": [
+        8,
+        33,
+        55,
+        91
+      ],
+      "visibleHeight": 58,
+      "transparentMargins": [
+        8,
+        33,
+        9,
+        5
+      ],
+      "qualityDecision": "候選待工程視覺審查；僅完成技術驗證",
+      "matureReference": {
+        "path": "assets/terrain/tree-original.png",
+        "ref": "df16a75c88844e9dac322cb448b93ac724fd1dd6",
+        "blob": "4d459cd1e46a05d087bef9707dbff46366536014"
+      },
+      "artReview": "纖細胡桃色枝幹、方向性明暗、小團不對稱葉片與互相遮擋，取代上一版規則菱形葉團與硬線條；雪保留同一Alpha輪廓。"
     },
     {
       "id": "tree-young-snow",
       "path": "art-review/forest-v017/tree-young-snow.png",
-      "sourcePath": "art-review/forest-v017/source/tree-young-snow-source-rgba.png",
-      "originalPath": "art-review/forest-v017/source/tree-young-snow-source-rgba.png",
-      "originalSha256": "495725e937c56d3a12aea113917788a144ca487b38184bfa141f194742bea5df",
-      "originalDimensions": [
-        64,
-        96
-      ],
-      "originalFormat": "RGBA",
-      "originalRetainedOnGitHub": true,
+      "originalSourcePath": "art-review/forest-v017/source/tree-young-snow-source-rgba.png",
       "width": 64,
       "height": 96,
       "grid": {
         "columns": 1,
-        "rows": 1,
-        "cellWidth": 64,
-        "cellHeight": 96
+        "rows": 1
       },
-      "mode": "RGBA",
       "anchor": [
         32,
         96
       ],
-      "bytes": 1692,
-      "sha256": "495725e937c56d3a12aea113917788a144ca487b38184bfa141f194742bea5df",
-      "expectedBlob": "7df542c76734eb0c1544df05ef12b9e0be3516eb",
-      "blob": "7df542c76734eb0c1544df05ef12b9e0be3516eb",
-      "sourceCommit": "0ed62471151a5652dfb5438efb6cbe4213d2411a",
+      "mode": "RGBA",
+      "bytes": 1864,
+      "sha256": "7b1fe02d9f068e631f1129afcc9c090361378e2d19000f75e38e7699e27d9b00",
+      "gitBlob": "87d87f2da43ff9f87b9105033b03827014d1f6cc",
+      "expectedBlob": "87d87f2da43ff9f87b9105033b03827014d1f6cc",
+      "sourceBytes": 1864,
+      "sourceSha256": "7b1fe02d9f068e631f1129afcc9c090361378e2d19000f75e38e7699e27d9b00",
+      "sourceBlob": "87d87f2da43ff9f87b9105033b03827014d1f6cc",
+      "sourceCommit": "8b0301543af8edcb4d057fbae9ded4a6c0d6cce7",
       "bbox": [
-        11,
-        27,
-        56,
+        8,
+        33,
+        55,
+        91
+      ],
+      "visibleHeight": 58,
+      "transparentMargins": [
+        8,
+        33,
+        9,
+        5
+      ],
+      "qualityDecision": "候選待工程視覺審查；僅完成技術驗證",
+      "matureReference": {
+        "path": "assets/terrain/tree-snow-original.png",
+        "ref": "df16a75c88844e9dac322cb448b93ac724fd1dd6",
+        "blob": null
+      },
+      "artReview": "纖細胡桃色枝幹、方向性明暗、小團不對稱葉片與互相遮擋，取代上一版規則菱形葉團與硬線條；雪保留同一Alpha輪廓。"
+    },
+    {
+      "id": "pine-sapling",
+      "path": "art-review/forest-v017/pine-sapling.png",
+      "originalSourcePath": "art-review/forest-v017/source/pine-sapling-source-rgba.png",
+      "width": 64,
+      "height": 96,
+      "grid": {
+        "columns": 1,
+        "rows": 1
+      },
+      "anchor": [
+        32,
+        96
+      ],
+      "mode": "RGBA",
+      "bytes": 755,
+      "sha256": "9108829eab9dc8ac5099e0a1a95ea7395cfa4876cbf8f7a638f5eed791134636",
+      "gitBlob": "38343f3657ee5540b4f97871aa1c39e83e2d5640",
+      "expectedBlob": "38343f3657ee5540b4f97871aa1c39e83e2d5640",
+      "sourceBytes": 755,
+      "sourceSha256": "9108829eab9dc8ac5099e0a1a95ea7395cfa4876cbf8f7a638f5eed791134636",
+      "sourceBlob": "38343f3657ee5540b4f97871aa1c39e83e2d5640",
+      "sourceCommit": "699bc58bc3354147c1a32f2d6a10b0fce100712f",
+      "bbox": [
+        23,
+        62,
+        41,
         90
       ],
-      "margins": [
-        11,
-        27,
-        8,
+      "visibleHeight": 28,
+      "transparentMargins": [
+        23,
+        62,
+        23,
         6
       ],
-      "visibleHeight": 63,
-      "referenceHeight": 96,
-      "footprintPreservedFromCorrespondingNoSnow": true,
-      "transparentMarginsPassed": true,
-      "transferMethod": "original PNG Git blob, source PNG blob byte-identical",
-      "transferParts": [],
-      "artReview": {
-        "decision": "候選（工程未審定）",
-        "details": "Native juvenile deciduous layered branches; juvenile developing crown; winter snow highlights fit original opaque silhouette; natural uneven leaf-group layout rather than cropped mature tree; lower trunk and roots remain within the original anchor.",
-        "limitations": "At 36×54, thin branches and small leaf highlights can merge; does not prove superiority to existing mature art or Chrome appearance."
+      "qualityDecision": "候選待工程視覺審查；僅完成技術驗證",
+      "matureReference": {
+        "path": "assets/terrain/pine-original.png",
+        "ref": "df16a75c88844e9dac322cb448b93ac724fd1dd6",
+        "blob": "1832a0f9e2bcbce86e764cae4cf27f67a453781e"
       },
-      "verifyFinal": {
-        "pngCRC32AllChunksValid": true,
-        "idatZlibDecompressValid": true,
-        "pillowFullRGBADecodeValid": true,
-        "allMarginsAtLeast4": true,
-        "sourcePNGBytesIdentical": true,
-        "githubBlobShaRecomputedMatches": true,
-        "githubPNGandSourceBase64ReadbackIdentical": true
-      }
+      "artReview": "針葉採不等長下垂枝條與樹皮層次，局部枝面附雪而非等距白帶；雪保留同一Alpha輪廓。"
     },
     {
       "id": "pine-sapling-snow",
       "path": "art-review/forest-v017/pine-sapling-snow.png",
-      "sourcePath": "art-review/forest-v017/source/pine-sapling-snow-source-rgba.png",
-      "originalPath": "art-review/forest-v017/source/pine-sapling-snow-source-rgba.png",
-      "originalSha256": "da6f5440f4a601090ff905efce1f466e15900bc9dbf7bdc299b2e7538f2876c9",
-      "originalDimensions": [
-        64,
-        96
-      ],
-      "originalFormat": "RGBA",
-      "originalRetainedOnGitHub": true,
+      "originalSourcePath": "art-review/forest-v017/source/pine-sapling-snow-source-rgba.png",
       "width": 64,
       "height": 96,
       "grid": {
         "columns": 1,
-        "rows": 1,
-        "cellWidth": 64,
-        "cellHeight": 96
+        "rows": 1
       },
-      "mode": "RGBA",
       "anchor": [
         32,
         96
       ],
-      "bytes": 575,
-      "sha256": "da6f5440f4a601090ff905efce1f466e15900bc9dbf7bdc299b2e7538f2876c9",
-      "expectedBlob": "9454fe47a99d0c9bfcb3c2d5f451c7d83bf3a75b",
-      "blob": "9454fe47a99d0c9bfcb3c2d5f451c7d83bf3a75b",
-      "sourceCommit": "ff249216b6f260b02b980655e933ff46791083e8",
+      "mode": "RGBA",
+      "bytes": 795,
+      "sha256": "fbd56efa6b5acd0f28dce6f7753e06b9c64218834a4efca076cce11c540653e3",
+      "gitBlob": "72f84a1aa6e8c6820d9ad4321e735bf5045674df",
+      "expectedBlob": "72f84a1aa6e8c6820d9ad4321e735bf5045674df",
+      "sourceBytes": 795,
+      "sourceSha256": "fbd56efa6b5acd0f28dce6f7753e06b9c64218834a4efca076cce11c540653e3",
+      "sourceBlob": "72f84a1aa6e8c6820d9ad4321e735bf5045674df",
+      "sourceCommit": "7fbf61798105c9b38160eba03acbc9dbc0685966",
       "bbox": [
-        26,
-        59,
-        39,
-        92
+        23,
+        62,
+        41,
+        90
       ],
-      "margins": [
-        26,
-        59,
-        25,
-        4
+      "visibleHeight": 28,
+      "transparentMargins": [
+        23,
+        62,
+        23,
+        6
       ],
-      "visibleHeight": 33,
-      "referenceHeight": 96,
-      "footprintPreservedFromCorrespondingNoSnow": true,
-      "transparentMarginsPassed": true,
-      "transferMethod": "original PNG Git blob, source PNG blob byte-identical",
-      "transferParts": [],
-      "artReview": {
-        "decision": "候選（工程未審定）",
-        "details": "Native juvenile conifer needles; thin early growth; winter snow highlights fit original opaque silhouette; natural uneven leaf-group layout rather than cropped mature tree; lower trunk and roots remain within the original anchor.",
-        "limitations": "At 36×54, thin branches and small leaf highlights can merge; does not prove superiority to existing mature art or Chrome appearance."
+      "qualityDecision": "候選待工程視覺審查；僅完成技術驗證",
+      "matureReference": {
+        "path": "assets/terrain/pine-snow-original.png",
+        "ref": "df16a75c88844e9dac322cb448b93ac724fd1dd6",
+        "blob": null
       },
-      "verifyFinal": {
-        "pngCRC32AllChunksValid": true,
-        "idatZlibDecompressValid": true,
-        "pillowFullRGBADecodeValid": true,
-        "allMarginsAtLeast4": true,
-        "sourcePNGBytesIdentical": true,
-        "githubBlobShaRecomputedMatches": true,
-        "githubPNGandSourceBase64ReadbackIdentical": true
-      }
+      "artReview": "針葉採不等長下垂枝條與樹皮層次，局部枝面附雪而非等距白帶；雪保留同一Alpha輪廓。"
+    },
+    {
+      "id": "pine-young",
+      "path": "art-review/forest-v017/pine-young.png",
+      "originalSourcePath": "art-review/forest-v017/source/pine-young-source-rgba.png",
+      "width": 64,
+      "height": 96,
+      "grid": {
+        "columns": 1,
+        "rows": 1
+      },
+      "anchor": [
+        32,
+        96
+      ],
+      "mode": "RGBA",
+      "bytes": 1736,
+      "sha256": "e5aef5ce5ae8e59d0c09bf436057f65ccb1af2528c28aba8303b2d856670dce1",
+      "gitBlob": "76111a122ae55a665e16d8e18e52e76aa6a3ba51",
+      "expectedBlob": "76111a122ae55a665e16d8e18e52e76aa6a3ba51",
+      "sourceBytes": 1736,
+      "sourceSha256": "e5aef5ce5ae8e59d0c09bf436057f65ccb1af2528c28aba8303b2d856670dce1",
+      "sourceBlob": "76111a122ae55a665e16d8e18e52e76aa6a3ba51",
+      "sourceCommit": "0343703f54affac8ccf57005d01c5e01258ccacb",
+      "bbox": [
+        15,
+        33,
+        51,
+        90
+      ],
+      "visibleHeight": 57,
+      "transparentMargins": [
+        15,
+        33,
+        13,
+        6
+      ],
+      "qualityDecision": "候選待工程視覺審查；僅完成技術驗證",
+      "matureReference": {
+        "path": "assets/terrain/pine-original.png",
+        "ref": "df16a75c88844e9dac322cb448b93ac724fd1dd6",
+        "blob": "1832a0f9e2bcbce86e764cae4cf27f67a453781e"
+      },
+      "artReview": "針葉採不等長下垂枝條與樹皮層次，局部枝面附雪而非等距白帶；雪保留同一Alpha輪廓。"
     },
     {
       "id": "pine-young-snow",
       "path": "art-review/forest-v017/pine-young-snow.png",
-      "sourcePath": "art-review/forest-v017/source/pine-young-snow-source-rgba.png",
-      "originalPath": "art-review/forest-v017/source/pine-young-snow-source-rgba.png",
-      "originalSha256": "be6bd9eec03c1962a904c337bc1e6a9fa678acd23146d9d0090d16f1bfa54473",
-      "originalDimensions": [
-        64,
-        96
-      ],
-      "originalFormat": "RGBA",
-      "originalRetainedOnGitHub": true,
+      "originalSourcePath": "art-review/forest-v017/source/pine-young-snow-source-rgba.png",
       "width": 64,
       "height": 96,
       "grid": {
         "columns": 1,
-        "rows": 1,
-        "cellWidth": 64,
-        "cellHeight": 96
+        "rows": 1
       },
-      "mode": "RGBA",
       "anchor": [
         32,
         96
       ],
-      "bytes": 1178,
-      "sha256": "be6bd9eec03c1962a904c337bc1e6a9fa678acd23146d9d0090d16f1bfa54473",
-      "expectedBlob": "cd305d18b099b1111913d709448bec968bd97681",
-      "blob": "cd305d18b099b1111913d709448bec968bd97681",
-      "sourceCommit": "6b511e6c97579f8681cf4b30fde4f3ffa23bb1f2",
+      "mode": "RGBA",
+      "bytes": 1928,
+      "sha256": "b23206929c0a9fa37007412649fd328d5df36d930c0bf2d2e8a33c4ff5a01170",
+      "gitBlob": "6fc673cdb201dd85d9b19064856b88e7c512affe",
+      "expectedBlob": "6fc673cdb201dd85d9b19064856b88e7c512affe",
+      "sourceBytes": 1928,
+      "sourceSha256": "b23206929c0a9fa37007412649fd328d5df36d930c0bf2d2e8a33c4ff5a01170",
+      "sourceBlob": "6fc673cdb201dd85d9b19064856b88e7c512affe",
+      "sourceCommit": "699bc58bc3354147c1a32f2d6a10b0fce100712f",
       "bbox": [
-        16,
-        27,
-        48,
+        15,
+        33,
+        51,
         90
       ],
-      "margins": [
-        16,
-        27,
-        16,
+      "visibleHeight": 57,
+      "transparentMargins": [
+        15,
+        33,
+        13,
         6
       ],
-      "visibleHeight": 63,
-      "referenceHeight": 96,
-      "footprintPreservedFromCorrespondingNoSnow": true,
-      "transparentMarginsPassed": true,
-      "transferMethod": "original PNG Git blob, source PNG blob byte-identical",
-      "transferParts": [],
-      "artReview": {
-        "decision": "候選（工程未審定）",
-        "details": "Native juvenile conifer needles; juvenile developing crown; winter snow highlights fit original opaque silhouette; natural uneven leaf-group layout rather than cropped mature tree; lower trunk and roots remain within the original anchor.",
-        "limitations": "At 36×54, thin branches and small leaf highlights can merge; does not prove superiority to existing mature art or Chrome appearance."
+      "qualityDecision": "候選待工程視覺審查；僅完成技術驗證",
+      "matureReference": {
+        "path": "assets/terrain/pine-snow-original.png",
+        "ref": "df16a75c88844e9dac322cb448b93ac724fd1dd6",
+        "blob": null
       },
-      "verifyFinal": {
-        "pngCRC32AllChunksValid": true,
-        "idatZlibDecompressValid": true,
-        "pillowFullRGBADecodeValid": true,
-        "allMarginsAtLeast4": true,
-        "sourcePNGBytesIdentical": true,
-        "githubBlobShaRecomputedMatches": true,
-        "githubPNGandSourceBase64ReadbackIdentical": true
-      }
+      "artReview": "針葉採不等長下垂枝條與樹皮層次，局部枝面附雪而非等距白帶；雪保留同一Alpha輪廓。"
     }
-  ],
-  "previousFaultyDeliveryCommit": "5097a37f417f3694ce5e106ecfcbd4796b1d37e2",
-  "repair": {
-    "reason": "Engineering independently identified invalid PNG CRC and discrepancies between previously uploaded PNG bytes, source originals, and ledger metadata.",
-    "method": "Re-executed the original packaged native-Pillow generator with only output root redirected, regenerated all 8 PNGs and 8 byte-identical source RGBA PNGs in isolated staging; strict per-chunk PNG CRC32, concatenated IDAT zlib decompress, full RGBA decode, source RGBA pixel/bytes comparison, transparent margins, and each green-vs-snow alpha mask asserted before Git upload. Local final Git blob SHA-1 and SHA-256 recomputed directly from resulting bytes. Two small lease-protected commits corrected 4 PNG/source pairs; four already byte-correct pairs retained.",
-    "updatedPairs": [
-      "tree-sapling",
-      "tree-young",
-      "pine-young",
-      "tree-sapling-snow"
-    ],
-    "unchangedPairs": [
-      "pine-sapling",
-      "pine-sapling-snow",
-      "tree-young-snow",
-      "pine-young-snow"
-    ],
-    "commits": [
-      "22c9b54ff01d0260661e70f84a717a647ecbf857",
-      "e0be4b1f6283af7b8d723c696e73ad0bcc49ab88"
-    ],
-    "correctedObservedIssues": {
-      "pine-young": "Former 1207-byte Git blob 830174... contained bad IDAT CRC; replaced with valid 1210-byte 1fc9c58... PNG and matching source.",
-      "tree-young": "Former blob had bbox [11,23,56,93], only 3px bottom margin and green/snow alpha mismatch; restored [11,27,56,90] with 6px bottom and identical paired alpha.",
-      "tree-sapling": "Former PNG was 774 bytes with 35px visible height; regenerated original 716-byte 32px-high sprite and synchronized original source.",
-      "tree-sapling-snow": "Former PNG was 852 bytes; restored 702-byte original source sprite with exact matched green alpha."
-    },
-    "verificationScope": "All eight final original PNGs and eight corresponding source PNGs: local CRC+zlib+RGBA+4px border and paired alpha; remote GitHub SHA and source/PNG Base64 readback equality. No whole-game visual quality acceptance claimed.",
-    "previewsCaveat": "Existing historical comparison PNGs are not cryptographic evidence for the corrected final files; use per-item final PNG/source paths and regenerate contact sheets from latest files."
-  }
+  ]
 }
