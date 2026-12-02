@@ -207,3 +207,8 @@ art-browser與art-crops均未設ART_ALLOW_PENDING；全庫218PNG／775來源及�
 ## v0.17幼樹新需求（2026-12-02，僅已送達）
 
 指定ChatGPT「圖書館素材上傳驗證」（6b02cc4a-38d8-83ec-a27d-84f7defd8f4c）已收到tree/pine的sapling/young與四個snow版本共8張需求；64×96、單幀獨立透明PNG、anchor(32,96)，完整原稿／四邊／實際世界倍率審查，僅交art/genesis-v09-20261122之art-review/forest-v017新目錄。未收到新回覆、PNG或GitHub提交，不等同已製作／接受。工程仍用完整既有樹圖縮放，原240PNG及未接受的v0.15建築／樹木候選保持。不得轉傳「程式專案發想」。
+
+
+## v0.17幼樹第一次工程接收（2026-12-02）
+
+已從素材提交5097a37f417f3694ce5e106ecfcbd4796b1d37e2接收8候選PNG、8原生RGBA稿、gzip繪製來源及ledger，Git blob身份逐檔吻合；尚未接受／啟用。獨立RGBA及CRC發現4筆bytes／SHA紀錄不符、pine-young的IDAT CRC錯誤與真Chrome青色破碎輪廓、tree-young底邊僅3px且常雪alpha不一致。已回指定ChatGPT修正，未自行代畫或覆寫正式PNG。證據：[第一次接收](validation/forest-art-v017-first-review.json)。現行工程仍完整沿用成熟樹PNG縮放。

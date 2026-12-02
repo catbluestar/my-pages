@@ -189,3 +189,6 @@ worldPixelGrid讓地塊／區塊共用實際畫布像素邊界，邏輯世界及
 - 使用者選定10居民年齡年＝30遊戲天＝4320經濟tick。補種地用既有green保護，避免成熟前被自動建物／農田覆蓋；玩家重訂用途可放棄林地。成熟不得封死局部通路、壓住居民／玩家或覆蓋新建設。植樹工資只作公庫與居民之間的真實移轉。
 - 跑frontier-forestry-integration及frontier-forestry-browser，涵蓋密集／串流、12格海峽、正常daily觸發、足額扣料與不足原子不動作、真居民行走／入住、30天邊界、占位／重訂用途、備份與金流、超大稀疏海域勘查續跑。新林業／通路改變資源與選址，需新跑既有多seed／季節與自然千人；人工跨海fixture不代替自然千人。
 - 本輪未來來信與城鎮中心／街坊只完成設計，見ROADMAP。新正式PNG仍只交指定ChatGPT製作，樹苗先完整沿用既有PNG；index.html與部署保持。
+
+
+分區索引追加：streamingIndex.attach必須追蹤寬與高，任一變動都重新整理並去掉超出目前範圍的紀錄；擴圖探測失敗後的height-only撤回不可留下幽靈樹木座標。跑stream-height-rollback.test.js及frontier-forestry-browser的真實撤回測試，要求世界快照完全一致、索引座標合法、有效存檔與2010G不變。模型長測若用真實正常存檔續跑，明確寫fromDay、人口、原SHA與普通讀檔，不偽裝新鮮不中斷全程。

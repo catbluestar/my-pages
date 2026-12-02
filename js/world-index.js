@@ -4,7 +4,7 @@
 // objects. Chunk loads and edits update this index incrementally. Clean terrain
 // outside city service areas is irrelevant to settlement work and is evicted.
 function streamingIndex(){
- let source=null,release=null,width=0,options={},building=false,ownership=null;
+ let source=null,release=null,width=0,height=0,options={},building=false,ownership=null;
  const records=new Map(),types=new Map(),cities=new Map(),lights=new Set(),versions=new Map();
  const keys=type=>type==='road'?['road','bridge']:[type];
  const changed=(city,type)=>{const key=city+':'+type;versions.set(key,(versions.get(key)||0)+1)};
@@ -21,7 +21,7 @@ function streamingIndex(){
   const record={x,y,type:tile.type,explicit,city:explicit||options.owner?.(x,y)||'capital',lamp};records.set(key,record);if(!building)add(record);
  }
  return {
-  attach(stream,w,settings){const same=source===stream,reindex=!same||width!==w||ownership!==settings.ownership;width=w;options=settings;ownership=settings.ownership;
+  attach(stream,w,settings){const same=source===stream,reindex=!same||width!==w||height!==stream.height||ownership!==settings.ownership;width=w;height=stream.height;options=settings;ownership=settings.ownership;
    if(!same){release?.();records.clear();source=stream;building=true;release=stream.subscribe(update);building=false}
    if(reindex){types.clear();cities.clear();lights.clear();versions.clear();for(const [key,record]of records){if(record.x>=w||record.y>=stream.height){records.delete(key);continue}if(!record.explicit)record.city=options.owner?.(record.x,record.y)||'capital';add(record)}}
   },
