@@ -1,0 +1,403 @@
+{
+  "status": "passed",
+  "version": "0.17.0",
+  "recordedAt": "2026-12-02T15:30:45.975046+08:00",
+  "featureCommit": "a67f76219914ff05a39ed012796706c8bc7f6046",
+  "url": "https://genesis.catbluestar0416.workers.dev/",
+  "publicSourceFiles": [
+    {
+      "path": "js/interface.js",
+      "sha256": "314c68c82b59cfff23ce8abdba3fbe01c22de53a9e20d850de2e734b06150333",
+      "bytes": 1233,
+      "match": true
+    },
+    {
+      "path": "js/clock.js",
+      "sha256": "52358a12bf04eb2cea402beaa340fd2b5497b2648ac58687c3e858487a6836aa",
+      "bytes": 4731,
+      "match": true
+    },
+    {
+      "path": "js/regions.js",
+      "sha256": "d831b34d2ccc16f02f4f285ce504999540a7910f02daa99bb67f583aeab15a3f",
+      "bytes": 24559,
+      "match": true
+    },
+    {
+      "path": "js/game.js",
+      "sha256": "aabe4c74cb69bf023fbe5405543bc48f91c323d9e4264feb24290dbaadea1440",
+      "bytes": 8014,
+      "match": true
+    },
+    {
+      "path": "js/civilization.js",
+      "sha256": "f762d7d4a9a2b3afa07c71ca63aa10a932a45e2e8036459fa2260a6e2d681cab",
+      "bytes": 17140,
+      "match": true
+    },
+    {
+      "path": "js/city.js",
+      "sha256": "8299277ffe3b8f5124876dfd9ef9e7c1b3961f7e77f00b5d327ce7595713c180",
+      "bytes": 45066,
+      "match": true
+    },
+    {
+      "path": "js/player-life.js",
+      "sha256": "83180d2c7976204c06c41d08e0b46d66fbb03cd1e40d94f2b29032844d45c6a7",
+      "bytes": 63721,
+      "match": true
+    },
+    {
+      "path": "js/simulation.js",
+      "sha256": "7d1b925bd328abd351deaa8ef81b9237f35fbe35a6a11c984145f89992a03432",
+      "bytes": 11823,
+      "match": true
+    },
+    {
+      "path": "js/render.js",
+      "sha256": "161c00f5a5ac705712863dc85a34383d121ae15bcce2c40e9cad0174d4ad1294",
+      "bytes": 36269,
+      "match": true
+    },
+    {
+      "path": "js/economy.js",
+      "sha256": "52e2b8127b5befbe98c2cba8a04f071f02082c48992e8a1a9b86591713f53462",
+      "bytes": 39959,
+      "match": true
+    },
+    {
+      "path": "js/world-index.js",
+      "sha256": "042c53918f270ac06782d59935901f1e6cf24679903fe477fdd39bda79429bdf",
+      "bytes": 5461,
+      "match": true
+    },
+    {
+      "path": "js/chunks.js",
+      "sha256": "0c5d25e18f77604916d3aeb4225ee44a35610affe9fd3d1542f11445cb0db8a5",
+      "bytes": 11564,
+      "match": true
+    },
+    {
+      "path": "js/village.js",
+      "sha256": "457993edf69b6f825205b90729c2276767f7bcd3b0db734a35fbd0f964a1f3ae",
+      "bytes": 38207,
+      "match": true
+    },
+    {
+      "path": "js/motion.js",
+      "sha256": "6a5a9cd870560c8fbe69509019caaa25976b5761abc212a19465c5f512867722",
+      "bytes": 7781,
+      "match": true
+    },
+    {
+      "path": "js/worldgen.js",
+      "sha256": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+      "bytes": 21409,
+      "match": true
+    },
+    {
+      "path": "js/art.js",
+      "sha256": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+      "bytes": 12453,
+      "match": true
+    },
+    {
+      "path": "js/contracts.js",
+      "sha256": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+      "bytes": 2128,
+      "match": true
+    },
+    {
+      "path": "js/scenes.js",
+      "sha256": "d44785d99d8c6d3ec8bb3cb9dca33ae50cfd0e98042c7e58585e9d94aad4686f",
+      "bytes": 19786,
+      "match": true
+    },
+    {
+      "path": "js/input.js",
+      "sha256": "a8c24b89a93c79fe530194293e3489e8fa99cd249efe963a80dd0f57dc575fe4",
+      "bytes": 32430,
+      "match": true
+    },
+    {
+      "path": "js/storage.js",
+      "sha256": "984dd63343547f2768dac926c552da335df589f7390afc752b664115cd158088",
+      "bytes": 7910,
+      "match": true
+    },
+    {
+      "path": "js/assets.js",
+      "sha256": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+      "bytes": 4262,
+      "match": true
+    },
+    {
+      "path": "assets/manifest.js",
+      "sha256": "6289ac5a618c7e1988d55e789e1d9bbe2bae4641da7ea1965c6f2f34d2cd2576",
+      "bytes": 13914,
+      "match": true
+    },
+    {
+      "path": "styles/game.css",
+      "sha256": "77aa484a2512d826f569d2636be2fb7b2c2500ce9b16bfa5c71437cd2d05fa69",
+      "bytes": 9545,
+      "match": true
+    },
+    {
+      "path": "index.html",
+      "sha256": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76",
+      "bytes": 11546,
+      "match": true
+    }
+  ],
+  "publicSourceMatchesFrozenLocal": true,
+  "chromePrograms": [
+    {
+      "test": "frontier-forestry-browser.cjs",
+      "exit": 0,
+      "seconds": 6.78,
+      "source": "public website"
+    },
+    {
+      "test": "epidemic-balance-browser.cjs",
+      "exit": 0,
+      "seconds": 3.77,
+      "source": "public website"
+    },
+    {
+      "test": "natural-1000-browser.cjs",
+      "exit": 0,
+      "seconds": 34.31,
+      "source": "public website"
+    },
+    {
+      "test": "city-sandbox-browser.cjs",
+      "exit": 0,
+      "seconds": 6.73,
+      "source": "public website"
+    },
+    {
+      "test": "visual-polish-browser.cjs",
+      "exit": 0,
+      "seconds": 10.02,
+      "source": "public website"
+    },
+    {
+      "test": "render-quality-browser.cjs",
+      "exit": 0,
+      "seconds": 12.81,
+      "source": "public website"
+    },
+    {
+      "test": "shop-entry-browser.cjs",
+      "exit": 0,
+      "seconds": 15.0,
+      "source": "public website"
+    },
+    {
+      "test": "pasture-space-browser.cjs",
+      "exit": 0,
+      "seconds": 7.16,
+      "source": "public website"
+    },
+    {
+      "test": "agriculture-browser.cjs",
+      "exit": 0,
+      "seconds": 5.0,
+      "source": "public website"
+    },
+    {
+      "test": "weather-browser.cjs",
+      "exit": 0,
+      "seconds": 6.75,
+      "source": "public website"
+    },
+    {
+      "test": "logistics-browser.cjs",
+      "exit": 0,
+      "seconds": 4.7,
+      "source": "public website"
+    },
+    {
+      "test": "life-governance-browser.cjs",
+      "exit": 0,
+      "seconds": 4.93,
+      "source": "public website"
+    },
+    {
+      "test": "world-offline-audio-browser.cjs",
+      "exit": 0,
+      "seconds": 16.95,
+      "source": "public website"
+    },
+    {
+      "test": "world-diversity-browser.cjs",
+      "exit": 0,
+      "seconds": 28.34,
+      "source": "public website"
+    }
+  ],
+  "frontierForestryBrowser": {
+    "status": "passed",
+    "url": "https://genesis.catbluestar0416.workers.dev/",
+    "scope": "controlled geography and targeted forest maturity, separate from natural population validation",
+    "forest": {
+      "finiteTimber": true,
+      "vanishes": true,
+      "workerReplants": true,
+      "maturityDays": 30,
+      "indexedDB": true,
+      "backupImport": true,
+      "currencyConserved": true
+    },
+    "bridge": {
+      "woodBefore": 500,
+      "woodAfter": 403,
+      "cash": 2010,
+      "project": {
+        "version": 1,
+        "lastSurveyAt": 144,
+        "lastBuiltAt": 144,
+        "coastCursor": 0,
+        "bridgeTiles": 12,
+        "roadsBuilt": 1,
+        "homesBuilt": 1,
+        "woodSpent": 97,
+        "status": "已建跨水橋與橋頭住宅，等待居民沿通路移居",
+        "lastLanding": {
+          "x": 40,
+          "y": 15
+        }
+      },
+      "population": 12,
+      "milliseconds": 47.40000057220459
+    },
+    "walkers": {
+      "crossed": [
+        3,
+        10,
+        13,
+        14,
+        9,
+        1,
+        5,
+        12,
+        2,
+        16,
+        15,
+        17
+      ],
+      "settlers": [
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "cash": 2010,
+      "valid": true
+    },
+    "heightRollback": {
+      "heightBefore": 32,
+      "temporaryHeight": 64,
+      "staleCoordinates": 0,
+      "valid": true,
+      "cash": 2010
+    },
+    "mobile390": true,
+    "errors": [],
+    "httpErrors": []
+  },
+  "natural1000Browser": {
+    "status": "passed",
+    "url": "https://genesis.catbluestar0416.workers.dev/",
+    "scope": "real Chrome imported genuine natural-growth save from 12 initial residents; 30 seconds of normal play, not artificial 1000 or long wall-time endurance",
+    "provenance": {
+      "first1000Day": 97,
+      "finalElapsedDays": 127,
+      "continuationFrom": null
+    },
+    "before": {
+      "population": 1429,
+      "unique": 1429,
+      "cash": 2010,
+      "valid": true,
+      "minute": 183370,
+      "seed": 508616636,
+      "terrainVersion": 5,
+      "world": {
+        "width": 96,
+        "height": 64
+      }
+    },
+    "after": {
+      "population": 1429,
+      "unique": 1429,
+      "cash": 2010,
+      "valid": true,
+      "minute": 183399,
+      "frames": 1800,
+      "maxRAF": 50,
+      "meanDraw": 3.5465774082002186,
+      "maxDraw": 5.40000057220459
+    },
+    "movingResidents": true,
+    "mobile390": true,
+    "errors": [],
+    "httpErrors": []
+  },
+  "naturalStream1000Browser": {
+    "status": "passed",
+    "url": "https://genesis.catbluestar0416.workers.dev/",
+    "scope": "real Chrome imported genuine natural-growth save from 12 initial residents; 30 seconds of normal play, not artificial 1000 or long wall-time endurance",
+    "provenance": {
+      "first1000Day": 90,
+      "finalElapsedDays": 120,
+      "continuationFrom": {
+        "report": "validation/natural-population-v017-stream-day70.json",
+        "fromDay": 70,
+        "ordinarySaveReload": true,
+        "resumeSave": "latest-save.json"
+      }
+    },
+    "before": {
+      "population": 1402,
+      "unique": 1402,
+      "cash": 2010,
+      "valid": true,
+      "minute": 173290,
+      "seed": 507784373,
+      "terrainVersion": 5,
+      "world": {
+        "width": 64,
+        "height": 128
+      }
+    },
+    "after": {
+      "population": 1402,
+      "unique": 1402,
+      "cash": 2010,
+      "valid": true,
+      "minute": 173319,
+      "frames": 1769,
+      "maxRAF": 283.2999999999993,
+      "meanDraw": 5.483928566887265,
+      "maxDraw": 11.300000190734863
+    },
+    "movingResidents": true,
+    "mobile390": true,
+    "errors": [],
+    "httpErrors": []
+  },
+  "localEvidence": "validation/frontier-forestry-v017.json",
+  "naturalEvidence": "validation/natural-population-v017.json",
+  "limits": [
+    "Not every possible world seed has been tested.",
+    "Natural growth is model time; Chrome also imports a genuine natural-growth save for30seconds and tests120game-day jumping, not120real days.",
+    "Three dense natural profiles and13dense standard snapshots reuse evidence with exact stream-only routing/index proofs; original SHA retained. The stream profile ordinarily reloads its genuine70day/736resident save after the height fix, with explicit provenance.",
+    "Eight new juvenile PNGs and native sources received; corrections pass technical integrity but visual quality is not accepted or enabled. This release reuses complete accepted tree PNGs at growth-dependent sizes.",
+    "A separate real Chrome30second check of the genuine1402resident streamed save passes movement/clock/save/currency; maxRAF500ms was observed while the canonical Node long run was concurrently active. This is not an endurance or universal smoothness guarantee.",
+    "Town hierarchy/streets/identity and Future Letters are designs, not implemented features.",
+    "Public1402resident streaming30second check without the concurrent canonical Node run observed maxRAF283.3ms, meanDraw5.48ms, maxDraw11.3ms; short hitches remain, no hitch-free or long endurance claim."
+  ]
+}

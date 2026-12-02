@@ -6,7 +6,7 @@
   "status": "active",
   "currentBatch": {
     "id": "v0.17.0-frontier-forestry",
-    "status": "complete local; publishing/public pending",
+    "status": "complete local and public passed; designs remain unimplemented",
     "requestedAt": "2026-12-02T13:00:57.532171+08:00",
     "scope": [
       "跨水通往無居民土地的自主橋頭拓殖",
@@ -737,22 +737,23 @@
     },
     {
       "id": "frontier_forestry",
-      "status": "active",
+      "status": "complete",
       "title": "跨水拓殖與有限森林／補種生命週期",
       "completed": [
-        "密集與串流12格海峽自主橋頭、真居民步行／定居、木材支出及金流測試通過",
-        "密集與串流有限樹木、補種、30天成熟、占位保護與存讀測試通過"
+        "自主勘查無居民對岸、足額付費橋／支路／橋頭住宅，真實居民沿路定居",
+        "有限伐採、樹木消失、NPC補種、30遊戲天成熟、站位與路徑保護、舊檔／備份",
+        "46Node、19本機Chrome、917來源格、26標準模型取樣、4正常自然千人與季節／30天觀察",
+        "24公開來源SHA及14真Chrome完成；詳見各證據範圍與普通樣本沿用／串流普通讀檔續跑說明"
       ],
-      "remaining": [
-        "完整回歸與自然千人",
-        "Chrome實際畫面、效能及公開發布"
-      ],
-      "implementation": "complete",
-      "verification": "complete local; public pending",
+      "remaining": [],
+      "implementation": "implemented",
+      "verification": "complete local and public passed",
       "evidence": [
         "validation/frontier-forestry-v017.json",
-        "validation/natural-population-v017.json"
-      ]
+        "validation/natural-population-v017.json",
+        "validation/frontier-forestry-v017-public.json"
+      ],
+      "publishedCommit": "a67f76219914ff05a39ed012796706c8bc7f6046"
     }
   ],
   "priorBatchCompletedAt": "2026-11-30T16:33:33.023868+08:00",
@@ -760,7 +761,7 @@
   "goalReview": "PROGRESS_REVIEW.md",
   "goalReviewScope": "本串要求及現有交接文件可核對的完整方向；原ChatGPT最初對話未完整讀回，不冒稱已還原所有早期構想。",
   "publicVerification": "validation/shop-display-pasture-v0132-public.json",
-  "updatedAt": "2026-12-02T15:21:37.680749+08:00",
+  "updatedAt": "2026-12-02T15:30:45.975046+08:00",
   "proposals": [
     {
       "id": "future_letters",

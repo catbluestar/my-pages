@@ -1,7 +1,7 @@
 # my-pages
 [開啟 GENESIS](https://genesis.catbluestar0416.workers.dev/)
 
-目前工程版本：v0.17.0，發布及公開驗證中。
+目前正式版：v0.17.0。
 
 ## GENESIS 專案文件
 
@@ -85,4 +85,6 @@ v0.13於先前已發布；分區／效能／離線／聲音已發布，24份公�
 
 自然樣本：seed-1 開局後120天過千、模擬滿150天1460人；seed-2 開局後97天過千、模擬滿127天1429人；seed-3 開局後79天過千、模擬滿120天1587人；seed-1-stream 開局後90天過千、模擬滿120天1402人。以上是累計遊戲日；畫面日號多1。
 
-[完整本機驗收](validation/frontier-forestry-v017.json)、[自然千人與逐日證據](validation/natural-population-v017.json)。公開發布及網站驗收待完成。樹苗先沿用完整舊PNG縮放；8份幼樹PNG及原稿已收，修復重驗通過，視覺品質仍為未接受候選。未來來信與城鎮街坊均保持設計提案。
+[完整本機驗收](validation/frontier-forestry-v017.json)、[自然千人與逐日證據](validation/natural-population-v017.json)。GitHub及正式網站驗收已完成。樹苗先沿用完整舊PNG縮放；8份幼樹PNG及原稿已收，修復重驗通過，視覺品質仍為未接受候選。未來來信與城鎮街坊均保持設計提案。
+
+正式發布：[a67f7621](https://github.com/catbluestar/my-pages/commit/a67f76219914ff05a39ed012796706c8bc7f6046)；工程分支與main均已讀回。正式網站24份來源完整SHA與本機凍結版本相同，14個真Chrome流程及額外1402人自然串流實玩通過，包含正常daily跨水橋頭、真居民步行／入住、樹木採盡消失與補種、30天成熟邊界、IndexedDB／JSON備份、height撤回索引保護，以及自然1429人存檔正常分鐘／持續走動與390px。公開證據：[validation/frontier-forestry-v017-public.json](validation/frontier-forestry-v017-public.json)。原240PNG、入口與部署設定保持；幼樹新圖技術修復通過、品質候選未啟用。未來來信與城鎮街坊只有詳細設計，本批不宣稱已實作或全遊戲完成。

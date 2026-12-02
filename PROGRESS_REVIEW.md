@@ -1,6 +1,6 @@
 # GENESIS 目標與現況檢視
 
-更新：2026-12-02。目前正式版v0.16.1，功能提交[29113005](https://github.com/catbluestar/my-pages/commit/29113005b7b649c48e14b3fc719b9a9966af3a9b)；修正疫情傷害與人口抽籤、加快有糧有房的成長，解除原城／農田道路矛盾。三種子及串流自然千人、完整季節與正式網站已通過。整體美術／文明品質與後續特色提案仍分開追蹤。
+更新：2026-12-02。目前正式版v0.17.0，功能提交[a67f7621](https://github.com/catbluestar/my-pages/commit/a67f76219914ff05a39ed012796706c8bc7f6046)；跨水橋頭拓殖、有限森林／補種及30遊戲天成熟已完成本機與公開驗收。自然千人、完整季節與達標後30天已驗；城鎮表現及未來來信保持設計，正式美術品質仍開放。
 
 ## 判定原則
 
@@ -108,4 +108,6 @@ v0.13.2商鋪、顯示與牧場工程已完成公開驗證；[本批證據](vali
 
 自然樣本：seed-1 開局後120天過千、模擬滿150天1460人；seed-2 開局後97天過千、模擬滿127天1429人；seed-3 開局後79天過千、模擬滿120天1587人；seed-1-stream 開局後90天過千、模擬滿120天1402人。以上是累計遊戲日；畫面日號多1。
 
-[完整本機驗收](validation/frontier-forestry-v017.json)、[自然千人與逐日證據](validation/natural-population-v017.json)。公開發布及網站驗收待完成。樹苗先沿用完整舊PNG縮放；8份幼樹PNG及原稿已收，修復重驗通過，視覺品質仍為未接受候選。未來來信與城鎮街坊均保持設計提案。
+[完整本機驗收](validation/frontier-forestry-v017.json)、[自然千人與逐日證據](validation/natural-population-v017.json)。GitHub及正式網站驗收已完成。樹苗先沿用完整舊PNG縮放；8份幼樹PNG及原稿已收，修復重驗通過，視覺品質仍為未接受候選。未來來信與城鎮街坊均保持設計提案。
+
+正式發布：[a67f7621](https://github.com/catbluestar/my-pages/commit/a67f76219914ff05a39ed012796706c8bc7f6046)；工程分支與main均已讀回。正式網站24份來源完整SHA與本機凍結版本相同，14個真Chrome流程及額外1402人自然串流實玩通過，包含正常daily跨水橋頭、真居民步行／入住、樹木採盡消失與補種、30天成熟邊界、IndexedDB／JSON備份、height撤回索引保護，以及自然1429人存檔正常分鐘／持續走動與390px。公開證據：[validation/frontier-forestry-v017-public.json](validation/frontier-forestry-v017-public.json)。原240PNG、入口與部署設定保持；幼樹新圖技術修復通過、品質候選未啟用。未來來信與城鎮街坊只有詳細設計，本批不宣稱已實作或全遊戲完成。

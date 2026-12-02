@@ -142,8 +142,8 @@ v0.13.2功能提交89d117237c5f7e74b51583973311cffeeeaf47e6已main發布；24來
 
 - [x] 原城主動規劃無居民對岸的付費橋頭、住宅與正常步行入住，專項密集／串流通過。
 - [x] 有限樹木、砍盡消失、伐木工補種、30天成熟、林地／占位／通路與存檔保護，專項通過。
-- [ ] 凍結最終來源後，完成標準多seed、完整季節、自然千人及達標後30天。
-- [ ] GitHub工程分支保存、main發布、公開來源與Chrome驗收。
+- [x] 凍結最終來源後，完成標準多seed、完整季節、自然千人及達標後30天。
+- [x] GitHub工程分支保存、main發布、公開來源與Chrome驗收。
 - [x] 未來來信可行性、分支／居民／證據／背景運算／存檔及分批實作設計，見ROADMAP。
 - [x] 城鎮感與表現型態提案，見ROADMAP。
 - [ ] 實作未來來信（仍為提案，尚未排工程）。
@@ -156,4 +156,6 @@ v0.13.2功能提交89d117237c5f7e74b51583973311cffeeeaf47e6已main發布；24來
 
 自然樣本：seed-1 開局後120天過千、模擬滿150天1460人；seed-2 開局後97天過千、模擬滿127天1429人；seed-3 開局後79天過千、模擬滿120天1587人；seed-1-stream 開局後90天過千、模擬滿120天1402人。以上是累計遊戲日；畫面日號多1。
 
-[完整本機驗收](validation/frontier-forestry-v017.json)、[自然千人與逐日證據](validation/natural-population-v017.json)。公開發布及網站驗收待完成。樹苗先沿用完整舊PNG縮放；8份幼樹PNG及原稿已收，修復重驗通過，視覺品質仍為未接受候選。未來來信與城鎮街坊均保持設計提案。
+[完整本機驗收](validation/frontier-forestry-v017.json)、[自然千人與逐日證據](validation/natural-population-v017.json)。GitHub及正式網站驗收已完成。樹苗先沿用完整舊PNG縮放；8份幼樹PNG及原稿已收，修復重驗通過，視覺品質仍為未接受候選。未來來信與城鎮街坊均保持設計提案。
+
+正式發布：[a67f7621](https://github.com/catbluestar/my-pages/commit/a67f76219914ff05a39ed012796706c8bc7f6046)；工程分支與main均已讀回。正式網站24份來源完整SHA與本機凍結版本相同，14個真Chrome流程及額外1402人自然串流實玩通過，包含正常daily跨水橋頭、真居民步行／入住、樹木採盡消失與補種、30天成熟邊界、IndexedDB／JSON備份、height撤回索引保護，以及自然1429人存檔正常分鐘／持續走動與390px。公開證據：[validation/frontier-forestry-v017-public.json](validation/frontier-forestry-v017-public.json)。原240PNG、入口與部署設定保持；幼樹新圖技術修復通過、品質候選未啟用。未來來信與城鎮街坊只有詳細設計，本批不宣稱已實作或全遊戲完成。
