@@ -219,3 +219,8 @@ art-browser與art-crops均未設ART_ALLOW_PENDING；全庫218PNG／775來源及�
 指定ChatGPT素材分支8e41497a26a02f19317ea10ab9a39f6a29956784已真實收到19份原bytes（8PNG、8RGBA原稿、完整壓縮繪製來源、ledger及比較頁）。獨立重算全部Git blob、CRC／zlib／RGBA、實際bytes與SHA256、bbox及4px邊界、原稿逐像素與bytes、普通／雪景alpha均通過；未執行美術繪製程式。修正前5097a37f缺陷證據保留。
 
 真Chrome在原尺寸及36×54旁列原成熟樹檢視：新幼樹輪廓完整，但葉叢／樹幹材質較平、雪帶偏幾何，尚未品質接受及啟用。這是品質候選，不宣稱正式美術升級；本版沿用已接受完整樹PNG按生長縮放。來源／逐件重驗：[validation/forest-art-v017-corrected-review.json](validation/forest-art-v017-corrected-review.json)。
+
+
+### 第二版幼樹候選512609bd實收與比例檢查
+
+19原bytes再次完整接收，8PNG／8RGBA原稿／完整gzip來源、最終ledger及比較頁均核對Git blob。CRC、zlib、逐行RGBA、metadata／四邊與常雪alpha全通過，來源未執行。真Chrome同原圖對照有改善；以實際alpha測得普通成熟闊葉高76、雪景84、松樹兩版95。新普通闊葉幼苗28/76=36.84%、青年58/76=76.32%，超出20–35%／50–70%要求，已只交ChatGPT續修這四件至約26／53px；松樹四件比例通過，保留不重做。全批仍未正式品質接受／未啟用；本版fallback不變。逐件結果見[validation/forest-art-v017-quality2-review.json](validation/forest-art-v017-quality2-review.json)。

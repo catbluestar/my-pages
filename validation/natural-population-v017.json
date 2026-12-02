@@ -1,0 +1,147 @@
+{
+  "status": "passed",
+  "version": "0.17.0",
+  "recordedAt": "2026-12-02T15:21:37.680749+08:00",
+  "scope": "four genuine normal12resident/2010G worlds; no added population/resources/money; minimum120days and30after1000",
+  "frozenSourceSHA256": {
+    "js/interface.js": "314c68c82b59cfff23ce8abdba3fbe01c22de53a9e20d850de2e734b06150333",
+    "js/clock.js": "52358a12bf04eb2cea402beaa340fd2b5497b2648ac58687c3e858487a6836aa",
+    "js/regions.js": "d831b34d2ccc16f02f4f285ce504999540a7910f02daa99bb67f583aeab15a3f",
+    "js/game.js": "aabe4c74cb69bf023fbe5405543bc48f91c323d9e4264feb24290dbaadea1440",
+    "js/civilization.js": "f762d7d4a9a2b3afa07c71ca63aa10a932a45e2e8036459fa2260a6e2d681cab",
+    "js/city.js": "8299277ffe3b8f5124876dfd9ef9e7c1b3961f7e77f00b5d327ce7595713c180",
+    "js/player-life.js": "83180d2c7976204c06c41d08e0b46d66fbb03cd1e40d94f2b29032844d45c6a7",
+    "js/simulation.js": "7d1b925bd328abd351deaa8ef81b9237f35fbe35a6a11c984145f89992a03432",
+    "js/render.js": "161c00f5a5ac705712863dc85a34383d121ae15bcce2c40e9cad0174d4ad1294",
+    "js/economy.js": "52e2b8127b5befbe98c2cba8a04f071f02082c48992e8a1a9b86591713f53462",
+    "js/world-index.js": "042c53918f270ac06782d59935901f1e6cf24679903fe477fdd39bda79429bdf",
+    "js/chunks.js": "0c5d25e18f77604916d3aeb4225ee44a35610affe9fd3d1542f11445cb0db8a5",
+    "js/village.js": "457993edf69b6f825205b90729c2276767f7bcd3b0db734a35fbd0f964a1f3ae",
+    "js/motion.js": "6a5a9cd870560c8fbe69509019caaa25976b5761abc212a19465c5f512867722",
+    "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/scenes.js": "d44785d99d8c6d3ec8bb3cb9dca33ae50cfd0e98042c7e58585e9d94aad4686f",
+    "js/input.js": "a8c24b89a93c79fe530194293e3489e8fa99cd249efe963a80dd0f57dc575fe4",
+    "js/storage.js": "984dd63343547f2768dac926c552da335df589f7390afc752b664115cd158088",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "assets/manifest.js": "6289ac5a618c7e1988d55e789e1d9bbe2bae4641da7ea1965c6f2f34d2cd2576",
+    "styles/game.css": "77aa484a2512d826f569d2636be2fb7b2c2500ce9b16bfa5c71437cd2d05fa69"
+  },
+  "denseReuseProof": {
+    "routing": {
+      "status": "proved by exact single replacement, gated only by GenesisStream.is(world)",
+      "oldRegionSHA256": "a8538572ec9c2d23857a9d7d729217aea433638ee15dfc49e08ba760de8cc2ae",
+      "newRegionSHA256": "d831b34d2ccc16f02f4f285ce504999540a7910f02daa99bb67f583aeab15a3f",
+      "oldExpression": "if(GenesisStream.is(world))return sparseRoute(from,to,blocked);",
+      "newExpression": "if(GenesisStream.is(world))return sparseRoute(from,to,blocked||new Set());",
+      "unchangedEveryOtherByte": true,
+      "reuseScope": "Completed dense runs which ended without streamWorld; UI-independent scalar code and unchanged PNGs. Do not relabel old evidence source hashes.",
+      "rerunScope": "streamed routing, bridgehead tests, standard streamed multi-seed/long and natural streamed1000, relevant browser flows"
+    },
+    "heightIndex": {
+      "change": "track height inside stream-only streamingIndex and reindex when the stream height changes",
+      "oldDeclaration": "let source=null,release=null,width=0,options={},building=false,ownership=null;",
+      "newDeclaration": "let source=null,release=null,width=0,height=0,options={},building=false,ownership=null;",
+      "oldAttach": "const same=source===stream,reindex=!same||width!==w||ownership!==settings.ownership;width=w;options=settings;",
+      "newAttach": "const same=source===stream,reindex=!same||width!==w||height!==stream.height||ownership!==settings.ownership;width=w;height=stream.height;options=settings;",
+      "allOtherBytesUnchanged": true,
+      "denseScope": "streamingIndex is instantiated only when GenesisStream.store(world) exists; ordinary completed runs never enabled it",
+      "rerun": "all stream regression; failed genuine day70 save may be normally reloaded with explicit provenance"
+    }
+  },
+  "profiles": [
+    {
+      "profile": "seed-1",
+      "seed": 507784373,
+      "initialPopulation": 12,
+      "first1000ElapsedDays": 120,
+      "first1000DisplayedGameDay": 121,
+      "finalElapsedDays": 150,
+      "finalPopulation": 1460,
+      "largestWeekLossFraction": 0.06259097525473072,
+      "sourceReuse": "Exact stream-only null-blocker and height-index fixes; this uninterrupted run never enabled streaming. Original source SHA retained.",
+      "dailyEvidence": "validation/natural-population-v017-seed-1.json",
+      "forestry": {
+        "version": 1,
+        "nextId": 2298,
+        "harvested": 55319,
+        "felled": 2297,
+        "planted": 2028,
+        "matured": 1458
+      },
+      "bridgeTiles": 52
+    },
+    {
+      "profile": "seed-2",
+      "seed": 508616636,
+      "initialPopulation": 12,
+      "first1000ElapsedDays": 97,
+      "first1000DisplayedGameDay": 98,
+      "finalElapsedDays": 127,
+      "finalPopulation": 1429,
+      "largestWeekLossFraction": 0,
+      "sourceReuse": "Exact stream-only null-blocker and height-index fixes; this uninterrupted run never enabled streaming. Original source SHA retained.",
+      "dailyEvidence": "validation/natural-population-v017-seed-2.json",
+      "forestry": {
+        "version": 1,
+        "nextId": 1794,
+        "harvested": 42957,
+        "felled": 1793,
+        "planted": 1688,
+        "matured": 909
+      },
+      "bridgeTiles": 8
+    },
+    {
+      "profile": "seed-3",
+      "seed": 509448898,
+      "initialPopulation": 12,
+      "first1000ElapsedDays": 79,
+      "first1000DisplayedGameDay": 80,
+      "finalElapsedDays": 120,
+      "finalPopulation": 1587,
+      "largestWeekLossFraction": 0.0006325110689437065,
+      "sourceReuse": "Exact stream-only null-blocker and height-index fixes; this uninterrupted run never enabled streaming. Original source SHA retained.",
+      "dailyEvidence": "validation/natural-population-v017-seed-3.json",
+      "forestry": {
+        "version": 1,
+        "nextId": 2150,
+        "harvested": 53139,
+        "felled": 2149,
+        "planted": 1695,
+        "matured": 1184
+      },
+      "bridgeTiles": 5
+    },
+    {
+      "profile": "seed-1-stream",
+      "seed": 507784373,
+      "initialPopulation": 12,
+      "first1000ElapsedDays": 90,
+      "first1000DisplayedGameDay": 91,
+      "finalElapsedDays": 120,
+      "finalPopulation": 1402,
+      "largestWeekLossFraction": 0.04878048780487805,
+      "sourceReuse": null,
+      "dailyEvidence": "validation/natural-population-v017-seed-1-stream.json",
+      "forestry": {
+        "version": 1,
+        "nextId": 2119,
+        "harvested": 50475,
+        "felled": 2118,
+        "planted": 1867,
+        "matured": 1138
+      },
+      "bridgeTiles": 32
+    }
+  ],
+  "limits": [
+    "Not every possible world seed has been tested.",
+    "Natural growth is model time; Chrome also imports a genuine natural-growth save for30seconds and tests120game-day jumping, not120real days.",
+    "Three dense natural profiles and13dense standard snapshots reuse evidence with exact stream-only routing/index proofs; original SHA retained. The stream profile ordinarily reloads its genuine70day/736resident save after the height fix, with explicit provenance.",
+    "Eight new juvenile PNGs and native sources received; corrections pass technical integrity but visual quality is not accepted or enabled. This release reuses complete accepted tree PNGs at growth-dependent sizes.",
+    "A separate real Chrome30second check of the genuine1402resident streamed save passes movement/clock/save/currency; maxRAF500ms was observed while the canonical Node long run was concurrently active. This is not an endurance or universal smoothness guarantee.",
+    "Town hierarchy/streets/identity and Future Letters are designs, not implemented features."
+  ]
+}

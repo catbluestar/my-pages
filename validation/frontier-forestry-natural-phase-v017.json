@@ -1,0 +1,392 @@
+{
+  "status": "passed natural1000 phase; standard stream120day tail/public pending",
+  "recordedAt": "2026-12-02T15:17:09.036053+08:00",
+  "frozenSourceSHA256": {
+    "js/interface.js": "314c68c82b59cfff23ce8abdba3fbe01c22de53a9e20d850de2e734b06150333",
+    "js/clock.js": "52358a12bf04eb2cea402beaa340fd2b5497b2648ac58687c3e858487a6836aa",
+    "js/regions.js": "d831b34d2ccc16f02f4f285ce504999540a7910f02daa99bb67f583aeab15a3f",
+    "js/game.js": "aabe4c74cb69bf023fbe5405543bc48f91c323d9e4264feb24290dbaadea1440",
+    "js/civilization.js": "f762d7d4a9a2b3afa07c71ca63aa10a932a45e2e8036459fa2260a6e2d681cab",
+    "js/city.js": "8299277ffe3b8f5124876dfd9ef9e7c1b3961f7e77f00b5d327ce7595713c180",
+    "js/player-life.js": "83180d2c7976204c06c41d08e0b46d66fbb03cd1e40d94f2b29032844d45c6a7",
+    "js/simulation.js": "7d1b925bd328abd351deaa8ef81b9237f35fbe35a6a11c984145f89992a03432",
+    "js/render.js": "161c00f5a5ac705712863dc85a34383d121ae15bcce2c40e9cad0174d4ad1294",
+    "js/economy.js": "52e2b8127b5befbe98c2cba8a04f071f02082c48992e8a1a9b86591713f53462",
+    "js/world-index.js": "042c53918f270ac06782d59935901f1e6cf24679903fe477fdd39bda79429bdf",
+    "js/chunks.js": "0c5d25e18f77604916d3aeb4225ee44a35610affe9fd3d1542f11445cb0db8a5",
+    "js/village.js": "457993edf69b6f825205b90729c2276767f7bcd3b0db734a35fbd0f964a1f3ae",
+    "js/motion.js": "6a5a9cd870560c8fbe69509019caaa25976b5761abc212a19465c5f512867722",
+    "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/scenes.js": "d44785d99d8c6d3ec8bb3cb9dca33ae50cfd0e98042c7e58585e9d94aad4686f",
+    "js/input.js": "a8c24b89a93c79fe530194293e3489e8fa99cd249efe963a80dd0f57dc575fe4",
+    "js/storage.js": "984dd63343547f2768dac926c552da335df589f7390afc752b664115cd158088",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "assets/manifest.js": "6289ac5a618c7e1988d55e789e1d9bbe2bae4641da7ea1965c6f2f34d2cd2576",
+    "styles/game.css": "77aa484a2512d826f569d2636be2fb7b2c2500ce9b16bfa5c71437cd2d05fa69"
+  },
+  "profiles": [
+    {
+      "profile": "seed-1",
+      "seed": 507784373,
+      "initial": {
+        "seed": 507784373,
+        "population": 12,
+        "time": 0,
+        "currency": 2010
+      },
+      "first1000ElapsedDays": 120,
+      "final": {
+        "elapsedDays": 150,
+        "population": 1460,
+        "width": 64,
+        "height": 128,
+        "census": {
+          "births": 91,
+          "arrivals": 1497,
+          "departures": 140,
+          "retired": 382,
+          "treatments": 203,
+          "lessons": 306
+        },
+        "health": 99.93493835616435,
+        "hungry": 0,
+        "ill": 0,
+        "event": null,
+        "eventHistory": 0,
+        "lottery": {
+          "next": 1500,
+          "evaluated": 29,
+          "skipped": 0,
+          "lastThreshold": 1450,
+          "lastRoll": 0.40953107620589435,
+          "lastOutcome": "miss"
+        },
+        "cities": [
+          {
+            "id": "capital",
+            "population": 1460,
+            "capacity": 1476,
+            "nextWave": 6,
+            "food": 29580,
+            "wood": 28823,
+            "treasury": 0,
+            "water": 100,
+            "status": "近期工程：農田",
+            "blocked": []
+          }
+        ]
+      },
+      "dailyRows": 150,
+      "largestWeekLossFraction": 0.06259097525473072,
+      "originalSourceSHA256": {
+        "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+        "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+        "js/chunks.js": "0c5d25e18f77604916d3aeb4225ee44a35610affe9fd3d1542f11445cb0db8a5",
+        "js/city.js": "8299277ffe3b8f5124876dfd9ef9e7c1b3961f7e77f00b5d327ce7595713c180",
+        "js/civilization.js": "f762d7d4a9a2b3afa07c71ca63aa10a932a45e2e8036459fa2260a6e2d681cab",
+        "js/clock.js": "52358a12bf04eb2cea402beaa340fd2b5497b2648ac58687c3e858487a6836aa",
+        "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+        "js/economy.js": "52e2b8127b5befbe98c2cba8a04f071f02082c48992e8a1a9b86591713f53462",
+        "js/game.js": "aabe4c74cb69bf023fbe5405543bc48f91c323d9e4264feb24290dbaadea1440",
+        "js/input.js": "a8c24b89a93c79fe530194293e3489e8fa99cd249efe963a80dd0f57dc575fe4",
+        "js/interface.js": "314c68c82b59cfff23ce8abdba3fbe01c22de53a9e20d850de2e734b06150333",
+        "js/motion.js": "6a5a9cd870560c8fbe69509019caaa25976b5761abc212a19465c5f512867722",
+        "js/player-life.js": "83180d2c7976204c06c41d08e0b46d66fbb03cd1e40d94f2b29032844d45c6a7",
+        "js/regions.js": "a8538572ec9c2d23857a9d7d729217aea433638ee15dfc49e08ba760de8cc2ae",
+        "js/render.js": "161c00f5a5ac705712863dc85a34383d121ae15bcce2c40e9cad0174d4ad1294",
+        "js/scenes.js": "d44785d99d8c6d3ec8bb3cb9dca33ae50cfd0e98042c7e58585e9d94aad4686f",
+        "js/simulation.js": "7d1b925bd328abd351deaa8ef81b9237f35fbe35a6a11c984145f89992a03432",
+        "js/storage.js": "984dd63343547f2768dac926c552da335df589f7390afc752b664115cd158088",
+        "js/village.js": "457993edf69b6f825205b90729c2276767f7bcd3b0db734a35fbd0f964a1f3ae",
+        "js/world-index.js": "d8f554b198970e16d838c6086bd6a22ae2124045ab7f986b166eb73b707107b3",
+        "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+        "assets/manifest.js": "6289ac5a618c7e1988d55e789e1d9bbe2bae4641da7ea1965c6f2f34d2cd2576",
+        "styles/game.css": "77aa484a2512d826f569d2636be2fb7b2c2500ce9b16bfa5c71437cd2d05fa69"
+      },
+      "continuationFrom": null,
+      "reportSHA256": "d041746dd42f0ef5ed7226e704d331072fcecf25a08025265c4b5c624689af62",
+      "snapshotSHA256": "19e40f5d2ea4cff8c13a2bf36da31707c599be61000b3c88ed975f6091e7d51a"
+    },
+    {
+      "profile": "seed-2",
+      "seed": 508616636,
+      "initial": {
+        "seed": 508616636,
+        "population": 12,
+        "time": 0,
+        "currency": 2010
+      },
+      "first1000ElapsedDays": 97,
+      "final": {
+        "elapsedDays": 127,
+        "population": 1429,
+        "width": 96,
+        "height": 64,
+        "census": {
+          "births": 70,
+          "arrivals": 1401,
+          "departures": 54,
+          "retired": 167,
+          "treatments": 10,
+          "lessons": 772
+        },
+        "health": 99.50844296710966,
+        "hungry": 0,
+        "ill": 0,
+        "event": null,
+        "eventHistory": 1,
+        "lottery": {
+          "next": 1450,
+          "evaluated": 21,
+          "skipped": 7,
+          "lastThreshold": 1400,
+          "lastRoll": null,
+          "lastOutcome": "cooldown"
+        },
+        "cities": [
+          {
+            "id": "capital",
+            "population": 1429,
+            "capacity": 1438,
+            "nextWave": 6,
+            "food": 28056,
+            "wood": 18840,
+            "treasury": 0,
+            "water": 100,
+            "status": "近期工程：農田",
+            "blocked": []
+          }
+        ]
+      },
+      "dailyRows": 127,
+      "largestWeekLossFraction": 0,
+      "originalSourceSHA256": {
+        "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+        "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+        "js/chunks.js": "0c5d25e18f77604916d3aeb4225ee44a35610affe9fd3d1542f11445cb0db8a5",
+        "js/city.js": "8299277ffe3b8f5124876dfd9ef9e7c1b3961f7e77f00b5d327ce7595713c180",
+        "js/civilization.js": "f762d7d4a9a2b3afa07c71ca63aa10a932a45e2e8036459fa2260a6e2d681cab",
+        "js/clock.js": "52358a12bf04eb2cea402beaa340fd2b5497b2648ac58687c3e858487a6836aa",
+        "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+        "js/economy.js": "52e2b8127b5befbe98c2cba8a04f071f02082c48992e8a1a9b86591713f53462",
+        "js/game.js": "aabe4c74cb69bf023fbe5405543bc48f91c323d9e4264feb24290dbaadea1440",
+        "js/input.js": "a8c24b89a93c79fe530194293e3489e8fa99cd249efe963a80dd0f57dc575fe4",
+        "js/interface.js": "314c68c82b59cfff23ce8abdba3fbe01c22de53a9e20d850de2e734b06150333",
+        "js/motion.js": "6a5a9cd870560c8fbe69509019caaa25976b5761abc212a19465c5f512867722",
+        "js/player-life.js": "83180d2c7976204c06c41d08e0b46d66fbb03cd1e40d94f2b29032844d45c6a7",
+        "js/regions.js": "a8538572ec9c2d23857a9d7d729217aea433638ee15dfc49e08ba760de8cc2ae",
+        "js/render.js": "161c00f5a5ac705712863dc85a34383d121ae15bcce2c40e9cad0174d4ad1294",
+        "js/scenes.js": "d44785d99d8c6d3ec8bb3cb9dca33ae50cfd0e98042c7e58585e9d94aad4686f",
+        "js/simulation.js": "7d1b925bd328abd351deaa8ef81b9237f35fbe35a6a11c984145f89992a03432",
+        "js/storage.js": "984dd63343547f2768dac926c552da335df589f7390afc752b664115cd158088",
+        "js/village.js": "457993edf69b6f825205b90729c2276767f7bcd3b0db734a35fbd0f964a1f3ae",
+        "js/world-index.js": "d8f554b198970e16d838c6086bd6a22ae2124045ab7f986b166eb73b707107b3",
+        "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+        "assets/manifest.js": "6289ac5a618c7e1988d55e789e1d9bbe2bae4641da7ea1965c6f2f34d2cd2576",
+        "styles/game.css": "77aa484a2512d826f569d2636be2fb7b2c2500ce9b16bfa5c71437cd2d05fa69"
+      },
+      "continuationFrom": null,
+      "reportSHA256": "45d40d59aa8f24a67c0ee39188b13134a6a2581afa21adc65da6fb4555aa1aa3",
+      "snapshotSHA256": "42a9b377ded7ed617779e0867ac2a97cfb0c123a3a98cf3285812db2b5f19e50"
+    },
+    {
+      "profile": "seed-3",
+      "seed": 509448898,
+      "initial": {
+        "seed": 509448898,
+        "population": 12,
+        "time": 0,
+        "currency": 2010
+      },
+      "first1000ElapsedDays": 79,
+      "final": {
+        "elapsedDays": 120,
+        "population": 1587,
+        "width": 96,
+        "height": 64,
+        "census": {
+          "births": 66,
+          "arrivals": 1555,
+          "departures": 46,
+          "retired": 118,
+          "treatments": 451,
+          "lessons": 2615
+        },
+        "health": 62.10158370089127,
+        "hungry": 0,
+        "ill": 0,
+        "event": null,
+        "eventHistory": 1,
+        "lottery": {
+          "next": 1600,
+          "evaluated": 23,
+          "skipped": 8,
+          "lastThreshold": 1550,
+          "lastRoll": null,
+          "lastOutcome": "cooldown"
+        },
+        "cities": [
+          {
+            "id": "capital",
+            "population": 1587,
+            "capacity": 1598,
+            "nextWave": 6,
+            "food": 7275,
+            "wood": 31892,
+            "treasury": 196,
+            "water": 100,
+            "status": "等待合適建地與連通街道",
+            "blocked": []
+          }
+        ]
+      },
+      "dailyRows": 120,
+      "largestWeekLossFraction": 0.0006325110689437065,
+      "originalSourceSHA256": {
+        "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+        "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+        "js/chunks.js": "0c5d25e18f77604916d3aeb4225ee44a35610affe9fd3d1542f11445cb0db8a5",
+        "js/city.js": "8299277ffe3b8f5124876dfd9ef9e7c1b3961f7e77f00b5d327ce7595713c180",
+        "js/civilization.js": "f762d7d4a9a2b3afa07c71ca63aa10a932a45e2e8036459fa2260a6e2d681cab",
+        "js/clock.js": "52358a12bf04eb2cea402beaa340fd2b5497b2648ac58687c3e858487a6836aa",
+        "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+        "js/economy.js": "52e2b8127b5befbe98c2cba8a04f071f02082c48992e8a1a9b86591713f53462",
+        "js/game.js": "aabe4c74cb69bf023fbe5405543bc48f91c323d9e4264feb24290dbaadea1440",
+        "js/input.js": "a8c24b89a93c79fe530194293e3489e8fa99cd249efe963a80dd0f57dc575fe4",
+        "js/interface.js": "314c68c82b59cfff23ce8abdba3fbe01c22de53a9e20d850de2e734b06150333",
+        "js/motion.js": "6a5a9cd870560c8fbe69509019caaa25976b5761abc212a19465c5f512867722",
+        "js/player-life.js": "83180d2c7976204c06c41d08e0b46d66fbb03cd1e40d94f2b29032844d45c6a7",
+        "js/regions.js": "a8538572ec9c2d23857a9d7d729217aea433638ee15dfc49e08ba760de8cc2ae",
+        "js/render.js": "161c00f5a5ac705712863dc85a34383d121ae15bcce2c40e9cad0174d4ad1294",
+        "js/scenes.js": "d44785d99d8c6d3ec8bb3cb9dca33ae50cfd0e98042c7e58585e9d94aad4686f",
+        "js/simulation.js": "7d1b925bd328abd351deaa8ef81b9237f35fbe35a6a11c984145f89992a03432",
+        "js/storage.js": "984dd63343547f2768dac926c552da335df589f7390afc752b664115cd158088",
+        "js/village.js": "457993edf69b6f825205b90729c2276767f7bcd3b0db734a35fbd0f964a1f3ae",
+        "js/world-index.js": "d8f554b198970e16d838c6086bd6a22ae2124045ab7f986b166eb73b707107b3",
+        "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+        "assets/manifest.js": "6289ac5a618c7e1988d55e789e1d9bbe2bae4641da7ea1965c6f2f34d2cd2576",
+        "styles/game.css": "77aa484a2512d826f569d2636be2fb7b2c2500ce9b16bfa5c71437cd2d05fa69"
+      },
+      "continuationFrom": null,
+      "reportSHA256": "2a221f11640175128041aaac40a73b4840c828ba65f35d741c26ca8eaef149d4",
+      "snapshotSHA256": "17afecb9efe68113ed63ec37aa4f830d6c37c6cdcf4979026655b23b9ae1cfd3"
+    },
+    {
+      "profile": "seed-1-stream",
+      "seed": 507784373,
+      "initial": {
+        "seed": 507784373,
+        "population": 12,
+        "time": 0,
+        "currency": 2010
+      },
+      "first1000ElapsedDays": 90,
+      "final": {
+        "elapsedDays": 120,
+        "population": 1402,
+        "width": 64,
+        "height": 128,
+        "census": {
+          "births": 78,
+          "arrivals": 1438,
+          "departures": 126,
+          "retired": 105,
+          "treatments": 49,
+          "lessons": 1151
+        },
+        "health": 54.35655492152967,
+        "hungry": 0,
+        "ill": 0,
+        "event": null,
+        "eventHistory": 0,
+        "lottery": {
+          "next": 1450,
+          "evaluated": 28,
+          "skipped": 0,
+          "lastThreshold": 1400,
+          "lastRoll": 0.8021686947904527,
+          "lastOutcome": "miss"
+        },
+        "cities": [
+          {
+            "id": "capital",
+            "population": 1402,
+            "capacity": 1412,
+            "nextWave": 6,
+            "food": 28486,
+            "wood": 24964,
+            "treasury": 127,
+            "water": 100,
+            "status": "近期工程：農田",
+            "blocked": []
+          }
+        ]
+      },
+      "dailyRows": 120,
+      "largestWeekLossFraction": 0.04878048780487805,
+      "originalSourceSHA256": {
+        "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+        "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+        "js/chunks.js": "0c5d25e18f77604916d3aeb4225ee44a35610affe9fd3d1542f11445cb0db8a5",
+        "js/city.js": "8299277ffe3b8f5124876dfd9ef9e7c1b3961f7e77f00b5d327ce7595713c180",
+        "js/civilization.js": "f762d7d4a9a2b3afa07c71ca63aa10a932a45e2e8036459fa2260a6e2d681cab",
+        "js/clock.js": "52358a12bf04eb2cea402beaa340fd2b5497b2648ac58687c3e858487a6836aa",
+        "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+        "js/economy.js": "52e2b8127b5befbe98c2cba8a04f071f02082c48992e8a1a9b86591713f53462",
+        "js/game.js": "aabe4c74cb69bf023fbe5405543bc48f91c323d9e4264feb24290dbaadea1440",
+        "js/input.js": "a8c24b89a93c79fe530194293e3489e8fa99cd249efe963a80dd0f57dc575fe4",
+        "js/interface.js": "314c68c82b59cfff23ce8abdba3fbe01c22de53a9e20d850de2e734b06150333",
+        "js/motion.js": "6a5a9cd870560c8fbe69509019caaa25976b5761abc212a19465c5f512867722",
+        "js/player-life.js": "83180d2c7976204c06c41d08e0b46d66fbb03cd1e40d94f2b29032844d45c6a7",
+        "js/regions.js": "d831b34d2ccc16f02f4f285ce504999540a7910f02daa99bb67f583aeab15a3f",
+        "js/render.js": "161c00f5a5ac705712863dc85a34383d121ae15bcce2c40e9cad0174d4ad1294",
+        "js/scenes.js": "d44785d99d8c6d3ec8bb3cb9dca33ae50cfd0e98042c7e58585e9d94aad4686f",
+        "js/simulation.js": "7d1b925bd328abd351deaa8ef81b9237f35fbe35a6a11c984145f89992a03432",
+        "js/storage.js": "984dd63343547f2768dac926c552da335df589f7390afc752b664115cd158088",
+        "js/village.js": "457993edf69b6f825205b90729c2276767f7bcd3b0db734a35fbd0f964a1f3ae",
+        "js/world-index.js": "042c53918f270ac06782d59935901f1e6cf24679903fe477fdd39bda79429bdf",
+        "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+        "assets/manifest.js": "6289ac5a618c7e1988d55e789e1d9bbe2bae4641da7ea1965c6f2f34d2cd2576",
+        "styles/game.css": "77aa484a2512d826f569d2636be2fb7b2c2500ce9b16bfa5c71437cd2d05fa69"
+      },
+      "continuationFrom": {
+        "report": "../frontier-forestry-review/height-fix/stream-day70/report.json",
+        "fromDay": 70,
+        "ordinarySaveReload": true,
+        "resumeSave": "latest-save.json"
+      },
+      "reportSHA256": "83da9afc4f773c71726e3c6eb1e018afc75fbe53c44a222d738a6b6348f4d5fe",
+      "snapshotSHA256": "a8c16153b4ceeed7d22cb9cbd1be05bca15cab33c8b1fcc49841449e3a8e86d2"
+    }
+  ],
+  "denseReuseProof": {
+    "routing": {
+      "status": "proved by exact single replacement, gated only by GenesisStream.is(world)",
+      "oldRegionSHA256": "a8538572ec9c2d23857a9d7d729217aea433638ee15dfc49e08ba760de8cc2ae",
+      "newRegionSHA256": "d831b34d2ccc16f02f4f285ce504999540a7910f02daa99bb67f583aeab15a3f",
+      "oldExpression": "if(GenesisStream.is(world))return sparseRoute(from,to,blocked);",
+      "newExpression": "if(GenesisStream.is(world))return sparseRoute(from,to,blocked||new Set());",
+      "unchangedEveryOtherByte": true,
+      "reuseScope": "Completed dense runs which ended without streamWorld; UI-independent scalar code and unchanged PNGs. Do not relabel old evidence source hashes.",
+      "rerunScope": "streamed routing, bridgehead tests, standard streamed multi-seed/long and natural streamed1000, relevant browser flows"
+    },
+    "height": {
+      "change": "track height inside stream-only streamingIndex and reindex when the stream height changes",
+      "oldDeclaration": "let source=null,release=null,width=0,options={},building=false,ownership=null;",
+      "newDeclaration": "let source=null,release=null,width=0,height=0,options={},building=false,ownership=null;",
+      "oldAttach": "const same=source===stream,reindex=!same||width!==w||ownership!==settings.ownership;width=w;options=settings;",
+      "newAttach": "const same=source===stream,reindex=!same||width!==w||height!==stream.height||ownership!==settings.ownership;width=w;height=stream.height;options=settings;",
+      "allOtherBytesUnchanged": true,
+      "denseScope": "streamingIndex is instantiated only when GenesisStream.store(world) exists; ordinary completed runs never enabled it",
+      "rerun": "all stream regression; failed genuine day70 save may be normally reloaded with explicit provenance"
+    }
+  },
+  "limits": [
+    "3dense profiles retain original actual source SHA; exact stream-only fixes did not execute in them.",
+    "stream profile ordinarily reloads genuine day70/736resident save after index fix; no added population or resources.",
+    "No artificial stress scene substitutes for these4normal starts; no every-seed or real120day endurance claim.",
+    "Standard stream120tail and public verification have not yet completed."
+  ]
+}

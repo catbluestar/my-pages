@@ -1,14 +1,14 @@
 # GENESIS 開發續接點
 
-更新：2026-12-02T14:52:45.368558+08:00。[目前快照](checkpoints/2026-12-02-145245-v017-art-repair-technical-pass.json)。
+更新：2026-12-02T15:22:06.780806+08:00。[目前快照](checkpoints/2026-12-02-152206-v017-full-local-pass.json)。
 
 本輪：v0.16.1修正疫情過量傷害／里程碑抽籤、加快有糧有房的成長，並驗證原城拓展與自然千人。沿用既有遊戲、正式PNG、入口與部署，保留舊存檔。
 
-- 已驗證：8e41497a素材提交19份完整原bytes重新接收，Git blob／8PNG CRC與解碼／metadata／原稿／常雪alpha全部獨立通過
-- 已驗證：真Chrome原尺寸與世界尺寸檢視完成；幼樹材質仍較簡化，保持未品質接受與未啟用
-- 已驗證：46Node、19Chrome與917來源格已通過；普通3自然千人結果保留
-- 已驗證：串流9標準取樣通過；另4個尾段及正常自然樣本達標後30日仍在執行
+- 已驗證：46功能／整合程式、19真Chrome程式、額外1402自然串流實玩與917來源格通過，未使用ART_ALLOW_PENDING
+- 已驗證：26標準模型取樣及4個正常12人開局自然過千，至少120天完整季節與達標後30天；原來源與普通day70讀檔續跑明示
+- 已驗證：原240PNG、index及部署設定保持；新幼樹只候選未啟用
+- 已驗證：橋頭由原城出資，真實步行住戶；樹砍盡消失、NPC補種、30天成熟及站位／通路／備份保護通過
 
-下一步：僅核對現行session78899及9554的實際結束碼與報表mtime。完成後執行guarded finish-local.py再發布main並驗24SHA及14Chrome；原23來源／240PNG與index保持，未啟用候選不用重跑模型。
+下一步：從工程e48f4369945116e8bcb740ee655ccbc30086e383／treec6a0cff0續提交完整驗收；讀回main仍df16後非強制fast-forward發布。驗公開24SHA、14Chrome及額外1402自然串流實玩；完成後補正式公開證據與最終checkpoint。23來源不變的長測不要重跑。
 
 未完成：display_quality, frontier_forestry。詳見PROJECT_STATUS.json、PROGRESS_REVIEW.md與本快照證據。

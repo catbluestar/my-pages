@@ -100,3 +100,12 @@ v0.13.2商鋪、顯示與牧場工程已完成公開驗證；[本批證據](vali
 證據：[本機完整驗收](validation/epidemic-balance-natural1000-v0161.json)、[自然千人逐日紀錄](validation/natural-population-v0161.json)。GitHub及公開驗證已完成；「未來來信」仍是期末特色提案，未實作。
 
 正式發布：[29113005](https://github.com/catbluestar/my-pages/commit/29113005b7b649c48e14b3fc719b9a9966af3a9b)；工程分支與main均已讀回。正式網站24份來源SHA與本機凍結版本一致，13個真Chrome流程全部通過；包含5%人口判定落空／存讀不重抽、舊疫情JSON備份匯入與修復、自然1114人存檔載入及正常分鐘／持續走動、原玩法與手機版面。公開證據：[validation/epidemic-balance-natural1000-v0161-public.json](validation/epidemic-balance-natural1000-v0161-public.json)。本批人口修正完成，自然千人成為往後每版固定驗收；整體美術品質繼續開放，未來來信尚未實作。
+
+
+## v0.17.0 本機完整驗收（2026-12-02）
+
+完整本機驗收通過：46Node、19真Chrome程式及額外1402人串流實玩、917既有來源格、26標準模型取樣及4組自然千人；3個普通世界從未啟用串流，精確串流分支等價證明允許沿用其原SHA；串流樣本明示在70天／736人正常存讀檔續跑；13串流標準取樣與串流自然樣本、全部Node／Chrome以修正後來源重跑。原240PNG、入口及部署設定保持。
+
+自然樣本：seed-1 開局後120天過千、模擬滿150天1460人；seed-2 開局後97天過千、模擬滿127天1429人；seed-3 開局後79天過千、模擬滿120天1587人；seed-1-stream 開局後90天過千、模擬滿120天1402人。以上是累計遊戲日；畫面日號多1。
+
+[完整本機驗收](validation/frontier-forestry-v017.json)、[自然千人與逐日證據](validation/natural-population-v017.json)。公開發布及網站驗收待完成。樹苗先沿用完整舊PNG縮放；8份幼樹PNG及原稿已收，修復重驗通過，視覺品質仍為未接受候選。未來來信與城鎮街坊均保持設計提案。
