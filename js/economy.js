@@ -24,8 +24,9 @@ if(routinePlanning&&localOfType('smith').some(shopOpen)&&((n.job==='農夫'&&!n.
 chooseResidentActivity(n);if(residentCommunityTime(n))continue;
 if(n.job==='運輸員'&&workLocalFreight(n))continue;
 if(n.job==='畜牧人'&&workPasture(n))continue;
+if(n.job==='伐木工'&&workReplanting(n))continue;
 if(n.job==='農夫'&&farms.length){n.action='耕作';const yieldBase=(n.hoe?6:4)+Math.min(2,Math.floor(n.learn/5))+Math.floor(n.skill/50);let f=nearTile(n,'farm',t=>t.growth>=100&&canStoreHarvest(t,yieldBase));if(f){travelIntents.delete(n);delete n.remoteJourney;const result=harvestField(at(f.x,f.y),(n.hoe?6:4)+Math.min(2,Math.floor(n.learn/5))+Math.floor(n.skill/50));readyFarms=null;wage(n,3);gainWorkSkill(n,result.food+result.feed);n.action=result.feed?'採收牧草':'採收糧食'}else if(routinePlanning){if(!readyFarms)readyFarms=farms.filter(t=>at(t.x,t.y).growth>=100&&canStoreHarvest(at(t.x,t.y),yieldBase));path(n,readyFarms)}}
-else if(n.job==='伐木工'&&trees.length){n.action='採集木材';let t=nearTile(n,'tree',t=>t.stock>=1);if(t){travelIntents.delete(n);delete n.remoteJourney;let qty=Math.min(Math.floor(at(t.x,t.y).stock),n.axe?2:1,storageSpace('wood'));at(t.x,t.y).stock-=qty;wood+=qty;wage(n,qty);if(qty)gainWorkSkill(n,qty)}else if(routinePlanning){treeGoals??=trees.flatMap(around);path(n,treeGoals)}}
+else if(n.job==='伐木工'&&trees.length){n.action='採集木材';let t=nearTile(n,'tree',t=>t.stock>=1);if(t){travelIntents.delete(n);delete n.remoteJourney;const result=cutTreeAt(t,Math.min(n.axe?2:1,storageSpace('wood')),n);wood+=result.quantity;wage(n,result.quantity);if(result.quantity)gainWorkSkill(n,result.quantity);if(result.felled)treeGoals=null}else if(routinePlanning){treeGoals??=trees.filter(p=>at(p.x,p.y).type==='tree').flatMap(around);path(n,treeGoals)}}
 else if(n.job==='礦工'&&rocks.length){n.action='開採礦石';if(nearTile(n,'rock')){travelIntents.delete(n);delete n.remoteJourney;if(time%3===0&&storageSpace('ore')>0){ore++;wage(n,2);gainWorkSkill(n)}}else if(routinePlanning){rockGoals??=rocks.flatMap(around);path(n,rockGoals)}}
 else{delete n.remoteJourney;n.action=n.job==='採集者'?'採集野生食材及纖維':'探索';if(Math.random()<.2){let [dx,dy]=moves[Math.floor(Math.random()*4)];if(walk(n.x+dx,n.y+dy)){n.x+=dx;n.y+=dy}}if(n.job==='採集者'&&time%8===0){const meals=Math.min(2,storageSpace('food')),cloth=Math.min(1,storageSpace('fiber'));food+=meals;fiber+=cloth;if(meals||cloth){wage(n,2);gainWorkSkill(n,meals+cloth)}}}
 }
@@ -352,4 +353,78 @@ function resourceCandidates(type,accept=()=>true){
  const index=ensureWorldIndex(),key=activeCity+':resources:'+type,revision=index.revision(type,activeCity),center=cities[activeCity];let sorted=cache[key];
  if(!sorted||cache[key+':revision']!==revision){cache[key+':revision']=revision;cache[key]=sorted=[...targets(type)].sort((a,b)=>Math.abs(a.x-center.x)+Math.abs(a.y-center.y)-Math.abs(b.x-center.x)-Math.abs(b.y-center.y)||a.y-b.y||a.x-b.x)}
  const limit=Math.max(32,Math.min(256,Math.ceil(npcs.length*.75))),result=[];for(const p of sorted)if(accept(p)){result.push(p);if(result.length>=limit)break}return result;
+}
+
+function registerFelledTree(point,actor=null){
+ const tile=at(point.x,point.y),old=forestry.plots[tile.forestPlot];if(old)return old;
+ const id='tree-'+forestry.nextId++,plot={id,x:point.x,y:point.y,city:actor?.city||cityAt(point.x,point.y),felledAt:time,plantedAt:null,retryAt:0};
+ tile.type='grass';tile.stock=0;tile.forestPlot=id;forestry.plots[id]=plot;forestry.felled++;forestryRevision++;
+ if(actor&&actor!==player)actor.replantPlot=id;
+ invalidate();return plot;
+}
+function cutTreeAt(point,limit,actor=null){
+ const result=GenesisForestry.harvest(at(point.x,point.y),limit);forestry.harvested+=result.quantity;
+ if(result.felled)registerFelledTree(point,actor);return result;
+}
+function initializeForestry(saved=null){
+ forestry=saved||GenesisForestry.create();forestryQueues.clear();forestryRevision++;forestryNextCheck=Infinity;
+ for(const p of Object.values(forestry.plots))if(p.plantedAt!=null)forestryNextCheck=Math.min(forestryNextCheck,Math.max(p.plantedAt+GenesisForestry.maturity,p.retryAt||0));
+ // Old saves can contain exhausted, fractional stock left by the former
+ // continuous regeneration. Keep their landscape but finish those fellings.
+ if(!saved)for(const [i,t]of world.entries())if(t.type==='tree'&&(t.stock??24)<1)registerFelledTree({x:i%W,y:Math.floor(i/W)});
+}
+function releaseForestPlot(plot){
+ const tile=at(plot.x,plot.y);if(tile.forestPlot===plot.id){delete tile.forestPlot;invalidateRenderTile(plot.x,plot.y)}
+ delete forestry.plots[plot.id];forestryRevision++;
+}
+function canPlantForest(plot){
+ const tile=at(plot.x,plot.y);
+ return tile.type==='grass'&&tile.forestPlot===plot.id&&!tile.streetLamp&&!tile.pastureAccess&&!tile.logisticsAccess&&
+  (!tile.zone||['auto','green'].includes(tile.zone))&&!pastureReservation(plot.x,plot.y)&&
+  (plot.plantedAt!=null||!nextToHousing(plot.x,plot.y)&&!moves.some(([dx,dy])=>inside(plot.x+dx,plot.y+dy)&&isShop(at(plot.x+dx,plot.y+dy).type)));
+}
+function plantForestPlot(plot){
+ if(!plot||plot.plantedAt!=null||!canPlantForest(plot))return false;
+ // Reserve the planted ground through the existing green-space rule. Without
+ // this, the same cleared patch becomes farmland before its tree can mature.
+ at(plot.x,plot.y).zone='green';
+ plot.plantedAt=time;plot.retryAt=0;forestry.planted++;forestryRevision++;forestryNextCheck=Math.min(forestryNextCheck,time+GenesisForestry.maturity);
+ invalidateRenderTile(plot.x,plot.y);return true;
+}
+function workReplanting(n){
+ let plot=forestry.plots[n.replantPlot];
+ if(!plot&&time%12===n.id%12){
+  let queue=forestryQueues.get(activeCity);
+  if(!queue||queue.revision!==forestryRevision){queue={revision:forestryRevision,plots:Object.values(forestry.plots).filter(p=>p.city===activeCity&&p.plantedAt==null)};forestryQueues.set(activeCity,queue)}
+  plot=queue.plots.reduce((best,p)=>!best||Math.abs(p.x-n.x)+Math.abs(p.y-n.y)<Math.abs(best.x-n.x)+Math.abs(best.y-n.y)?p:best,null);
+  if(plot)n.replantPlot=plot.id;
+ }
+ if(!plot||plot.plantedAt!=null){delete n.replantPlot;return false}
+ if(!canPlantForest(plot)){releaseForestPlot(plot);delete n.replantPlot;return false}
+ n.action='前往補種樹苗';
+ if(!adjacent(n,plot)){if(routinePlanning)path(n,around(plot));return true}
+ travelIntents.delete(n);delete n.remoteJourney;
+ if(plantForestPlot(plot)){n.action='種植樹苗';n.energy=Math.max(0,n.energy-1);wage(n,1);gainWorkSkill(n,1)}
+ delete n.replantPlot;return true;
+}
+function forestPreservesAccess(x,y){
+ const neighbours=around({x,y});if(neighbours.length<2)return true;
+ const key=(a,b)=>b*W+a,start=neighbours[0],queue=[start],seen=new Set([key(start.x,start.y)]);
+ for(let i=0;i<queue.length;i++)for(const [dx,dy]of moves){const a=queue[i].x+dx,b=queue[i].y+dy,k=key(a,b);if(a===x&&b===y||Math.abs(a-x)>3||Math.abs(b-y)>3||seen.has(k)||!walk(a,b))continue;seen.add(k);queue.push({x:a,y:b})}
+ return neighbours.every(p=>seen.has(key(p.x,p.y)));
+}
+function updateForestGrowth(){
+ if(forestryNextCheck>time&&time%36!==0)return;
+ let blocked=null,changed=false;forestryNextCheck=Infinity;
+ for(const plot of Object.values(forestry.plots)){
+  const tile=at(plot.x,plot.y);
+  if(!canPlantForest(plot)){releaseForestPlot(plot);continue}
+  if(plot.plantedAt==null)continue;
+  const due=Math.max(plot.plantedAt+GenesisForestry.maturity,plot.retryAt||0);
+  if(due>time){forestryNextCheck=Math.min(forestryNextCheck,due);continue}
+  blocked??=new Set([...npcs,player].filter(Boolean).map(n=>n.y*W+n.x));
+  if(blocked.has(plot.y*W+plot.x)||!forestPreservesAccess(plot.x,plot.y)){plot.retryAt=time+6;forestryNextCheck=Math.min(forestryNextCheck,plot.retryAt);continue}
+  tile.type='tree';tile.stock=GenesisForestry.timber;delete tile.forestPlot;delete forestry.plots[plot.id];forestry.matured++;forestryRevision++;changed=true;
+ }
+ if(changed)invalidate();
 }

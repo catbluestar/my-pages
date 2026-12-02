@@ -425,3 +425,11 @@ PROGRESS_REVIEW.md補列可核對的24類完整方向；五大方向是優先順
 證據：[本機完整驗收](validation/epidemic-balance-natural1000-v0161.json)、[自然千人逐日紀錄](validation/natural-population-v0161.json)。GitHub及公開驗證已完成；「未來來信」仍是期末特色提案，未實作。
 
 正式發布：[29113005](https://github.com/catbluestar/my-pages/commit/29113005b7b649c48e14b3fc719b9a9966af3a9b)；工程分支與main均已讀回。正式網站24份來源SHA與本機凍結版本一致，13個真Chrome流程全部通過；包含5%人口判定落空／存讀不重抽、舊疫情JSON備份匯入與修復、自然1114人存檔載入及正常分鐘／持續走動、原玩法與手機版面。公開證據：[validation/epidemic-balance-natural1000-v0161-public.json](validation/epidemic-balance-natural1000-v0161-public.json)。本批人口修正完成，自然千人成為往後每版固定驗收；整體美術品質繼續開放，未來來信尚未實作。
+
+
+## v0.17.0（2026-12-02，工程驗證中）
+
+- 主動評估無居民對岸，按原城預算建橋、支路與橋頭住宅；正常住戶沿路移居，保留獨立建城及自然發展。
+- 樹木採盡消失，伐木工補種，依使用者決定30遊戲天成熟；林地保留、通路／占位保護、存檔及完整原圖顯示。
+- 已通過專項Node／Chrome；最終自然千人、季節與標準長測及公開發布待完成。每階段保留續接點。
+- 未來來信完成可行性／架構設計，城鎮特色完成中心／主街／街坊／產業邊緣等提案，均非已上線功能。

@@ -136,3 +136,15 @@ v0.13.2功能提交89d117237c5f7e74b51583973311cffeeeaf47e6已main發布；24來
 證據：[本機完整驗收](validation/epidemic-balance-natural1000-v0161.json)、[自然千人逐日紀錄](validation/natural-population-v0161.json)。GitHub及公開驗證已完成；「未來來信」仍是期末特色提案，未實作。
 
 正式發布：[29113005](https://github.com/catbluestar/my-pages/commit/29113005b7b649c48e14b3fc719b9a9966af3a9b)；工程分支與main均已讀回。正式網站24份來源SHA與本機凍結版本一致，13個真Chrome流程全部通過；包含5%人口判定落空／存讀不重抽、舊疫情JSON備份匯入與修復、自然1114人存檔載入及正常分鐘／持續走動、原玩法與手機版面。公開證據：[validation/epidemic-balance-natural1000-v0161-public.json](validation/epidemic-balance-natural1000-v0161-public.json)。本批人口修正完成，自然千人成為往後每版固定驗收；整體美術品質繼續開放，未來來信尚未實作。
+
+
+## 2026-12-02追加：跨水、森林、城鎮與未來來信
+
+- [x] 原城主動規劃無居民對岸的付費橋頭、住宅與正常步行入住，專項密集／串流通過。
+- [x] 有限樹木、砍盡消失、伐木工補種、30天成熟、林地／占位／通路與存檔保護，專項通過。
+- [ ] 凍結最終來源後，完成標準多seed、完整季節、自然千人及達標後30天。
+- [ ] GitHub工程分支保存、main發布、公開來源與Chrome驗收。
+- [x] 未來來信可行性、分支／居民／證據／背景運算／存檔及分批實作設計，見ROADMAP。
+- [x] 城鎮感與表現型態提案，見ROADMAP。
+- [ ] 實作未來來信（仍為提案，尚未排工程）。
+- [ ] 實作城市中心／街坊／主街／公共生活及新正式美術（仍為提案，待接續）。

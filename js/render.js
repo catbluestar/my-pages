@@ -81,7 +81,7 @@ function overviewGround(chunk,resolution=12){
    if(!ready&&resolution>=S){g.save();g.translate(x*resolution,y*resolution);g.scale(resolution/S,resolution/S);terrainDetail(t,tx,ty,0,0,g);g.restore()}
    if(t.type==='rock')drawRockAsset(t,x*resolution,y*resolution,g,resolution);
   }
-  const prop=['house','hall','pasture','warehouse','tree','fence','wall'].includes(t.type)||isShop(t.type);
+  const prop=['house','hall','pasture','warehouse','tree','fence','wall'].includes(t.type)||isShop(t.type)||t.type==='grass'&&!!t.forestPlot;
   if(prop||t.streetLamp||['water','bridge','farm'].includes(t.type)){
    const p={x:tx*S,y:ty*S,t,depth:(ty+1)*S};
    if(t.type==='water'||t.type==='bridge')records.water.push(p);
@@ -171,6 +171,7 @@ function draw(){
    const alpha=overview?1:canopyOpacity(t,x,y,focusPosition,now);ctx.save();ctx.globalAlpha=alpha;
    drawTree(x,y,t);ctx.restore();if(alpha<.99)sceneDetailStats.fadedTrees++;
   }
+  else if(t.type==='grass'&&t.forestPlot)drawSapling(x,y,t);
   else if(t.type==='hall')drawTownHall(x,y);
   else if(t.type==='pasture')drawPasture(x,y,t.ranch,t.footprint||2);
   else if(t.type==='fence'||t.type==='wall')drawStreetTile(x/S,y/S,t);
@@ -250,6 +251,8 @@ function drawWeather(view){
  }finally{ctx.restore()}
 }
 function residentArtAction(n){
+ if(n.action==='種植樹苗')for(const [dx,dy]of [[0,0],...moves]){const x=n.x+dx,y=n.y+dy;if(inside(x,y)&&forestry.plots[at(x,y).forestPlot]?.plantedAt===time)return {kind:'farm',target:{x,y}}}
+
  const kind=n.action==='耕作'||n.action==='採收糧食'||n.action==='採收牧草'?'farm':n.action==='採集木材'?'chop':n.action==='開採礦石'?'mine':null;
  if(kind){
   const type={farm:'farm',chop:'tree',mine:'rock'}[kind];
@@ -355,6 +358,11 @@ function drawShopNameSign(x,y,name,type) {
   if(readable)textAt(name,x+S/2,top+fontSize+2,fontSize,'#fff0c9');
 }
 
+function drawSapling(x,y,t){
+ const plot=forestry.plots[t.forestPlot];if(!plot||plot.plantedAt==null)return;
+ const scale=.2+.6*GenesisForestry.progress(plot,time),id=(t.shade<.12?'pine':'tree')+(weather==='snow'?'-snow':'');
+ assets.frame(ctx,'terrain',id+'-original',0,0,x+S/2,y+S,S*1.5*scale,S*2.25*scale);
+}
 function drawTree(x,y,t) {
   const id = (t.shade < .12 ? 'pine' : 'tree') + (weather === 'snow' ? '-snow' : '');
   if(assets.frame(ctx,'terrain',id+'-original',0,0,x+S/2,y+S,S*1.5,S*2.25))return;

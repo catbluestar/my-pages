@@ -1,0 +1,101 @@
+{
+  "status": "targeted passed; complete regression pending",
+  "scope": "controlled geography and targeted forest maturity, separate from natural population validation",
+  "frozenSourceSHA256": {
+    "js/interface.js": "314c68c82b59cfff23ce8abdba3fbe01c22de53a9e20d850de2e734b06150333",
+    "js/clock.js": "52358a12bf04eb2cea402beaa340fd2b5497b2648ac58687c3e858487a6836aa",
+    "js/regions.js": "a8538572ec9c2d23857a9d7d729217aea433638ee15dfc49e08ba760de8cc2ae",
+    "js/game.js": "aabe4c74cb69bf023fbe5405543bc48f91c323d9e4264feb24290dbaadea1440",
+    "js/civilization.js": "f762d7d4a9a2b3afa07c71ca63aa10a932a45e2e8036459fa2260a6e2d681cab",
+    "js/city.js": "8299277ffe3b8f5124876dfd9ef9e7c1b3961f7e77f00b5d327ce7595713c180",
+    "js/player-life.js": "83180d2c7976204c06c41d08e0b46d66fbb03cd1e40d94f2b29032844d45c6a7",
+    "js/simulation.js": "7d1b925bd328abd351deaa8ef81b9237f35fbe35a6a11c984145f89992a03432",
+    "js/render.js": "161c00f5a5ac705712863dc85a34383d121ae15bcce2c40e9cad0174d4ad1294",
+    "js/economy.js": "52e2b8127b5befbe98c2cba8a04f071f02082c48992e8a1a9b86591713f53462",
+    "js/world-index.js": "d8f554b198970e16d838c6086bd6a22ae2124045ab7f986b166eb73b707107b3",
+    "js/chunks.js": "0c5d25e18f77604916d3aeb4225ee44a35610affe9fd3d1542f11445cb0db8a5",
+    "js/village.js": "457993edf69b6f825205b90729c2276767f7bcd3b0db734a35fbd0f964a1f3ae",
+    "js/motion.js": "6a5a9cd870560c8fbe69509019caaa25976b5761abc212a19465c5f512867722",
+    "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/scenes.js": "d44785d99d8c6d3ec8bb3cb9dca33ae50cfd0e98042c7e58585e9d94aad4686f",
+    "js/input.js": "a8c24b89a93c79fe530194293e3489e8fa99cd249efe963a80dd0f57dc575fe4",
+    "js/storage.js": "984dd63343547f2768dac926c552da335df589f7390afc752b664115cd158088",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "assets/manifest.js": "6289ac5a618c7e1988d55e789e1d9bbe2bae4641da7ea1965c6f2f34d2cd2576",
+    "styles/game.css": "77aa484a2512d826f569d2636be2fb7b2c2500ce9b16bfa5c71437cd2d05fa69"
+  },
+  "browser": {
+    "status": "passed",
+    "url": "http://127.0.0.1:50199",
+    "scope": "controlled geography and targeted forest maturity, separate from natural population validation",
+    "forest": {
+      "finiteTimber": true,
+      "vanishes": true,
+      "workerReplants": true,
+      "maturityDays": 30,
+      "indexedDB": true,
+      "backupImport": true,
+      "currencyConserved": true
+    },
+    "bridge": {
+      "woodBefore": 500,
+      "woodAfter": 403,
+      "cash": 2010,
+      "project": {
+        "version": 1,
+        "lastSurveyAt": 144,
+        "lastBuiltAt": 144,
+        "coastCursor": 0,
+        "bridgeTiles": 12,
+        "roadsBuilt": 1,
+        "homesBuilt": 1,
+        "woodSpent": 97,
+        "status": "已建跨水橋與橋頭住宅，等待居民沿通路移居",
+        "lastLanding": {
+          "x": 40,
+          "y": 15
+        }
+      },
+      "population": 12,
+      "milliseconds": 73.39999961853027
+    },
+    "walkers": {
+      "crossed": [
+        3,
+        13,
+        14,
+        9,
+        1,
+        5,
+        16,
+        15,
+        17
+      ],
+      "settlers": [
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "cash": 2010,
+      "valid": true
+    },
+    "mobile390": true,
+    "errors": [],
+    "httpErrors": []
+  },
+  "nodeTargeted": "tests/frontier-forestry-integration.cjs: dense/stream lifecycle, autonomous daily12-cell crossing and walking, 8192-cell continuing survey on a huge sparse ocean",
+  "protected": "existing 240PNG, index.html and deployment kept",
+  "formalArt": {
+    "status": "eight sapling/young candidates requested; not received or enabled",
+    "conversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c"
+  },
+  "pending": [
+    "fresh standard dense/stream long regression",
+    "three normal seeds and stream natural1000 plus season and30 days",
+    "main publishing and public verification"
+  ]
+}

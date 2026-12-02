@@ -25,6 +25,8 @@ function validState(d){
  if(root.GenesisAgriculture&&!root.GenesisAgriculture.validState(d))return false;
  if(root.GenesisVillage&&!root.GenesisVillage.validState(d))return false;
  if(root.GenesisWorldEvents&&!root.GenesisWorldEvents.validState(d))return false;
+ if(root.GenesisForestry&&!root.GenesisForestry.validState(d))return false;
+ if(typeof validPioneeringState==='function'&&!validPioneeringState(d))return false;
  if(!d.cities)return true;
  if(!d.cities.capital||typeof d.cities!=='object'||!Array.isArray(d.caravans))return false;
  const ids=Object.keys(d.cities),finite=n=>Number.isFinite(n)&&n>=0,point=p=>p&&Number.isInteger(p.x)&&Number.isInteger(p.y)&&p.x>=0&&p.y>=0&&p.x<d.W&&p.y<d.H;

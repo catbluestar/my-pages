@@ -141,6 +141,110 @@ function developSettlements() {
   }
 }
 
+// A bridgehead remains part of its funding city. It can open empty land before
+// a second city exists, without the separate 200 G municipal startup fund.
+const pioneerCosts={bridge:6,road:1,house:24,reserve:24};
+function pioneering(city){return city.pioneering??={version:1,lastSurveyAt:-144,lastBuiltAt:-1008,coastCursor:0,bridgeTiles:0,roadsBuilt:0,homesBuilt:0,woodSpent:0,status:'等待拓殖需求'}}
+function pioneerRoadAllowed(p){
+ const t=at(p.x,p.y);return cityAt(p.x,p.y)===activeCity&&['grass','sand','road','bridge'].includes(t.type)&&
+  (isRoad(t.type)||!housingReservation(p.x,p.y)&&(!t.zone||t.zone==='auto'));
+}
+function pioneerLanding(bank,occupied){
+ const queue=[bank],seen=new Set([bank.y*W+bank.x]),lots=[];
+ for(let i=0;i<queue.length&&i<256;i++){
+  const p=queue[i];
+  for(const x of [p.x,p.x-1]){
+   const home={x,y:p.y-1},door={x,y:p.y};
+   if(!inside(x,home.y-1)||!inside(x+1,home.y)||!residentialLot(x,home.y,2,activeCity,occupied,true))continue;
+   const blocked=new Set(buildingCells(x,home.y,2).map(p=>p.y*W+p.x));
+   if(blocked.has(bank.y*W+bank.x)||!walk(door.x,door.y))continue;
+   lots.push({home,door,blocked,score:Math.abs(x-bank.x)+Math.abs(home.y-bank.y)});
+  }
+  for(const [dx,dy]of moves){const x=p.x+dx,y=p.y+dy,k=y*W+x;if(!inside(x,y)||seen.has(k)||!walk(x,y)||cityAt(x,y)!==activeCity)continue;seen.add(k);queue.push({x,y})}
+ }
+ if(seen.size<24)return null;
+ lots.sort((a,b)=>a.score-b.score||a.home.y-b.home.y||a.home.x-b.home.x);
+ for(const lot of lots.slice(0,12)){const route=sparseRoute(bank,lot.door,lot.blocked);if(route&&route.every(pioneerRoadAllowed))return {home:lot.home,route,landCells:Math.min(256,seen.size)}}
+ return null;
+}
+function planPioneerLink(){
+ const city=cities[activeCity],state=pioneering(city),reachable=reachableTiles(),coasts=[],layout=constructionLayout();
+ const span=Math.floor((wood-pioneerCosts.reserve-pioneerCosts.house)/pioneerCosts.bridge);if(span<1)return null;
+ for(const p of layout.cells())if(walk(p.x,p.y)&&reachable[p.y*W+p.x]&&pioneerRoadAllowed(p))for(const [dx,dy]of moves){
+  if(inside(p.x+dx,p.y+dy)&&at(p.x+dx,p.y+dy).type==='water')coasts.push({...p,dx,dy});
+ }
+ if(!coasts.length){state.status='附近沒有尚待跨越的水岸';return null}
+ const resume=state.probe?coasts.findIndex(p=>p.x===state.probe.x&&p.y===state.probe.y&&p.dx===state.probe.dx&&p.dy===state.probe.dy):-1;
+ if(resume>=0)state.coastCursor=resume;else delete state.probe;
+ const roads=targets('road').filter(p=>reachable[p.y*W+p.x]),occupied=occupiedCells();
+ let best=null,visits=0,checked=0;
+ // Work budget rotates through coastlines; it is not a bridge-length or
+ // population limit. The affordable material budget bounds each crossing.
+ while(checked<Math.min(coasts.length,32)&&visits<8192){
+  const coast=coasts[(state.coastCursor+checked)%coasts.length];let length=checked===0&&state.probe?state.probe.length:0,x=coast.x+coast.dx*(length+1),y=coast.y+coast.dy*(length+1);
+  while(inside(x,y)&&at(x,y).type==='water'&&length<=span&&visits<8192){length++;visits++;x+=coast.dx;y+=coast.dy}
+  if(length<=span&&inside(x,y)&&at(x,y).type==='water'&&visits>=8192){state.probe={...coast,length};break}
+  delete state.probe;
+  checked++;
+  if(!length||length>span||!inside(x,y)||!walk(x,y)||reachable[y*W+x]||cityAt(x,y)!==activeCity)continue;
+  const landing=pioneerLanding({x,y},occupied);if(!landing)continue;
+  const roots=[...roads].sort((a,b)=>Math.abs(a.x-coast.x)+Math.abs(a.y-coast.y)-Math.abs(b.x-coast.x)-Math.abs(b.y-coast.y)).slice(0,3);
+  for(const root of roots){
+   const access=routeBetween(root,coast);if(!access||!access.every(pioneerRoadAllowed))continue;
+   const newRoads=new Map();for(const p of [...access,...landing.route])if(!isRoad(at(p.x,p.y).type))newRoads.set(p.y*W+p.x,p);
+   const cost=pioneerCosts.house+length*pioneerCosts.bridge+newRoads.size*pioneerCosts.road;
+   const score=cost+Math.abs(coast.x-city.x)+Math.abs(coast.y-city.y);
+   if(cost+pioneerCosts.reserve<=wood&&(!best||score<best.score))best={coast,water:Array.from({length},(_,i)=>({x:coast.x+coast.dx*(i+1),y:coast.y+coast.dy*(i+1)})),landing,roads:[...newRoads.values()],cost,score};
+   break;
+  }
+ }
+ state.coastCursor=(state.coastCursor+checked)%coasts.length;
+ state.status=best?'已找到可定居對岸與完整付費通路':'持續勘查對岸空間與可負擔的通路';
+ return best;
+}
+function buildPioneerLink(plan){
+ if(!plan||wood<plan.cost+pioneerCosts.reserve)return false;
+ const occupied=occupiedCells(),home=plan.landing.home,houseCells=buildingCells(home.x,home.y,2);
+ if(!residentialLot(home.x,home.y,2,activeCity,occupied,true)||!plan.water.every(p=>at(p.x,p.y).type==='water')||
+  !plan.roads.every(p=>pioneerRoadAllowed(p)&&!houseCells.some(q=>sameHome(p,q))))return false;
+ wood-=plan.cost;
+ for(const p of plan.roads)Object.assign(at(p.x,p.y),{type:'road',city:activeCity});
+ for(const p of plan.water)Object.assign(at(p.x,p.y),{type:'bridge',bridgeAxis:plan.coast.dx?'horizontal':'vertical',city:activeCity});
+ for(const p of houseCells){const t=at(p.x,p.y);if(forestry.plots[t.forestPlot])releaseForestPlot(forestry.plots[t.forestPlot]);if(t.type==='tree')t.type='grass'}
+ placeBuilding(home.x,home.y,activeCity,'house',1);at(home.x,home.y).plannedSize=2;
+ const state=pioneering(cities[activeCity]);delete state.probe;state.lastBuiltAt=time;state.bridgeTiles+=plan.water.length;state.roadsBuilt+=plan.roads.length;state.homesBuilt++;state.woodSpent+=plan.cost;
+ state.lastLanding={x:home.x,y:home.y};state.status='已建跨水橋與橋頭住宅，等待居民沿通路移居';
+ if(cities[activeCity].growth)cities[activeCity].growth.roadsBuilt+=plan.roads.length+plan.water.length;
+ invalidate();note(cities[activeCity].name+' 建起 '+plan.water.length+' 格跨水橋與橋頭住宅，使用 '+plan.cost+' 木材');return true;
+}
+function developPioneerLinks(){
+ syncCity();
+ for(const city of Object.values(cities)){
+  const residents=npcs.filter(n=>(n.city||'capital')===city.id);if(!residents.some(n=>n.age>=18&&n.age<65))continue;
+  const state=pioneering(city);if(time-state.lastSurveyAt<144||time-state.lastBuiltAt<7*144)continue;
+  state.lastSurveyAt=time;
+  if(city.food<4*(residents.length+1)){state.status='等待足夠糧食支援拓殖';continue}
+  if(city.wood<pioneerCosts.house+pioneerCosts.reserve+pioneerCosts.bridge){state.status='等待橋梁、住宅與保留建材';continue}
+  const built=withCity(city.id,()=>{
+   if(housingCapacity()>residents.length+Math.max(8,Math.ceil(residents.length*.15))&&wood>=residents.length){state.status='現有土地與木材供應充足';return false}
+   return buildPioneerLink(planPioneerLink());
+  });
+  if(built)return true;
+ }
+ return false;
+}
+function validPioneeringState(data){
+ const integer=n=>Number.isSafeInteger(n)&&n>=0;
+ for(const city of Object.values(data.cities||{})){
+  const p=city.pioneering;if(p==null)continue;
+  if(!p||p.version!==1||!Number.isSafeInteger(p.lastSurveyAt)||p.lastSurveyAt< -144||!Number.isSafeInteger(p.lastBuiltAt)||p.lastBuiltAt< -1008||
+   ['coastCursor','bridgeTiles','roadsBuilt','homesBuilt','woodSpent'].some(k=>!integer(p[k]))||typeof p.status!=='string'||p.status.length>160||
+   p.lastLanding&&(!integer(p.lastLanding.x)||!integer(p.lastLanding.y)||p.lastLanding.x>=data.W||p.lastLanding.y>=data.H)||
+   p.probe&&(!integer(p.probe.x)||!integer(p.probe.y)||p.probe.x>=data.W||p.probe.y>=data.H||!integer(p.probe.length)||!Number.isSafeInteger(p.probe.dx)||!Number.isSafeInteger(p.probe.dy)||Math.abs(p.probe.dx)+Math.abs(p.probe.dy)!==1))return false;
+ }
+ return true;
+}
+
 function festival(id=selectedCity){syncCity();const c=cities[id];if(!c||c.treasury<20)return false;withCity(id,()=>payConstruction(20));c.culture+=10;c.festivals++;for(const n of npcs)if((n.city||'capital')===id){n.affinity=Math.min(100,(n.affinity||0)+5);n.energy=Math.min(100,n.energy+10)}loadCity(cities[activeCity]);note(c.name+' 舉辦文化節慶');return true}
 let cityMenuSignature='',researchMenuSignature='';
 function renderCivilization(){syncCity();if(!cities[selectedCity])selectedCity='capital';const ids=Object.keys(cities),signature=ids.join('|');if(signature!==cityMenuSignature){cityMenuSignature=signature;$('citySelect').replaceChildren();for(const c of Object.values(cities)){const op=document.createElement('option');op.value=c.id;op.textContent=c.name;$('citySelect').append(op)}}$('citySelect').value=selectedCity;const c=cities[selectedCity],r=c.research,tech=GenesisCivilization.technologies[r.target];const researchSig=selectedCity+'|'+r.unlocked.join(',');if(researchMenuSignature!==researchSig){researchMenuSignature=researchSig;$('researchSelect').replaceChildren();for(const [key,d] of Object.entries(GenesisCivilization.technologies)){const op=document.createElement('option');op.value=key;op.textContent=d.name+' · '+d.description;op.disabled=r.unlocked.includes(key)||!d.requires.every(k=>r.unlocked.includes(k));$('researchSelect').append(op)}}$('researchSelect').value=r.target;
@@ -150,7 +254,7 @@ function renderCivilization(){syncCity();if(!cities[selectedCity])selectedCity='
  const index=ensureWorldIndex();const lampCount=index.lamps().filter(i=>cityAt(i%W,Math.floor(i/W))===c.id).length;
  const capacity=index.cells('house').reduce((total,i)=>cityAt(i%W,Math.floor(i/W))===c.id?total+homeCap({x:i%W,y:Math.floor(i/W)}):total,0);
  const hall=index.cells('hall').some(i=>world[i].city===c.id);
- $('civilizationReport').textContent='人口 '+residents.length+'｜公庫 '+Math.floor(c.treasury)+' G\n糧食 '+Math.floor(c.food)+'｜木材 '+Math.floor(c.wood)+'｜礦石 '+Math.floor(c.ore)+'｜纖維 '+Math.floor(c.fiber)+'\n文化 '+Math.floor(c.culture)+'｜節慶 '+c.festivals+' 次\n住房容量 '+capacity+' 人｜空位 '+Math.max(0,capacity-residents.length)+'\n水源 '+Math.round(c.waterSupply??100)+'%｜生病 '+sick+' 人\n議事廳 '+(hall?'已建成':'人口達 50 可興建')+'\n路燈 '+lampCount+' 盞｜'+(c.streetLightingStatus||'等待居民評估街道')+'\n商隊 '+caravans.length+'（受阻 '+caravans.filter(s=>s.blocked).length+'）\n疆域 '+W+' × '+H+' 地塊';for(const id of ['foundCity','festival','tradeOrder','researchSelect'])$(id).disabled=mode!=='god'||jumping;}
+ $('civilizationReport').textContent='人口 '+residents.length+'｜公庫 '+Math.floor(c.treasury)+' G\n糧食 '+Math.floor(c.food)+'｜木材 '+Math.floor(c.wood)+'｜礦石 '+Math.floor(c.ore)+'｜纖維 '+Math.floor(c.fiber)+'\n文化 '+Math.floor(c.culture)+'｜節慶 '+c.festivals+' 次\n住房容量 '+capacity+' 人｜空位 '+Math.max(0,capacity-residents.length)+'\n水源 '+Math.round(c.waterSupply??100)+'%｜生病 '+sick+' 人\n議事廳 '+(hall?'已建成':'人口達 50 可興建')+'\n路燈 '+lampCount+' 盞｜'+(c.streetLightingStatus||'等待居民評估街道')+'\n跨水拓殖：'+(c.pioneering?.status||'等待居民勘查')+'\n林業：伐倒 '+forestry.felled+' 棵、補種 '+forestry.planted+' 棵；樹苗30天成熟\n商隊 '+caravans.length+'（受阻 '+caravans.filter(s=>s.blocked).length+'）\n疆域 '+W+' × '+H+' 地塊';for(const id of ['foundCity','festival','tradeOrder','researchSelect'])$(id).disabled=mode!=='god'||jumping;}
 
 function initializeGovernance(newWorld=false){for(const c of Object.values(cities))GenesisCivic.ensure(c,!newWorld)}
 function cityWellbeing(id=activeCity){

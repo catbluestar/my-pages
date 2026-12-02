@@ -4,7 +4,16 @@
   "authorizedAt": "2026-11-25T11:02:44.476156+08:00",
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
   "status": "active",
-  "currentBatch": "v0.16.1-epidemic-balance-natural1000",
+  "currentBatch": {
+    "id": "v0.17.0-frontier-forestry",
+    "status": "implementation and regression validation in progress",
+    "requestedAt": "2026-12-02T13:00:57.532171+08:00",
+    "scope": [
+      "跨水通往無居民土地的自主橋頭拓殖",
+      "砍盡樹木消失、伐木工補種、30遊戲天成熟",
+      "未來來信可行性及城鎮表現設計評估（尚未實作）"
+    ]
+  },
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "items": [
     {
@@ -725,6 +734,19 @@
           ]
         }
       ]
+    },
+    {
+      "id": "frontier_forestry",
+      "status": "active",
+      "title": "跨水拓殖與有限森林／補種生命週期",
+      "completed": [
+        "密集與串流12格海峽自主橋頭、真居民步行／定居、木材支出及金流測試通過",
+        "密集與串流有限樹木、補種、30天成熟、占位保護與存讀測試通過"
+      ],
+      "remaining": [
+        "完整回歸與自然千人",
+        "Chrome實際畫面、效能及公開發布"
+      ]
     }
   ],
   "priorBatchCompletedAt": "2026-11-30T16:33:33.023868+08:00",
@@ -732,15 +754,21 @@
   "goalReview": "PROGRESS_REVIEW.md",
   "goalReviewScope": "本串要求及現有交接文件可核對的完整方向；原ChatGPT最初對話未完整讀回，不冒稱已還原所有早期構想。",
   "publicVerification": "validation/shop-display-pasture-v0132-public.json",
-  "updatedAt": "2026-12-02T09:14:03.448313+08:00",
+  "updatedAt": "2026-12-02T13:00:57.532171+08:00",
   "proposals": [
     {
       "id": "future_letters",
       "title": "未來來信：城市從未來寄信，玩家降臨未來並回到現在改變因果",
-      "status": "proposed; not scheduled for implementation",
+      "status": "feasibility and implementation design evaluated; not implemented",
       "requestedByUser": "2026-12-02期末程式設計專案特色發想；先提出後續目標，不因難度縮減想像",
       "concept": "由同一套居民／城市模擬產生可拜訪的未來，從未來居民來信找到寄信者及生活故事；回到現在改變地形、道路或產業，再比較分歧未來與信件。可用同種子向同學展示一項選擇造成兩種城市未來。",
-      "scopeGuard": "先完成人口與事件修正；此提案不算已實作或已承諾排程。"
+      "scopeGuard": "本輪只有架構與玩法設計評估，保留舊信與未來分支；沒有開發時間線系統。"
+    },
+    {
+      "id": "town_identity",
+      "title": "城鎮可讀性與聚落表現",
+      "status": "design proposed; not implemented",
+      "concept": "以中心廣場、主街／支路、面街商業、相連住宅街、外圍農林、橋頭與產業地標建立城鎮輪廓；以實際居民作息／公共空間賦予生活感。先展示規劃，不混稱為本輪已完成。"
     }
   ],
   "regressionRequirements": {

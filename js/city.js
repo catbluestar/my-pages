@@ -16,6 +16,34 @@ function daily(shops,treasury,policy){let tax=0,spent=0;const rate={low:.05,norm
 root.GenesisCity={zones,zoneFor,preferred,accepts,daily};
 })(typeof window==='undefined'?globalThis:window);
 
+// A tree is finite timber. A new planting takes ten resident-age years
+// (3 game days per year), independent of season or rendering speed.
+(function(root){
+'use strict';
+const year=3*144,maturity=10*year,timber=24;
+function create(){return {version:1,nextId:1,plots:{},harvested:0,felled:0,planted:0,matured:0}}
+function harvest(tile,limit){
+ if(tile?.type!=='tree'||!Number.isFinite(limit)||limit<1)return {quantity:0,felled:false};
+ const quantity=Math.min(Math.floor(tile.stock??timber),Math.floor(limit));
+ if(quantity<=0)return {quantity:0,felled:false};
+ tile.stock=(tile.stock??timber)-quantity;
+ const felled=tile.stock<1;if(felled){tile.type='grass';tile.stock=0}
+ return {quantity,felled};
+}
+function progress(plot,now){return plot?.plantedAt==null?0:Math.max(0,Math.min(1,(now-plot.plantedAt)/maturity))}
+function validState(data){
+ const f=data.forestry;if(f==null)return true;
+ const integer=n=>Number.isSafeInteger(n)&&n>=0,point=p=>integer(p.x)&&integer(p.y)&&p.x<data.W&&p.y<data.H;
+ if(!f||f.version!==1||!integer(f.nextId)||f.nextId<1||!f.plots||typeof f.plots!=='object'||Array.isArray(f.plots)||['harvested','felled','planted','matured'].some(k=>!integer(f[k])))return false;
+ const seen=new Set();for(const [id,p]of Object.entries(f.plots)){
+  if(!/^tree-[1-9]\d*$/.test(id)||Number(id.slice(5))>=f.nextId||!p||p.id!==id||!point(p)||typeof p.city!=='string'||!data.cities?.[p.city]||!integer(p.felledAt)||p.plantedAt!=null&&(!integer(p.plantedAt)||p.plantedAt<p.felledAt)||!integer(p.retryAt??0))return false;
+  const key=p.x+','+p.y;if(seen.has(key))return false;seen.add(key);
+ }
+ return (data.npcs||[]).every(n=>n.replantPlot==null||typeof n.replantPlot==='string'&&/^tree-[1-9]\d*$/.test(n.replantPlot));
+}
+root.GenesisForestry={year,maturity,timber,create,harvest,progress,validState};
+})(typeof window==='undefined'?globalThis:window);
+
 // Agriculture is an independent data module in an already-loaded source file,
 // preserving the existing static entry and its synchronous script order.
 (function(root){

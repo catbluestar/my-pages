@@ -26,7 +26,7 @@ function create(meta,generator,dense=null){
  if(!valid(meta))throw Error('分區世界資料不符');
  let width=meta.width,height=meta.height,revision=0;
  const listeners=new Set();const chunks=new Map(),dirty=new Map(),patches=new Map(meta.patches.map(p=>[p.x+','+p.y,p]));
- const visualVersions=new Map(),visualFields=new Set(['type','streetLamp','level','footprint','anchorX','anchorY','bridgeAxis','shade']);
+ const visualVersions=new Map(),visualFields=new Set(['type','streetLamp','level','footprint','anchorX','anchorY','bridgeAxis','shade','forestPlot']);
  function markVisual(x,y){for(const [a,b]of [[x,y],[x-1,y],[x+1,y],[x,y-1],[x,y+1]]){const key=Math.floor(a/SIZE)+','+Math.floor(b/SIZE);visualVersions.set(key,(visualVersions.get(key)||0)+1)}}
  const stats={loads:0,evictions:0,limit:MAX};
  const inBounds=(x,y)=>Number.isSafeInteger(x)&&Number.isSafeInteger(y)&&x>=0&&y>=0&&x<width&&y<height;
