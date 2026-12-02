@@ -1,0 +1,95 @@
+{
+  "status": "proved by exact single replacement, gated only by GenesisStream.is(world)",
+  "oldRegionSHA256": "a8538572ec9c2d23857a9d7d729217aea433638ee15dfc49e08ba760de8cc2ae",
+  "newRegionSHA256": "d831b34d2ccc16f02f4f285ce504999540a7910f02daa99bb67f583aeab15a3f",
+  "oldExpression": "if(GenesisStream.is(world))return sparseRoute(from,to,blocked);",
+  "newExpression": "if(GenesisStream.is(world))return sparseRoute(from,to,blocked||new Set());",
+  "unchangedEveryOtherByte": true,
+  "reuseScope": "Completed dense runs which ended without streamWorld; UI-independent scalar code and unchanged PNGs. Do not relabel old evidence source hashes.",
+  "rerunScope": "streamed routing, bridgehead tests, standard streamed multi-seed/long and natural streamed1000, relevant browser flows",
+  "recordedAt": "2026-12-02T13:59:43.257751+08:00",
+  "nodeTargeted": "forest lifecycle, horizontal and vertical daily bridgeheads, null/omitted blockers, nonempty bank approach,8192cell resume: passed dense/stream",
+  "browser": {
+    "status": "passed",
+    "url": "http://127.0.0.1:50555",
+    "scope": "controlled geography and targeted forest maturity, separate from natural population validation",
+    "forest": {
+      "finiteTimber": true,
+      "vanishes": true,
+      "workerReplants": true,
+      "maturityDays": 30,
+      "indexedDB": true,
+      "backupImport": true,
+      "currencyConserved": true
+    },
+    "bridge": {
+      "woodBefore": 500,
+      "woodAfter": 403,
+      "cash": 2010,
+      "project": {
+        "version": 1,
+        "lastSurveyAt": 144,
+        "lastBuiltAt": 144,
+        "coastCursor": 0,
+        "bridgeTiles": 12,
+        "roadsBuilt": 1,
+        "homesBuilt": 1,
+        "woodSpent": 97,
+        "status": "已建跨水橋與橋頭住宅，等待居民沿通路移居",
+        "lastLanding": {
+          "x": 40,
+          "y": 15
+        }
+      },
+      "population": 12,
+      "milliseconds": 72.79999923706055
+    },
+    "walkers": {
+      "crossed": [
+        3,
+        13,
+        14,
+        9,
+        1,
+        5,
+        16,
+        15,
+        17
+      ],
+      "settlers": [
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "cash": 2010,
+      "valid": true
+    },
+    "mobile390": true,
+    "errors": [],
+    "httpErrors": []
+  },
+  "denseStandardBounds": [
+    [
+      64,
+      32
+    ],
+    [
+      64,
+      64
+    ],
+    [
+      64,
+      96
+    ]
+  ],
+  "denseFinalSavesHaveNoStreamWorld": true,
+  "knownCompatibility": "Only the gated GenesisStream.is(world) return expression changed; all other source bytes match. Raw earlier source hashes stay in reused reports.",
+  "pending": [
+    "rerun all13streamed standard cases",
+    "fresh streamed natural1000 and post30day",
+    "full current-source Node/Chrome",
+    "publish main and public validation"
+  ]
+}

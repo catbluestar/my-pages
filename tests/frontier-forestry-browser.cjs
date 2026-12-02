@@ -25,10 +25,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
    init({seed:5});paused=true;for(const t of world){for(const k of Object.keys(t))delete t[k];Object.assign(t,{type:'grass',stock:24,growth:0,shade:.5,zone:'auto'})}
    shops={};cities={capital:GenesisCivilization.city('capital','橋頭試驗城',18,16)};activeCity=selectedCity='capital';territoryOwner=null;
    for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(x<28)at(x,y).zone='green';if(x>=28&&x<=39)at(x,y).type='water'}
-   for(let x=16;x<28;x++)Object.assign(at(x,16),{type:'road',city:'capital'});
+   for(let x=16;x<28;x++)Object.assign(at(x,16),{type:'road',city:'capital'});for(let x=24;x<28;x++)Object.assign(at(x,16),{type:'grass',zone:'auto'});
    for(const x of [16,20,24]){placeBuilding(x,20,'capital','house',1);at(x,20).plannedSize=2}
    for(const [i,n]of npcs.entries()){n.x=18;n.y=16;n.home={x:16+Math.floor(i/4)*4,y:20};n.shop=null;n.city='capital';n.hunger=10;n.health=100;n.energy=90}
-   player.x=18;player.y=16;food=2000;wood=500;treasury=1880;syncCity();invalidate();initializeAgriculture(false);initializeLogistics();initializeCommerce();initializeLife();initializeGovernance(false);initializeWorldEvents(null,false);initializeForestry();cam={x:32,y:16,z:.7};draw();
+   player.x=18;player.y=16;food=2000;wood=500;treasury=1880;syncCity();invalidate();initializeAgriculture(false);initializeLogistics();initializeCommerce();initializeLife();initializeGovernance(false);initializeWorldEvents(null,false);initializeForestry();enableStreamWorld();const approachPlan=planPioneerLink();if(!approachPlan?.roads.some(p=>p.y===16&&p.x>=24&&p.x<=27))throw Error('bare-bank streamed plan failed');for(let x=24;x<28;x++)at(x,16).type='road';invalidate();cam={x:32,y:16,z:.7};draw();
   });
   await page.locator('#map').screenshot({path:path.join(out,'empty-continent-before.png')});
   const bridge=await page.evaluate(async()=>{const woodBefore=wood,cash=GenesisCommerce.worldCash(snapshot()),start=performance.now();time=143;minutePart=9;await advanceMinuteAsync();syncCity();refresh();draw();return {woodBefore,woodAfter:wood,cash,project:cities.capital.pioneering,population:npcs.length,milliseconds:performance.now()-start}});

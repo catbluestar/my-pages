@@ -1,9 +1,7 @@
 # GENESIS 開發續接點
 
-更新：2026-12-02T13:35:19.919320+08:00。[目前快照](checkpoints/2026-12-02-133519-v017-regression-progress.json)。
+更新：2026-12-02T13:59:43.257751+08:00。[目前快照](checkpoints/2026-12-02-135943-v017-stream-route-fixed.json)。
 
-v0.17.0工程分支已提交620858da；main仍df16a75。45Node及已完成的Chrome流程通過；seed2自然97天過千／127天1429人通過。其他自然千人／季節及標準長測仍在跑。
+修正串流尋路空障礙清單錯誤；新進場路徑及分區橋頭Chrome通過。普通3seed自然千人全部通過且保留原SHA／串流分支等價證明。修正後串流模型、完整Node／Chrome仍在跑，main仍df16a75。
 
-下一步：監看frontier-forestry-review/natural-final及long；完成後由frontier-forestry-tools彙整、提交工程分支與main，驗公開24來源及14Chrome。未來來信／城鎮仍是設計。
-
-未來來信與城鎮街坊只有設計；8份幼樹需求已送指定ChatGPT，沒有新正式PNG交件。
+下一步：Active sessions:83129 natural-stream,11469 standard-stream,4692 Node,67795 Chrome. Source frozen23 in GENESIS_FRONTIER_FORESTRY_FROZEN_SOURCE.json. Old wrapper/PIDs already ended, do not kill by old IDs. Reuse raw dense evidence only with route-fix equivalence; finish and publish main,verify public24source/14Chrome. Keep art fallback and future/town design-only status.

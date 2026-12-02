@@ -62,18 +62,26 @@ for(const streamed of [false,true]){
  run(`init({seed:5});paused=true;for(const t of world){for(const k of Object.keys(t))delete t[k];Object.assign(t,{type:'grass',stock:24,growth:0,shade:.5,zone:'auto'})}
   shops={};cities={capital:GenesisCivilization.city('capital','試驗城',18,16)};activeCity=selectedCity='capital';territoryOwner=null;
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(x<28)at(x,y).zone='green';if(x>=28&&x<=39)at(x,y).type='water'}
-  for(let x=16;x<28;x++)Object.assign(at(x,16),{type:'road',city:'capital'});
+  for(let x=16;x<28;x++)Object.assign(at(x,16),{type:'road',city:'capital'});for(let x=24;x<28;x++)Object.assign(at(x,16),{type:'grass',zone:'auto'});
   for(const x of [16,20,24]){placeBuilding(x,20,'capital','house',1);at(x,20).plannedSize=2}
   for(const [i,n]of npcs.entries()){n.x=18;n.y=16;n.home={x:16+Math.floor(i/4)*4,y:20};n.shop=null;n.city='capital';n.hunger=10;n.health=100;n.energy=90}
   player.x=18;player.y=16;food=2000;wood=500;treasury=1880;syncCity();invalidate();initializeAgriculture(false);initializeLogistics();initializeCommerce();initializeLife();initializeGovernance(false);initializeWorldEvents(null,false);initializeForestry();
   ${streamed?'enableStreamWorld();':''}
   const crossingCash=GenesisCommerce.worldCash(snapshot()),crossingStart=npcs.length;
   const planned=planPioneerLink();`);
+ // A source street need not touch the shore. This invokes nonempty sparse A*
+ // routing with the public optional blocker argument omitted or explicitly null.
+ assert(run('routeBetween({x:18,y:16},{x:27,y:16})?.length===10'));
+ assert(run('routeBetween({x:18,y:16},{x:27,y:16},null)?.length===10'));
+ assert.equal(run('routeBetween({x:18,y:16},{x:27,y:16},new Set([16*W+27]))'),null);
  assert(run('!!planned'));assert.equal(run('planned.water.length'),12,'wide sea exceeds the old eight-tile side-street limit');
  assert(run('planned.landing.home.x>=40'));
- run('const originalWorld=JSON.stringify(snapshot());const availableWood=wood;wood=planned.cost+23;const insufficient=JSON.stringify(world);');
- assert.equal(run('buildPioneerLink(planned)'),false);assert.equal(run('JSON.stringify(world)'),run('insufficient'));
- run('wood=availableWood;syncCity();time=143;minutePart=9;advanceMinute();syncCity()');
+ run('const originalWorld=JSON.stringify(snapshot());const availableWood=wood;wood=planned.cost+23;const insufficient=JSON.stringify(GenesisStream.is(world)?GenesisStream.store(world).encode():world);');
+ assert.equal(run('buildPioneerLink(planned)'),false);assert.equal(run('JSON.stringify(GenesisStream.is(world)?GenesisStream.store(world).encode():world)'),run('insufficient'));
+ assert(run('planned.roads.some(p=>p.y===16&&p.x>=24&&p.x<=27)'),'planning includes a real bare-bank approach');
+ // Keep the autonomous daily fixture paved: unrelated shop/farm development
+ // can otherwise legitimately claim its four deliberately bare cells first.
+ run("wood=availableWood;for(let x=24;x<28;x++)at(x,16).type='road';invalidate();syncCity();time=143;minutePart=9;advanceMinute();syncCity()");
  assert.equal(run('cities.capital.pioneering.homesBuilt'),1,'normal daily simulation must trigger the project');
  assert.equal(run('cities.capital.pioneering.bridgeTiles'),12);
  assert(run('homeList().some(p=>p.x>=40)'));assert.equal(run('npcs.length'),run('crossingStart'),'project does not create people');
