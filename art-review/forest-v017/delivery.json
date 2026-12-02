@@ -3,7 +3,7 @@
   "batch": "forest-v017",
   "branch": "art/genesis-v09-20261122",
   "partial": false,
-  "status": "eight-new-juvenile-candidates-staged-awaiting-engineering-visual-ack",
+  "status": "Corrected original-byte PNG/source package staged; independent engineering revalidation pending; not approved or enabled",
   "engineeringAccepted": false,
   "gameEnabled": false,
   "formalMainOrManifestChanged": false,
@@ -68,7 +68,15 @@
     "sourcePNGOriginalBytesReadbackVerified": true,
     "sideAndTopComplete": true,
     "nativeReview": "Saplings have slimmer exposed forked trunks and uneven early leaf or needle masses; young stage has a larger yet non-mature canopy and defined supporting bark and roots. Snow cap recolors existing upper leaf regions without adding pixels.",
-    "worldReview": "Reviewed native and reduced-size 36×54 contact sheets locally; silhouette and seasonal cues remain distinguishable, but sapling details are extremely fine at game scale, pending independent Chrome comparison to the mature assets."
+    "worldReview": "Reviewed native and reduced-size 36×54 contact sheets locally; silhouette and seasonal cues remain distinguishable, but sapling details are extremely fine at game scale, pending independent Chrome comparison to the mature assets.",
+    "all8PNGCRCVerified": true,
+    "all8IDATZlibVerified": true,
+    "all8FullRGBADecodeVerified": true,
+    "all8NativeSourceByteIdentical": true,
+    "all8FourEdgeMarginsMin4Px": true,
+    "allFourSeasonPairsPixelExactAlpha": true,
+    "all16RemoteFileGitBlobsVerified": true,
+    "allEightRemoteSourcePNGBase64Identical": true
   },
   "items": [
     {
@@ -98,9 +106,9 @@
       ],
       "bytes": 716,
       "sha256": "10b3929d975a767faa7edd5e50b78e94ee03b0d0ffc0c50235f7ae72c07923a2",
-      "expectedBlob": "419238599dabaeb1197947203148d1a839115f59",
-      "blob": "419238599dabaeb1197947203148d1a839115f59",
-      "sourceCommit": "f26c5eb9cffe71c1f6decf978d8563227458564f",
+      "expectedBlob": "60bbded62dfef591126a5601e83484b5e331c732",
+      "blob": "60bbded62dfef591126a5601e83484b5e331c732",
+      "sourceCommit": "22c9b54ff01d0260661e70f84a717a647ecbf857",
       "bbox": [
         21,
         60,
@@ -123,6 +131,15 @@
         "decision": "候選（工程未審定）",
         "details": "Native juvenile deciduous layered branches; thin early growth; winter not applied; natural uneven leaf-group layout rather than cropped mature tree; lower trunk and roots remain within the original anchor.",
         "limitations": "At 36×54, thin branches and small leaf highlights can merge; does not prove superiority to existing mature art or Chrome appearance."
+      },
+      "verifyFinal": {
+        "pngCRC32AllChunksValid": true,
+        "idatZlibDecompressValid": true,
+        "pillowFullRGBADecodeValid": true,
+        "allMarginsAtLeast4": true,
+        "sourcePNGBytesIdentical": true,
+        "githubBlobShaRecomputedMatches": true,
+        "githubPNGandSourceBase64ReadbackIdentical": true
       }
     },
     {
@@ -152,9 +169,9 @@
       ],
       "bytes": 1582,
       "sha256": "250642745052e8e55e81363350bb8eedf532aa196fc4abfa13922a48e7e34dfa",
-      "expectedBlob": "06e6e8059cfa3300cc1257f999b3628bfb3ad268",
-      "blob": "06e6e8059cfa3300cc1257f999b3628bfb3ad268",
-      "sourceCommit": "f63e70b0108c6e1e97d380ee681cdcef0fd9853a",
+      "expectedBlob": "99408e57fd0e8ca9e616eb4316091ad9e9419a93",
+      "blob": "99408e57fd0e8ca9e616eb4316091ad9e9419a93",
+      "sourceCommit": "22c9b54ff01d0260661e70f84a717a647ecbf857",
       "bbox": [
         11,
         27,
@@ -177,6 +194,15 @@
         "decision": "候選（工程未審定）",
         "details": "Native juvenile deciduous layered branches; juvenile developing crown; winter not applied; natural uneven leaf-group layout rather than cropped mature tree; lower trunk and roots remain within the original anchor.",
         "limitations": "At 36×54, thin branches and small leaf highlights can merge; does not prove superiority to existing mature art or Chrome appearance."
+      },
+      "verifyFinal": {
+        "pngCRC32AllChunksValid": true,
+        "idatZlibDecompressValid": true,
+        "pillowFullRGBADecodeValid": true,
+        "allMarginsAtLeast4": true,
+        "sourcePNGBytesIdentical": true,
+        "githubBlobShaRecomputedMatches": true,
+        "githubPNGandSourceBase64ReadbackIdentical": true
       }
     },
     {
@@ -231,6 +257,15 @@
         "decision": "候選（工程未審定）",
         "details": "Native juvenile conifer needles; thin early growth; winter not applied; natural uneven leaf-group layout rather than cropped mature tree; lower trunk and roots remain within the original anchor.",
         "limitations": "At 36×54, thin branches and small leaf highlights can merge; does not prove superiority to existing mature art or Chrome appearance."
+      },
+      "verifyFinal": {
+        "pngCRC32AllChunksValid": true,
+        "idatZlibDecompressValid": true,
+        "pillowFullRGBADecodeValid": true,
+        "allMarginsAtLeast4": true,
+        "sourcePNGBytesIdentical": true,
+        "githubBlobShaRecomputedMatches": true,
+        "githubPNGandSourceBase64ReadbackIdentical": true
       }
     },
     {
@@ -260,9 +295,9 @@
       ],
       "bytes": 1210,
       "sha256": "ef7d080608fc1718327f9ec49f35992f5dc0af76abf7f2c73446f20564f98019",
-      "expectedBlob": "83017461deb942f6f0f4be693c7bb2ed6b06640f",
-      "blob": "83017461deb942f6f0f4be693c7bb2ed6b06640f",
-      "sourceCommit": "f63e70b0108c6e1e97d380ee681cdcef0fd9853a",
+      "expectedBlob": "1fc9c58a5eff24c3a65626ab3453db686237b5d4",
+      "blob": "1fc9c58a5eff24c3a65626ab3453db686237b5d4",
+      "sourceCommit": "e0be4b1f6283af7b8d723c696e73ad0bcc49ab88",
       "bbox": [
         16,
         27,
@@ -285,6 +320,15 @@
         "decision": "候選（工程未審定）",
         "details": "Native juvenile conifer needles; juvenile developing crown; winter not applied; natural uneven leaf-group layout rather than cropped mature tree; lower trunk and roots remain within the original anchor.",
         "limitations": "At 36×54, thin branches and small leaf highlights can merge; does not prove superiority to existing mature art or Chrome appearance."
+      },
+      "verifyFinal": {
+        "pngCRC32AllChunksValid": true,
+        "idatZlibDecompressValid": true,
+        "pillowFullRGBADecodeValid": true,
+        "allMarginsAtLeast4": true,
+        "sourcePNGBytesIdentical": true,
+        "githubBlobShaRecomputedMatches": true,
+        "githubPNGandSourceBase64ReadbackIdentical": true
       }
     },
     {
@@ -314,9 +358,9 @@
       ],
       "bytes": 702,
       "sha256": "a09e330fcf3bd20b6cca4803da95b0e2c697138ecfabdca966db139d7736e15d",
-      "expectedBlob": "ea53c6b76753046ad8a3bbdc3dae363e6fa788ce",
-      "blob": "ea53c6b76753046ad8a3bbdc3dae363e6fa788ce",
-      "sourceCommit": "ff249216b6f260b02b980655e933ff46791083e8",
+      "expectedBlob": "30f1fc9f8fd59ed0a9a293500bde8d129b57288d",
+      "blob": "30f1fc9f8fd59ed0a9a293500bde8d129b57288d",
+      "sourceCommit": "e0be4b1f6283af7b8d723c696e73ad0bcc49ab88",
       "bbox": [
         21,
         60,
@@ -339,6 +383,15 @@
         "decision": "候選（工程未審定）",
         "details": "Native juvenile deciduous layered branches; thin early growth; winter snow highlights fit original opaque silhouette; natural uneven leaf-group layout rather than cropped mature tree; lower trunk and roots remain within the original anchor.",
         "limitations": "At 36×54, thin branches and small leaf highlights can merge; does not prove superiority to existing mature art or Chrome appearance."
+      },
+      "verifyFinal": {
+        "pngCRC32AllChunksValid": true,
+        "idatZlibDecompressValid": true,
+        "pillowFullRGBADecodeValid": true,
+        "allMarginsAtLeast4": true,
+        "sourcePNGBytesIdentical": true,
+        "githubBlobShaRecomputedMatches": true,
+        "githubPNGandSourceBase64ReadbackIdentical": true
       }
     },
     {
@@ -393,6 +446,15 @@
         "decision": "候選（工程未審定）",
         "details": "Native juvenile deciduous layered branches; juvenile developing crown; winter snow highlights fit original opaque silhouette; natural uneven leaf-group layout rather than cropped mature tree; lower trunk and roots remain within the original anchor.",
         "limitations": "At 36×54, thin branches and small leaf highlights can merge; does not prove superiority to existing mature art or Chrome appearance."
+      },
+      "verifyFinal": {
+        "pngCRC32AllChunksValid": true,
+        "idatZlibDecompressValid": true,
+        "pillowFullRGBADecodeValid": true,
+        "allMarginsAtLeast4": true,
+        "sourcePNGBytesIdentical": true,
+        "githubBlobShaRecomputedMatches": true,
+        "githubPNGandSourceBase64ReadbackIdentical": true
       }
     },
     {
@@ -447,6 +509,15 @@
         "decision": "候選（工程未審定）",
         "details": "Native juvenile conifer needles; thin early growth; winter snow highlights fit original opaque silhouette; natural uneven leaf-group layout rather than cropped mature tree; lower trunk and roots remain within the original anchor.",
         "limitations": "At 36×54, thin branches and small leaf highlights can merge; does not prove superiority to existing mature art or Chrome appearance."
+      },
+      "verifyFinal": {
+        "pngCRC32AllChunksValid": true,
+        "idatZlibDecompressValid": true,
+        "pillowFullRGBADecodeValid": true,
+        "allMarginsAtLeast4": true,
+        "sourcePNGBytesIdentical": true,
+        "githubBlobShaRecomputedMatches": true,
+        "githubPNGandSourceBase64ReadbackIdentical": true
       }
     },
     {
@@ -501,7 +572,45 @@
         "decision": "候選（工程未審定）",
         "details": "Native juvenile conifer needles; juvenile developing crown; winter snow highlights fit original opaque silhouette; natural uneven leaf-group layout rather than cropped mature tree; lower trunk and roots remain within the original anchor.",
         "limitations": "At 36×54, thin branches and small leaf highlights can merge; does not prove superiority to existing mature art or Chrome appearance."
+      },
+      "verifyFinal": {
+        "pngCRC32AllChunksValid": true,
+        "idatZlibDecompressValid": true,
+        "pillowFullRGBADecodeValid": true,
+        "allMarginsAtLeast4": true,
+        "sourcePNGBytesIdentical": true,
+        "githubBlobShaRecomputedMatches": true,
+        "githubPNGandSourceBase64ReadbackIdentical": true
       }
     }
-  ]
+  ],
+  "previousFaultyDeliveryCommit": "5097a37f417f3694ce5e106ecfcbd4796b1d37e2",
+  "repair": {
+    "reason": "Engineering independently identified invalid PNG CRC and discrepancies between previously uploaded PNG bytes, source originals, and ledger metadata.",
+    "method": "Re-executed the original packaged native-Pillow generator with only output root redirected, regenerated all 8 PNGs and 8 byte-identical source RGBA PNGs in isolated staging; strict per-chunk PNG CRC32, concatenated IDAT zlib decompress, full RGBA decode, source RGBA pixel/bytes comparison, transparent margins, and each green-vs-snow alpha mask asserted before Git upload. Local final Git blob SHA-1 and SHA-256 recomputed directly from resulting bytes. Two small lease-protected commits corrected 4 PNG/source pairs; four already byte-correct pairs retained.",
+    "updatedPairs": [
+      "tree-sapling",
+      "tree-young",
+      "pine-young",
+      "tree-sapling-snow"
+    ],
+    "unchangedPairs": [
+      "pine-sapling",
+      "pine-sapling-snow",
+      "tree-young-snow",
+      "pine-young-snow"
+    ],
+    "commits": [
+      "22c9b54ff01d0260661e70f84a717a647ecbf857",
+      "e0be4b1f6283af7b8d723c696e73ad0bcc49ab88"
+    ],
+    "correctedObservedIssues": {
+      "pine-young": "Former 1207-byte Git blob 830174... contained bad IDAT CRC; replaced with valid 1210-byte 1fc9c58... PNG and matching source.",
+      "tree-young": "Former blob had bbox [11,23,56,93], only 3px bottom margin and green/snow alpha mismatch; restored [11,27,56,90] with 6px bottom and identical paired alpha.",
+      "tree-sapling": "Former PNG was 774 bytes with 35px visible height; regenerated original 716-byte 32px-high sprite and synchronized original source.",
+      "tree-sapling-snow": "Former PNG was 852 bytes; restored 702-byte original source sprite with exact matched green alpha."
+    },
+    "verificationScope": "All eight final original PNGs and eight corresponding source PNGs: local CRC+zlib+RGBA+4px border and paired alpha; remote GitHub SHA and source/PNG Base64 readback equality. No whole-game visual quality acceptance claimed.",
+    "previewsCaveat": "Existing historical comparison PNGs are not cryptographic evidence for the corrected final files; use per-item final PNG/source paths and regenerate contact sheets from latest files."
+  }
 }
