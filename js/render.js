@@ -59,7 +59,7 @@ function groundColor(t){
  return grass?(weather==='snow'?['#e4edf0','#d6e2e3','#c2d5d6'][Math.floor(shade*3)]:weather==='drought'?'#bea369':['#83a667','#8eaf70','#789b60'][Math.floor(shade*3)]):({water:'#619ab2',bridge:'#619ab2',sand:'#c8bb83',road:'#b49a70',farm:'#876447'})[t.type];
 }
 function overviewGround(chunk,resolution=12){
- const ids=['grass-original','grass-refined','soil-original','road-original','rock-original','sand-original','grass-drought-original','grass-snow-original','road-connections'];
+ const ids=['grass-original','grass-refined','soil-original','road-original','rock-original','sand-original','grass-drought-original','grass-snow-original','road-connections','urban-main-road','urban-plaza'];
  const ready=ids.map(id=>!!assets.get('terrain',id)).join(',');
  const signature=(GenesisStream.is(world)?W+'x'+H:worldRevision)+'|'+(['snow','drought'].includes(weather)?weather:'normal')+'|'+visualPreferences.ground+'|'+ready;
  if(overviewGroundWorld!==world||overviewGroundSignature!==signature){invalidateRenderTerrain();overviewGroundWorld=world;overviewGroundSignature=signature}
@@ -81,7 +81,7 @@ function overviewGround(chunk,resolution=12){
    if(!ready&&resolution>=S){g.save();g.translate(x*resolution,y*resolution);g.scale(resolution/S,resolution/S);terrainDetail(t,tx,ty,0,0,g);g.restore()}
    if(t.type==='rock')drawRockAsset(t,x*resolution,y*resolution,g,resolution);
   }
-  const prop=['house','hall','pasture','warehouse','tree','fence','wall'].includes(t.type)||isShop(t.type)||t.type==='grass'&&!!t.forestPlot;
+  const prop=!!t.urbanFeature||['house','hall','pasture','warehouse','tree','fence','wall'].includes(t.type)||isShop(t.type)||t.type==='grass'&&!!t.forestPlot;
   if(prop||t.streetLamp||['water','bridge','farm'].includes(t.type)){
    const p={x:tx*S,y:ty*S,t,depth:(ty+1)*S};
    if(t.type==='water'||t.type==='bridge')records.water.push(p);
@@ -167,6 +167,7 @@ function draw(){
    assets.frame(ctx,'props','notice-board',0,0,x+S*.92,y+S,S*.5,S*.75);
   }
   else if(object.shipment)drawCaravan(object.shipment,x,y);
+  else if(t.urbanFeature)drawUrbanFeature(t,x,y);
   else if(t.type==='tree'){
    const alpha=overview?1:canopyOpacity(t,x,y,focusPosition,now);ctx.save();ctx.globalAlpha=alpha;
    drawTree(x,y,t);ctx.restore();if(alpha<.99)sceneDetailStats.fadedTrees++;
@@ -188,6 +189,7 @@ function draw(){
   const {x,y}=moveSelection,size=at(x,y).footprint||1;ctx.strokeStyle='#ffda73';ctx.lineWidth=2;ctx.strokeRect(x*S+1,(y-size+1)*S+1,size*S-2,size*S-2);
  }
  for(const city of Object.values(cities))if(visible({x:city.x*S,y:city.y*S}))textAt(city.name,city.x*S+12,city.y*S-8,12,'#fff0c0');
+ drawUrbanLandmarks(view);
  ctx.restore();
  const h=minutes()%1440/60,darkness=h<5||h>=20?.52:h<7?.52*(7-h)/2:h>=17?.52*(h-17)/3:0;
  if(darkness>0){
@@ -305,6 +307,8 @@ function drawGroundAsset(t,x,y){
  return drawStaticGround(ctx,t,x/S,y/S,x,y,S);
 }
 function drawStaticGround(g,t,tx,ty,x,y,size){
+ if(t.type==='road'&&['square','main','promenade'].includes(t.urbanRole)){const id=t.urbanRole==='square'?'urban-plaza':'urban-main-road';if(assets.frame(g,'terrain',id,Math.floor(GenesisWorld.noise(seed+6101,tx,ty)*4),0,x,y,size,size))return true}
+
  const variant=Math.min(3,Math.max(0,Math.floor((Number.isFinite(t.shade)?t.shade:.5)*4)));
  if(t.type==='road'){
   const mask=GenesisArt.connections(tx,ty,(xx,yy)=>inside(xx,yy)&&isRoad(at(xx,yy).type));
@@ -362,6 +366,23 @@ function drawSapling(x,y,t){
  const plot=forestry.plots[t.forestPlot];if(!plot||plot.plantedAt==null)return;
  const scale=.2+.6*GenesisForestry.progress(plot,time),id=(t.shade<.12?'pine':'tree')+(weather==='snow'?'-snow':'');
  assets.frame(ctx,'terrain',id+'-original',0,0,x+S/2,y+S,S*1.5*scale,S*2.25*scale);
+}
+function drawUrbanFeature(t,x,y){
+ const id='urban-'+t.urbanFeature,asset=assets.get('props',id);
+ if(asset){const d=asset.def,scale=S/32;assets.frame(ctx,'props',id,0,0,x+S/2,y+S,d.frameWidth*scale,d.frameHeight*scale);return}
+ // Development fallback is the complete accepted public-space marker. Formal
+ // town PNGs are enabled only after independent source and in-world review.
+ const fallback=t.urbanFeature==='well'?'city-center':'notice-board';
+ assets.frame(ctx,'props',fallback,0,0,x+S/2,y+S,t.urbanFeature==='well'?S*1.3:S*.65,t.urbanFeature==='well'?S*1.3:S);
+}
+function drawUrbanLandmarks(view){
+ if(cam.z<.5)return;
+ const visible=p=>p.x>=view.x&&p.x<=view.x+40/cam.z&&p.y>=view.y&&p.y<=view.y+24/cam.z;
+ for(const city of Object.values(cities)){
+  const plan=city.urbanPlan;if(!plan)continue;
+  for(const h of plan.hubs)if(urbanHubOpen(h)&&visible(h))textAt(h.name,(h.x+.5)*S,(h.y-(h.size-1)/2)*S-3,11/cam.z,'#fff0c0');
+  const names=new Set();for(const street of plan.streets){if(names.has(street.name))continue;const mid=street.path[Math.floor(street.path.length/2)];if(street.path.length>=6&&visible(mid)){textAt(street.name,(mid.x+.5)*S,mid.y*S+S*.6,10/cam.z,'#fff0c0');names.add(street.name)}}
+ }
 }
 function drawTree(x,y,t) {
   const id = (t.shade < .12 ? 'pine' : 'tree') + (weather === 'snow' ? '-snow' : '');

@@ -1,0 +1,33 @@
+{
+  "phase": "Targeted model integration passed; v0.18 is under development, not ready for main",
+  "verified": [
+    "tests/urban-town-integration.cjs 真實執行 exit0：dense／stream四型、實付公共中心、橋接主街、南向入口、外圍農田、庭院、林帶／水岸、舊檔歷史、實際午餐交易／休憩、需求優先與井復原保護",
+    "原版1402人串流存檔真Chrome60秒同場景基準：world max348.4ms、draw max9.2ms；非本輪最終效能驗收"
+  ],
+  "evidence": [
+    "town-review-v018/phase1-source.json",
+    "town-review-v018/perf-baseline-stream/display-performance-report.json"
+  ],
+  "notYetVerified": [
+    "新正式七張PNG尚未交付／不可接受美術完成",
+    "本輪真Chrome與四種實際聚落視覺",
+    "舊城地形改動、效能與尋路專項",
+    "完整回歸、多seed26樣本及本輪自然千人／季節／達標後30天"
+  ],
+  "nextStep": "驗收真Chrome河岸與四型聚落／舊城、補齊所有五項機制；接收指定ChatGPT正式七圖，最後凍結來源跑完整回歸及長測。main保持e185。",
+  "doNotRedo": [
+    "動物降臨備案不得開發或送美術",
+    "不得把本專項人工資源fixture當自然千人",
+    "保留原551檔／240PNG／入口與部署"
+  ],
+  "artThread": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+  "schemaVersion": 1,
+  "id": "2026-12-04-004520-v018-town-core-integration",
+  "recordedAt": "2026-12-04T00:45:20.620761+08:00",
+  "baseMain": "e18526dfe735abbe543531df71465a3dc2af4187",
+  "engineeringHead": "e18526dfe735abbe543531df71465a3dc2af4187",
+  "overallPending": [
+    "display_quality",
+    "town_life_v018"
+  ]
+}

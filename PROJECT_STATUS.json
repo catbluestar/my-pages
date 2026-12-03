@@ -5,13 +5,15 @@
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
   "status": "active",
   "currentBatch": {
-    "id": "v0.17.0-frontier-forestry",
-    "status": "complete local and public passed; designs remain unimplemented",
-    "requestedAt": "2026-12-02T13:00:57.532171+08:00",
+    "id": "v0.18.0-town-life",
+    "status": "implementation in progress; main stays v0.17.0 until all five directions accepted",
+    "requestedDate": "2026-12-04",
     "scope": [
-      "跨水通往無居民土地的自主橋頭拓殖",
-      "砍盡樹木消失、伐木工補種、30遊戲天成熟",
-      "未來來信可行性及城鎮表現設計評估（尚未實作）"
+      "市場、廣場、議事廳可達公共核心",
+      "橋接主街、主街連中心、住宅巷道與朝街入口",
+      "住宅街坊庭院、外圍農牧、物流旁工坊倉庫",
+      "河岸、農業、林業、礦業聚落不同空間輪廓",
+      "採買、上學、運貨、休憩、老街及副中心"
     ]
   },
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
@@ -754,6 +756,62 @@
         "validation/frontier-forestry-v017-public.json"
       ],
       "publishedCommit": "a67f76219914ff05a39ed012796706c8bc7f6046"
+    },
+    {
+      "id": "town_life_v018",
+      "status": "active",
+      "implementation": "in progress",
+      "acceptance": [
+        {
+          "id": "center",
+          "title": "市場、廣場、議事廳可達公共核心",
+          "requires": [
+            "paid real plaza and actual market/hall adjacency",
+            "old town adopted incrementally without bulldozing occupied buildings"
+          ]
+        },
+        {
+          "id": "streets",
+          "title": "橋接主街、主街連中心、住宅巷道與朝街入口",
+          "requires": [
+            "connected road hierarchy in tile data and visible appearance",
+            "paid complete paths and protected future footprints"
+          ]
+        },
+        {
+          "id": "blocks",
+          "title": "住宅街坊庭院、外圍農牧、物流旁工坊倉庫",
+          "requires": [
+            "real site scoring and functional access, no fake zoning labels",
+            "incremental farmland relocation with crop state/cost preservation"
+          ]
+        },
+        {
+          "id": "forms",
+          "title": "河岸、農業、林業、礦業聚落不同空間輪廓",
+          "requires": [
+            "terrain and real industries drive layout",
+            "multiple seeds and specific river bridgehead playable example"
+          ]
+        },
+        {
+          "id": "life_history",
+          "title": "採買、上學、運貨、休憩、老街及副中心",
+          "requires": [
+            "actual NPC movement and transactions",
+            "persistent world milestones and preserved old centers",
+            "actual satellite public centers after outward growth"
+          ]
+        }
+      ],
+      "remaining": [
+        "center",
+        "streets",
+        "blocks",
+        "forms",
+        "life_history"
+      ],
+      "evidence": []
     }
   ],
   "priorBatchCompletedAt": "2026-11-30T16:33:33.023868+08:00",
@@ -761,7 +819,7 @@
   "goalReview": "PROGRESS_REVIEW.md",
   "goalReviewScope": "本串要求及現有交接文件可核對的完整方向；原ChatGPT最初對話未完整讀回，不冒稱已還原所有早期構想。",
   "publicVerification": "validation/shop-display-pasture-v0132-public.json",
-  "updatedAt": "2026-12-02T15:30:45.975046+08:00",
+  "updatedAt": "2026-12-04T00:05:27.693189+08:00",
   "proposals": [
     {
       "id": "future_letters",
@@ -786,6 +844,14 @@
       "evidence": [
         "ROADMAP.md"
       ]
+    },
+    {
+      "id": "animal_descent",
+      "title": "動物降臨 城鎮裡的一隻鴨",
+      "status": "deferred by explicit user instruction; do not implement until user reactivates",
+      "document": "ANIMAL_DESCENT_PROPOSAL.md",
+      "authorizedForImplementation": false,
+      "scopeGuard": "僅備案；禁止本輪程式／素材製作或啟用"
     }
   ],
   "regressionRequirements": {

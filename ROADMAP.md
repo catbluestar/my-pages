@@ -425,3 +425,10 @@ PROGRESS_REVIEW.md補列可核對的24類完整方向；五大方向是優先順
 [完整本機驗收](validation/frontier-forestry-v017.json)、[自然千人與逐日證據](validation/natural-population-v017.json)。GitHub及正式網站驗收已完成。樹苗先沿用完整舊PNG縮放；8份幼樹PNG及原稿已收，修復重驗通過，視覺品質仍為未接受候選。未來來信與城鎮街坊均保持設計提案。
 
 正式發布：[a67f7621](https://github.com/catbluestar/my-pages/commit/a67f76219914ff05a39ed012796706c8bc7f6046)；工程分支與main均已讀回。正式網站24份來源完整SHA與本機凍結版本相同，14個真Chrome流程及額外1402人自然串流實玩通過，包含正常daily跨水橋頭、真居民步行／入住、樹木採盡消失與補種、30天成熟邊界、IndexedDB／JSON備份、height撤回索引保護，以及自然1429人存檔正常分鐘／持續走動與390px。公開證據：[validation/frontier-forestry-v017-public.json](validation/frontier-forestry-v017-public.json)。原240PNG、入口與部署設定保持；幼樹新圖技術修復通過、品質候選未啟用。未來來信與城鎮街坊只有詳細設計，本批不宣稱已實作或全遊戲完成。
+
+
+## 動物降臨備案及2026年12月4日開發範圍
+
+使用者明確要求動物降臨僅作備案，等再次指定才執行，完整企劃保存於[ANIMAL_DESCENT_PROPOSAL.md](ANIMAL_DESCENT_PROPOSAL.md)。本輪不開發此模式、也不交付其美術。未來來信與選舉仍不列入實作。
+
+本輪依使用者要求完整落實城鎮中心、街道層級、完整街坊、四種聚落型態、生活與歷史五項。以河岸橋頭集鎮實景驗收，既有城市增量改善；五項、舊檔、自然千人與效能全部驗證後才發布正式版本。工程檢查點可持續保存，不將未完成片段發布main為成品。

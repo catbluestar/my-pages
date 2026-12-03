@@ -26,6 +26,7 @@ function validState(d){
  if(root.GenesisVillage&&!root.GenesisVillage.validState(d))return false;
  if(root.GenesisWorldEvents&&!root.GenesisWorldEvents.validState(d))return false;
  if(root.GenesisForestry&&!root.GenesisForestry.validState(d))return false;
+ if(root.GenesisUrban&&!root.GenesisUrban.validState(d))return false;
  if(typeof validPioneeringState==='function'&&!validPioneeringState(d))return false;
  if(!d.cities)return true;
  if(!d.cities.capital||typeof d.cities!=='object'||!Array.isArray(d.caravans))return false;

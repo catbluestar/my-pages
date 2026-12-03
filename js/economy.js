@@ -127,7 +127,7 @@ function buildWarehouse(point=null){
  if(!site||!route||!canPlaceBuilding(site.x,site.y,2,'warehouse',activeCity,occupiedCells())){logisticsMessage='倉庫需2×2工坊空地及可通往城心的南側入口。';return false}
  const cost=48+warehouseAccessCost(route);if(wood<cost){logisticsMessage='倉庫與支路共需'+cost+'木材，尚未扣料。';return false}
  const city=cities[activeCity],state=GenesisLogistics.ensure(city),wh=GenesisLogistics.warehouse(activeCity+'-warehouse-'+state.nextWarehouseId++,site.x,site.y);
- wood-=48;ore-=4;payConstruction(40);connectWarehouseAccess(route);placeBuilding(site.x,site.y,activeCity,'warehouse',2);at(site.x,site.y).warehouseId=wh.id;state.warehouses.push(wh);invalidate();logisticsMessage='倉庫已建成，容量320；運輸員會從城市儲備取貨。';note(logisticsMessage);return true;
+ wood-=48;ore-=4;payConstruction(40);connectWarehouseAccess(route);placeBuilding(site.x,site.y,activeCity,'warehouse',2);at(site.x,site.y).warehouseId=wh.id;state.warehouses.push(wh);urbanRegisterBuilding('warehouse',site,route);invalidate();logisticsMessage='倉庫已建成，容量320；運輸員會從城市儲備取貨。';note(logisticsMessage);return true;
 }
 function developWarehouses(){
  const state=GenesisLogistics.ensure(cities[activeCity]);
@@ -333,7 +333,7 @@ function develop() {
     const report=GenesisCity.daily(Object.fromEntries(Object.entries(shops).filter(([,sh])=>(sh.city||'capital')===activeCity)),treasury,policy);
     treasury=report.treasury;
     budgetReport=report;
-    reviewCityBusinesses();
+    reviewCityBusinesses();developUrbanTown();
   }
   for(const type of Object.keys(shopDefs).sort((a,b)=>{const priority=cities[activeCity].governance?.priority;const score=t=>((worldEvents.markets[activeCity]?.ill||0)>0&&t==='clinic')?-4:priority==='health'&&t==='clinic'?-2:priority==='food'&&t==='bakery'?-2:growth.priority==='industry'&&['smith','tailor'].includes(t)?-1:0;return score(a)-score(b)})){
     const ids=localOfType(type),population=npcs.length;

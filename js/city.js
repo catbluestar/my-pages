@@ -283,7 +283,7 @@ function canPlaceBuilding(x,y,size,type,city,occupied,clearedFarm,clearTrees=fal
     if (a===x&&b===y&&type==='house'&&t.type==='house') return true;
     if (a===x&&b===y&&type==='pasture'&&t.type==='pasture'&&expandingPasture) return true;
     if (t.type==='building-part'&&t.anchorX===x&&t.anchorY===y) return true;
-    return !housingReservation(a,b,{x,y})&&!pastureReservation(a,b)&&!occupied.has(b*W+a)&&(t.type==='grass'||clearTrees&&t.type==='tree'||t.type==='farm'&&sameHome(clearedFarm,{x:a,y:b}))&&!t.streetLamp&&GenesisCity.accepts(t,type);
+    return !t.urbanRole&&!housingReservation(a,b,{x,y})&&!pastureReservation(a,b)&&!occupied.has(b*W+a)&&(t.type==='grass'||clearTrees&&t.type==='tree'||t.type==='farm'&&sameHome(clearedFarm,{x:a,y:b}))&&!t.streetLamp&&GenesisCity.accepts(t,type);
   });
 }
 
@@ -387,19 +387,20 @@ function findConstructionSite(type,occupied,houseSize=2,allowWoodland=false) {
   for(const {x,y}of constructionCells()){constructionSearchStats.lastCells++;
     const p={x,y},tile=at(x,y);
     const woodland=(commercial||allowWoodland)&&tile.type==='tree'&&(!tile.zone||tile.zone==='auto');
-    if(cityAt(x,y)!==activeCity||(tile.type!=='grass'&&!woodland)||tile.streetLamp||occupied.has(y*W+x)||
+    if(cityAt(x,y)!==activeCity||(tile.type!=='grass'&&!woodland)||tile.urbanRole||tile.streetLamp||occupied.has(y*W+x)||
        !GenesisCity.accepts(tile,type)||housingReservation(x,y))continue;
     let street=[];
     if(type==='house'){
       if(!residentialLot(x,y,houseSize,activeCity,occupied,allowWoodland))continue;
-      street=housingStreet(x,y,occupied,allowWoodland);
+      street=cities[activeCity].urbanPlan?.hubs.length?urbanFrontage(x,y,houseSize,type,occupied,allowWoodland):housingStreet(x,y,occupied,allowWoodland);
       if(!street)continue;
     }else{
       if(type==='farm'&&nextToHousing(x,y)||['hall','pasture','warehouse'].includes(type)&&!canPlaceBuilding(x,y,type==='pasture'?4:2,type,activeCity,occupied))continue;
       if(['pasture','warehouse'].includes(type)?!walk(x,y+1)||!reachable[(y+1)*W+x]:!around(p).some(q=>reachable[q.y*W+q.x]))continue;
     }
     if(commercial&&existing.some(sh=>distance(p,sh)<(sh.type===type?10:5)))continue;
-    if(commercial){street=serviceStreet(x,y,occupied,type);if(!street)continue;}
+    if(commercial){street=cities[activeCity].urbanPlan?.hubs.length?urbanFrontage(x,y,1,type,occupied,woodland):serviceStreet(x,y,occupied,type);if(!street)continue;}
+    if(type==='hall'&&cities[activeCity].urbanPlan?.hubs.length){street=urbanFrontage(x,y,2,type,occupied);if(!street)continue;}
     const road=around(p).some(q=>isRoad(at(q.x,q.y).type));
     const dx=Math.abs(x-city.x);
     let score=['farm','pasture'].includes(type)?Math.abs(y-(city.y-4))+dx*.4:
@@ -407,6 +408,7 @@ function findConstructionSite(type,occupied,houseSize=2,allowWoodland=false) {
       (road?0:9)+Math.min(16,homes.reduce((m,h)=>Math.min(m,distance(h,p)),30))*.5+Math.abs(y-city.y)*.15+dx*.1;
     if(type==='house'&&terrainVersion>=5)score=distance(p,city)*.3+streetConstructionCost(street)*2.5+GenesisWorld.noise(seed+5401,x,y)*2;
     if(preferredZone(x,y)!==GenesisCity.zoneFor(type))score+=12;
+    score+=urbanSiteScore(type,x,y);
     if(commercial)score+=street.length*3;
     if(commercial&&woodland)score+=18;
     if(type==='house'&&allowWoodland){
@@ -463,7 +465,8 @@ function construct(type,cost) {
     paveHousingStreet(street,activeCity);
   }else if(type==='hall')placeBuilding(x,y,activeCity,'hall',2);
   else Object.assign(at(x,y),{type,growth:0,level:1,city:activeCity,...(type==='farm'?{cropId:cropForNewField(x,y)}:{})});
-  if(isShop(type))paveHousingStreet(street,activeCity);
+  if(isShop(type)||type==='hall')paveHousingStreet(street,activeCity);
+  urbanRegisterBuilding(type,{x,y},street);
   cities[activeCity].constructionStatus='近期工程：'+(shopDefs[type]?.name||({'house':'住宅','farm':'農田','hall':'議事廳'})[type]||type)+(roadCost?'，延伸 '+roadCost+' 格支路':'');
   invalidate(type!=='farm');
   return site;
@@ -635,3 +638,55 @@ function initializeGrowthPlanning(missingOnly=false){
  const all=npcs,groups=new Map(Object.keys(cities).map(id=>[id,[]]));for(const n of all)groups.get(n.city||'capital')?.push(n);
  for(const city of Object.values(cities))try{if(missingOnly&&city.growth)continue;withCity(city.id,()=>{npcs=groups.get(city.id);updateCityGrowthPlan()})}finally{npcs=all}
 }
+
+// Persistent town structure. Runtime construction stays in regions.js; drawing
+// and reports never create hubs, change land, or consume simulation randomness.
+(function(root){
+ 'use strict';
+ const forms={river:'河岸橋頭鎮',farming:'農業集鎮',woodland:'林業鎮',mining:'礦業工坊鎮'};
+ const distance=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
+ function create(city,tick,profile,legacy=false){return {version:1,form:profile.focus,rotation:profile.rotation,adoptedAt:tick,legacy:!!legacy,origin:{x:city.x,y:city.y},nextHub:1,hubs:[],streets:[],blocks:[],history:[],lastReviewAt:-144,lastBuiltAt:-144,surveyCursor:0,woodSpent:0,farmsMoved:0,status:'等待公共中心與街區建設'}}
+ function nearest(plan,p){let found=null;for(const hub of plan.hubs)if(hub.active&&(!found||distance(hub,p)<distance(found,p)))found=hub;return found}
+ function zone(plan,x,y){
+  const hub=nearest(plan,{x,y})||plan.origin,dx=x-hub.x,dy=y-hub.y,d=Math.abs(dx)+Math.abs(dy);
+  if(d<4)return 'public';
+  let a=dx,b=dy;for(let i=0;i<plan.rotation;i++){const old=a;a=-b;b=old}
+  if(plan.form==='mining'&&a>3&&Math.abs(b)<8||plan.form==='woodland'&&a< -3&&Math.abs(b)<8)return 'industry';
+  if(b< -5)return 'agriculture';if(dy>2)return 'residential';return 'commercial';
+ }
+ function score(plan,type,p){
+  const hub=nearest(plan,p);if(!hub)return 0;const d=distance(hub,p);
+  if(['farm','pasture'].includes(type))return Math.max(0,10-d)*9+Math.max(0,d-15)*.3;
+  if(type==='house')return Math.max(0,5-d)*8+Math.max(0,d-12)*.25;
+  if(['market','hall','school','clinic','library'].includes(type))return Math.max(0,d-5)*2;
+  if(['smith','warehouse','tailor'].includes(type))return Math.max(0,5-d)*5;
+  return Math.max(0,d-8)*.8;
+ }
+ function record(plan,tick,kind,p,text){
+  const entry={tick,kind,x:p.x,y:p.y,text};plan.history.push(entry);
+  // Keep the founding record and oldest streets as well as recent milestones.
+  if(plan.history.length>128)plan.history.splice(32,plan.history.length-128);
+  return entry;
+ }
+ function validState(data){
+  const integer=v=>Number.isSafeInteger(v)&&v>=0,point=p=>p&&integer(p.x)&&integer(p.y)&&p.x<data.W&&p.y<data.H;
+  for(const c of Object.values(data.cities||{})){
+   const p=c.urbanPlan;if(p==null)continue;
+   if(p.version!==1||!forms[p.form]||!integer(p.rotation)||p.rotation>3||!integer(p.adoptedAt)||typeof p.legacy!=='boolean'||!point(p.origin)||!integer(p.nextHub)||p.nextHub<1||!Number.isSafeInteger(p.lastReviewAt)||p.lastReviewAt< -144||!Number.isSafeInteger(p.lastBuiltAt)||p.lastBuiltAt< -144||!integer(p.surveyCursor)||!integer(p.woodSpent)||!integer(p.farmsMoved)||typeof p.status!=='string'||p.status.length>200)return false;
+   if(!Array.isArray(p.hubs)||!Array.isArray(p.streets)||!Array.isArray(p.blocks)||!Array.isArray(p.history)||p.history.length>128)return false;
+   for(const key of ['workAnchor','farmAnchor','bank'])if(p[key]!=null&&!point(p[key]))return false;
+   const ids=new Set();for(const h of p.hubs){if(!point(h)||typeof h.id!=='string'||ids.has(h.id)||typeof h.name!=='string'||h.name.length>60||typeof h.active!=='boolean'||![3,5].includes(h.size)||!integer(h.openedAt)||!integer(h.visits)||!integer(h.marketVisits)||typeof h.primary!=='boolean')return false;ids.add(h.id)}
+   for(const s of p.streets)if(typeof s.id!=='string'||typeof s.name!=='string'||s.name.length>60||!integer(s.knownSince)||s.builtAt!==null&&!integer(s.builtAt)||!Array.isArray(s.path)||!s.path.length||!s.path.every(point))return false;
+   for(const b of p.blocks)if(typeof b.id!=='string'||!ids.has(b.hub)||!integer(b.frontY)||b.frontY>=data.H||!Array.isArray(b.homes)||!b.homes.every(point)||!Array.isArray(b.yards)||!b.yards.every(point))return false;
+   if(p.history.some(h=>!h||!integer(h.tick)||!point(h)||typeof h.kind!=='string'||typeof h.text!=='string'||h.text.length>300))return false;
+  }
+  for(const [,t]of(data.world||[]).entries()){
+   if(t.urbanRole!=null&&!['square','main','lane','yard','promenade'].includes(t.urbanRole))return false;
+   if(t.urbanFeature!=null&&!['bench','well','log-stack','ore-cart','grain-sacks'].includes(t.urbanFeature))return false;
+   if(t.urbanObstacle!=null&&typeof t.urbanObstacle!=='boolean')return false;
+  }
+  for(const n of data.npcs||[])if(n.urbanVisit!=null&&(!n.urbanVisit||typeof n.urbanVisit.hub!=='string'||!integer(n.urbanVisit.day)||!['rest','market'].includes(n.urbanVisit.activity)))return false;
+  return true;
+ }
+ root.GenesisUrban={forms,create,nearest,zone,score,record,validState,distance};
+})(typeof window==='undefined'?globalThis:window);

@@ -101,9 +101,38 @@ function communityApproach(n,target){
   if(routinePlanning||!intent||intent.index>=intent.route.length)approach(n,target);
   return false;
 }
+function urbanCommunityTime(n,routine){
+ if(!['lunch','leisure','play'].includes(routine)||n.hunger>60||n.health<65||n.energy<30||GenesisWorldEvents.ill(n,time))return false;
+ const city=cities[activeCity],hub=urbanActiveHub(city,n);if(!hub||urbanDistance(hub,n)>22)return false;
+ const today=Math.floor(minutes()/1440);
+ if(routine==='lunch'){
+  if(n.urbanMealDay===today)return false;
+  let id=n.urbanVisit?.day===today&&n.urbanVisit.activity==='market'?n.urbanVisit.shop:null;
+  if(!id||!shops[id]||!shopOpen(id)||shops[id].stock.food<1)id=localOfType('market').find(id=>shopOpen(id)&&ownerPresent(id)&&shops[id].stock.food>0&&n.money>=itemPrice(id,'food')&&urbanDistance(n,shops[id])<=12);
+  if(!id)return false;
+  n.urbanVisit={hub:hub.id,day:today,activity:'market',shop:id};n.action='前往'+hub.name+'採買午餐';
+  if(communityApproach(n,shops[id])&&buy(n,id,'food')){n.food--;n.hunger=Math.max(0,n.hunger-25);n.energy=Math.min(100,n.energy+2);n.urbanMealDay=today;hub.marketVisits++;n.action='在'+hub.name+'購買並享用午餐'}
+  return true;
+ }
+ let visit=n.urbanVisit;
+ if(visit?.day===today&&visit.activity==='rest'&&visit.arrived&&minutes()>=visit.until)return false;
+ if(n.urbanRestDay===today&&(!visit||visit.activity!=='rest'||!visit.arrived))return false;
+ if(!(visit?.day===today&&visit.activity==='rest')&&(Math.floor(minutes()/20)+n.id)%3!==0)return false;
+ if(!visit||visit.day!==today||visit.activity!=='rest')visit=n.urbanVisit={hub:hub.id,day:today,activity:'rest',arrived:false};
+ const half=(hub.size-1)/2,spots=[{x:hub.x-half,y:hub.y+half},{x:hub.x+half,y:hub.y-half},{x:hub.x,y:hub.y+half},{x:hub.x-half,y:hub.y}],target=spots[n.id%spots.length];
+ if(!walk(target.x,target.y))return false;
+ n.action='前往'+hub.name+(n.age<18?'遊玩':'休憩');
+ if(communityApproach(n,target)){
+  travelIntents.delete(n);delete n.remoteJourney;
+  if(!visit.arrived){visit.arrived=true;visit.until=minutes()+20;n.urbanRestDay=today;hub.visits++}
+  n.action='在'+hub.name+(n.age<18?'與鄰里遊玩':'休憩交流');n.energy=Math.min(100,n.energy+2);n.socialNeed=Math.max(0,n.socialNeed-3);
+ }
+ return true;
+}
 function residentCommunityTime(n){
   const chosen=n.decision?.tick===time?n.decision.activity:null;
   const routine=chosen==='family'?'family':chosen==='social'||chosen==='study'?'leisure':chosen==='rest'&&n.routine==='work'?'home':chosen==='work'?'work':n.routine;
+  if(urbanCommunityTime(n,routine))return true;
   if(['work','school','play'].includes(routine))return false;
   if(n.hunger>60||n.health<65||n.energy<30)return false;
   const today=Math.floor(minutes()/1440);
@@ -160,7 +189,7 @@ function settlementProfile(city){
   const profile=GenesisVillage.character(seed,city.id,counts);
   villageProfiles.set(city.id,{revision:worldRevision,city,profile});return profile;
 }
-function villageZone(city,x,y){return GenesisVillage.zone(x-city.x,y-city.y,settlementProfile(city))}
+function villageZone(city,x,y){return city.urbanPlan?.hubs.length?GenesisUrban.zone(city.urbanPlan,x,y):GenesisVillage.zone(x-city.x,y-city.y,settlementProfile(city))}
 function serviceStreet(x,y,occupied,type='bakery'){
   let best=null;
   for(const [dx,dy] of moves){
@@ -187,7 +216,7 @@ function renderVillageOverview(visibleOnly=false){
   const city=cities[selectedCity];
   const labels={river:'河岸集鎮',woodland:'林業聚落',mining:'礦業聚落',farming:'農耕聚落'};
   const residents=npcs.filter(n=>(n.city||'capital')===city.id);
-  if(showCity){const profile=settlementProfile(city);
+  if(showCity){const profile=city.urbanPlan?{focus:city.urbanPlan.form}:settlementProfile(city);
   const need=[],capacity=ensureWorldIndex().cells('house').reduce((sum,i)=>cityAt(i%W,Math.floor(i/W))===city.id?sum+homeCap({x:i%W,y:Math.floor(i/W)}):sum,0);
   if(capacity<=residents.length)need.push('住房');
   if(city.food<residents.length*4)need.push('糧食儲備');if(city.wood<32)need.push('建材');
