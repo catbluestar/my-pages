@@ -1,8 +1,8 @@
 {
   "project": "GENESIS",
-  "version": "forest-v017-quality-revision-02",
+  "version": "forest-v017-broadleaf-height-ratio-revision-03",
   "branch": "art/genesis-v09-20261122",
-  "previousRevision": "8e41497a26a02f19317ea10ab9a39f6a29956784",
+  "previousRevision": "512609bdd3eb476334ed78813bd7562f7ccaf3b8",
   "partial": false,
   "engineeringReceived": false,
   "engineeringQualityAccepted": false,
@@ -20,13 +20,20 @@
     "sourceCommit": "95de3dfdb061385911d6971aabf46e6c539bb9b1"
   },
   "checks": {
-    "localPNGChunkCRC": "全部8張PNG與8張source通過",
-    "localZlibAndFullRGBADecode": "通過",
-    "sourcePNGByteIdentity": "8/8相同",
-    "alphaPairs": "4/4完全相同",
-    "transparentMargin": "各邊>=4px",
-    "remoteGitBlobReadback": "8張PNG與8張source一致",
-    "matureVisibleHeight": "需以 pinned main 成熟樹的Alpha實際bbox獨立量測；不以96px畫布充作成熟樹高，不冒稱已有精確成熟樹高百分比"
+    "localPNGChunkCRC": "8/8 verified; changed four images fully reparsed",
+    "localZlibAndFullRGBADecode": "8/8 verified",
+    "sourcePNGByteIdentity": "8/8 equal to native source",
+    "alphaPairs": "4/4 exact",
+    "transparentMargin": "8/8 >= 4px",
+    "remoteGitBlobReadback": "4 revised PNG and 4 revised source matches; pine 4 retained unchanged",
+    "matureVisibleHeight": "pinpointed mature source bbox tree=(1,20,60,96) height76, tree-snow=(1,12,60,96) height84, pine=(4,1,57,96) height95, pine-snow=(2,1,62,96) height95",
+    "heightRatios": {
+      "treeSapling": 0.34210526315789475,
+      "treeYoung": 0.6973684210526315,
+      "treeSaplingSnow": 0.30952380952380953,
+      "treeYoungSnow": 0.6309523809523809
+    },
+    "pngFootY": "broadleaf bbox ends at pixel y90 inclusive; x=32 anchor and bottom 5 transparent px unchanged"
   },
   "comparison": {
     "path": "art-review/forest-v017/compare-mature-v2.html",
@@ -40,7 +47,12 @@
     ],
     "images": "真實已固定commit PNG，不是搜尋示意或真Chrome場景截圖",
     "matureRef": "df16a75c88844e9dac322cb448b93ac724fd1dd6",
-    "candidateRef": "699bc58bc3354147c1a32f2d6a10b0fce100712f"
+    "candidateRef": "699bc58bc3354147c1a32f2d6a10b0fce100712f",
+    "localNativePreview": "/mnt/data/forest-v017-heightfix/native-comparison.png",
+    "localWorldPreview": "/mnt/data/forest-v017-heightfix/world-comparison.png",
+    "localNativeSnowPreview": "/mnt/data/forest-v017-heightfix/native-comparison-snow.png",
+    "localWorldSnowPreview": "/mnt/data/forest-v017-heightfix/world-comparison-snow.png",
+    "note": "new PNG have independent original native pixels, world comparison image is NEAREST resampling preview; no claim of real Chrome approval"
   },
   "items": [
     {
@@ -58,34 +70,42 @@
         96
       ],
       "mode": "RGBA",
-      "bytes": 817,
-      "sha256": "757c05e2fa93513f3cbae80115ea4b6ba70f55b5041d7da69f10965e90c059b9",
-      "gitBlob": "e0ab619896700e09824f33535e9bb121d9850b9d",
-      "expectedBlob": "e0ab619896700e09824f33535e9bb121d9850b9d",
-      "sourceBytes": 817,
-      "sourceSha256": "757c05e2fa93513f3cbae80115ea4b6ba70f55b5041d7da69f10965e90c059b9",
-      "sourceBlob": "e0ab619896700e09824f33535e9bb121d9850b9d",
-      "sourceCommit": "958f3c78e42b367b036b962b4aac0bb4cb647ff0",
+      "bytes": 797,
+      "sha256": "923585a87430b983d4f45285098be84b581f93d0b29bf54e58333d8a350a7d6c",
+      "gitBlob": "ea7346b53b786218bb64b4d41daf8cc06826842a",
+      "expectedBlob": "ea7346b53b786218bb64b4d41daf8cc06826842a",
+      "sourceBytes": 797,
+      "sourceSha256": "923585a87430b983d4f45285098be84b581f93d0b29bf54e58333d8a350a7d6c",
+      "sourceBlob": "ea7346b53b786218bb64b4d41daf8cc06826842a",
+      "sourceCommit": "26b79ecad8f7b77d62e1f97d0b2847f4a18ee37b",
       "bbox": [
         17,
-        63,
+        65,
         46,
         91
       ],
-      "visibleHeight": 28,
+      "visibleHeight": 26,
       "transparentMargins": [
         17,
-        63,
+        65,
         18,
         5
       ],
-      "qualityDecision": "候選待工程視覺審查；僅完成技術驗證",
+      "qualityDecision": "候選待工程美術驗收；檔案及高度比例已由本地實際RGBA驗證",
       "matureReference": {
         "path": "assets/terrain/tree-original.png",
         "ref": "df16a75c88844e9dac322cb448b93ac724fd1dd6",
-        "blob": "4d459cd1e46a05d087bef9707dbff46366536014"
+        "blob": "4d459cd1e46a05d087bef9707dbff46366536014",
+        "visibleHeightPx": 76,
+        "referenceBBox": [
+          1,
+          20,
+          60,
+          96
+        ]
       },
-      "artReview": "纖細胡桃色枝幹、方向性明暗、小團不對稱葉片與互相遮擋，取代上一版規則菱形葉團與硬線條；雪保留同一Alpha輪廓。"
+      "artReview": "纖細胡桃色枝幹、方向性明暗、小團不對稱葉片與互相遮擋，取代上一版規則菱形葉團與硬線條；雪保留同一Alpha輪廓。；本次以原生枝幹節點與獨立葉團座標重繪，保持根部 y=91，幼苗高度26px／青年53px，未整體縮放、裁切或以透明邊冒充修正。",
+      "matureHeightRatio": 0.342105
     },
     {
       "id": "tree-sapling-snow",
@@ -102,34 +122,42 @@
         96
       ],
       "mode": "RGBA",
-      "bytes": 917,
-      "sha256": "22aa5aff82d8f08d7757bdcda4090b234f5e2e814632a8649b471ff4f0d77c40",
-      "gitBlob": "238e072d422ddf5de0f9afdc3356b517bcc37519",
-      "expectedBlob": "238e072d422ddf5de0f9afdc3356b517bcc37519",
-      "sourceBytes": 917,
-      "sourceSha256": "22aa5aff82d8f08d7757bdcda4090b234f5e2e814632a8649b471ff4f0d77c40",
-      "sourceBlob": "238e072d422ddf5de0f9afdc3356b517bcc37519",
-      "sourceCommit": "958f3c78e42b367b036b962b4aac0bb4cb647ff0",
+      "bytes": 912,
+      "sha256": "128a54668e378a60a0ef8c4bb8d211a3f08b0e15f8024407b9ac225fce6d3b10",
+      "gitBlob": "855895912cd4f50f3ca5cf55c2629d65175b5981",
+      "expectedBlob": "855895912cd4f50f3ca5cf55c2629d65175b5981",
+      "sourceBytes": 912,
+      "sourceSha256": "128a54668e378a60a0ef8c4bb8d211a3f08b0e15f8024407b9ac225fce6d3b10",
+      "sourceBlob": "855895912cd4f50f3ca5cf55c2629d65175b5981",
+      "sourceCommit": "26b79ecad8f7b77d62e1f97d0b2847f4a18ee37b",
       "bbox": [
         17,
-        63,
+        65,
         46,
         91
       ],
-      "visibleHeight": 28,
+      "visibleHeight": 26,
       "transparentMargins": [
         17,
-        63,
+        65,
         18,
         5
       ],
-      "qualityDecision": "候選待工程視覺審查；僅完成技術驗證",
+      "qualityDecision": "候選待工程美術驗收；檔案及高度比例已由本地實際RGBA驗證",
       "matureReference": {
         "path": "assets/terrain/tree-snow-original.png",
         "ref": "df16a75c88844e9dac322cb448b93ac724fd1dd6",
-        "blob": null
+        "blob": null,
+        "visibleHeightPx": 84,
+        "referenceBBox": [
+          1,
+          12,
+          60,
+          96
+        ]
       },
-      "artReview": "纖細胡桃色枝幹、方向性明暗、小團不對稱葉片與互相遮擋，取代上一版規則菱形葉團與硬線條；雪保留同一Alpha輪廓。"
+      "artReview": "纖細胡桃色枝幹、方向性明暗、小團不對稱葉片與互相遮擋，取代上一版規則菱形葉團與硬線條；雪保留同一Alpha輪廓。；本次以原生枝幹節點與獨立葉團座標重繪，保持根部 y=91，幼苗高度26px／青年53px，未整體縮放、裁切或以透明邊冒充修正。",
+      "matureHeightRatio": 0.309524
     },
     {
       "id": "tree-young",
@@ -146,34 +174,42 @@
         96
       ],
       "mode": "RGBA",
-      "bytes": 1592,
-      "sha256": "7c7f8e242f23918cd58fbafb8712547b31af669bac730b9b9f25e1d86bab10c2",
-      "gitBlob": "2a40602f8584de6c3bbacea278796c8938f30f56",
-      "expectedBlob": "2a40602f8584de6c3bbacea278796c8938f30f56",
-      "sourceBytes": 1592,
-      "sourceSha256": "7c7f8e242f23918cd58fbafb8712547b31af669bac730b9b9f25e1d86bab10c2",
-      "sourceBlob": "2a40602f8584de6c3bbacea278796c8938f30f56",
-      "sourceCommit": "8b0301543af8edcb4d057fbae9ded4a6c0d6cce7",
+      "bytes": 1511,
+      "sha256": "49827be9ba38098704d89e6830a5f6f83f68f43aaa765b0c4e5b28b6082e7021",
+      "gitBlob": "11aefef86f656f9dd8057df041cefaaae14ec467",
+      "expectedBlob": "11aefef86f656f9dd8057df041cefaaae14ec467",
+      "sourceBytes": 1511,
+      "sourceSha256": "49827be9ba38098704d89e6830a5f6f83f68f43aaa765b0c4e5b28b6082e7021",
+      "sourceBlob": "11aefef86f656f9dd8057df041cefaaae14ec467",
+      "sourceCommit": "31e6e9d95dcd67291c2846441fddf768437322bd",
       "bbox": [
         8,
-        33,
+        38,
         55,
         91
       ],
-      "visibleHeight": 58,
+      "visibleHeight": 53,
       "transparentMargins": [
         8,
-        33,
+        38,
         9,
         5
       ],
-      "qualityDecision": "候選待工程視覺審查；僅完成技術驗證",
+      "qualityDecision": "候選待工程美術驗收；檔案及高度比例已由本地實際RGBA驗證",
       "matureReference": {
         "path": "assets/terrain/tree-original.png",
         "ref": "df16a75c88844e9dac322cb448b93ac724fd1dd6",
-        "blob": "4d459cd1e46a05d087bef9707dbff46366536014"
+        "blob": "4d459cd1e46a05d087bef9707dbff46366536014",
+        "visibleHeightPx": 76,
+        "referenceBBox": [
+          1,
+          20,
+          60,
+          96
+        ]
       },
-      "artReview": "纖細胡桃色枝幹、方向性明暗、小團不對稱葉片與互相遮擋，取代上一版規則菱形葉團與硬線條；雪保留同一Alpha輪廓。"
+      "artReview": "纖細胡桃色枝幹、方向性明暗、小團不對稱葉片與互相遮擋，取代上一版規則菱形葉團與硬線條；雪保留同一Alpha輪廓。；本次以原生枝幹節點與獨立葉團座標重繪，保持根部 y=91，幼苗高度26px／青年53px，未整體縮放、裁切或以透明邊冒充修正。",
+      "matureHeightRatio": 0.697368
     },
     {
       "id": "tree-young-snow",
@@ -190,34 +226,42 @@
         96
       ],
       "mode": "RGBA",
-      "bytes": 1864,
-      "sha256": "7b1fe02d9f068e631f1129afcc9c090361378e2d19000f75e38e7699e27d9b00",
-      "gitBlob": "87d87f2da43ff9f87b9105033b03827014d1f6cc",
-      "expectedBlob": "87d87f2da43ff9f87b9105033b03827014d1f6cc",
-      "sourceBytes": 1864,
-      "sourceSha256": "7b1fe02d9f068e631f1129afcc9c090361378e2d19000f75e38e7699e27d9b00",
-      "sourceBlob": "87d87f2da43ff9f87b9105033b03827014d1f6cc",
-      "sourceCommit": "8b0301543af8edcb4d057fbae9ded4a6c0d6cce7",
+      "bytes": 1754,
+      "sha256": "890385aa83ca0ce1e6978341add8692851ac5b0e5a78c33143d3260e9e99c34f",
+      "gitBlob": "5bd7d7ef0d62fa88ec7a775cea0045b02c250d7d",
+      "expectedBlob": "5bd7d7ef0d62fa88ec7a775cea0045b02c250d7d",
+      "sourceBytes": 1754,
+      "sourceSha256": "890385aa83ca0ce1e6978341add8692851ac5b0e5a78c33143d3260e9e99c34f",
+      "sourceBlob": "5bd7d7ef0d62fa88ec7a775cea0045b02c250d7d",
+      "sourceCommit": "31e6e9d95dcd67291c2846441fddf768437322bd",
       "bbox": [
         8,
-        33,
+        38,
         55,
         91
       ],
-      "visibleHeight": 58,
+      "visibleHeight": 53,
       "transparentMargins": [
         8,
-        33,
+        38,
         9,
         5
       ],
-      "qualityDecision": "候選待工程視覺審查；僅完成技術驗證",
+      "qualityDecision": "候選待工程美術驗收；檔案及高度比例已由本地實際RGBA驗證",
       "matureReference": {
         "path": "assets/terrain/tree-snow-original.png",
         "ref": "df16a75c88844e9dac322cb448b93ac724fd1dd6",
-        "blob": null
+        "blob": null,
+        "visibleHeightPx": 84,
+        "referenceBBox": [
+          1,
+          12,
+          60,
+          96
+        ]
       },
-      "artReview": "纖細胡桃色枝幹、方向性明暗、小團不對稱葉片與互相遮擋，取代上一版規則菱形葉團與硬線條；雪保留同一Alpha輪廓。"
+      "artReview": "纖細胡桃色枝幹、方向性明暗、小團不對稱葉片與互相遮擋，取代上一版規則菱形葉團與硬線條；雪保留同一Alpha輪廓。；本次以原生枝幹節點與獨立葉團座標重繪，保持根部 y=91，幼苗高度26px／青年53px，未整體縮放、裁切或以透明邊冒充修正。",
+      "matureHeightRatio": 0.630952
     },
     {
       "id": "pine-sapling",
@@ -395,5 +439,20 @@
       },
       "artReview": "針葉採不等長下垂枝條與樹皮層次，局部枝面附雪而非等距白帶；雪保留同一Alpha輪廓。"
     }
-  ]
+  ],
+  "currentCandidateStatus": "four broadleaf PNG/source paths corrected; four pine PNG/source paths unchanged; engineering quality acceptance pending",
+  "heightCorrection": {
+    "designMethod": "Modify native procedural branch endpoints and leaf_tuft centers by +2px for sapling tips and +4–5px for young crown without touching lower trunk/root geometry; snow recoloring nodes adjusted to track exactly the same alpha. No scaling/cropping/moving the whole PNG; original foliage detail and lighting routines retained.",
+    "patchPath": "art-review/forest-v017/source/heightfix-v3.patch",
+    "appliesTo": "art-review/forest-v017/source/draw_forest_v017_quality.py.gz (decompress first)",
+    "localFullSource": "/mnt/data/forest-v017-heightfix/draw_forest_v017_heightfix.py",
+    "localFullSourceSha256": "f8fc1bba729309aee75d6f11b05f9cc5142f5f9b061fcee78c9a06d0d6da7e80",
+    "patchSha256": "d6c970fa5fb2bdc7ec4406c9178902156b558b8e16979d224196b36cfb5c4ff0",
+    "affectedIds": [
+      "tree-sapling",
+      "tree-sapling-snow",
+      "tree-young",
+      "tree-young-snow"
+    ]
+  }
 }

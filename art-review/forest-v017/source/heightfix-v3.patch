@@ -1,0 +1,52 @@
+--- draw_forest_v017_quality.py
++++ draw_forest_v017_heightfix.py
+@@ -2,7 +2,7 @@
+ from pathlib import Path
+ from random import Random
+ import json, hashlib, math, binascii, struct, zlib
+-R=Path('/mnt/data/forest-v017-quality2');R.mkdir(parents=True,exist_ok=True)
++R=Path('/mnt/data/forest-v017-heightfix');R.mkdir(parents=True,exist_ok=True)
+ S=R/'source';S.mkdir(exist_ok=True)
+ W,H=64,96
+ T=(0,0,0,0)
+@@ -48,19 +48,19 @@
+  im=Image.new('RGBA',(W,H),T);d=ImageDraw.Draw(im)
+  if stage=='sapling':
+   # about 27 px tall (mature forest tree visibly ~85px); foliage is juvenile separated shoots.
+-  stroke(d,[(31,89),(31,82),(32,77),(31,72)],2)
+-  stroke(d,[(31,81),(25,78),(24,75)],1)
+-  stroke(d,[(32,79),(37,76),(40,73)],1)
+-  for idx,v in enumerate([(24,75,4,3,51),(39,73,5,3,53),(31,69,5,4,59),(27,78,3,2,61)]):leaf_tuft(im,*v)
++  stroke(d,[(31,89),(31,82),(32,78),(31,74)],2)
++  stroke(d,[(31,81),(25,79),(24,77)],1)
++  stroke(d,[(32,79),(37,77),(40,75)],1)
++  for idx,v in enumerate([(24,77,4,3,51),(39,75,5,3,53),(31,71,5,4,59),(27,79,3,2,61)]):leaf_tuft(im,*v)
+   d=ImageDraw.Draw(im);d.line((31,85,29,89),fill=C['wood_shadow'],width=1);d.line((32,85,35,89),fill=C['wood_mid'],width=1)
+  else:
+   # Natural crown with unequal centres and multiple overlapping levels. Young stage ~53px tall.
+-  stroke(d,[(32,89),(32,81),(31,70),(32,58),(31,49)],4)
+-  stroke(d,[(31,72),(25,61),(21,52)],2)
+-  stroke(d,[(32,64),(40,56),(43,49)],2)
+-  stroke(d,[(31,59),(27,48),(29,40)],2)
+-  stroke(d,[(31,54),(36,44),(40,40)],2)
+-  for v in [(19,53,8,7,211),(42,49,9,7,219),(28,43,8,7,223),(38,41,8,7,229),(28,55,9,7,233),(46,56,6,6,237),(22,47,7,7,241)]:leaf_tuft(im,*v)
++  stroke(d,[(32,89),(32,81),(31,72),(32,62),(31,54)],4)
++  stroke(d,[(31,72),(25,65),(21,57)],2)
++  stroke(d,[(32,67),(40,60),(43,54)],2)
++  stroke(d,[(31,63),(27,53),(29,45)],2)
++  stroke(d,[(31,59),(36,49),(40,45)],2)
++  for v in [(19,58,8,7,211),(42,54,9,7,219),(28,48,8,7,223),(38,46,8,7,229),(28,59,9,7,233),(46,60,6,6,237),(22,52,7,7,241)]:leaf_tuft(im,*v)
+   d=ImageDraw.Draw(im)
+   d.line((30,73,30,84),fill=C['wood_gold'],width=1)
+   d.line((33,77,33,84),fill=C['wood_shadow'],width=1)
+@@ -109,8 +109,8 @@
+  out=green.copy();src=green.load();dst=out.load(); rng=Random(973 if kind=='tree' else 1993)
+  foliage={C[n] for n in (['leaf_ink','leaf_deep','leaf_shadow','leaf_mid','leaf_green','leaf_light','leaf_yellow','leaf_glint'] if kind=='tree' else ['pine_ink','pine_deep','pine_dark','pine_mid','pine_light','pine_gold'])}
+  if kind=='tree':
+-  nodes=([(23,73,3,3),(39,71,4,3),(30,67,4,3)] if stage=='sapling' else
+-         [(17,51,5,4),(40,45,6,4),(28,39,5,4),(37,37,5,4),(24,52,6,4),(46,53,4,3)])
++  nodes=([(23,75,3,3),(39,73,4,3),(30,69,4,3)] if stage=='sapling' else
++         [(17,56,5,4),(40,50,6,4),(28,44,5,4),(37,42,5,4),(24,57,6,4),(46,57,4,3)])
+  else:
+   # A few narrow asymmetric snow tongues on the angled boughs; avoid uniform full-width horizontal bands.
+   nodes=([(28,77,3,2),(34,71,3,2),(30,65,2,2)] if stage=='sapling' else
