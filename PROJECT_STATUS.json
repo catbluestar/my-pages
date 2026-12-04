@@ -6,7 +6,7 @@
   "status": "active",
   "currentBatch": {
     "id": "v0.18.0-town-life",
-    "status": "all five directions and complete local QA passed; main/public verification pending",
+    "status": "complete; published main and public hashes/15Chrome passed",
     "requestedDate": "2026-12-04",
     "scope": [
       "市場、廣場、議事廳可達公共核心",
@@ -14,7 +14,9 @@
       "住宅街坊庭院、外圍農牧、物流旁工坊倉庫",
       "河岸、農業、林業、礦業聚落不同空間輪廓",
       "採買、上學、運貨、休憩、老街及副中心"
-    ]
+    ],
+    "publishedCommit": "1006553892191119a51696c271f6802a16c307c5",
+    "completedAt": "2026-12-04T12:18:18.479222+08:00"
   },
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "items": [
@@ -276,7 +278,7 @@
     "生產／經濟變更要新跑三seed10/35/60及120天；瀏覽器耐久另驗不混稱",
     "無任意人口上限，不重做整個遊戲"
   ],
-  "latestFeatureCommit": "017e1780f15508deac67518a626375a9d4403bfb",
+  "latestFeatureCommit": "1006553892191119a51696c271f6802a16c307c5",
   "publicUrl": "https://genesis.catbluestar0416.workers.dev/",
   "completionScope": "2026-11-25 accepted seven-group backlog, including recorded performance limits; not a claim that all future v1.0 ideas are finished.",
   "followUps": [
@@ -759,7 +761,7 @@
     },
     {
       "id": "town_life_v018",
-      "status": "active",
+      "status": "complete",
       "implementation": "complete",
       "acceptance": [
         {
@@ -769,11 +771,10 @@
             "paid real plaza and actual market/hall adjacency",
             "old town adopted incrementally without bulldozing occupied buildings"
           ],
-          "status": "complete local acceptance including fresh standard/natural long-model gates",
+          "status": "complete",
           "evidence": [
-            "tests/urban-town-integration.cjs",
-            "tests/urban-town-browser.cjs",
-            "validation/town-v018-regression.json"
+            "validation/town-v018.json",
+            "validation/town-v018-public.json"
           ]
         },
         {
@@ -783,11 +784,10 @@
             "connected road hierarchy in tile data and visible appearance",
             "paid complete paths and protected future footprints"
           ],
-          "status": "complete local acceptance including fresh standard/natural long-model gates",
+          "status": "complete",
           "evidence": [
-            "tests/urban-town-integration.cjs",
-            "tests/urban-town-browser.cjs",
-            "validation/town-v018-regression.json"
+            "validation/town-v018.json",
+            "validation/town-v018-public.json"
           ]
         },
         {
@@ -797,11 +797,10 @@
             "real site scoring and functional access, no fake zoning labels",
             "incremental farmland relocation with crop state/cost preservation"
           ],
-          "status": "complete local acceptance including fresh standard/natural long-model gates",
+          "status": "complete",
           "evidence": [
-            "tests/urban-town-integration.cjs",
-            "tests/urban-town-browser.cjs",
-            "validation/town-v018-regression.json"
+            "validation/town-v018.json",
+            "validation/town-v018-public.json"
           ]
         },
         {
@@ -811,11 +810,10 @@
             "terrain and real industries drive layout",
             "multiple seeds and specific river bridgehead playable example"
           ],
-          "status": "complete local acceptance including fresh standard/natural long-model gates",
+          "status": "complete",
           "evidence": [
-            "tests/urban-town-integration.cjs",
-            "tests/urban-town-browser.cjs",
-            "validation/town-v018-regression.json"
+            "validation/town-v018.json",
+            "validation/town-v018-public.json"
           ]
         },
         {
@@ -826,32 +824,31 @@
             "persistent world milestones and preserved old centers",
             "actual satellite public centers after outward growth"
           ],
-          "status": "complete local acceptance including fresh standard/natural long-model gates",
+          "status": "complete",
           "evidence": [
-            "tests/urban-town-integration.cjs",
-            "tests/urban-town-browser.cjs",
-            "validation/town-v018-regression.json"
+            "validation/town-v018.json",
+            "validation/town-v018-public.json"
           ]
         }
       ],
-      "remaining": [
-        "main publication and public hash/Chrome verification"
-      ],
+      "remaining": [],
       "evidence": [
         "validation/town-v018.json",
         "validation/town-v018-regression.json",
         "validation/natural-population-v018.json",
-        "art-review/deliveries/town-v018.json"
+        "art-review/deliveries/town-v018.json",
+        "validation/town-v018-public.json"
       ],
-      "verification": "complete local functional/browser/standard26/four-fresh-natural acceptance passed"
+      "verification": "complete local and public passed",
+      "publishedCommit": "1006553892191119a51696c271f6802a16c307c5"
     }
   ],
   "priorBatchCompletedAt": "2026-11-30T16:33:33.023868+08:00",
   "overallQualityStatus": "原功能批次已驗收；v1.0整體視覺、操作與自然長期發展品質尚未完成，不提供虛構完成百分比。",
   "goalReview": "PROGRESS_REVIEW.md",
   "goalReviewScope": "本串要求及現有交接文件可核對的完整方向；原ChatGPT最初對話未完整讀回，不冒稱已還原所有早期構想。",
-  "publicVerification": "validation/shop-display-pasture-v0132-public.json",
-  "updatedAt": "2026-12-04T10:23:15.500891+08:00",
+  "publicVerification": "validation/town-v018-public.json",
+  "updatedAt": "2026-12-04T12:18:18.479222+08:00",
   "proposals": [
     {
       "id": "future_letters",
@@ -864,7 +861,7 @@
     {
       "id": "town_identity",
       "title": "城鎮可讀性與聚落表現",
-      "status": "implemented and complete local acceptance in v0.18; publication pending",
+      "status": "implemented, accepted and published v0.18",
       "concept": "公共核心、付費街道層級、朝街入口、街坊前院、外圍農牧、四型產業地理、真實公共生活、老街與副中心，保留既有城鎮。",
       "firstPlayableSample": "河岸橋頭集鎮：橋→主街→市場公共中心→住宅街坊→外圍農牧林業；按實際環境推導，既有城增量接續",
       "stages": [
@@ -876,7 +873,8 @@
       "evidence": [
         "validation/town-v018-regression.json",
         "ROADMAP.md"
-      ]
+      ],
+      "publishedCommit": "1006553892191119a51696c271f6802a16c307c5"
     },
     {
       "id": "animal_descent",
