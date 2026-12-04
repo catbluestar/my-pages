@@ -135,7 +135,7 @@ ChatGPT七件正式街景PNG及七原稿完整接收，原bytes／RGBA／四邊�
 驗收工具另修正初始載入失敗時未關閉瀏覽器的問題，使用完整素材／世界就緒及零素材錯誤，並對正式站單項設180秒上限；原畫質與操作斷言保留。本機DPR1／2／3重驗及正式15項通過，遊戲24份來源保持原已驗SHA。需要使用者確認時發通知，例行已授權排錯自行處理。
 
 
-## v0.18.1 本機完整驗收（2026-12-04，公開驗證待完成）
+## v0.18.1 本機與公開驗收（2026-12-04）
 
 城市重大事件與加速時間跳躍已完成：51個Node與21個真Chrome程式全部通過，含新增欄位的篩選／分頁／定位、真正疫情及建城紀錄、IndexedDB／JSON／舊檔、390px、實際120遊戲日跳越與自然1420人正常遊玩。完整930來源格零待驗，原PNG／index／部署保持。
 
@@ -143,4 +143,7 @@ ChatGPT七件正式街景PNG及七原稿完整接收，原bytes／RGBA／四邊�
 
 三個密集seed及一個串流各10天的完整資料等價通過，連logs都保留比較。原v0.18的26標準模型與4組自然千人／至少120天／達標後30天保留原來源SHA；本版未改經濟、人口或事件機率，不冒稱重跑這些長測。新真Chrome自然1420人普通分鐘、持續走動及備份亦通過。
 
-[完整本機證據](validation/chronicle-jump-v0181.json)、[模型等價](validation/chronicle-jump-v0181-model-equivalence.json)、[效能比較](validation/chronicle-jump-v0181-performance.json)。接續整批main與實際Workers24檔／16Chrome公開驗證；動物降臨仍為備案，全場景美術品質繼續開放。
+[完整本機證據](validation/chronicle-jump-v0181.json)、[模型等價](validation/chronicle-jump-v0181-model-equivalence.json)、[效能比較](validation/chronicle-jump-v0181-performance.json)。整批main及實際Workers24檔／16Chrome公開驗證已完成；動物降臨仍為備案，全場景美術品質繼續開放。
+
+
+正式發布：[861ba244](https://github.com/catbluestar/my-pages/commit/861ba24453cc9eb51418eb644b827de8438980a9)，工程分支與main讀回確認。實際genesis Workers24份程式／樣式與已測版本完全一致，16組正式站Chrome全部通過；包含事件欄位／篩選／定位／分頁、IndexedDB與JSON備份、舊日期相容、真正自然1420人取消跳躍與正常分鐘／持續走動、390px及既有農牧／商鋪／物流／疫情／天氣／隨機世界。原261張PNG、index及部署保持。[公開證據](validation/chronicle-jump-v0181-public.json)。本輪兩項完整完成，保留完成存檔點；整體美術品質仍開放，動物降臨維持備案。
