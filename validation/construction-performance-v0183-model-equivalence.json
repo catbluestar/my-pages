@@ -1,0 +1,150 @@
+{
+  "status": "passed",
+  "baselineCommit": "66c48b02e731ec6d3e2e9b359ec0b432d00b8852",
+  "excludedFields": [
+    "gameVersion"
+  ],
+  "logsIncluded": true,
+  "chronicleIncluded": true,
+  "samples": [
+    {
+      "seed": 1,
+      "stream": false,
+      "days": 10,
+      "same": true,
+      "firstDifference": null,
+      "population": 43,
+      "cash": 2010,
+      "valid": true,
+      "journalEntries": 3,
+      "wallMilliseconds": 3371,
+      "modelSHA256": "482745d4b61bd99c906ba105deac0a1ac8c639dcd76ca8797fc06ad1b2f0ea66"
+    },
+    {
+      "seed": 2,
+      "stream": false,
+      "days": 10,
+      "same": true,
+      "firstDifference": null,
+      "population": 43,
+      "cash": 2010,
+      "valid": true,
+      "journalEntries": 4,
+      "wallMilliseconds": 4484,
+      "modelSHA256": "2e357e12c1360c6499db0c507fa5872bc2e5f66b4edce944d2bddc6435778608"
+    },
+    {
+      "seed": 3,
+      "stream": false,
+      "days": 10,
+      "same": true,
+      "firstDifference": null,
+      "population": 43,
+      "cash": 2010,
+      "valid": true,
+      "journalEntries": 3,
+      "wallMilliseconds": 3641,
+      "modelSHA256": "a0a9bcf00d3e154eeb7092b8373b450ae65f92b42ec869487c244c8f838bba7c"
+    },
+    {
+      "seed": 1,
+      "stream": true,
+      "days": 10,
+      "same": true,
+      "firstDifference": null,
+      "population": 43,
+      "cash": 2010,
+      "valid": true,
+      "journalEntries": 3,
+      "wallMilliseconds": 9211,
+      "modelSHA256": "f424b103889e9ce4870d32e9c9957dd856c8a4c21403a3ca69bd521f84c7a187"
+    }
+  ],
+  "largeNaturalChromePairs": [
+    {
+      "pair": 1,
+      "beforeMs": 2276,
+      "afterMs": 2195,
+      "beforeMaxTaskMs": 80,
+      "afterMaxTaskMs": 0,
+      "beforeLongTasks": 6,
+      "afterLongTasks": 0,
+      "beforeMaxRafGapMs": 66.70000000000027,
+      "afterMaxRafGapMs": 33.40000000000009,
+      "underlyingModelEqual": true,
+      "population": 1438,
+      "cash": 2010,
+      "modelSHA256": "f13a20dc9deccf9fadf962d5063472217bcdcfe0758d0589be3732b371b912dc"
+    },
+    {
+      "pair": 2,
+      "beforeMs": 2251,
+      "afterMs": 2211,
+      "beforeMaxTaskMs": 82,
+      "afterMaxTaskMs": 0,
+      "beforeLongTasks": 6,
+      "afterLongTasks": 0,
+      "beforeMaxRafGapMs": 83.40000000000009,
+      "afterMaxRafGapMs": 33.40000000000009,
+      "underlyingModelEqual": true,
+      "population": 1438,
+      "cash": 2010,
+      "modelSHA256": "f13a20dc9deccf9fadf962d5063472217bcdcfe0758d0589be3732b371b912dc"
+    },
+    {
+      "pair": 3,
+      "beforeMs": 2205,
+      "afterMs": 2248,
+      "beforeMaxTaskMs": 77,
+      "afterMaxTaskMs": 0,
+      "beforeLongTasks": 6,
+      "afterLongTasks": 0,
+      "beforeMaxRafGapMs": 66.70000000000027,
+      "afterMaxRafGapMs": 49.90000000000009,
+      "underlyingModelEqual": true,
+      "population": 1438,
+      "cash": 2010,
+      "modelSHA256": "f13a20dc9deccf9fadf962d5063472217bcdcfe0758d0589be3732b371b912dc"
+    }
+  ],
+  "exhaustivePlannerOracle": {
+    "queries": 192,
+    "versions": [
+      4,
+      5
+    ],
+    "seeds": [
+      1,
+      2,
+      3,
+      7,
+      42,
+      507784373
+    ],
+    "source": "tests/fixtures/construction-v0182.js"
+  },
+  "unchangedJavaScriptSHA256": {
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "js/chunks.js": "ee946b58cbdfe98c7691cda64874568adf894d451d6f321cd034e69fa4134e42",
+    "js/civilization.js": "fa727d31f908b75c9f65390b3293014f014c125e7edb9e79ac190de0ad17ad0a",
+    "js/clock.js": "ebab7a56679b99634ea8ca9d75060452128bd27fc26ca712b64311e656f4aa37",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/input.js": "9b896a835e32d26f926306813e8f4c0345b4717daa8f5eeaf1927acb9bd7bbf6",
+    "js/interface.js": "314c68c82b59cfff23ce8abdba3fbe01c22de53a9e20d850de2e734b06150333",
+    "js/motion.js": "14765883d6ee70fd9d1fab4323006c9ef8eaba623249bf4b132f7c6988828fc9",
+    "js/player-life.js": "eae6f8584be93fc720ef4ccfb102a529500809ee008586b3cb813c34e6f153b8",
+    "js/regions.js": "486c186ec5574e300759abbda0dd619a23eda2d300ec66626ea33c7038ff69af",
+    "js/render.js": "186ec53a845ba2fb38086cb4f2b4e14cc006fef5a11a149c4e8d23710874b4e3",
+    "js/scenes.js": "d44785d99d8c6d3ec8bb3cb9dca33ae50cfd0e98042c7e58585e9d94aad4686f",
+    "js/simulation.js": "7c3d3ed3a32c8b2e37eea8ed452bb0e7ca9c080b2948bb5e83d002e32b4c65e3",
+    "js/storage.js": "f4f9df60fa9899ac725e09974fa3dc685f5ebd7b48cb1b900ee2ef6e1d0b06ee",
+    "js/village.js": "ce20b39d06fd0b1795726e156534d8a63215a61feb788d4423ee1b6f7a4ef6a7",
+    "js/world-index.js": "042c53918f270ac06782d59935901f1e6cf24679903fe477fdd39bda79429bdf",
+    "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+    "assets/manifest.js": "2873ab7812f63ca4c28cac403bc791c356be1367af349ed3593b0e05db2ecbdd"
+  },
+  "priorNaturalEvidence": "validation/natural-population-v018.json",
+  "priorStandardEvidence": "validation/town-v018.json",
+  "limits": "Ordered candidate pruning and cooperative complete-unit scheduling, no economic/population/epidemic rule change. Four10day full model comparisons, historical exhaustive planner and genuine1420 one-day complete model equality/current Chrome support retaining original26standard/four-natural seasonal evidence; those26/four model runs were not newly repeated."
+}

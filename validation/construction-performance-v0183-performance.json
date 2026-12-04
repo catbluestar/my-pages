@@ -1,0 +1,67 @@
+{
+  "status": "passed",
+  "scope": "Three sequential counterbalanced before/after pairs, same genuine1420-person dense save, fixed future RNG314159, city tab, Chrome, one game day. Full model includes logs and chronicle, excluding only gameVersion.",
+  "pairs": [
+    {
+      "pair": 1,
+      "beforeMs": 2276,
+      "afterMs": 2195,
+      "beforeMaxTaskMs": 80,
+      "afterMaxTaskMs": 0,
+      "beforeLongTasks": 6,
+      "afterLongTasks": 0,
+      "beforeMaxRafGapMs": 66.70000000000027,
+      "afterMaxRafGapMs": 33.40000000000009,
+      "underlyingModelEqual": true,
+      "population": 1438,
+      "cash": 2010,
+      "modelSHA256": "f13a20dc9deccf9fadf962d5063472217bcdcfe0758d0589be3732b371b912dc"
+    },
+    {
+      "pair": 2,
+      "beforeMs": 2251,
+      "afterMs": 2211,
+      "beforeMaxTaskMs": 82,
+      "afterMaxTaskMs": 0,
+      "beforeLongTasks": 6,
+      "afterLongTasks": 0,
+      "beforeMaxRafGapMs": 83.40000000000009,
+      "afterMaxRafGapMs": 33.40000000000009,
+      "underlyingModelEqual": true,
+      "population": 1438,
+      "cash": 2010,
+      "modelSHA256": "f13a20dc9deccf9fadf962d5063472217bcdcfe0758d0589be3732b371b912dc"
+    },
+    {
+      "pair": 3,
+      "beforeMs": 2205,
+      "afterMs": 2248,
+      "beforeMaxTaskMs": 77,
+      "afterMaxTaskMs": 0,
+      "beforeLongTasks": 6,
+      "afterLongTasks": 0,
+      "beforeMaxRafGapMs": 66.70000000000027,
+      "afterMaxRafGapMs": 49.90000000000009,
+      "underlyingModelEqual": true,
+      "population": 1438,
+      "cash": 2010,
+      "modelSHA256": "f13a20dc9deccf9fadf962d5063472217bcdcfe0758d0589be3732b371b912dc"
+    }
+  ],
+  "medianBeforeMs": 2251,
+  "medianAfterMs": 2211,
+  "medianTimeReductionPercent": 1.8,
+  "longTaskThresholdMs": 50,
+  "medianBeforeLongTasks": 6,
+  "medianAfterLongTasks": 0,
+  "medianBeforeMaxTaskMs": 80,
+  "medianAfterMaxTaskMs": 0,
+  "medianBeforeMaxRafGapMs": 66.70000000000027,
+  "medianAfterMaxRafGapMs": 33.40000000000009,
+  "limits": [
+    "Single machine, save, and fixed future RNG; no universal performance promise.",
+    "maxTaskMs records only browser LongTasks over50ms;0 means none observed, not zero CPU work.",
+    "Construction spikes remain; only claim measured results, not all slow frames eliminated.",
+    "CPU-profile and early diagnostics excluded from final timing comparison."
+  ]
+}

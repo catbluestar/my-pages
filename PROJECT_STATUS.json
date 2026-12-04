@@ -6,7 +6,7 @@
   "status": "active",
   "currentBatch": {
     "id": "v0.18.3-construction-stalls",
-    "status": "active; targeted exhaustive-planner/cooperative/browser passed, final benchmark/regression pending",
+    "status": "complete local53Node/23Chrome/exhaustive oracle/full model/three-pair responsiveness; public pending",
     "requestedDate": "2026-12-05",
     "scope": [
       "建設工作按完整單位讓出控制權，保留結算順序與新增居民完整性",
@@ -872,13 +872,16 @@
       "id": "construction_stalls_v0183",
       "title": "建設尖峰與選址運算優化",
       "status": "active",
-      "implementation": "implemented, validation in progress",
+      "implementation": "complete",
       "remaining": [
-        "final three-pair responsiveness comparison",
-        "frozen regression/full model equivalence",
-        "GitHub/main/actual Workers validation"
+        "main and actual Workers24source/18Chrome validation"
       ],
-      "evidence": []
+      "evidence": [
+        "validation/construction-performance-v0183.json",
+        "validation/construction-performance-v0183-model-equivalence.json",
+        "validation/construction-performance-v0183-performance.json"
+      ],
+      "verification": "complete local passed"
     }
   ],
   "priorBatchCompletedAt": "2026-11-30T16:33:33.023868+08:00",
