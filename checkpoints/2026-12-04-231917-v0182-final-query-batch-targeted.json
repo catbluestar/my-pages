@@ -1,0 +1,20 @@
+{
+  "phase": "Final synchronous-batch directory + traversal filtering; targeted commerce/hotpath/cooperative passed; final paired benchmark running",
+  "verified": [
+    "Original commerce-integration passed after same-tick membership fix",
+    "hotpath-integration passed including same-count replacement, query batch and exception guard",
+    "cooperative-city-integration:248 yields, full world JSON equal, complete NPCs/cash and guard restored"
+  ],
+  "relatedCommit": "de1141a0632c215fa09fbb533ff623643b40ca15",
+  "evidence": [
+    "tests/hotpath-integration.cjs",
+    "tests/commerce-integration.cjs",
+    "tests/cooperative-city-integration.cjs"
+  ],
+  "nextStep": "最終三組效能完成後，跑凍結52Node／22Chrome及四個10天完整模型；初版失敗／較慢驗證保存在optimization-review-v0182/attempt1與attempt2，不列發布結果。",
+  "schemaVersion": 1,
+  "id": "2026-12-04-231917-v0182-final-query-batch-targeted",
+  "recordedAt": "2026-12-04T23:19:17.158350+08:00",
+  "baseMain": "de1141a0632c215fa09fbb533ff623643b40ca15",
+  "engineeringHead": "de1141a0632c215fa09fbb533ff623643b40ca15"
+}

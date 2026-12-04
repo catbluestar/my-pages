@@ -1,0 +1,96 @@
+{
+  "status": "targeted passed; full regression/public pending",
+  "version": "0.18.2",
+  "recordedAt": "2026-12-04T23:20:13.875617+08:00",
+  "baselineCommit": "de1141a0632c215fa09fbb533ff623643b40ca15",
+  "sourceSHA256": {
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "js/chunks.js": "ee946b58cbdfe98c7691cda64874568adf894d451d6f321cd034e69fa4134e42",
+    "js/city.js": "1995bc50e09d740d874d871f12c62a4eebc31c9b683e19a57e5fbc9c2fcc3867",
+    "js/civilization.js": "fa727d31f908b75c9f65390b3293014f014c125e7edb9e79ac190de0ad17ad0a",
+    "js/clock.js": "ebab7a56679b99634ea8ca9d75060452128bd27fc26ca712b64311e656f4aa37",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/economy.js": "b899bce92e1df8fe18077c1f90ce6942c33dca9bc144b086ee5d3f2e22f9af74",
+    "js/game.js": "958da9fc96f87f16e40a2866a738ab57794239cbad27fffeaaa8162c79747316",
+    "js/input.js": "9b896a835e32d26f926306813e8f4c0345b4717daa8f5eeaf1927acb9bd7bbf6",
+    "js/interface.js": "314c68c82b59cfff23ce8abdba3fbe01c22de53a9e20d850de2e734b06150333",
+    "js/motion.js": "14765883d6ee70fd9d1fab4323006c9ef8eaba623249bf4b132f7c6988828fc9",
+    "js/player-life.js": "eae6f8584be93fc720ef4ccfb102a529500809ee008586b3cb813c34e6f153b8",
+    "js/regions.js": "486c186ec5574e300759abbda0dd619a23eda2d300ec66626ea33c7038ff69af",
+    "js/render.js": "186ec53a845ba2fb38086cb4f2b4e14cc006fef5a11a149c4e8d23710874b4e3",
+    "js/scenes.js": "d44785d99d8c6d3ec8bb3cb9dca33ae50cfd0e98042c7e58585e9d94aad4686f",
+    "js/simulation.js": "7c3d3ed3a32c8b2e37eea8ed452bb0e7ca9c080b2948bb5e83d002e32b4c65e3",
+    "js/storage.js": "f4f9df60fa9899ac725e09974fa3dc685f5ebd7b48cb1b900ee2ef6e1d0b06ee",
+    "js/village.js": "ce20b39d06fd0b1795726e156534d8a63215a61feb788d4423ee1b6f7a4ef6a7",
+    "js/world-index.js": "042c53918f270ac06782d59935901f1e6cf24679903fe477fdd39bda79429bdf",
+    "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+    "assets/manifest.js": "2873ab7812f63ca4c28cac403bc791c356be1367af349ed3593b0e05db2ecbdd",
+    "styles/game.css": "c917b3df2a32c87a992d66c1bc5a64ece228df803008d8e798c368c8d1538d7e",
+    "index.html": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76"
+  },
+  "targetedPrograms": [
+    "tests/hotpath-integration.cjs",
+    "tests/commerce-integration.cjs",
+    "tests/cooperative-city-integration.cjs"
+  ],
+  "correctness": [
+    "Same-tick insertion/removal and same-size replacement checked outside synchronous batches",
+    "Stable shop ties and legacy inferred types; stock/price/solvency/opening hours not cached",
+    "Original trade fixture passes unchanged; 8cities/1000 artificial residents,248 yields, complete JSON and cash preserved, guard depth restored before every yield",
+    "Dense/stream boundaries and well obstruction respected"
+  ],
+  "performance": {
+    "status": "passed",
+    "scope": "Three sequential counterbalanced before/after pairs, same genuine1420-person dense save, fixed future RNG314159, city tab, Chrome, one game day. Full model includes logs and chronicle, excluding only gameVersion.",
+    "pairs": [
+      {
+        "pair": 1,
+        "beforeMs": 12140,
+        "afterMs": 6981,
+        "beforeMaxTaskMs": 239,
+        "afterMaxTaskMs": 245,
+        "underlyingModelEqual": true,
+        "population": 1438,
+        "cash": 2010,
+        "modelSHA256": "f13a20dc9deccf9fadf962d5063472217bcdcfe0758d0589be3732b371b912dc"
+      },
+      {
+        "pair": 2,
+        "beforeMs": 20218,
+        "afterMs": 9191,
+        "beforeMaxTaskMs": 323,
+        "afterMaxTaskMs": 294,
+        "underlyingModelEqual": true,
+        "population": 1438,
+        "cash": 2010,
+        "modelSHA256": "f13a20dc9deccf9fadf962d5063472217bcdcfe0758d0589be3732b371b912dc"
+      },
+      {
+        "pair": 3,
+        "beforeMs": 15396,
+        "afterMs": 7288,
+        "beforeMaxTaskMs": 307,
+        "afterMaxTaskMs": 247,
+        "underlyingModelEqual": true,
+        "population": 1438,
+        "cash": 2010,
+        "modelSHA256": "f13a20dc9deccf9fadf962d5063472217bcdcfe0758d0589be3732b371b912dc"
+      }
+    ],
+    "medianBeforeMs": 15396,
+    "medianAfterMs": 7288,
+    "medianTimeReductionPercent": 52.7,
+    "limits": [
+      "Single machine, save, and fixed future RNG; no universal performance promise.",
+      "Construction spikes remain; only claim measured results, not all slow frames eliminated.",
+      "CPU-profile and early diagnostics excluded from final timing comparison."
+    ]
+  },
+  "limits": [
+    "Full52Node/22Chrome/four-model final regression and actual public Workers validation still pending",
+    "Synthetic601-shop catalog and8city1000 fixture are not natural growth evidence",
+    "No art/entry/deployment change; construction spikes remain",
+    "Initial stale-membership and slow-key-check attempts archived locally, not used for final timings"
+  ]
+}

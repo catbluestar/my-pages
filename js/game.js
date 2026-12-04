@@ -1,5 +1,5 @@
 'use strict';
-const GENESIS_VERSION='0.18.1';
+const GENESIS_VERSION='0.18.2';
 const assets=GenesisAssets.create(GENESIS_ASSETS, Image), motion=GenesisMotion.create(), indoorMotion=GenesisMotion.create(), clockScheduler=GenesisClock.create(), art=GenesisArt.create(),sound=GenesisAudio.create(window,localStorage);
 
 const $=id=>document.getElementById(id), canvas=$('map'),ctx=canvas.getContext('2d'),S=24;
@@ -24,6 +24,7 @@ let forestry=GenesisForestry.create(),forestryNextCheck=Infinity,forestryRevisio
 const forestryQueues=new Map();
 
 const blocked=['water','tree','pasture','warehouse','house','rock','fence','wall','hall','building-part',...Object.keys(shopDefs)];
+const blockedTypes=new Set(blocked);
 const isShop=t=>Object.prototype.hasOwnProperty.call(shopDefs,t);
 const moves=[[1,0],[-1,0],[0,1],[0,-1]];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -31,7 +32,7 @@ const minutes=()=>480+time*10+minutePart, hour=()=>Math.floor(minutes()%1440/60)
 const phase=()=>hour()<5||hour()>=20?'夜晚':hour()<7?'黎明':hour()>=17?'黃昏':'白天';
 const businessHours=()=>hour()>=7&&hour()<20;
 const stamp=()=>String(hour()).padStart(2,'0')+':'+String(minutes()%60).padStart(2,'0');
-const at=(x,y)=>chunkWorld.get(x,y)||world[y*W+x], inside=(x,y)=>x>=0&&y>=0&&x<W&&y<H, walk=(x,y)=>{if(!inside(x,y))return false;const tile=at(x,y);return !blocked.includes(tile.type)&&!tile.urbanObstacle};
+const at=(x,y)=>chunkWorld.get(x,y)||world[y*W+x], inside=(x,y)=>x>=0&&y>=0&&x<W&&y<H, walk=(x,y)=>{if(!inside(x,y))return false;const tile=at(x,y);return !blockedTypes.has(tile.type)&&!tile.urbanObstacle};
 
 function note(t){logs.unshift(t);logs=logs.slice(0,18)}
 function invalidate(blockingChanged=true){if(!GenesisStream.is(world))invalidateRenderTerrain();worldIndexDirty=true;worldRevision++;cache={};if(blockingChanged){flows.clear();terrainRevision++}}

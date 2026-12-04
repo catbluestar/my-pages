@@ -1,0 +1,18 @@
+{
+  "phase": "Shared business directory and reduced navigation checks implemented; targeted behavior passed; benchmark/full regression pending",
+  "verified": [
+    "610檔v0.18.1本機與main基線hash相同，另存不可變完整baseline",
+    "新增hotpath-integration通過：601人工商鋪僅掃描一次、順序／舊類型、同tick停復業、跨城、建店／新世界／讀檔、密集／串流障礙與邊界；不是自然人口證據",
+    "初步同自然1420存檔固定亂數完整世界相同；三組正式效能對比與完整回歸進行中"
+  ],
+  "evidence": [
+    "tests/hotpath-integration.cjs"
+  ],
+  "relatedCommit": "de1141a0632c215fa09fbb533ff623643b40ca15",
+  "nextStep": "完成三組同存檔交錯效能、四個模型等價及凍結完整Node／Chrome；再提交、main發布及驗實際Workers。不得重生舊世界、改經濟／人口機率或正式PNG。",
+  "schemaVersion": 1,
+  "id": "2026-12-04-230950-v0182-hotpath-targeted",
+  "recordedAt": "2026-12-04T23:09:50.567491+08:00",
+  "baseMain": "de1141a0632c215fa09fbb533ff623643b40ca15",
+  "engineeringHead": "de1141a0632c215fa09fbb533ff623643b40ca15"
+}

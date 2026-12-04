@@ -5,15 +5,14 @@
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
   "status": "active",
   "currentBatch": {
-    "id": "v0.18.1-chronicle-jump",
-    "status": "complete; published main and actual Workers24files/16Chrome passed",
+    "id": "v0.18.2-city-performance",
+    "status": "active; targeted behavior passed, benchmark/full regression pending",
     "requestedDate": "2026-12-04",
     "scope": [
-      "城市重大事件：建城、疫情、科技、跨水及公共中心，存檔／備份與舊檔相容",
-      "提高時間跳躍速度、保持逐分鐘模擬、可取消與UI回應"
-    ],
-    "publishedCommit": "861ba24453cc9eb51418eb644b827de8438980a9",
-    "completedAt": "2026-12-04T16:06:45.475268+08:00"
+      "共用商鋪種類／城市索引，保留即時停業／營業與價格／存貨判斷",
+      "減少尋路已走訪地格與通行判斷，保持相同路線及逐分鐘模擬",
+      "真千人存檔完整世界等價、同機交錯效能量測、存檔／舊玩法／手機驗收與公開發布"
+    ]
   },
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "items": [
@@ -853,6 +852,18 @@
       ],
       "verification": "complete local and public passed",
       "publishedCommit": "861ba24453cc9eb51418eb644b827de8438980a9"
+    },
+    {
+      "id": "city_performance_v0182",
+      "title": "千人城市商鋪查找與尋路效能",
+      "status": "active",
+      "implementation": "implemented, validation in progress",
+      "remaining": [
+        "complete model equivalence",
+        "frozen regression and natural saved world browser",
+        "GitHub and actual public Workers verification"
+      ],
+      "evidence": []
     }
   ],
   "priorBatchCompletedAt": "2026-11-30T16:33:33.023868+08:00",

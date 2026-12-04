@@ -229,3 +229,9 @@ cityEconomySteps按工作時間讓出瀏覽器，updateCityEconomy仍完整同�
 GenesisChronicle純資料在civilization.js，runtime在simulation.js，資料chronicle隨snapshot／IndexedDB／JSON保存，舊檔缺欄位可遷移。只在成功建城／事件轉折／科技／橋頭／中心完成時記錄；不在render、snapshot或UI新增事件、不消耗世界亂數。1000筆保留與20筆分頁分開，未知舊日期明示未知；字串使用textContent。
 
 jumpDays保持1440分鐘／日及完整tick；MessageChannel工作讓出僅用於跳躍，普通時計保持。跳躍持有操作鎖，不可跨yield遺留其他城市資源或部分居民集合；取消後仍完成當前tick，恢復原暫停與disabled狀態。減少跳躍期間重複畫面／報表，不省略需求、生產或移動。比較效能固定相同真實存檔及後續亂數，保留未固定亂數試跑作診斷。變動僅記錄／排程時，可用完整模型等價＋原來源SHA保留既有自然／標準長測，清楚註明未重跑；經濟或人口規則真變更則重新長測。
+
+## v0.18.2 商鋪索引與尋路效能
+
+economy.js的shopDirectory只索引種類／城市／穩定ID順序；停業、營業時段、庫存、報價及付款仍即時判斷。同步withShopDirectory只包住一次generator.next或同步updateCityEconomy，finally必須在yield前恢復depth；不能跨瀏覽器回呼信任快取。批次外比對完整有序keys，必須處理同tick增刪及相同數量換ID；buildShop成功後立即失效，世界／tick／revision變更重建。既有店鋪改type或city須invalidate；位置／庫存／commerce不是索引分類，不快取其交易結果。
+
+walk沿用全部阻擋類型及urbanObstacle；尋路先略過已訪或非更短距離，再檢查通行，保留moves順序與同距離選擇，不縮減路線搜尋範圍或NPC更新。修改後驗hotpath-integration、原commerce-integration與cooperative-city-integration，要求每個yield的depth為0、完整JSON及金流相同；人工601店／8城1000人不是自然成長證據。最終效能只引用最終凍結來源的對比，失敗試跑保留但不列發布數據。

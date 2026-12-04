@@ -1,6 +1,6 @@
 'use strict';
 const economySliceStats={slices:0,maxMs:0,totalMs:0};
-function updateCityEconomy(){for(const slice of cityEconomySteps(false)){} }
+function updateCityEconomy(){return withShopDirectory(()=>{for(const slice of cityEconomySteps(false)){} })}
 function* cityEconomySteps(cooperative=false){const night=phase()==='夜晚';updateCityOutbreak();prepareVillageResidents(npcs);adaptVillageJobs();
 const water=cities[activeCity].waterSupply??100, cold=coldWeather();
 const waterStress=Math.max(0,(55-water)/55);
@@ -273,7 +273,39 @@ function advanceLocalFreightArrivals(){
 }
 
 // Runtime adapter: extracted without changing function bodies or shared state.
-const kind=id=>shops[id]?.type||id,def=id=>shopDefs[kind(id)],ofType=t=>Object.keys(shops).filter(id=>kind(id)===t);
+const kind=id=>shops[id]?.type||id,def=id=>shopDefs[kind(id)];
+// Membership is shared; live opening hours, stock, prices and solvency are not.
+// Keep Object.keys order so equal-price/distance choices retain their old ties.
+let shopDirectoryCache=null,shopDirectoryDepth=0;
+const shopDirectoryStats={rebuilds:0,scanned:0,keyChecks:0};
+// Only a synchronous simulation slice may trust the directory. The guard is
+// restored even on errors and before any generator yield/browser interaction.
+function withShopDirectory(fn){
+ shopDirectory();shopDirectoryDepth++;
+ try{return fn()}finally{shopDirectoryDepth--}
+}
+function shopDirectory(){
+ let entry=shopDirectoryCache;
+ const current=entry&&entry.source===shops&&entry.tick===time&&entry.revision===worldRevision;
+ if(current&&shopDirectoryDepth)return entry;
+ const ids=Object.keys(shops);shopDirectoryStats.keyChecks++;
+ // Plain-object callers can add/remove a branch in the same tick. Check keys
+ // before reusing membership; only changed membership rereads shop records.
+ if(current&&entry.ids.length===ids.length){
+  let same=true;for(let i=0;i<ids.length;i++)if(entry.ids[i]!==ids[i]){same=false;break}
+  if(same)return entry;
+ }
+ entry={source:shops,tick:time,revision:worldRevision,ids,types:new Map(),cities:new Map()};
+ for(const id of ids){
+  const type=kind(id),city=shops[id].city||'capital';
+  if(!entry.types.has(type))entry.types.set(type,[]);entry.types.get(type).push(id);
+  if(!entry.cities.has(city))entry.cities.set(city,new Map());const local=entry.cities.get(city);
+  if(!local.has(type))local.set(type,[]);local.get(type).push(id);
+  shopDirectoryStats.scanned++;
+ }
+ shopDirectoryStats.rebuilds++;return shopDirectoryCache=entry;
+}
+function ofType(type){return shopDirectory().types.get(type)?.slice()||[]}
 
 function townHallReserve(){
  const city=cities[activeCity],key=activeCity+':hallReserve';let entry=cache[key];
@@ -309,7 +341,7 @@ function assignOwner(id) {
   note(n.name+' 經營'+def(id).name);
 }
 
-function buildShop(type){nearestShopLists.clear();let d=shopDefs[type],p=construct(type,d.cost);if(!p)return false;let cash=Math.min(80,Math.max(0,treasury-townHallReserve()));treasury-=cash;let id=shops[type]?type+'-'+nextShop++:type;shops[id]={type,city:activeCity,x:p.x,y:p.y,stock:Object.fromEntries(d.goods.map(g=>[g.key,0])),cash,sales:0,owner:null};GenesisCommerce.ensure(shops[id],time);note('第 '+day()+' 天 '+stamp()+'｜'+d.name+' 開幕');assignOwner(id);return true}
+function buildShop(type){nearestShopLists.clear();let d=shopDefs[type],p=construct(type,d.cost);if(!p)return false;let cash=Math.min(80,Math.max(0,treasury-townHallReserve()));treasury-=cash;let id=shops[type]?type+'-'+nextShop++:type;shops[id]={type,city:activeCity,x:p.x,y:p.y,stock:Object.fromEntries(d.goods.map(g=>[g.key,0])),cash,sales:0,owner:null};shopDirectoryCache=null;GenesisCommerce.ensure(shops[id],time);note('第 '+day()+' 天 '+stamp()+'｜'+d.name+' 開幕');assignOwner(id);return true}
 
 function logistics(){localLogistics()}
 

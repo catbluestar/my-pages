@@ -248,7 +248,7 @@ function developUrbanTown(){
 }
 
 // Runtime integration with the existing simulation. All persistent data stays plain JSON.
-function localOfType(type){return ofType(type).filter(id=>(shops[id].city||'capital')===activeCity&&shops[id].commerce?.status!=='closed')}
+function localOfType(type){return (shopDirectory().cities.get(activeCity)?.get(type)||[]).filter(id=>shops[id].commerce?.status!=='closed')}
 let territoryOwner=null,territoryWidth=0,territoryHeight=0,territoryKeys=[],territoryCells;
 const territoryStreamCells=new Map();let territoryList=[];
 function cityAt(x,y){const owner=world?.[y*W+x]?.city;return owner&&cities[owner]?owner:territoryAt(x,y)}

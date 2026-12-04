@@ -20,7 +20,7 @@ for(const id of Object.keys(cities)){
  prepareRemoteCohort(cities[id],members,currentCityTier);const work=cityEconomySteps(minuteDriven);let completed=false,cityWorkMs=0;
  while(!completed){
   const sliceStart=performance.now();
-  try{completed=withCity(id,()=>{npcs=members;const result=work.next();if(result.done&&time%144===0){syncCity();const unlocked=GenesisCivilization.daily(cities[id],npcs,Object.values(shops).filter(sh=>(sh.city||'capital')===id));if(unlocked){note(cities[id].name+' 研發完成：'+GenesisCivilization.technologies[unlocked].name);recordMajorEvent('research','research:'+id+':'+unlocked,id,cities[id].name+'研發完成：'+GenesisCivilization.technologies[unlocked].name,cities[id])}}return result.done})}
+  try{completed=withCity(id,()=>{npcs=members;const result=withShopDirectory(()=>work.next());if(result.done&&time%144===0){syncCity();const unlocked=GenesisCivilization.daily(cities[id],npcs,Object.values(shops).filter(sh=>(sh.city||'capital')===id));if(unlocked){note(cities[id].name+' 研發完成：'+GenesisCivilization.technologies[unlocked].name);recordMajorEvent('research','research:'+id+':'+unlocked,id,cities[id].name+'研發完成：'+GenesisCivilization.technologies[unlocked].name,cities[id])}}return result.done})}
   finally{npcs=allResidents;cityWorkMs+=performance.now()-sliceStart}
   // withCity is fully synchronous and restores the active-city accounts before
   // each browser yield. Saving/editing remains locked until the complete tick.
