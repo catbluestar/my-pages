@@ -1,0 +1,82 @@
+{
+  "status": "passed",
+  "excludedFields": [
+    "gameVersion",
+    "chronicle"
+  ],
+  "logsIncluded": true,
+  "unchangedJavaScriptSHA256": {
+    "assets/manifest.js": "2873ab7812f63ca4c28cac403bc791c356be1367af349ed3593b0e05db2ecbdd",
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "js/chunks.js": "ee946b58cbdfe98c7691cda64874568adf894d451d6f321cd034e69fa4134e42",
+    "js/city.js": "1995bc50e09d740d874d871f12c62a4eebc31c9b683e19a57e5fbc9c2fcc3867",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/economy.js": "581491c3a4b14ccc2af26103734d4f508d0858a13eab81b581d4ef0c5bf3ed3d",
+    "js/interface.js": "314c68c82b59cfff23ce8abdba3fbe01c22de53a9e20d850de2e734b06150333",
+    "js/motion.js": "4bb129aaa8cc7efeb0fff48a34eb48db954808d313f304a387243697d7d9667a",
+    "js/render.js": "186ec53a845ba2fb38086cb4f2b4e14cc006fef5a11a149c4e8d23710874b4e3",
+    "js/scenes.js": "d44785d99d8c6d3ec8bb3cb9dca33ae50cfd0e98042c7e58585e9d94aad4686f",
+    "js/village.js": "ce20b39d06fd0b1795726e156534d8a63215a61feb788d4423ee1b6f7a4ef6a7",
+    "js/world-index.js": "042c53918f270ac06782d59935901f1e6cf24679903fe477fdd39bda79429bdf",
+    "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242"
+  },
+  "samples": [
+    {
+      "seed": 1,
+      "stream": false,
+      "days": 10,
+      "same": true,
+      "firstDifference": null,
+      "population": 43,
+      "cash": 2010,
+      "valid": true,
+      "journalEntries": 3,
+      "wallMilliseconds": 4905,
+      "modelSHA256": "c4f7853fa4e33f5a0f95f09aef398102067ff6cb6bd1343b0a8306b5dbc1acbe"
+    },
+    {
+      "seed": 2,
+      "stream": false,
+      "days": 10,
+      "same": true,
+      "firstDifference": null,
+      "population": 43,
+      "cash": 2010,
+      "valid": true,
+      "journalEntries": 4,
+      "wallMilliseconds": 5883,
+      "modelSHA256": "6d90bea37df63e313b4343a95686826255fbd51cc5a75753bedceb2689e85c38"
+    },
+    {
+      "seed": 3,
+      "stream": false,
+      "days": 10,
+      "same": true,
+      "firstDifference": null,
+      "population": 43,
+      "cash": 2010,
+      "valid": true,
+      "journalEntries": 3,
+      "wallMilliseconds": 4230,
+      "modelSHA256": "6a216f836d4838147271dad74cff78d18695cecc97e64daf16fba7efaf68d7ac"
+    },
+    {
+      "seed": 1,
+      "stream": true,
+      "days": 10,
+      "same": true,
+      "firstDifference": null,
+      "population": 43,
+      "cash": 2010,
+      "valid": true,
+      "journalEntries": 3,
+      "wallMilliseconds": 10804,
+      "modelSHA256": "218151e3044584531ce415b54fcfe7816953ef449be50c2acaadd57249261ab8"
+    }
+  ],
+  "largeRealChromeJumpModelSHA256": "cd656a2dc8e82d01f8a6a57cc991111048d1a3812bf716d172eaebe66c954cc7",
+  "priorNaturalEvidence": "validation/natural-population-v018.json",
+  "priorStandardEvidence": "validation/town-v018.json",
+  "limits": "The complete economic/population/event rules are retained. Four new10day projection comparisons and genuine1420 save/browser checks support reusing old26standard/four-natural seasonal evidence; no fresh four120day natural runs are claimed."
+}
