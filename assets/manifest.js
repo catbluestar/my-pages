@@ -113,6 +113,15 @@ artManifest.props['cargo-crate']=artFile('F','assets/props/cargo-crate.png',32,3
 receivedArtFiles.add('assets/terrain/grass-refined.png');
 artManifest.terrain['grass-refined']=artFile('G','assets/terrain/grass-refined.png',64,64,4,1,{needsAlpha:false,approvedUsage:'2x2-world-surface'});
 
+// v0.18 accepted ChatGPT town originals: exact GitHub bytes, native/source
+// comparison and actual four-town Chrome review; standalone props stay whole.
+for(const id of ['urban-main-road','urban-plaza']){
+ receivedArtFiles.add('assets/terrain/'+id+'.png');artManifest.terrain[id]=artFile('H','assets/terrain/'+id+'.png',32,32,4,1,{needsAlpha:false,approvedUsage:'interchangeable-town-surface'});
+}
+for(const [id,height]of [['urban-bench',48],['urban-well',80],['urban-log-stack',48],['urban-ore-cart',48],['urban-grain-sacks',48]]){
+ receivedArtFiles.add('assets/props/'+id+'.png');artManifest.props[id]=artFile('H','assets/props/'+id+'.png',64,height,1,1,{standalone:true,safeInset:4,anchorX:32,anchorY:height-4,reviewStructure:'complete-town-object'});
+}
+
 const artSpecs=[];window.GENESIS_ART_FILES=artSpecs;
 for(const [group,entries] of Object.entries(artManifest))for(const [id,d] of Object.entries(entries))if(d.batch){
   let file=artSpecs.find(f=>f.path===d.src);

@@ -387,8 +387,9 @@ function findConstructionSite(type,occupied,houseSize=2,allowWoodland=false) {
   for(const {x,y}of constructionCells()){constructionSearchStats.lastCells++;
     const p={x,y},tile=at(x,y);
     const woodland=(commercial||allowWoodland)&&tile.type==='tree'&&(!tile.zone||tile.zone==='auto');
-    if(cityAt(x,y)!==activeCity||(tile.type!=='grass'&&!woodland)||tile.urbanRole||tile.streetLamp||occupied.has(y*W+x)||
+    if(cityAt(x,y)!==activeCity||(tile.type!=='grass'&&!woodland)||tile.urbanRole||tile.urbanFeature||tile.streetLamp||occupied.has(y*W+x)||
        !GenesisCity.accepts(tile,type)||housingReservation(x,y))continue;
+    if(urbanKeepWaterfront(type,x,y,houseSize))continue;
     let street=[];
     if(type==='house'){
       if(!residentialLot(x,y,houseSize,activeCity,occupied,allowWoodland))continue;
@@ -652,12 +653,12 @@ function initializeGrowthPlanning(missingOnly=false){
   if(d<4)return 'public';
   let a=dx,b=dy;for(let i=0;i<plan.rotation;i++){const old=a;a=-b;b=old}
   if(plan.form==='mining'&&a>3&&Math.abs(b)<8||plan.form==='woodland'&&a< -3&&Math.abs(b)<8)return 'industry';
-  if(b< -5)return 'agriculture';if(dy>2)return 'residential';return 'commercial';
+  if(b< -5)return 'agriculture';if(b>2)return 'residential';return 'commercial';
  }
  function score(plan,type,p){
   const hub=nearest(plan,p);if(!hub)return 0;const d=distance(hub,p);
   if(['farm','pasture'].includes(type))return Math.max(0,10-d)*9+Math.max(0,d-15)*.3;
-  if(type==='house')return Math.max(0,5-d)*8+Math.max(0,d-12)*.25;
+  if(type==='house')return Math.max(0,5-d)*8+Math.max(0,d-10)*.85;
   if(['market','hall','school','clinic','library'].includes(type))return Math.max(0,d-5)*2;
   if(['smith','warehouse','tailor'].includes(type))return Math.max(0,5-d)*5;
   return Math.max(0,d-8)*.8;
@@ -670,22 +671,36 @@ function initializeGrowthPlanning(missingOnly=false){
  }
  function validState(data){
   const integer=v=>Number.isSafeInteger(v)&&v>=0,point=p=>p&&integer(p.x)&&integer(p.y)&&p.x<data.W&&p.y<data.H;
+  const text=(v,n=120)=>typeof v==='string'&&v.length>0&&v.length<=n,limit=data.W*data.H,allHubs=new Map();
   for(const c of Object.values(data.cities||{})){
-   const p=c.urbanPlan;if(p==null)continue;
-   if(p.version!==1||!forms[p.form]||!integer(p.rotation)||p.rotation>3||!integer(p.adoptedAt)||typeof p.legacy!=='boolean'||!point(p.origin)||!integer(p.nextHub)||p.nextHub<1||!Number.isSafeInteger(p.lastReviewAt)||p.lastReviewAt< -144||!Number.isSafeInteger(p.lastBuiltAt)||p.lastBuiltAt< -144||!integer(p.surveyCursor)||!integer(p.woodSpent)||!integer(p.farmsMoved)||typeof p.status!=='string'||p.status.length>200)return false;
-   if(!Array.isArray(p.hubs)||!Array.isArray(p.streets)||!Array.isArray(p.blocks)||!Array.isArray(p.history)||p.history.length>128)return false;
+   if(!c||typeof c!=='object')return false;const p=c.urbanPlan;if(p==null)continue;
+   if(p.version!==1||!Object.hasOwn(forms,p.form)||!integer(p.rotation)||p.rotation>3||!integer(p.adoptedAt)||typeof p.legacy!=='boolean'||!point(p.origin)||!integer(p.nextHub)||p.nextHub<1||!Number.isSafeInteger(p.lastReviewAt)||p.lastReviewAt< -144||!Number.isSafeInteger(p.lastBuiltAt)||p.lastBuiltAt< -144||!integer(p.surveyCursor)||!integer(p.woodSpent)||!integer(p.farmsMoved)||!text(p.status,200))return false;
+   if(!Array.isArray(p.hubs)||p.hubs.length>limit||!Array.isArray(p.streets)||p.streets.length>limit||!Array.isArray(p.blocks)||p.blocks.length>limit||!Array.isArray(p.history)||p.history.length>128)return false;
    for(const key of ['workAnchor','farmAnchor','bank'])if(p[key]!=null&&!point(p[key]))return false;
-   const ids=new Set();for(const h of p.hubs){if(!point(h)||typeof h.id!=='string'||ids.has(h.id)||typeof h.name!=='string'||h.name.length>60||typeof h.active!=='boolean'||![3,5].includes(h.size)||!integer(h.openedAt)||!integer(h.visits)||!integer(h.marketVisits)||typeof h.primary!=='boolean')return false;ids.add(h.id)}
-   for(const s of p.streets)if(typeof s.id!=='string'||typeof s.name!=='string'||s.name.length>60||!integer(s.knownSince)||s.builtAt!==null&&!integer(s.builtAt)||!Array.isArray(s.path)||!s.path.length||!s.path.every(point))return false;
-   for(const b of p.blocks)if(typeof b.id!=='string'||!ids.has(b.hub)||!integer(b.frontY)||b.frontY>=data.H||!Array.isArray(b.homes)||!b.homes.every(point)||!Array.isArray(b.yards)||!b.yards.every(point))return false;
-   if(p.history.some(h=>!h||!integer(h.tick)||!point(h)||typeof h.kind!=='string'||typeof h.text!=='string'||h.text.length>300))return false;
+   if(p.projectCursor!=null&&(!integer(p.projectCursor)||p.projectCursor>5))return false;
+   if(p.forestBelt!=null&&(!point(p.forestBelt)||!integer(p.forestBelt.trees)))return false;
+   if(p.promenade!=null&&(!point(p.promenade)||!integer(p.promenade.length)||p.promenade.length>12))return false;
+   const ids=new Set();for(const h of p.hubs){
+    if(!point(h)||!text(h.id)||ids.has(h.id)||allHubs.has(h.id)||!text(h.name,60)||typeof h.active!=='boolean'||![3,5].includes(h.size)||!integer(h.openedAt)||!integer(h.visits)||!integer(h.marketVisits)||typeof h.primary!=='boolean')return false;
+    for(const key of ['well','industryDetail'])if(h[key]!=null&&!point(h[key]))return false;
+    if(h.historicAt!=null&&!integer(h.historicAt))return false;
+    ids.add(h.id);allHubs.set(h.id,c.id);
+   }
+   const streets=new Set();for(const s of p.streets){if(!s||!text(s.id)||streets.has(s.id)||!text(s.name,60)||!integer(s.knownSince)||s.builtAt!==null&&!integer(s.builtAt)||!Array.isArray(s.path)||!s.path.length||s.path.length>limit||!s.path.every(point))return false;streets.add(s.id)}
+   const blocks=new Set();for(const b of p.blocks){if(!b||!text(b.id)||blocks.has(b.id)||!ids.has(b.hub)||!integer(b.frontY)||b.frontY>=data.H||!Array.isArray(b.homes)||b.homes.length>limit||!b.homes.every(point)||!Array.isArray(b.yards)||b.yards.length>limit||!b.yards.every(point))return false;blocks.add(b.id)}
+   if(p.history.some(h=>!h||!integer(h.tick)||!point(h)||!text(h.kind,40)||!text(h.text,300)))return false;
   }
   for(const [,t]of(data.world||[]).entries()){
+   if(!t)return false;
    if(t.urbanRole!=null&&!['square','main','lane','yard','promenade'].includes(t.urbanRole))return false;
    if(t.urbanFeature!=null&&!['bench','well','log-stack','ore-cart','grain-sacks'].includes(t.urbanFeature))return false;
    if(t.urbanObstacle!=null&&typeof t.urbanObstacle!=='boolean')return false;
+   if(t.urbanHub!=null&&(!text(t.urbanHub)||!allHubs.has(t.urbanHub)))return false;
   }
-  for(const n of data.npcs||[])if(n.urbanVisit!=null&&(!n.urbanVisit||typeof n.urbanVisit.hub!=='string'||!integer(n.urbanVisit.day)||!['rest','market'].includes(n.urbanVisit.activity)))return false;
+  for(const n of data.npcs||[]){
+   if(n.urbanMealDay!=null&&!integer(n.urbanMealDay)||n.urbanRestDay!=null&&!integer(n.urbanRestDay))return false;
+   const v=n.urbanVisit;if(v!=null&&(!v||!text(v.hub)||!allHubs.has(v.hub)||!integer(v.day)||!['rest','market'].includes(v.activity)||v.arrived!=null&&typeof v.arrived!=='boolean'||v.until!=null&&!integer(v.until)||v.shop!=null&&!text(v.shop)))return false;
+  }
   return true;
  }
  root.GenesisUrban={forms,create,nearest,zone,score,record,validState,distance};

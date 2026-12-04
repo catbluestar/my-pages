@@ -1,0 +1,43 @@
+{
+  "phase": "GitHub art delivery fixed and received; current v0.18 game regression and visual review active, not a main release",
+  "verified": [
+    "指定美術對話實際選取GitHub外掛後恢復讀寫；16原始檔已從真正commit add360d逐檔讀回且Git blob一致",
+    "7 PNG均通過獨立CRC／zlib／RGBA、原稿逐像素一致、透明邊／完整格線與道路16配對平鋪；完整來源僅驗hash，不執行",
+    "城鎮專項含四型、付費中心／街道／入口／街坊／庭院與實際交易／休憩、舊檔、副中心、地形復原、公庫籌備與正常20天中心群通過",
+    "城市分段運算1450分鐘同步／非同步全世界JSON完全相同、正常出生與存檔等待完整tick通過"
+  ],
+  "evidence": [
+    "town-review-v018/github-tool-diagnosis.json",
+    "town-review-v018/native-art-verification.json",
+    "town-review-v018/town-target-phase3-final3.log",
+    "town-review-v018/phase4-source.json"
+  ],
+  "completed": [
+    "恢復GitHub正式交付；停止所有桌面／預設瀏覽器下載及替代編碼搬運",
+    "已把卡關排除與切換受支援方案規則寫入AGENTS.md"
+  ],
+  "notYetVerified": [
+    "本輪7圖在真Chrome世界中的獨立美術目視與正式接受",
+    "最終來源全部回歸與26標準模型／三seed+stream自然千人",
+    "最終main與正式站發布；目前main保持e185"
+  ],
+  "nextStep": "確認四型真Chrome結果與七圖世界尺度／完整性，接受後凍結來源跑完整回歸、多seed26樣本與自然千人。工程分支保存，全部五方向驗收完才發布main。",
+  "doNotRedo": [
+    "不要再傳ZIP／base64／PNG資料載體，不使用桌面或瀏覽器預設下載",
+    "正式美術仍由原指定ChatGPT製作，不向程式專案發想傳訊",
+    "動物降臨備案不得實作，保護index及部署／舊城"
+  ],
+  "relatedCommits": {
+    "material": "add360dbbe7ec1e105e691f5f984ccac4aaa705d",
+    "engineering": "8d4f35ced6f6dd1f37d3fdb4620c9226cb499c4e"
+  },
+  "schemaVersion": 1,
+  "id": "2026-12-04-091544-v018-github-restored-native7-received",
+  "recordedAt": "2026-12-04T09:15:44.793479+08:00",
+  "baseMain": "e18526dfe735abbe543531df71465a3dc2af4187",
+  "engineeringHead": "8d4f35ced6f6dd1f37d3fdb4620c9226cb499c4e",
+  "overallPending": [
+    "display_quality",
+    "town_life_v018"
+  ]
+}

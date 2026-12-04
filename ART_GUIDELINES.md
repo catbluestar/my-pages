@@ -210,3 +210,8 @@ ChatGPT 產出素材後由使用者或可用工具交給 Codex 工作區；未�
 指定ChatGPT素材分支8e41497a26a02f19317ea10ab9a39f6a29956784已真實收到19份原bytes（8PNG、8RGBA原稿、完整壓縮繪製來源、ledger及比較頁）。獨立重算全部Git blob、CRC／zlib／RGBA、實際bytes與SHA256、bbox及4px邊界、原稿逐像素與bytes、普通／雪景alpha均通過；未執行美術繪製程式。修正前5097a37f缺陷證據保留。
 
 真Chrome在原尺寸及36×54旁列原成熟樹檢視：新幼樹輪廓完整，但葉叢／樹幹材質較平、雪帶偏幾何，尚未品質接受及啟用。這是品質候選，不宣稱正式美術升級；本版沿用已接受完整樹PNG按生長縮放。來源／逐件重驗：[validation/forest-art-v017-corrected-review.json](validation/forest-art-v017-corrected-review.json)。
+
+
+## v0.18 已接受的城鎮素材契約
+
+來源為指定ChatGPT「圖書館素材上傳驗證」，GitHub素材提交add360dbbe7ec1e105e691f5f984ccac4aaa705d。urban-main-road及urban-plaza各128×32、不透明RGBA、4欄32×32互通平鋪；urban-bench／log-stack／ore-cart／grain-sacks各64×48透明RGBA、anchor(32,44)，urban-well64×80、anchor(32,76)。五件物件皆單張完整PNG、至少4px透明邊、無source裁切，使用整張五參數drawImage等比顯示。7原PNG、7完整RGBA原稿、完整繪製程式及delivery均保留於art-review/town-v018；工程不執行繪製程式。詳細身份與獨立檢視紀錄見art-review/deliveries/town-v018.json。

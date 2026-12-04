@@ -37,8 +37,8 @@ for(const stream of [false,true]){
  run(`buildUrbanHub(urbanHubPlan({x:20,y:12},true));buildShop('market');const market=Object.keys(shops).find(id=>shops[id].type==='market');const owner=npcIndex.get(shops[market].owner);owner.x=shops[market].x;owner.y=shops[market].y+1;owner.action='經營市集';const guest=npcs.find(n=>n.id!==owner.id&&!n.shop);guest.x=shops[market].x;guest.y=shops[market].y+1;treasury-=10;guest.money+=10;food--;shops[market].stock.food++;guest.hunger=40;guest.health=100;guest.energy=80;const mealCash=GenesisCommerce.worldCash(snapshot()),mealFood=food,mealWallet=guest.money,mealStock=shops[market].stock.food;`);
  assert(run("urbanCommunityTime(guest,'lunch')"));assert.equal(run('shops[market].stock.food'),run('mealStock-1'));assert(run('guest.money<mealWallet'));assert.equal(run('food'),run('mealFood'));assert.equal(run('cities.capital.urbanPlan.hubs[0].marketVisits'),1);assert.equal(run('GenesisCommerce.worldCash(snapshot())'),run('mealCash'));
  assert.equal(run("urbanCommunityTime(guest,'lunch')"),false,'one purchase per resident/day');
- run(`time=204;const resting=npcs.find(n=>(Math.floor(minutes()/20)+n.id)%3===0&&!n.shop);resting.hunger=20;resting.health=100;resting.energy=40;const h=cities.capital.urbanPlan.hubs[0],half=(h.size-1)/2;const spots=[{x:h.x-half,y:h.y+half},{x:h.x+half,y:h.y-half},{x:h.x,y:h.y+half},{x:h.x-half,y:h.y}];resting.x=spots[resting.id%4].x;resting.y=spots[resting.id%4].y;`);
- assert(run("urbanCommunityTime(resting,'leisure')"));assert.equal(run('cities.capital.urbanPlan.hubs[0].visits'),1);assert(run("resting.action.includes('休憩')"));assert(run('resting.energy>40'));
+ run(`time=204;const resting=npcs.find(n=>(Math.floor(minutes()/20)+n.id)%3===0&&!n.shop);resting.hunger=20;resting.health=100;resting.energy=40;const h=cities.capital.urbanPlan.hubs[0],half=(h.size-1)/2;const spots=[{x:h.x-half,y:h.y+half},{x:h.x+half,y:h.y-half},{x:h.x,y:h.y+half},{x:h.x-half,y:h.y}];const entry=urbanHubEntrance(h);resting.x=entry.x;resting.y=entry.y;`);
+ assert(run("urbanCommunityTime(resting,'leisure')"));run("for(let i=0;i<12&&!resting.urbanVisit?.arrived;i++){travel();urbanCommunityTime(resting,'leisure')}");assert.equal(run('cities.capital.urbanPlan.hubs[0].visits'),1);assert(run("resting.action.includes('休憩')"));assert(run('resting.energy>40'));
  const visits=run('cities.capital.urbanPlan.hubs[0].visits');run('resting.hunger=90');assert.equal(run("urbanCommunityTime(resting,'leisure')"),false);assert.equal(run('cities.capital.urbanPlan.hubs[0].visits'),visits,'survival needs override public recreation');assert(run('GenesisCivilization.validState(snapshot())'));
 }
 // Relocation preserves the crop and growth, and a restored public well cannot
@@ -49,3 +49,20 @@ for(const stream of [false,true]){
  run(`const well=h.well;tool='grass';terrainEditor.size=1;beginTerrainStroke(well.x,well.y);finishTerrainStroke();const oldPerson={x:npcs[0].x,y:npcs[0].y};npcs[0].x=well.x;npcs[0].y=well.y;`);assert.equal(run('undoTerrain()'),false);run('Object.assign(npcs[0],oldPerson)');assert(run('undoTerrain()'));assert(run('at(well.x,well.y).urbanObstacle'));assert(run('GenesisCivilization.validState(snapshot())'));
 }
 console.log('Urban towns: four real forms/core/bridge/main/door/courtyard/outer farm; atomic cost, old-save/history/subcenter; real paid meals/rest/return work and safe well undo; dense+stream passed');
+// A healthy town can actually save for a paid hall; emergencies release the
+// wage floor. The reserve stays in treasury and never creates a second account.
+{
+ const {run}=scene('farming');run(`buildUrbanHub(urbanHubPlan({x:20,y:12},true));while(npcs.length<50)spawn(12,16);npcs[0].money+=treasury-100;treasury=100;invalidate();const cashBeforeHall=GenesisCommerce.worldCash(snapshot()),wallet=npcs[1].money;`);
+ assert.equal(run('townHallReserve()'),120);run('wage(npcs[1],3)');assert.equal(run('npcs[1].money'),run('wallet'));assert.equal(run('treasury'),100);
+ run('cities.capital.governance.priority="health";invalidate(false)');assert.equal(run('townHallReserve()'),0);run('wage(npcs[1],3)');assert.equal(run('npcs[1].money'),run('wallet+3'));
+ run('cities.capital.governance.priority="finance";npcs[0].money-=23;treasury+=23;invalidate(false);buildTownHall()');assert.equal(run('targets("hall").length'),1);assert.equal(run('GenesisCommerce.worldCash(snapshot())'),run('cashBeforeHall'));assert(run('urbanDistance(targets("hall")[0],cities.capital.urbanPlan.hubs[0])<=8'));
+ const data=JSON.parse(run('JSON.stringify(snapshot())'));
+ for(const mutate of [d=>d.cities.capital.urbanPlan.hubs[0].well.x=-1,d=>d.cities.capital.urbanPlan.projectCursor=100,d=>d.cities.capital.urbanPlan.form='__proto__',d=>d.cities.capital.urbanPlan.hubs[0].visits=-1,d=>d.cities.capital.urbanPlan.streets.push({id:'bad',name:'bad',path:[{x:1e20,y:0}],knownSince:0,builtAt:null})]){const malformed=structuredClone(data);mutate(malformed);run('globalThis.badTown='+JSON.stringify(malformed));assert.equal(run('GenesisCivilization.validState(badTown)'),false)}
+}
+// The same real new world, ordinary development, food and cash. This short
+// regression proves the compact market/plaza/hall cluster; long growth is separate.
+{
+ const {run}=create(1);run('const originalCash=GenesisCommerce.worldCash(snapshot());while(time<20*144)step();syncCity()');assert.equal(run('GenesisCommerce.worldCash(snapshot())'),run('originalCash'));assert(run('targets("hall").length>0'),'public hall can finish through ordinary taxes/meals and funded construction');assert(run('cities.capital.urbanPlan.hubs.length>0'));assert(run('GenesisCivilization.validState(snapshot())'));
+ const proximity=run('urbanDistance(cities.capital.urbanPlan.hubs.find(h=>h.primary),Object.values(shops).find(s=>s.type==="market"))');assert(proximity<=8,'first public plaza adopts the actual original market, without moving it');
+}
+console.log('Town civic savings, emergency priority, malformed-save rejection and normal20-day market/plaza/hall core passed');

@@ -1,11 +1,15 @@
 'use strict';
-function updateCityEconomy(){const night=phase()==='夜晚';updateCityOutbreak();prepareVillageResidents(npcs);adaptVillageJobs();
+const economySliceStats={slices:0,maxMs:0,totalMs:0};
+function updateCityEconomy(){for(const slice of cityEconomySteps(false)){} }
+function* cityEconomySteps(cooperative=false){const night=phase()==='夜晚';updateCityOutbreak();prepareVillageResidents(npcs);adaptVillageJobs();
 const water=cities[activeCity].waterSupply??100, cold=coldWeather();
 const waterStress=Math.max(0,(55-water)/55);
 
 maintainLocalFreight();recoverWarehouseFood();tickCityPastures();
 const farms=targets('farm',true),trees=resourceCandidates('tree',p=>(GenesisStream.store(world)?.stockAt(p.x,p.y)??at(p.x,p.y).stock)>=1),rocks=resourceCandidates('rock');let treeGoals=null,rockGoals=null,readyFarms=null;
+let sliceStart=cooperative?performance.now():0;
 for(const n of npcs){
+try{
 if(routinePlanning)travelIntents.delete(n);
 if(time%36===0&&waterStress>0&&!(n.sickUntil>time)&&
    GenesisWorld.noise(seed,n.id,time)<waterStress*.21)n.sickUntil=time+144;
@@ -29,6 +33,7 @@ if(n.job==='農夫'&&farms.length){n.action='耕作';const yieldBase=(n.hoe?6:4)
 else if(n.job==='伐木工'&&trees.length){n.action='採集木材';let t=nearTile(n,'tree',t=>t.stock>=1);if(t){travelIntents.delete(n);delete n.remoteJourney;const result=cutTreeAt(t,Math.min(n.axe?2:1,storageSpace('wood')),n);wood+=result.quantity;wage(n,result.quantity);if(result.quantity)gainWorkSkill(n,result.quantity);if(result.felled)treeGoals=null}else if(routinePlanning){treeGoals??=trees.filter(p=>at(p.x,p.y).type==='tree').flatMap(around);path(n,treeGoals)}}
 else if(n.job==='礦工'&&rocks.length){n.action='開採礦石';if(nearTile(n,'rock')){travelIntents.delete(n);delete n.remoteJourney;if(time%3===0&&storageSpace('ore')>0){ore++;wage(n,2);gainWorkSkill(n)}}else if(routinePlanning){rockGoals??=rocks.flatMap(around);path(n,rockGoals)}}
 else{delete n.remoteJourney;n.action=n.job==='採集者'?'採集野生食材及纖維':'探索';if(Math.random()<.2){let [dx,dy]=moves[Math.floor(Math.random()*4)];if(walk(n.x+dx,n.y+dy)){n.x+=dx;n.y+=dy}}if(n.job==='採集者'&&time%8===0){const meals=Math.min(2,storageSpace('food')),cloth=Math.min(1,storageSpace('fiber'));food+=meals;fiber+=cloth;if(meals||cloth){wage(n,2);gainWorkSkill(n,meals+cloth)}}}
+}finally{if(cooperative){const elapsed=performance.now()-sliceStart;if(elapsed>=4){economySliceStats.slices++;economySliceStats.maxMs=Math.max(economySliceStats.maxMs,elapsed);economySliceStats.totalMs+=elapsed;yield; sliceStart=performance.now()}}}
 }
 price=GenesisWorldEvents.foodPrice(worldEvents,activeCity,clamp(Math.round(30*npcs.length/(food+20)*(cold?1.32:1)),1,15));develop();if(minutes()%1440===0)note('第 '+day()+' 天｜人口 '+npcs.length+'｜糧食 '+food+'｜住宅 '+homeList().length);if(openShop&&!jumping)renderShop()
 }
@@ -270,7 +275,14 @@ function advanceLocalFreightArrivals(){
 // Runtime adapter: extracted without changing function bodies or shared state.
 const kind=id=>shops[id]?.type||id,def=id=>shopDefs[kind(id)],ofType=t=>Object.keys(shops).filter(id=>kind(id)===t);
 
-function wage(n,v){const amount=Math.min(treasury,v);treasury-=amount;n.money+=amount}
+function townHallReserve(){
+ const city=cities[activeCity],key=activeCity+':hallReserve';let entry=cache[key];
+ if(!entry||entry.tick!==time){const population=npcs.filter(n=>(n.city||'capital')===activeCity).length;
+  entry=cache[key]={tick:time,value:population>=50&&city.urbanPlan?.hubs.some(urbanHubOpen)&&food>=population*4&&wood>=100&&!(worldEvents.markets[activeCity]?.ill>0)&&city.governance?.priority!=='health'&&!targets('hall').length?120:0};
+ }
+ return entry.value;
+}
+function wage(n,v){const amount=Math.min(Math.max(0,treasury-townHallReserve()),v);treasury-=amount;n.money+=amount}
 
 function stock(k,delta=0){if(k==='feed'){const a=GenesisAgriculture.ensureCity(cities[activeCity]);a.feed+=delta;return a.feed}if(k==='food'){food+=delta;return food}if(k==='wood'){wood+=delta;return wood}if(k==='ore'){ore+=delta;return ore}if(k==='fiber'){fiber+=delta;return fiber}return 0}
 
@@ -297,7 +309,7 @@ function assignOwner(id) {
   note(n.name+' 經營'+def(id).name);
 }
 
-function buildShop(type){nearestShopLists.clear();let d=shopDefs[type],p=construct(type,d.cost);if(!p)return false;let cash=Math.min(80,treasury);treasury-=cash;let id=shops[type]?type+'-'+nextShop++:type;shops[id]={type,city:activeCity,x:p.x,y:p.y,stock:Object.fromEntries(d.goods.map(g=>[g.key,0])),cash,sales:0,owner:null};GenesisCommerce.ensure(shops[id],time);note('第 '+day()+' 天 '+stamp()+'｜'+d.name+' 開幕');assignOwner(id);return true}
+function buildShop(type){nearestShopLists.clear();let d=shopDefs[type],p=construct(type,d.cost);if(!p)return false;let cash=Math.min(80,Math.max(0,treasury-townHallReserve()));treasury-=cash;let id=shops[type]?type+'-'+nextShop++:type;shops[id]={type,city:activeCity,x:p.x,y:p.y,stock:Object.fromEntries(d.goods.map(g=>[g.key,0])),cash,sales:0,owner:null};GenesisCommerce.ensure(shops[id],time);note('第 '+day()+' 天 '+stamp()+'｜'+d.name+' 開幕');assignOwner(id);return true}
 
 function logistics(){localLogistics()}
 
@@ -335,6 +347,7 @@ function develop() {
     budgetReport=report;
     reviewCityBusinesses();developUrbanTown();
   }
+  if(time%48===0)buildTownHall();
   for(const type of Object.keys(shopDefs).sort((a,b)=>{const priority=cities[activeCity].governance?.priority;const score=t=>((worldEvents.markets[activeCity]?.ill||0)>0&&t==='clinic')?-4:priority==='health'&&t==='clinic'?-2:priority==='food'&&t==='bakery'?-2:growth.priority==='industry'&&['smith','tailor'].includes(t)?-1:0;return score(a)-score(b)})){
     const ids=localOfType(type),population=npcs.length;
     if(time%24===0&&ids.length<Math.max(1,Math.floor(population/shopRatios[type]))&&

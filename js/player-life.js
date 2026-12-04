@@ -332,7 +332,7 @@ function setupUrbanTownUI(){
 function renderUrbanTown(){
  const c=cities[selectedCity],p=c?.urbanPlan;if(!p)return;
  const hubs=p.hubs.filter(urbanHubOpen),yards=p.blocks.reduce((sum,b)=>sum+b.yards.filter(y=>at(y.x,y.y)?.urbanRole==='yard').length,0);
- $('urbanTownReport').textContent=GenesisUrban.forms[p.form]+'｜公共中心 '+hubs.length+' 處｜住宅街坊 '+p.blocks.filter(b=>b.homes.some(h=>at(h.x,h.y)?.type==='house')).length+' 組｜共同前院 '+yards+' 處\n主街 '+p.streets.length+' 段｜街區建設 '+p.woodSpent+' 木材｜保留作物遷田 '+p.farmsMoved+' 次\n'+hubs.map(h=>h.name+'：實際休憩 '+h.visits+'、市集採買 '+h.marketVisits+' 次').join('\n')+'\n'+p.status;
+ $('urbanTownReport').textContent=GenesisUrban.forms[p.form]+'｜公共中心 '+hubs.length+' 處｜住宅街坊 '+p.blocks.filter(b=>b.homes.some(h=>at(h.x,h.y)?.type==='house')).length+' 組｜共同前院 '+yards+' 處\n主街 '+p.streets.length+' 段｜街區建設 '+p.woodSpent+' 木材｜保留作物遷田 '+p.farmsMoved+' 次\n'+hubs.map(h=>(h.historicAt!=null?'老市集 · ':'')+h.name+'：實際休憩 '+h.visits+'、市集採買 '+h.marketVisits+' 次').join('\n')+'\n'+p.status;
  const select=$('urbanHubSelect'),signature=hubs.map(h=>h.id+':'+h.name).join('|');
  if(select.dataset.signature!==signature){const previous=select.value;select.replaceChildren();for(const h of hubs){const o=document.createElement('option');o.value=h.id;o.textContent=h.name;select.append(o)}if(hubs.some(h=>h.id===previous))select.value=previous;select.dataset.signature=signature}
  $('urbanHubLocate').disabled=mode!=='god'||!hubs.length;

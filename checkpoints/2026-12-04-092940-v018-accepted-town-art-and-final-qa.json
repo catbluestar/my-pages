@@ -1,0 +1,48 @@
+{
+  "phase": "Five-direction implementation and seven original PNGs accepted in native/four-town Chrome review; final49Node/20Chrome/26samples/fourNatural tests running; not a main release",
+  "verified": [
+    "原素材GitHub寫入工具已恢復；add360d的16檔共153981 bytes逐檔讀回Git blob一致",
+    "7正式PNG／7原稿／完整繪製來源均在專案；CRC、RGBA原稿像素、16種地表配對、原尺寸／24px／四型實景與390px接受，正式物件不裁切",
+    "tests/urban-town-integration.cjs覆蓋完整五方向、正常20天市場／廣場／議事廳、實付材料、safe undo／副中心／實際交易與休憩通過",
+    "8城1000人於248次運算讓出之間完整居民集合及金流保持；插入draw/refresh仍與同步世界JSON完全相同",
+    "同一1402人串流舊檔60秒5倍速真Chrome：最長LongTask354→177ms，34→9次，RAF平均16.9ms、無跳分，2010G及有效世界保持"
+  ],
+  "evidence": [
+    "town-review-v018/native-art-verification.json",
+    "town-review-v018/town-native-art-sheet.png",
+    "town-review-v018/chrome-town-final/report.json",
+    "town-review-v018/town-target-waterfront.log",
+    "town-review-v018/perf-cooperative-stream/display-performance-report.json",
+    "GENESIS_TOWN_FROZEN_SOURCE.json"
+  ],
+  "activeSessions": {
+    "longModels": 17664,
+    "fullNode": 67603,
+    "fullChrome": 52546
+  },
+  "notYetVerified": [
+    "完整49Node及20Chrome最終回歸",
+    "新凍結24來源的26標準模型及三seed／串流自然千人，至少120日及過千後30日",
+    "main完整發布與公開網站來源／Chrome驗收"
+  ],
+  "nextStep": "先讀上述driver/results與當前session實際結果；來源hash固定後只修真實失敗。全部模型／回歸通過後更新版本log，讀回工程分支及main，驗正式網站，再保存最終checkpoint。",
+  "doNotRedo": [
+    "動物降臨仍備案，未來來信／競選未實作",
+    "不再要求美術搬ZIP／Base64／carrier或使用桌面下載；後續先明確啟用原對話GitHub外掛",
+    "不把人工1000壓測或舊來源1393人試跑當本輪最終自然千人",
+    "index／部署及原240PNG保持，未全過不能main發布"
+  ],
+  "relatedCommits": {
+    "material": "add360dbbe7ec1e105e691f5f984ccac4aaa705d",
+    "engineering": "8d4f35ced6f6dd1f37d3fdb4620c9226cb499c4e"
+  },
+  "schemaVersion": 1,
+  "id": "2026-12-04-092940-v018-accepted-town-art-and-final-qa",
+  "recordedAt": "2026-12-04T09:29:40.203703+08:00",
+  "baseMain": "e18526dfe735abbe543531df71465a3dc2af4187",
+  "engineeringHead": "8d4f35ced6f6dd1f37d3fdb4620c9226cb499c4e",
+  "overallPending": [
+    "display_quality",
+    "town_life_v018"
+  ]
+}

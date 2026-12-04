@@ -430,6 +430,46 @@
       ]
     },
     {
+      "path": "assets/terrain/urban-main-road.png",
+      "batch": "H",
+      "width": 128,
+      "height": 32,
+      "alpha": false,
+      "regions": [
+        {
+          "group": "terrain",
+          "id": "urban-main-road",
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 32,
+          "columns": 4,
+          "rows": 1,
+          "approvedUsage": "interchangeable-town-surface"
+        }
+      ]
+    },
+    {
+      "path": "assets/terrain/urban-plaza.png",
+      "batch": "H",
+      "width": 128,
+      "height": 32,
+      "alpha": false,
+      "regions": [
+        {
+          "group": "terrain",
+          "id": "urban-plaza",
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 32,
+          "columns": 4,
+          "rows": 1,
+          "approvedUsage": "interchangeable-town-surface"
+        }
+      ]
+    },
+    {
       "path": "assets/buildings/warehouse.png",
       "batch": "F",
       "width": 128,
@@ -2995,6 +3035,116 @@
           "columns": 1,
           "rows": 1,
           "safeInset": 2
+        }
+      ]
+    },
+    {
+      "path": "assets/props/urban-bench.png",
+      "batch": "H",
+      "width": 64,
+      "height": 48,
+      "alpha": true,
+      "regions": [
+        {
+          "group": "props",
+          "id": "urban-bench",
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 48,
+          "columns": 1,
+          "rows": 1,
+          "safeInset": 4,
+          "standalone": true,
+          "reviewStructure": "complete-town-object"
+        }
+      ]
+    },
+    {
+      "path": "assets/props/urban-well.png",
+      "batch": "H",
+      "width": 64,
+      "height": 80,
+      "alpha": true,
+      "regions": [
+        {
+          "group": "props",
+          "id": "urban-well",
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 80,
+          "columns": 1,
+          "rows": 1,
+          "safeInset": 4,
+          "standalone": true,
+          "reviewStructure": "complete-town-object"
+        }
+      ]
+    },
+    {
+      "path": "assets/props/urban-log-stack.png",
+      "batch": "H",
+      "width": 64,
+      "height": 48,
+      "alpha": true,
+      "regions": [
+        {
+          "group": "props",
+          "id": "urban-log-stack",
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 48,
+          "columns": 1,
+          "rows": 1,
+          "safeInset": 4,
+          "standalone": true,
+          "reviewStructure": "complete-town-object"
+        }
+      ]
+    },
+    {
+      "path": "assets/props/urban-ore-cart.png",
+      "batch": "H",
+      "width": 64,
+      "height": 48,
+      "alpha": true,
+      "regions": [
+        {
+          "group": "props",
+          "id": "urban-ore-cart",
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 48,
+          "columns": 1,
+          "rows": 1,
+          "safeInset": 4,
+          "standalone": true,
+          "reviewStructure": "complete-town-object"
+        }
+      ]
+    },
+    {
+      "path": "assets/props/urban-grain-sacks.png",
+      "batch": "H",
+      "width": 64,
+      "height": 48,
+      "alpha": true,
+      "regions": [
+        {
+          "group": "props",
+          "id": "urban-grain-sacks",
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 48,
+          "columns": 1,
+          "rows": 1,
+          "safeInset": 4,
+          "standalone": true,
+          "reviewStructure": "complete-town-object"
         }
       ]
     },

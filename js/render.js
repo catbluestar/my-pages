@@ -260,7 +260,8 @@ function residentArtAction(n){
   const type={farm:'farm',chop:'tree',mine:'rock'}[kind];
   for(const [dx,dy] of [[0,0],...moves])if(inside(n.x+dx,n.y+dy)&&at(n.x+dx,n.y+dy).type===type)return {kind,target:{x:n.x+dx,y:n.y+dy}};
  }
- if(n.action==='用餐'||n.action==='購買並食用麵包'||n.action==='午餐與小憩')return {kind:'eat'};
+ if(n.action==='用餐'||n.action==='購買並食用麵包'||n.action==='午餐與小憩'||n.action?.includes('購買並享用午餐'))return {kind:'eat'};
+ if(n.urbanVisit?.arrived&&n.action?.includes('休憩交流'))return {kind:'talk'};
  if(n.action==='在家準備出門'||n.action==='清晨在家休息'||n.action==='回家休息'||n.action==='休息')return {kind:'rest'};
  if(n.action==='前往圖書館自學'&&Object.values(shops).some(s=>s.type==='library'&&adjacent(n,s)))return {kind:'read'};
  if(n.action?.startsWith('與 ')&&n.lastSocialDay===Math.floor(minutes()/1440))return {kind:'talk'};
@@ -369,19 +370,19 @@ function drawSapling(x,y,t){
 }
 function drawUrbanFeature(t,x,y){
  const id='urban-'+t.urbanFeature,asset=assets.get('props',id);
- if(asset){const d=asset.def,scale=S/32;assets.frame(ctx,'props',id,0,0,x+S/2,y+S,d.frameWidth*scale,d.frameHeight*scale);return}
+ if(asset){const d=asset.def,scale=S/32;assets.whole(ctx,'props',id,x+S/2-d.anchorX*scale,y+S-d.anchorY*scale,d.frameWidth*scale,d.frameHeight*scale);return}
  // Development fallback is the complete accepted public-space marker. Formal
  // town PNGs are enabled only after independent source and in-world review.
  const fallback=t.urbanFeature==='well'?'city-center':'notice-board';
  assets.frame(ctx,'props',fallback,0,0,x+S/2,y+S,t.urbanFeature==='well'?S*1.3:S*.65,t.urbanFeature==='well'?S*1.3:S);
 }
 function drawUrbanLandmarks(view){
- if(cam.z<.5)return;
+ if(cam.z<.85)return;
  const visible=p=>p.x>=view.x&&p.x<=view.x+40/cam.z&&p.y>=view.y&&p.y<=view.y+24/cam.z;
  for(const city of Object.values(cities)){
   const plan=city.urbanPlan;if(!plan)continue;
-  for(const h of plan.hubs)if(urbanHubOpen(h)&&visible(h))textAt(h.name,(h.x+.5)*S,(h.y-(h.size-1)/2)*S-3,11/cam.z,'#fff0c0');
-  const names=new Set();for(const street of plan.streets){if(names.has(street.name))continue;const mid=street.path[Math.floor(street.path.length/2)];if(street.path.length>=6&&visible(mid)){textAt(street.name,(mid.x+.5)*S,mid.y*S+S*.6,10/cam.z,'#fff0c0');names.add(street.name)}}
+  for(const h of plan.hubs)if(urbanHubOpen(h)&&visible(h))textAt((h.historicAt!=null?'老市集 · ':'')+h.name,(h.x+.5)*S,(h.y-(h.size-1)/2)*S-3,11/cam.z,'#fff0c0');
+  const names=new Set();for(const street of plan.streets){if(names.has(street.name))continue;const mid=street.path[Math.floor(street.path.length/2)];if(street.path.length>=8&&visible(mid)&&!plan.hubs.some(h=>urbanHubOpen(h)&&urbanDistance(h,mid)<6)&&!Object.values(shops).some(s=>(s.city||'capital')===city.id&&urbanDistance(s,mid)<3)){textAt(street.name,(mid.x+.5)*S,mid.y*S+S*.6,10/cam.z,'#fff0c0');names.add(street.name)}}
  }
 }
 function drawTree(x,y,t) {

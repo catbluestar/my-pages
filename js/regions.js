@@ -12,7 +12,7 @@ function ensureUrbanPlan(city,legacy=false){
 }
 function initializeUrbanTowns(legacy=false){for(const c of Object.values(cities))withCity(c.id,()=>ensureUrbanPlan(c,legacy))}
 function urbanDistance(a,b){return Math.abs(a.x-b.x)+Math.abs(a.y-b.y)}
-function urbanHubOpen(hub){return hub.active&&inside(hub.x,hub.y)&&at(hub.x,hub.y).urbanHub===hub.id}
+function urbanHubOpen(hub){return hub.active&&inside(hub.x,hub.y)&&at(hub.x,hub.y).type==='road'&&at(hub.x,hub.y).urbanHub===hub.id}
 function urbanActiveHub(city,p){const plan=city.urbanPlan;if(!plan)return null;let best=null;for(const h of plan.hubs)if(urbanHubOpen(h)&&(!best||urbanDistance(h,p)<urbanDistance(best,p)))best=h;return best}
 function urbanRoadAllowed(x,y,blockedCells){
  if(!inside(x,y)||blockedCells?.has(y*W+x)||cityAt(x,y)!==activeCity)return false;
@@ -42,7 +42,7 @@ function urbanFieldRelocation(from,used,hub){
 }
 function urbanHubPlan(target,primary){
  const plan=cities[activeCity].urbanPlan,occupied=occupiedCells(),roads=targets('road'),layout=constructionLayout();let examined=0;
- for(const size of [5,3])for(let r=0;r<=16;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){
+ for(let r=0;r<=16;r++)for(const size of [5,3])for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){
   if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;if(++examined>2400)return null;
   const center={x:target.x+dx,y:target.y+dy},half=(size-1)/2;
   if(!inside(center.x-half,center.y-half)||!inside(center.x+half,center.y+half)||!layout.contains(center.x,center.y)||occupied.has(center.y*W+center.x)||plan.hubs.some(h=>h.active&&urbanDistance(h,center)<14))continue;
@@ -68,7 +68,7 @@ function urbanHubPlan(target,primary){
 function buildUrbanHub(project){
  if(!project||wood<project.cost+64)return false;
  const city=cities[activeCity],plan=city.urbanPlan,{center,size}=project,half=(size-1)/2;
- const hub={id:city.id+'-hub-'+plan.nextHub++,name:project.primary?({river:'橋頭市集',farming:'穀倉市集',woodland:'木作廣場',mining:'工坊市集'})[plan.form]:(center.x>=plan.origin.x?'東':'西')+(center.y>=plan.origin.y?'南':'北')+'街坊廣場',...center,well:{...project.well},size,primary:project.primary,active:true,openedAt:time,visits:0,marketVisits:0};
+ const number=plan.nextHub++,hub={id:city.id+'-hub-'+number,name:project.primary?({river:'橋頭市集',farming:'穀倉市集',woodland:'木作廣場',mining:'工坊市集'})[plan.form]:(center.x>=plan.origin.x?'東':'西')+(center.y>=plan.origin.y?'南':'北')+'第'+number+'街坊廣場',...center,well:{...project.well},size,primary:project.primary,active:true,openedAt:time,visits:0,marketVisits:0};
  wood-=project.cost;plan.woodSpent+=project.cost;
  for(const m of project.relocations){Object.assign(at(m.to.x,m.to.y),m.tile);plan.farmsMoved++}
  for(const p of project.route){const t=at(p.x,p.y);Object.assign(t,{type:'road',city:activeCity,urbanRole:t.urbanRole==='main'?'main':'lane'})}
@@ -77,6 +77,7 @@ function buildUrbanHub(project){
  Object.assign(at(center.x-half,center.y+half),{urbanFeature:'bench',urbanObstacle:false});
  Object.assign(at(center.x+half,center.y-half),{urbanFeature:'bench',urbanObstacle:false});
  plan.hubs.push(hub);plan.lastBuiltAt=time;plan.status='已建成'+hub.name+'，沿既有街道安排市場與公共設施';
+ if(!project.primary){const old=plan.hubs.find(h=>h.primary&&urbanHubOpen(h));if(old&&old.historicAt==null){old.historicAt=time;GenesisUrban.record(plan,time,'heritage',old,old.name+'保留為老市集，新街坊另設中心而不搬遷舊商鋪')}}
  for(const h of homeList())urbanRegisterBuilding('house',h);
  GenesisUrban.record(plan,time,project.primary?'center':'subcenter',center,hub.name+'落成，實付'+project.cost+'木材'+(project.relocations.length?'，保留作物遷移'+project.relocations.length+'塊農田':''));
  invalidate();note(city.name+' 的居民建成'+hub.name);return true;
@@ -87,11 +88,16 @@ function urbanFrontage(x,y,size,type,occupied,allowTrees=false){
  // search with a house-style start so a shop cannot face a wall or rear alley.
  return organicStreet(x,y,size,'house',occupied,allowTrees,true);
 }
+function urbanKeepWaterfront(type,x,y,houseSize=2){
+ const plan=cities[activeCity].urbanPlan;if(plan?.form!=='river'||!plan.hubs.length||type==='farm')return false;
+ const size=type==='house'?houseSize:type==='pasture'?4:['hall','warehouse'].includes(type)?2:1;
+ return buildingCells(x,y,size).some(p=>moves.some(([dx,dy])=>inside(p.x+dx,p.y+dy)&&at(p.x+dx,p.y+dy).type==='water'));
+}
 function urbanSiteScore(type,x,y){
  const city=cities[activeCity],plan=city.urbanPlan;if(!plan?.hubs.length)return 0;
  let score=GenesisUrban.score(plan,type,{x,y}),context=cache[activeCity+':urban-siting'];
- if(!context){const homes=homeList(),rows=new Set(homes.map(h=>h.y+1));context=cache[activeCity+':urban-siting']={rows}}
- if(type==='house'&&context.rows.has(y+1))score-=8;
+ if(!context){const rows=new Map();for(const h of homeList()){if(!rows.has(h.y+1))rows.set(h.y+1,[]);rows.get(h.y+1).push(h.x)}context=cache[activeCity+':urban-siting']={rows}}
+ if(type==='house'&&context.rows.has(y+1))score-=context.rows.get(y+1).some(a=>Math.abs(a-x)<=8)?6:1;
  if(['smith','warehouse','tailor'].includes(type)&&GenesisUrban.zone(plan,x,y)==='industry')score-=12;
  if(['farm','pasture'].includes(type)&&GenesisUrban.zone(plan,x,y)==='agriculture')score-=8;
  if(['farm','pasture'].includes(type)){
@@ -107,7 +113,8 @@ function urbanRegisterBuilding(type,point,street=[]){
  if(street.length)for(const p of street){const t=at(p.x,p.y);if(isRoad(t.type)&&!t.urbanRole)t.urbanRole='lane'}
  const hub=urbanActiveHub(city,point);
  if(type==='house'&&hub){
-  const id=hub.id+':row:'+String(point.y+1);let block=plan.blocks.find(b=>b.id===id);
+  const id=hub.id+':row:'+String(point.y+1)+':block:'+Math.floor((point.x-hub.x)/12);let block=plan.blocks.find(b=>b.id===id);
+  for(const other of plan.blocks)if(other.id!==id)other.homes=other.homes.filter(p=>!sameHome(p,point));
   if(!block){block={id,hub:hub.id,frontY:point.y+1,homes:[],yards:[]};plan.blocks.push(block)}
   if(!block.homes.some(p=>sameHome(p,point)))block.homes.push({x:point.x,y:point.y});
  }
@@ -134,7 +141,7 @@ function promoteUrbanMainStreet(){
   const cost=path.filter(p=>!isRoad(at(p.x,p.y).type)).length;if(wood<cost+64)continue;
   wood-=cost;plan.woodSpent+=cost;
   for(const p of path){const t=at(p.x,p.y);if(t.urbanRole!=='square')Object.assign(t,{type:isRoad(t.type)?t.type:'road',city:activeCity,urbanRole:'main'})}
-  const street={id:end.key,name:(plan.legacy&&!plan.streets.length?'舊城':end.label),path,knownSince:time,builtAt:plan.legacy&&cost===0?null:time};plan.streets.push(street);
+  const street={id:end.key,name:(plan.legacy&&!plan.streets.length?'舊城大街':end.label),path,knownSince:time,builtAt:plan.legacy&&cost===0?null:time};plan.streets.push(street);
   GenesisUrban.record(plan,time,'street',end,street.name+'連通'+hub.name+'，道路材料'+cost+'木材');invalidate();return true;
  }
  return false;
@@ -148,24 +155,43 @@ function developUrbanLandscape(){
   if(!bank||urbanDistance(hub,{x,y})<urbanDistance(hub,bank))bank={x,y};
  }
  if(!bank)return false;const route=urbanRoute(urbanHubEntrance(hub),bank);if(!route)return false;
- const shore=[bank],used=new Set([bank.x+','+bank.y]);
- for(let i=0;i<shore.length&&shore.length<12;i++)for(const [dx,dy]of moves){const p={x:shore[i].x+dx,y:shore[i].y+dy},key=p.x+','+p.y;if(used.has(key)||!urbanRoadAllowed(p.x,p.y)||!moves.some(([a,b])=>inside(p.x+a,p.y+b)&&at(p.x+a,p.y+b).type==='water'))continue;used.add(key);shore.push(p);if(shore.length===12)break}
- const points=[...new Map([...route,...shore].map(p=>[p.x+','+p.y,p])).values()],cost=points.filter(p=>!isRoad(at(p.x,p.y).type)).length;if(wood<cost+64)return false;
- wood-=cost;plan.woodSpent+=cost;for(const p of points){const t=at(p.x,p.y);if(t.urbanRole!=='square')Object.assign(t,{type:isRoad(t.type)?t.type:'road',city:activeCity,urbanRole:'promenade'})}
- plan.promenade={...bank,length:shore.length};plan.streets.push({id:'shore:'+hub.id,name:'河岸步道',path:points,knownSince:time,builtAt:time});GenesisUrban.record(plan,time,'shore',bank,'沿真實水岸修築步道，連通'+hub.name+'，使用'+cost+'木材');invalidate();return true;
+ const nearWater=p=>{for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)if(Math.abs(dx)+Math.abs(dy)<=2&&inside(p.x+dx,p.y+dy)&&at(p.x+dx,p.y+dy).type==='water')return true;return false};
+ const wet=moves.map(([dx,dy])=>({x:bank.x+dx,y:bank.y+dy})).find(p=>inside(p.x,p.y)&&at(p.x,p.y).type==='water');
+ const vertical=wet?wet.x!==bank.x:true,key=p=>p.x+','+p.y,queue=[bank],parents=new Map([[key(bank),null]]),depths=new Map([[key(bank),0]]);let end=bank,bestScore=0;
+ for(let i=0;i<queue.length&&i<256;i++){
+  const p=queue[i],depth=depths.get(key(p)),along=vertical?Math.abs(p.y-bank.y):Math.abs(p.x-bank.x),across=vertical?Math.abs(p.x-bank.x):Math.abs(p.y-bank.y),score=along*4-across;
+  if(score>bestScore){end=p;bestScore=score}if(depth>=11)continue;
+  for(const [dx,dy]of moves){const next={x:p.x+dx,y:p.y+dy},id=key(next);if(parents.has(id)||!urbanRoadAllowed(next.x,next.y)||!nearWater(next))continue;parents.set(id,p);depths.set(id,depth+1);queue.push(next)}
+ }
+ const shore=[];for(let p=end;p;p=parents.get(key(p)))shore.push(p);shore.reverse();if(shore.length<3)return false;
+ const points=[...new Map([...route,...shore].map(p=>[key(p),p])).values()],cost=points.filter(p=>!isRoad(at(p.x,p.y).type)).length;if(wood<cost+64)return false;
+ wood-=cost;plan.woodSpent+=cost;for(const p of points){const t=at(p.x,p.y);if(!['square','main'].includes(t.urbanRole))Object.assign(t,{type:isRoad(t.type)?t.type:'road',city:activeCity,urbanRole:'promenade'})}
+ plan.promenade={...bank,length:shore.length};plan.streets.push({id:'shore:'+hub.id,name:'河岸步道',path:route.concat(shore.slice(1)),knownSince:time,builtAt:time});GenesisUrban.record(plan,time,'shore',bank,'沿真實水岸修築步道，連通'+hub.name+'，使用'+cost+'木材');invalidate();return true;
 }
 function buildUrbanCourtyard(){
  const plan=cities[activeCity].urbanPlan;if(wood<70)return false;
+ const occupied=occupiedCells(),roads=targets('road');
  for(const b of plan.blocks){
-  b.homes=b.homes.filter(p=>inside(p.x,p.y)&&at(p.x,p.y).type==='house');if(!b.homes.length||b.yards.length)continue;
-  const homes=[...b.homes].sort((a,b)=>a.x-b.x),first=homes[0],last=homes.at(-1);
-  for(const p of [{x:last.x+(at(last.x,last.y).plannedSize||at(last.x,last.y).footprint||1)+1,y:b.frontY-1},{x:first.x-2,y:b.frontY-1},{x:last.x+2,y:b.frontY+1},{x:first.x-2,y:b.frontY+1}]){
+  b.homes=b.homes.filter(p=>inside(p.x,p.y)&&at(p.x,p.y).type==='house');if(!b.homes.length||b.yards.some(p=>at(p.x,p.y)?.urbanRole==='yard'))continue;
+  const homes=[...b.homes].sort((a,b)=>a.x-b.x),candidates=[],seen=new Set();
+  for(const h of homes)for(const [dx,dy]of [[3,0],[-2,0],[2,2],[-2,2],[3,2],[-3,2],[0,3],[3,-2],[-3,-2]]){const p={x:h.x+dx,y:b.frontY-1+dy},key=p.x+','+p.y;if(!seen.has(key)){seen.add(key);candidates.push(p)}}
+  for(const p of candidates){
    if(!inside(p.x,p.y))continue;const t=at(p.x,p.y);
-   if(cityAt(p.x,p.y)!==activeCity||t.type!=='grass'||t.forestPlot||t.streetLamp||t.urbanRole||housingReservation(p.x,p.y)||pastureReservation(p.x,p.y)||t.logisticsAccess||occupiedCells().has(p.y*W+p.x)||t.zone&&!['auto','residential'].includes(t.zone)||!around(p).some(q=>isRoad(at(q.x,q.y).type)))continue;
-   wood-=6;plan.woodSpent+=6;Object.assign(t,{city:activeCity,urbanRole:'yard',urbanHub:b.hub,urbanFeature:'bench',urbanObstacle:false});b.yards.push(p);GenesisUrban.record(plan,time,'courtyard',p,'住宅街坊設置共同前院與座椅');invalidate();return true;
+   if(cityAt(p.x,p.y)!==activeCity||t.type!=='grass'||t.forestPlot||t.streetLamp||t.urbanRole||t.urbanFeature||housingReservation(p.x,p.y)||pastureReservation(p.x,p.y)||t.logisticsAccess||occupied.has(p.y*W+p.x)||t.zone&&!['auto','residential'].includes(t.zone))continue;
+   const root=roads.reduce((best,q)=>!best||urbanDistance(q,p)<urbanDistance(best,p)?q:best,null);if(!root||urbanDistance(root,p)>4)continue;
+   const path=urbanRoute(p,root);if(!path||path.length>5)continue;
+   const lane=path.slice(1),cost=6+lane.filter(q=>!isRoad(at(q.x,q.y).type)).length;if(wood<cost+64)continue;
+   wood-=cost;plan.woodSpent+=cost;for(const q of lane){const land=at(q.x,q.y);if(!isRoad(land.type))Object.assign(land,{type:'road',city:activeCity,urbanRole:'lane'})}
+   Object.assign(t,{city:activeCity,urbanRole:'yard',urbanHub:b.hub,urbanFeature:'bench',urbanObstacle:false});b.yards.push(p);GenesisUrban.record(plan,time,'courtyard',p,'住宅街坊設置可步行抵達的共同前院與座椅，使用'+cost+'木材');invalidate();return true;
   }
  }
  return false;
+}
+function urbanRestTarget(n,hub,fallback){
+ if(!n.home)return fallback;const key=activeCity+':urban-yards';let yards=cache[key];
+ if(!yards){yards=cache[key]=new Map();for(const b of cities[activeCity].urbanPlan.blocks){const points=b.yards.filter(p=>at(p.x,p.y)?.urbanRole==='yard'&&at(p.x,p.y).urbanFeature==='bench');for(const h of b.homes)yards.set(h.x+','+h.y,{hub:b.hub,points})}}
+ const own=yards.get(n.home.x+','+n.home.y);if(own?.hub!==hub.id)return fallback;
+ return own.points.reduce((best,p)=>urbanDistance(n,p)<urbanDistance(n,best)?p:best,fallback);
 }
 function improveUrbanFrontage(){
  const plan=cities[activeCity].urbanPlan;if(wood<80)return false;
@@ -196,16 +222,23 @@ function addUrbanIndustryDetail(){
  for(const hub of hubs){if(hub.industryDetail)continue;
   for(const [dx,dy]of [[2,2],[-2,2],[2,-2],[-2,-2],[3,1],[-3,1]]){const x=hub.x+dx,y=hub.y+dy;if(!inside(x,y))continue;const t=at(x,y);
    if(!['grass','road'].includes(t.type)||t.urbanFeature||t.forestPlot||housingReservation(x,y)||pastureReservation(x,y)||t.logisticsAccess||occupiedCells().has(y*W+x))continue;
-   wood-=4;plan.woodSpent+=4;Object.assign(t,{urbanFeature:key,urbanObstacle:false,urbanHub:hub.id});hub.industryDetail={x,y};invalidate();return true;
+   wood-=4;plan.woodSpent+=4;Object.assign(t,{urbanFeature:key,urbanObstacle:false,urbanHub:hub.id});if(t.type==='grass')t.urbanRole='yard';hub.industryDetail={x,y};invalidate();return true;
   }
  }
  return false;
 }
 function developUrbanTown(){
  const city=cities[activeCity],plan=ensureUrbanPlan(city);if(time-plan.lastReviewAt<144)return false;plan.lastReviewAt=time;
- for(const h of plan.hubs)if(h.active&&!urbanHubOpen(h)){h.active=false;GenesisUrban.record(plan,time,'changed',h,h.name+'原址被重新規劃，保留歷史紀錄')}
+ for(const h of plan.hubs)if(h.active&&!urbanHubOpen(h)){
+  h.active=false;for(let y=Math.max(0,h.y-4);y<=Math.min(H-1,h.y+4);y++)for(let x=Math.max(0,h.x-4);x<=Math.min(W-1,h.x+4);x++){const t=at(x,y);if(t.urbanHub===h.id)releaseUrbanTile(t)}
+  GenesisUrban.record(plan,time,'changed',h,h.name+'原址被重新規劃，保留歷史紀錄與既有道路');invalidate();
+ }
  if(food<4*(npcs.length+1)||wood<76){plan.status='優先住房、糧食與必要建材，待有餘裕再改善街區';return false}
- if(!plan.hubs.some(urbanHubOpen)){const project=urbanHubPlan({x:city.x,y:city.y},true);if(project)return buildUrbanHub(project);plan.status='等待保留既有建物與用途的公共空間及完整材料';return false}
+ if(!plan.hubs.some(urbanHubOpen)){
+  const market=Object.values(shops).filter(s=>(s.city||'capital')===city.id&&s.type==='market').sort((a,b)=>urbanDistance(a,city)-urbanDistance(b,city))[0];
+  const project=urbanHubPlan(market?{x:market.x,y:Math.min(H-3,market.y+3)}:{x:city.x,y:city.y},true);
+  if(project)return buildUrbanHub(project);plan.status='等待保留既有建物與用途的公共空間及完整材料';return false;
+ }
  const homes=homeList(),far=homes.filter(p=>!urbanActiveHub(city,p)||urbanDistance(urbanActiveHub(city,p),p)>18);
  for(let i=0;i<Math.min(4,far.length);i++){const p=far[(plan.surveyCursor+i)%far.length];if(homes.filter(h=>urbanDistance(h,p)<=8).length<4||npcs.filter(n=>n.home&&urbanDistance(n.home,p)<=10).length<8)continue;const project=urbanHubPlan(p,false);if(project){plan.surveyCursor++;return buildUrbanHub(project)}}
  plan.surveyCursor++;

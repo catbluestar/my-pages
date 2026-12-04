@@ -104,6 +104,7 @@ function communityApproach(n,target){
 function urbanCommunityTime(n,routine){
  if(!['lunch','leisure','play'].includes(routine)||n.hunger>60||n.health<65||n.energy<30||GenesisWorldEvents.ill(n,time))return false;
  const city=cities[activeCity],hub=urbanActiveHub(city,n);if(!hub||urbanDistance(hub,n)>22)return false;
+ if(n.urbanVisit&&n.urbanVisit.hub!==hub.id)delete n.urbanVisit;
  const today=Math.floor(minutes()/1440);
  if(routine==='lunch'){
   if(n.urbanMealDay===today)return false;
@@ -119,7 +120,8 @@ function urbanCommunityTime(n,routine){
  if(n.urbanRestDay===today&&(!visit||visit.activity!=='rest'||!visit.arrived))return false;
  if(!(visit?.day===today&&visit.activity==='rest')&&(Math.floor(minutes()/20)+n.id)%3!==0)return false;
  if(!visit||visit.day!==today||visit.activity!=='rest')visit=n.urbanVisit={hub:hub.id,day:today,activity:'rest',arrived:false};
- const half=(hub.size-1)/2,spots=[{x:hub.x-half,y:hub.y+half},{x:hub.x+half,y:hub.y-half},{x:hub.x,y:hub.y+half},{x:hub.x-half,y:hub.y}],target=spots[n.id%spots.length];
+ const half=(hub.size-1)/2,spots=[{x:hub.x-half,y:hub.y+half},{x:hub.x+half,y:hub.y-half},{x:hub.x,y:hub.y+half},{x:hub.x-half,y:hub.y}].filter(p=>walk(p.x,p.y));
+ if(!spots.length)return false;const target=urbanRestTarget(n,hub,spots[n.id%spots.length]);
  if(!walk(target.x,target.y))return false;
  n.action='前往'+hub.name+(n.age<18?'遊玩':'休憩');
  if(communityApproach(n,target)){
