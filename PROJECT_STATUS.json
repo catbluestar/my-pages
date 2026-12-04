@@ -6,7 +6,7 @@
   "status": "active",
   "currentBatch": {
     "id": "v0.18.0-town-life",
-    "status": "five directions and full functional/browser regression accepted; final long-model and public gates pending",
+    "status": "all five directions and complete local QA passed; main/public verification pending",
     "requestedDate": "2026-12-04",
     "scope": [
       "市場、廣場、議事廳可達公共核心",
@@ -769,7 +769,7 @@
             "paid real plaza and actual market/hall adjacency",
             "old town adopted incrementally without bulldozing occupied buildings"
           ],
-          "status": "implemented and local functional/browser acceptance passed",
+          "status": "complete local acceptance including fresh standard/natural long-model gates",
           "evidence": [
             "tests/urban-town-integration.cjs",
             "tests/urban-town-browser.cjs",
@@ -783,7 +783,7 @@
             "connected road hierarchy in tile data and visible appearance",
             "paid complete paths and protected future footprints"
           ],
-          "status": "implemented and local functional/browser acceptance passed",
+          "status": "complete local acceptance including fresh standard/natural long-model gates",
           "evidence": [
             "tests/urban-town-integration.cjs",
             "tests/urban-town-browser.cjs",
@@ -797,7 +797,7 @@
             "real site scoring and functional access, no fake zoning labels",
             "incremental farmland relocation with crop state/cost preservation"
           ],
-          "status": "implemented and local functional/browser acceptance passed",
+          "status": "complete local acceptance including fresh standard/natural long-model gates",
           "evidence": [
             "tests/urban-town-integration.cjs",
             "tests/urban-town-browser.cjs",
@@ -811,7 +811,7 @@
             "terrain and real industries drive layout",
             "multiple seeds and specific river bridgehead playable example"
           ],
-          "status": "implemented and local functional/browser acceptance passed",
+          "status": "complete local acceptance including fresh standard/natural long-model gates",
           "evidence": [
             "tests/urban-town-integration.cjs",
             "tests/urban-town-browser.cjs",
@@ -826,7 +826,7 @@
             "persistent world milestones and preserved old centers",
             "actual satellite public centers after outward growth"
           ],
-          "status": "implemented and local functional/browser acceptance passed",
+          "status": "complete local acceptance including fresh standard/natural long-model gates",
           "evidence": [
             "tests/urban-town-integration.cjs",
             "tests/urban-town-browser.cjs",
@@ -835,14 +835,15 @@
         }
       ],
       "remaining": [
-        "final standard and four fresh natural-population simulations",
         "main publication and public hash/Chrome verification"
       ],
       "evidence": [
+        "validation/town-v018.json",
         "validation/town-v018-regression.json",
+        "validation/natural-population-v018.json",
         "art-review/deliveries/town-v018.json"
       ],
-      "verification": "49 Node + 20 Chrome + extra 8-city stress passed; final standard/natural simulations and publication pending"
+      "verification": "complete local functional/browser/standard26/four-fresh-natural acceptance passed"
     }
   ],
   "priorBatchCompletedAt": "2026-11-30T16:33:33.023868+08:00",
@@ -850,7 +851,7 @@
   "goalReview": "PROGRESS_REVIEW.md",
   "goalReviewScope": "本串要求及現有交接文件可核對的完整方向；原ChatGPT最初對話未完整讀回，不冒稱已還原所有早期構想。",
   "publicVerification": "validation/shop-display-pasture-v0132-public.json",
-  "updatedAt": "2026-12-04T09:53:38.088418+08:00",
+  "updatedAt": "2026-12-04T10:23:15.500891+08:00",
   "proposals": [
     {
       "id": "future_letters",
@@ -863,7 +864,7 @@
     {
       "id": "town_identity",
       "title": "城鎮可讀性與聚落表現",
-      "status": "implemented in v0.18; local functional/browser accepted; final release gates pending",
+      "status": "implemented and complete local acceptance in v0.18; publication pending",
       "concept": "公共核心、付費街道層級、朝街入口、街坊前院、外圍農牧、四型產業地理、真實公共生活、老街與副中心，保留既有城鎮。",
       "firstPlayableSample": "河岸橋頭集鎮：橋→主街→市場公共中心→住宅街坊→外圍農牧林業；按實際環境推導，既有城增量接續",
       "stages": [
