@@ -481,7 +481,7 @@ PROGRESS_REVIEW.md補列可核對的24類完整方向；五大方向是優先順
 正式發布：[725227fe](https://github.com/catbluestar/my-pages/commit/725227fefaef9b29fcc8e924fd03bf9f5ef8d29e)，工程分支與main讀回一致，正確genesis Worker建置成功；實際網站24份完整來源SHA與已測版本相同，17組真Chrome流程全部通過，包含新索引／自然1420人UI一天跳躍／IndexedDB與新世界切回、分鐘行走／金流、城市重大事件、商鋪E鍵、物流／農牧／天氣／四型城鎮、手機與舊存檔。52Node／22本機Chrome及原261PNG／index／部署保護通過。[公開證據](validation/city-performance-v0182-public.json)。本批完成，保存續接點；建設尖峰與全遊戲美術品質仍有改善空間，動物降臨保持備案。
 
 
-## v0.18.3 建設尖峰與選址優化（2026-12-05，本機驗收完成）
+## v0.18.3 建設尖峰與選址優化（2026-12-05，已發布及公開驗證）
 
 建設流程在完整物流、住房、治理、商業／公共設施及農業工作單位之間按4ms預算讓出控制權，保留原工作次序與完整扣料／放置；出生及移民維持最後結算，在新居民加入全體陣列前不讓出。密集世界按既有草地／必要樹木索引合併候選，保留原全圖合法範圍及逐列順序；串流世界沿用原開發街區窗口，沒有新增人口／世界範圍限制。
 
@@ -489,4 +489,7 @@ PROGRESS_REVIEW.md補列可核對的24類完整方向；五大方向是優先順
 
 最終三組同自然1420存檔／固定後續亂數314159／相同Chrome城市分頁的一天跳躍，每組超過50ms的LongTask均6→0次；最大畫面回呼間隔中位數66.7→33.4ms。一天總耗時中位數2251→2211ms，整體相近；每組完整世界含logs及chronicle相同，只排除版本欄。LongTask=0表示該條件未觀察到超50ms工作，不是零CPU或所有裝置零頓挫。所有逐次數據見[效能證據](validation/construction-performance-v0183-performance.json)，不與之前不同負載的秒數直接比較。
 
-53Node／23本機Chrome及930來源格零待驗全部通過，含正常新世界實際90+30遊戲日UI、自然千人普通遊玩、舊存檔／備份與既有操作。三密集seed及一串流各10天完整模型等價；保留原26標準模型與四組自然千人／至少120天及達標後30天的原來源證據，不冒稱新跑上述26／四長測。原261PNG、index及部署保持，未改經濟／人口／事件規則。[完整驗收](validation/construction-performance-v0183.json)、[模型等價](validation/construction-performance-v0183-model-equivalence.json)。接續main與實際Workers公開驗證；整體美術品質仍開放，動物降臨維持備案。
+53Node／23本機Chrome及930來源格零待驗全部通過，含正常新世界實際90+30遊戲日UI、自然千人普通遊玩、舊存檔／備份與既有操作。三密集seed及一串流各10天完整模型等價；保留原26標準模型與四組自然千人／至少120天及達標後30天的原來源證據，不冒稱新跑上述26／四長測。原261PNG、index及部署保持，未改經濟／人口／事件規則。[完整驗收](validation/construction-performance-v0183.json)、[模型等價](validation/construction-performance-v0183-model-equivalence.json)。main與實際Workers公開驗證已完成；整體美術品質仍開放，動物降臨維持備案。
+
+
+正式發布：[14f64046](https://github.com/catbluestar/my-pages/commit/14f64046e1562d940c8b0417b9881fc67ded1c2c)，工程分支與main讀回一致，正確genesis Worker建置成功。實際網站24份來源完整SHA相同，18組真Chrome流程全數通過；包含建設切片鏡頭／取消、正常tick中IndexedDB與JSON備份等待完整結算、自然1420人持續行走／分鐘／金流、390px與既有商鋪／農牧／物流／疫情／城鎮／隨機世界。原PNG、入口及部署不變。[公開證據](validation/construction-performance-v0183-public.json)。本批完成，保留續接點；單棟工作仍有CPU成本，不承諾所有裝置零頓挫；整體美術品質仍開放，動物降臨維持備案。

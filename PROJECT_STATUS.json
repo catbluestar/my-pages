@@ -6,13 +6,15 @@
   "status": "active",
   "currentBatch": {
     "id": "v0.18.3-construction-stalls",
-    "status": "complete local53Node/23Chrome/exhaustive oracle/full model/three-pair responsiveness; public pending",
+    "status": "complete; main and actual Workers24files/18Chrome passed",
     "requestedDate": "2026-12-05",
     "scope": [
       "建設工作按完整單位讓出控制權，保留結算順序與新增居民完整性",
       "密集世界按真實草地／樹木索引列舉建地，保留原全範圍與候選順序",
       "同存檔正式長任務對比、完整模型等價、存檔／操作／自然千人、GitHub與正式站驗收"
-    ]
+    ],
+    "publishedCommit": "14f64046e1562d940c8b0417b9881fc67ded1c2c",
+    "completedAt": "2026-12-05T01:51:10.726529+08:00"
   },
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "items": [
@@ -274,7 +276,7 @@
     "生產／經濟變更要新跑三seed10/35/60及120天；瀏覽器耐久另驗不混稱",
     "無任意人口上限，不重做整個遊戲"
   ],
-  "latestFeatureCommit": "725227fefaef9b29fcc8e924fd03bf9f5ef8d29e",
+  "latestFeatureCommit": "14f64046e1562d940c8b0417b9881fc67ded1c2c",
   "publicUrl": "https://genesis.catbluestar0416.workers.dev/",
   "completionScope": "2026-11-25 accepted seven-group backlog, including recorded performance limits; not a claim that all future v1.0 ideas are finished.",
   "followUps": [
@@ -871,25 +873,25 @@
     {
       "id": "construction_stalls_v0183",
       "title": "建設尖峰與選址運算優化",
-      "status": "active",
+      "status": "complete",
       "implementation": "complete",
-      "remaining": [
-        "main and actual Workers24source/18Chrome validation"
-      ],
+      "remaining": [],
       "evidence": [
         "validation/construction-performance-v0183.json",
         "validation/construction-performance-v0183-model-equivalence.json",
-        "validation/construction-performance-v0183-performance.json"
+        "validation/construction-performance-v0183-performance.json",
+        "validation/construction-performance-v0183-public.json"
       ],
-      "verification": "complete local passed"
+      "verification": "complete local and public passed",
+      "publishedCommit": "14f64046e1562d940c8b0417b9881fc67ded1c2c"
     }
   ],
   "priorBatchCompletedAt": "2026-11-30T16:33:33.023868+08:00",
   "overallQualityStatus": "原功能批次已驗收；v1.0整體視覺、操作與自然長期發展品質尚未完成，不提供虛構完成百分比。",
   "goalReview": "PROGRESS_REVIEW.md",
   "goalReviewScope": "本串要求及現有交接文件可核對的完整方向；原ChatGPT最初對話未完整讀回，不冒稱已還原所有早期構想。",
-  "publicVerification": "validation/city-performance-v0182-public.json",
-  "updatedAt": "2026-12-04T23:43:12.042832+08:00",
+  "publicVerification": "validation/construction-performance-v0183-public.json",
+  "updatedAt": "2026-12-05T01:51:10.726529+08:00",
   "proposals": [
     {
       "id": "future_letters",
