@@ -1,0 +1,166 @@
+{
+  "status": "targeted complete; full regression and public pending",
+  "version": "0.18.3",
+  "baselineCommit": "66c48b02e731ec6d3e2e9b359ec0b432d00b8852",
+  "sourceSHA256": {
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "js/chunks.js": "ee946b58cbdfe98c7691cda64874568adf894d451d6f321cd034e69fa4134e42",
+    "js/city.js": "e6deda293be927f6f326844d75e78c3ec62f9ba999c92905e01b4153a2af4bc1",
+    "js/civilization.js": "fa727d31f908b75c9f65390b3293014f014c125e7edb9e79ac190de0ad17ad0a",
+    "js/clock.js": "ebab7a56679b99634ea8ca9d75060452128bd27fc26ca712b64311e656f4aa37",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/economy.js": "9669f7badbbe84aaeacc02f363d831b9bea2bd78d8e85d0a900c411653ea4a86",
+    "js/game.js": "9157057a7df2a93dc4becff52f282db938014ba801ea2b01a62524b67392ac79",
+    "js/input.js": "9b896a835e32d26f926306813e8f4c0345b4717daa8f5eeaf1927acb9bd7bbf6",
+    "js/interface.js": "314c68c82b59cfff23ce8abdba3fbe01c22de53a9e20d850de2e734b06150333",
+    "js/motion.js": "14765883d6ee70fd9d1fab4323006c9ef8eaba623249bf4b132f7c6988828fc9",
+    "js/player-life.js": "eae6f8584be93fc720ef4ccfb102a529500809ee008586b3cb813c34e6f153b8",
+    "js/regions.js": "486c186ec5574e300759abbda0dd619a23eda2d300ec66626ea33c7038ff69af",
+    "js/render.js": "186ec53a845ba2fb38086cb4f2b4e14cc006fef5a11a149c4e8d23710874b4e3",
+    "js/scenes.js": "d44785d99d8c6d3ec8bb3cb9dca33ae50cfd0e98042c7e58585e9d94aad4686f",
+    "js/simulation.js": "7c3d3ed3a32c8b2e37eea8ed452bb0e7ca9c080b2948bb5e83d002e32b4c65e3",
+    "js/storage.js": "f4f9df60fa9899ac725e09974fa3dc685f5ebd7b48cb1b900ee2ef6e1d0b06ee",
+    "js/village.js": "ce20b39d06fd0b1795726e156534d8a63215a61feb788d4423ee1b6f7a4ef6a7",
+    "js/world-index.js": "042c53918f270ac06782d59935901f1e6cf24679903fe477fdd39bda79429bdf",
+    "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+    "assets/manifest.js": "2873ab7812f63ca4c28cac403bc791c356be1367af349ed3593b0e05db2ecbdd",
+    "styles/game.css": "c917b3df2a32c87a992d66c1bc5a64ece228df803008d8e798c368c8d1538d7e",
+    "index.html": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76"
+  },
+  "historicalPlannerOracle": {
+    "queries": 192,
+    "exactSiteStreetRelocation": true,
+    "readOnly": true,
+    "versions": [
+      4,
+      5
+    ],
+    "seeds": [
+      1,
+      2,
+      3,
+      7,
+      42,
+      507784373
+    ]
+  },
+  "cooperativeFixture": {
+    "cities": 8,
+    "initialPopulation": 1000,
+    "finalPopulation": 1032,
+    "yieldObservations": 1152,
+    "constructionSlices": 144,
+    "cashAndCompleteResidentsEveryYield": true,
+    "synchronousFullJSONEqual": true,
+    "scope": "Artificial correctness fixture, not natural growth evidence"
+  },
+  "featureChrome": {
+    "status": "passed",
+    "url": "http://127.0.0.1:54226",
+    "scope": "Genuine natural1420 save, actual construction stages with controlled gates for interleaving correctness; gates are not performance measurements",
+    "initialPopulation": 1420,
+    "held": {
+      "city": "capital",
+      "people": 1420,
+      "indexed": 1420,
+      "cash": 2010,
+      "depth": 0,
+      "stage": "housing",
+      "camX": 36,
+      "camY": 7
+    },
+    "stopped": {
+      "minute": 185040,
+      "paused": true,
+      "valid": true,
+      "cash": 2010,
+      "notice": "已停止｜第 129 天 12:00｜人口 1420 → 1420｜新增設施 1"
+    },
+    "stored": {
+      "minute": 185040,
+      "population": 1420,
+      "valid": true,
+      "cash": 2010
+    },
+    "camera": true,
+    "cancelAtCompleteTick": true,
+    "IndexedDBAndBackupWaitForTick": true,
+    "mobile390": true,
+    "errors": [],
+    "httpErrors": []
+  },
+  "performance": {
+    "status": "passed",
+    "scope": "Three sequential counterbalanced before/after pairs, same genuine1420-person dense save, fixed future RNG314159, city tab, Chrome, one game day. Full model includes logs and chronicle, excluding only gameVersion.",
+    "pairs": [
+      {
+        "pair": 1,
+        "beforeMs": 2276,
+        "afterMs": 2195,
+        "beforeMaxTaskMs": 80,
+        "afterMaxTaskMs": 0,
+        "beforeLongTasks": 6,
+        "afterLongTasks": 0,
+        "beforeMaxRafGapMs": 66.70000000000027,
+        "afterMaxRafGapMs": 33.40000000000009,
+        "underlyingModelEqual": true,
+        "population": 1438,
+        "cash": 2010,
+        "modelSHA256": "f13a20dc9deccf9fadf962d5063472217bcdcfe0758d0589be3732b371b912dc"
+      },
+      {
+        "pair": 2,
+        "beforeMs": 2251,
+        "afterMs": 2211,
+        "beforeMaxTaskMs": 82,
+        "afterMaxTaskMs": 0,
+        "beforeLongTasks": 6,
+        "afterLongTasks": 0,
+        "beforeMaxRafGapMs": 83.40000000000009,
+        "afterMaxRafGapMs": 33.40000000000009,
+        "underlyingModelEqual": true,
+        "population": 1438,
+        "cash": 2010,
+        "modelSHA256": "f13a20dc9deccf9fadf962d5063472217bcdcfe0758d0589be3732b371b912dc"
+      },
+      {
+        "pair": 3,
+        "beforeMs": 2205,
+        "afterMs": 2248,
+        "beforeMaxTaskMs": 77,
+        "afterMaxTaskMs": 0,
+        "beforeLongTasks": 6,
+        "afterLongTasks": 0,
+        "beforeMaxRafGapMs": 66.70000000000027,
+        "afterMaxRafGapMs": 49.90000000000009,
+        "underlyingModelEqual": true,
+        "population": 1438,
+        "cash": 2010,
+        "modelSHA256": "f13a20dc9deccf9fadf962d5063472217bcdcfe0758d0589be3732b371b912dc"
+      }
+    ],
+    "medianBeforeMs": 2251,
+    "medianAfterMs": 2211,
+    "medianTimeReductionPercent": 1.8,
+    "longTaskThresholdMs": 50,
+    "medianBeforeLongTasks": 6,
+    "medianAfterLongTasks": 0,
+    "medianBeforeMaxTaskMs": 80,
+    "medianAfterMaxTaskMs": 0,
+    "medianBeforeMaxRafGapMs": 66.70000000000027,
+    "medianAfterMaxRafGapMs": 33.40000000000009,
+    "limits": [
+      "Single machine, save, and fixed future RNG; no universal performance promise.",
+      "maxTaskMs records only browser LongTasks over50ms;0 means none observed, not zero CPU work.",
+      "Construction spikes remain; only claim measured results, not all slow frames eliminated.",
+      "CPU-profile and early diagnostics excluded from final timing comparison."
+    ]
+  },
+  "limits": [
+    "Only final ungated benchmark used for timing; controlled browser gates test interleaving correctness.",
+    "LongTask0 means no task over50ms observed, not zero CPU time or a guarantee for all devices.",
+    "Jump total wall time is similar; main target is reduced blocking.",
+    "Complete53Node/23localChrome/four models/public still pending."
+  ]
+}

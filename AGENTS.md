@@ -235,3 +235,11 @@ jumpDays保持1440分鐘／日及完整tick；MessageChannel工作讓出僅用�
 economy.js的shopDirectory只索引種類／城市／穩定ID順序；停業、營業時段、庫存、報價及付款仍即時判斷。同步withShopDirectory只包住一次generator.next或同步updateCityEconomy，finally必須在yield前恢復depth；不能跨瀏覽器回呼信任快取。批次外比對完整有序keys，必須處理同tick增刪及相同數量換ID；buildShop成功後立即失效，世界／tick／revision變更重建。既有店鋪改type或city須invalidate；位置／庫存／commerce不是索引分類，不快取其交易結果。
 
 walk沿用全部阻擋類型及urbanObstacle；尋路先略過已訪或非更短距離，再檢查通行，保留moves順序與同距離選擇，不縮減路線搜尋範圍或NPC更新。修改後驗hotpath-integration、原commerce-integration與cooperative-city-integration，要求每個yield的depth為0、完整JSON及金流相同；人工601店／8城1000人不是自然成長證據。最終效能只引用最終凍結來源的對比，失敗試跑保留但不列發布數據。
+
+## v0.18.3 建設分段與候選列舉
+
+developmentSteps與同步develop共用原工作次序，只在完整物流／治理／建設單位後按4ms預算讓出。population growth必須是最後單位，出生／移民後不得在simulationSteps將新members納入全體居民前yield；每次yield仍恢復withCity帳目、完整npcs與shopDirectoryDepth=0。不能把單棟建設拆成半扣料／半放置狀態。
+
+constructionCandidates在密集世界合併WorldIndex的grass／必要tree座標，保留全圖原合法範圍及row-major順序；串流世界沿用原constructionCells窗口，不能配置虛擬W×H索引。變更地塊種類仍須invalidate。tests/fixtures/construction-v0182.js是歷史全掃描參照，只供測試，不用新版實作重寫該參照。候選、街道及農田遷移須精確相同。
+
+新增construction-slices-integration及construction-slices-browser驗全模型、出生／移民及每yield守恆、鏡頭／取消／IndexedDB與備份等完整刻。瀏覽器控制閘門只供確定交錯正確性，不是延遲量測。效能以未加閘門的同存檔／固定亂數交錯對比；LongTask=0表示沒有觀察到超過50ms工作，不是零運算或所有裝置零頓挫。

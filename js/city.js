@@ -379,12 +379,26 @@ function constructionLayout(){
 function* constructionCells(){if(GenesisStream.is(world)){yield* constructionLayout().cells();return}for(let y=terrainVersion>=5?2:3;y<H-2;y++)for(let x=terrainVersion>=5?1:15;x<W-2;x++)yield {x,y}}
 const constructionSearchStats={lastCells:0};
 
+// Dense indices already contain every real grass/tree tile in row order. Merge
+// the two lists without changing ties or cutting off undeveloped distant land.
+// Sparse worlds keep their existing developed-district window iterator.
+function* constructionCandidates(type,allowWoodland=false){
+ if(GenesisStream.is(world)){yield* constructionCells();return}
+ const index=ensureWorldIndex(),grass=index.cells('grass'),trees=isShop(type)||allowWoodland?index.cells('tree'):[];
+ let g=0,t=0;
+ while(g<grass.length||t<trees.length){
+  const k=t>=trees.length||g<grass.length&&grass[g]<trees[t]?grass[g++]:trees[t++],x=k%W,y=Math.floor(k/W);
+  if(y<(terrainVersion>=5?2:3)||y>=H-2||x<(terrainVersion>=5?1:15)||x>=W-2)continue;
+  yield {x,y};
+ }
+}
+
 function findConstructionSite(type,occupied,houseSize=2,allowWoodland=false) {
   const commercial=isShop(type), existing=Object.values(shops),city=cities[activeCity];
   const distance=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
   const homes=commercial?homeList():[], reachable=reachableTiles();
   let best=null;const pastureSites=[];constructionSearchStats.lastCells=0;
-  for(const {x,y}of constructionCells()){constructionSearchStats.lastCells++;
+  for(const {x,y}of constructionCandidates(type,allowWoodland)){constructionSearchStats.lastCells++;
     const p={x,y},tile=at(x,y);
     const woodland=(commercial||allowWoodland)&&tile.type==='tree'&&(!tile.zone||tile.zone==='auto');
     if(cityAt(x,y)!==activeCity||(tile.type!=='grass'&&!woodland)||tile.urbanRole||tile.urbanFeature||tile.streetLamp||occupied.has(y*W+x)||

@@ -5,16 +5,14 @@
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
   "status": "active",
   "currentBatch": {
-    "id": "v0.18.2-city-performance",
-    "status": "complete; main and actual Workers24files/17Chrome passed",
-    "requestedDate": "2026-12-04",
+    "id": "v0.18.3-construction-stalls",
+    "status": "active; targeted exhaustive-planner/cooperative/browser passed, final benchmark/regression pending",
+    "requestedDate": "2026-12-05",
     "scope": [
-      "共用商鋪種類／城市索引，保留即時停業／營業與價格／存貨判斷",
-      "減少尋路已走訪地格與通行判斷，保持相同路線及逐分鐘模擬",
-      "真千人存檔完整世界等價、同機交錯效能量測、存檔／舊玩法／手機驗收與公開發布"
-    ],
-    "publishedCommit": "725227fefaef9b29fcc8e924fd03bf9f5ef8d29e",
-    "completedAt": "2026-12-04T23:43:12.042832+08:00"
+      "建設工作按完整單位讓出控制權，保留結算順序與新增居民完整性",
+      "密集世界按真實草地／樹木索引列舉建地，保留原全範圍與候選順序",
+      "同存檔正式長任務對比、完整模型等價、存檔／操作／自然千人、GitHub與正式站驗收"
+    ]
   },
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "items": [
@@ -869,6 +867,18 @@
       ],
       "verification": "complete local and public passed",
       "publishedCommit": "725227fefaef9b29fcc8e924fd03bf9f5ef8d29e"
+    },
+    {
+      "id": "construction_stalls_v0183",
+      "title": "建設尖峰與選址運算優化",
+      "status": "active",
+      "implementation": "implemented, validation in progress",
+      "remaining": [
+        "final three-pair responsiveness comparison",
+        "frozen regression/full model equivalence",
+        "GitHub/main/actual Workers validation"
+      ],
+      "evidence": []
     }
   ],
   "priorBatchCompletedAt": "2026-11-30T16:33:33.023868+08:00",
