@@ -6,13 +6,15 @@
   "status": "active",
   "currentBatch": {
     "id": "v0.18.2-city-performance",
-    "status": "complete local52Node/22Chrome/model/three-pair benchmark; public pending",
+    "status": "complete; main and actual Workers24files/17Chrome passed",
     "requestedDate": "2026-12-04",
     "scope": [
       "共用商鋪種類／城市索引，保留即時停業／營業與價格／存貨判斷",
       "減少尋路已走訪地格與通行判斷，保持相同路線及逐分鐘模擬",
       "真千人存檔完整世界等價、同機交錯效能量測、存檔／舊玩法／手機驗收與公開發布"
-    ]
+    ],
+    "publishedCommit": "725227fefaef9b29fcc8e924fd03bf9f5ef8d29e",
+    "completedAt": "2026-12-04T23:43:12.042832+08:00"
   },
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "items": [
@@ -274,7 +276,7 @@
     "生產／經濟變更要新跑三seed10/35/60及120天；瀏覽器耐久另驗不混稱",
     "無任意人口上限，不重做整個遊戲"
   ],
-  "latestFeatureCommit": "861ba24453cc9eb51418eb644b827de8438980a9",
+  "latestFeatureCommit": "725227fefaef9b29fcc8e924fd03bf9f5ef8d29e",
   "publicUrl": "https://genesis.catbluestar0416.workers.dev/",
   "completionScope": "2026-11-25 accepted seven-group backlog, including recorded performance limits; not a claim that all future v1.0 ideas are finished.",
   "followUps": [
@@ -856,25 +858,25 @@
     {
       "id": "city_performance_v0182",
       "title": "千人城市商鋪查找與尋路效能",
-      "status": "active",
+      "status": "complete",
       "implementation": "complete",
-      "remaining": [
-        "publish main and actual Workers24source/17Chrome validation"
-      ],
+      "remaining": [],
       "evidence": [
         "validation/city-performance-v0182.json",
         "validation/city-performance-v0182-model-equivalence.json",
-        "validation/city-performance-v0182-performance.json"
+        "validation/city-performance-v0182-performance.json",
+        "validation/city-performance-v0182-public.json"
       ],
-      "verification": "complete local passed"
+      "verification": "complete local and public passed",
+      "publishedCommit": "725227fefaef9b29fcc8e924fd03bf9f5ef8d29e"
     }
   ],
   "priorBatchCompletedAt": "2026-11-30T16:33:33.023868+08:00",
   "overallQualityStatus": "原功能批次已驗收；v1.0整體視覺、操作與自然長期發展品質尚未完成，不提供虛構完成百分比。",
   "goalReview": "PROGRESS_REVIEW.md",
   "goalReviewScope": "本串要求及現有交接文件可核對的完整方向；原ChatGPT最初對話未完整讀回，不冒稱已還原所有早期構想。",
-  "publicVerification": "validation/chronicle-jump-v0181-public.json",
-  "updatedAt": "2026-12-04T16:06:45.475268+08:00",
+  "publicVerification": "validation/city-performance-v0182-public.json",
+  "updatedAt": "2026-12-04T23:43:12.042832+08:00",
   "proposals": [
     {
       "id": "future_letters",

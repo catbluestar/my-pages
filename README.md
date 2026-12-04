@@ -1,7 +1,7 @@
 # my-pages
 [開啟 GENESIS](https://genesis.catbluestar0416.workers.dev/)
 
-目前正式版：v0.18.1。
+目前正式版：v0.18.2。
 
 ## GENESIS 專案文件
 
@@ -114,4 +114,7 @@ v0.13於先前已發布；分區／效能／離線／聲音已發布，24份公�
 
 ## v0.18.2 千人城市運算優化
 
-居民共用商鋪分類索引，減少重複尋路／通行檢查，保持所有分鐘、居民及交易規則。三組同自然1420人存檔、固定亂數的一天跳躍中位數15.40→7.29秒；各次與限制見[驗證報告](validation/city-performance-v0182-performance.json)，不保證所有裝置相同。完整本機52Node／22Chrome已過，GitHub與公開驗收續行。
+居民共用商鋪分類索引，減少重複尋路／通行檢查，保持所有分鐘、居民及交易規則。三組同自然1420人存檔、固定亂數的一天跳躍中位數15.40→7.29秒；各次與限制見[驗證報告](validation/city-performance-v0182-performance.json)，不保證所有裝置相同。完整本機52Node／22Chrome已過，GitHub與正式網站驗收均已通過。
+
+
+正式發布：[725227fe](https://github.com/catbluestar/my-pages/commit/725227fefaef9b29fcc8e924fd03bf9f5ef8d29e)，工程分支與main讀回一致，正確genesis Worker建置成功；實際網站24份完整來源SHA與已測版本相同，17組真Chrome流程全部通過，包含新索引／自然1420人UI一天跳躍／IndexedDB與新世界切回、分鐘行走／金流、城市重大事件、商鋪E鍵、物流／農牧／天氣／四型城鎮、手機與舊存檔。52Node／22本機Chrome及原261PNG／index／部署保護通過。[公開證據](validation/city-performance-v0182-public.json)。本批完成，保存續接點；建設尖峰與全遊戲美術品質仍有改善空間，動物降臨保持備案。

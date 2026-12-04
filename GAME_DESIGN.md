@@ -314,7 +314,7 @@ PROGRESS_REVIEW.md補列可核對的24類完整方向；五大方向是優先順
 正式發布：[861ba244](https://github.com/catbluestar/my-pages/commit/861ba24453cc9eb51418eb644b827de8438980a9)，工程分支與main讀回確認。實際genesis Workers24份程式／樣式與已測版本完全一致，16組正式站Chrome全部通過；包含事件欄位／篩選／定位／分頁、IndexedDB與JSON備份、舊日期相容、真正自然1420人取消跳躍與正常分鐘／持續走動、390px及既有農牧／商鋪／物流／疫情／天氣／隨機世界。原261張PNG、index及部署保持。[公開證據](validation/chronicle-jump-v0181-public.json)。本輪兩項完整完成，保留完成存檔點；整體美術品質仍開放，動物降臨維持備案。
 
 
-## v0.18.2 千人城市運算優化（2026-12-04，本機驗收完成）
+## v0.18.2 千人城市運算優化（2026-12-04，已發布及公開驗證）
 
 商鋪種類／城市分類改為同步運算批次共用索引，保留原ID順序、同價距離選擇、即時停復業、庫存、價格及付款。建店成功、同tick增刪／同數量換ID、世界／存檔／城市切換都有失效檢查；索引信任範圍在每次yield前恢復，不跨瀏覽器回呼。尋路先略過已走訪或非更短距離的地格，以Set查詢阻擋類型，保留四向順序、障礙、搜索範圍及完整分鐘模擬。
 
@@ -322,4 +322,7 @@ PROGRESS_REVIEW.md補列可核對的24類完整方向；五大方向是優先順
 
 同一自然1420人存檔、固定後續亂數314159、相同Chrome視窗與城市分頁，三組交錯順序的一天跳躍中位數15.396→7.288秒，耗時減少52.7%；完整世界含logs與chronicle相同，只排除版本欄。所有逐次值列於[效能證據](validation/city-performance-v0182-performance.json)，不用初步或失敗方案作發布對比。部分建設尖峰仍存在，最長單次停頓不保證降低，亦非所有裝置的速度承諾。
 
-三個密集seed及一個串流各10天完整模型等價，保留原v0.18的26標準模型與四組自然千人／至少120天及達千人後30天的原SHA證據；本版未改經濟／人口／事件規則，不冒稱新跑上述26／四長測。原261PNG、入口及部署設定保持，沒有降低畫質換速度。[本機驗收](validation/city-performance-v0182.json)、[模型等價](validation/city-performance-v0182-model-equivalence.json)。接續GitHub與正式Workers公開驗證；動物降臨仍為備案，整體美術品質保持開放。
+三個密集seed及一個串流各10天完整模型等價，保留原v0.18的26標準模型與四組自然千人／至少120天及達千人後30天的原SHA證據；本版未改經濟／人口／事件規則，不冒稱新跑上述26／四長測。原261PNG、入口及部署設定保持，沒有降低畫質換速度。[本機驗收](validation/city-performance-v0182.json)、[模型等價](validation/city-performance-v0182-model-equivalence.json)。GitHub與正式Workers公開驗證已完成；動物降臨仍為備案，整體美術品質保持開放。
+
+
+正式發布：[725227fe](https://github.com/catbluestar/my-pages/commit/725227fefaef9b29fcc8e924fd03bf9f5ef8d29e)，工程分支與main讀回一致，正確genesis Worker建置成功；實際網站24份完整來源SHA與已測版本相同，17組真Chrome流程全部通過，包含新索引／自然1420人UI一天跳躍／IndexedDB與新世界切回、分鐘行走／金流、城市重大事件、商鋪E鍵、物流／農牧／天氣／四型城鎮、手機與舊存檔。52Node／22本機Chrome及原261PNG／index／部署保護通過。[公開證據](validation/city-performance-v0182-public.json)。本批完成，保存續接點；建設尖峰與全遊戲美術品質仍有改善空間，動物降臨保持備案。

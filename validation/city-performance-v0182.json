@@ -1,5 +1,5 @@
 {
-  "status": "complete local acceptance; main/public pending",
+  "status": "complete local and public accepted",
   "version": "0.18.2",
   "recordedAt": "2026-12-04T23:36:33.523027+08:00",
   "baselineCommit": "de1141a0632c215fa09fbb533ff623643b40ca15",
@@ -560,5 +560,7 @@
       "context": "Final correctness suite ran concurrently with Chrome/model validation; no same-condition scale-speed claim is made."
     },
     "publishedMeasurements": "Only final frozen-source benchmark/model/browser results are release evidence. Scale was resumed alone after the concurrent300second timeout, with all original assertions and final runtime hashes retained."
-  }
+  },
+  "publishedCommit": "725227fefaef9b29fcc8e924fd03bf9f5ef8d29e",
+  "publicEvidence": "validation/city-performance-v0182-public.json"
 }
