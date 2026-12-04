@@ -1,0 +1,1002 @@
+{
+  "status": "functional and browser regression passed; final long-model and public gates pending",
+  "version": "0.18.0",
+  "recordedAt": "2026-12-04T09:53:38.088418+08:00",
+  "frozenSourceSHA256": {
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "js/chunks.js": "ee946b58cbdfe98c7691cda64874568adf894d451d6f321cd034e69fa4134e42",
+    "js/city.js": "1995bc50e09d740d874d871f12c62a4eebc31c9b683e19a57e5fbc9c2fcc3867",
+    "js/civilization.js": "447d1b075901b09ace8a6c21e834989f28dc3982c5ee09b9622e519a06a0367f",
+    "js/clock.js": "52358a12bf04eb2cea402beaa340fd2b5497b2648ac58687c3e858487a6836aa",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/economy.js": "581491c3a4b14ccc2af26103734d4f508d0858a13eab81b581d4ef0c5bf3ed3d",
+    "js/game.js": "5468cefdfe0732914e0d8a58d6e6c3ca6682fdfbe15c3ced1c37e9476a421db6",
+    "js/input.js": "2c23dddfc73da49d02e54767c30c8eede0d151e1e99b9d429f9640f376561569",
+    "js/interface.js": "314c68c82b59cfff23ce8abdba3fbe01c22de53a9e20d850de2e734b06150333",
+    "js/motion.js": "4bb129aaa8cc7efeb0fff48a34eb48db954808d313f304a387243697d7d9667a",
+    "js/player-life.js": "4941ed644c63afb608cfe8bffafe8341887911649f2b81dd58015a6586e24995",
+    "js/regions.js": "8d150a7b978bca07fa18c9f7d6296407f49557c7f9a08023e793224e058430d1",
+    "js/render.js": "186ec53a845ba2fb38086cb4f2b4e14cc006fef5a11a149c4e8d23710874b4e3",
+    "js/scenes.js": "d44785d99d8c6d3ec8bb3cb9dca33ae50cfd0e98042c7e58585e9d94aad4686f",
+    "js/simulation.js": "f203f0860ddbcccde04458202c37dd53caf11f8df2118464952bd492d7c8a3c8",
+    "js/storage.js": "984dd63343547f2768dac926c552da335df589f7390afc752b664115cd158088",
+    "js/village.js": "ce20b39d06fd0b1795726e156534d8a63215a61feb788d4423ee1b6f7a4ef6a7",
+    "js/world-index.js": "042c53918f270ac06782d59935901f1e6cf24679903fe477fdd39bda79429bdf",
+    "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+    "assets/manifest.js": "2873ab7812f63ca4c28cac403bc791c356be1367af349ed3593b0e05db2ecbdd",
+    "styles/game.css": "77aa484a2512d826f569d2636be2fb7b2c2500ce9b16bfa5c71437cd2d05fa69",
+    "index.html": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76"
+  },
+  "nodePrograms": [
+    {
+      "test": "agriculture.test.js",
+      "exit": 0,
+      "seconds": 0.06
+    },
+    {
+      "test": "art.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "assets-motion.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "city-world.test.js",
+      "exit": 0,
+      "seconds": 0.09
+    },
+    {
+      "test": "civilization.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "clock.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "commerce.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "epidemic-balance.test.js",
+      "exit": 0,
+      "seconds": 0.2
+    },
+    {
+      "test": "governance.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "life.test.js",
+      "exit": 0,
+      "seconds": 0.06
+    },
+    {
+      "test": "logistics.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "offline.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "rivers.test.js",
+      "exit": 0,
+      "seconds": 0.95
+    },
+    {
+      "test": "storage.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "stream-height-rollback.test.js",
+      "exit": 0,
+      "seconds": 0.33
+    },
+    {
+      "test": "streaming.test.js",
+      "exit": 0,
+      "seconds": 6.56
+    },
+    {
+      "test": "v08.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "village.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "weather-effects.test.js",
+      "exit": 0,
+      "seconds": 0.18
+    },
+    {
+      "test": "world-diversity.test.js",
+      "exit": 0,
+      "seconds": 1.12
+    },
+    {
+      "test": "world-events.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "agriculture-integration.cjs",
+      "exit": 0,
+      "seconds": 0.39
+    },
+    {
+      "test": "city-sandbox-integration.cjs",
+      "exit": 0,
+      "seconds": 0.35
+    },
+    {
+      "test": "commerce-integration.cjs",
+      "exit": 0,
+      "seconds": 0.17
+    },
+    {
+      "test": "cooperative-city-integration.cjs",
+      "exit": 0,
+      "seconds": 8.61
+    },
+    {
+      "test": "display-integration.cjs",
+      "exit": 0,
+      "seconds": 0.29
+    },
+    {
+      "test": "epidemic-balance-integration.cjs",
+      "exit": 0,
+      "seconds": 0.34
+    },
+    {
+      "test": "farm-street-integration.cjs",
+      "exit": 0,
+      "seconds": 0.37
+    },
+    {
+      "test": "frontier-forestry-integration.cjs",
+      "exit": 0,
+      "seconds": 20.67
+    },
+    {
+      "test": "governance-integration.cjs",
+      "exit": 0,
+      "seconds": 0.37
+    },
+    {
+      "test": "housing-frontier-integration.cjs",
+      "exit": 0,
+      "seconds": 0.68
+    },
+    {
+      "test": "life-integration.cjs",
+      "exit": 0,
+      "seconds": 0.48
+    },
+    {
+      "test": "logistics-integration.cjs",
+      "exit": 0,
+      "seconds": 0.53
+    },
+    {
+      "test": "pasture-space-integration.cjs",
+      "exit": 0,
+      "seconds": 0.47
+    },
+    {
+      "test": "regions-integration.cjs",
+      "exit": 0,
+      "seconds": 1.37
+    },
+    {
+      "test": "remote-integration.cjs",
+      "exit": 0,
+      "seconds": 0.38
+    },
+    {
+      "test": "rivers-integration.cjs",
+      "exit": 0,
+      "seconds": 1.75
+    },
+    {
+      "test": "route-continuation-integration.cjs",
+      "exit": 0,
+      "seconds": 0.29
+    },
+    {
+      "test": "scale-integration.cjs",
+      "exit": 0,
+      "seconds": 198.69
+    },
+    {
+      "test": "streaming-integration.cjs",
+      "exit": 0,
+      "seconds": 2.76
+    },
+    {
+      "test": "urban-town-integration.cjs",
+      "exit": 0,
+      "seconds": 13.57
+    },
+    {
+      "test": "v08-integration.cjs",
+      "exit": 0,
+      "seconds": 0.26
+    },
+    {
+      "test": "village-integration.cjs",
+      "exit": 0,
+      "seconds": 0.49
+    },
+    {
+      "test": "world-diversity-integration.cjs",
+      "exit": 0,
+      "seconds": 0.62
+    },
+    {
+      "test": "world-events-integration.cjs",
+      "exit": 0,
+      "seconds": 0.49
+    },
+    {
+      "test": "interaction.cjs",
+      "exit": 0,
+      "seconds": 1.25
+    },
+    {
+      "test": "city-consistency.cjs",
+      "exit": 0,
+      "seconds": 0.61
+    },
+    {
+      "test": "construction-streaming.cjs",
+      "exit": 0,
+      "seconds": 0.56
+    },
+    {
+      "test": "async-simulation.cjs",
+      "exit": 0,
+      "seconds": 0.8
+    }
+  ],
+  "extraArtificialStress": {
+    "scope": "8 cities / 1000 artificial residents; correctness only",
+    "log": "[{\"mode\":\"full\",\"population\":1000,\"cities\":8,\"near\":8,\"far\":0,\"plans\":5572,\"ms\":562},{\"mode\":\"auto\",\"population\":1000,\"cities\":8,\"near\":2,\"far\":6,\"plans\":1583,\"ms\":368}]\nevening village {\"population\":1000,\"socialResidents\":272,\"familyResidents\":250,\"plans\":987,\"ms\":248}\n"
+  },
+  "artImportPython": {
+    "passed": 3,
+    "evidence": "tests/art-import.test.py; completed before frozen-source final QA"
+  },
+  "chromePrograms": [
+    {
+      "test": "urban-town-browser.cjs",
+      "exit": 0,
+      "seconds": 8.49,
+      "source": "local frozen source"
+    },
+    {
+      "test": "frontier-forestry-browser.cjs",
+      "exit": 0,
+      "seconds": 5.99,
+      "source": "local frozen source"
+    },
+    {
+      "test": "epidemic-balance-browser.cjs",
+      "exit": 0,
+      "seconds": 3.25,
+      "source": "local frozen source"
+    },
+    {
+      "test": "city-sandbox-browser.cjs",
+      "exit": 0,
+      "seconds": 6.31,
+      "source": "local frozen source"
+    },
+    {
+      "test": "visual-polish-browser.cjs",
+      "exit": 0,
+      "seconds": 7.61,
+      "source": "local frozen source"
+    },
+    {
+      "test": "render-quality-browser.cjs",
+      "exit": 0,
+      "seconds": 10.89,
+      "source": "local frozen source"
+    },
+    {
+      "test": "shop-entry-browser.cjs",
+      "exit": 0,
+      "seconds": 15.63,
+      "source": "local frozen source"
+    },
+    {
+      "test": "pasture-space-browser.cjs",
+      "exit": 0,
+      "seconds": 8.0,
+      "source": "local frozen source"
+    },
+    {
+      "test": "agriculture-browser.cjs",
+      "exit": 0,
+      "seconds": 4.94,
+      "source": "local frozen source"
+    },
+    {
+      "test": "weather-browser.cjs",
+      "exit": 0,
+      "seconds": 6.9,
+      "source": "local frozen source"
+    },
+    {
+      "test": "logistics-browser.cjs",
+      "exit": 0,
+      "seconds": 6.24,
+      "source": "local frozen source"
+    },
+    {
+      "test": "life-governance-browser.cjs",
+      "exit": 0,
+      "seconds": 4.66,
+      "source": "local frozen source"
+    },
+    {
+      "test": "world-offline-audio-browser.cjs",
+      "exit": 0,
+      "seconds": 20.51,
+      "source": "local frozen source"
+    },
+    {
+      "test": "world-diversity-browser.cjs",
+      "exit": 0,
+      "seconds": 12.08,
+      "source": "local frozen source"
+    },
+    {
+      "test": "browser.cjs",
+      "exit": 0,
+      "seconds": 20.08,
+      "source": "local frozen source"
+    },
+    {
+      "test": "art-browser.cjs",
+      "exit": 0,
+      "seconds": 7.12,
+      "source": "local frozen source"
+    },
+    {
+      "test": "art-crops.cjs",
+      "exit": 0,
+      "seconds": 9.95,
+      "source": "local frozen source"
+    },
+    {
+      "test": "visual-assets.cjs",
+      "exit": 0,
+      "seconds": 2.78,
+      "source": "local frozen source"
+    },
+    {
+      "test": "long-browser.cjs",
+      "exit": 0,
+      "seconds": 425.21,
+      "source": "local frozen source"
+    },
+    {
+      "test": "natural-1000-browser.cjs",
+      "exit": 0,
+      "seconds": 35.65,
+      "source": "local frozen source"
+    }
+  ],
+  "townChrome": {
+    "fixtures": [
+      {
+        "scene": {
+          "label": "人工功能／美術場景，非自然成長",
+          "form": "river",
+          "population": 36,
+          "hubs": 1,
+          "blocks": 6,
+          "yards": 5,
+          "woodSpent": 70,
+          "streets": [
+            "舊城大街",
+            "學院街",
+            "市集街",
+            "學院街",
+            "工坊街",
+            "河岸步道"
+          ],
+          "cash": 2010,
+          "valid": true
+        },
+        "checks": {
+          "snapshotUnchanged": true,
+          "surfaceReady": true,
+          "wellBlocked": true,
+          "bridgeMain": true,
+          "frontages": 13,
+          "houses": 13,
+          "outerFarms": true,
+          "hall": 1,
+          "market": 1,
+          "freight": 1,
+          "pastures": 1,
+          "forest": null,
+          "promenade": {
+            "x": 33,
+            "y": 12,
+            "length": 12
+          }
+        }
+      },
+      {
+        "scene": {
+          "label": "人工功能／美術場景，非自然成長",
+          "form": "farming",
+          "population": 36,
+          "hubs": 1,
+          "blocks": 6,
+          "yards": 6,
+          "woodSpent": 67,
+          "streets": [
+            "舊城大街",
+            "學院街",
+            "市集街",
+            "學院街",
+            "工坊街"
+          ],
+          "cash": 2010,
+          "valid": true
+        },
+        "checks": {
+          "snapshotUnchanged": true,
+          "surfaceReady": true,
+          "wellBlocked": true,
+          "bridgeMain": true,
+          "frontages": 13,
+          "houses": 13,
+          "outerFarms": true,
+          "hall": 1,
+          "market": 1,
+          "freight": 1,
+          "pastures": 1,
+          "forest": null,
+          "promenade": null
+        }
+      },
+      {
+        "scene": {
+          "label": "人工功能／美術場景，非自然成長",
+          "form": "woodland",
+          "population": 36,
+          "hubs": 1,
+          "blocks": 6,
+          "yards": 7,
+          "woodSpent": 71,
+          "streets": [
+            "舊城大街",
+            "學院街",
+            "市集街",
+            "學院街",
+            "工坊街"
+          ],
+          "cash": 2010,
+          "valid": true
+        },
+        "checks": {
+          "snapshotUnchanged": true,
+          "surfaceReady": true,
+          "wellBlocked": true,
+          "bridgeMain": true,
+          "frontages": 13,
+          "houses": 13,
+          "outerFarms": true,
+          "hall": 1,
+          "market": 1,
+          "freight": 1,
+          "pastures": 1,
+          "forest": {
+            "x": 5,
+            "y": 7,
+            "trees": 49
+          },
+          "promenade": null
+        }
+      },
+      {
+        "scene": {
+          "label": "人工功能／美術場景，非自然成長",
+          "form": "mining",
+          "population": 36,
+          "hubs": 1,
+          "blocks": 6,
+          "yards": 6,
+          "woodSpent": 70,
+          "streets": [
+            "舊城大街",
+            "學院街",
+            "市集街",
+            "學院街",
+            "工坊街"
+          ],
+          "cash": 2010,
+          "valid": true
+        },
+        "checks": {
+          "snapshotUnchanged": true,
+          "surfaceReady": true,
+          "wellBlocked": true,
+          "bridgeMain": true,
+          "frontages": 13,
+          "houses": 13,
+          "outerFarms": true,
+          "hall": 1,
+          "market": 1,
+          "freight": 1,
+          "pastures": 1,
+          "forest": null,
+          "promenade": null
+        }
+      }
+    ],
+    "oldSaves": [
+      {
+        "path": "../frontier-forestry-review/natural-final/seed-2/natural-1000-save.json",
+        "n": 1429,
+        "cash": 2010,
+        "unchanged": true,
+        "legacy": true,
+        "valid": true,
+        "seed": 508616636,
+        "terrainVersion": 5,
+        "W": 96,
+        "H": 64
+      },
+      {
+        "path": "../frontier-forestry-review/natural-final/seed-1-stream/natural-1000-save.json",
+        "n": 1402,
+        "cash": 2010,
+        "unchanged": true,
+        "legacy": true,
+        "valid": true,
+        "seed": 507784373,
+        "terrainVersion": 5,
+        "W": 64,
+        "H": 128
+      }
+    ],
+    "surfaces": [],
+    "mobile": {
+      "width": 390,
+      "documentWidth": 390,
+      "text": "礦業工坊鎮｜公共中心 1 處｜住宅街坊 6 組｜共同前院 6 處\n主街 5 段｜街區建設 70 木材｜保留作物遷田 0 次\n工坊市集：實際休憩 0、市集採買 0 次\n已建成工坊市集，沿既有街道安排市場與公共設施"
+    },
+    "status": "passed",
+    "errors": []
+  },
+  "naturalChrome": {
+    "status": "passed",
+    "url": "http://127.0.0.1:64555",
+    "scope": "real Chrome imported genuine natural-growth save from 12 initial residents; 30 seconds of normal play, not artificial 1000 or long wall-time endurance",
+    "provenance": {
+      "first1000Day": 98,
+      "finalElapsedDays": 128,
+      "continuationFrom": null
+    },
+    "before": {
+      "population": 1420,
+      "unique": 1420,
+      "cash": 2010,
+      "valid": true,
+      "minute": 184810,
+      "seed": 508616636,
+      "terrainVersion": 5,
+      "world": {
+        "width": 96,
+        "height": 96
+      }
+    },
+    "after": {
+      "population": 1420,
+      "unique": 1420,
+      "cash": 2010,
+      "valid": true,
+      "minute": 184839,
+      "frames": 1809,
+      "maxRAF": 16.80000000000291,
+      "meanDraw": 4.637209279592647,
+      "maxDraw": 13.800000190734863
+    },
+    "movingResidents": true,
+    "mobile390": true,
+    "errors": [],
+    "httpErrors": []
+  },
+  "art": {
+    "assetsPngFiles": 244,
+    "registeredImages": 180,
+    "sourceFrames": 930,
+    "pending": 0,
+    "boards": 25,
+    "acceptedNewFiles": 7,
+    "sourceCommit": "add360dbbe7ec1e105e691f5f984ccac4aaa705d",
+    "delivery": "art-review/deliveries/town-v018.json"
+  },
+  "performance": {
+    "scope": "Same genuine 1402-resident streaming save; separate 60-second real-Chrome runs at 5x; no other heavy tests running during either profile",
+    "originalHarnessScopeText": "The old baseline harness had an obsolete 80-city label; the actual loaded save and built/final measurements are 1402 residents / one city.",
+    "samples": {
+      "baseline": {
+        "built": {
+          "population": 1402,
+          "cities": 1,
+          "gameDay": 121,
+          "virtualCells": 8192,
+          "chunks": 4,
+          "currency": 2010,
+          "kind": "natural simulation save"
+        },
+        "durationRequested": 60000,
+        "actualMilliseconds": 60313,
+        "final": {
+          "functions": {
+            "updateSimulationFocus": {
+              "calls": 3264,
+              "totalMs": 15.199997901916504,
+              "maxMs": 0.20000076293945312
+            },
+            "draw": {
+              "calls": 1240,
+              "totalMs": 6041.50000667572,
+              "maxMs": 9.199999809265137
+            },
+            "renderVillageOverview": {
+              "calls": 270,
+              "totalMs": 68.49999904632568,
+              "maxMs": 0.7999992370605469
+            },
+            "drawMini": {
+              "calls": 553,
+              "totalMs": 95.39999485015869,
+              "maxMs": 1.4000005722045898
+            },
+            "refresh": {
+              "calls": 270,
+              "totalMs": 222.99999523162842,
+              "maxMs": 1.5999994277954102
+            },
+            "path": {
+              "calls": 13026,
+              "totalMs": 5157.800053596497,
+              "maxMs": 12
+            },
+            "reachableTiles": {
+              "calls": 105,
+              "totalMs": 412.2999954223633,
+              "maxMs": 30.59999942779541
+            },
+            "updateCityEconomy": {
+              "calls": 27,
+              "totalMs": 5554,
+              "maxMs": 348.3999996185303
+            },
+            "findConstructionSite": {
+              "calls": 1,
+              "totalMs": 20.399999618530273,
+              "maxMs": 20.399999618530273
+            }
+          },
+          "slow": [
+            {
+              "name": "updateCityEconomy",
+              "ms": 325.19999980926514,
+              "phase": "live",
+              "minute": 173290,
+              "city": "capital"
+            },
+            {
+              "name": "updateCityEconomy",
+              "ms": 257.5999994277954,
+              "phase": "live",
+              "minute": 173300,
+              "city": "capital"
+            },
+            {
+              "name": "updateCityEconomy",
+              "ms": 258,
+              "phase": "live",
+              "minute": 173310,
+              "city": "capital"
+            },
+            {
+              "name": "updateCityEconomy",
+              "ms": 240.0999994277954,
+              "phase": "live",
+              "minute": 173320,
+              "city": "capital"
+            },
+            {
+              "name": "updateCityEconomy",
+              "ms": 265.70000076293945,
+              "phase": "live",
+              "minute": 173330,
+              "city": "capital"
+            },
+            {
+              "name": "updateCityEconomy",
+              "ms": 315.19999980926514,
+              "phase": "live",
+              "minute": 173340,
+              "city": "capital"
+            },
+            {
+              "name": "updateCityEconomy",
+              "ms": 163.19999980926514,
+              "phase": "live",
+              "minute": 173350,
+              "city": "capital"
+            },
+            {
+              "name": "updateCityEconomy",
+              "ms": 202.89999961853027,
+              "phase": "live",
+              "minute": 173360,
+              "city": "capital"
+            },
+            {
+              "name": "updateCityEconomy",
+              "ms": 150,
+              "phase": "live",
+              "minute": 173370,
+              "city": "capital"
+            },
+            {
+              "name": "updateCityEconomy",
+              "ms": 224.19999980926514,
+              "phase": "live",
+              "minute": 173380,
+              "city": "capital"
+            },
+            {
+              "name": "updateCityEconomy",
+              "ms": 265.1000003814697,
+              "phase": "live",
+              "minute": 173390,
+              "city": "capital"
+            },
+            {
+              "name": "updateCityEconomy",
+              "ms": 210.10000038146973,
+              "phase": "live",
+              "minute": 173400,
+              "city": "capital"
+            },
+            {
+              "name": "updateCityEconomy",
+              "ms": 201.5,
+              "phase": "live",
+              "minute": 173410,
+              "city": "capital"
+            },
+            {
+              "name": "updateCityEconomy",
+              "ms": 175.80000019073486,
+              "phase": "live",
+              "minute": 173420,
+              "city": "capital"
+            },
+            {
+              "name": "updateCityEconomy",
+              "ms": 133.10000038146973,
+              "phase": "live",
+              "minute": 173430,
+              "city": "capital"
+            },
+            {
+              "name": "updateCityEconomy",
+              "ms": 173,
+              "phase": "live",
+              "minute": 173440,
+              "city": "capital"
+            },
+            {
+              "name": "updateCityEconomy",
+              "ms": 163.9000005722046,
+              "phase": "live",
+              "minute": 173450,
+              "city": "capital"
+            },
+            {
+              "name": "updateCityEconomy",
+              "ms": 189.69999980926514,
+              "phase": "live",
+              "minute": 173460,
+              "city": "capital"
+            },
+            {
+              "name": "updateCityEconomy",
+              "ms": 196.80000019073486,
+              "phase": "live",
+              "minute": 173470,
+              "city": "capital"
+            },
+            {
+              "name": "updateCityEconomy",
+              "ms": 142.0999994277954,
+              "phase": "live",
+              "minute": 173480,
+              "city": "capital"
+            },
+            {
+              "name": "updateCityEconomy",
+              "ms": 146.9000005722046,
+              "phase": "live",
+              "minute": 173490,
+              "city": "capital"
+            },
+            {
+              "name": "updateCityEconomy",
+              "ms": 152.39999961853027,
+              "phase": "live",
+              "minute": 173500,
+              "city": "capital"
+            },
+            {
+              "name": "updateCityEconomy",
+              "ms": 164.5,
+              "phase": "live",
+              "minute": 173510,
+              "city": "capital"
+            },
+            {
+              "name": "updateCityEconomy",
+              "ms": 192.4000005722046,
+              "phase": "live",
+              "minute": 173520,
+              "city": "capital"
+            },
+            {
+              "name": "updateCityEconomy",
+              "ms": 152.4000005722046,
+              "phase": "live",
+              "minute": 173530,
+              "city": "capital"
+            },
+            {
+              "name": "updateCityEconomy",
+              "ms": 143.79999923706055,
+              "phase": "live",
+              "minute": 173540,
+              "city": "capital"
+            },
+            {
+              "name": "updateCityEconomy",
+              "ms": 348.3999996185303,
+              "phase": "live",
+              "minute": 173550,
+              "city": "capital"
+            }
+          ],
+          "frames": 3264,
+          "meanRafMs": 18.43988970564861,
+          "maxRafMs": 350,
+          "longTasks": 34,
+          "maxTaskMs": 354,
+          "skipped": 0,
+          "minute": 173550,
+          "population": 1402,
+          "valid": true,
+          "cash": 2010,
+          "chunks": 8,
+          "heap": 83123653
+        }
+      },
+      "cooperative": {
+        "built": {
+          "population": 1402,
+          "cities": 1,
+          "gameDay": 121,
+          "virtualCells": 8192,
+          "chunks": 4,
+          "currency": 2010,
+          "kind": "natural simulation save"
+        },
+        "durationRequested": 60000,
+        "actualMilliseconds": 60312,
+        "final": {
+          "functions": {
+            "updateSimulationFocus": {
+              "calls": 3557,
+              "totalMs": 12.699995994567871,
+              "maxMs": 0.10000038146972656
+            },
+            "renderVillageOverview": {
+              "calls": 287,
+              "totalMs": 72.30000400543213,
+              "maxMs": 0.5
+            },
+            "drawMini": {
+              "calls": 593,
+              "totalMs": 100.30000591278076,
+              "maxMs": 2
+            },
+            "refresh": {
+              "calls": 287,
+              "totalMs": 237.49999809265137,
+              "maxMs": 1.7000007629394531
+            },
+            "draw": {
+              "calls": 1358,
+              "totalMs": 6437.699981689453,
+              "maxMs": 10.800000190734863
+            },
+            "path": {
+              "calls": 12586,
+              "totalMs": 4515.399994850159,
+              "maxMs": 13.09999942779541
+            },
+            "reachableTiles": {
+              "calls": 103,
+              "totalMs": 367.7000026702881,
+              "maxMs": 30.300000190734863
+            },
+            "findConstructionSite": {
+              "calls": 1,
+              "totalMs": 20,
+              "maxMs": 20
+            }
+          },
+          "slow": [],
+          "frames": 3557,
+          "meanRafMs": 16.912819791959517,
+          "maxRafMs": 166.6999999999989,
+          "longTasks": 9,
+          "maxTaskMs": 177,
+          "skipped": 0,
+          "minute": 173544,
+          "population": 1402,
+          "valid": true,
+          "cash": 2010,
+          "chunks": 8,
+          "heap": 80433760,
+          "economySlices": {
+            "slices": 774,
+            "maxMs": 30.800000190734863,
+            "totalMs": 4735.799987792969
+          },
+          "cityCPU": 157.19999980926514
+        }
+      }
+    },
+    "limits": "Single-machine single-save measurements, not universal latency guarantees; route-only intermediate profile is retained in the workspace and was not a longest-task improvement."
+  },
+  "protected": {
+    "originalPngFiles": 240,
+    "filesChecked": 241,
+    "indexAndDeploymentUnchanged": true
+  },
+  "limits": [
+    "Artificial town scenes verify paid layouts and rendering, not natural population growth.",
+    "Chrome 90+30 game-day skip test is not 120 real-world days of endurance.",
+    "Natural population, standard long models and public deployment have separate release gates.",
+    "Seven town assets accepted; refined tree/building and overall scene quality remain open."
+  ]
+}
