@@ -1,0 +1,485 @@
+{
+  "status": "targeted and51Node accepted; final21Chrome/performance/public pending",
+  "version": "0.18.1",
+  "baseCommit": "57f3420801ed897e4a423acea2475415fa5e5474",
+  "sourceSHA256": {
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "js/chunks.js": "ee946b58cbdfe98c7691cda64874568adf894d451d6f321cd034e69fa4134e42",
+    "js/city.js": "1995bc50e09d740d874d871f12c62a4eebc31c9b683e19a57e5fbc9c2fcc3867",
+    "js/civilization.js": "fa727d31f908b75c9f65390b3293014f014c125e7edb9e79ac190de0ad17ad0a",
+    "js/clock.js": "ebab7a56679b99634ea8ca9d75060452128bd27fc26ca712b64311e656f4aa37",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/economy.js": "581491c3a4b14ccc2af26103734d4f508d0858a13eab81b581d4ef0c5bf3ed3d",
+    "js/game.js": "0a347af0a8c9ffd3d39bb24d214afafcd5259ebb221bf0fcec41a61b9145ad72",
+    "js/input.js": "9b896a835e32d26f926306813e8f4c0345b4717daa8f5eeaf1927acb9bd7bbf6",
+    "js/interface.js": "314c68c82b59cfff23ce8abdba3fbe01c22de53a9e20d850de2e734b06150333",
+    "js/motion.js": "4bb129aaa8cc7efeb0fff48a34eb48db954808d313f304a387243697d7d9667a",
+    "js/player-life.js": "eae6f8584be93fc720ef4ccfb102a529500809ee008586b3cb813c34e6f153b8",
+    "js/regions.js": "e3c00101e3152d051aa04cc4c208ff8015ccda829b92c33593fdf7a145a1f807",
+    "js/render.js": "186ec53a845ba2fb38086cb4f2b4e14cc006fef5a11a149c4e8d23710874b4e3",
+    "js/scenes.js": "d44785d99d8c6d3ec8bb3cb9dca33ae50cfd0e98042c7e58585e9d94aad4686f",
+    "js/simulation.js": "2ea18f2a73a7bc63582c5b76e8102527c39abb4affa7c0b86505d07dd8f6ba99",
+    "js/storage.js": "f4f9df60fa9899ac725e09974fa3dc685f5ebd7b48cb1b900ee2ef6e1d0b06ee",
+    "js/village.js": "ce20b39d06fd0b1795726e156534d8a63215a61feb788d4423ee1b6f7a4ef6a7",
+    "js/world-index.js": "042c53918f270ac06782d59935901f1e6cf24679903fe477fdd39bda79429bdf",
+    "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+    "assets/manifest.js": "2873ab7812f63ca4c28cac403bc791c356be1367af349ed3593b0e05db2ecbdd",
+    "styles/game.css": "c917b3df2a32c87a992d66c1bc5a64ece228df803008d8e798c368c8d1538d7e",
+    "index.html": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76"
+  },
+  "nodePrograms": [
+    {
+      "test": "agriculture.test.js",
+      "exit": 0,
+      "seconds": 0.26
+    },
+    {
+      "test": "art.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "assets-motion.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "city-world.test.js",
+      "exit": 0,
+      "seconds": 0.09
+    },
+    {
+      "test": "civilization.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "clock.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "commerce.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "epidemic-balance.test.js",
+      "exit": 0,
+      "seconds": 0.15
+    },
+    {
+      "test": "governance.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "life.test.js",
+      "exit": 0,
+      "seconds": 0.09
+    },
+    {
+      "test": "logistics.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "offline.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "rivers.test.js",
+      "exit": 0,
+      "seconds": 0.64
+    },
+    {
+      "test": "storage.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "stream-height-rollback.test.js",
+      "exit": 0,
+      "seconds": 0.2
+    },
+    {
+      "test": "streaming.test.js",
+      "exit": 0,
+      "seconds": 4.76
+    },
+    {
+      "test": "v08.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "village.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "weather-effects.test.js",
+      "exit": 0,
+      "seconds": 0.13
+    },
+    {
+      "test": "world-diversity.test.js",
+      "exit": 0,
+      "seconds": 0.73
+    },
+    {
+      "test": "world-events.test.js",
+      "exit": 0,
+      "seconds": 0.08
+    },
+    {
+      "test": "agriculture-integration.cjs",
+      "exit": 0,
+      "seconds": 0.26
+    },
+    {
+      "test": "chronicle-jump-integration.cjs",
+      "exit": 0,
+      "seconds": 0.94
+    },
+    {
+      "test": "city-sandbox-integration.cjs",
+      "exit": 0,
+      "seconds": 0.26
+    },
+    {
+      "test": "commerce-integration.cjs",
+      "exit": 0,
+      "seconds": 0.14
+    },
+    {
+      "test": "cooperative-city-integration.cjs",
+      "exit": 0,
+      "seconds": 5.4
+    },
+    {
+      "test": "display-integration.cjs",
+      "exit": 0,
+      "seconds": 0.2
+    },
+    {
+      "test": "epidemic-balance-integration.cjs",
+      "exit": 0,
+      "seconds": 0.27
+    },
+    {
+      "test": "farm-street-integration.cjs",
+      "exit": 0,
+      "seconds": 0.2
+    },
+    {
+      "test": "frontier-forestry-integration.cjs",
+      "exit": 0,
+      "seconds": 11.15
+    },
+    {
+      "test": "governance-integration.cjs",
+      "exit": 0,
+      "seconds": 0.2
+    },
+    {
+      "test": "housing-frontier-integration.cjs",
+      "exit": 0,
+      "seconds": 0.44
+    },
+    {
+      "test": "life-integration.cjs",
+      "exit": 0,
+      "seconds": 0.21
+    },
+    {
+      "test": "logistics-integration.cjs",
+      "exit": 0,
+      "seconds": 0.27
+    },
+    {
+      "test": "pasture-space-integration.cjs",
+      "exit": 0,
+      "seconds": 0.19
+    },
+    {
+      "test": "regions-integration.cjs",
+      "exit": 0,
+      "seconds": 0.56
+    },
+    {
+      "test": "remote-integration.cjs",
+      "exit": 0,
+      "seconds": 0.26
+    },
+    {
+      "test": "rivers-integration.cjs",
+      "exit": 0,
+      "seconds": 1.02
+    },
+    {
+      "test": "route-continuation-integration.cjs",
+      "exit": 0,
+      "seconds": 0.2
+    },
+    {
+      "test": "scale-integration.cjs",
+      "exit": 0,
+      "seconds": 136.68
+    },
+    {
+      "test": "streaming-integration.cjs",
+      "exit": 0,
+      "seconds": 2.17
+    },
+    {
+      "test": "urban-town-integration.cjs",
+      "exit": 0,
+      "seconds": 10.45
+    },
+    {
+      "test": "v08-integration.cjs",
+      "exit": 0,
+      "seconds": 0.26
+    },
+    {
+      "test": "village-integration.cjs",
+      "exit": 0,
+      "seconds": 0.43
+    },
+    {
+      "test": "world-diversity-integration.cjs",
+      "exit": 0,
+      "seconds": 0.49
+    },
+    {
+      "test": "world-events-integration.cjs",
+      "exit": 0,
+      "seconds": 0.38
+    },
+    {
+      "test": "interaction.cjs",
+      "exit": 0,
+      "seconds": 1.11
+    },
+    {
+      "test": "city-consistency.cjs",
+      "exit": 0,
+      "seconds": 0.48
+    },
+    {
+      "test": "construction-streaming.cjs",
+      "exit": 0,
+      "seconds": 0.42
+    },
+    {
+      "test": "async-simulation.cjs",
+      "exit": 0,
+      "seconds": 0.67
+    },
+    {
+      "test": "stress.cjs",
+      "exit": 0,
+      "seconds": 1.13
+    }
+  ],
+  "targetBrowser": {
+    "status": "passed",
+    "url": "http://127.0.0.1:51238",
+    "journal": {
+      "realOutbreak": true,
+      "actualPaidCityFixture": true,
+      "scopedFilter": true,
+      "pagedDOM20": true,
+      "retained1000": true,
+      "readOnly": true,
+      "safeText": true,
+      "IndexedDBAndJSON": true,
+      "legacyUnknownDates": true,
+      "mobile390": true
+    },
+    "naturalCancel": {
+      "initialPopulation": 1420,
+      "initialMinute": 184800,
+      "minute": 184820,
+      "busy": false,
+      "valid": true,
+      "cash": 2010,
+      "notice": "已停止｜第 129 天 08:20｜人口 1420 → 1420｜新增設施 0",
+      "population": 1420,
+      "paused": true,
+      "stopMilliseconds": 116
+    },
+    "errors": [],
+    "httpErrors": []
+  },
+  "modelEquivalence": {
+    "projection": "Only chronicle and gameVersion excluded; logs and all population/economic/terrain data retained",
+    "samples": [
+      {
+        "seed": 1,
+        "stream": false,
+        "days": 10,
+        "same": true,
+        "firstDifference": null,
+        "population": 43,
+        "cash": 2010,
+        "valid": true,
+        "journalEntries": 3,
+        "wallMilliseconds": 4905,
+        "modelSHA256": "c4f7853fa4e33f5a0f95f09aef398102067ff6cb6bd1343b0a8306b5dbc1acbe"
+      },
+      {
+        "seed": 2,
+        "stream": false,
+        "days": 10,
+        "same": true,
+        "firstDifference": null,
+        "population": 43,
+        "cash": 2010,
+        "valid": true,
+        "journalEntries": 4,
+        "wallMilliseconds": 5883,
+        "modelSHA256": "6d90bea37df63e313b4343a95686826255fbd51cc5a75753bedceb2689e85c38"
+      },
+      {
+        "seed": 3,
+        "stream": false,
+        "days": 10,
+        "same": true,
+        "firstDifference": null,
+        "population": 43,
+        "cash": 2010,
+        "valid": true,
+        "journalEntries": 3,
+        "wallMilliseconds": 4230,
+        "modelSHA256": "6a216f836d4838147271dad74cff78d18695cecc97e64daf16fba7efaf68d7ac"
+      },
+      {
+        "seed": 1,
+        "stream": true,
+        "days": 10,
+        "same": true,
+        "firstDifference": null,
+        "population": 43,
+        "cash": 2010,
+        "valid": true,
+        "journalEntries": 3,
+        "wallMilliseconds": 10804,
+        "modelSHA256": "218151e3044584531ce415b54fcfe7816953ef449be50c2acaadd57249261ab8"
+      }
+    ],
+    "priorNaturalEvidence": "validation/natural-population-v018.json",
+    "priorStandardEvidence": "validation/town-v018.json",
+    "limits": "Unchanged rules proven by projection, not a claim of four newly rerun120-day natural worlds."
+  },
+  "preliminaryControlledJump": {
+    "before": {
+      "functions": {
+        "draw": {
+          "calls": 165,
+          "totalMs": 676.899995803833,
+          "maxMs": 11.699999809265137
+        },
+        "drawMini": {
+          "calls": 59,
+          "totalMs": 12.099998474121094,
+          "maxMs": 1
+        },
+        "refresh": {
+          "calls": 35,
+          "totalMs": 38.30000114440918,
+          "maxMs": 2.299999237060547
+        },
+        "setSimulationLock": {
+          "calls": 288,
+          "totalMs": 75.40000629425049,
+          "maxMs": 1.2999992370605469
+        },
+        "updateSimulationFocus": {
+          "calls": 418,
+          "totalMs": 3,
+          "maxMs": 0.10000038146972656
+        }
+      },
+      "frames": 418,
+      "maxRAF": 100.10000000000036,
+      "longTasks": 10,
+      "maxTask": 112,
+      "minute": 186240,
+      "population": 1438,
+      "cash": 2010,
+      "valid": true,
+      "notice": "完成｜第 130 天 08:00｜人口 1420 → 1438｜新增設施 10",
+      "busy": false,
+      "jumping": false,
+      "wallMilliseconds": 7698,
+      "before": {
+        "minute": 184800,
+        "population": 1420,
+        "cash": 2010
+      },
+      "days": 1,
+      "futureRandomSeed": 314159,
+      "scope": "Same genuine1420-person dense save, fixed future RNG314159, city tab, real Chrome, sequential single-day jump; not a natural growth or universal performance claim"
+    },
+    "after": {
+      "functions": {
+        "draw": {
+          "calls": 44,
+          "totalMs": 276.79999923706055,
+          "maxMs": 11.800000190734863
+        },
+        "drawMini": {
+          "calls": 2,
+          "totalMs": 1.6999998092651367,
+          "maxMs": 1.1999998092651367
+        },
+        "refresh": {
+          "calls": 1,
+          "totalMs": 2.799999237060547,
+          "maxMs": 2.799999237060547
+        },
+        "setSimulationLock": {
+          "calls": 2,
+          "totalMs": 0.40000057220458984,
+          "maxMs": 0.40000057220458984
+        },
+        "updateSimulationFocus": {
+          "calls": 43,
+          "totalMs": 0.3000011444091797,
+          "maxMs": 0.10000038146972656
+        }
+      },
+      "frames": 294,
+      "maxRAF": 116.69999999999982,
+      "longTasks": 8,
+      "maxTask": 110,
+      "minute": 186240,
+      "population": 1438,
+      "cash": 2010,
+      "valid": true,
+      "notice": "完成｜第 130 天 08:00｜人口 1420 → 1438｜新增設施 10",
+      "busy": false,
+      "jumping": false,
+      "wallMilliseconds": 5570,
+      "before": {
+        "minute": 184800,
+        "population": 1420,
+        "cash": 2010
+      },
+      "days": 1,
+      "futureRandomSeed": 314159,
+      "scope": "Same genuine1420-person dense save, fixed future RNG314159, city tab, real Chrome, sequential single-day jump; not a natural growth or universal performance claim"
+    },
+    "underlyingModelEqual": true
+  },
+  "limits": [
+    "Single machine genuine1420-person profile, fixed future RNG314159; CPU construction spikes remain around0.1seconds.",
+    "Initial uncontrolled12.1s→4.6s profiles have different future RNG and are diagnostic only.",
+    "Existing city dates unknown in old saves are explicitly unknown; only retained old outbreak records can be restored.",
+    "Latest1000 major events retained; the UI pages20 at a time."
+  ]
+}

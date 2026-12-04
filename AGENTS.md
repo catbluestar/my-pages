@@ -222,3 +222,10 @@ cityEconomySteps按工作時間讓出瀏覽器，updateCityEconomy仍完整同�
 確實需要使用者確認、補充資訊或接手時，用確認通知提出具體問題，清楚說明原因、動作與影響；先完成不依賴該確認的工程及驗證。已獲授權的常規排錯繼續自行處理，不重複詢問。通知送出後，依賴該確認的操作等待實際答覆，經過時間不算同意。工具逾時或失聯後，先檢查已觸發動作的真實結果，不反覆呼叫相同的上傳／等待路徑；保存可驗證的續接點。
 
 正式網址是genesis.catbluestar0416.workers.dev。Cloudflare Pages的成功不代表genesis Worker已更新：須查正確Worker的Deployments／Build狀態，再驗實際網址的完整bytes與操作。初始化卡住可用既有同commit重試，不任意更改部署設定。瀏覽器資料夾FileChooser上傳曾長時間逾時；不可重複該呼叫、改用桌面或宣稱已上傳，先查已觸發的正常部署實際結果。單次網路載入逾時留原log並從失敗項接續，不能降功能斷言或重跑無關長測。
+
+
+## v0.18.1 重大事件與跳躍
+
+GenesisChronicle純資料在civilization.js，runtime在simulation.js，資料chronicle隨snapshot／IndexedDB／JSON保存，舊檔缺欄位可遷移。只在成功建城／事件轉折／科技／橋頭／中心完成時記錄；不在render、snapshot或UI新增事件、不消耗世界亂數。1000筆保留與20筆分頁分開，未知舊日期明示未知；字串使用textContent。
+
+jumpDays保持1440分鐘／日及完整tick；MessageChannel工作讓出僅用於跳躍，普通時計保持。跳躍持有操作鎖，不可跨yield遺留其他城市資源或部分居民集合；取消後仍完成當前tick，恢復原暫停與disabled狀態。減少跳躍期間重複畫面／報表，不省略需求、生產或移動。比較效能固定相同真實存檔及後續亂數，保留未固定亂數試跑作診斷。變動僅記錄／排程時，可用完整模型等價＋原來源SHA保留既有自然／標準長測，清楚註明未重跑；經濟或人口規則真變更則重新長測。

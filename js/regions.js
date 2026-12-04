@@ -80,7 +80,7 @@ function buildUrbanHub(project){
  if(!project.primary){const old=plan.hubs.find(h=>h.primary&&urbanHubOpen(h));if(old&&old.historicAt==null){old.historicAt=time;GenesisUrban.record(plan,time,'heritage',old,old.name+'保留為老市集，新街坊另設中心而不搬遷舊商鋪')}}
  for(const h of homeList())urbanRegisterBuilding('house',h);
  GenesisUrban.record(plan,time,project.primary?'center':'subcenter',center,hub.name+'落成，實付'+project.cost+'木材'+(project.relocations.length?'，保留作物遷移'+project.relocations.length+'塊農田':''));
- invalidate();note(city.name+' 的居民建成'+hub.name);return true;
+ invalidate();note(city.name+' 的居民建成'+hub.name);recordMajorEvent('center','center:'+hub.id,city.id,hub.name+'落成'+(hub.primary?'，成為城市公共核心。':'，形成新的街坊副中心，保留老市集。'),hub);return true;
 }
 function urbanFrontage(x,y,size,type,occupied,allowTrees=false){
  const city=cities[activeCity];if(!city.urbanPlan?.hubs.length)return null;
@@ -354,7 +354,7 @@ function foundCity(source=selectedCity,automatic=false,scout=false){if(!automati
  });
  GenesisAgriculture.ensureCity(c);sites.slice(3).forEach((p,i)=>Object.assign(at(p.x,p.y),{type:'farm',city:id,level:1,growth:0,cropId:Object.keys(GenesisAgriculture.crops)[i%10]}));
  const chosen=[];for(const job of jobs){const n=adults.find(n=>n.baseJob===job&&!chosen.includes(n));if(n)chosen.push(n)}for(const n of adults)if(chosen.length<6&&!chosen.includes(n))chosen.push(n);
- chosen.forEach((n,i)=>{travelIntents.delete(n);n.city=id;n.x=center.x;n.y=center.y;n.home={...sites[i%3]};n.action='探索'});loadCity(cities[activeCity]);lastFounded=time;invalidate();note(origin.name+' 的居民建立了 '+c.name);$('civilizationMessage').textContent=c.name+' 已建立，6 名居民攜帶資源移居。';return true}
+ chosen.forEach((n,i)=>{travelIntents.delete(n);n.city=id;n.x=center.x;n.y=center.y;n.home={...sites[i%3]};n.action='探索'});loadCity(cities[activeCity]);lastFounded=time;invalidate();note(origin.name+' 的居民建立了 '+c.name);recordMajorEvent('city-founded','city:'+id,id,origin.name+'的6名居民攜帶資源建立了'+c.name+'。',c);$('civilizationMessage').textContent=c.name+' 已建立，6 名居民攜帶資源移居。';return true}
 // Extending an existing border district uses its normal house/road materials.
 // It must not depend on collecting the separate 200 G new-city startup fund.
 function expandHousingFrontier(city,population){
@@ -463,7 +463,7 @@ function buildPioneerLink(plan){
  const state=pioneering(cities[activeCity]);delete state.probe;state.lastBuiltAt=time;state.bridgeTiles+=plan.water.length;state.roadsBuilt+=plan.roads.length;state.homesBuilt++;state.woodSpent+=plan.cost;
  state.lastLanding={x:home.x,y:home.y};state.status='已建跨水橋與橋頭住宅，等待居民沿通路移居';
  if(cities[activeCity].growth)cities[activeCity].growth.roadsBuilt+=plan.roads.length+plan.water.length;
- urbanRegisterBuilding('house',home,[...plan.roads,...plan.water]);if(cities[activeCity].urbanPlan)GenesisUrban.record(cities[activeCity].urbanPlan,time,'bridge',home,'跨水橋頭住宅與'+plan.water.length+'格橋梁落成');invalidate();note(cities[activeCity].name+' 建起 '+plan.water.length+' 格跨水橋與橋頭住宅，使用 '+plan.cost+' 木材');return true;
+ urbanRegisterBuilding('house',home,[...plan.roads,...plan.water]);if(cities[activeCity].urbanPlan)GenesisUrban.record(cities[activeCity].urbanPlan,time,'bridge',home,'跨水橋頭住宅與'+plan.water.length+'格橋梁落成');invalidate();note(cities[activeCity].name+' 建起 '+plan.water.length+' 格跨水橋與橋頭住宅，使用 '+plan.cost+' 木材');recordMajorEvent('bridge','bridge:'+activeCity+':'+time+':'+home.x+','+home.y,activeCity,'跨水橋與橋頭住宅落成，連接 '+plan.water.length+' 格水面，實付 '+plan.cost+' 木材。',home);return true;
 }
 function developPioneerLinks(){
  syncCity();

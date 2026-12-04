@@ -1,0 +1,33 @@
+const assert=require('node:assert/strict'),create=require('./helpers/game-vm.cjs');
+(async()=>{
+ const g=create(7),{run}=g;
+ assert.equal(run('chronicle.entries.length'),2);assert(run('GenesisCivilization.validState(snapshot())'));
+ const cash=run('GenesisCommerce.worldCash(snapshot())');
+ assert(run("beginWorldEvent('influenza',1,1)"));
+ assert.equal(run("chronicle.entries.filter(e=>e.kind==='outbreak').length"),1);
+ run('observeChronicleEvent();observeChronicleEvent();GenesisWorldEvents.stop(worldEvents,time);observeChronicleEvent();observeChronicleEvent()');
+ assert.equal(run("chronicle.entries.filter(e=>e.kind==='recovery').length"),1);
+ run("worldEvents.active.until=0;for(const m of Object.values(worldEvents.markets)){m.ill=0;m.exposed=0;m.pressure=0}for(const n of npcs)delete n.epidemic;time=144;minutePart=0;step()");
+ assert.equal(run("chronicle.entries.filter(e=>e.kind==='event-ended').length"),1);
+ assert.equal(run('GenesisCommerce.worldCash(snapshot())'),cash);
+ const saved=run('JSON.stringify(snapshot())'),journal=run('JSON.stringify(chronicle)');
+ run('applySavedRecord({name:"重大事件備份",data:'+saved+'})');assert.equal(run('JSON.stringify(chronicle)'),journal);
+ run('draw();refresh();snapshot();observeChronicleEvent()');assert.equal(run('JSON.stringify(chronicle)'),journal,'read-only display/snapshot cannot create duplicate history');
+ const malformed=JSON.parse(saved);malformed.chronicle.entries[0].kind='__proto__';assert.equal(run('GenesisCivilization.validState('+JSON.stringify(malformed)+')'),false);
+ const legacy=JSON.parse(saved);delete legacy.chronicle;run('applySavedRecord({name:"舊版",data:'+JSON.stringify(legacy)+'})');
+ assert(run("chronicle.entries.some(e=>e.kind==='city-known'&&e.minute===null)"));assert(run("chronicle.entries.some(e=>e.kind==='outbreak')"));assert(run('GenesisCivilization.validState(snapshot())'));
+ run(`init({terrainVersion:4});food=1000;wood=1000;treasury=1000;for(const t of world){t.type='grass';t.zone='auto'}for(let x=0;x<W;x++)at(x,12).type='road';invalidate();for(const n of npcs){n.age=25;n.shop=null}`);
+ assert(run("foundCity('capital')"));assert.equal(run("chronicle.entries.filter(e=>e.kind==='city-founded'&&e.cityId==='city-1').length"),1);
+ assert(run("chronicle.entries.find(e=>e.cityId==='city-1').summary.includes('6名居民')"));
+ run('init({seed:7})');assert.equal(run('chronicle.entries.length'),2,'new world clears prior-world history');
+ run("const bounded=GenesisChronicle.create(480);for(let i=0;i<1003;i++)GenesisChronicle.append(bounded,{kind:'research',key:'test:'+i,minute:480,cityId:'capital',cityName:'城',summary:'實際完成',x:1,y:1})");
+ assert.equal(run('bounded.entries.length'),1000);assert.equal(run('bounded.omitted'),3);assert.equal(run("GenesisChronicle.append(bounded,{kind:'research',key:'test:1002',minute:480})"),false);
+ assert(run('GenesisChronicle.validState({chronicle:bounded,time:0,minutePart:0})'));
+ const sync=create(31),jump=create(31);for(const game of [sync,jump])game.run('paused=true;minutePart=5');
+ sync.run('jumping=true;for(let i=0;i<1440;i++)advanceMinute();jumping=false');await jump.run('jumpDays(1)');
+ function model(game){const s=JSON.parse(game.run('JSON.stringify(snapshot())'));delete s.logs;return s}
+ assert.deepEqual(model(jump),model(sync),'one-day jump equals all1440 ordinary minutes including a nonzero minutePart');
+ const stop=create(19),start=stop.run('minutes()');const pending=stop.run('jumpDays(90)');setTimeout(()=>stop.run('cancelJump=true'),12);await pending;
+ const advanced=stop.run('minutes()')-start;assert(advanced>0&&advanced<90*1440);assert.equal(stop.run('simulationBusy||jumping'),false);assert(stop.run('GenesisCivilization.validState(snapshot())'));assert.equal(stop.run('GenesisCommerce.worldCash(snapshot())'),2010);
+ console.log('Chronicle: real outbreak/recovery/end, actual paid new city, dedup, legacy dates, snapshot/backup and1000-entry bound; jump exact1440minutes, partial-minute origin, cancellation and2010G passed');
+})().catch(e=>{console.error(e);process.exitCode=1});

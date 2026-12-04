@@ -20,7 +20,7 @@ for(const id of Object.keys(cities)){
  prepareRemoteCohort(cities[id],members,currentCityTier);const work=cityEconomySteps(minuteDriven);let completed=false,cityWorkMs=0;
  while(!completed){
   const sliceStart=performance.now();
-  try{completed=withCity(id,()=>{npcs=members;const result=work.next();if(result.done&&time%144===0){syncCity();const unlocked=GenesisCivilization.daily(cities[id],npcs,Object.values(shops).filter(sh=>(sh.city||'capital')===id));if(unlocked)note(cities[id].name+' 研發完成：'+GenesisCivilization.technologies[unlocked].name)}return result.done})}
+  try{completed=withCity(id,()=>{npcs=members;const result=work.next();if(result.done&&time%144===0){syncCity();const unlocked=GenesisCivilization.daily(cities[id],npcs,Object.values(shops).filter(sh=>(sh.city||'capital')===id));if(unlocked){note(cities[id].name+' 研發完成：'+GenesisCivilization.technologies[unlocked].name);recordMajorEvent('research','research:'+id+':'+unlocked,id,cities[id].name+'研發完成：'+GenesisCivilization.technologies[unlocked].name,cities[id])}}return result.done})}
   finally{npcs=allResidents;cityWorkMs+=performance.now()-sliceStart}
   // withCity is fully synchronous and restores the active-city accounts before
   // each browser yield. Saving/editing remains locked until the complete tick.
@@ -29,7 +29,7 @@ for(const id of Object.keys(cities)){
  if(members.length>count)allResidents.push(...members.slice(count));npcs=allResidents;
  simulationStats.focusRevision=(simulationStats.focusRevision||0)+1;simulationStats.cityWorkMs+=cityWorkMs;simulationStats.maxCityMs=Math.max(simulationStats.maxCityMs,cityWorkMs);
  currentCityTier='near';routinePlanning=true;yield id;
-}currentCityTier='near';routinePlanning=true;if(GenesisWorldEvents.finish(worldEvents,time))note('世界事件結束，各城供應與生活逐步恢復');expirePlayerContract();
+}currentCityTier='near';routinePlanning=true;const endedEvent=worldEvents.active;if(GenesisWorldEvents.finish(worldEvents,time)){note('世界事件結束，各城供應與生活逐步恢復');recordMajorEvent('event-ended',endedEvent.id+':ended',null,GenesisWorldEvents.kinds[endedEvent.kind].name+'結束，累計 '+endedEvent.cases+' 例；各城恢復日常生活。')}observeChronicleEvent();expirePlayerContract();
 if(time%144===0){autoTrade();developPioneerLinks();if(time%(7*144)===0&&time-lastFounded>=2016)developSettlements()}
 }
 
@@ -117,7 +117,7 @@ function beginWorldEvent(kind,strength=1,days=3,automatic=false){
   const base=clamp(Math.round(30*members.length/(city.food+20)*(coldWeather()?1.32:1)),1,15);city.price=GenesisWorldEvents.foodPrice(worldEvents,city.id,base);
   for(const n of members)if(GenesisWorldEvents.ill(n,time)){travelIntents.delete(n);delete n.remoteJourney}
  }
- price=cities[activeCity].price;worldEventMessage='全世界進入'+GenesisWorldEvents.kinds[kind].name+'，各城將面臨休養、供應與物價壓力。';note(worldEventMessage);return true;
+ price=cities[activeCity].price;worldEventMessage='全世界進入'+GenesisWorldEvents.kinds[kind].name+'，各城將面臨休養、供應與物價壓力。';note(worldEventMessage);observeChronicleEvent();return true;
 }
 function scheduleWorldEvents(){
  const threshold=GenesisWorldEvents.checkAuto(worldEvents,npcs.length,time,milestone=>GenesisWorld.noise(seed+5201,milestone,0));
@@ -135,4 +135,23 @@ function updateCityOutbreak(){
 function residentWorkPaused(n){
  if(GenesisWorldEvents.ill(n,time))return true;
  return !!worldEvents.active&&GenesisWorldEvents.effectiveResponse(cities[n.city||'capital'],time)==='distance'&&(n.id+time)%5===0;
+}
+
+function recordMajorEvent(kind,key,cityId,summary,point=null,minute=minutes()){
+ if(!chronicle)return false;
+ return GenesisChronicle.append(chronicle,{kind,key,cityId,cityName:cityId?cities[cityId]?.name||cityId:'全世界',summary,minute,x:point?.x??null,y:point?.y??null});
+}
+function observeChronicleEvent(){
+ const e=worldEvents.active,key=e?e.id+':'+e.phase:'';if(key===chronicleEventPhase)return;chronicleEventPhase=key;if(!e)return;
+ const name=GenesisWorldEvents.kinds[e.kind].name;
+ recordMajorEvent(e.phase==='outbreak'?'outbreak':'recovery',key,null,e.phase==='outbreak'?name+'爆發，已出現 '+e.cases+' 例；各城開始應對供應與健康影響。':name+'進入復原期，居民繼續休養，物價與供應逐步恢復。');
+}
+function initializeChronicle(saved=null,legacy=false){
+ chronicle=saved||GenesisChronicle.create(minutes());chronicleEventPhase=worldEvents.active?worldEvents.active.id+':'+worldEvents.active.phase:'';
+ if(saved)return;
+ if(!legacy){recordMajorEvent('world','world-start',null,'新世界開始，居民依地形與資源建立生活。');recordMajorEvent('city-founded','city:capital','capital',cities.capital.name+'建立，首批居民開始生活。',cities.capital);return}
+ for(const c of Object.values(cities))recordMajorEvent('city-known','city:'+c.id,c.id,'讀入已存在的'+c.name+'；舊存檔未保存建城時間。',c,null);
+ const retained=[];for(const h of worldEvents.history){const name=GenesisWorldEvents.kinds[h.kind].name;retained.push({kind:'outbreak',key:h.id+':outbreak',minute:480+h.start*10,summary:name+'爆發（由舊檔保留紀錄還原）。'},{kind:'event-ended',key:h.id+':ended',minute:480+h.ended*10,summary:name+'結束，累計 '+h.cases+' 例（舊檔紀錄）。'})}
+ if(worldEvents.active){const e=worldEvents.active,name=GenesisWorldEvents.kinds[e.kind].name;retained.push({kind:'outbreak',key:e.id+':outbreak',minute:480+e.start*10,summary:name+'爆發（由舊檔保留事件還原）。'});if(e.phase==='recovery')retained.push({kind:'recovery',key:e.id+':recovery',minute:null,summary:name+'目前處於復原期；舊檔未保存進入復原的時間。'})}
+ retained.sort((a,b)=>(a.minute??-1)-(b.minute??-1));for(const e of retained)recordMajorEvent(e.kind,e.key,null,e.summary,null,e.minute);
 }

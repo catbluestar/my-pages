@@ -27,6 +27,7 @@ function validState(d){
  if(root.GenesisWorldEvents&&!root.GenesisWorldEvents.validState(d))return false;
  if(root.GenesisForestry&&!root.GenesisForestry.validState(d))return false;
  if(root.GenesisUrban&&!root.GenesisUrban.validState(d))return false;
+ if(root.GenesisChronicle&&!root.GenesisChronicle.validState(d))return false;
  if(typeof validPioneeringState==='function'&&!validPioneeringState(d))return false;
  if(!d.cities)return true;
  if(!d.cities.capital||typeof d.cities!=='object'||!Array.isArray(d.caravans))return false;
@@ -155,4 +156,28 @@ function validState(data){
  return true;
 }
 root.GenesisWorldEvents={kinds,responses,autoRule,immunity,cooldown,create,ensureCity,market,start,checkAuto,infect,seedCity,ill,recover,migrate,effectiveResponse,tickCity,finish,stop,factor,foodPrice,validState};
+})(typeof window==='undefined'?globalThis:window);
+
+// A bounded, save-owned record of facts. It never runs simulation rules or RNG.
+(function(root){
+'use strict';
+const limit=1000,kinds={world:'世界啟始','city-founded':'新城建立','city-known':'舊城紀錄',outbreak:'疫情爆發',recovery:'疫情復原','event-ended':'疫情結束',research:'科技突破',bridge:'跨水拓殖',center:'公共中心'};
+const integer=n=>Number.isSafeInteger(n)&&n>=0,text=(s,max)=>typeof s==='string'&&s.length<=max;
+function create(minute){return {version:1,startedAt:minute,nextId:1,omitted:0,entries:[]}}
+function append(state,row){
+ if(!state||!Object.hasOwn(kinds,row.kind)||!text(row.key,160)||!row.key||(row.minute!==null&&!integer(row.minute))||(row.cityId!=null&&(!text(row.cityId,96)||!row.cityId))||((row.x??null)===null)!==((row.y??null)===null)||(row.x!=null&&(!integer(row.x)||!integer(row.y)))||state.nextId>=Number.MAX_SAFE_INTEGER||state.entries.some(e=>e.key===row.key))return false;
+ const entry={id:state.nextId++,key:row.key,minute:row.minute,kind:row.kind,cityId:row.cityId??null,cityName:String(row.cityName||'全世界').slice(0,96),summary:String(row.summary).slice(0,360),x:row.x??null,y:row.y??null};
+ state.entries.unshift(entry);if(state.entries.length>limit){state.omitted+=state.entries.length-limit;state.entries.length=limit}return true;
+}
+function validState(data){
+ const s=data.chronicle;if(s==null)return true;
+ if(!s||s.version!==1||!integer(s.startedAt)||!integer(s.nextId)||s.nextId<1||!integer(s.omitted)||!Array.isArray(s.entries)||s.entries.length>limit)return false;
+ const ids=new Set(),keys=new Set();
+ for(const e of s.entries){
+  if(!e||!integer(e.id)||e.id<1||e.id>=s.nextId||ids.has(e.id)||!text(e.key,160)||!e.key||keys.has(e.key)||!Object.hasOwn(kinds,e.kind)||(e.minute!==null&&!integer(e.minute))||(e.cityId!==null&&(!text(e.cityId,96)||!e.cityId))||!text(e.cityName,96)||!text(e.summary,360)||(e.x!==null&&!integer(e.x))||(e.y!==null&&!integer(e.y))||(e.x===null)!==(e.y===null))return false;
+  ids.add(e.id);keys.add(e.key);
+ }
+ return true;
+}
+root.GenesisChronicle={limit,kinds,create,append,validState};
 })(typeof window==='undefined'?globalThis:window);

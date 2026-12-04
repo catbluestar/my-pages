@@ -5,18 +5,13 @@
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
   "status": "active",
   "currentBatch": {
-    "id": "v0.18.0-town-life",
-    "status": "complete; published main and public hashes/15Chrome passed",
+    "id": "v0.18.1-chronicle-jump",
+    "status": "implemented;51Node and targetedChrome/model equivalence passed; finalChrome/performance/public pending",
     "requestedDate": "2026-12-04",
     "scope": [
-      "市場、廣場、議事廳可達公共核心",
-      "橋接主街、主街連中心、住宅巷道與朝街入口",
-      "住宅街坊庭院、外圍農牧、物流旁工坊倉庫",
-      "河岸、農業、林業、礦業聚落不同空間輪廓",
-      "採買、上學、運貨、休憩、老街及副中心"
-    ],
-    "publishedCommit": "1006553892191119a51696c271f6802a16c307c5",
-    "completedAt": "2026-12-04T12:18:18.479222+08:00"
+      "城市重大事件：建城、疫情、科技、跨水及公共中心，存檔／備份與舊檔相容",
+      "提高時間跳躍速度、保持逐分鐘模擬、可取消與UI回應"
+    ]
   },
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "items": [
@@ -841,6 +836,20 @@
       ],
       "verification": "complete local and public passed",
       "publishedCommit": "1006553892191119a51696c271f6802a16c307c5"
+    },
+    {
+      "id": "chronicle_jump_v0181",
+      "title": "城市重大事件與時間跳躍優化",
+      "status": "active",
+      "implementation": "implemented; targeted unit and exact model projections passed",
+      "remaining": [
+        "complete browser functional/mobile/save/cancellation test",
+        "full appropriate regression and final controlled performance",
+        "engineering/main and actual Workers public verification"
+      ],
+      "evidence": [
+        "validation/chronicle-jump-v0181-targeted.json"
+      ]
     }
   ],
   "priorBatchCompletedAt": "2026-11-30T16:33:33.023868+08:00",

@@ -215,3 +215,8 @@ ChatGPT 產出素材後由使用者或可用工具交給 Codex 工作區；未�
 ## v0.18 已接受的城鎮素材契約
 
 來源為指定ChatGPT「圖書館素材上傳驗證」，GitHub素材提交add360dbbe7ec1e105e691f5f984ccac4aaa705d。urban-main-road及urban-plaza各128×32、不透明RGBA、4欄32×32互通平鋪；urban-bench／log-stack／ore-cart／grain-sacks各64×48透明RGBA、anchor(32,44)，urban-well64×80、anchor(32,76)。五件物件皆單張完整PNG、至少4px透明邊、無source裁切，使用整張五參數drawImage等比顯示。7原PNG、7完整RGBA原稿、完整繪製程式及delivery均保留於art-review/town-v018；工程不執行繪製程式。詳細身份與獨立檢視紀錄見art-review/deliveries/town-v018.json。
+
+
+## v0.18.1 城市記事介面
+
+本批僅新增文字介面與樣式，不增加或修改正式PNG，不發送美術需求。重大事件卡片沿用現有紙色介面、清楚的深色文字與類型色條；原原稿／來源／裁切契約保持。

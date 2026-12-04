@@ -190,3 +190,12 @@ dialog::backdrop { background: #17120ec4 }
 
 .terrain-brush-panel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px;border-top:1px solid #806347;background:#332e25;color:#efddb9}.terrain-brush-panel[hidden]{display:none}.terrain-brush-panel label{display:flex;align-items:center;gap:5px}.terrain-brush-panel select{max-width:110px}.terrain-brush-panel span{flex:1 1 260px;font-size:12px;line-height:1.5}
 .growth-demand{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.growth-demand label{display:flex;flex-direction:column;gap:4px;font-size:12px}.growth-demand meter{width:100%;height:14px}#worldEventReport,#eventResponseReport,#cityGrowthReport{white-space:pre-line;overflow-wrap:anywhere}#worldEventNotice{font-size:12px;line-height:1.5}
+/* Major events retain a small paged DOM even in long-running worlds. */
+.major-event-filters{display:flex;flex-wrap:wrap;gap:8px}
+.major-event-filters label{flex:1;min-width:120px}
+.major-event-list{padding:0;list-style:none;max-height:380px;overflow:auto}
+.major-event-list li{border-left:3px solid #6d8b63;padding:8px 10px;margin:8px 0;background:#fbf0d8;overflow-wrap:anywhere}
+.major-event-list small{color:#596448;line-height:1.6}
+.major-event-list p{margin:5px 0;line-height:1.6;color:#312c20}
+.major-event-list li[data-kind="outbreak"]{border-color:#a75e42}
+.major-event-list li[data-kind="city-founded"]{border-color:#997b3d}
