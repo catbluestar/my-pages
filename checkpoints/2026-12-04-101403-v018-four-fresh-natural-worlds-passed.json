@@ -1,0 +1,70 @@
+{
+  "phase": "Four uninterrupted natural1000/120day/post1000-30day cases passed; final standard stream120 and publication pending",
+  "verified": [
+    "四組正常12人新開局均自然過千、至少120天且達千人後至少30天；無加人／物資／貨幣、無續檔沿用",
+    "seed1 121天1404人；seed2 128天1420人；seed3 120天1576人；stream1 120天1388人；每日流量及2010G守恆",
+    "24份來源保持，49Node與20Chrome沿用已過紀錄"
+  ],
+  "profiles": [
+    {
+      "name": "seed-1",
+      "seed": 507784373,
+      "streaming": false,
+      "first1000ElapsedDays": 91,
+      "finalElapsedDays": 121,
+      "finalPopulation": 1404,
+      "largestWeekLossFraction": 0.046052631578947366,
+      "dailyEvidence": "validation/natural-population-v018-seed-1.json",
+      "dailyReportSHA256": "298b0bb4b8f5a47a4999b0212dd8f6be3951ae15a8926b0346efa13b2fc870ea"
+    },
+    {
+      "name": "seed-2",
+      "seed": 508616636,
+      "streaming": false,
+      "first1000ElapsedDays": 98,
+      "finalElapsedDays": 128,
+      "finalPopulation": 1420,
+      "largestWeekLossFraction": 0,
+      "dailyEvidence": "validation/natural-population-v018-seed-2.json",
+      "dailyReportSHA256": "8e7723031d60dfe4748e388be0a68b740d9ee3d22940b244ab8c77fd6afed4fd"
+    },
+    {
+      "name": "seed-3",
+      "seed": 509448898,
+      "streaming": false,
+      "first1000ElapsedDays": 80,
+      "finalElapsedDays": 120,
+      "finalPopulation": 1576,
+      "largestWeekLossFraction": 0,
+      "dailyEvidence": "validation/natural-population-v018-seed-3.json",
+      "dailyReportSHA256": "14919acfea7b3d0bb72b5fbb38d7bf065b3402a2a3b44f2d4c94d2c0378abe61"
+    },
+    {
+      "name": "seed-1-stream",
+      "seed": 507784373,
+      "streaming": true,
+      "first1000ElapsedDays": 90,
+      "finalElapsedDays": 120,
+      "finalPopulation": 1388,
+      "largestWeekLossFraction": 0.051839464882943144,
+      "dailyEvidence": "validation/natural-population-v018-seed-1-stream.json",
+      "dailyReportSHA256": "f30dae4ea537829386daa4b73e4decb2a0c82420b462621c800b566285fa59b6"
+    }
+  ],
+  "evidence": [
+    "validation/natural-population-v018-seed-1.json",
+    "validation/natural-population-v018-seed-2.json",
+    "validation/natural-population-v018-seed-3.json",
+    "validation/natural-population-v018-seed-1-stream.json"
+  ],
+  "nextStep": "接續既有longModels17664最後的long-simulation-stream至120天；localGateWatcher19765會完成完整本機證據。已通過四自然樣本與49Node／20Chrome不可重跑。完成後提交main及驗正式網站。",
+  "schemaVersion": 1,
+  "id": "2026-12-04-101403-v018-four-fresh-natural-worlds-passed",
+  "recordedAt": "2026-12-04T10:14:03.985118+08:00",
+  "baseMain": "e18526dfe735abbe543531df71465a3dc2af4187",
+  "engineeringHead": "c4e349e8662ac98860f7306d3134a7c8df6565ce",
+  "overallPending": [
+    "display_quality",
+    "town_life_v018"
+  ]
+}
