@@ -110,3 +110,8 @@ v0.13於先前已發布；分區／效能／離線／聲音已發布，24份公�
 
 
 正式發布：[861ba244](https://github.com/catbluestar/my-pages/commit/861ba24453cc9eb51418eb644b827de8438980a9)，工程分支與main讀回確認。實際genesis Workers24份程式／樣式與已測版本完全一致，16組正式站Chrome全部通過；包含事件欄位／篩選／定位／分頁、IndexedDB與JSON備份、舊日期相容、真正自然1420人取消跳躍與正常分鐘／持續走動、390px及既有農牧／商鋪／物流／疫情／天氣／隨機世界。原261張PNG、index及部署保持。[公開證據](validation/chronicle-jump-v0181-public.json)。本輪兩項完整完成，保留完成存檔點；整體美術品質仍開放，動物降臨維持備案。
+
+
+## v0.18.2 千人城市運算優化
+
+居民共用商鋪分類索引，減少重複尋路／通行檢查，保持所有分鐘、居民及交易規則。三組同自然1420人存檔、固定亂數的一天跳躍中位數15.40→7.29秒；各次與限制見[驗證報告](validation/city-performance-v0182-performance.json)，不保證所有裝置相同。完整本機52Node／22Chrome已過，GitHub與公開驗收續行。

@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "scope": "Three sequential counterbalanced before/after pairs, same genuine1420-person dense save, fixed future RNG314159, city tab, Chrome, one game day. Full model includes logs and chronicle, excluding only gameVersion.",
+  "pairs": [
+    {
+      "pair": 1,
+      "beforeMs": 12140,
+      "afterMs": 6981,
+      "beforeMaxTaskMs": 239,
+      "afterMaxTaskMs": 245,
+      "underlyingModelEqual": true,
+      "population": 1438,
+      "cash": 2010,
+      "modelSHA256": "f13a20dc9deccf9fadf962d5063472217bcdcfe0758d0589be3732b371b912dc"
+    },
+    {
+      "pair": 2,
+      "beforeMs": 20218,
+      "afterMs": 9191,
+      "beforeMaxTaskMs": 323,
+      "afterMaxTaskMs": 294,
+      "underlyingModelEqual": true,
+      "population": 1438,
+      "cash": 2010,
+      "modelSHA256": "f13a20dc9deccf9fadf962d5063472217bcdcfe0758d0589be3732b371b912dc"
+    },
+    {
+      "pair": 3,
+      "beforeMs": 15396,
+      "afterMs": 7288,
+      "beforeMaxTaskMs": 307,
+      "afterMaxTaskMs": 247,
+      "underlyingModelEqual": true,
+      "population": 1438,
+      "cash": 2010,
+      "modelSHA256": "f13a20dc9deccf9fadf962d5063472217bcdcfe0758d0589be3732b371b912dc"
+    }
+  ],
+  "medianBeforeMs": 15396,
+  "medianAfterMs": 7288,
+  "medianTimeReductionPercent": 52.7,
+  "limits": [
+    "Single machine, save, and fixed future RNG; no universal performance promise.",
+    "Construction spikes remain; only claim measured results, not all slow frames eliminated.",
+    "CPU-profile and early diagnostics excluded from final timing comparison."
+  ]
+}

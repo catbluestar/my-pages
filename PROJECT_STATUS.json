@@ -6,7 +6,7 @@
   "status": "active",
   "currentBatch": {
     "id": "v0.18.2-city-performance",
-    "status": "active; targeted behavior passed, benchmark/full regression pending",
+    "status": "complete local52Node/22Chrome/model/three-pair benchmark; public pending",
     "requestedDate": "2026-12-04",
     "scope": [
       "共用商鋪種類／城市索引，保留即時停業／營業與價格／存貨判斷",
@@ -857,13 +857,16 @@
       "id": "city_performance_v0182",
       "title": "千人城市商鋪查找與尋路效能",
       "status": "active",
-      "implementation": "implemented, validation in progress",
+      "implementation": "complete",
       "remaining": [
-        "complete model equivalence",
-        "frozen regression and natural saved world browser",
-        "GitHub and actual public Workers verification"
+        "publish main and actual Workers24source/17Chrome validation"
       ],
-      "evidence": []
+      "evidence": [
+        "validation/city-performance-v0182.json",
+        "validation/city-performance-v0182-model-equivalence.json",
+        "validation/city-performance-v0182-performance.json"
+      ],
+      "verification": "complete local passed"
     }
   ],
   "priorBatchCompletedAt": "2026-11-30T16:33:33.023868+08:00",
