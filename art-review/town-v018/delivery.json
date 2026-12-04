@@ -1,0 +1,559 @@
+{
+  "project": "GENESIS",
+  "batch": "town-v018",
+  "status": "github-original-bytes-delivered-awaiting-engineering-quality-ack",
+  "partial": false,
+  "engineeringAccepted": false,
+  "githubUploaded": true,
+  "author": "ChatGPT",
+  "targetBranch": "art/genesis-v09-20261122",
+  "expectedBranchBase": "8acfdabbea875a9daad53e3d7d283d74d1158dd0",
+  "mainAndProductionAssetsModified": false,
+  "codeManifestDeploymentModified": false,
+  "artCreationMethod": "New original per-pixel Pillow polygon/line/texture art, hand-composed with consistent upper-left light, warm medieval walnut/wheat/moss palette, 3/4-view props; no resizing, filtering or duplication of existing official PNGs. 4 stone tile variants each share exact mathematically matched edge pixel arrays; variant interiors are different and restrained. Full RGBA uncompressed source PNGs preserved separately; final PNGs saved losslessly.",
+  "officialMainComparisons": {
+    "road": {
+      "path": "assets/terrain/road.png",
+      "blob": "e76afbd53a92c46c80e0510b0b2790fd1642e59c"
+    },
+    "grass": {
+      "path": "assets/terrain/grass-refined.png",
+      "blob": "748676da3331ae501d144ad06f148a12e85bc827"
+    },
+    "hall": {
+      "path": "assets/buildings/hall-original.png",
+      "blob": "2599c456fff165a432dc2bf8c60011a22c79c374"
+    },
+    "smith": {
+      "path": "assets/buildings/smith.png",
+      "blob": "bfba4e1d28fa524505f7cc65a9a3509c2022557d"
+    },
+    "house": {
+      "path": "assets/buildings/house-2.png",
+      "blob": "4362de37cddcec638eb1dea1cbf748d1cf4e6e92"
+    }
+  },
+  "comparisons": [
+    {
+      "path": "art-review/town-v018/previews/native-and-world-24px.png",
+      "kind": "native and real PNG nearest-neighbor nominal 24px world sizing",
+      "githubUploaded": false,
+      "note": "Original local preview; intentionally excluded from requested original-byte upload."
+    },
+    {
+      "path": "art-review/town-v018/previews/road-plaza-mixed-9x5.png",
+      "kind": "real tiles mixed preview",
+      "githubUploaded": false,
+      "note": "Original local preview; intentionally excluded from requested original-byte upload."
+    },
+    {
+      "path": "art-review/town-v018/previews/urban-main-road-6x6.png",
+      "kind": "main road random variants 6x6",
+      "githubUploaded": false,
+      "note": "Original local preview; intentionally excluded from requested original-byte upload."
+    },
+    {
+      "path": "art-review/town-v018/previews/urban-plaza-6x6.png",
+      "kind": "plaza random variants 6x6",
+      "githubUploaded": false,
+      "note": "Original local preview; intentionally excluded from requested original-byte upload."
+    }
+  ],
+  "sourceCode": {
+    "path": "art-review/town-v018/source/draw_town_v018.py",
+    "bytes": 23266,
+    "sha256": "886a50e03666f346801774eec23036731349b9c5313df72829b51c811abd3c7d",
+    "gitBlob": "52aac36cb748d6f69192bb55d194dafb11305f73",
+    "blob": "52aac36cb748d6f69192bb55d194dafb11305f73",
+    "sourceCommit": "bde0b9836f97c0e519a521a9dee9d8230404be47",
+    "githubUploaded": true
+  },
+  "items": [
+    {
+      "path": "art-review/town-v018/urban-main-road.png",
+      "id": "urban-main-road",
+      "width": 128,
+      "height": 32,
+      "mode": "RGBA",
+      "grid": {
+        "columns": 4,
+        "rows": 1,
+        "cellWidth": 32,
+        "cellHeight": 32
+      },
+      "anchor": [
+        0,
+        0
+      ],
+      "bytes": 1670,
+      "sha256": "bc24cdfdd1b8ed9b4f1740d4cd3e0676d55fde625e0f0db789ac1d893f446ab1",
+      "expectedBlob": "e1efec80dd912a9044970e90f6918174751506b9",
+      "blob": "e1efec80dd912a9044970e90f6918174751506b9",
+      "sourceCommit": "cd7eb83edb3a3442bd623423ef9abca4a9b6a350",
+      "bbox": [
+        0,
+        0,
+        128,
+        32
+      ],
+      "transparentMargins": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "transparentMarginMinRequired": 0,
+      "tileable": true,
+      "variants": 4,
+      "checks": {
+        "pngChunkCRC": true,
+        "idatZlibDecompress": true,
+        "fullRgbaDecode": true,
+        "sourcePixelEquality": true,
+        "crossVariantAll16EdgeEquality": true,
+        "allPixelsOpaque": true,
+        "nativeSizeVisualReview": "reviewed",
+        "world24PixelVisualReview": "reviewed"
+      },
+      "sourceReferences": [
+        {
+          "path": "art-review/town-v018/source/urban-main-road.png",
+          "localPath": "/mnt/data/town_v018_work/source/urban-main-road.png",
+          "width": 128,
+          "height": 32,
+          "bytes": 16484,
+          "sha256": "ae11119b27d08da149c48bd1d0a6ca2435a24eaefeefa0bc345b468b6c4ec970",
+          "expectedBlob": "99221be8cdec757f135d8aa1a25e535c68335490",
+          "mode": "RGBA",
+          "blob": "99221be8cdec757f135d8aa1a25e535c68335490",
+          "sourceCommit": "3ff2dbbb48ae38c0c68bf33929a79d93e4a2cc0c",
+          "githubUploaded": true
+        }
+      ],
+      "artReview": {
+        "decision": "ChatGPT art candidate completed; engineering review pending",
+        "details": "Low-contrast warm worn oblong cobbles; natural joints and isolated hairline wear, no grass. Independent interior surface variations with mathematically identical outer-edge pixels."
+      },
+      "githubUploaded": true
+    },
+    {
+      "path": "art-review/town-v018/urban-plaza.png",
+      "id": "urban-plaza",
+      "width": 128,
+      "height": 32,
+      "mode": "RGBA",
+      "grid": {
+        "columns": 4,
+        "rows": 1,
+        "cellWidth": 32,
+        "cellHeight": 32
+      },
+      "anchor": [
+        0,
+        0
+      ],
+      "bytes": 1898,
+      "sha256": "0be1eee84cdb3f5874fefe9e370c10590fbe6a3d5bfa9f6aa74f96aa96a83ccb",
+      "expectedBlob": "1a56109ed5bf24f26fb8df9a818e6059cb1060b0",
+      "blob": "1a56109ed5bf24f26fb8df9a818e6059cb1060b0",
+      "sourceCommit": "cd7eb83edb3a3442bd623423ef9abca4a9b6a350",
+      "bbox": [
+        0,
+        0,
+        128,
+        32
+      ],
+      "transparentMargins": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "transparentMarginMinRequired": 0,
+      "tileable": true,
+      "variants": 4,
+      "checks": {
+        "pngChunkCRC": true,
+        "idatZlibDecompress": true,
+        "fullRgbaDecode": true,
+        "sourcePixelEquality": true,
+        "crossVariantAll16EdgeEquality": true,
+        "allPixelsOpaque": true,
+        "nativeSizeVisualReview": "reviewed",
+        "world24PixelVisualReview": "reviewed"
+      },
+      "sourceReferences": [
+        {
+          "path": "art-review/town-v018/source/urban-plaza.png",
+          "localPath": "/mnt/data/town_v018_work/source/urban-plaza.png",
+          "width": 128,
+          "height": 32,
+          "bytes": 16484,
+          "sha256": "457c6c22548e19b387c53ac3b09d34c189d479aaea7d6a0a7767e4939375bf1b",
+          "expectedBlob": "4a9c600820a849421388087e3d9a3dc0585ff5dd",
+          "mode": "RGBA",
+          "blob": "4a9c600820a849421388087e3d9a3dc0585ff5dd",
+          "sourceCommit": "7d3c54c7ffddca237a714d4359a675f61fa40e24",
+          "githubUploaded": true
+        }
+      ],
+      "artReview": {
+        "decision": "ChatGPT art candidate completed; engineering review pending",
+        "details": "Warmer gray dressed public-square stone with narrower mortar joints, restrained tonal variation, 4 seamlessly interchangeable surface tiles."
+      },
+      "githubUploaded": true
+    },
+    {
+      "path": "art-review/town-v018/urban-bench.png",
+      "id": "urban-bench",
+      "width": 64,
+      "height": 48,
+      "mode": "RGBA",
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "cellWidth": 64,
+        "cellHeight": 48
+      },
+      "anchor": [
+        32,
+        44
+      ],
+      "bytes": 760,
+      "sha256": "d5cbf02c6a4e856b83d0d59e1821634bf6ef6488efe40e075e6df61f2423d111",
+      "expectedBlob": "fad811ca4f8590611a343460283e5e72ac7b6dbb",
+      "blob": "fad811ca4f8590611a343460283e5e72ac7b6dbb",
+      "sourceCommit": "cd7eb83edb3a3442bd623423ef9abca4a9b6a350",
+      "bbox": [
+        10,
+        8,
+        57,
+        44
+      ],
+      "transparentMargins": {
+        "left": 10,
+        "top": 8,
+        "right": 7,
+        "bottom": 4
+      },
+      "transparentMarginMinRequired": 4,
+      "tileable": false,
+      "variants": 1,
+      "checks": {
+        "pngChunkCRC": true,
+        "idatZlibDecompress": true,
+        "fullRgbaDecode": true,
+        "sourcePixelEquality": true,
+        "crossVariantAll16EdgeEquality": null,
+        "allPixelsOpaque": false,
+        "nativeSizeVisualReview": "reviewed",
+        "world24PixelVisualReview": "reviewed"
+      },
+      "sourceReferences": [
+        {
+          "path": "art-review/town-v018/source/urban-bench.png",
+          "localPath": "/mnt/data/town_v018_work/source/urban-bench.png",
+          "width": 64,
+          "height": 48,
+          "bytes": 12404,
+          "sha256": "fab34d19c5a97526c64bbd65f1693ea5706bc4e9e82c8a3fa45d506479443c43",
+          "expectedBlob": "54ab64eef6556cebbd53945f6afc53cdc22f7ed5",
+          "mode": "RGBA",
+          "blob": "54ab64eef6556cebbd53945f6afc53cdc22f7ed5",
+          "sourceCommit": "7d3c54c7ffddca237a714d4359a675f61fa40e24",
+          "githubUploaded": true
+        }
+      ],
+      "artReview": {
+        "decision": "ChatGPT art candidate completed; engineering review pending",
+        "details": "Complete stepped three-quarter-view walnut bench; raised back, two boards, diagonal seat surface, two front feet and two back supports, warm edge highlights."
+      },
+      "githubUploaded": true
+    },
+    {
+      "path": "art-review/town-v018/urban-well.png",
+      "id": "urban-well",
+      "width": 64,
+      "height": 80,
+      "mode": "RGBA",
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "cellWidth": 64,
+        "cellHeight": 80
+      },
+      "anchor": [
+        32,
+        76
+      ],
+      "bytes": 1243,
+      "sha256": "20b0b060abe6efe8a0f33112f7a564271fb49444619ecc9f345f708526a889b4",
+      "expectedBlob": "ab8b4073cfed15028232c3352ecdcb64301dacd1",
+      "blob": "ab8b4073cfed15028232c3352ecdcb64301dacd1",
+      "sourceCommit": "cd7eb83edb3a3442bd623423ef9abca4a9b6a350",
+      "bbox": [
+        11,
+        7,
+        58,
+        75
+      ],
+      "transparentMargins": {
+        "left": 11,
+        "top": 7,
+        "right": 6,
+        "bottom": 5
+      },
+      "transparentMarginMinRequired": 4,
+      "tileable": false,
+      "variants": 1,
+      "checks": {
+        "pngChunkCRC": true,
+        "idatZlibDecompress": true,
+        "fullRgbaDecode": true,
+        "sourcePixelEquality": true,
+        "crossVariantAll16EdgeEquality": null,
+        "allPixelsOpaque": false,
+        "nativeSizeVisualReview": "reviewed",
+        "world24PixelVisualReview": "reviewed"
+      },
+      "sourceReferences": [
+        {
+          "path": "art-review/town-v018/source/urban-well.png",
+          "localPath": "/mnt/data/town_v018_work/source/urban-well.png",
+          "width": 64,
+          "height": 80,
+          "bytes": 20628,
+          "sha256": "e1a4d7bb9908643edee2b8a6bcce43699d2b318a2d10dbf4c5c1c98afdd39463",
+          "expectedBlob": "511f5384fd56719aab1b7067322c83ee5f599103",
+          "mode": "RGBA",
+          "blob": "511f5384fd56719aab1b7067322c83ee5f599103",
+          "sourceCommit": "7d3c54c7ffddca237a714d4359a675f61fa40e24",
+          "githubUploaded": true
+        }
+      ],
+      "artReview": {
+        "decision": "ChatGPT art candidate completed; engineering review pending",
+        "details": "Masonry circular water well with front rim, wooden canopy, crossbeam, rope, small bucket and winding handle, complete base within transparent safety margins."
+      },
+      "githubUploaded": true
+    },
+    {
+      "path": "art-review/town-v018/urban-log-stack.png",
+      "id": "urban-log-stack",
+      "width": 64,
+      "height": 48,
+      "mode": "RGBA",
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "cellWidth": 64,
+        "cellHeight": 48
+      },
+      "anchor": [
+        32,
+        44
+      ],
+      "bytes": 847,
+      "sha256": "a53d0d07290e8973eaa54b0bb9a3245c96e487561d120e27e15bdb8bc52edd6f",
+      "expectedBlob": "676227a58a7e52a06776aef0aa8cd5009d3601e2",
+      "blob": "676227a58a7e52a06776aef0aa8cd5009d3601e2",
+      "sourceCommit": "3ff2dbbb48ae38c0c68bf33929a79d93e4a2cc0c",
+      "bbox": [
+        6,
+        9,
+        54,
+        44
+      ],
+      "transparentMargins": {
+        "left": 6,
+        "top": 9,
+        "right": 10,
+        "bottom": 4
+      },
+      "transparentMarginMinRequired": 4,
+      "tileable": false,
+      "variants": 1,
+      "checks": {
+        "pngChunkCRC": true,
+        "idatZlibDecompress": true,
+        "fullRgbaDecode": true,
+        "sourcePixelEquality": true,
+        "crossVariantAll16EdgeEquality": null,
+        "allPixelsOpaque": false,
+        "nativeSizeVisualReview": "reviewed",
+        "world24PixelVisualReview": "reviewed"
+      },
+      "sourceReferences": [
+        {
+          "path": "art-review/town-v018/source/urban-log-stack.png",
+          "localPath": "/mnt/data/town_v018_work/source/urban-log-stack.png",
+          "width": 64,
+          "height": 48,
+          "bytes": 12404,
+          "sha256": "d8df93484826d0333709c8e5a947cb0d22b5eaec68273a32299f3b4b482cb9e5",
+          "expectedBlob": "d1828b6800f59917fbfa1bfce32e3c724e670fec",
+          "mode": "RGBA",
+          "blob": "d1828b6800f59917fbfa1bfce32e3c724e670fec",
+          "sourceCommit": "7d3c54c7ffddca237a714d4359a675f61fa40e24",
+          "githubUploaded": true
+        }
+      ],
+      "artReview": {
+        "decision": "ChatGPT art candidate completed; engineering review pending",
+        "details": "Four offset bark-covered walnut logs with end-grain rings, rope straps and a discreet work wedge; no floor or attached building."
+      },
+      "githubUploaded": true
+    },
+    {
+      "path": "art-review/town-v018/urban-ore-cart.png",
+      "id": "urban-ore-cart",
+      "width": 64,
+      "height": 48,
+      "mode": "RGBA",
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "cellWidth": 64,
+        "cellHeight": 48
+      },
+      "anchor": [
+        32,
+        44
+      ],
+      "bytes": 899,
+      "sha256": "965bd4d07ce58e3e6896aa339fd78637c6cec89002aba681b4dda89420e6371c",
+      "expectedBlob": "5209553f272e0c26c0fa8454a683e03e3247837d",
+      "blob": "5209553f272e0c26c0fa8454a683e03e3247837d",
+      "sourceCommit": "3ff2dbbb48ae38c0c68bf33929a79d93e4a2cc0c",
+      "bbox": [
+        10,
+        9,
+        60,
+        44
+      ],
+      "transparentMargins": {
+        "left": 10,
+        "top": 9,
+        "right": 4,
+        "bottom": 4
+      },
+      "transparentMarginMinRequired": 4,
+      "tileable": false,
+      "variants": 1,
+      "checks": {
+        "pngChunkCRC": true,
+        "idatZlibDecompress": true,
+        "fullRgbaDecode": true,
+        "sourcePixelEquality": true,
+        "crossVariantAll16EdgeEquality": null,
+        "allPixelsOpaque": false,
+        "nativeSizeVisualReview": "reviewed",
+        "world24PixelVisualReview": "reviewed"
+      },
+      "sourceReferences": [
+        {
+          "path": "art-review/town-v018/source/urban-ore-cart.png",
+          "localPath": "/mnt/data/town_v018_work/source/urban-ore-cart.png",
+          "width": 64,
+          "height": 48,
+          "bytes": 12404,
+          "sha256": "952c62a8558e110e81b3333c22610687cf88f5c66ef75adf539e5a5689389e89",
+          "expectedBlob": "3103ca2930022f6e271faeaf9fce5aaf0b12b1a0",
+          "mode": "RGBA",
+          "blob": "3103ca2930022f6e271faeaf9fce5aaf0b12b1a0",
+          "sourceCommit": "bde0b9836f97c0e519a521a9dee9d8230404be47",
+          "githubUploaded": true
+        }
+      ],
+      "artReview": {
+        "decision": "ChatGPT art candidate completed; engineering review pending",
+        "details": "Small 3/4 timber ore cart with contrasting faceted ore chunks, complete wheels, metal braces and carrying handle."
+      },
+      "githubUploaded": true
+    },
+    {
+      "path": "art-review/town-v018/urban-grain-sacks.png",
+      "id": "urban-grain-sacks",
+      "width": 64,
+      "height": 48,
+      "mode": "RGBA",
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "cellWidth": 64,
+        "cellHeight": 48
+      },
+      "anchor": [
+        32,
+        44
+      ],
+      "bytes": 892,
+      "sha256": "d449e50f2c95e11b2a27cb25bbb0a6d785ff2da877d03d925e5b88857cb214e6",
+      "expectedBlob": "57c84f812c923f47dcf3f9847635709aaa0a5a6e",
+      "blob": "57c84f812c923f47dcf3f9847635709aaa0a5a6e",
+      "sourceCommit": "3ff2dbbb48ae38c0c68bf33929a79d93e4a2cc0c",
+      "bbox": [
+        5,
+        8,
+        56,
+        44
+      ],
+      "transparentMargins": {
+        "left": 5,
+        "top": 8,
+        "right": 8,
+        "bottom": 4
+      },
+      "transparentMarginMinRequired": 4,
+      "tileable": false,
+      "variants": 1,
+      "checks": {
+        "pngChunkCRC": true,
+        "idatZlibDecompress": true,
+        "fullRgbaDecode": true,
+        "sourcePixelEquality": true,
+        "crossVariantAll16EdgeEquality": null,
+        "allPixelsOpaque": false,
+        "nativeSizeVisualReview": "reviewed",
+        "world24PixelVisualReview": "reviewed"
+      },
+      "sourceReferences": [
+        {
+          "path": "art-review/town-v018/source/urban-grain-sacks.png",
+          "localPath": "/mnt/data/town_v018_work/source/urban-grain-sacks.png",
+          "width": 64,
+          "height": 48,
+          "bytes": 12404,
+          "sha256": "414da921c1593cf7493aeda9fe17c589cd63ae954ba81c259b1682db4f6f814a",
+          "expectedBlob": "8bc4cc0d78a5bdf9fbbc1f835e56871771bb80d9",
+          "mode": "RGBA",
+          "blob": "8bc4cc0d78a5bdf9fbbc1f835e56871771bb80d9",
+          "sourceCommit": "bde0b9836f97c0e519a521a9dee9d8230404be47",
+          "githubUploaded": true
+        }
+      ],
+      "artReview": {
+        "decision": "ChatGPT art candidate completed; engineering review pending",
+        "details": "Three complete tied grain sacks with fabric folds and a small X-braced supply chest to distinguish agricultural supply from timber and ore."
+      },
+      "githubUploaded": true
+    }
+  ],
+  "qualityCaveat": "Pixel and native-scale visual inspection only. Independent in-game Chrome camera/lighting/road network quality not yet reviewed; do not claim game release or engineering acceptance.",
+  "transportNote": "15 original file blobs uploaded directly via GitHub create_blob(base64), create_tree/create_commit/update_ref with expected SHA lease; all 15 files individually fetched from GitHub by commit ref, and Git blob SHA plus encoded raw size verified. No ZIP, Base64 text carrier or RGB data carrier was uploaded to GitHub.",
+  "githubDelivery": {
+    "branch": "art/genesis-v09-20261122",
+    "baseHead": "8acfdabbea875a9daad53e3d7d283d74d1158dd0",
+    "originalZipSHA256": "29b1c64003a675da92cc5b8cf8d7038fd66539fef5f7b6368c866e76015674c4",
+    "originalZipBytes": 31077,
+    "binaryCommits": [
+      "cd7eb83edb3a3442bd623423ef9abca4a9b6a350",
+      "3ff2dbbb48ae38c0c68bf33929a79d93e4a2cc0c",
+      "7d3c54c7ffddca237a714d4359a675f61fa40e24",
+      "bde0b9836f97c0e519a521a9dee9d8230404be47"
+    ],
+    "filesReadBack": 15,
+    "complete": true,
+    "notAcceptedByEngineering": true
+  }
+}
