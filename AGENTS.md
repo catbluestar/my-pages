@@ -1,5 +1,15 @@
 # GENESIS — Codex 專案指引
 
+## 成品目標總表與持續重查（使用者2026-12-05明確要求）
+
+`PRODUCT_GOALS.md`是唯一成品目標、現況、改善方法及完成狀態總表。每次開始／續接、部分驗證完成、提交／發布前、正式站驗收後與交接前，必須重讀全部G01–G18並核對狀態／勾選／證據／下一步，直到所有必達目標真正完成；不可只讀上次currentBatch=complete就把整體結案。使用者新指示優先，立即更新總表，不能以舊檔拒絕新要求。
+
+先執行`python3 tools/check-product-goals.py`列出開放ID。每批選未完成項目形成足夠的可玩改善；已完成項目依改動影響核對回歸，未變來源沿用證據。完成一部分就更新總表與不可變checkpoint；失敗或使用者回報退步即重新開啟目標。狀態工具只能檢查資料完整性，不能代替實際畫面／遊玩／美術／模擬審查。
+
+宣稱全部目標完成前，必須全部必達條件有有效證據、無已知未解缺陷、完整產品與正式站驗收通過，再跑`python3 tools/check-product-goals.py --require-complete`。仍有開放G項時，`PROJECT_STATUS.json.status`及整體成品狀態不得設complete；單批、檢查檔建立或版本發布可完成，但須明記與整體的區別。不得刪項、降標準或將已確認必達項移入暫緩清單來湊完成。
+
+`PRODUCT_GAP_REVIEW.md`是歷史審查快照、`PLAYER_EXPERIENCE_ACCEPTANCE.md`是操作門檻、BACKLOG／ROADMAP保留歷史功能驗收，之後均連到總表而不各自維護衝突的最新成品狀態。暫緩案D01–D04保持原限制；正式美術仍只交指定ChatGPT，不自行啟動動物降臨。
+
 適用範圍：整個 repository。每次續接先讀現行BACKLOG.md及PROJECT_STATUS.json；2026-11-25使用者授權持續完成七類原規劃，不得因一批版本驗收便把整體待辦清空。溝通語言：繁體中文。接續 v0.5，而非重做遊戲。每次開始或重新接續，先讀 CHECKPOINT.md、checkpoints/latest.json 指向的快照，再閱讀 GAME_DESIGN.md、ROADMAP.md、ART_GUIDELINES.md、CHANGELOG.md、VERSION_LOG.md，核對實際程式與 GitHub 狀態。
 
 ## 部分驗證後必須保存續接點（使用者 2026-11-23）

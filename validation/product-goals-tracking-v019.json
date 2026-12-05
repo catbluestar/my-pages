@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-05T22:44:07.216993+08:00",
+  "scope": "Product-goal ledger and continuous recheck workflow; gameplay unchanged",
+  "baseMain": "c7845d1ceb88043f450e4adbcfc9762f2f3f0516",
+  "canonicalGoalFile": "PRODUCT_GOALS.md",
+  "validation": {
+    "valid": true,
+    "overall": "進行中",
+    "totalRequired": 18,
+    "acceptedWithinRecordedScope": 6,
+    "openGoalIds": [
+      "G01",
+      "G02",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G09",
+      "G10",
+      "G11",
+      "G12",
+      "G14"
+    ],
+    "allGoalsAccepted": false,
+    "completionBlocked": true,
+    "reviewIsMetadataOnly": true,
+    "goals": [
+      {
+        "id": "G01",
+        "title": "統一美術與場景品質",
+        "status": "待改善",
+        "accepted": false,
+        "checked": 0,
+        "totalChecks": 3
+      },
+      {
+        "id": "G02",
+        "title": "城鎮中心",
+        "status": "待驗收",
+        "accepted": false,
+        "checked": 0,
+        "totalChecks": 2
+      },
+      {
+        "id": "G03",
+        "title": "街道層級與朝街入口",
+        "status": "待改善",
+        "accepted": false,
+        "checked": 0,
+        "totalChecks": 2
+      },
+      {
+        "id": "G04",
+        "title": "完整街坊與外圍生產區",
+        "status": "待改善",
+        "accepted": false,
+        "checked": 0,
+        "totalChecks": 2
+      },
+      {
+        "id": "G05",
+        "title": "四種自然聚落型態",
+        "status": "待驗收",
+        "accepted": false,
+        "checked": 0,
+        "totalChecks": 2
+      },
+      {
+        "id": "G06",
+        "title": "城鎮生活、歷史與副中心",
+        "status": "待驗收",
+        "accepted": false,
+        "checked": 0,
+        "totalChecks": 2
+      },
+      {
+        "id": "G07",
+        "title": "NPC自主生活、家庭與職涯",
+        "status": "待驗收",
+        "accepted": false,
+        "checked": 0,
+        "totalChecks": 3
+      },
+      {
+        "id": "G08",
+        "title": "降臨、移動與室內操作",
+        "status": "已驗收（持續保留）",
+        "accepted": true,
+        "checked": 3,
+        "totalChecks": 3
+      },
+      {
+        "id": "G09",
+        "title": "降臨生活與持續遊玩目標",
+        "status": "待改善",
+        "accepted": false,
+        "checked": 0,
+        "totalChecks": 3
+      },
+      {
+        "id": "G10",
+        "title": "經濟、供應鏈、競爭與治理循環",
+        "status": "待驗收",
+        "accepted": false,
+        "checked": 0,
+        "totalChecks": 3
+      },
+      {
+        "id": "G11",
+        "title": "科技、文化與文明深度",
+        "status": "待改善",
+        "accepted": false,
+        "checked": 0,
+        "totalChecks": 2
+      },
+      {
+        "id": "G12",
+        "title": "UI、引導與資訊閱讀",
+        "status": "待改善",
+        "accepted": false,
+        "checked": 0,
+        "totalChecks": 2
+      },
+      {
+        "id": "G13",
+        "title": "自然人口成長與季節穩定",
+        "status": "已驗收（樣本範圍，持續保留）",
+        "accepted": true,
+        "checked": 3,
+        "totalChecks": 3
+      },
+      {
+        "id": "G14",
+        "title": "效能、大型世界與裝置穩定",
+        "status": "待驗收",
+        "accepted": false,
+        "checked": 0,
+        "totalChecks": 3
+      },
+      {
+        "id": "G15",
+        "title": "存檔、安全延續與跨版本",
+        "status": "已驗收（持續保留）",
+        "accepted": true,
+        "checked": 2,
+        "totalChecks": 2
+      },
+      {
+        "id": "G16",
+        "title": "隨機世界、河網、跨水拓殖與森林",
+        "status": "已驗收（持續保留）",
+        "accepted": true,
+        "checked": 3,
+        "totalChecks": 3
+      },
+      {
+        "id": "G17",
+        "title": "農牧、天氣、偶發事件與重大記事",
+        "status": "已驗收（持續保留）",
+        "accepted": true,
+        "checked": 3,
+        "totalChecks": 3
+      },
+      {
+        "id": "G18",
+        "title": "模組、交付與可續接工程",
+        "status": "已驗收（每批持續執行）",
+        "accepted": true,
+        "checked": 3,
+        "totalChecks": 3
+      }
+    ],
+    "errors": []
+  },
+  "completionGuard": {
+    "command": "python3 tools/check-product-goals.py --require-complete",
+    "exitCode": 2,
+    "expected": true,
+    "openIds": [
+      "G01",
+      "G02",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G09",
+      "G10",
+      "G11",
+      "G12",
+      "G14"
+    ],
+    "metadataGuardOnly": true
+  },
+  "workflow": [
+    "Read everyrequiredgoal at start/resume",
+    "Update affected goals and checkpoint after partialverification",
+    "Review all goals and relevant regressions precommit/prerelease",
+    "Record public proof and handoff with allopenids",
+    "Only close wholeproduct when allrequiredcriteria have valid evidence and fullproduct/publicacceptance passes"
+  ],
+  "preserved": {
+    "runtimeFiles": 24,
+    "runtimeSHA256Unchanged": true,
+    "protectedBaselineBlobs": 276,
+    "indexDeploymentAndPNGsUnchanged": true,
+    "formalArtResponsibilitiesUnchanged": true,
+    "animalDescentDeferred": true
+  },
+  "globalProductStatus": "active;12requiredgoalsstillopen",
+  "limits": [
+    "Parser cannot judge visual/gameplay/NPC/simulation quality; actual verification and evidence remain mandatory",
+    "Existing accepted goals are accepted only within documented scope, not guarantees for everyseed/device",
+    "No background schedule was created; repeated review is required at every work boundary"
+  ]
+}

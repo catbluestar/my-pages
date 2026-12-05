@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-05-224407-product-goals-tracking",
+  "recordedAt": "2026-12-05T22:44:07.216993+08:00",
+  "baseMain": "c7845d1ceb88043f450e4adbcfc9762f2f3f0516",
+  "engineeringHead": "c7845d1ceb88043f450e4adbcfc9762f2f3f0516",
+  "scope": "Product-goal ledger and continuous recheck workflow; gameplay unchanged",
+  "phase": "goal ledger and completion guard verified; publish/readback pending",
+  "productGoalFile": "PRODUCT_GOALS.md",
+  "overallProductStatus": "active",
+  "openRequiredIds": [
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "G07",
+    "G09",
+    "G10",
+    "G11",
+    "G12",
+    "G14"
+  ],
+  "verified": [
+    "PRODUCT_GOALS.md为唯一持续成品总表，G01–G18逐项记录目标、现况、改善方法、验收勾选、证据、最近核对及下一步",
+    "全部18条格式／本机证据链接有效；6条在记录范围已验收，12条仍开放；未以数量换算完成百分比",
+    "默认检查返回0且列全部开放ID；--require-complete按预期返回2，不能将仍未完成的目标整体结案",
+    "AGENTS要求每次开始／续接、部分验证、提交发布、正式站验收与交接重查全部条目；其他文件链接总表而非维护冲突状态",
+    "24游戏执行来源及原入口／部署／PNG均未变；仅新增文档／工程检查工具，不重跑未变游戏的重型测试"
+  ],
+  "evidence": [
+    "PRODUCT_GOALS.md",
+    "tools/check-product-goals.py",
+    "validation/product-goals-tracking-v019.json",
+    "product-goals-review/initial-check.json",
+    "product-goals-review/initial-completion-guard.json"
+  ],
+  "nextStep": "发布并读回本总表／检查工具／续接点。后续每次工作先逐项重读PRODUCT_GOALS.md，再优先推进G01／G02／G03／G04／G12的正常20–50人村庄样板，接续G07／G09／G10；所有必达目标有效验收前保持整体active。",
+  "limitations": [
+    "Parser cannot judge visual/gameplay/NPC/simulation quality; actual verification and evidence remain mandatory",
+    "Existing accepted goals are accepted only within documented scope, not guarantees for everyseed/device",
+    "No background schedule was created; repeated review is required at every work boundary"
+  ]
+}

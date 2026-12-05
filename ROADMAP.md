@@ -1,5 +1,7 @@
 # GENESIS — 開發路線圖
 
+目前必達成品目標、現況、改善做法與完成條件統一追蹤於[PRODUCT_GOALS.md](PRODUCT_GOALS.md)；下方保留各版本路線與歷史驗收，不代表整體已結案。
+
 **本輪七類完成狀態見[BACKLOG.md](BACKLOG.md)與[PROJECT_STATUS.json](PROJECT_STATUS.json)。** 下方保留歷史版本紀錄，舊未勾選項目不等於現行缺件。
 
 標示為規劃者尚未實作。兩軌分工：ChatGPT 美術，Codex 工程及測試。

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "objective": "延續GENESIS現有遊戲，完成2026-11-25確認的七類原始未完成項目；每批驗收／提交／續接，全部完成前不宣稱整體結案。",
+  "objective": "延續GENESIS現有遊戲，依使用者2026-12-05要求持續完成PRODUCT_GOALS.md的全部已確認成品目標；每次開始／續接／部分完成／提交發布／交接重查，全部必要條件有有效證據前不宣稱整體結案。",
   "authorizedAt": "2026-11-25T11:02:44.476156+08:00",
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
   "status": "active",
@@ -906,7 +906,7 @@
   ],
   "priorBatchCompletedAt": "2026-11-30T16:33:33.023868+08:00",
   "overallQualityStatus": "原功能批次已驗收；v1.0整體視覺、操作與自然長期發展品質尚未完成，不提供虛構完成百分比。",
-  "goalReview": "PRODUCT_GAP_REVIEW.md",
+  "goalReview": "PRODUCT_GOALS.md",
   "goalReviewScope": "2026-12-05唯讀核對本串／保存設計／main449a82f及正式站24來源；新43人村莊與真1420人舊城實景。區分已實作、品質差距、待驗與明確暫緩案，不虛構完成百分比。",
   "publicVerification": {
     "scope": "v0.19 player operation and complete descent-life-save journey",
@@ -918,7 +918,7 @@
     "correctWorkerBuild": "success",
     "evidence": "validation/player-experience-v019.json"
   },
-  "updatedAt": "2026-12-05T22:30:54.674943+08:00",
+  "updatedAt": "2026-12-05T22:43:15.652890+08:00",
   "proposals": [
     {
       "id": "future_letters",
@@ -979,5 +979,19 @@
       "科技文化深度與持續自然人口／舊檔／裝置驗證"
     ],
     "deferred": "動物降臨等備案未啟動"
+  },
+  "previousObjective": "延續GENESIS現有遊戲，完成2026-11-25確認的七類原始未完成項目；每批驗收／提交／續接，全部完成前不宣稱整體結案。",
+  "productGoalFile": "PRODUCT_GOALS.md",
+  "lastGapReview": "PRODUCT_GAP_REVIEW.md",
+  "productGoalTracking": {
+    "canonicalFile": "PRODUCT_GOALS.md",
+    "overallStatus": "in_progress",
+    "reviewPolicy": "Read allrequiredgoals at start/resume,partialverification,precommit/prerelease,postpublicverification,handoff; update state/evidence/nextaction; reopen on regression",
+    "checker": "python3 tools/check-product-goals.py",
+    "allCompleteGate": "python3 tools/check-product-goals.py --require-complete",
+    "evidenceReuse": "reuse unchanged verified source; rerun affected or failed scopes",
+    "deferredFileSection": "PRODUCT_GOALS.md D01-D04",
+    "lastFullReviewDate": "2026-12-05",
+    "setupScope": "This batch creates the ledger/workflow; it does not complete the remaining game-quality goals"
   }
 }
