@@ -495,8 +495,10 @@ PROGRESS_REVIEW.md補列可核對的24類完整方向；五大方向是優先順
 正式發布：[14f64046](https://github.com/catbluestar/my-pages/commit/14f64046e1562d940c8b0417b9881fc67ded1c2c)，工程分支與main讀回一致，正確genesis Worker建置成功。實際網站24份來源完整SHA相同，18組真Chrome流程全數通過；包含建設切片鏡頭／取消、正常tick中IndexedDB與JSON備份等待完整結算、自然1420人持續行走／分鐘／金流、390px與既有商鋪／農牧／物流／疫情／城鎮／隨機世界。原PNG、入口及部署不變。[公開證據](validation/construction-performance-v0183-public.json)。本批完成，保留續接點；單棟工作仍有CPU成本，不承諾所有裝置零頓挫；整體美術品質仍開放，動物降臨維持備案。
 
 
-## v0.19 成品操作體驗（2026-12-05，本機通過／待正式站驗收）
+## v0.19 成品操作體驗（2026-12-05，已發布／正式站通過）
 
 以[PLAYER_EXPERIENCE_ACCEPTANCE.md](PLAYER_EXPERIENCE_ACCEPTANCE.md)逐項核對先前約定，先完成降臨／鏡頭／鍵盤與觸控／商鋪生活／存讀檔整段流程，再做既有回歸及實際Worker驗收。已修復過場丟鍵與重複事件問題，改為連續鏡頭、完整操作提示、按住箭頭及碰撞反饋。正式美術由指定ChatGPT負責；整體視覺品質仍開放，動物降臨維持備案。
 
 本機P01–P12旅程、54Node／25Chrome／4模型等價完成；正式Worker與公開操作驗收通過後補結案收據。
+
+已發布5178e7832c6411dfabe0fd86cc9fb07d7cb11594；正確genesis Worker成功、24來源SHA相同、20公開Chrome完整操作通過。[驗收紀錄](validation/player-experience-v019.json)。本輪操作改善完成，整體成品品質及正式美術差距繼續追蹤。

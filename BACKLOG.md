@@ -232,3 +232,14 @@ ChatGPT七件正式街景PNG及七原稿完整接收，原bytes／RGBA／四邊�
 
 
 正式發布：[14f64046](https://github.com/catbluestar/my-pages/commit/14f64046e1562d940c8b0417b9881fc67ded1c2c)，工程分支與main讀回一致，正確genesis Worker建置成功。實際網站24份來源完整SHA相同，18組真Chrome流程全數通過；包含建設切片鏡頭／取消、正常tick中IndexedDB與JSON備份等待完整結算、自然1420人持續行走／分鐘／金流、390px與既有商鋪／農牧／物流／疫情／城鎮／隨機世界。原PNG、入口及部署不變。[公開證據](validation/construction-performance-v0183-public.json)。本批完成，保留續接點；單棟工作仍有CPU成本，不承諾所有裝置零頓挫；整體美術品質仍開放，動物降臨維持備案。
+
+
+## v0.19 成品操作體驗（2026-12-05，已發布／公開驗收）
+
+- [x] 真實降臨按鈕與連續鏡頭／返回原視角、略過與減少動態效果
+- [x] 過場按住WASD接續、四方向平滑步行／碰撞、焦點／按住箭頭／觸控
+- [x] 自然1420人城市真UI進店／櫃台付款／離開／室內返回上帝鏡頭
+- [x] IndexedDB及JSON備份／新世界／讀回同世界與背包後繼續遊玩
+- [x] 54Node／25本機Chrome／20公開Chrome、24正式來源SHA、正確Worker及GitHub紀錄
+
+公開功能提交5178e7832c6411dfabe0fd86cc9fb07d7cb11594；具體流程及其餘成品差距見PLAYER_EXPERIENCE_ACCEPTANCE.md，完整收據validation/player-experience-v019.json。安全落點與失敗回復邊界由Node驗證；不把觸控模擬當實體手機、不把本輪操作改善當全遊戲／美術終驗。正式美術仍由指定ChatGPT負責，動物降臨保持備案。

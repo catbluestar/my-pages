@@ -1,0 +1,23 @@
+{
+  "phase": "main5178e78 read back; correct Workers Builds: genesis in_progress; waiting actual deployment bytes",
+  "mainHead": "5178e7832c6411dfabe0fd86cc9fb07d7cb11594",
+  "verified": [
+    "GitHub工程分支與main均已快轉5178e7832c6411dfabe0fd86cc9fb07d7cb11594，完整650blob遠端逐一比對一致",
+    "本機完整旅程／54Node／25Chrome／4模型等價均通過，24來源凍結未變",
+    "Workers Builds: genesis已確實觸發且in_progress，Pages成功不當作Worker已更新"
+  ],
+  "evidence": [
+    "player-experience-review-v019/build-checks-in-progress.json",
+    "tests/evidence/player-experience-v019.json"
+  ],
+  "nextStep": "等待已觸發的genesis Worker完成，接續publicHashes session30250；實際24來源bytes全相同後跑20公開Chrome，再補完成收據。",
+  "limitations": [
+    "等待正常部署期間正式網址仍可能舊版；尚未宣稱公開完成",
+    "若工具逾時先查真實build及URL結果，不改部署或使用桌面／CUA資料夾"
+  ],
+  "schemaVersion": 1,
+  "id": "2026-12-05-205747-v019-main-await-worker",
+  "recordedAt": "2026-12-05T20:57:47.252193+08:00",
+  "baseMain": "e92f8628faeed2071b7c60a67ab4bc099e5b9bd3",
+  "engineeringHead": "5178e7832c6411dfabe0fd86cc9fb07d7cb11594"
+}

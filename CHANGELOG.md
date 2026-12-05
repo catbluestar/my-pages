@@ -561,3 +561,8 @@ ChatGPT七件正式街景PNG及七原稿完整接收，原bytes／RGBA／四邊�
 
 
 v0.19本機發布門檻：54Node、25實際Chrome及4組完整模型等價均通過；真UI120遊戲天人口1531、2010G及完整有效存檔。實際Workers24來源SHA與20公開Chrome待發布後驗證，不提前宣稱成功。
+
+
+### v0.19.0 正式發布與完整驗收
+
+功能提交[5178e78](https://github.com/catbluestar/my-pages/commit/5178e7832c6411dfabe0fd86cc9fb07d7cb11594)已進main，正確genesis Worker成功。24實際執行來源SHA一致，54Node／25本機Chrome／20公開Chrome／4完整模型等價全部通過；公開真1420人城市按鈕與鍵盤旅程、觸控／碰撞／實際5G付款與庫存／室內外時計／IndexedDB與JSON讀回續玩通過。[完整收據](validation/player-experience-v019.json)，[成品驗收與差距](PLAYER_EXPERIENCE_ACCEPTANCE.md)。入口、部署及全部既有PNG原bytes不變；全遊戲美術品質仍開放，動物降臨保持備案。

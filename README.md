@@ -1,7 +1,7 @@
 # my-pages
 [開啟 GENESIS](https://genesis.catbluestar0416.workers.dev/)
 
-目前正式版：v0.18.3。
+目前正式版：v0.19.0；完整降臨生活與存讀檔操作已於正式網站驗收。
 
 ## GENESIS 專案文件
 
