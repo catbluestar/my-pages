@@ -1,6 +1,6 @@
 {
   "version": "0.19.0",
-  "status": "local product journeys passed; full regression in progress; public not yet tested",
+  "status": "all local product and regression gates passed; public verification pending",
   "baseline": "e92f8628faeed2071b7c60a67ab4bc099e5b9bd3",
   "controls": {
     "heldThroughDescent": {
@@ -183,5 +183,38 @@
     "Chromium touch emulation; no physical mobile hardware claim",
     "natural1420 source is a genuine earlier normal-growth save, not a fresh natural-growth test",
     "full-game art quality and deeper design gaps remain open in PLAYER_EXPERIENCE_ACCEPTANCE.md"
-  ]
+  ],
+  "localRegression": {
+    "node": 54,
+    "chrome": 25,
+    "modelEquivalence": 4,
+    "public": 0,
+    "frozenSourceSHA256": {
+      "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+      "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+      "js/chunks.js": "ee946b58cbdfe98c7691cda64874568adf894d451d6f321cd034e69fa4134e42",
+      "js/city.js": "e6deda293be927f6f326844d75e78c3ec62f9ba999c92905e01b4153a2af4bc1",
+      "js/civilization.js": "fa727d31f908b75c9f65390b3293014f014c125e7edb9e79ac190de0ad17ad0a",
+      "js/clock.js": "ebab7a56679b99634ea8ca9d75060452128bd27fc26ca712b64311e656f4aa37",
+      "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+      "js/economy.js": "9669f7badbbe84aaeacc02f363d831b9bea2bd78d8e85d0a900c411653ea4a86",
+      "js/game.js": "6cd56aadbcdef8ce9ce6badd43ebc8a6328ebd5538fc630a398bac44a39edd34",
+      "js/input.js": "cc3b2d536fe7623a09d670a1b50439ff4e892cbc0dba21c159e99827cea8a39e",
+      "js/interface.js": "b0b3e627250a81a2a54a272a83c0b1f256ad160c160fba9e2090f3b2c655fd1f",
+      "js/motion.js": "aeb66655755360d102af03ca58cfe90a8ad07743080b3d1abe6d50c089334d97",
+      "js/player-life.js": "c222602da25a7957b962320309c1d57f63d6cec62fcff6b82da97fe2af41795a",
+      "js/regions.js": "486c186ec5574e300759abbda0dd619a23eda2d300ec66626ea33c7038ff69af",
+      "js/render.js": "c131d52a8303d0bf524618b077e24d25f06de2e89d069136594b5568e49ff6e8",
+      "js/scenes.js": "57e3bcbe5926bb0b81e9d25663c334979b2bb199528267e13796e259921b6685",
+      "js/simulation.js": "7c3d3ed3a32c8b2e37eea8ed452bb0e7ca9c080b2948bb5e83d002e32b4c65e3",
+      "js/storage.js": "f4f9df60fa9899ac725e09974fa3dc685f5ebd7b48cb1b900ee2ef6e1d0b06ee",
+      "js/village.js": "ce20b39d06fd0b1795726e156534d8a63215a61feb788d4423ee1b6f7a4ef6a7",
+      "js/world-index.js": "042c53918f270ac06782d59935901f1e6cf24679903fe477fdd39bda79429bdf",
+      "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+      "assets/manifest.js": "2873ab7812f63ca4c28cac403bc791c356be1367af349ed3593b0e05db2ecbdd",
+      "styles/game.css": "33b16e0d46654729a0522ca000d4a2bdc20704dc90245721e3565141f7341515",
+      "index.html": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76"
+    }
+  },
+  "pngCountClarification": "261repository PNG files include fallback and disabled candidates; no new formal art was made or accepted"
 }
