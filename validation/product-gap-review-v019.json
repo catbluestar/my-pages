@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-05T22:30:54.674943+08:00",
+  "scope": "Current-product goal gap audit, documentation only; game remainsv0.19.0",
+  "auditedMain": "449a82f7416361fddb42e776eda5586932f95a11",
+  "auditedEngineering": "449a82f7416361fddb42e776eda5586932f95a11",
+  "completeBaselineBlobCount": 654,
+  "unchangedRuntimeSource": "validation/player-experience-v019.json",
+  "livePublicSourceCheck": {
+    "featureCommit": "449a82f7416361fddb42e776eda5586932f95a11",
+    "checkedAt": "2026-12-05T14:24:50.598Z",
+    "passed": true,
+    "attempt": 1,
+    "results": [
+      {
+        "path": "js/art.js",
+        "sha256": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+        "bytes": 12453,
+        "match": true
+      },
+      {
+        "path": "js/assets.js",
+        "sha256": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+        "bytes": 4262,
+        "match": true
+      },
+      {
+        "path": "js/chunks.js",
+        "sha256": "ee946b58cbdfe98c7691cda64874568adf894d451d6f321cd034e69fa4134e42",
+        "bytes": 11618,
+        "match": true
+      },
+      {
+        "path": "js/city.js",
+        "sha256": "e6deda293be927f6f326844d75e78c3ec62f9ba999c92905e01b4153a2af4bc1",
+        "bytes": 52005,
+        "match": true
+      },
+      {
+        "path": "js/civilization.js",
+        "sha256": "fa727d31f908b75c9f65390b3293014f014c125e7edb9e79ac190de0ad17ad0a",
+        "bytes": 19444,
+        "match": true
+      },
+      {
+        "path": "js/clock.js",
+        "sha256": "ebab7a56679b99634ea8ca9d75060452128bd27fc26ca712b64311e656f4aa37",
+        "bytes": 5646,
+        "match": true
+      },
+      {
+        "path": "js/contracts.js",
+        "sha256": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+        "bytes": 2128,
+        "match": true
+      },
+      {
+        "path": "js/economy.js",
+        "sha256": "9669f7badbbe84aaeacc02f363d831b9bea2bd78d8e85d0a900c411653ea4a86",
+        "bytes": 44526,
+        "match": true
+      },
+      {
+        "path": "js/game.js",
+        "sha256": "6cd56aadbcdef8ce9ce6badd43ebc8a6328ebd5538fc630a398bac44a39edd34",
+        "bytes": 8600,
+        "match": true
+      },
+      {
+        "path": "js/input.js",
+        "sha256": "cc3b2d536fe7623a09d670a1b50439ff4e892cbc0dba21c159e99827cea8a39e",
+        "bytes": 37629,
+        "match": true
+      },
+      {
+        "path": "js/interface.js",
+        "sha256": "b0b3e627250a81a2a54a272a83c0b1f256ad160c160fba9e2090f3b2c655fd1f",
+        "bytes": 1259,
+        "match": true
+      },
+      {
+        "path": "js/motion.js",
+        "sha256": "aeb66655755360d102af03ca58cfe90a8ad07743080b3d1abe6d50c089334d97",
+        "bytes": 8605,
+        "match": true
+      },
+      {
+        "path": "js/player-life.js",
+        "sha256": "c222602da25a7957b962320309c1d57f63d6cec62fcff6b82da97fe2af41795a",
+        "bytes": 70329,
+        "match": true
+      },
+      {
+        "path": "js/regions.js",
+        "sha256": "486c186ec5574e300759abbda0dd619a23eda2d300ec66626ea33c7038ff69af",
+        "bytes": 48585,
+        "match": true
+      },
+      {
+        "path": "js/render.js",
+        "sha256": "c131d52a8303d0bf524618b077e24d25f06de2e89d069136594b5568e49ff6e8",
+        "bytes": 38371,
+        "match": true
+      },
+      {
+        "path": "js/scenes.js",
+        "sha256": "57e3bcbe5926bb0b81e9d25663c334979b2bb199528267e13796e259921b6685",
+        "bytes": 24461,
+        "match": true
+      },
+      {
+        "path": "js/simulation.js",
+        "sha256": "7c3d3ed3a32c8b2e37eea8ed452bb0e7ca9c080b2948bb5e83d002e32b4c65e3",
+        "bytes": 14913,
+        "match": true
+      },
+      {
+        "path": "js/storage.js",
+        "sha256": "f4f9df60fa9899ac725e09974fa3dc685f5ebd7b48cb1b900ee2ef6e1d0b06ee",
+        "bytes": 7920,
+        "match": true
+      },
+      {
+        "path": "js/village.js",
+        "sha256": "ce20b39d06fd0b1795726e156534d8a63215a61feb788d4423ee1b6f7a4ef6a7",
+        "bytes": 40646,
+        "match": true
+      },
+      {
+        "path": "js/world-index.js",
+        "sha256": "042c53918f270ac06782d59935901f1e6cf24679903fe477fdd39bda79429bdf",
+        "bytes": 5461,
+        "match": true
+      },
+      {
+        "path": "js/worldgen.js",
+        "sha256": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+        "bytes": 21409,
+        "match": true
+      },
+      {
+        "path": "assets/manifest.js",
+        "sha256": "2873ab7812f63ca4c28cac403bc791c356be1367af349ed3593b0e05db2ecbdd",
+        "bytes": 14674,
+        "match": true
+      },
+      {
+        "path": "styles/game.css",
+        "sha256": "33b16e0d46654729a0522ca000d4a2bdc20704dc90245721e3565141f7341515",
+        "bytes": 11358,
+        "match": true
+      },
+      {
+        "path": "index.html",
+        "sha256": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76",
+        "bytes": 11546,
+        "match": true
+      }
+    ]
+  },
+  "normalUIObservation": {
+    "url": "https://genesis.catbluestar0416.workers.dev/",
+    "scenes": [
+      {
+        "label": "new random world, untouched resources",
+        "residents": 12,
+        "displayDay": 1,
+        "elapsedDays": 0,
+        "cityForm": "mining",
+        "hubs": 0,
+        "streets": 0,
+        "blocks": 0,
+        "urbanHistory": 0,
+        "treasury": 1880,
+        "food": 80,
+        "wood": 30,
+        "researchUnlocked": [],
+        "valid": true,
+        "worldCash": 2010
+      },
+      {
+        "label": "10days normal simulation through actual jump UI",
+        "residents": 43,
+        "displayDay": 11,
+        "elapsedDays": 10,
+        "cityForm": "mining",
+        "hubs": 1,
+        "streets": 4,
+        "blocks": 10,
+        "urbanHistory": 13,
+        "treasury": 32,
+        "food": 934,
+        "wood": 623,
+        "researchUnlocked": [],
+        "valid": true,
+        "worldCash": 2010
+      },
+      {
+        "label": "same village, actual player descent and life panel",
+        "residents": 43,
+        "displayDay": 11,
+        "elapsedDays": 10,
+        "cityForm": "mining",
+        "hubs": 1,
+        "streets": 4,
+        "blocks": 10,
+        "urbanHistory": 13,
+        "treasury": 32,
+        "food": 934,
+        "wood": 623,
+        "researchUnlocked": [],
+        "valid": true,
+        "worldCash": 2010
+      },
+      {
+        "label": "genuine earlier natural1420 save via import/load UI",
+        "residents": 1420,
+        "displayDay": 129,
+        "elapsedDays": 128,
+        "cityForm": "mining",
+        "hubs": 16,
+        "streets": 23,
+        "blocks": 178,
+        "urbanHistory": 128,
+        "treasury": 0,
+        "food": 27983,
+        "wood": 28203,
+        "researchUnlocked": [
+          "agriculture",
+          "housing",
+          "roads",
+          "academy"
+        ],
+        "valid": true,
+        "worldCash": 2010
+      }
+    ],
+    "shortObservation": {
+      "realSeconds": 6,
+      "minute": 14886,
+      "movingOriginalResidents": 12,
+      "scope": "short observation only, not full NPC-life quality acceptance"
+    },
+    "researchPanel": "科技研究\n翠河城\n全部完成\n已研發：灌溉農法、磚石建築、驛站運輸、學院制度\n研究 \n灌溉農法 · 農田生長 +25%\n磚石建築 · 每棟住宅容量 +2\n驛站運輸 · 商鋪原料配送時間縮短\n學院制度 · 研究效率 +50%",
+    "errors": [],
+    "httpErrors": []
+  },
+  "findings": [
+    {
+      "id": "visual-quality",
+      "kind": "observed quality gap",
+      "priority": "first village acceptance",
+      "facts": [
+        "Small early houses versus character/shop scale; visible texture boundaries and repeated appearances in actual scenes",
+        "Refined building/tree/sapling art has unaccepted candidates; repository PNG count is not final quality acceptance"
+      ]
+    },
+    {
+      "id": "town-readability",
+      "kind": "implemented mechanics, observed presentation gap",
+      "priority": "first village acceptance",
+      "facts": [
+        "Normal43person village has actual center/streets/blocks",
+        "Large city has crowded shop/street labels and mixed agricultural/residential view; existing five-town mechanisms are retained"
+      ]
+    },
+    {
+      "id": "npc-life",
+      "kind": "implemented mechanics, longer experience verification needed",
+      "priority": "village life acceptance",
+      "facts": [
+        "Existing personality/schedule/needs/family/career rules and visible activity",
+        "Six seconds of movement observation cannot establish full-day naturalness"
+      ]
+    },
+    {
+      "id": "player-goal-continuity",
+      "kind": "observed content/experience gap",
+      "priority": "playable village loop",
+      "facts": [
+        "43person life panel says supplies sufficient and no procurement demand",
+        "Current commissions target four city resource deficits; no claim quest system is absent"
+      ]
+    },
+    {
+      "id": "economy-cycle",
+      "kind": "sample observation, balance verification needed",
+      "priority": "playable village loop",
+      "facts": [
+        "Genuine1420person save loaded with treasury0,food27983,wood28203 while world money remains2010",
+        "Single snapshot does not prove permanent bankruptcy; inspect public budget usefulness and resource/currency circulation"
+      ]
+    },
+    {
+      "id": "civilization-depth",
+      "kind": "basic feature complete, limited content depth",
+      "priority": "after village quality",
+      "facts": [
+        "Four research items implemented and all completed in actual old-city research panel"
+      ]
+    },
+    {
+      "id": "usability",
+      "kind": "basic controls accepted, guidance/readability gap",
+      "priority": "first village acceptance",
+      "facts": [
+        "Operating tips and E-entry prompts exist",
+        "Objectives/services/resources are spread across tabs; large city labels compete"
+      ]
+    },
+    {
+      "id": "population-performance",
+      "kind": "existing target samples accepted, broad evidence gaps",
+      "priority": "continuous regression",
+      "facts": [
+        "Prior normal natural1000/seasons/post1000evidence and current UI120days1531people remain valid under unchanged source",
+        "User506person save, natural10000, broad seed balance and physical low-end/mobile endurance not all verified"
+      ]
+    }
+  ],
+  "deferred": [
+    "Animal descent must remain deferred until user reactivates",
+    "Future letters design not implemented; election not adopted",
+    "Diplomacy/war/fullhydrology/fullage tree are unconfirmed larger scope, not automatically mandatory current defects"
+  ],
+  "evidenceReuse": {
+    "priorNodePrograms": 54,
+    "priorLocalChromePrograms": 25,
+    "priorPublicChromePrograms": 20,
+    "notRerun": true,
+    "reason": "24runtime source hashes unchanged; new work is live observations and review"
+  },
+  "formalArtMessagesSent": false,
+  "gameplayChanged": false,
+  "screenshotsLocation": "workspace/product-gap-review-v019/",
+  "reviewDocument": "PRODUCT_GAP_REVIEW.md"
+}

@@ -906,8 +906,8 @@
   ],
   "priorBatchCompletedAt": "2026-11-30T16:33:33.023868+08:00",
   "overallQualityStatus": "原功能批次已驗收；v1.0整體視覺、操作與自然長期發展品質尚未完成，不提供虛構完成百分比。",
-  "goalReview": "PROGRESS_REVIEW.md",
-  "goalReviewScope": "本串要求及現有交接文件可核對的完整方向；原ChatGPT最初對話未完整讀回，不冒稱已還原所有早期構想。",
+  "goalReview": "PRODUCT_GAP_REVIEW.md",
+  "goalReviewScope": "2026-12-05唯讀核對本串／保存設計／main449a82f及正式站24來源；新43人村莊與真1420人舊城實景。區分已實作、品質差距、待驗與明確暫緩案，不虛構完成百分比。",
   "publicVerification": {
     "scope": "v0.19 player operation and complete descent-life-save journey",
     "status": "passed",
@@ -918,7 +918,7 @@
     "correctWorkerBuild": "success",
     "evidence": "validation/player-experience-v019.json"
   },
-  "updatedAt": "2026-12-05T21:04:04.300693+08:00",
+  "updatedAt": "2026-12-05T22:30:54.674943+08:00",
   "proposals": [
     {
       "id": "future_letters",
@@ -965,5 +965,19 @@
       "dailyPopulationFlowAccounting": true,
       "inspectHousingFoodTreasuryRoadsHealthEventsOnFailure": true
     }
+  },
+  "latestProductGapAudit": {
+    "status": "complete",
+    "auditedMain": "449a82f7416361fddb42e776eda5586932f95a11",
+    "recordedAt": "2026-12-05T22:30:54.674943+08:00",
+    "document": "PRODUCT_GAP_REVIEW.md",
+    "evidence": "validation/product-gap-review-v019.json",
+    "runtimeChanged": false,
+    "priorities": [
+      "一座正常20–50人村莊的視覺、街坊與第一次完整遊玩",
+      "降臨目標／NPC整日生活／經濟與公庫循環",
+      "科技文化深度與持續自然人口／舊檔／裝置驗證"
+    ],
+    "deferred": "動物降臨等備案未啟動"
   }
 }

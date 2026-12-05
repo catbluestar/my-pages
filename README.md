@@ -5,6 +5,8 @@
 
 ## GENESIS 專案文件
 
+- [目前與目標成品的差距](PRODUCT_GAP_REVIEW.md)：實際村莊／大城觀察、未達標項目與優先順序。
+
 - [成品操作驗收與目標差距](PLAYER_EXPERIENCE_ACCEPTANCE.md)：以完整可玩流程核對先前約定。
 
 - [各版本改進日誌](VERSION_LOG.md)：每版實際功能、修正、測試及限制。

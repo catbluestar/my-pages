@@ -542,3 +542,8 @@ v0.19本機發布門檻：54Node、25實際Chrome及4組完整模型等價均通
 ### v0.19.0 正式發布與完整驗收
 
 功能提交[5178e78](https://github.com/catbluestar/my-pages/commit/5178e7832c6411dfabe0fd86cc9fb07d7cb11594)已進main，正確genesis Worker成功。24實際執行來源SHA一致，54Node／25本機Chrome／20公開Chrome／4完整模型等價全部通過；公開真1420人城市按鈕與鍵盤旅程、觸控／碰撞／實際5G付款與庫存／室內外時計／IndexedDB與JSON讀回續玩通過。[完整收據](validation/player-experience-v019.json)，[成品驗收與差距](PLAYER_EXPERIENCE_ACCEPTANCE.md)。入口、部署及全部既有PNG原bytes不變；全遊戲美術品質仍開放，動物降臨保持備案。
+
+
+### 2026-12-05 成品差距審查（遊戲維持v0.19.0）
+
+唯讀核對main449a82f及實際正式站24來源SHA，觀察正常10天43人村莊與正常匯入1420人舊城。城鎮核心／街道／街坊已存在；主要差距為視覺一致性、擁擠標籤、NPC生活可讀性、繁榮時的玩家目標、公共財政循環與四項研究之後的文明深度。樣本公庫0不能直接判永久失效；自然千人已達標樣本不重列為未實作。詳見[差距與成品驗收條件](PRODUCT_GAP_REVIEW.md)及[本輪證據](validation/product-gap-review-v019.json)。沒有新玩法、美術、程式或部署改動；上輪54Node／25本機／20公開Chrome依未變來源沿用，本輪不冒稱重跑。
