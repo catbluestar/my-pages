@@ -99,6 +99,16 @@ canvas { width: 100%; display: block; height: auto; image-rendering: pixelated }
   background: #231d18; color: var(--gold); pointer-events: none; transition: opacity .25s ease;
 }
 .sceneFade.visible { opacity: 1; pointer-events: auto }
+.sceneFade.world-flight { background: linear-gradient(180deg,#17261a88,transparent 30%,transparent 60%,#17261ac9); display:flex; flex-direction:column; justify-content:flex-end; gap:8px; padding:24px 14px; pointer-events:none; text-align:center; }
+.sceneFade.world-flight strong { font-size:clamp(18px,3vw,30px); text-shadow:0 2px 5px #101b16; }
+.sceneFade.world-flight span { font-size:13px; color:#fff3d3; text-shadow:0 1px 3px #101b16; }
+.sceneFade.world-flight button { pointer-events:auto; align-self:center; background:#28382ee8; color:#fff0cf; border:1px solid #d4bb80; }
+.player-controls { margin:0 10px 8px; padding:8px 10px; background:#efe2bf; border:1px solid #b89d66; border-radius:5px; color:#423b2c; font-size:.82rem; }
+.player-controls-heading { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; }
+.player-controls-heading button { margin-left:auto; padding:4px 8px; font-size:.8rem; color:#fff0cf; background:#49392a; }
+.player-controls p { margin:5px 0 0; line-height:1.5; min-height:1.5em; }
+.player-controls #playerControlPosition { font-variant-numeric:tabular-nums; }
+.movement-button { touch-action:none; user-select:none; min-width:40px; }
 #tools { padding: 10px; border-top: 1px solid #806347 }
 #tools button { font-size: .85rem }
 #tools label { margin-left: auto; color: #eed2a5 }

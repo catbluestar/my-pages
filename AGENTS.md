@@ -243,3 +243,12 @@ developmentSteps與同步develop共用原工作次序，只在完整物流／治
 constructionCandidates在密集世界合併WorldIndex的grass／必要tree座標，保留全圖原合法範圍及row-major順序；串流世界沿用原constructionCells窗口，不能配置虛擬W×H索引。變更地塊種類仍須invalidate。tests/fixtures/construction-v0182.js是歷史全掃描參照，只供測試，不用新版實作重寫該參照。候選、街道及農田遷移須精確相同。
 
 新增construction-slices-integration及construction-slices-browser驗全模型、出生／移民及每yield守恆、鏡頭／取消／IndexedDB與備份等完整刻。瀏覽器控制閘門只供確定交錯正確性，不是延遲量測。效能以未加閘門的同存檔／固定亂數交錯對比；LongTask=0表示沒有觀察到超過50ms工作，不是零運算或所有裝置零頓挫。
+
+
+## v0.19 成品操作與過場驗收
+
+以PLAYER_EXPERIENCE_ACCEPTANCE.md的完整玩家流程驗收，不能用函式存在／直接mode=player／測試數量代替按鈕、連續鏡頭、WASD、觸控、進店、櫃台付款、離開及存讀檔後續玩。原對話早期原文未全取回須明記，不冒稱所有最初規劃已完成。正式美術責任與動物降臨備案保持。
+
+worldTransition只存執行期呈現資料；900ms鏡頭插值、略過與減少動態效果不得暫停或重置世界。普通室內fade需先實際paint才切換；token防止舊動畫覆蓋新世界。過場可保留方向按住狀態，放開即取消；交易／存檔／輸入焦點及失焦清除按鍵。重複keydown由held表去重，不能直接丟掉所有repeat而使過場按鍵永遠無效。指標以pointerId持有方向，放開不可誤取消另一個鍵盤鍵。返回控制按鈕不能因focusin立即隱藏而收不到click。
+
+降臨落點僅尋找既有可行走通路，不憑空造地、補資源或掃虛擬全世界。玩家步行動畫用呈現時間，世界暫停仍可移動；NPC時計照原規則。新實際Chrome測試player-controls-browser與player-life-journey-browser使用真實按鈕／鍵盤／觸控輸入；自然1420人備份以正常匯入UI讀取，步行到既有店鋪，不注入mode、傳送角色或免費金錢。

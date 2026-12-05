@@ -18,7 +18,12 @@
       }
       return { ...interpolate(), direction: s.direction };
     }
-    return { sample, reset: () => { states = new WeakMap(); } };
+    function face(entity,direction,now=0){
+      if(!entity||!['up','down','left','right'].includes(direction))return;
+      if(!states.has(entity))sample(entity,now,130,false);
+      states.get(entity).direction=direction;
+    }
+    return { sample, face, reset: () => { states = new WeakMap(); } };
   }
   root.GenesisMotion = { create };
 })(typeof window === 'undefined' ? globalThis : window);

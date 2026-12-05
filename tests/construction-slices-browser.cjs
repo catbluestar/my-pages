@@ -5,7 +5,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
  const out=process.env.CONSTRUCTION_SCREENSHOTS||path.resolve('../construction-review-v0183/browser');fs.mkdirSync(out,{recursive:true});
  const data=JSON.parse(fs.readFileSync(process.env.NATURAL_TEST_SAVE||path.resolve('../town-review-v018/natural-final/seed-2/natural-1000-save.json')));
  try{
-  assert.equal(await page.evaluate(()=>GENESIS_VERSION),'0.18.3');assert(data.npcs.length>=1000);
+  assert.equal(await page.evaluate(()=>GENESIS_VERSION),'0.19.0');assert(data.npcs.length>=1000);
   const prepare=async()=>page.evaluate(data=>{applySavedRecord({name:'自然千人建設分段',data});paused=true;$('autoSave').checked=false;for(let i=0;i<239;i++)advanceMinute();Object.assign(developmentSliceStats,{slices:0,maxMs:0,totalMs:0,lastStage:''});return {minute:minutes(),population:npcs.length}},data);
   const jumpStart=await prepare();
   // Hold one actual construction yield solely to make interaction checks

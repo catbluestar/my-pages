@@ -1,0 +1,27 @@
+{
+  "phase": "product journeys and complete model equality passed;54Node/25Chrome regression continues",
+  "verified": [
+    "實際降臨按鈕＋按住W穿過900ms鏡頭，連續移鏡／縮放／返回原視角；四向WASD及方向鍵、焦點取回、碰撞朝向、暫停仍播放步行幀通過",
+    "桌面指標與390px Chromium實際touchStart／End按住行走、放開停止；Esc、略過按鈕及減少動態效果通過",
+    "自然1420人舊城市由JSON匯入UI讀入，原角色真走4格到既有麵包店、E入店、櫃台受阻及付款5G取得1麵包；店鋪83→88G、庫存30→29且全世界2010G守恆",
+    "店內世界分鐘繼續、門口E返回、室內返回原上帝鏡頭；IndexedDB＋JSON匯出、真實新世界、匯入讀回後背包／居民ID／資金保持且可繼續按鍵行走",
+    "3個密集10天seed與1個串流10天，完整世界／居民／建設／金流／日誌精確相同，只排除gameVersion；保留v0.18.3人口與季節驗證來源，不冒稱重跑自然成長",
+    "目視實際過場、室內交易與390px畫面，修正提示區按鈕對比；index及261正式PNG保持原bytes"
+  ],
+  "evidence": [
+    "tests/evidence/player-experience-v019.json",
+    "player-experience-review-v019/chrome/player-controls-browser/report.json",
+    "player-experience-review-v019/chrome/player-life-journey-browser/report.json",
+    "player-experience-review-v019/model-equivalence/report.json"
+  ],
+  "nextStep": "保存工程分支，收齊完整54Node與25本機Chrome回歸後正式合入main；待實際Workers24來源bytes一致，再跑公開網站20Chrome並補發布續接點。",
+  "limitations": [
+    "未發布main或正式網站；此為本機已驗批次，不是全遊戲成品完成",
+    "完整美術品質仍開放、動物降臨未啟用"
+  ],
+  "schemaVersion": 1,
+  "id": "2026-12-05-205038-v019-local-product-journeys",
+  "recordedAt": "2026-12-05T20:50:38.839377+08:00",
+  "baseMain": "e92f8628faeed2071b7c60a67ab4bc099e5b9bd3",
+  "engineeringHead": "e92f8628faeed2071b7c60a67ab4bc099e5b9bd3"
+}

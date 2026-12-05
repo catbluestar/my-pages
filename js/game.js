@@ -1,11 +1,11 @@
 'use strict';
-const GENESIS_VERSION='0.18.3';
+const GENESIS_VERSION='0.19.0';
 const assets=GenesisAssets.create(GENESIS_ASSETS, Image), motion=GenesisMotion.create(), indoorMotion=GenesisMotion.create(), clockScheduler=GenesisClock.create(), art=GenesisArt.create(),sound=GenesisAudio.create(window,localStorage);
 
 const $=id=>document.getElementById(id), canvas=$('map'),ctx=canvas.getContext('2d'),S=24;
 
 let census={births:0,arrivals:0,departures:0,retired:0,treatments:0,lessons:0},branchKey='',branchListSignature='',lastExpansion=-144;
-let room=null,transitioning=false,transitionToken=0,roomMessage='',shopSignature='';
+let room=null,transitioning=false,transitionToken=0,roomMessage='',shopSignature='',worldTransition=null;
 let godCamera=null, moveSelection=null;
 let W=40,H=24,seed=1,cam={x:20,y:12,z:1},cache={},flows=new Map(),nextShop=1;
 const saveStore=GenesisStorage.create(window.indexedDB,localStorage);let saving=false,lastAutoSave=performance.now();
@@ -62,7 +62,7 @@ function startGame(){
  assets.preload();init();let lastUI=0,lastDraw=-Infinity,lastClock='',drawCamera={};
  function loop(){
   if(!jumping)updateSimulationFocus();const now=performance.now();sound.update({now,weather,hour:hour(),indoor:!!room,hidden:document.hidden,jumping,paused});
-  const heldAction=playerInput.next(now,playerInputEnabled());if(heldAction)act(heldAction);
+  const heldAction=playerInput.next(now,playerInputEnabled(),preservePlayerInput());if(heldAction)act(heldAction);
   if(now-lastAutoSave>=60000&&$('autoSave').checked&&!terrainEditor.stroke&&!jumping&&!transitioning&&!document.hidden){lastAutoSave=now;saveCurrent(true)}
   if(clockScheduler.ready(now,speed,!paused&&!jumping&&!document.hidden&&!simulationBusy))advanceMinuteAsync().catch(e=>{paused=true;note('世界更新中止：'+e.message)});
   const clockText='第 '+day()+' 天　'+stamp()+'　'+phase();if(clockText!==lastClock){$('clock').textContent=clockText;lastClock=clockText}

@@ -1,0 +1,23 @@
+{
+  "phase": "baseline real-input defect reproduced and fixed; full product flows being verified",
+  "verified": [
+    "641個基線檔案逐一與遠端Git blob核對後保留完整副本，main與工程分支基線均e92f8628",
+    "實際降臨按鈕與W鍵重現舊版過場丟鍵；修正後不必放開重按即可行走，鏡頭連續插值且返回原視角",
+    "v08、assets-motion、interaction、player-experience-integration測試通過；含完整世界不變、安全落點、不憑空造陸地及舊動畫失效",
+    "建立PLAYER_EXPERIENCE_ACCEPTANCE.md，P01–P12以可玩完整流程為本輪門檻，保留全遊戲美術等品質差距"
+  ],
+  "evidence": [
+    "player-experience-review-v019/baseline-ui/report.json",
+    "player-experience-review-v019/revised-ui/report.json"
+  ],
+  "nextStep": "完成實際鍵盤／觸控完整瀏覽器旅程，特別驗焦點、碰撞、自然1420人城市進店付款、離開、存檔與JSON讀回；修正後凍結來源及回歸，工程提交、main與實際Worker公開驗收。",
+  "limitations": [
+    "本輪尚未提交或發布，不能宣稱網站已有更新",
+    "原對話工具僅有末段5筆，依使用者歷史及已保存設計核對；正式美術仍交指定對話、動物降臨仍備案"
+  ],
+  "schemaVersion": 1,
+  "id": "2026-12-05-204624-v019-controls-reproduction",
+  "recordedAt": "2026-12-05T20:46:24.442150+08:00",
+  "baseMain": "e92f8628faeed2071b7c60a67ab4bc099e5b9bd3",
+  "engineeringHead": "e92f8628faeed2071b7c60a67ab4bc099e5b9bd3"
+}

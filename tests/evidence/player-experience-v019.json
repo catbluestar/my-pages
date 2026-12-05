@@ -1,0 +1,187 @@
+{
+  "version": "0.19.0",
+  "status": "local product journeys passed; full regression in progress; public not yet tested",
+  "baseline": "e92f8628faeed2071b7c60a67ab4bc099e5b9bd3",
+  "controls": {
+    "heldThroughDescent": {
+      "start": {
+        "x": 45,
+        "y": 22
+      },
+      "moved": {
+        "x": 45,
+        "y": 20
+      }
+    },
+    "cameraSamples": 54,
+    "distinctZooms": 50,
+    "pointer": {
+      "start": {
+        "x": 45,
+        "y": 22
+      },
+      "end": {
+        "x": 45,
+        "y": 18
+      }
+    },
+    "mobile": {
+      "start": {
+        "x": 45,
+        "y": 22
+      },
+      "end": {
+        "x": 45,
+        "y": 18
+      },
+      "viewport": 390,
+      "source": "Chromium touch emulation, not physical device"
+    },
+    "collision": {
+      "key": "a",
+      "direction": "left",
+      "type": "rock",
+      "atEdge": {
+        "x": 44,
+        "y": 21
+      }
+    },
+    "worldClock": {
+      "before": 480,
+      "after": 481
+    },
+    "final": {
+      "cash": 2010,
+      "valid": true,
+      "mode": "god",
+      "transitioning": false
+    }
+  },
+  "lifeJourney": {
+    "residents": 1420,
+    "approach": {
+      "x": 32,
+      "y": 7,
+      "keys": [
+        "a",
+        "a",
+        "a",
+        "a"
+      ],
+      "id": "bakery"
+    },
+    "purchase": {
+      "before": {
+        "gold": 10,
+        "bread": 0,
+        "cash": 83,
+        "stock": 30,
+        "price": 5,
+        "total": 2010
+      },
+      "after": {
+        "gold": 5,
+        "bread": 1,
+        "cash": 88,
+        "stock": 29,
+        "total": 2010
+      }
+    },
+    "indoorClock": {
+      "before": 184800,
+      "after": 184801
+    },
+    "saved": {
+      "seed": 508616636,
+      "player": {
+        "x": 32,
+        "y": 7,
+        "food": 0,
+        "wood": 0,
+        "gold": 5,
+        "bread": 1,
+        "hoe": false,
+        "axe": false,
+        "coat": false,
+        "fiber": 0,
+        "ore": 0,
+        "hunger": 20,
+        "energy": 100,
+        "knowledge": 0,
+        "health": 100,
+        "feed": 0,
+        "cropChoice": "wheat",
+        "livestockChoice": "chicken",
+        "career": {}
+      },
+      "residents": 1420,
+      "cash": 2010
+    },
+    "final": {
+      "cash": 2010,
+      "valid": true,
+      "mode": "player",
+      "room": null,
+      "transitioning": false
+    }
+  },
+  "fullModel": [
+    {
+      "seed": 1,
+      "stream": false,
+      "days": 10,
+      "same": true,
+      "firstDifference": null,
+      "population": 43,
+      "cash": 2010,
+      "valid": true,
+      "journalEntries": 3,
+      "wallMilliseconds": 3743,
+      "modelSHA256": "482745d4b61bd99c906ba105deac0a1ac8c639dcd76ca8797fc06ad1b2f0ea66"
+    },
+    {
+      "seed": 2,
+      "stream": false,
+      "days": 10,
+      "same": true,
+      "firstDifference": null,
+      "population": 43,
+      "cash": 2010,
+      "valid": true,
+      "journalEntries": 4,
+      "wallMilliseconds": 4346,
+      "modelSHA256": "2e357e12c1360c6499db0c507fa5872bc2e5f66b4edce944d2bddc6435778608"
+    },
+    {
+      "seed": 3,
+      "stream": false,
+      "days": 10,
+      "same": true,
+      "firstDifference": null,
+      "population": 43,
+      "cash": 2010,
+      "valid": true,
+      "journalEntries": 3,
+      "wallMilliseconds": 3079,
+      "modelSHA256": "a0a9bcf00d3e154eeb7092b8373b450ae65f92b42ec869487c244c8f838bba7c"
+    },
+    {
+      "seed": 1,
+      "stream": true,
+      "days": 10,
+      "same": true,
+      "firstDifference": null,
+      "population": 43,
+      "cash": 2010,
+      "valid": true,
+      "journalEntries": 3,
+      "wallMilliseconds": 7508,
+      "modelSHA256": "f424b103889e9ce4870d32e9c9957dd856c8a4c21403a3ca69bd521f84c7a187"
+    }
+  ],
+  "limitations": [
+    "Chromium touch emulation; no physical mobile hardware claim",
+    "natural1420 source is a genuine earlier normal-growth save, not a fresh natural-growth test",
+    "full-game art quality and deeper design gaps remain open in PLAYER_EXPERIENCE_ACCEPTANCE.md"
+  ]
+}
