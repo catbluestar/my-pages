@@ -1,0 +1,67 @@
+{
+  "id": "house-1-west-imagegen",
+  "status": "ART_AUTHOR_ACCEPTED; CHROME_ENGINEERING_PREVIEW_ACCEPTED",
+  "sourceVersion": "art-review/polish-v021/houses/revision-03/house-1-west-imagegen.png",
+  "native": "art-review/polish-v021/houses/revision-03/source/house-1-west-native-rgba.png",
+  "highResolutionImageGen": "art-review/polish-v021/houses/revision-03/source/house-1-west-imagegen-original-highres.png",
+  "dimensions": [
+    96,
+    96
+  ],
+  "anchor": [
+    48,
+    96
+  ],
+  "entryOffset": [
+    -1,
+    0
+  ],
+  "doorPoint": [
+    24,
+    70
+  ],
+  "doorStepPoint": [
+    23,
+    84
+  ],
+  "windowPoints": [
+    {
+      "xy": [
+        68,
+        66
+      ],
+      "description": "lower side-wall window"
+    },
+    {
+      "xy": [
+        31,
+        36
+      ],
+      "description": "upper gable window"
+    }
+  ],
+  "chimneyMouth": [
+    66,
+    10
+  ],
+  "bytes": 17486,
+  "sha256": "a6115ee9a3136552448ed39075e49c66e3ce9ec9db5764ae36d1115f9b022988",
+  "blob": "d32c8a1bd242b7921538c763f6e9e85def364c7f",
+  "originalHighRes": {
+    "width": 1254,
+    "height": 1254,
+    "bytes": 1561347,
+    "sha256": "a7ff86499a1eb0ac85c134d4808299eec689ef99e21ec3236f2eda58db1fa9b1",
+    "blob": "ebb1c5823b016358f1a281e191c6861f2e0bf26d"
+  },
+  "nativeRGBAandPNGPixelMatch": true,
+  "alphaBBox": [
+    7,
+    8,
+    89,
+    92
+  ],
+  "minTransparentMargin": 4,
+  "review": "Original high-res, 96x96 RGBA, native 8x and 34px nearest-neighbor presentation checked. The thick stepped yellow thatch, timber joinery, west door, both windows, and whole stone stair/footing remain complete; warm shading compares coherently to accepted east v1.",
+  "caveat": "Chimney/window centers are visual art anchors, not per-pixel illumination masks. Actual light and smoke overlap still requires engine validation."
+}
