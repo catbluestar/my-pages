@@ -5,24 +5,25 @@
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
   "status": "active",
   "currentBatch": {
-    "id": "v0.20.0-village-readability",
-    "status": "complete; correctWorker24sourceSHA and21publicChrome passed",
+    "id": "v0.21.0-scene-polish",
+    "status": "local complete; public pending; overall art work active",
     "requestedDate": "2026-12-06",
     "goalIds": [
       "G01",
-      "G02",
       "G03",
-      "G12"
+      "G14",
+      "G18"
     ],
+    "baseCommit": "9032703dfefce74e0d31f3a13c652f31ae86be04",
     "scope": [
-      "既有PNG的住宅比例與清晰核心／商鋪／街名",
-      "同一世界的服務定位、實際通路指引及上下文下一步",
-      "真UI正常村莊與千人舊城／存讀檔／窄版、完整模型與公開回歸"
+      "existing grass/sand boundary composition and seasonal road underlay, native road palette preserved",
+      "alpha-based foreground building reveal, compatible visual preference",
+      "interior pixel-boundary tiling, no atlas seams at three fractional backing widths",
+      "source-coordinate window glow at object depth, no floating tile rectangles; subtle indoor night shade",
+      "diagonal streamed visual cache invalidation, each affected chunk stamped once",
+      "file-origin readback SecurityError fallback preserves original roads and game loop"
     ],
-    "baseCommit": "bd71f79db91ed31c6a16a57f78655aedad3ca58c",
-    "publishedCommit": "4344d02d475055f4fc69641b5b9bb9245906e8e6",
-    "completedAt": "2026-12-06T12:06:19.934646+08:00",
-    "evidence": "validation/village-readability-v020.json"
+    "evidence": "validation/scene-polish-v021.json"
   },
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "items": [

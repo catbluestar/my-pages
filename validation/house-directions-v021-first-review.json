@@ -1,0 +1,83 @@
+{
+  "sourceCommit": "f17bf27b79f8ded08769c86ba724478b52884e82",
+  "files": 12,
+  "bytes": 49990,
+  "items": [
+    {
+      "id": "house-1-east",
+      "bytes": 3399,
+      "sha256": "c51e034622942fdbd17b178089e506dd475b4597d8d0f3b5340856dc0bf6c13c",
+      "gitBlob": "ae9c8ca0ff9ec8e791046440aa9a0dbf32195014",
+      "sourcePixelsMatch": true,
+      "bbox": [
+        9,
+        9,
+        91,
+        91
+      ],
+      "margins": [
+        9,
+        9,
+        5,
+        5
+      ],
+      "doorPointOpaque": true,
+      "CRCAndDecode": "passed"
+    },
+    {
+      "id": "house-1-west",
+      "bytes": 3186,
+      "sha256": "d52537e2afa9b64c942987d6639cea6ae14f287972e62bf6cacc0572c338919a",
+      "gitBlob": "5431cace6c8222284fbe6a2e683c1a41eae161e2",
+      "sourcePixelsMatch": true,
+      "bbox": [
+        7,
+        13,
+        89,
+        91
+      ],
+      "margins": [
+        7,
+        13,
+        7,
+        5
+      ],
+      "doorPointOpaque": true,
+      "CRCAndDecode": "passed"
+    },
+    {
+      "id": "house-1-north",
+      "bytes": 2943,
+      "sha256": "b380746ff9bff835728a830e373b5994e9e8621c020f0d01d95a09e9149e66e2",
+      "gitBlob": "fd2ffcc22cbadd2ec3e3bb7e4fd4df4892538cd2",
+      "sourcePixelsMatch": true,
+      "bbox": [
+        8,
+        17,
+        89,
+        90
+      ],
+      "margins": [
+        8,
+        17,
+        7,
+        6
+      ],
+      "doorPointOpaque": true,
+      "CRCAndDecode": "passed"
+    }
+  ],
+  "sourceCode": {
+    "verifiedGzip": true,
+    "decompressedBytes": 11850,
+    "executed": false
+  },
+  "qualityAccepted": false,
+  "enabled": false,
+  "qualityDecision": "rejected pending revision",
+  "reasons": [
+    "Flat thin timber/walls and geometric noisy roof do not match the thick detailed thatch cottage in existing south PNG",
+    "North doorPoint60,74 is visibly on the lower/front side while entryOffset0,-1 claims north"
+  ],
+  "next": "Request only one high-quality east revision before expanding other orientations; preserve all originals"
+}

@@ -27,7 +27,13 @@ function create(meta,generator,dense=null){
  let width=meta.width,height=meta.height,revision=0;
  const listeners=new Set();const chunks=new Map(),dirty=new Map(),patches=new Map(meta.patches.map(p=>[p.x+','+p.y,p]));
  const visualVersions=new Map(),visualFields=new Set(['type','streetLamp','level','footprint','anchorX','anchorY','bridgeAxis','shade','forestPlot','urbanRole','urbanFeature','urbanObstacle','urbanHub']);
- function markVisual(x,y){for(const [a,b]of [[x,y],[x-1,y],[x+1,y],[x,y-1],[x,y+1]]){const key=Math.floor(a/SIZE)+','+Math.floor(b/SIZE);visualVersions.set(key,(visualVersions.get(key)||0)+1)}}
+ function markVisual(x,y){
+  // Surface corner masks read diagonal neighbors too. Visit each affected
+  // chunk once; ordinary interior edits need one stamp rather than five.
+  for(let cy=Math.floor(Math.max(0,y-1)/SIZE);cy<=Math.floor(Math.min(height-1,y+1)/SIZE);cy++)for(let cx=Math.floor(Math.max(0,x-1)/SIZE);cx<=Math.floor(Math.min(width-1,x+1)/SIZE);cx++){
+   const key=cx+','+cy;visualVersions.set(key,(visualVersions.get(key)||0)+1);
+  }
+ }
  const stats={loads:0,evictions:0,limit:MAX};
  const inBounds=(x,y)=>Number.isSafeInteger(x)&&Number.isSafeInteger(y)&&x>=0&&y>=0&&x<width&&y<height;
  const keyOf=(x,y)=>x+','+y;

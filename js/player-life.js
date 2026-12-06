@@ -436,7 +436,7 @@ function setupAudioUI(){
 function setupVisualUI(){
  try{const saved=JSON.parse(localStorage.getItem('genesis-visual-style'));if(saved?.ground==='classic'||saved?.ground==='meadow')visualPreferences.ground=saved.ground;if(typeof saved?.revealCanopy==='boolean')visualPreferences.revealCanopy=saved.revealCanopy}catch{}
  const section=document.createElement('section');section.id='visualStylePanel';section.className='agriculture-panel';
- section.innerHTML='<h3>畫面風格</h3><label>地表風格<select id="groundStyle"><option value="meadow">柔和田園</option><option value="classic">原有草地</option></select></label><label><input id="revealCanopy" type="checkbox"> 自動淡化擋住角色的樹冠</label><p class="muted">降臨者或選取的居民走到樹後時，仍能看清位置。地表風格可隨時切換比較。</p>';$('panel-policy').append(section);
+ section.innerHTML='<h3>畫面風格</h3><label>地表風格<select id="groundStyle"><option value="meadow">柔和田園</option><option value="classic">原有草地</option></select></label><label><input id="revealCanopy" type="checkbox"> 自動淡化擋住角色的樹木與建築</label><p class="muted">降臨者或選取的居民走到樹木或建築後時，仍能看清位置。地表風格可隨時切換比較。</p>';$('panel-policy').append(section);
  $('groundStyle').value=visualPreferences.ground;$('revealCanopy').checked=visualPreferences.revealCanopy;
  const apply=()=>{visualPreferences.ground=$('groundStyle').value==='classic'?'classic':'meadow';visualPreferences.revealCanopy=$('revealCanopy').checked;try{localStorage.setItem('genesis-visual-style',JSON.stringify(visualPreferences))}catch{}invalidateRenderTerrain();draw()};
  $('groundStyle').onchange=apply;$('revealCanopy').onchange=apply;

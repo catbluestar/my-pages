@@ -1,7 +1,7 @@
 # my-pages
 [開啟 GENESIS](https://genesis.catbluestar0416.workers.dev/)
 
-目前正式版：v0.20.0；村莊導覽、清晰街景與完整操作已於正式網站驗收。
+目前工程版：v0.21.0；場景修整已完成本機驗收，公開驗收進行中；整體美術仍依 PRODUCT_GOALS.md 持續改善。
 
 ## GENESIS 專案文件
 

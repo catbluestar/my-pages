@@ -7,6 +7,9 @@ const {pathToFileURL}=require('node:url');const path=require('node:path');
  try{
  const page=await browser.newPage({viewport:{width:1200,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.resolve('index.html')).href);
+ // This legacy UI fixture edits fixed coordinates below. Use its original
+ // terrain explicitly; random terrain5 openings have separate browser tests.
+ await page.evaluate(()=>init({seed:7,terrainVersion:4}));
  const tab = id => page.click('#tab-' + id);
  const openSaves = () => page.click('#openSaves');
  const closeSaves = () => page.getByRole('button', {name:'關閉存檔管理'}).click();

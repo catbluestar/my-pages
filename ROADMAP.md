@@ -519,3 +519,7 @@ PROGRESS_REVIEW.md補列可核對的24類完整方向；五大方向是優先順
 - 路線只讀真實可通行地面，4096訪問預算，不配置虛擬W×H、不擴圖或造橋、不傳送／產生資源；快取與標記不存世界，讀檔／新世界清除。跳躍使用原操作鎖保護導覽。
 
 功能提交4344d02d475055f4fc69641b5b9bb9245906e8e6已發布；正確genesis Worker、24來源SHA與21公開Chrome通過。G02在正常村莊及舊城樣本完成驗收，其餘11項成品目標依PRODUCT_GOALS.md維持開放。[完整收據](validation/village-readability-v020.json)。
+
+## v0.21場景修整批次（2026-12-06）
+
+程式本機驗收完成：自然材質交界／季節道路、原圖遮擋、室內像素接界、正確深度窗光與file來源保底。55Node／27本機Chrome及模型等價通過，公開待驗。這是已驗工程部分，整體美術G01仍開放；繼續牆框方向／窄版近景與指定ChatGPT正式修稿，不等使用者重複任務。詳見PRODUCT_GOALS及validation/scene-polish-v021.json。

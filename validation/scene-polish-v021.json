@@ -1,0 +1,891 @@
+{
+  "schemaVersion": 1,
+  "version": "0.21.0",
+  "status": "local complete; public pending; whole art scope active",
+  "recordedAt": "2026-12-06T16:08:49.791523+08:00",
+  "baseMain": "9032703dfefce74e0d31f3a13c652f31ae86be04",
+  "runtimeSourceSHA256": {
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "js/chunks.js": "c296a95c726f7f16db964c7193f5736091c6b9735b30a4198af9e65c68f3b5c4",
+    "js/city.js": "e6deda293be927f6f326844d75e78c3ec62f9ba999c92905e01b4153a2af4bc1",
+    "js/civilization.js": "fa727d31f908b75c9f65390b3293014f014c125e7edb9e79ac190de0ad17ad0a",
+    "js/clock.js": "aa96de6e79485c6e7f2363f7ddc8866e1e812ff7ca9d30435a55f6c9f0cd95cb",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/economy.js": "9669f7badbbe84aaeacc02f363d831b9bea2bd78d8e85d0a900c411653ea4a86",
+    "js/game.js": "fd71b9bf95bf4c0b463e11106ee882aa9f9defcb2760f866dcdb1279495572ae",
+    "js/input.js": "5329efe34472e1816da89cfdbec33c343b3481c7cec2285cba0585a58b3bad95",
+    "js/interface.js": "b0b3e627250a81a2a54a272a83c0b1f256ad160c160fba9e2090f3b2c655fd1f",
+    "js/motion.js": "aeb66655755360d102af03ca58cfe90a8ad07743080b3d1abe6d50c089334d97",
+    "js/player-life.js": "bdea1d7dae26161b04feeb0caa2d0854edfe86bc7c6e7178acb3ed02a1e7da1f",
+    "js/regions.js": "486c186ec5574e300759abbda0dd619a23eda2d300ec66626ea33c7038ff69af",
+    "js/render.js": "3514eb0148618c550ce77a5042a5951128510b75c7f6444b1a577b7cb97e1df3",
+    "js/scenes.js": "0de825be2e021ef601bc4281ed8696a94bb8adfecd8022b294be408b861453a2",
+    "js/simulation.js": "7c3d3ed3a32c8b2e37eea8ed452bb0e7ca9c080b2948bb5e83d002e32b4c65e3",
+    "js/storage.js": "f4f9df60fa9899ac725e09974fa3dc685f5ebd7b48cb1b900ee2ef6e1d0b06ee",
+    "js/village.js": "ce20b39d06fd0b1795726e156534d8a63215a61feb788d4423ee1b6f7a4ef6a7",
+    "js/world-index.js": "042c53918f270ac06782d59935901f1e6cf24679903fe477fdd39bda79429bdf",
+    "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+    "assets/manifest.js": "2873ab7812f63ca4c28cac403bc791c356be1367af349ed3593b0e05db2ecbdd",
+    "styles/game.css": "ce2cace169580c06a74bc5e3072506cd7350efac70cd22d749422df9736b2d7a",
+    "index.html": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76"
+  },
+  "changes": [
+    "existing grass/sand boundary composition and seasonal road underlay, native road palette preserved",
+    "alpha-based foreground building reveal, compatible visual preference",
+    "interior pixel-boundary tiling, no atlas seams at three fractional backing widths",
+    "source-coordinate window glow at object depth, no floating tile rectangles; subtle indoor night shade",
+    "diagonal streamed visual cache invalidation, each affected chunk stamped once",
+    "file-origin readback SecurityError fallback preserves original roads and game loop"
+  ],
+  "node": [
+    {
+      "test": "agriculture.test.js",
+      "exit": 0,
+      "seconds": 0.08
+    },
+    {
+      "test": "art.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "assets-motion.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "city-world.test.js",
+      "exit": 0,
+      "seconds": 0.09
+    },
+    {
+      "test": "civilization.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "clock.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "commerce.test.js",
+      "exit": 0,
+      "seconds": 0.08
+    },
+    {
+      "test": "epidemic-balance.test.js",
+      "exit": 0,
+      "seconds": 0.15
+    },
+    {
+      "test": "governance.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "life.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "logistics.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "offline.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "rivers.test.js",
+      "exit": 0,
+      "seconds": 0.63
+    },
+    {
+      "test": "storage.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "stream-height-rollback.test.js",
+      "exit": 0,
+      "seconds": 0.21
+    },
+    {
+      "test": "streaming.test.js",
+      "exit": 0,
+      "seconds": 4.51
+    },
+    {
+      "test": "v08.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "village.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "weather-effects.test.js",
+      "exit": 0,
+      "seconds": 0.15
+    },
+    {
+      "test": "world-diversity.test.js",
+      "exit": 0,
+      "seconds": 0.68
+    },
+    {
+      "test": "world-events.test.js",
+      "exit": 0,
+      "seconds": 0.08
+    },
+    {
+      "test": "agriculture-integration.cjs",
+      "exit": 0,
+      "seconds": 0.27
+    },
+    {
+      "test": "chronicle-jump-integration.cjs",
+      "exit": 0,
+      "seconds": 0.87
+    },
+    {
+      "test": "city-sandbox-integration.cjs",
+      "exit": 0,
+      "seconds": 0.27
+    },
+    {
+      "test": "commerce-integration.cjs",
+      "exit": 0,
+      "seconds": 0.15
+    },
+    {
+      "test": "construction-slices-integration.cjs",
+      "exit": 0,
+      "seconds": 35.36
+    },
+    {
+      "test": "cooperative-city-integration.cjs",
+      "exit": 0,
+      "seconds": 5.51
+    },
+    {
+      "test": "display-integration.cjs",
+      "exit": 0,
+      "seconds": 0.26
+    },
+    {
+      "test": "epidemic-balance-integration.cjs",
+      "exit": 0,
+      "seconds": 0.26
+    },
+    {
+      "test": "farm-street-integration.cjs",
+      "exit": 0,
+      "seconds": 0.2
+    },
+    {
+      "test": "frontier-forestry-integration.cjs",
+      "exit": 0,
+      "seconds": 12.23
+    },
+    {
+      "test": "governance-integration.cjs",
+      "exit": 0,
+      "seconds": 0.2
+    },
+    {
+      "test": "hotpath-integration.cjs",
+      "exit": 0,
+      "seconds": 0.41
+    },
+    {
+      "test": "housing-frontier-integration.cjs",
+      "exit": 0,
+      "seconds": 0.5
+    },
+    {
+      "test": "life-integration.cjs",
+      "exit": 0,
+      "seconds": 0.25
+    },
+    {
+      "test": "logistics-integration.cjs",
+      "exit": 0,
+      "seconds": 0.31
+    },
+    {
+      "test": "pasture-space-integration.cjs",
+      "exit": 0,
+      "seconds": 0.21
+    },
+    {
+      "test": "player-experience-integration.cjs",
+      "exit": 0,
+      "seconds": 0.66
+    },
+    {
+      "test": "regions-integration.cjs",
+      "exit": 0,
+      "seconds": 0.6
+    },
+    {
+      "test": "remote-integration.cjs",
+      "exit": 0,
+      "seconds": 0.27
+    },
+    {
+      "test": "rivers-integration.cjs",
+      "exit": 0,
+      "seconds": 1.31
+    },
+    {
+      "test": "route-continuation-integration.cjs",
+      "exit": 0,
+      "seconds": 0.25
+    },
+    {
+      "test": "scale-integration.cjs",
+      "exit": 0,
+      "seconds": 126.01
+    },
+    {
+      "test": "streaming-integration.cjs",
+      "exit": 0,
+      "seconds": 1.82
+    },
+    {
+      "test": "urban-town-integration.cjs",
+      "exit": 0,
+      "seconds": 7.28
+    },
+    {
+      "test": "v08-integration.cjs",
+      "exit": 0,
+      "seconds": 0.21
+    },
+    {
+      "test": "village-integration.cjs",
+      "exit": 0,
+      "seconds": 0.33
+    },
+    {
+      "test": "village-readability-integration.cjs",
+      "exit": 0,
+      "seconds": 0.27
+    },
+    {
+      "test": "world-diversity-integration.cjs",
+      "exit": 0,
+      "seconds": 0.39
+    },
+    {
+      "test": "world-events-integration.cjs",
+      "exit": 0,
+      "seconds": 0.33
+    },
+    {
+      "test": "interaction.cjs",
+      "exit": 0,
+      "seconds": 0.8
+    },
+    {
+      "test": "city-consistency.cjs",
+      "exit": 0,
+      "seconds": 0.39
+    },
+    {
+      "test": "construction-streaming.cjs",
+      "exit": 0,
+      "seconds": 0.38
+    },
+    {
+      "test": "async-simulation.cjs",
+      "exit": 0,
+      "seconds": 0.5
+    },
+    {
+      "test": "stress.cjs",
+      "exit": 0,
+      "seconds": 0.93
+    }
+  ],
+  "chrome": [
+    {
+      "test": "scene-polish-browser.cjs",
+      "exit": 0,
+      "seconds": 2.21,
+      "source": "local frozen source"
+    },
+    {
+      "test": "village-guide-browser.cjs",
+      "exit": 0,
+      "seconds": 10.87,
+      "source": "local frozen source"
+    },
+    {
+      "test": "player-controls-browser.cjs",
+      "exit": 0,
+      "seconds": 16.68,
+      "source": "local frozen source"
+    },
+    {
+      "test": "player-life-journey-browser.cjs",
+      "exit": 0,
+      "seconds": 12.18,
+      "source": "local frozen source"
+    },
+    {
+      "test": "construction-slices-browser.cjs",
+      "exit": 0,
+      "seconds": 5.22,
+      "source": "local frozen source"
+    },
+    {
+      "test": "hotpath-browser.cjs",
+      "exit": 0,
+      "seconds": 5.15,
+      "source": "local frozen source"
+    },
+    {
+      "test": "chronicle-jump-browser.cjs",
+      "exit": 0,
+      "seconds": 3.45,
+      "source": "local frozen source"
+    },
+    {
+      "test": "urban-town-browser.cjs",
+      "exit": 0,
+      "seconds": 4.78,
+      "source": "local frozen source"
+    },
+    {
+      "test": "frontier-forestry-browser.cjs",
+      "exit": 0,
+      "seconds": 3.25,
+      "source": "local frozen source"
+    },
+    {
+      "test": "epidemic-balance-browser.cjs",
+      "exit": 0,
+      "seconds": 1.74,
+      "source": "local frozen source"
+    },
+    {
+      "test": "city-sandbox-browser.cjs",
+      "exit": 0,
+      "seconds": 5.87,
+      "source": "local frozen source"
+    },
+    {
+      "test": "visual-polish-browser.cjs",
+      "exit": 0,
+      "seconds": 4.2,
+      "source": "local frozen source"
+    },
+    {
+      "test": "render-quality-browser.cjs",
+      "exit": 0,
+      "seconds": 5.06,
+      "source": "local frozen source"
+    },
+    {
+      "test": "shop-entry-browser.cjs",
+      "exit": 0,
+      "seconds": 12.56,
+      "source": "local frozen source"
+    },
+    {
+      "test": "pasture-space-browser.cjs",
+      "exit": 0,
+      "seconds": 5.16,
+      "source": "local frozen source"
+    },
+    {
+      "test": "agriculture-browser.cjs",
+      "exit": 0,
+      "seconds": 3.71,
+      "source": "local frozen source"
+    },
+    {
+      "test": "weather-browser.cjs",
+      "exit": 0,
+      "seconds": 5.13,
+      "source": "local frozen source"
+    },
+    {
+      "test": "logistics-browser.cjs",
+      "exit": 0,
+      "seconds": 3.62,
+      "source": "local frozen source"
+    },
+    {
+      "test": "life-governance-browser.cjs",
+      "exit": 0,
+      "seconds": 3.71,
+      "source": "local frozen source"
+    },
+    {
+      "test": "world-offline-audio-browser.cjs",
+      "exit": 0,
+      "seconds": 14.64,
+      "source": "local frozen source"
+    },
+    {
+      "test": "world-diversity-browser.cjs",
+      "exit": 0,
+      "seconds": 8.17,
+      "source": "local frozen source"
+    },
+    {
+      "test": "browser.cjs",
+      "exit": 0,
+      "seconds": 19.51,
+      "source": "local frozen source"
+    },
+    {
+      "test": "art-browser.cjs",
+      "exit": 0,
+      "seconds": 3.62,
+      "source": "local frozen source"
+    },
+    {
+      "test": "art-crops.cjs",
+      "exit": 0,
+      "seconds": 5.4,
+      "source": "local frozen source"
+    },
+    {
+      "test": "visual-assets.cjs",
+      "exit": 0,
+      "seconds": 1.11,
+      "source": "local frozen source"
+    },
+    {
+      "test": "long-browser.cjs",
+      "exit": 0,
+      "seconds": 84.49,
+      "source": "local frozen source"
+    },
+    {
+      "test": "natural-1000-browser.cjs",
+      "exit": 0,
+      "seconds": 32.16,
+      "source": "local frozen source"
+    }
+  ],
+  "modelEquivalence": [
+    {
+      "seed": 1,
+      "stream": false,
+      "days": 10,
+      "same": true,
+      "firstDifference": null,
+      "population": 43,
+      "cash": 2010,
+      "valid": true,
+      "journalEntries": 3,
+      "wallMilliseconds": 3279,
+      "modelSHA256": "482745d4b61bd99c906ba105deac0a1ac8c639dcd76ca8797fc06ad1b2f0ea66"
+    },
+    {
+      "seed": 2,
+      "stream": false,
+      "days": 10,
+      "same": true,
+      "firstDifference": null,
+      "population": 43,
+      "cash": 2010,
+      "valid": true,
+      "journalEntries": 4,
+      "wallMilliseconds": 3514,
+      "modelSHA256": "2e357e12c1360c6499db0c507fa5872bc2e5f66b4edce944d2bddc6435778608"
+    },
+    {
+      "seed": 3,
+      "stream": false,
+      "days": 10,
+      "same": true,
+      "firstDifference": null,
+      "population": 43,
+      "cash": 2010,
+      "valid": true,
+      "journalEntries": 3,
+      "wallMilliseconds": 3020,
+      "modelSHA256": "a0a9bcf00d3e154eeb7092b8373b450ae65f92b42ec869487c244c8f838bba7c"
+    },
+    {
+      "seed": 1,
+      "stream": true,
+      "days": 10,
+      "same": true,
+      "firstDifference": null,
+      "population": 43,
+      "cash": 2010,
+      "valid": true,
+      "journalEntries": 3,
+      "wallMilliseconds": 7228,
+      "modelSHA256": "f424b103889e9ce4870d32e9c9957dd856c8a4c21403a3ca69bd521f84c7a187"
+    }
+  ],
+  "longActualBrowser": [
+    {
+      "time": 12960,
+      "day": 91,
+      "population": 1068,
+      "cities": 1,
+      "frames": 2032,
+      "currency": 2010,
+      "valid": true,
+      "farms": 417,
+      "pastures": 2,
+      "typedFarms": true,
+      "finite": true,
+      "uniqueIds": 1068,
+      "heap": 72964029,
+      "wallMilliseconds": 33832
+    },
+    {
+      "time": 17280,
+      "day": 121,
+      "population": 1531,
+      "cities": 1,
+      "frames": 4933,
+      "currency": 2010,
+      "valid": true,
+      "farms": 566,
+      "pastures": 2,
+      "typedFarms": true,
+      "finite": true,
+      "uniqueIds": 1531,
+      "heap": 82958837,
+      "wallMilliseconds": 48769
+    },
+    {
+      "passed": true,
+      "wallMilliseconds": 83444
+    }
+  ],
+  "naturalEvidenceRetained": {
+    "source": "validation/village-readability-v020.json and validation/natural-population-v018-seed-1.json",
+    "reason": "population/economy/construction rules unchanged; fresh full JSON equivalence excluding only gameVersion in3dense+1stream10days",
+    "claims": "retained original multi-seed120day and post1000season records; no new multi-seed natural1000 claimed"
+  },
+  "protectedFiles": {
+    "pngs": 261,
+    "indexAndDeploymentUnchanged": true,
+    "gitBlobs": {
+      "art-review/quality-v015/source/grass-refined-source-rgba.png": "49c515165793b4593a215349d382072dbbdc1bea",
+      "art-review/town-v018/source/urban-bench.png": "54ab64eef6556cebbd53945f6afc53cdc22f7ed5",
+      "art-review/town-v018/source/urban-grain-sacks.png": "8bc4cc0d78a5bdf9fbbc1f835e56871771bb80d9",
+      "art-review/town-v018/source/urban-log-stack.png": "d1828b6800f59917fbfa1bfce32e3c724e670fec",
+      "art-review/town-v018/source/urban-main-road.png": "99221be8cdec757f135d8aa1a25e535c68335490",
+      "art-review/town-v018/source/urban-ore-cart.png": "3103ca2930022f6e271faeaf9fce5aaf0b12b1a0",
+      "art-review/town-v018/source/urban-plaza.png": "4a9c600820a849421388087e3d9a3dc0585ff5dd",
+      "art-review/town-v018/source/urban-well.png": "511f5384fd56719aab1b7067322c83ee5f599103",
+      "art-review/town-v018/urban-bench.png": "fad811ca4f8590611a343460283e5e72ac7b6dbb",
+      "art-review/town-v018/urban-grain-sacks.png": "57c84f812c923f47dcf3f9847635709aaa0a5a6e",
+      "art-review/town-v018/urban-log-stack.png": "676227a58a7e52a06776aef0aa8cd5009d3601e2",
+      "art-review/town-v018/urban-main-road.png": "e1efec80dd912a9044970e90f6918174751506b9",
+      "art-review/town-v018/urban-ore-cart.png": "5209553f272e0c26c0fa8454a683e03e3247837d",
+      "art-review/town-v018/urban-plaza.png": "1a56109ed5bf24f26fb8df9a818e6059cb1060b0",
+      "art-review/town-v018/urban-well.png": "ab8b4073cfed15028232c3352ecdcb64301dacd1",
+      "assets/animals/chicken.png": "a714123a34a5733d51012ed96d5419fe505ee049",
+      "assets/animals/cow.png": "abf00622f19495e523f47ad8c46bb0941664496c",
+      "assets/animals/duck.png": "036de2ec33b61a5c69395c828b07b29c5384996f",
+      "assets/animals/pig.png": "7f963e19a796e7dc9a212ef0fdf406d53c55e9a6",
+      "assets/animals/sheep.png": "d4ba2e4c6b9e467cb9cf7327ba0a58d6545e0441",
+      "assets/buildings/bakery.png": "574572e25166d383012f8385ff0c7377184b67b5",
+      "assets/buildings/clinic.png": "e3d297b8a64092aa20a5c4d4b30dfe428b0c11db",
+      "assets/buildings/hall-original.png": "2599c456fff165a432dc2bf8c60011a22c79c374",
+      "assets/buildings/house-1.png": "55ca026d28915f750b698df72f1e0bfa149daff8",
+      "assets/buildings/house-2.png": "4362de37cddcec638eb1dea1cbf748d1cf4e6e92",
+      "assets/buildings/house-3.png": "d724aba704cb1613b571cd37c22b4a4b341807c7",
+      "assets/buildings/inn.png": "d5b4a634513560fd6a3761853806f5b7cdbe3427",
+      "assets/buildings/library.png": "4e0298d57d1b6561dc654d67809d1bfd065e85cb",
+      "assets/buildings/market.png": "790794c23d7e3395e1b9db6518a73e9d573bf2b2",
+      "assets/buildings/school.png": "94c80a28b709a99042598367872a3e92681ed685",
+      "assets/buildings/smith.png": "bfba4e1d28fa524505f7cc65a9a3509c2022557d",
+      "assets/buildings/tailor.png": "d4e77f1458c91e15baf5a6b93443ea4b76879688",
+      "assets/buildings/warehouse.png": "22f11fd7d62960dbdbe99e32a5c2a30c81d609d6",
+      "assets/characters/adult-chop.png": "f6607f7544a45e34f9c8ac2f2b280c3aedf406e1",
+      "assets/characters/adult-coat.png": "380f408481f06d8fe05627ed3f4c4e73fea48030",
+      "assets/characters/adult-farm.png": "3b5658247b1f62e791cd1c4c7d3c58a3dbdb4a79",
+      "assets/characters/adult-mine.png": "eee8e3f83a27cdd3e894130070b37cd5e5035751",
+      "assets/characters/adult.png": "685958bf8d4245cec868f61cefbbf17628c8f816",
+      "assets/characters/baker.png": "20f018bdaee032cad0805c0b6b7fb584a6722be7",
+      "assets/characters/blacksmith.png": "af64a3c9b8296c241a317182105afa4fb0484886",
+      "assets/characters/child.png": "ad63612fa701abc7d8b057baa18033df626a9c26",
+      "assets/characters/elder.png": "938752e511db515d55f0ffe89706f9fb4b9e02cd",
+      "assets/characters/farmer-work.png": "9b28f5175c62d5aa59b8df51980f4bbb6055608b",
+      "assets/characters/farmer.png": "87f6d1e1928e417067f832f108fdba29bce05f3a",
+      "assets/characters/gatherer.png": "b7fb63feae533dccc5f9d9b65b0299d12378af03",
+      "assets/characters/healer.png": "1a4ff4213e003e46498c5b0b9596300992048ec3",
+      "assets/characters/innkeeper.png": "e368a47a35336310c0cf3a6ffebefd1462259968",
+      "assets/characters/librarian.png": "6258435ef7d79e3ae9346d3992a2a00095cf6a59",
+      "assets/characters/merchant.png": "537faac258f80754fe30a56e35abcfdcfb5d94a3",
+      "assets/characters/miner-work.png": "8b538ef4348b0db0320692c383457e32f937bfe6",
+      "assets/characters/miner.png": "3fa78c52426521091d224406413ced2e3db55007",
+      "assets/characters/porter.png": "8991e60e5164a74cd3e65134b194339db5e070ae",
+      "assets/characters/tailor.png": "28d9b53146acde13b01ca792758226a35f7343ce",
+      "assets/characters/teacher.png": "e67cfe4dda5d72c6323628f38bebdcff3a035f20",
+      "assets/characters/woodcutter-work.png": "9714d0da59bdfcc3b6a2fd831d123315d5703775",
+      "assets/characters/woodcutter.png": "954b1539e49aa89876b2fac6d067522696e4a59e",
+      "assets/characters/work-tools.png": "7b41fed9b15f4b1767115b8ea5ff30a1bf099d57",
+      "assets/crops/cabbage.png": "431e957d419bf6961f47b74442ad28ac469dff08",
+      "assets/crops/carrot.png": "0f41a73e8f18afa6bb8ba17a6e13fca9272fb24b",
+      "assets/crops/corn.png": "d3efdc87c46ce9ad78d1505e0b8dbc7f9354c0ad",
+      "assets/crops/fodder.png": "d6e5a630c71db41dd74c5e5157494a1a010dee79",
+      "assets/crops/potato.png": "8b26619942013ac33e27405dd280ba7f55bc98fd",
+      "assets/crops/pumpkin.png": "6a4683fdbb37f9d6d00a10a7c69599740bd151fb",
+      "assets/crops/rice.png": "6c1c14661d999ce0fadcf813cf35927343a02a42",
+      "assets/crops/soybean.png": "0f9ee6853521188aec7e7b15aca12dc3124373a2",
+      "assets/crops/tomato.png": "743b44cf409cde004f3d8bee6a6839459330456e",
+      "assets/crops/wheat.png": "6292536d92660c10645899351ea749617d04d427",
+      "assets/effects/flame.png": "1c34bcc6bd7b0717f1bcdbab9f2d9b28b360b6b5",
+      "assets/effects/life.png": "9ca4422be128e31899ffe10b72ece46cd27a133f",
+      "assets/effects/light.png": "2598caca793efcff3ae4d3341eaedfc36c191d82",
+      "assets/effects/rain.png": "a4aece5d150dd3c684d7fbd7e02b14c032cffd48",
+      "assets/effects/smoke.png": "fa7f4aebd2ea6b988a31ef38927506ff10205bda",
+      "assets/effects/snow.png": "4326252be4d221fe0d530bbd0263785150edda4e",
+      "assets/effects/talk.png": "a5878ffa8761afb1c7c2b3e6ab9b5ed5f467c41d",
+      "assets/interiors/bakery/counter.png": "5ebb42b0de08db47dd391b62ee93a650253900be",
+      "assets/interiors/bakery/decor.png": "0041e896cd4dc4757cbb4087782343c77892bb90",
+      "assets/interiors/bakery/door.png": "7eb78d8723a34612f43ed0084f98e9ce2a3cf96b",
+      "assets/interiors/bakery/extra.png": "74e3ae78d972b1fdc12aee80a2544563e56a12c2",
+      "assets/interiors/bakery/left.png": "fa2f5da8cd1bf195b4e33db140fd266160f361be",
+      "assets/interiors/bakery/right.png": "da8b2dd4aac0b3cb95d88e01675d9b12794ad4a6",
+      "assets/interiors/bakery/rug.png": "515cf8f3f233d74ad7ceb1fd97d3797f624ca438",
+      "assets/interiors/bakery/window.png": "ad4e180369307e0ceec6d6f2ce4307d4b91ac3d7",
+      "assets/interiors/bakery-atlas.png": "93df3f23e44a619a63d8e439cbf1f05f4d0c240d",
+      "assets/interiors/clinic/counter.png": "6320c4ec3f160a488c7bfb37fa1d9e8cca29a473",
+      "assets/interiors/clinic/decor.png": "fe4035da7015cb1f5e6250c26f3fce45dd0b789d",
+      "assets/interiors/clinic/door.png": "a025a705d351b14892fc2cf9088f28a4eac18142",
+      "assets/interiors/clinic/extra.png": "95feeee85811e67efeaf88410304f5b3a0cd9915",
+      "assets/interiors/clinic/left.png": "1a28f22466466c8d681696bf49e9a06b4dfe55e1",
+      "assets/interiors/clinic/right.png": "bab1b27dac6d0042e9ecc386d75261840840f081",
+      "assets/interiors/clinic/rug.png": "ee397d60df3a56ba9e9c6df4124d9fa65f502f2a",
+      "assets/interiors/clinic/window.png": "c0f932fb424454b95bccb7eb4af774992f087603",
+      "assets/interiors/clinic-atlas.png": "8f1433a183a5959c481e733611fd0c4474c470bb",
+      "assets/interiors/inn/counter.png": "86493fe9879684df4a8a5226df466608c8183e7e",
+      "assets/interiors/inn/decor.png": "16243703957372e71db53a3b06967c858e40737b",
+      "assets/interiors/inn/door.png": "93f78ad83aa4e919c66fb6bc3525a5d1e4407815",
+      "assets/interiors/inn/extra.png": "01f15d40d72cbcfe9f5afd483ce7f1ca327d1f86",
+      "assets/interiors/inn/left.png": "cad324ac2fabcbd66afdcb3f8cd4097c0f2311fa",
+      "assets/interiors/inn/right.png": "d23980d2afccd63e8eabdce3de733884b0929489",
+      "assets/interiors/inn/rug.png": "8f2f13f3a6b81b263d84ef1a9825a503f806dc4c",
+      "assets/interiors/inn/window.png": "36ee931fdd37108cc47bc971f141cb26fa37165c",
+      "assets/interiors/inn-atlas.png": "954ec40f755f3194a392e6cec203aff7418eda65",
+      "assets/interiors/library/counter.png": "e9291f26aa6eaa358a1ebc66db3bd6fc8515dcb3",
+      "assets/interiors/library/decor.png": "ff08d9b53a3cff4c266fb45b5ec5cb2e2a2b685e",
+      "assets/interiors/library/door.png": "d5beeb5c601f75a86d3dd537675ef6b26159ec60",
+      "assets/interiors/library/extra.png": "5714f009c310e9c0ddd6bc78bf76775457cbeb14",
+      "assets/interiors/library/left.png": "bde1e554e6bd847150b15fa926beed1dc42138e2",
+      "assets/interiors/library/right.png": "5b48336f51e1d084e70093a65652ed54ebeeff87",
+      "assets/interiors/library/rug.png": "fd7303139e82ecae3307f3de313a05bbb34cacb0",
+      "assets/interiors/library/window.png": "449650fb7b35ba6a05b4ee142abba537abb8c6af",
+      "assets/interiors/library-atlas.png": "eafdd39c1e4ff5833da1c3123e596970d9d4a321",
+      "assets/interiors/market/counter.png": "fef843897cb576f515640f79ff1054fccb8333ad",
+      "assets/interiors/market/decor.png": "83b98e7bf1345380a5f7e5e6be1197af822da8f3",
+      "assets/interiors/market/door.png": "41bbe4e8fde510574d6a42e3400085e3ec7d12e7",
+      "assets/interiors/market/extra.png": "6b3754b5fb88be80a9823d7596be2281e9244fd5",
+      "assets/interiors/market/left.png": "baa1b4ded28d2e65378bcd67808c67db2a1cda7c",
+      "assets/interiors/market/right.png": "09a30df869db94548e278967e026ca9c1be3f132",
+      "assets/interiors/market/rug.png": "2788a9ad43b5a475ac649aa5b9f42b1ca70ef274",
+      "assets/interiors/market/window.png": "613262a3d284ad2a08e8f38d988d6d3741a79997",
+      "assets/interiors/market-atlas.png": "e1102ed06b6739edc0cdaa53e9eb287464a51dc7",
+      "assets/interiors/school/counter.png": "18d667406403c59a7b678b59709b8b87d071c3ff",
+      "assets/interiors/school/decor.png": "c51e387a272be354dcff16e5f58112517424ce38",
+      "assets/interiors/school/door.png": "7a9dccaa7cc482cf61fd690786bd2b95d6efe290",
+      "assets/interiors/school/extra.png": "4d2ab1bf5dcfc0267afd1ee9b44a9d2f6b643f21",
+      "assets/interiors/school/left.png": "731ac72cbaa41934eabc746f422c6de74181bfe2",
+      "assets/interiors/school/right.png": "aa7b42705c17c028d44d8c50e78de26ac97a6e91",
+      "assets/interiors/school/rug.png": "6d4897bb8e264ecf4ac36019b350eccb92a268e9",
+      "assets/interiors/school/window.png": "6b081661adde99cde0fcfeeb03c19398e4e338de",
+      "assets/interiors/school-atlas.png": "8c3f4fb2db0a53a18bff92ef8200812714a9f586",
+      "assets/interiors/smith/counter.png": "21825ebf83a191291acdb5626413464dc736f4d2",
+      "assets/interiors/smith/decor.png": "de3c3d6a2e267d9d891f251d80c673aa918a1a2c",
+      "assets/interiors/smith/door.png": "467c0d8d5a83ac53c145ceb493688c5eb1b71a64",
+      "assets/interiors/smith/extra.png": "90ab3a66143b9185824c00beb20d6c6071f77e4c",
+      "assets/interiors/smith/left.png": "738cdeb98530a0de85ea9990bf7ba6b991441061",
+      "assets/interiors/smith/right.png": "a6481e76617f0d568af1aeb84cf66f8d6075c503",
+      "assets/interiors/smith/rug.png": "2c7d65795ebd60a82405620978207186987c1a3f",
+      "assets/interiors/smith/window.png": "e2f85b55414866b60eeb30e5bdbdc4735bd46c89",
+      "assets/interiors/smith-atlas.png": "6281c8f2caae43bad111841cc7418e5b5607c708",
+      "assets/interiors/tailor/counter.png": "1553be89c360ce74c5c9f89561187c0affbb3e92",
+      "assets/interiors/tailor/decor.png": "94f6b5233f3612cb819fdb47a3d56c8ef5acb2f4",
+      "assets/interiors/tailor/door.png": "b05ede22accdf523ed42d958c46192a30f401014",
+      "assets/interiors/tailor/extra.png": "4c06819b39c58c44a0936d447dd44a949f7a327c",
+      "assets/interiors/tailor/left.png": "6ada74a80d344cd43f40111abddf2b9c7a22db80",
+      "assets/interiors/tailor/right.png": "4f50ef8c65f1b19877a6eecb59dd6ecf64293dcb",
+      "assets/interiors/tailor/rug.png": "34c726ea8958b43a880d577902e6a17066d37dfe",
+      "assets/interiors/tailor/window.png": "50cf47aed36f40882984c55ec96bbee3c9288583",
+      "assets/interiors/tailor-atlas.png": "47b942928e182b069321eab597dd47d5fdbd80f5",
+      "assets/items/icons.png": "349c931d8d2213f6348b2a3debeb4cdf03c80e53",
+      "assets/placeholder/building-bakery.png": "28b2c8c32fdb0dce38c2a3540240861631db0ec4",
+      "assets/placeholder/building-clinic.png": "9dd8b94e035155024f949b660c0f414cc2c23d88",
+      "assets/placeholder/building-house-1.png": "f6befadec90ec759cd6080b62a14eb43a81627c2",
+      "assets/placeholder/building-house-2.png": "cb51367d340251cfca346c4a0ab6d8685f13215e",
+      "assets/placeholder/building-house-3.png": "42ce3c98038adb5d7b7d5a15c448a1d7fc21482f",
+      "assets/placeholder/building-inn.png": "0d1e64772a562c787d9e5033ffa658a7f0783975",
+      "assets/placeholder/building-library.png": "468fd56259da9a580c2e4a54e1a974f2156fb7ad",
+      "assets/placeholder/building-market.png": "c37ae5ff3b4966b27f41a2f5c7d0cc3c04ad3c60",
+      "assets/placeholder/building-school.png": "d5e300eba0a287f8ea1341f0eaa5bbb2f8dbb832",
+      "assets/placeholder/building-smith.png": "13207bd0eb16967dccd6de911292cd1ceb3109f1",
+      "assets/placeholder/building-tailor.png": "5a08b80c623367fb835d98f7022e2338412b9d0f",
+      "assets/placeholder/interior-bakery-counter.png": "a7e28a97766f8b2e91fc0a549e2cd69ae7674914",
+      "assets/placeholder/interior-bakery-extra.png": "903dc5592babb29b9ced7b9edd66df0934d5d67c",
+      "assets/placeholder/interior-bakery-left.png": "c722ea0427282a2360e0f83cc4239533ea550acd",
+      "assets/placeholder/interior-bakery-right.png": "903ba4a92810a3d00232211816cfa81326d6e724",
+      "assets/placeholder/interior-clinic-counter.png": "62b66e3506cb9c8d9f636006f51fe82a0c6211f0",
+      "assets/placeholder/interior-clinic-extra.png": "7cb54b5111005cba0c860106f33ba95b5789d4e3",
+      "assets/placeholder/interior-clinic-left.png": "18983ea37f6e25ebcb244b9c05c45636511015f5",
+      "assets/placeholder/interior-clinic-right.png": "08e50cea6c6a554061b2f47bce4e5a4cad612df8",
+      "assets/placeholder/interior-inn-counter.png": "93cb927b2e66632fe5e5ef6e82086998b86ab3ac",
+      "assets/placeholder/interior-inn-extra.png": "ea56ebf61db838727ffffe294038b7d6a64bd0bc",
+      "assets/placeholder/interior-inn-left.png": "232a9a9997a84a431026f280568dc6acb87b48e3",
+      "assets/placeholder/interior-inn-right.png": "232a9a9997a84a431026f280568dc6acb87b48e3",
+      "assets/placeholder/interior-library-counter.png": "5269b0744d674c0cbecd2ab4fdfb9e49c34eb548",
+      "assets/placeholder/interior-library-extra.png": "c98352a929dc5f306d46679dc79b9dbfd5f84a36",
+      "assets/placeholder/interior-library-left.png": "30887a7ab55f87634e2f4e07106b58c78d0b2a3f",
+      "assets/placeholder/interior-library-right.png": "30887a7ab55f87634e2f4e07106b58c78d0b2a3f",
+      "assets/placeholder/interior-market-counter.png": "d9bf9e5886a9ba64d1a0447daec29030bbcdd6ce",
+      "assets/placeholder/interior-market-extra.png": "7a069ead1dfa7223c0a6498e79ba3cc17cc90e36",
+      "assets/placeholder/interior-market-left.png": "eb3d622e0096aa3fddbe2ee68c3ee7748e8660bf",
+      "assets/placeholder/interior-market-right.png": "5eee18a2a7516c90a18dd5ac10cdbb1d5778571e",
+      "assets/placeholder/interior-school-counter.png": "5e6044a2c94c2e1bc89df24ec39e31db2b82257a",
+      "assets/placeholder/interior-school-extra.png": "95b564e946d1742f086591a4674d582fa65b92f5",
+      "assets/placeholder/interior-school-left.png": "5d502d36e215fc763684ad52170944198984906c",
+      "assets/placeholder/interior-school-right.png": "5d502d36e215fc763684ad52170944198984906c",
+      "assets/placeholder/interior-smith-counter.png": "03329dcc287fc39043bd069dfb8a335a6caff4e3",
+      "assets/placeholder/interior-smith-extra.png": "e54d7968696a63174c8e16a14a5fdcefe5f923c0",
+      "assets/placeholder/interior-smith-left.png": "6782a7c07c68a3a0a612e5471c718f42e0e7681f",
+      "assets/placeholder/interior-smith-right.png": "04cb4a676fe3809a53240e777abf3b88af22b668",
+      "assets/placeholder/interior-tailor-counter.png": "6b5fa592a441e15e800430f37aa5f7f300504f36",
+      "assets/placeholder/interior-tailor-extra.png": "a477f941cca07bffc8bf1cc327bd831271e2caba",
+      "assets/placeholder/interior-tailor-left.png": "aef9d53cb259db62f894f21ae8dbd40d43382478",
+      "assets/placeholder/interior-tailor-right.png": "c5022b1071b6f08a5d03db23f8d037fd0c8cd896",
+      "assets/placeholder/terrain-pine-snow.png": "6ebf7fd8f12b8bc42704f7ec285f77eb6ecc50c7",
+      "assets/placeholder/terrain-pine.png": "c334160c235d6b50dd06288b030192d1860ca79d",
+      "assets/placeholder/terrain-tree-snow.png": "8a6c13029212389f4e8b040a9b691cb1995a52f8",
+      "assets/placeholder/terrain-tree.png": "477ba692fc1a45ab99dde5e7898121c2b4f44605",
+      "assets/props/bridge-atlas.png": "58f4a6189c9c3a6f3820e102c40e7a1ea7a4a1b9",
+      "assets/props/caravan.png": "79c8a1fc37943f076fc6a88ab3638eb7646d2985",
+      "assets/props/cargo-crate.png": "371279978098ec4cc7ab672600fa625e1060f364",
+      "assets/props/city-center.png": "14c23be8e6b2acea22739af969f7e55dbbb22829",
+      "assets/props/fence-atlas.png": "70b690294e8be169aaaf31c44896b8307786bedf",
+      "assets/props/lamp-atlas.png": "baf54d3c211f080ee4d0043aa5ee04e109c92973",
+      "assets/props/notice-board.png": "0c344af04561e693240ea213baeef203d66eccdc",
+      "assets/props/shop-sign.png": "b4693570972352250fb95fc2c410106752a662c7",
+      "assets/props/urban-bench.png": "fad811ca4f8590611a343460283e5e72ac7b6dbb",
+      "assets/props/urban-grain-sacks.png": "57c84f812c923f47dcf3f9847635709aaa0a5a6e",
+      "assets/props/urban-log-stack.png": "676227a58a7e52a06776aef0aa8cd5009d3601e2",
+      "assets/props/urban-ore-cart.png": "5209553f272e0c26c0fa8454a683e03e3247837d",
+      "assets/props/urban-well.png": "ab8b4073cfed15028232c3352ecdcb64301dacd1",
+      "assets/props/wall-atlas.png": "5b1288ceffa965b24df317df9047bc7f4dbce381",
+      "assets/terrain/batch-01/bush.png": "65e4b25468e35ba952048f9f2cf9b6534cb5192d",
+      "assets/terrain/batch-01/dirt.png": "77915e1c450b02b14c9ae766b6118a26c518f839",
+      "assets/terrain/batch-01/farm-bare.png": "f086f3f647f8b9b23d3854a21152128179ec258b",
+      "assets/terrain/batch-01/farm-berries.png": "96848ae9beba696f227b8ba59d445d9980bd13be",
+      "assets/terrain/batch-01/farm-cabbage.png": "bf86f618c751840a3b6b16e2b5cfa631ab921749",
+      "assets/terrain/batch-01/farm-ripe.png": "9db7090d645fae3d2dfd9af3937041e6e76384c6",
+      "assets/terrain/batch-01/farm-sprout.png": "c36c25473db101e72aafc817d9b6a2cb9d509c7d",
+      "assets/terrain/batch-01/farm-young.png": "82b8271a1cd62d844e616859ef9b371dcfd4b609",
+      "assets/terrain/batch-01/grass-dense.png": "a626393695dd6a449ab3408dca8d223f5453e330",
+      "assets/terrain/batch-01/grass-dry.png": "80a48f4fa3aed4abae2f5868db4eac1160375ae4",
+      "assets/terrain/batch-01/grass-flowers.png": "90b43c55b256a022762b639de14390e057a47aa9",
+      "assets/terrain/batch-01/grass.png": "a4d16c5fbd8ab7422b2b5cb512593920dffd8892",
+      "assets/terrain/batch-01/rock-crystal.png": "325398358d55f9dcb4443c4e37114a397971d879",
+      "assets/terrain/batch-01/rock-gold.png": "5c6152bbc7a4bf1f1bb38b9563bdfd078c0ed170",
+      "assets/terrain/batch-01/rock-ore.png": "002b45f642f9c50ca803006c84f45a70792ed1c4",
+      "assets/terrain/batch-01/rock.png": "d4c1b8d124f6ea14afc3c40763c5d117230ed14d",
+      "assets/terrain/batch-01/sand.png": "5bb9a210eafd579ea0743ee42a61dbe66ce55461",
+      "assets/terrain/batch-01/snow.png": "feabec9b7cab2f15190c43653b2cce7b3e09ca86",
+      "assets/terrain/batch-01/stone-road.png": "b35887af2460bd09b6f13664765383f2c43799d5",
+      "assets/terrain/batch-01/stump.png": "22670815b2d800d2ec8aee1dab0a5a5e36a93c5f",
+      "assets/terrain/batch-01/tree-autumn.png": "f1935f62fa5a7192e337ace00c423717a60a6519",
+      "assets/terrain/batch-01/tree-bare.png": "66e2ac948a11a24fbb7aadff3223915237022300",
+      "assets/terrain/batch-01/tree-oak.png": "1605fd1a28c2c888352493ab56f7827dae681eb5",
+      "assets/terrain/batch-01/tree-pine-2.png": "f4d6bff621486a34548d5790636f6a05be83aae6",
+      "assets/terrain/batch-01/tree-pine.png": "ad69361cdf352339a0b01ea2eb39eefd9bbf21fb",
+      "assets/terrain/batch-01/tree-pink.png": "560549b0cd268303ec734368b49c1afe2c454da9",
+      "assets/terrain/batch-01/tree-snow.png": "a1e50813cffabc9249c1d25d7d8dadb6b3f7f55a",
+      "assets/terrain/batch-01/water-0.png": "03206a884088b74365974393d467a2a017b9d1bf",
+      "assets/terrain/batch-01/water-1.png": "aabbfb2e3ca329fc53e377a5456ee795d39ff062",
+      "assets/terrain/batch-01/water-2.png": "54e3d1bc34843bb393bd84d325ab8918e088d82a",
+      "assets/terrain/batch-01/water-shallow.png": "3dcdf1b8e22d63d8296da35564f503b41b7ef50b",
+      "assets/terrain/crops-original.png": "c97faf80d37b81d2c27031d4bd8030f35e17724a",
+      "assets/terrain/grass-drought.png": "dab31c9a3b56e7156f8200b06cbfdc0b7b6edb1b",
+      "assets/terrain/grass-refined.png": "748676da3331ae501d144ad06f148a12e85bc827",
+      "assets/terrain/grass-snow.png": "99ae6ea5ab1e261759903c4a33acbe4f31e1ba3c",
+      "assets/terrain/grass.png": "e83022bd9ad903eaf40e1481dc32bcf996f0dc67",
+      "assets/terrain/pine-original.png": "1832a0f9e2bcbce86e764cae4cf27f67a453781e",
+      "assets/terrain/pine-snow-original.png": "cfea792e3708042ccd1bbe64fe950b303f572057",
+      "assets/terrain/road-connections.png": "8a6ea89d1b85559e70b5474f634e22cdff1e1de9",
+      "assets/terrain/road.png": "e76afbd53a92c46c80e0510b0b2790fd1642e59c",
+      "assets/terrain/rock-original.png": "cf188b8cf72ae37e71331f9ed6f330658484b25f",
+      "assets/terrain/sand.png": "7e074115a8189dbecf92541c6c54000f16a3be9e",
+      "assets/terrain/shore.png": "1310b4848897031cb3e32dc3fe6b480bc89373ea",
+      "assets/terrain/soil.png": "f9f0dc13e4b9336ec01094b2a15773deaa01a24f",
+      "assets/terrain/tree-original.png": "4d459cd1e46a05d087bef9707dbff46366536014",
+      "assets/terrain/tree-snow-original.png": "bb5db6842dc9cb6862c94d552c6a36fc35afcb05",
+      "assets/terrain/urban-main-road.png": "e1efec80dd912a9044970e90f6918174751506b9",
+      "assets/terrain/urban-plaza.png": "1a56109ed5bf24f26fb8df9a818e6059cb1060b0",
+      "assets/terrain/water-original.png": "9acf6079c01fa86c0fc539b41b9c58f603969775",
+      "assets/ui/icons.png": "9df195e22b7662af663f41db48501f3d075d2939",
+      "assets/ui/town-emblem.png": "b056ed156535a121f49e7a5741ece1ee72567d89",
+      "index.html": "35b1b28775c7ca1bea6a9f4f99f57a069220c432",
+      "tests/fixtures/adult-native-reference.png": "685958bf8d4245cec868f61cefbbf17628c8f816",
+      "tests/fixtures/work-tools-native-reference.png": "99931d79ba0781f5b2a0a348c9b1b4f3472b6240"
+    }
+  },
+  "visualMatrix": {
+    "naturalVillagePopulation": 43,
+    "scenes": 27,
+    "types": "same village overview/player, dusk/night/rain/snow/drought,8roomsday+night,390px",
+    "fixtures": "clock/weather/room choice are presentation probes, not new natural-season evidence",
+    "perSceneWorldAndRNGUnchanged": true
+  },
+  "cropReview": {
+    "assetPngFiles": 244,
+    "framesIncludingHistoricalFallbackReference": 930,
+    "boardsVisuallyInspected": 25,
+    "registeredPending": 0,
+    "contractPngFiles": 135,
+    "completeIndependentFurniture": 64,
+    "artifact": "validation/art-design-v021-review.json"
+  },
+  "candidateArt": {
+    "forestV3": {
+      "files": 20,
+      "bytes": 52065,
+      "sourceCommit": "add360dbbe7ec1e105e691f5f984ccac4aaa705d",
+      "accepted": false
+    },
+    "houseDirectionsFirst": {
+      "files": 12,
+      "bytes": 49990,
+      "sourceCommit": "f17bf27b79f8ded08769c86ba724478b52884e82",
+      "accepted": false,
+      "review": "validation/house-directions-v021-first-review.json"
+    }
+  },
+  "knownOpen": [
+    "remaining style/material/character/winter/farm/animal/logistics refinements must be made by designated ChatGPT",
+    "directional candidates require style and true entrance acceptance",
+    "interior vertical trim orientation and narrow-player default camera remain next engineering work",
+    "not physical low-end device endurance or natural10000"
+  ],
+  "goalIds": [
+    "G01",
+    "G03",
+    "G14",
+    "G18"
+  ],
+  "overallTask": "active; save/publish this verified engineering part then continue remaining art issues"
+}

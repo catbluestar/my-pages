@@ -75,9 +75,10 @@ const overviewGroundCache=new Map(),overviewGroundStats={builds:0,hits:0,pixels:
 const groundPixelBudget=96*384*384;
 let overviewGroundSignature='',overviewGroundWorld=null;
 // Rendering-only state. It never enters a world snapshot or consumes world RNG.
-const canopyFades=new WeakMap(),worldPixelGrid={scale:1,x:0,y:0};
+const canopyFades=new WeakMap(),buildingFades=new WeakMap(),buildingMasks=new WeakMap(),roadSurfaces=new WeakMap(),worldPixelGrid={scale:1,x:0,y:0};
 const visualPreferences={ground:'meadow',revealCanopy:true};
-const sceneDetailStats={shadows:0,fadedTrees:0,alignedTiles:0};
+const sceneDetailStats={shadows:0,fadedTrees:0,fadedBuildings:0,windowLights:0,alignedTiles:0};
+function nightShade(){const h=minutes()%1440/60;return h<5||h>=20?.52:h<7?.52*(7-h)/2:h>=17?.52*(h-17)/3:0}
 function drawWorldImage(image,sx,sy,sw,sh,x,y,width,height){
  const {scale,x:offsetX,y:offsetY}=worldPixelGrid;
  const left=Math.round(x*scale+offsetX),top=Math.round(y*scale+offsetY);
@@ -101,7 +102,12 @@ const weatherEffects=(typeof window==='undefined'?globalThis:window).GenesisArt.
 const weatherView={width:960,height:576,x:0,y:0,zoom:1,seed:1,worldKey:null,surfaceAt:weatherSurface};
 let weatherVeil=null;
 function invalidateRenderTerrain(){for(const c of overviewGroundCache.values())c.width=c.height=0;overviewGroundCache.clear();overviewGroundStats.pixels=0;overviewGroundSignature='';overviewGroundWorld=null}
-function invalidateRenderTile(x,y){const cx=Math.floor(x/32),cy=Math.floor(y/32);for(const [key,c]of overviewGroundCache)if(key.startsWith(cx+','+cy+':')){overviewGroundStats.pixels-=c.width*c.height;c.width=c.height=0;overviewGroundCache.delete(key)}}
+function invalidateRenderTile(x,y){
+ // A natural edge samples the eight adjacent cells. Editing a cell on a chunk
+ // boundary must also expire the neighboring chunk's composed border.
+ const keys=new Set();for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)keys.add(Math.floor((x+dx)/32)+','+Math.floor((y+dy)/32)+':');
+ const prefixes=[...keys];for(const [key,c]of overviewGroundCache)if(prefixes.some(prefix=>key.startsWith(prefix))){overviewGroundStats.pixels-=c.width*c.height;c.width=c.height=0;overviewGroundCache.delete(key)}
+}
 function groundColor(t){
  const shade=Number.isFinite(t.shade)?Math.max(0,Math.min(.99999,t.shade)):.5;
  const grass=!['water','bridge','sand','road','farm'].includes(t.type);
@@ -128,6 +134,7 @@ function overviewGround(chunk,resolution=12){
   if(!['water','bridge'].includes(t.type)){
    const ready=drawStaticGround(g,t,tx,ty,x*resolution,y*resolution,resolution);
    if(!ready&&resolution>=S){g.save();g.translate(x*resolution,y*resolution);g.scale(resolution/S,resolution/S);terrainDetail(t,tx,ty,0,0,g);g.restore()}
+   drawNaturalGroundEdge(g,t,tx,ty,x*resolution,y*resolution,resolution);
    if(t.type==='rock')drawRockAsset(t,x*resolution,y*resolution,g,resolution);
   }
   const prop=!!t.urbanFeature||['house','hall','pasture','warehouse','tree','fence','wall'].includes(t.type)||isShop(t.type)||t.type==='grass'&&!!t.forestPlot;
@@ -150,16 +157,16 @@ function drawRockAsset(t,x,y,g=ctx,size=S){
 }
 function draw(){
  prepareMapSurface();
- sceneDetailStats.shadows=sceneDetailStats.fadedTrees=sceneDetailStats.alignedTiles=0;
+ sceneDetailStats.shadows=sceneDetailStats.fadedTrees=sceneDetailStats.fadedBuildings=sceneDetailStats.windowLights=sceneDetailStats.alignedTiles=0;
  art.tick(performance.now(),paused||jumping||document.hidden||transitioning);
  if(room){villageLabels.visible=[];villageLabels.pending=[];weatherEffects.hold(art.now);drawInterior();return}
  rect(0,0,960,576,'#26382c');
  if(mode==='player'&&!worldTransition){const follow=motion.sample(player,performance.now(),180,false);cam.x=follow.x+.5;cam.y=follow.y+.5}
- const view=getView(),objects=[],lamps=[],overview=cam.z<.5;
+ const view=getView(),objects=[],lamps=[],overview=cam.z<.5,darkness=nightShade();
  beginVillageLabels(view);
  const left=Math.max(0,Math.floor(view.x)-2),top=Math.max(0,Math.floor(view.y)-3);
  ctx.save();ctx.translate(-view.x*S*cam.z,-view.y*S*cam.z);ctx.scale(cam.z,cam.z);
- const windows=[],right=view.x+40/cam.z+2,bottom=view.y+24/cam.z+3;
+ const right=view.x+40/cam.z+2,bottom=view.y+24/cam.z+3;
  worldPixelGrid.scale=cam.z*mapSurface.scale;worldPixelGrid.x=-view.x*S*worldPixelGrid.scale;worldPixelGrid.y=-view.y*S*worldPixelGrid.scale;
  const visible=p=>p.x/S>=left&&p.x/S<right&&p.y/S>=top&&p.y/S<bottom;
  for(const chunk of chunkWorld.visible(left,top,view.x-left+40/cam.z+2,view.y-top+24/cam.z+3)){
@@ -171,7 +178,6 @@ function draw(){
   }
   for(const p of records.props)if(visible(p))objects.push(p);
   for(const p of records.lamps)if(visible(p)){objects.push(p);lamps.push(p)}
-  for(const p of records.windows)if(visible(p))windows.push(p);
   for(const p of records.bridges)if(visible(p))drawStreetTile(p.x/S,p.y/S,p.t);
   if(!overview)for(const {x,y,t}of records.farms)if(visible({x,y})){
    const stage=t.growth>=100?3:Math.min(2,Math.floor(t.growth/34));
@@ -211,7 +217,7 @@ function draw(){
   }
  }
  for(const object of objects){
-  const {x,y,t,resident,color}=object;
+  const {x,y,t,resident,color}=object;let objectOpacity=1;
   if(resident){if(cam.z<.4&&resident!==selected&&resident!==player)rect(x+8,y+8,5,5,'#f0d8a0');else person(resident,color)}
   else if(object.lamp)drawStreetLamp(x,y);
   else if(object.city){
@@ -224,16 +230,21 @@ function draw(){
    drawTree(x,y,t);ctx.restore();if(alpha<.99)sceneDetailStats.fadedTrees++;
   }
   else if(t.type==='grass'&&t.forestPlot)drawSapling(x,y,t);
-  else if(t.type==='hall')drawTownHall(x,y);
+  else if(t.type==='hall'){
+   const alpha=objectOpacity=overview?1:buildingOpacity(t,x,y,(t.footprint||1)*S,focusPosition,now);ctx.save();ctx.globalAlpha=alpha;drawTownHall(x,y);ctx.restore();if(alpha<.99)sceneDetailStats.fadedBuildings++;
+  }
   else if(t.type==='pasture')drawPasture(x,y,t.ranch,t.footprint||2);
   else if(t.type==='fence'||t.type==='wall')drawStreetTile(x/S,y/S,t);
   else{
-   drawBuilding(x,y,t,(t.footprint||1)*S);
+   const alpha=objectOpacity=overview?1:buildingOpacity(t,x,y,(t.footprint||1)*S,focusPosition,now);ctx.save();ctx.globalAlpha=alpha;drawBuilding(x,y,t,(t.footprint||1)*S);ctx.restore();if(alpha<.99)sceneDetailStats.fadedBuildings++;
    if(isShop(t.type))drawShopNameSign(x,y,shopDefs[t.type].name,t.type);
   }
+  if(t&&darkness>0&&!overview)drawBuildingWindowLights(t,x,y,(t.footprint||1)*S,darkness,objectOpacity);
   if(t&&(t.type==='bakery'||t.type==='smith'||t.type==='house'&&(t.level||1)>=2)&&cam.z>=.5){
    const width=(t.footprint||1)*S;
+   ctx.save();ctx.globalAlpha=objectOpacity;
    assets.frame(ctx,'effects','smoke',art.frame(5,4,Math.floor(x+y)*17),0,x+width*.65,y+S-width-S*.5,S*.65,S*.65);
+   ctx.restore();
   }
  }
  if(mode==='god'&&moveSelection){
@@ -242,10 +253,8 @@ function draw(){
  for(const city of Object.values(cities))if(cam.z<.85&&visible({x:city.x*S,y:city.y*S}))queueVillageLabel('city:'+city.id,city.name,city.x*S+12,city.y*S-8,80,'center');
  drawUrbanLandmarks(view);
  ctx.restore();
- const h=minutes()%1440/60,darkness=h<5||h>=20?.52:h<7?.52*(7-h)/2:h>=17?.52*(h-17)/3:0;
  if(darkness>0){
   rect(0,0,960,576,'rgba(20,27,66,'+darkness+')');if(phase()==='黃昏')rect(0,0,960,576,'rgba(224,116,58,.17)');
-  for(const {x,y}of windows)rect((x-view.x*S)*cam.z+3*cam.z,(y-view.y*S)*cam.z+12*cam.z,4*cam.z,4*cam.z,'#eac982');
   for(const {x,y} of lamps)lightStreetLamp((x-view.x*S)*cam.z,(y-view.y*S)*cam.z,cam.z);
  }
  drawWeather(view);
@@ -364,7 +373,18 @@ function drawStaticGround(g,t,tx,ty,x,y,size){
  const variant=Math.min(3,Math.max(0,Math.floor((Number.isFinite(t.shade)?t.shade:.5)*4)));
  if(t.type==='road'){
   const mask=GenesisArt.connections(tx,ty,(xx,yy)=>inside(xx,yy)&&isRoad(at(xx,yy).type));
-  if(assets.frame(g,'terrain','road-connections',mask,0,x,y,size,size))return true;
+  const road=assets.get('terrain','road-connections');
+  if(road){
+   // The accepted road sheet includes its original green grass. A rendering
+   // mask keeps every road pixel and lets the current surface show behind it,
+   // including snow/drought and a sandy neighborhood. Original PNGs stay exact.
+   let sand=0,grass=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if((dx||dy)&&inside(tx+dx,ty+dy)){
+    const type=at(tx+dx,ty+dy).type;if(type==='sand')sand++;else if(!['water','bridge','farm','road'].includes(type))grass++;
+   }
+   drawStaticGround(g,{type:sand>grass?'sand':'grass',shade:t.shade},tx,ty,x,y,size);
+   const image=roadSurface(road),d=road.def;
+   g.drawImage(image,(d.sourceX||0)+mask*d.frameWidth,d.sourceY||0,d.frameWidth,d.frameHeight,x,y,size,size);return true;
+  }
  }
  const id=t.type==='road'?'road':t.type==='sand'?'sand':t.type==='farm'?'soil':weather==='snow'?'grass-snow':weather==='drought'?'grass-drought':'grass';
  if(id==='grass'&&visualPreferences.ground==='meadow'){
@@ -380,6 +400,84 @@ function drawStaticGround(g,t,tx,ty,x,y,size){
  if(assets.frame(g,'terrain',id+'-original',variant,0,x,y,size,size))return true;
  if(id==='sand')return assets.frame(g,'terrain','soil-original',variant,0,x,y,size,size);
  return false;
+}
+function roadSurface(asset){
+ let surface=roadSurfaces.get(asset.image);if(surface)return surface;
+ surface=document.createElement('canvas');surface.width=asset.image.naturalWidth;surface.height=asset.image.naturalHeight;
+ const g=surface.getContext('2d',{willReadFrequently:true});g.drawImage(asset.image,0,0);let pixels;
+ try{pixels=g.getImageData(0,0,surface.width,surface.height)}catch(error){
+  // file:// images may render normally while canvas readback is disallowed.
+  // Preserve the complete original road and the live game loop in that case.
+  if(error.name!=='SecurityError')throw error;surface.width=surface.height=0;roadSurfaces.set(asset.image,asset.image);return asset.image;
+ }
+ for(let p=0;p<pixels.data.length;p+=4){const r=pixels.data[p],green=pixels.data[p+1],b=pixels.data[p+2];if(green>r*1.07&&green>b*1.06)pixels.data[p+3]=0}
+ g.putImageData(pixels,0,0);roadSurfaces.set(asset.image,surface);return surface;
+}
+function drawNaturalGroundEdge(g,t,tx,ty,x,y,size){
+ // Composite the existing grass surface over the sand rim; no new texture,
+ // collision, biome or random state is created. Keep farms and built streets
+ // intact. The mask is made once per cached chunk, on a 32px source grid.
+ if(t.type!=='sand')return false;
+ const grassAt=(dx,dy)=>inside(tx+dx,ty+dy)&&!['water','bridge','sand','road','farm'].includes(at(tx+dx,ty+dy).type);
+ const edges=[grassAt(0,-1),grassAt(1,0),grassAt(0,1),grassAt(-1,0)],corners=[[-1,-1],[1,-1],[1,1],[-1,1]];
+ if(!edges.some(Boolean)&&!corners.some(([dx,dy])=>grassAt(dx,dy)))return false;
+ const unit=size/32;g.save();g.beginPath();
+ for(let edge=0;edge<4;edge++)if(edges[edge])for(let p=0;p<32;p+=4){
+  const depth=3+Math.floor(GenesisWorld.noise(seed+7417,tx*32+(edge===1?32:edge===3?0:p),ty*32+(edge===0?0:edge===2?32:p))*4);
+  if(edge===0)g.rect(x+p*unit,y,4*unit,depth*unit);
+  else if(edge===1)g.rect(x+(32-depth)*unit,y+p*unit,depth*unit,4*unit);
+  else if(edge===2)g.rect(x+p*unit,y+(32-depth)*unit,4*unit,depth*unit);
+  else g.rect(x,y+p*unit,depth*unit,4*unit);
+ }
+ for(const [dx,dy]of corners)if(grassAt(dx,dy))for(let p=0;p<3;p++){
+  const length=6-p*2;g.rect(x+(dx<0?p*2:32-p*2-2)*unit,y+(dy<0?0:32-length)*unit,2*unit,length*unit);
+ }
+ g.clip();const drawn=drawStaticGround(g,{type:'grass',shade:t.shade},tx,ty,x,y,size);g.restore();return drawn;
+}
+function buildingVisual(t,x,y,width=S){
+ const id=t.type==='house'?'house-'+(t.level||1)+'-original':t.type==='hall'?'hall-original':t.type==='warehouse'?'warehouse-original':t.type+'-original';
+ const size=isShop(t.type)||t.type==='hall'?S*2:t.type==='house'&&width===S?width*1.4:width,asset=assets.get('buildings',id);
+ if(!asset)return null;
+ return {asset,x:x+(t.type==='hall'?S:width/2)-size/2,y:y+S-size,width:size,height:size};
+}
+function buildingOpacity(tile,x,y,width,focus,now){
+ const visual=visualPreferences.revealCanopy&&focus&&focus.foot<y+S-.5?buildingVisual(tile,x,y,width):null;
+ let covered=false;
+ if(visual&&focus.x+S*.3>visual.x&&focus.x-S*.3<visual.x+visual.width&&focus.head<visual.y+visual.height&&focus.foot>visual.y){
+  const {image,def}=visual.asset;let mask=buildingMasks.get(image);
+  if(!mask){
+   const surface=document.createElement('canvas');surface.width=def.frameWidth;surface.height=def.frameHeight;const g=surface.getContext('2d',{willReadFrequently:true});
+   g.drawImage(image,def.sourceX||0,def.sourceY||0,def.frameWidth,def.frameHeight,0,0,surface.width,surface.height);
+   try{mask={data:g.getImageData(0,0,surface.width,surface.height).data,width:surface.width,height:surface.height}}catch(error){if(error.name!=='SecurityError')throw error;mask={unreadable:true}}
+   buildingMasks.set(image,mask);surface.width=surface.height=0;
+  }
+  if(mask.unreadable)covered=true;
+  else for(const [dx,dy]of [[0,0],[-.2,.1],[.2,.1],[0,.35],[0,.6]]){
+   const px=Math.floor((focus.x+S*dx-visual.x)/visual.width*mask.width),py=Math.floor((focus.head+S*dy-visual.y)/visual.height*mask.height);
+   if(px>=0&&py>=0&&px<mask.width&&py<mask.height&&mask.data[(py*mask.width+px)*4+3]>32){covered=true;break}
+  }
+ }
+ const target=covered?.35:1;let state=buildingFades.get(tile);
+ if(!state){state={alpha:1,last:now};buildingFades.set(tile,state)}
+ state.alpha+=(target-state.alpha)*Math.min(1,Math.max(0,now-state.last)/120);state.last=now;
+ if(Math.abs(state.alpha-target)<.005)state.alpha=target;
+ return state.alpha;
+}
+// Coordinates refer to windows/lanterns in the full accepted source PNG, never
+// the24px collision tile. Light is drawn at building depth so later residents,
+// roofs and trees can occlude it; no floating yellow rectangle covers the scene.
+const buildingWindowPoints={
+ 'house-1-original':[[54,71]],'house-2-original':[[20,72],[61,74]],'house-3-original':[[24,80],[71,79]],
+ 'hall-original':[[33,94],[94,94]],'bakery-original':[[50,65],[99,95]],'smith-original':[[99,110]],
+ 'tailor-original':[[88,100]],'inn-original':[[88,62]],
+ 'library-original':[[37,101],[96,101]],'school-original':[[25,98],[94,98],[63,43]],'clinic-original':[[30,101],[99,101]]
+};
+function drawBuildingWindowLights(tile,x,y,width,darkness,opacity=1){
+ if(!['house','hall'].includes(tile.type)&&!isShop(tile.type))return;
+ const visual=buildingVisual(tile,x,y,width),points=visual&&buildingWindowPoints[tile.type==='house'?'house-'+(tile.level||1)+'-original':tile.type+'-original'];if(!points)return;
+ ctx.save();ctx.globalCompositeOperation='screen';ctx.globalAlpha=darkness*opacity*1.3;
+ for(const [sx,sy]of points)if(assets.frame(ctx,'effects','light',art.frame(4),0,visual.x+sx/visual.asset.def.frameWidth*visual.width,visual.y+sy/visual.asset.def.frameHeight*visual.height,visual.width*.38,visual.height*.38))sceneDetailStats.windowLights++;
+ ctx.restore();
 }
 function drawWaterBank(tx,ty,x,y){
  const mask=GenesisArt.connections(tx,ty,(xx,yy)=>inside(xx,yy)&&!['water','bridge'].includes(at(xx,yy).type));

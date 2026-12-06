@@ -144,13 +144,16 @@ function roomPerson(x,y,c,highlight=false,entity=null){let m=entity===room?indoo
 function interiorDecor(type,d){const tile=(x,y,w,h,c)=>piece(x,y,w,h,c);for(let x=38;x<900;x+=48){tile(x,74,30,3,'#ffffff18');tile(x+7,76,20,3,'#5a463333')}if(type==='school'){tile(320,12,112,55,'#705c3f');tile(326,18,100,43,'#4e725e');for(let y=25;y<55;y+=9)tile(337,y,55+(y%3)*8,2,'#d4dfb5');tile(422,55,7,6,'#e2d3a2')}else if(type==='clinic'){tile(520,18,80,48,'#6b8b7d');tile(525,23,70,38,'#ebead8');tile(554,29,12,27,'#568d77');tile(545,37,30,12,'#568d77')}else{for(let x of [290,650]){tile(x,30,22,34,d.trim);tile(x+5,35,12,18,'#ebcb82');tile(x+8,38,6,12,'#fff0b4');tile(x+1,63,20,4,'#8a6846')}}for(let x of [49,878]){tile(x,488,26,25,'#705642');tile(x+7,476,12,14,'#5d8c53');tile(x+2,480,23,8,'#789c5f')}}
 function tileInterior(shop,slot,x,y,width,height,size=I){
  const image=assets.get('interiors',shop+'-'+slot);if(!image)return false;
- const h=size*image.def.frameHeight/image.def.frameWidth;
+ const {def}=image,h=size*def.frameHeight/def.frameWidth;
  ctx.save();ctx.beginPath();ctx.rect(x,y,width,height);ctx.clip();
- for(let yy=y;yy<y+height;yy+=h)for(let xx=x;xx<x+width;xx+=size)assets.frame(ctx,'interiors',shop+'-'+slot,0,0,xx,yy,size,h);
+ // Adjacent surfaces share backing-pixel boundaries just like outdoor chunks.
+ // Unrounded48px tiles can otherwise leave pale seams on a1035px canvas.
+ for(let yy=y;yy<y+height;yy+=h)for(let xx=x;xx<x+width;xx+=size)drawWorldImage(image.image,def.sourceX||0,def.sourceY||0,def.frameWidth,def.frameHeight,xx,yy,size,h);
  ctx.restore();return true;
 }
 function drawInterior(){
  const id=room.id,shopType=kind(id),d=interiors[shopType],sh=shops[id];
+ worldPixelGrid.scale=mapSurface.scale;worldPixelGrid.x=worldPixelGrid.y=0;
  rect(0,0,960,576,'#292e29');
  if(!tileInterior(shopType,'floor',0,96,960,480))for(let y=2;y<=11;y++)for(let x=0;x<IW;x++){
   piece(x*I,y*I,I,I,d.floor[(x+y)%2]);piece(x*I,y*I+I-2,I,2,'#59473555');
@@ -178,6 +181,7 @@ function drawInterior(){
   }else if(object.owner)roomPerson(9,3,def(id).color,false,object.owner);
   else roomPerson(room.x,room.y,'#487da6',true,room);
  }
+ const ambient=nightShade()*.25;if(ambient>0)rect(0,0,960,576,'rgba(23,28,52,'+ambient+')');
  if(ownerPresent(id))textAt(npcIndex.get(sh.owner).name,9.5*I,3*I-5,15);
  else textAt(shopOpen(id)?'店主暫離':'休息中',480,163,16);
  if(atCounter())textAt('E 交易',480,5*I+I+15,16);

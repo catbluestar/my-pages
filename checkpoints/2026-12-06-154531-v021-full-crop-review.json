@@ -1,0 +1,39 @@
+{
+  "phase": "244assetPNG/930frames/25boards allinspected; engineering fixes in progress; formal art revision pending",
+  "verified": [
+    "從素材HEAD add360d完整接收20檔52065bytes；8PNG與8RGBA原稿逐像素相同，CRC／Gitblob／SHA／四邊／高度比通過，仍因畫風差異不啟用",
+    "全244個assets PNG／930來源圖格與25檢視板已逐項目視；家具、地毯、書櫃、圖示未見缺邊，320／390／768／1200px無介面橫向裁切",
+    "同正常43人村莊19場景擷取，原始與修正樣本均有實景；分清顯示時計／天氣fixture與自然成長證據",
+    "新顯示專用Chrome檢查：道路原像素與季節底面、自然邊界／不溢格／跨chunk失效、3種非整數畫布地板無接縫、真alpha屋頂遮擋與30幀世界不變均通過"
+  ],
+  "evidence": [
+    "validation/art-design-v021-review.json",
+    "art-inbox/full-polish-v021/forest-v3/engineering-receipt.json",
+    "art-completion-review-v021/crops/crop-review.json",
+    "art-completion-review-v021/scene-regression/report.json"
+  ],
+  "openRequiredIds": [
+    "G01",
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "G07",
+    "G09",
+    "G10",
+    "G11",
+    "G12",
+    "G14"
+  ],
+  "nextStep": "核對原圖窗光座標並完成夜色／多場景／全部受影響操作及模型回歸，提交已驗工程修正並繼續；等待指定ChatGPT真正產出風格修稿／房屋朝向PNG後逐批接收、遊戲驗收。不得把此檢查快照當成美術完成。",
+  "limitations": [
+    "正式素材請求目前僅文字送達，未有新回覆／提交；已通知使用者讓原對話開始製作",
+    "幼樹v3技術合格不等於品質接受；本輪未啟用新正式PNG",
+    "夜間窗光座標與最終完整回歸尚在進行，未發布main"
+  ],
+  "schemaVersion": 1,
+  "id": "2026-12-06-154531-v021-full-crop-review",
+  "recordedAt": "2026-12-06T15:45:31.120300+08:00",
+  "baseMain": "9032703dfefce74e0d31f3a13c652f31ae86be04",
+  "engineeringHead": "9032703dfefce74e0d31f3a13c652f31ae86be04"
+}

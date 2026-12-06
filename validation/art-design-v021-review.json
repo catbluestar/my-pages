@@ -1,0 +1,368 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-06T16:08:49.791523+08:00",
+  "status": "active; not overall art acceptance",
+  "baseCommit": "9032703dfefce74e0d31f3a13c652f31ae86be04",
+  "reviewed": {
+    "assetPngFiles": 244,
+    "sourceFramesIncludingHistoricalFallbackReference": 930,
+    "boards": 25,
+    "visuallyInspectedBoards": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "disabledRegisteredRegions": [],
+    "responsiveWidths": [
+      1200,
+      768,
+      390,
+      320
+    ],
+    "roomTypes": [
+      "bakery",
+      "smith",
+      "market",
+      "tailor",
+      "inn",
+      "library",
+      "school",
+      "clinic"
+    ],
+    "normalVillageResidents": 43,
+    "sceneMatrix": 27
+  },
+  "cropReview": {
+    "decision": "No known missing edges in current active full furniture/rugs/bookcases/icons; repeated floor seams were a renderer defect and are fixed separately. Historical placeholders/reference retained, not reclassified as accepted upgrades.",
+    "edgeExceptions": [
+      "crops-original bottom is an old whole ground-cell fallback",
+      "urban-plaza full opaque seamless surface",
+      "legacy building placeholders use original24px canvas bounds",
+      "fence/wall/bridge connection segments intentionally touch joining edges",
+      "character feet use declared anchors"
+    ]
+  },
+  "forestNativeVerification": {
+    "sourceCommit": "add360dbbe7ec1e105e691f5f984ccac4aaa705d",
+    "items": [
+      {
+        "id": "tree-sapling",
+        "bytes": 797,
+        "sha256": "923585a87430b983d4f45285098be84b581f93d0b29bf54e58333d8a350a7d6c",
+        "gitBlob": "ea7346b53b786218bb64b4d41daf8cc06826842a",
+        "rgbaSHA256": "74ed5562017df1f5a9d5d867cf7f61ce2850ec0b3cbb738955adec19f3da7a0a",
+        "bbox": [
+          17,
+          65,
+          46,
+          91
+        ],
+        "margins": [
+          17,
+          65,
+          18,
+          5
+        ],
+        "matureVisibleHeight": 76,
+        "visibleHeight": 26,
+        "ratio": 0.34210526315789475,
+        "sourcePixelsMatch": true,
+        "CRCAndFullDecode": "passed"
+      },
+      {
+        "id": "tree-sapling-snow",
+        "bytes": 912,
+        "sha256": "128a54668e378a60a0ef8c4bb8d211a3f08b0e15f8024407b9ac225fce6d3b10",
+        "gitBlob": "855895912cd4f50f3ca5cf55c2629d65175b5981",
+        "rgbaSHA256": "2d6e23729d4949275cad2895ca46b7f2dc78d4ed0fc3875d20ab70d0afd83caf",
+        "bbox": [
+          17,
+          65,
+          46,
+          91
+        ],
+        "margins": [
+          17,
+          65,
+          18,
+          5
+        ],
+        "matureVisibleHeight": 84,
+        "visibleHeight": 26,
+        "ratio": 0.30952380952380953,
+        "sourcePixelsMatch": true,
+        "CRCAndFullDecode": "passed",
+        "snowAlphaMatches": true
+      },
+      {
+        "id": "tree-young",
+        "bytes": 1511,
+        "sha256": "49827be9ba38098704d89e6830a5f6f83f68f43aaa765b0c4e5b28b6082e7021",
+        "gitBlob": "11aefef86f656f9dd8057df041cefaaae14ec467",
+        "rgbaSHA256": "e024723f0f75ee121a5baf3b84f65968d5558a17e89c3a464498e458d16b5d4c",
+        "bbox": [
+          8,
+          38,
+          55,
+          91
+        ],
+        "margins": [
+          8,
+          38,
+          9,
+          5
+        ],
+        "matureVisibleHeight": 76,
+        "visibleHeight": 53,
+        "ratio": 0.6973684210526315,
+        "sourcePixelsMatch": true,
+        "CRCAndFullDecode": "passed"
+      },
+      {
+        "id": "tree-young-snow",
+        "bytes": 1754,
+        "sha256": "890385aa83ca0ce1e6978341add8692851ac5b0e5a78c33143d3260e9e99c34f",
+        "gitBlob": "5bd7d7ef0d62fa88ec7a775cea0045b02c250d7d",
+        "rgbaSHA256": "d20e20b3880404081c70208af2b64f5fc4cd20d12505e4f5a17602f4a0a2d1f5",
+        "bbox": [
+          8,
+          38,
+          55,
+          91
+        ],
+        "margins": [
+          8,
+          38,
+          9,
+          5
+        ],
+        "matureVisibleHeight": 84,
+        "visibleHeight": 53,
+        "ratio": 0.6309523809523809,
+        "sourcePixelsMatch": true,
+        "CRCAndFullDecode": "passed",
+        "snowAlphaMatches": true
+      },
+      {
+        "id": "pine-sapling",
+        "bytes": 755,
+        "sha256": "9108829eab9dc8ac5099e0a1a95ea7395cfa4876cbf8f7a638f5eed791134636",
+        "gitBlob": "38343f3657ee5540b4f97871aa1c39e83e2d5640",
+        "rgbaSHA256": "a4e1542027109b2bcfd0d6335d0bf23c955e7f0d147e421ab63dc0a8210439e2",
+        "bbox": [
+          23,
+          62,
+          41,
+          90
+        ],
+        "margins": [
+          23,
+          62,
+          23,
+          6
+        ],
+        "matureVisibleHeight": 95,
+        "visibleHeight": 28,
+        "ratio": 0.29473684210526313,
+        "sourcePixelsMatch": true,
+        "CRCAndFullDecode": "passed"
+      },
+      {
+        "id": "pine-sapling-snow",
+        "bytes": 795,
+        "sha256": "fbd56efa6b5acd0f28dce6f7753e06b9c64218834a4efca076cce11c540653e3",
+        "gitBlob": "72f84a1aa6e8c6820d9ad4321e735bf5045674df",
+        "rgbaSHA256": "7b83b2327240283657e3fa17c78a045fa44966b0401d179304f885598d1b002a",
+        "bbox": [
+          23,
+          62,
+          41,
+          90
+        ],
+        "margins": [
+          23,
+          62,
+          23,
+          6
+        ],
+        "matureVisibleHeight": 95,
+        "visibleHeight": 28,
+        "ratio": 0.29473684210526313,
+        "sourcePixelsMatch": true,
+        "CRCAndFullDecode": "passed",
+        "snowAlphaMatches": true
+      },
+      {
+        "id": "pine-young",
+        "bytes": 1736,
+        "sha256": "e5aef5ce5ae8e59d0c09bf436057f65ccb1af2528c28aba8303b2d856670dce1",
+        "gitBlob": "76111a122ae55a665e16d8e18e52e76aa6a3ba51",
+        "rgbaSHA256": "8190acbe96b48ef9df272126ef1967b66fc12b928ff81cfa9f18b4850c059c0c",
+        "bbox": [
+          15,
+          33,
+          51,
+          90
+        ],
+        "margins": [
+          15,
+          33,
+          13,
+          6
+        ],
+        "matureVisibleHeight": 95,
+        "visibleHeight": 57,
+        "ratio": 0.6,
+        "sourcePixelsMatch": true,
+        "CRCAndFullDecode": "passed"
+      },
+      {
+        "id": "pine-young-snow",
+        "bytes": 1928,
+        "sha256": "b23206929c0a9fa37007412649fd328d5df36d930c0bf2d2e8a33c4ff5a01170",
+        "gitBlob": "6fc673cdb201dd85d9b19064856b88e7c512affe",
+        "rgbaSHA256": "b0b28811c62140a6656046ef3e62784fcd3a6beff8763e577cb2943d0b54a479",
+        "bbox": [
+          15,
+          33,
+          51,
+          90
+        ],
+        "margins": [
+          15,
+          33,
+          13,
+          6
+        ],
+        "matureVisibleHeight": 95,
+        "visibleHeight": 57,
+        "ratio": 0.6,
+        "sourcePixelsMatch": true,
+        "CRCAndFullDecode": "passed",
+        "snowAlphaMatches": true
+      }
+    ],
+    "sourceCode": {
+      "status": "passed",
+      "executed": false,
+      "gzipBytes": 3600,
+      "decompressedBytes": 8865,
+      "patchVerified": true
+    },
+    "qualityAccepted": false,
+    "pending": "native and world-scale visual inspection, then actual renderer and seasons"
+  },
+  "issues": [
+    {
+      "id": "A01",
+      "kind": "engineering",
+      "issue": "室內平鋪在1035等非整數倍率出現細白接縫",
+      "state": "verified locally; public pending",
+      "change": "室內共享backing像素邊界；961／1031／1379px的地板來源外像素0",
+      "evidence": "scene-regression/report.json"
+    },
+    {
+      "id": "A02",
+      "kind": "engineering",
+      "issue": "沙地與草地直角邊界及舊道路綠底在雪／旱／沙地突兀",
+      "state": "verified locally; public pending",
+      "change": "現有草地來源合成自然邊界；道路7956個原路面像素完整保留、8428背景像素由當前地表顯示；跨chunk失效",
+      "evidence": "scene-regression/report.json"
+    },
+    {
+      "id": "A03",
+      "kind": "engineering",
+      "issue": "角色被建物遮住時難以定位",
+      "state": "verified locally; public pending",
+      "change": "原PNG alpha遮擋命中才淡化，離開／關閉偏好恢復；占地／碰撞／世界資料不變",
+      "evidence": "scene-regression/report.json"
+    },
+    {
+      "id": "A04",
+      "kind": "engineering",
+      "issue": "夜間窗光固定24px格座標，與實際建築比例不一致；室內完全無日夜感",
+      "state": "verified locally; public pending",
+      "change": "依完整原圖窗／燈座標繪既有光暈，隨建物深度遮擋；室內弱環境夜色"
+    },
+    {
+      "id": "A05",
+      "kind": "ChatGPT formal art",
+      "issue": "幼樹v3尺寸已合格，但枝冠／樹幹仍偏幾何色塊，與細緻成熟樹不一致",
+      "state": "pending artistic revision; not enabled",
+      "received": "20files/52065bytes, 8PNG and8exactRGBA sources; allCRC/blob/SHA/source/ratio checks passed"
+    },
+    {
+      "id": "A06",
+      "kind": "ChatGPT formal art",
+      "issue": "住宅／商鋪缺東西北正式門面，尚不能完成朝街入口的視覺一致性",
+      "state": "first3received; quality rejected; not enabled",
+      "firstBatch": "house-1 east/west/north 3PNG; continue other building types after review",
+      "evidence": "validation/house-directions-v021-first-review.json"
+    },
+    {
+      "id": "A07",
+      "kind": "ChatGPT formal art",
+      "issue": "一般成人及成人工作圖比例與大部分職業人物不同；單一冬裝會使居民外觀趨同",
+      "state": "pending coherent character set and identity-preserving winter design"
+    },
+    {
+      "id": "A08",
+      "kind": "ChatGPT formal art",
+      "issue": "搬運工、倉庫、礦石及農牧圖偏簡單色塊，與精細商鋪／室內不一致",
+      "state": "pending native-pixel refinement"
+    },
+    {
+      "id": "A09",
+      "kind": "ChatGPT formal art",
+      "issue": "雪／旱／砂材質每格的高密度圖案，比64px柔和草地更容易重複；部分城鎮道具細節仍弱",
+      "state": "pending matching surface/prop refinement"
+    },
+    {
+      "id": "A10",
+      "kind": "engineering",
+      "issue": "室內水平trim原材質沿直立牆柱平鋪，露出灰色底段，畫框方向不自然",
+      "state": "next engineering step after first verified publication",
+      "evidence": "27-scene matrix, market/tailor/bakery borders"
+    },
+    {
+      "id": "A11",
+      "kind": "engineering",
+      "issue": "390px降臨預設視野人物仍偏小，需提高入場時的近景清晰度並保持縮放控制及原上帝鏡頭",
+      "state": "next engineering step after first verified publication"
+    }
+  ],
+  "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+  "artBlocker": {
+    "initialRequest": "only text until follow-up activated production",
+    "currentStatus": "designated ChatGPT active; first12files/49990bytes received and independently rejected on style/north-entry consistency",
+    "feedbackDelivery": "first rejection send declined: ChatGPT already responding; preserve and deliver after current response",
+    "independentEngineeringContinuing": true
+  },
+  "scopeLimits": [
+    "Clock/weather matrix explicitly changes presentation fixtures, not evidence of new natural seasons",
+    "930 source frames include fallback/reference files; not930newformalassets",
+    "No source PNG has been repainted, recompressed or enabled on the basis of technical checks alone"
+  ]
+}

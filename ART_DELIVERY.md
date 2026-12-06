@@ -229,3 +229,13 @@ art-browser與art-crops均未設ART_ALLOW_PENDING；全庫218PNG／775來源及�
 ## v0.20顯示整合（2026-12-06，無新正式美術）
 
 沿用已接受house-1.png完整96×96來源等比調整1.4倍顯示，腳底錨點與占地／碰撞不變；招牌PNG保留，名稱／核心／街名由介面統一避讓。原261PNG完整bytes與manifest未變，930來源frame回歸通過；沒有新圖、代畫、改原稿或啟用未接受候選。材質一致性、朝向與精修候選仍依指定ChatGPT分工及PRODUCT_GOALS追蹤。[工程驗收](validation/village-readability-v020.json)。
+
+## 2026-12-06 v0.21完整檢查與修稿
+
+已獨立目視244個assets PNG／930個來源frame的25檢視板（含舊fallback及參考，不是930件新正式素材）；現行獨立家具64張、地毯／書櫃／UI四邊完整，320／390／768／1200px無橫向裁切。135檔契約不等於全體美術品質結案。27個同正常43人村莊的總覽、降臨、日夜雨雪及8房間日／夜顯示已擷取；顯示fixture與自然成長證據分開。
+
+本批程式修正材質交界、季節路面底色、室內白縫、建物遮擋、窗光座標與本機來源限制；未重編碼任何原PNG。詳見[工程驗收](validation/scene-polish-v021.json)。
+
+從素材add360d實收forest v3的20檔52065bytes（8PNG+8RGBA原稿等），全部blob／SHA／CRC／像素／安全邊／高度比通過，但葉簇／樹皮細節未與成熟樹一致，不啟用。從f17bf27實收house東西北12檔49990bytes，來源／技術通過，但風格與北入口不一致，未啟用；[第一稿審查](validation/house-directions-v021-first-review.json)。原稿保留在真實素材分支與工作區art-inbox，沒有冒稱新圖已正式採用。
+
+正式修稿只在指定「圖書館素材上傳驗證」：規格見[完整工作單](art-review/requests/polish-v021.md)。剩餘人物／冬裝身份、搬運工、農牧、物流及表面材質一致性持續開放，依[總表G01](PRODUCT_GOALS.md)驗收，不以檔案數／版本發布湊完成。
