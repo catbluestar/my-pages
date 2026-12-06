@@ -1,0 +1,419 @@
+{
+  "project": "GENESIS",
+  "version": "v0.21",
+  "batch": "bakery-and-smith-facing-sprites",
+  "status": "candidate only, pending engineering actual Chrome visual comparison",
+  "partial": false,
+  "branch": "art/genesis-v09-20261122",
+  "sourceMainRef": "9032703dfefce74e0d31f3a13c652f31ae86be04",
+  "formalFilesUntouched": true,
+  "referenceMain": {
+    "bakery": {
+      "path": "assets/buildings/bakery.png",
+      "gitBlob": "574572e25166d383012f8385ff0c7377184b67b5"
+    },
+    "smith": {
+      "path": "assets/buildings/smith.png",
+      "gitBlob": "bfba4e1d28fa524505f7cc65a9a3509c2022557d"
+    }
+  },
+  "creation": "Native 128x128 RGBA pixel-art from full Pillow script, hand-composed structure and distinct 3/4 roof/door/texture patterns per side. Not rescaling or flipping a main PNG. Gamma/alpha not resampled.",
+  "drawingSource": {
+    "path": "art-review/polish-v021/buildings/source/draw_bakery_smith_orientations.py.gz",
+    "bytes": 4790,
+    "sha256": "4105762dc00682f67bb5d30595b4d5dadec87bc8ad263a6cffeecbed3dcb1c04",
+    "expectedBlob": "db020dc36f89387d40f89e60f386ecd908392415",
+    "uncompressedSha256": "e8f4faa981b50c19a8bcaff24dcf4ac45853988aba243d4e03042246e91538cd",
+    "blob": "db020dc36f89387d40f89e60f386ecd908392415",
+    "sourceCommit": "ee1b647aaef991ce09243c2fd3e71e1c5656eeec"
+  },
+  "comparison": {
+    "worldWidthPx": 48,
+    "additionalWorldWidthPx": 64,
+    "originalSizePx": 128,
+    "note": "Local 128px, 48px and 64px previews for candidates; immutable official main reference links in comparison HTML. No actual Chrome scene screenshot in this runtime.",
+    "htmlPath": "art-review/polish-v021/buildings/compare-bakery-smith.html"
+  },
+  "items": [
+    {
+      "id": "bakery-east",
+      "path": "art-review/polish-v021/buildings/bakery-east.png",
+      "sourcePNG": "art-review/polish-v021/buildings/source/bakery-east-source-rgba.png",
+      "width": 128,
+      "height": 128,
+      "mode": "RGBA",
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "frame": [
+          128,
+          128
+        ]
+      },
+      "anchor": [
+        64,
+        128
+      ],
+      "orientation": "east",
+      "doorPoint": [
+        78,
+        104
+      ],
+      "entryOffset": [
+        1,
+        0
+      ],
+      "bytes": 4487,
+      "sha256": "0c07b1a1868e1e690aeb490ede8f0a281e66f4cbe703a0d16077c52975de6241",
+      "expectedBlob": "d4d99d7f7f17ae47428d192bbe29b99759a41680",
+      "alphaBBox": [
+        9,
+        14,
+        122,
+        123
+      ],
+      "transparentMargins": [
+        9,
+        14,
+        6,
+        5
+      ],
+      "pngChunkCount": 3,
+      "source": {
+        "path": "art-review/polish-v021/buildings/source/bakery-east-source-rgba.png",
+        "bytes": 4487,
+        "sha256": "0c07b1a1868e1e690aeb490ede8f0a281e66f4cbe703a0d16077c52975de6241",
+        "expectedBlob": "d4d99d7f7f17ae47428d192bbe29b99759a41680",
+        "pixelsEqual": true,
+        "bytesEqual": true,
+        "blob": "d4d99d7f7f17ae47428d192bbe29b99759a41680",
+        "sourceCommit": "ee1b647aaef991ce09243c2fd3e71e1c5656eeec"
+      },
+      "artReview": {
+        "decision": "Candidate; await true Chrome review, not quality accepted",
+        "details": "Original 3/4 side and rear architecture, hand-layered roof tiles, chimney, striped bread counter and baskets, stone/plaster timber frame, with independent door and window arrangement.",
+        "limitations": "At ~48px world width, grout and tiny highlights merge; compare official main visual quality and lighting before any replacement."
+      },
+      "blob": "d4d99d7f7f17ae47428d192bbe29b99759a41680",
+      "sourceCommit": "ee1b647aaef991ce09243c2fd3e71e1c5656eeec"
+    },
+    {
+      "id": "bakery-west",
+      "path": "art-review/polish-v021/buildings/bakery-west.png",
+      "sourcePNG": "art-review/polish-v021/buildings/source/bakery-west-source-rgba.png",
+      "width": 128,
+      "height": 128,
+      "mode": "RGBA",
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "frame": [
+          128,
+          128
+        ]
+      },
+      "anchor": [
+        64,
+        128
+      ],
+      "orientation": "west",
+      "doorPoint": [
+        34,
+        104
+      ],
+      "entryOffset": [
+        -1,
+        0
+      ],
+      "bytes": 4586,
+      "sha256": "72a3b9498eb95da01b6b317fb277339d91c41a1d955101a04b0ccfbd7eb960de",
+      "expectedBlob": "2de990e276b6f909b378774422983e3b600fde49",
+      "alphaBBox": [
+        7,
+        20,
+        120,
+        123
+      ],
+      "transparentMargins": [
+        7,
+        20,
+        8,
+        5
+      ],
+      "pngChunkCount": 3,
+      "source": {
+        "path": "art-review/polish-v021/buildings/source/bakery-west-source-rgba.png",
+        "bytes": 4586,
+        "sha256": "72a3b9498eb95da01b6b317fb277339d91c41a1d955101a04b0ccfbd7eb960de",
+        "expectedBlob": "2de990e276b6f909b378774422983e3b600fde49",
+        "pixelsEqual": true,
+        "bytesEqual": true,
+        "blob": "2de990e276b6f909b378774422983e3b600fde49",
+        "sourceCommit": "ee1b647aaef991ce09243c2fd3e71e1c5656eeec"
+      },
+      "artReview": {
+        "decision": "Candidate; await true Chrome review, not quality accepted",
+        "details": "Original 3/4 side and rear architecture, hand-layered roof tiles, chimney, striped bread counter and baskets, stone/plaster timber frame, with independent door and window arrangement.",
+        "limitations": "At ~48px world width, grout and tiny highlights merge; compare official main visual quality and lighting before any replacement."
+      },
+      "blob": "2de990e276b6f909b378774422983e3b600fde49",
+      "sourceCommit": "ee1b647aaef991ce09243c2fd3e71e1c5656eeec"
+    },
+    {
+      "id": "bakery-north",
+      "path": "art-review/polish-v021/buildings/bakery-north.png",
+      "sourcePNG": "art-review/polish-v021/buildings/source/bakery-north-source-rgba.png",
+      "width": 128,
+      "height": 128,
+      "mode": "RGBA",
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "frame": [
+          128,
+          128
+        ]
+      },
+      "anchor": [
+        64,
+        128
+      ],
+      "orientation": "north",
+      "doorPoint": [
+        85,
+        104
+      ],
+      "entryOffset": [
+        0,
+        -1
+      ],
+      "bytes": 4067,
+      "sha256": "7e645ffd83c172c15ccbf4b3f9126d5868babd5b3a7d75570195dff3ae28db88",
+      "expectedBlob": "9e27601b368b28dde58758441c19ec36c98476f3",
+      "alphaBBox": [
+        6,
+        18,
+        123,
+        124
+      ],
+      "transparentMargins": [
+        6,
+        18,
+        5,
+        4
+      ],
+      "pngChunkCount": 3,
+      "source": {
+        "path": "art-review/polish-v021/buildings/source/bakery-north-source-rgba.png",
+        "bytes": 4067,
+        "sha256": "7e645ffd83c172c15ccbf4b3f9126d5868babd5b3a7d75570195dff3ae28db88",
+        "expectedBlob": "9e27601b368b28dde58758441c19ec36c98476f3",
+        "pixelsEqual": true,
+        "bytesEqual": true,
+        "blob": "9e27601b368b28dde58758441c19ec36c98476f3",
+        "sourceCommit": "ee1b647aaef991ce09243c2fd3e71e1c5656eeec"
+      },
+      "artReview": {
+        "decision": "Candidate; await true Chrome review, not quality accepted",
+        "details": "Original 3/4 side and rear architecture, hand-layered roof tiles, chimney, striped bread counter and baskets, stone/plaster timber frame, with independent door and window arrangement.",
+        "limitations": "At ~48px world width, grout and tiny highlights merge; compare official main visual quality and lighting before any replacement."
+      },
+      "blob": "9e27601b368b28dde58758441c19ec36c98476f3",
+      "sourceCommit": "ee1b647aaef991ce09243c2fd3e71e1c5656eeec"
+    },
+    {
+      "id": "smith-east",
+      "path": "art-review/polish-v021/buildings/smith-east.png",
+      "sourcePNG": "art-review/polish-v021/buildings/source/smith-east-source-rgba.png",
+      "width": 128,
+      "height": 128,
+      "mode": "RGBA",
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "frame": [
+          128,
+          128
+        ]
+      },
+      "anchor": [
+        64,
+        128
+      ],
+      "orientation": "east",
+      "doorPoint": [
+        78,
+        104
+      ],
+      "entryOffset": [
+        1,
+        0
+      ],
+      "bytes": 4499,
+      "sha256": "3eb85e47394473f3e89a7c43fde6cf3e2ef73bbffc0f890a42f54332cda2b4e5",
+      "expectedBlob": "f64d2db83630030bb22915f97d3ecca4d5f16955",
+      "alphaBBox": [
+        8,
+        10,
+        121,
+        122
+      ],
+      "transparentMargins": [
+        8,
+        10,
+        7,
+        6
+      ],
+      "pngChunkCount": 3,
+      "source": {
+        "path": "art-review/polish-v021/buildings/source/smith-east-source-rgba.png",
+        "bytes": 4499,
+        "sha256": "3eb85e47394473f3e89a7c43fde6cf3e2ef73bbffc0f890a42f54332cda2b4e5",
+        "expectedBlob": "f64d2db83630030bb22915f97d3ecca4d5f16955",
+        "pixelsEqual": true,
+        "bytesEqual": true,
+        "blob": "f64d2db83630030bb22915f97d3ecca4d5f16955",
+        "sourceCommit": "ee1b647aaef991ce09243c2fd3e71e1c5656eeec"
+      },
+      "artReview": {
+        "decision": "Candidate; await true Chrome review, not quality accepted",
+        "details": "Original 3/4 side and rear roof geometry with slate shingles, tall stone chimney, layered wall masonry, arch furnace orange glow, visible dark wood door and dormer.",
+        "limitations": "At ~48px world width, grout and tiny highlights merge; compare official main visual quality and lighting before any replacement."
+      },
+      "blob": "f64d2db83630030bb22915f97d3ecca4d5f16955",
+      "sourceCommit": "ee1b647aaef991ce09243c2fd3e71e1c5656eeec"
+    },
+    {
+      "id": "smith-west",
+      "path": "art-review/polish-v021/buildings/smith-west.png",
+      "sourcePNG": "art-review/polish-v021/buildings/source/smith-west-source-rgba.png",
+      "width": 128,
+      "height": 128,
+      "mode": "RGBA",
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "frame": [
+          128,
+          128
+        ]
+      },
+      "anchor": [
+        64,
+        128
+      ],
+      "orientation": "west",
+      "doorPoint": [
+        34,
+        104
+      ],
+      "entryOffset": [
+        -1,
+        0
+      ],
+      "bytes": 4538,
+      "sha256": "d74db0e5b986ed29271b2a4db05db35207a2816250d8ce027eb23450aa3b6551",
+      "expectedBlob": "ea525fa0f499301c6a4a2cef308059a9a9842dfb",
+      "alphaBBox": [
+        6,
+        14,
+        121,
+        123
+      ],
+      "transparentMargins": [
+        6,
+        14,
+        7,
+        5
+      ],
+      "pngChunkCount": 3,
+      "source": {
+        "path": "art-review/polish-v021/buildings/source/smith-west-source-rgba.png",
+        "bytes": 4538,
+        "sha256": "d74db0e5b986ed29271b2a4db05db35207a2816250d8ce027eb23450aa3b6551",
+        "expectedBlob": "ea525fa0f499301c6a4a2cef308059a9a9842dfb",
+        "pixelsEqual": true,
+        "bytesEqual": true,
+        "blob": "ea525fa0f499301c6a4a2cef308059a9a9842dfb",
+        "sourceCommit": "ee1b647aaef991ce09243c2fd3e71e1c5656eeec"
+      },
+      "artReview": {
+        "decision": "Candidate; await true Chrome review, not quality accepted",
+        "details": "Original 3/4 side and rear roof geometry with slate shingles, tall stone chimney, layered wall masonry, arch furnace orange glow, visible dark wood door and dormer.",
+        "limitations": "At ~48px world width, grout and tiny highlights merge; compare official main visual quality and lighting before any replacement."
+      },
+      "blob": "ea525fa0f499301c6a4a2cef308059a9a9842dfb",
+      "sourceCommit": "ee1b647aaef991ce09243c2fd3e71e1c5656eeec"
+    },
+    {
+      "id": "smith-north",
+      "path": "art-review/polish-v021/buildings/smith-north.png",
+      "sourcePNG": "art-review/polish-v021/buildings/source/smith-north-source-rgba.png",
+      "width": 128,
+      "height": 128,
+      "mode": "RGBA",
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "frame": [
+          128,
+          128
+        ]
+      },
+      "anchor": [
+        64,
+        128
+      ],
+      "orientation": "north",
+      "doorPoint": [
+        85,
+        104
+      ],
+      "entryOffset": [
+        0,
+        -1
+      ],
+      "bytes": 4050,
+      "sha256": "f8b4510ece338704fe48706608779220c3841bed815cf9265bfdf343bc0b9e6d",
+      "expectedBlob": "20a10be32be1a2d6ba3770dd1fefa4a6da2a289b",
+      "alphaBBox": [
+        7,
+        14,
+        123,
+        124
+      ],
+      "transparentMargins": [
+        7,
+        14,
+        5,
+        4
+      ],
+      "pngChunkCount": 3,
+      "source": {
+        "path": "art-review/polish-v021/buildings/source/smith-north-source-rgba.png",
+        "bytes": 4050,
+        "sha256": "f8b4510ece338704fe48706608779220c3841bed815cf9265bfdf343bc0b9e6d",
+        "expectedBlob": "20a10be32be1a2d6ba3770dd1fefa4a6da2a289b",
+        "pixelsEqual": true,
+        "bytesEqual": true,
+        "blob": "20a10be32be1a2d6ba3770dd1fefa4a6da2a289b",
+        "sourceCommit": "ee1b647aaef991ce09243c2fd3e71e1c5656eeec"
+      },
+      "artReview": {
+        "decision": "Candidate; await true Chrome review, not quality accepted",
+        "details": "Original 3/4 side and rear roof geometry with slate shingles, tall stone chimney, layered wall masonry, arch furnace orange glow, visible dark wood door and dormer.",
+        "limitations": "At ~48px world width, grout and tiny highlights merge; compare official main visual quality and lighting before any replacement."
+      },
+      "blob": "20a10be32be1a2d6ba3770dd1fefa4a6da2a289b",
+      "sourceCommit": "ee1b647aaef991ce09243c2fd3e71e1c5656eeec"
+    }
+  ],
+  "assetCommit": "ee1b647aaef991ce09243c2fd3e71e1c5656eeec",
+  "engineerAccepted": false,
+  "sourceAndPreviewsCommit": "ee1b647aaef991ce09243c2fd3e71e1c5656eeec",
+  "readback": {
+    "all19GitHubPathsRead": true,
+    "actualBlobSHAandBase64Length": true,
+    "gitCommit": "ee1b647aaef991ce09243c2fd3e71e1c5656eeec"
+  }
+}
