@@ -1,0 +1,90 @@
+{
+  "id": "house-1-north-imagegen",
+  "path": "art-review/polish-v021/houses/revision-03/house-1-north-imagegen.png",
+  "originalSourcePath": "art-review/polish-v021/houses/revision-03/source/house-1-north-imagegen-original-highres.png",
+  "nativeSourcePath": "art-review/polish-v021/houses/revision-03/source/house-1-north-native-rgba.png",
+  "width": 96,
+  "height": 96,
+  "mode": "RGBA",
+  "anchor": [
+    48,
+    96
+  ],
+  "orientation": "north",
+  "entryOffset": [
+    0,
+    -1
+  ],
+  "bytes": 17950,
+  "sha256": "ee6626505a1a4c2401e32554821194f8abd4d4c7c2ef3eafbf42dcf49de00750",
+  "gitBlob": "60359a0438145de67142001b85853039cbe614e3",
+  "alphaBBoxExclusive": [
+    6,
+    8,
+    89,
+    92
+  ],
+  "transparentMargins": [
+    6,
+    8,
+    7,
+    4
+  ],
+  "originalHighres": {
+    "width": 1254,
+    "height": 1254,
+    "bytes": 1597694,
+    "sha256": "a4b09c3352e126c30da37e954b4cb49bb355cab66f3bc69ec47cd24a07cd1ceb",
+    "gitBlob": "a84e3d633ec0c27a26e2abc623bd1aaf3897d5b4",
+    "mode": "RGBA"
+  },
+  "nativeSource": {
+    "bytes": 17950,
+    "sha256": "ee6626505a1a4c2401e32554821194f8abd4d4c7c2ef3eafbf42dcf49de00750",
+    "gitBlob": "60359a0438145de67142001b85853039cbe614e3",
+    "pixelIdentical": true
+  },
+  "productionMethod": "ImageGen image synthesis based on approved v1 look, then native 96×96 LANCZOS postprocessing from unmodified full-resolution original. No generic Pillow polygon geometry used. Source retained unchanged.",
+  "sourceCropBBoxExclusive": [
+    88,
+    88,
+    1165,
+    1181
+  ],
+  "cropToNativeSize": [
+    83,
+    84
+  ],
+  "cropPasteOrigin": [
+    6,
+    8
+  ],
+  "artReview": {
+    "status": "SELF_REVIEW_PENDING",
+    "engineeringAccepted": false,
+    "notes": "Warm thatch, thick rounded roof log, visible timber joins, shutters, textured stone footing. 33.6 world display loses some microtexture; requires Chrome quality review."
+  },
+  "doorPoint": null,
+  "doorStepPoint": null,
+  "visibleDoor": false,
+  "northDoorOccluded": true,
+  "northEntranceVisual": "Back-facing wall currently shows shuttered windows, not a verifiable north door or step. The north entry is logically requested at (0,-1) but physically not shown; candidate should NOT be accepted for directional door until door/route visibility is resolved.",
+  "windowPoints": [
+    [
+      32,
+      69
+    ],
+    [
+      64,
+      70
+    ],
+    [
+      48,
+      50
+    ]
+  ],
+  "chimneyMouthPoint": [
+    64,
+    10
+  ]
+}
