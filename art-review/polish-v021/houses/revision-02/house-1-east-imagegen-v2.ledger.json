@@ -1,0 +1,95 @@
+{
+  "schema": "GENESIS house-1 east imagegen source ledger",
+  "id": "house-1-east-imagegen-v2",
+  "status": "SELF_REVIEW_PENDING",
+  "engineeringAccepted": false,
+  "label": "NOT_ENGINEERING_ACCEPTED",
+  "candidate": {
+    "id": "house-1-east-imagegen-v2",
+    "path": "house-1-east-imagegen-v2.png",
+    "sourcePath": "source/house-1-east-imagegen-v2-native-rgba.png",
+    "sourceNativeRGBA": true,
+    "sourcePixelIdentical": true,
+    "width": 96,
+    "height": 96,
+    "mode": "RGBA",
+    "frames": 1,
+    "anchor": [
+      48,
+      96
+    ],
+    "direction": "east",
+    "entryOffset": [
+      1,
+      0
+    ],
+    "doorPoint": [
+      65,
+      75
+    ],
+    "doorPointOpaque": true,
+    "alphaBBoxExclusive": [
+      5,
+      7,
+      91,
+      92
+    ],
+    "transparentMarginsPx": [
+      5,
+      7,
+      5,
+      4
+    ],
+    "bytes": 18329,
+    "sha256": "6849366ba9b81b42ab1876ba836b207c1dbd3a0b410ba0fa2e5c9b36fa21f07c",
+    "gitBlob": "ad2c709c7c9b3c967814b8322c8280452c588b82",
+    "nativeSourceBytes": 18329,
+    "nativeSourceSha256": "6849366ba9b81b42ab1876ba836b207c1dbd3a0b410ba0fa2e5c9b36fa21f07c",
+    "nativeSourceGitBlob": "ad2c709c7c9b3c967814b8322c8280452c588b82",
+    "pngChunkCRCCount": 3,
+    "crc_zlib_fullDecode": "PASSED",
+    "generationSource": {
+      "path": "/mnt/data/a_detailed_pixel_art_game_asset_style_scene_a_96.png",
+      "bytes": 1491718,
+      "sha256": "a6913b521ec58e89ae0c518cd16a6e5a3e0fcc655792e90bc1240bd7c7232915",
+      "width": 1263,
+      "height": 1246,
+      "mode": "RGBA",
+      "uploadedToGitHub": true,
+      "originalGeneratedFilePreserved": true,
+      "githubPath": "art-review/polish-v021/houses/revision-02/source/house-1-east-imagegen-v2-original-highres.png",
+      "gitBlob": "21ec4e3ee6a6981708a6adb07b839e63acfc337a",
+      "sourceCommit": "42c0036c8f786c93a175270d245c9dff2e0e57e0"
+    },
+    "processingNotes": "96×96 PNG preserved byte-for-byte from earlier processing, no repaint/recode in this delivery. Original high-res source was image_gen output; native RGBA source is a byte-identical copy of the 96px candidate, not the high-res generative original.",
+    "artReview": {
+      "status": "SELF_REVIEW_PENDING",
+      "engineeringAccepted": false,
+      "label": "NOT_ENGINEERING_ACCEPTED",
+      "issues": "Image-generated second reference-based style attempt; nearest-neighbor 96px postprocess. Roof material still too regular and door orientation needs engineering visual confirmation.",
+      "comparedTo": "assets/buildings/house-1.png",
+      "qualityConcern": "Thatch microtexture collapses/aliases in small world display, strict reference cottage resemblance and east-facing architecture pending independent 33.6px Chrome review."
+    },
+    "pngCommit": "4eb1fd04fe058ce139327b3f7d5a4ccd3a7ffa14",
+    "nativeSourceCommit": "4eb1fd04fe058ce139327b3f7d5a4ccd3a7ffa14",
+    "engineeringAccepted": false,
+    "originPrompt": "A richly detailed ~96×96 pixel-art isometric cottage sprite sits centered on a transparent checkerboard, depicting a rustic thatched medieval home viewed from the front-right/east side. It features a layered golden straw roof with wooden beams, timber-and-plaster walls, a gray stone foundation, a glowing flower-box window, and an east-facing door beneath a small awning with a lantern, while logs, a barrel, fencing, chimney, greenery, stones, and grass add cozy RPG charm with crisp shading and warm highlights.",
+    "generationID": "0a55e5fb-82b7-492e-b639-54fcaecabd6f"
+  },
+  "reference": {
+    "path": "assets/buildings/house-1.png",
+    "blob": "55ca026d28915f750b698df72f1e0bfa149daff8",
+    "ref": "main"
+  },
+  "sourceGenerationMethod": "image_gen image synthesis; two different full-resolution generations and separate postprocessing to 96x96 via pixel sampling. Deliver 96px bytes unchanged and native PNG copies identical. No new synthesis performed in this delivery. Original prompts are documented separately; high-res originals remain only in model environment unless explicitly marked uploaded.",
+  "generationPrompt": "A richly detailed ~96×96 pixel-art isometric cottage sprite sits centered on a transparent checkerboard, depicting a rustic thatched medieval home viewed from the front-right/east side. It features a layered golden straw roof with wooden beams, timber-and-plaster walls, a gray stone foundation, a glowing flower-box window, and an east-facing door beneath a small awning with a lantern, while logs, a barrel, fencing, chimney, greenery, stones, and grass add cozy RPG charm with crisp shading and warm highlights.",
+  "generationID": "0a55e5fb-82b7-492e-b639-54fcaecabd6f",
+  "qualityReview": {
+    "status": "NOT_ENGINEERING_ACCEPTED",
+    "notClaimed": "Not ready for production replacement. Self-evaluation flagged stylization/microdetail loss at 96px and 33.6px before independent Chrome review.",
+    "southOriginalMustRemain": true
+  },
+  "firstCandidateCommit": "4eb1fd04fe058ce139327b3f7d5a4ccd3a7ffa14",
+  "highResCommit": "42c0036c8f786c93a175270d245c9dff2e0e57e0",
+  "historicalAssetsUntouched": true
+}

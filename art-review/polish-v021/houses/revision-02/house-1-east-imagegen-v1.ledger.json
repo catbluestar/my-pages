@@ -1,0 +1,95 @@
+{
+  "schema": "GENESIS house-1 east imagegen source ledger",
+  "id": "house-1-east-imagegen-v1",
+  "status": "SELF_REVIEW_PENDING",
+  "engineeringAccepted": false,
+  "label": "NOT_ENGINEERING_ACCEPTED",
+  "candidate": {
+    "id": "house-1-east-imagegen-v1",
+    "path": "house-1-east-imagegen-v1.png",
+    "sourcePath": "source/house-1-east-imagegen-v1-native-rgba.png",
+    "sourceNativeRGBA": true,
+    "sourcePixelIdentical": true,
+    "width": 96,
+    "height": 96,
+    "mode": "RGBA",
+    "frames": 1,
+    "anchor": [
+      48,
+      96
+    ],
+    "direction": "east",
+    "entryOffset": [
+      1,
+      0
+    ],
+    "doorPoint": [
+      68,
+      74
+    ],
+    "doorPointOpaque": true,
+    "alphaBBoxExclusive": [
+      7,
+      7,
+      89,
+      89
+    ],
+    "transparentMarginsPx": [
+      7,
+      7,
+      7,
+      7
+    ],
+    "bytes": 17836,
+    "sha256": "6e6def904dfcb0d8f2641a1a326d3ce858212e10545166d086cc57dbd68e69d7",
+    "gitBlob": "643e3525c8c7fb3f2044c74c22e030044da28c19",
+    "nativeSourceBytes": 17836,
+    "nativeSourceSha256": "6e6def904dfcb0d8f2641a1a326d3ce858212e10545166d086cc57dbd68e69d7",
+    "nativeSourceGitBlob": "643e3525c8c7fb3f2044c74c22e030044da28c19",
+    "pngChunkCRCCount": 3,
+    "crc_zlib_fullDecode": "PASSED",
+    "generationSource": {
+      "path": "/mnt/data/a_detailed_pixel_art_game_sprite_illustration_a.png",
+      "bytes": 1427064,
+      "sha256": "03ddcb50eafd18fbb0592deb706d300ea3d975d5e911013665b2055416da5c9d",
+      "width": 1263,
+      "height": 1246,
+      "mode": "RGBA",
+      "uploadedToGitHub": true,
+      "originalGeneratedFilePreserved": true,
+      "githubPath": "art-review/polish-v021/houses/revision-02/source/house-1-east-imagegen-v1-original-highres.png",
+      "gitBlob": "8d16f5fed6152e4a1f4b013fe18ec060c4854395",
+      "sourceCommit": "42c0036c8f786c93a175270d245c9dff2e0e57e0"
+    },
+    "processingNotes": "96×96 PNG preserved byte-for-byte from earlier processing, no repaint/recode in this delivery. Original high-res source was image_gen output; native RGBA source is a byte-identical copy of the 96px candidate, not the high-res generative original.",
+    "artReview": {
+      "status": "SELF_REVIEW_PENDING",
+      "engineeringAccepted": false,
+      "label": "NOT_ENGINEERING_ACCEPTED",
+      "issues": "Image-generated painted pixel-art source; 96px pixel-sampling postprocess. Small details blend at native/world scale.",
+      "comparedTo": "assets/buildings/house-1.png",
+      "qualityConcern": "Thatch microtexture collapses/aliases in small world display, strict reference cottage resemblance and east-facing architecture pending independent 33.6px Chrome review."
+    },
+    "pngCommit": "4eb1fd04fe058ce139327b3f7d5a4ccd3a7ffa14",
+    "nativeSourceCommit": "4eb1fd04fe058ce139327b3f7d5a4ccd3a7ffa14",
+    "engineeringAccepted": false,
+    "originPrompt": "A richly detailed pixel-art/isometric cottage sits centered on a transparent 96×96-style canvas, with its east-facing entrance beneath a golden thatched porch, timber-framed cream walls, moss-touched stone foundation, chimney, shutters, glowing windows, lantern, barrel, sack, and scattered greenery, flowers, and stones. Warm browns, golds, grays, and greens, crisp outlines, layered straw textures, and nuanced shading create a cozy, polished game-sprite look with no people or text.",
+    "generationID": "5a170df9-5ddc-4935-970d-d155f750a738"
+  },
+  "reference": {
+    "path": "assets/buildings/house-1.png",
+    "blob": "55ca026d28915f750b698df72f1e0bfa149daff8",
+    "ref": "main"
+  },
+  "sourceGenerationMethod": "image_gen image synthesis; two different full-resolution generations and separate postprocessing to 96x96 via pixel sampling. Deliver 96px bytes unchanged and native PNG copies identical. No new synthesis performed in this delivery. Original prompts are documented separately; high-res originals remain only in model environment unless explicitly marked uploaded.",
+  "generationPrompt": "A richly detailed pixel-art/isometric cottage sits centered on a transparent 96×96-style canvas, with its east-facing entrance beneath a golden thatched porch, timber-framed cream walls, moss-touched stone foundation, chimney, shutters, glowing windows, lantern, barrel, sack, and scattered greenery, flowers, and stones. Warm browns, golds, grays, and greens, crisp outlines, layered straw textures, and nuanced shading create a cozy, polished game-sprite look with no people or text.",
+  "generationID": "5a170df9-5ddc-4935-970d-d155f750a738",
+  "qualityReview": {
+    "status": "NOT_ENGINEERING_ACCEPTED",
+    "notClaimed": "Not ready for production replacement. Self-evaluation flagged stylization/microdetail loss at 96px and 33.6px before independent Chrome review.",
+    "southOriginalMustRemain": true
+  },
+  "firstCandidateCommit": "4eb1fd04fe058ce139327b3f7d5a4ccd3a7ffa14",
+  "highResCommit": "42c0036c8f786c93a175270d245c9dff2e0e57e0",
+  "historicalAssetsUntouched": true
+}
