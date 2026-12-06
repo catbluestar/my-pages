@@ -1,0 +1,214 @@
+{
+  "schema": "GENESIS art-review single-orientation imagegen candidates v0.21",
+  "revision": "revision-02",
+  "status": "SELF_REVIEW_PENDING",
+  "engineeringAccepted": false,
+  "label": "NOT_ENGINEERING_ACCEPTED",
+  "branch": "art/genesis-v09-20261122",
+  "directory": "art-review/polish-v021/houses/revision-02",
+  "reference": {
+    "path": "assets/buildings/house-1.png",
+    "blob": "55ca026d28915f750b698df72f1e0bfa149daff8",
+    "ref": "main"
+  },
+  "sourceGenerationMethod": "image_gen image synthesis; two different full-resolution generations and separate postprocessing to 96x96 via pixel sampling. Deliver 96px bytes unchanged and native PNG copies identical. No new synthesis performed in this delivery. Original prompts are documented separately; high-res originals remain only in model environment unless explicitly marked uploaded.",
+  "generationPrompts": {
+    "v1": "A richly detailed pixel-art/isometric cottage sits centered on a transparent 96×96-style canvas, with its east-facing entrance beneath a golden thatched porch, timber-framed cream walls, moss-touched stone foundation, chimney, shutters, glowing windows, lantern, barrel, sack, and scattered greenery, flowers, and stones. Warm browns, golds, grays, and greens, crisp outlines, layered straw textures, and nuanced shading create a cozy, polished game-sprite look with no people or text.",
+    "v2": "A richly detailed ~96×96 pixel-art isometric cottage sprite sits centered on a transparent checkerboard, depicting a rustic thatched medieval home viewed from the front-right/east side. It features a layered golden straw roof with wooden beams, timber-and-plaster walls, a gray stone foundation, a glowing flower-box window, and an east-facing door beneath a small awning with a lantern, while logs, a barrel, fencing, chimney, greenery, stones, and grass add cozy RPG charm with crisp shading and warm highlights."
+  },
+  "qualityReview": {
+    "status": "NOT_ENGINEERING_ACCEPTED",
+    "notClaimed": "Not ready for production replacement. Self-evaluation flagged stylization/microdetail loss at 96px and 33.6px before independent Chrome review.",
+    "southOriginalMustRemain": true
+  },
+  "items": [
+    {
+      "id": "house-1-east-imagegen-v1",
+      "path": "house-1-east-imagegen-v1.png",
+      "sourcePath": "source/house-1-east-imagegen-v1-native-rgba.png",
+      "sourceNativeRGBA": true,
+      "sourcePixelIdentical": true,
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "anchor": [
+        48,
+        96
+      ],
+      "direction": "east",
+      "entryOffset": [
+        1,
+        0
+      ],
+      "doorPoint": [
+        68,
+        74
+      ],
+      "doorPointOpaque": true,
+      "alphaBBoxExclusive": [
+        7,
+        7,
+        89,
+        89
+      ],
+      "transparentMarginsPx": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "bytes": 17836,
+      "sha256": "6e6def904dfcb0d8f2641a1a326d3ce858212e10545166d086cc57dbd68e69d7",
+      "gitBlob": "643e3525c8c7fb3f2044c74c22e030044da28c19",
+      "nativeSourceBytes": 17836,
+      "nativeSourceSha256": "6e6def904dfcb0d8f2641a1a326d3ce858212e10545166d086cc57dbd68e69d7",
+      "nativeSourceGitBlob": "643e3525c8c7fb3f2044c74c22e030044da28c19",
+      "pngChunkCRCCount": 3,
+      "crc_zlib_fullDecode": "PASSED",
+      "generationSource": {
+        "path": "/mnt/data/a_detailed_pixel_art_game_sprite_illustration_a.png",
+        "bytes": 1427064,
+        "sha256": "03ddcb50eafd18fbb0592deb706d300ea3d975d5e911013665b2055416da5c9d",
+        "width": 1263,
+        "height": 1246,
+        "mode": "RGBA",
+        "uploadedToGitHub": true,
+        "originalGeneratedFilePreserved": true,
+        "githubPath": "art-review/polish-v021/houses/revision-02/source/house-1-east-imagegen-v1-original-highres.png",
+        "gitBlob": "8d16f5fed6152e4a1f4b013fe18ec060c4854395",
+        "sourceCommit": "42c0036c8f786c93a175270d245c9dff2e0e57e0"
+      },
+      "processingNotes": "96×96 PNG preserved byte-for-byte from earlier processing, no repaint/recode in this delivery. Original high-res source was image_gen output; native RGBA source is a byte-identical copy of the 96px candidate, not the high-res generative original.",
+      "artReview": {
+        "status": "SELF_REVIEW_PENDING",
+        "engineeringAccepted": false,
+        "label": "NOT_ENGINEERING_ACCEPTED",
+        "issues": "Image-generated painted pixel-art source; 96px pixel-sampling postprocess. Small details blend at native/world scale.",
+        "comparedTo": "assets/buildings/house-1.png",
+        "qualityConcern": "Thatch microtexture collapses/aliases in small world display, strict reference cottage resemblance and east-facing architecture pending independent 33.6px Chrome review."
+      },
+      "pngCommit": "4eb1fd04fe058ce139327b3f7d5a4ccd3a7ffa14",
+      "nativeSourceCommit": "4eb1fd04fe058ce139327b3f7d5a4ccd3a7ffa14",
+      "engineeringAccepted": false,
+      "originPrompt": "A richly detailed pixel-art/isometric cottage sits centered on a transparent 96×96-style canvas, with its east-facing entrance beneath a golden thatched porch, timber-framed cream walls, moss-touched stone foundation, chimney, shutters, glowing windows, lantern, barrel, sack, and scattered greenery, flowers, and stones. Warm browns, golds, grays, and greens, crisp outlines, layered straw textures, and nuanced shading create a cozy, polished game-sprite look with no people or text.",
+      "generationID": "5a170df9-5ddc-4935-970d-d155f750a738"
+    },
+    {
+      "id": "house-1-east-imagegen-v2",
+      "path": "house-1-east-imagegen-v2.png",
+      "sourcePath": "source/house-1-east-imagegen-v2-native-rgba.png",
+      "sourceNativeRGBA": true,
+      "sourcePixelIdentical": true,
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "anchor": [
+        48,
+        96
+      ],
+      "direction": "east",
+      "entryOffset": [
+        1,
+        0
+      ],
+      "doorPoint": [
+        65,
+        75
+      ],
+      "doorPointOpaque": true,
+      "alphaBBoxExclusive": [
+        5,
+        7,
+        91,
+        92
+      ],
+      "transparentMarginsPx": [
+        5,
+        7,
+        5,
+        4
+      ],
+      "bytes": 18329,
+      "sha256": "6849366ba9b81b42ab1876ba836b207c1dbd3a0b410ba0fa2e5c9b36fa21f07c",
+      "gitBlob": "ad2c709c7c9b3c967814b8322c8280452c588b82",
+      "nativeSourceBytes": 18329,
+      "nativeSourceSha256": "6849366ba9b81b42ab1876ba836b207c1dbd3a0b410ba0fa2e5c9b36fa21f07c",
+      "nativeSourceGitBlob": "ad2c709c7c9b3c967814b8322c8280452c588b82",
+      "pngChunkCRCCount": 3,
+      "crc_zlib_fullDecode": "PASSED",
+      "generationSource": {
+        "path": "/mnt/data/a_detailed_pixel_art_game_asset_style_scene_a_96.png",
+        "bytes": 1491718,
+        "sha256": "a6913b521ec58e89ae0c518cd16a6e5a3e0fcc655792e90bc1240bd7c7232915",
+        "width": 1263,
+        "height": 1246,
+        "mode": "RGBA",
+        "uploadedToGitHub": true,
+        "originalGeneratedFilePreserved": true,
+        "githubPath": "art-review/polish-v021/houses/revision-02/source/house-1-east-imagegen-v2-original-highres.png",
+        "gitBlob": "21ec4e3ee6a6981708a6adb07b839e63acfc337a",
+        "sourceCommit": "42c0036c8f786c93a175270d245c9dff2e0e57e0"
+      },
+      "processingNotes": "96×96 PNG preserved byte-for-byte from earlier processing, no repaint/recode in this delivery. Original high-res source was image_gen output; native RGBA source is a byte-identical copy of the 96px candidate, not the high-res generative original.",
+      "artReview": {
+        "status": "SELF_REVIEW_PENDING",
+        "engineeringAccepted": false,
+        "label": "NOT_ENGINEERING_ACCEPTED",
+        "issues": "Image-generated second reference-based style attempt; nearest-neighbor 96px postprocess. Roof material still too regular and door orientation needs engineering visual confirmation.",
+        "comparedTo": "assets/buildings/house-1.png",
+        "qualityConcern": "Thatch microtexture collapses/aliases in small world display, strict reference cottage resemblance and east-facing architecture pending independent 33.6px Chrome review."
+      },
+      "pngCommit": "4eb1fd04fe058ce139327b3f7d5a4ccd3a7ffa14",
+      "nativeSourceCommit": "4eb1fd04fe058ce139327b3f7d5a4ccd3a7ffa14",
+      "engineeringAccepted": false,
+      "originPrompt": "A richly detailed ~96×96 pixel-art isometric cottage sprite sits centered on a transparent checkerboard, depicting a rustic thatched medieval home viewed from the front-right/east side. It features a layered golden straw roof with wooden beams, timber-and-plaster walls, a gray stone foundation, a glowing flower-box window, and an east-facing door beneath a small awning with a lantern, while logs, a barrel, fencing, chimney, greenery, stones, and grass add cozy RPG charm with crisp shading and warm highlights.",
+      "generationID": "0a55e5fb-82b7-492e-b639-54fcaecabd6f"
+    }
+  ],
+  "sourceCommit": "4eb1fd04fe058ce139327b3f7d5a4ccd3a7ffa14",
+  "highResolutionSourceCommit": "42c0036c8f786c93a175270d245c9dff2e0e57e0",
+  "deliveryStatus": "SELF_REVIEW_PENDING / NOT_ENGINEERING_ACCEPTED",
+  "original96PxCandidateFilesVerifiedLocally": true,
+  "highResGeneratedOriginalsUploaded": true,
+  "sourceCodeReproduction": "No deterministic generation source code exists for image_gen outputs; original prompts plus exact full high-res originals and already-produced 96px exports are preserved. Conversion settings cannot be guaranteed identical to re-running the model.",
+  "revisionHistory": [
+    {
+      "commit": "4eb1fd04fe058ce139327b3f7d5a4ccd3a7ffa14",
+      "content": "Two unchanged 96px PNGs, identical native RGBA source copies and actual comparison previews"
+    },
+    {
+      "commit": "42c0036c8f786c93a175270d245c9dff2e0e57e0",
+      "content": "Two exact full-resolution image_gen originals"
+    }
+  ],
+  "previews": [
+    {
+      "path": "previews/two-revisions-native-96.png",
+      "bytes": 33958,
+      "sha256": "3f1220374f1aebe15119b9a049139547624b35ccd6952e71c8a71be8f28654b0",
+      "gitBlob": "8531020083ec7c74f8c6af424b9fc6ca4b04aec8",
+      "description": "two actual candidate 96×96 assets side-by-side",
+      "sourceCommit": "4eb1fd04fe058ce139327b3f7d5a4ccd3a7ffa14"
+    },
+    {
+      "path": "previews/two-revisions-world-34.png",
+      "bytes": 5275,
+      "sha256": "418824e82270a54f1dc478270f1c80a1446a414efc242b9fa18eb67c99b17841",
+      "gitBlob": "125c08366a8672ab88a30982dc3bcd45a216b08b",
+      "description": "two actual candidate PNGs resized with nearest neighbor to 34×34, NOT a real Chrome screenshot",
+      "sourceCommit": "4eb1fd04fe058ce139327b3f7d5a4ccd3a7ffa14"
+    }
+  ],
+  "imageGenerationIDs": {
+    "v1": "5a170df9-5ddc-4935-970d-d155f750a738",
+    "v2": "0a55e5fb-82b7-492e-b639-54fcaecabd6f"
+  },
+  "technicalStatus": "Both PNGs and source RGBA pass PNG CRC, zlib decompression, full 96x96 RGBA decode, >=4px safety margins, byte-identical source PNG. Binary Git blob matches were verified for all source and candidate files.",
+  "limitations": [
+    "No real Chrome screenshot has been made by ChatGPT for these versions; engineers must conduct independent display test.",
+    "High-resolution original image is generated art, not pixel-perfect native 96 output. 96px assets were derived by previously performed image sampling and remain unchanged.",
+    "Both are self-review pending for house-1 style consistency and actual east-facing entrance interpretation. Neither is engineering accepted."
+  ]
+}
