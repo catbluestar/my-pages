@@ -1,0 +1,257 @@
+{
+  "schema": "GENESIS polish-v021 house-2 and house-3 east standalone candidate review",
+  "partial": false,
+  "branch": "art/genesis-v09-20261122",
+  "targetFolder": "art-review/polish-v021/houses/revision-05",
+  "parentBranchHeadObserved": "da0991f96530b5a5577e168e6413524eb7118170",
+  "engineerAccepted": false,
+  "mainUnchanged": true,
+  "historicalFilesUntouched": true,
+  "items": [
+    {
+      "id": "house-2-east",
+      "path": "art-review/polish-v021/houses/revision-05/house-2-east.png",
+      "orientation": "east",
+      "status": "SELF_REVIEWED_CANDIDATE_NOT_ENGINEERING_ACCEPTED",
+      "dimension": [
+        96,
+        96
+      ],
+      "frames": 1,
+      "mode": "RGBA",
+      "anchor": [
+        48,
+        96
+      ],
+      "entryOffset": [
+        1,
+        0
+      ],
+      "doorPoint": [
+        67,
+        70
+      ],
+      "doorStepPoint": [
+        74,
+        82
+      ],
+      "windowPoints": [
+        [
+          29,
+          47
+        ],
+        [
+          29,
+          68
+        ],
+        [
+          55,
+          41
+        ],
+        [
+          72,
+          45
+        ]
+      ],
+      "chimneyMouth": [
+        24,
+        11
+      ],
+      "locationPrecision": "Art-side approximate pixel center annotations; not auto-calculated lighting masks.",
+      "alphaBBoxExclusive": [
+        5,
+        7,
+        91,
+        91
+      ],
+      "transparentMarginsPx": [
+        5,
+        7,
+        5,
+        5
+      ],
+      "png": {
+        "bytes": 19362,
+        "sha256": "4769b6099c76acf38b98e26855b81e86bda5221858f7a1d4fdccec599658b2ba",
+        "gitBlob": "b329d3b257a9213aad5daba38c9826197dde0668"
+      },
+      "sourceReferences": {
+        "mainOriginal": {
+          "path": "assets/buildings/house-2.png",
+          "gitBlob": "4362de37cddcec638eb1dea1cbf748d1cf4e6e92",
+          "ref": "main"
+        },
+        "nativeRGBA": {
+          "path": "art-review/polish-v021/houses/revision-05/source/house-2-east-native-rgba.png",
+          "bytes": 19362,
+          "sha256": "4769b6099c76acf38b98e26855b81e86bda5221858f7a1d4fdccec599658b2ba",
+          "gitBlob": "b329d3b257a9213aad5daba38c9826197dde0668",
+          "pixelIdentical": true
+        },
+        "imageGenHighresOriginal": {
+          "path": "art-review/polish-v021/houses/revision-05/source/house-2-east-imagegen-original-highres.png",
+          "bytes": 2165871,
+          "sha256": "fc4c5ff5a154626767144c18a4e4a9b5359d305527a79788f6a5acc803fb20c8",
+          "gitBlob": "00f6d59f026a2232f9acad61d4cb8fd26420ee27",
+          "mode": "RGB",
+          "size": [
+            1254,
+            1254
+          ],
+          "originalImageGenID": "551c357c-f890-4469-9412-c396c6a6dc9c",
+          "originalPromptText": "A richly detailed pixel-art, isometric-style medieval cottage viewed from the east, featuring a red-orange tiled gabled roof, stone-and-timber construction, glowing paned windows, chimney, dormer, shutters, and a triangular timber truss. The cozy entrance includes a tiled porch, lantern, wooden door, steps, planters, barrels, and crates, while vines, flower boxes, bushes, and white and yellow blooms surround the warmly lit home against a transparent background."
+        },
+        "preparedFullHighresRGBA": {
+          "bytes": 2387904,
+          "sha256": "a8ece4984257f7b6fc28908f285b35b954cf58c98242e05317ecbf12ef8de8ed",
+          "gitBlob": "bcab6e8e1601723332a342e27e7d6b75fdfe6190",
+          "size": [
+            1254,
+            1254
+          ],
+          "uploadedToGitHub": false,
+          "localPath": "/mnt/data/genesis-polish-v021/houses/revision-05/source/house-2-east-prepared-highres-rgba.png",
+          "githubPathForFutureTransfer": "art-review/polish-v021/houses/revision-05/source/house-2-east-prepared-highres-rgba.png"
+        }
+      },
+      "sourceMethod": "Generated high-resolution original with image_gen; white/checkered near-white background segmented by connected-to-border flood-fill, isolated subject cropped and fit to 96x96 using Lanczos with 5px safe border. RGB high-res original is NOT a transparent 96px native original. Native RGBA source is byte-identical output of postprocessing, not independent hand-drawn source.",
+      "crcZlibFullDecode": "PASSED",
+      "artReview": {
+        "decision": "Candidate for engineering real-Chrome verification, not accepted or enabled",
+        "nativeAnd34px": "All primary walls roof windows and east door silhouette visible at 96px and 34px. Small secondary textures lose sharpness when displayed at 34px.",
+        "distinctiveMaterials": "Red warm terracotta roof broad timber/stone two-storey walls",
+        "qualityLimitations": "Imagegen highres composition contains accessory barrels and planted vegetation; game-world scale is more detailed than house-2 original, and exact in-game silhouette has not been independently compared in Chrome."
+      },
+      "pngCommit": null,
+      "sourceCommit": null
+    },
+    {
+      "id": "house-3-east",
+      "path": "art-review/polish-v021/houses/revision-05/house-3-east.png",
+      "orientation": "east",
+      "status": "SELF_REVIEWED_CANDIDATE_NOT_ENGINEERING_ACCEPTED",
+      "dimension": [
+        96,
+        96
+      ],
+      "frames": 1,
+      "mode": "RGBA",
+      "anchor": [
+        48,
+        96
+      ],
+      "entryOffset": [
+        1,
+        0
+      ],
+      "doorPoint": [
+        68,
+        72
+      ],
+      "doorStepPoint": [
+        75,
+        82
+      ],
+      "windowPoints": [
+        [
+          23,
+          40
+        ],
+        [
+          49,
+          42
+        ],
+        [
+          72,
+          52
+        ],
+        [
+          24,
+          68
+        ],
+        [
+          50,
+          68
+        ]
+      ],
+      "chimneyMouth": [
+        31,
+        11
+      ],
+      "locationPrecision": "Art-side approximate pixel center annotations; not auto-calculated lighting masks.",
+      "alphaBBoxExclusive": [
+        5,
+        9,
+        91,
+        91
+      ],
+      "transparentMarginsPx": [
+        5,
+        9,
+        5,
+        5
+      ],
+      "png": {
+        "bytes": 18489,
+        "sha256": "e028b16e72fc1c9163b7663ac4d4e402d495d55d7ac76b61cc1d82307780fc1c",
+        "gitBlob": "00b8bfc74680c29c0a3e90547e2a00339e9d92a8"
+      },
+      "sourceReferences": {
+        "mainOriginal": {
+          "path": "assets/buildings/house-3.png",
+          "gitBlob": "d724aba704cb1613b571cd37c22b4a4b341807c7",
+          "ref": "main"
+        },
+        "nativeRGBA": {
+          "path": "art-review/polish-v021/houses/revision-05/source/house-3-east-native-rgba.png",
+          "bytes": 18489,
+          "sha256": "e028b16e72fc1c9163b7663ac4d4e402d495d55d7ac76b61cc1d82307780fc1c",
+          "gitBlob": "00b8bfc74680c29c0a3e90547e2a00339e9d92a8",
+          "pixelIdentical": true
+        },
+        "imageGenHighresOriginal": {
+          "path": "art-review/polish-v021/houses/revision-05/source/house-3-east-imagegen-original-highres.png",
+          "bytes": 1961275,
+          "sha256": "220d36ea633bd33f3e6f3e8bd65ec5dfbf38480ca9decbcbe6a13bfb38637253",
+          "gitBlob": "f9d084fff805fd5b7f71d484376e2ea07a0567d2",
+          "mode": "RGB",
+          "size": [
+            1254,
+            1254
+          ],
+          "originalImageGenID": "fc8df891-8fbf-4f02-b285-2d9870986d7d",
+          "originalPromptText": "A richly detailed pixel-art isometric fantasy cottage sits centered on a transparent checkerboard background, featuring stone-and-timber walls, layered red tile roofs with gables and dormers, a smoking chimney, glowing windows, flower boxes, shutters, climbing vines, and a warmly lit covered entrance with a lantern. Stone paths, steps, foundation, flowering bushes, barrels, crates, firewood, and scattered stones surround the building, all rendered with crisp outlines, warm shading, and textured pixel detail, with no people or text."
+        },
+        "preparedFullHighresRGBA": {
+          "bytes": 1966888,
+          "sha256": "fa959d9de07490127dcd1a7ff71807d758a0e4817c00466183c14c5f9a3f3744",
+          "gitBlob": "d34ec4ddd874426969ab357ae46b12d249aa901e",
+          "size": [
+            1254,
+            1254
+          ],
+          "uploadedToGitHub": false,
+          "localPath": "/mnt/data/genesis-polish-v021/houses/revision-05/source/house-3-east-prepared-highres-rgba.png",
+          "githubPathForFutureTransfer": "art-review/polish-v021/houses/revision-05/source/house-3-east-prepared-highres-rgba.png"
+        }
+      },
+      "sourceMethod": "Generated high-resolution original with image_gen; white/checkered near-white background segmented by connected-to-border flood-fill, isolated subject cropped and fit to 96x96 using Lanczos with 5px safe border. RGB high-res original is NOT a transparent 96px native original. Native RGBA source is byte-identical output of postprocessing, not independent hand-drawn source. Slate roof is post-hoc HSV material recolor applied ONLY to roof-region red tiles in prepared high-res RGBA, preserving ImageGen texture and shade. The high-res generated original itself has red tiles; no false claim that ImageGen painted slate on its own.",
+      "crcZlibFullDecode": "PASSED",
+      "artReview": {
+        "decision": "Candidate for engineering real-Chrome verification, not accepted or enabled",
+        "nativeAnd34px": "All primary walls roof windows and east door silhouette visible at 96px and 34px. Small secondary textures lose sharpness when displayed at 34px.",
+        "distinctiveMaterials": "Recolored cool slate-blue roof with multiple gables and weathered stone facade",
+        "qualityLimitations": "Imagegen highres composition contains accessory barrels and planted vegetation; game-world scale is more detailed than house-2 original, and exact in-game silhouette has not been independently compared in Chrome. While two gables and slate-blue roof are evident, generated geometry is not a 1:1 rotation of the original house-3; engineering should assess silhouette accuracy."
+      },
+      "pngCommit": null,
+      "sourceCommit": null
+    }
+  ],
+  "sourceCode": {
+    "path": "art-review/polish-v021/houses/revision-05/source/process_houses_v021.py",
+    "bytes": 5574,
+    "sha256": "8853fa8d16277feccdf9ad0dda82f4c621b828d317c63203a6bfc52d88118336",
+    "gitBlob": "f284f9ab3ac9608fc9af88a837ee90da46641bc7"
+  },
+  "note": "All hashes computed from actual files; Git commit not asserted until remote write and read-back. PNG real-Chrome, door routing, light/smoke overlays remain engineering validation."
+}
