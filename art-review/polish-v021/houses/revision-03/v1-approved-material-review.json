@@ -1,0 +1,74 @@
+{
+  "type": "v1-origin-and-art-review",
+  "referencePath": "art-review/polish-v021/houses/revision-02/house-1-east-imagegen-v1.png",
+  "image": {
+    "file": "house_east_v021_scaletest.png",
+    "bytes": 17836,
+    "sha256": "6e6def904dfcb0d8f2641a1a326d3ce858212e10545166d086cc57dbd68e69d7",
+    "gitBlob": "643e3525c8c7fb3f2044c74c22e030044da28c19",
+    "size": [
+      96,
+      96
+    ],
+    "mode": "RGBA"
+  },
+  "originalHighres": {
+    "file": "a_detailed_pixel_art_game_sprite_illustration_a.png",
+    "bytes": 1427064,
+    "sha256": "03ddcb50eafd18fbb0592deb706d300ea3d975d5e911013665b2055416da5c9d",
+    "gitBlob": "8d16f5fed6152e4a1f4b013fe18ec060c4854395",
+    "size": [
+      1263,
+      1246
+    ],
+    "mode": "RGBA"
+  },
+  "southReference": {
+    "path": "assets/buildings/house-1.png",
+    "gitBlob": "55ca026d28915f750b698df72f1e0bfa149daff8"
+  },
+  "authoring": "Generated via image_gen.text2im, then post-processed to 96x96 RGBA PNG. Native image retained bytes; original high-resolution source independently retained. Pixel-by-pixel highres to native equality is impossible due to scaling; no such claim is made.",
+  "status": "MATERIAL_AND_SILHOUETTE_SELF_REVIEW_PASSED_ENGINEERING_PRELIMINARY_PASSED",
+  "engineeringEvidence": "User reports 43-resident normal Chrome village comparison accepted v1 material/silhouette preliminary; no full night/season/occlusion/directional entry final acceptance claimed.",
+  "orientation": "east",
+  "anchor": [
+    48,
+    96
+  ],
+  "entryOffset": [
+    1,
+    0
+  ],
+  "doorPoint": [
+    68,
+    74
+  ],
+  "doorStepPointApprox": [
+    73,
+    83
+  ],
+  "doorLocationReviewed": true,
+  "windowPointsApprox": [
+    {
+      "pixel": [
+        31,
+        65
+      ],
+      "role": "illuminated side wall window"
+    },
+    {
+      "pixel": [
+        64,
+        44
+      ],
+      "role": "upper gable window (not reliably illuminated at 96px)"
+    }
+  ],
+  "chimneyMouthPointApprox": [
+    27,
+    10
+  ],
+  "doorHardwareVisible": true,
+  "review": "Complete layered thick rounded straw and log roof; all visible eaves, load-bearing beams, stone footing, stairs, chimney and windows uncut at 96px. Matches the warm thatch/stone materials of main house-1 better than geometry drafts. Small straw and wood microtexture remains compressed at 33.6px and calls for in-game lighting review.",
+  "pixelCoordinatesNote": "Windows/chimney/step coordinates are visual estimates on actual 96px raster (not automatically determined centers); engineer must independently confirm against raw pixels."
+}

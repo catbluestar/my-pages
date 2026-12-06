@@ -1,0 +1,242 @@
+{
+  "schema": "GENESIS house-1 v0.21 directional candidate revision-03",
+  "status": "SELF_REVIEW_PENDING",
+  "qualityAccepted": false,
+  "engineeringAccepted": false,
+  "baseRef": "art/genesis-v09-20261122",
+  "southReference": {
+    "path": "assets/buildings/house-1.png",
+    "gitBlob": "55ca026d28915f750b698df72f1e0bfa149daff8"
+  },
+  "approvedEastReference": {
+    "path": "art-review/polish-v021/houses/revision-02/house-1-east-imagegen-v1.png",
+    "bytes": 17836,
+    "sha256": "6e6def904dfcb0d8f2641a1a326d3ce858212e10545166d086cc57dbd68e69d7",
+    "anchor": [
+      48,
+      96
+    ],
+    "doorPoint": [
+      68,
+      74
+    ],
+    "doorStepPointApprox": [
+      73,
+      83
+    ],
+    "entryOffset": [
+      1,
+      0
+    ],
+    "chimneyMouthPointApprox": [
+      27,
+      10
+    ],
+    "windowPointsApprox": [
+      {
+        "position": [
+          31,
+          65
+        ],
+        "type": "illuminated shuttered side window"
+      },
+      {
+        "position": [
+          64,
+          44
+        ],
+        "type": "small upper gable window, appears dark at 96px"
+      }
+    ],
+    "review": "Visually reviewed actual highres source 1263×1246, native 96×96 and 34×34 display and contrasted with accepted original south thatch cottage. Roof thickness, timber beam joins, warm stone base and light direction retain same family; 96px loses individual straw microstrokes but overall silhouette survives. East-facing door clearly occupies right gable; no broken door, missing roof, truncated frame or truncated step found. Engine has pre-approved v1 style and shape; not yet in-game enabled."
+  },
+  "sourceLineage": {
+    "highResSource": "art-review/polish-v021/houses/revision-02/source/house-1-east-imagegen-v1-original-highres.png",
+    "nativePNG": "art-review/polish-v021/houses/revision-02/house-1-east-imagegen-v1.png"
+  },
+  "candidates": [
+    {
+      "id": "house-1-west-imagegen",
+      "path": "art-review/polish-v021/houses/revision-03/house-1-west-imagegen.png",
+      "originalSourcePath": "art-review/polish-v021/houses/revision-03/source/house-1-west-imagegen-original-highres.png",
+      "nativeSourcePath": "art-review/polish-v021/houses/revision-03/source/house-1-west-native-rgba.png",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "anchor": [
+        48,
+        96
+      ],
+      "orientation": "west",
+      "entryOffset": [
+        -1,
+        0
+      ],
+      "bytes": 17486,
+      "sha256": "a6115ee9a3136552448ed39075e49c66e3ce9ec9db5764ae36d1115f9b022988",
+      "gitBlob": "d32c8a1bd242b7921538c763f6e9e85def364c7f",
+      "alphaBBoxExclusive": [
+        7,
+        8,
+        89,
+        92
+      ],
+      "transparentMargins": [
+        7,
+        8,
+        7,
+        4
+      ],
+      "originalHighres": {
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1561347,
+        "sha256": "a7ff86499a1eb0ac85c134d4808299eec689ef99e21ec3236f2eda58db1fa9b1",
+        "gitBlob": "ebb1c5823b016358f1a281e191c6861f2e0bf26d",
+        "mode": "RGBA"
+      },
+      "nativeSource": {
+        "bytes": 17486,
+        "sha256": "a6115ee9a3136552448ed39075e49c66e3ce9ec9db5764ae36d1115f9b022988",
+        "gitBlob": "d32c8a1bd242b7921538c763f6e9e85def364c7f",
+        "pixelIdentical": true
+      },
+      "productionMethod": "ImageGen image synthesis based on approved v1 look, then native 96×96 LANCZOS postprocessing from unmodified full-resolution original. No generic Pillow polygon geometry used. Source retained unchanged.",
+      "sourceCropBBoxExclusive": [
+        90,
+        65,
+        1161,
+        1166
+      ],
+      "cropToNativeSize": [
+        82,
+        84
+      ],
+      "cropPasteOrigin": [
+        7,
+        8
+      ],
+      "artReview": {
+        "status": "SELF_REVIEW_PENDING",
+        "engineeringAccepted": false,
+        "notes": "Warm thatch, thick rounded roof log, visible timber joins, shutters, textured stone footing. 33.6 world display loses some microtexture; requires Chrome quality review."
+      },
+      "doorPoint": [
+        24,
+        70
+      ],
+      "doorStepPoint": [
+        23,
+        84
+      ],
+      "visibleDoor": true,
+      "windowPoints": [
+        [
+          68,
+          66
+        ],
+        [
+          31,
+          36
+        ]
+      ],
+      "chimneyMouthPoint": [
+        66,
+        10
+      ]
+    },
+    {
+      "id": "house-1-north-imagegen",
+      "path": "art-review/polish-v021/houses/revision-03/house-1-north-imagegen.png",
+      "originalSourcePath": "art-review/polish-v021/houses/revision-03/source/house-1-north-imagegen-original-highres.png",
+      "nativeSourcePath": "art-review/polish-v021/houses/revision-03/source/house-1-north-native-rgba.png",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "anchor": [
+        48,
+        96
+      ],
+      "orientation": "north",
+      "entryOffset": [
+        0,
+        -1
+      ],
+      "bytes": 17950,
+      "sha256": "ee6626505a1a4c2401e32554821194f8abd4d4c7c2ef3eafbf42dcf49de00750",
+      "gitBlob": "60359a0438145de67142001b85853039cbe614e3",
+      "alphaBBoxExclusive": [
+        6,
+        8,
+        89,
+        92
+      ],
+      "transparentMargins": [
+        6,
+        8,
+        7,
+        4
+      ],
+      "originalHighres": {
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1597694,
+        "sha256": "a4b09c3352e126c30da37e954b4cb49bb355cab66f3bc69ec47cd24a07cd1ceb",
+        "gitBlob": "a84e3d633ec0c27a26e2abc623bd1aaf3897d5b4",
+        "mode": "RGBA"
+      },
+      "nativeSource": {
+        "bytes": 17950,
+        "sha256": "ee6626505a1a4c2401e32554821194f8abd4d4c7c2ef3eafbf42dcf49de00750",
+        "gitBlob": "60359a0438145de67142001b85853039cbe614e3",
+        "pixelIdentical": true
+      },
+      "productionMethod": "ImageGen image synthesis based on approved v1 look, then native 96×96 LANCZOS postprocessing from unmodified full-resolution original. No generic Pillow polygon geometry used. Source retained unchanged.",
+      "sourceCropBBoxExclusive": [
+        88,
+        88,
+        1165,
+        1181
+      ],
+      "cropToNativeSize": [
+        83,
+        84
+      ],
+      "cropPasteOrigin": [
+        6,
+        8
+      ],
+      "artReview": {
+        "status": "SELF_REVIEW_PENDING",
+        "engineeringAccepted": false,
+        "notes": "Warm thatch, thick rounded roof log, visible timber joins, shutters, textured stone footing. 33.6 world display loses some microtexture; requires Chrome quality review."
+      },
+      "doorPoint": null,
+      "doorStepPoint": null,
+      "visibleDoor": false,
+      "northDoorOccluded": true,
+      "northEntranceVisual": "Back-facing wall currently shows shuttered windows, not a verifiable north door or step. The north entry is logically requested at (0,-1) but physically not shown; candidate should NOT be accepted for directional door until door/route visibility is resolved.",
+      "windowPoints": [
+        [
+          32,
+          69
+        ],
+        [
+          64,
+          70
+        ],
+        [
+          48,
+          50
+        ]
+      ],
+      "chimneyMouthPoint": [
+        64,
+        10
+      ]
+    }
+  ],
+  "newMainChanges": false,
+  "existingCandidateOverwritten": false,
+  "criticalNote": "North image intentionally does not assert a false visible doorPoint. North entrance currently roof/structure-occluded and must be resolved prior to engineering quality acceptance; do not treat logical entryOffset as pixel door location."
+}

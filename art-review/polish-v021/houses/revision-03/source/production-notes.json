@@ -1,0 +1,95 @@
+{
+  "schema": "GENESIS v0.21 house-1 directions revision-03",
+  "basedOnApprovedImageGenV1": "art-review/polish-v021/houses/revision-02/house-1-east-imagegen-v1.png",
+  "items": [
+    {
+      "direction": "west",
+      "image": {
+        "file": "house-1-west-imagegen.png",
+        "bytes": 17486,
+        "sha256": "a6115ee9a3136552448ed39075e49c66e3ce9ec9db5764ae36d1115f9b022988",
+        "gitBlob": "d32c8a1bd242b7921538c763f6e9e85def364c7f",
+        "size": [
+          96,
+          96
+        ],
+        "mode": "RGBA"
+      },
+      "highres": {
+        "file": "house-1-west-imagegen-original-highres.png",
+        "bytes": 1561347,
+        "sha256": "a7ff86499a1eb0ac85c134d4808299eec689ef99e21ec3236f2eda58db1fa9b1",
+        "gitBlob": "ebb1c5823b016358f1a281e191c6861f2e0bf26d",
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA"
+      },
+      "native": {
+        "file": "house-1-west-native-rgba.png",
+        "bytes": 17486,
+        "sha256": "a6115ee9a3136552448ed39075e49c66e3ce9ec9db5764ae36d1115f9b022988",
+        "gitBlob": "d32c8a1bd242b7921538c763f6e9e85def364c7f",
+        "size": [
+          96,
+          96
+        ],
+        "mode": "RGBA"
+      }
+    },
+    {
+      "direction": "north",
+      "image": {
+        "file": "house-1-north-imagegen.png",
+        "bytes": 17950,
+        "sha256": "ee6626505a1a4c2401e32554821194f8abd4d4c7c2ef3eafbf42dcf49de00750",
+        "gitBlob": "60359a0438145de67142001b85853039cbe614e3",
+        "size": [
+          96,
+          96
+        ],
+        "mode": "RGBA"
+      },
+      "highres": {
+        "file": "house-1-north-imagegen-original-highres.png",
+        "bytes": 1597694,
+        "sha256": "a4b09c3352e126c30da37e954b4cb49bb355cab66f3bc69ec47cd24a07cd1ceb",
+        "gitBlob": "a84e3d633ec0c27a26e2abc623bd1aaf3897d5b4",
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA"
+      },
+      "native": {
+        "file": "house-1-north-native-rgba.png",
+        "bytes": 17950,
+        "sha256": "ee6626505a1a4c2401e32554821194f8abd4d4c7c2ef3eafbf42dcf49de00750",
+        "gitBlob": "60359a0438145de67142001b85853039cbe614e3",
+        "size": [
+          96,
+          96
+        ],
+        "mode": "RGBA"
+      }
+    }
+  ],
+  "westGeneration": {
+    "tool": "image_gen.text2im",
+    "generationId": "efecae39-f5b5-4cd7-bf1f-52698c057041",
+    "promptSummary": "Create west-facing isometric richly layered thatched house-1 cottage with left gable door, shutters, glowing lantern, dark timber, stone footing and golden straw. No background or text.",
+    "method": "Imagegen generated a distinct west-facing house; original high resolution retained unchanged, reduced using LANCZOS to 96×96; the native RGBA source is an identical copy of final PNG, not a native-resolution model original."
+  },
+  "northGeneration": {
+    "tool": "image_gen.text2im",
+    "generationId": "31ccd33b-108e-45b9-b0b6-0f454439b36f",
+    "promptSummary": "North-facing rear view of thick-straw house-1 cottage, stone chimney, wooden roof tie beams, three gable/back windows and layered stone foundation.",
+    "method": "Imagegen generated a rear-facing house. The north entry is not visibly depicted under roof/rear wall; do not invent a door pixel point. Mark candidate incomplete for direction-entry quality."
+  },
+  "status": "CANDIDATE_NOT_ENGINEERING_ACCEPTED",
+  "v1ArtReviewPath": "art-review/polish-v021/houses/revision-03/v1-approved-material-review.json",
+  "newAssetsAreOnlyCandidate": true,
+  "southOriginalUntouched": true,
+  "engineeringStatus": "Awaiting independent world-scale and directional doorway Chrome review."
+}
