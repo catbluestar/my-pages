@@ -1,0 +1,444 @@
+{
+  "project": "GENESIS",
+  "version": "v0.21",
+  "batch": "house-2-house-3-orientations",
+  "status": "candidate pending independent Chrome art quality review",
+  "partial": false,
+  "mainUntouched": true,
+  "branch": "art/genesis-v09-20261122",
+  "sourceMainRef": "9032703dfefce74e0d31f3a13c652f31ae86be04",
+  "referenceOriginals": {
+    "2": {
+      "path": "assets/buildings/house-2.png",
+      "gitBlob": "4362de37cddcec638eb1dea1cbf748d1cf4e6e92"
+    },
+    "3": {
+      "path": "assets/buildings/house-3.png",
+      "gitBlob": "d724aba704cb1613b571cd37c22b4a4b341807c7"
+    }
+  },
+  "authoringMethod": "Direct native Pixel Pillow RGBA painted original buildings with layer-aware directed roof tile highlights and mortar texture, rear separate roof and doors; no resizing, mirroring, color-only fake or compositing existing PNG.",
+  "drawingSource": {
+    "path": "art-review/polish-v021/houses/source/draw_house23_orientations.py.gz",
+    "bytes": 4311,
+    "sha256": "0f9b7f7cb98cfd62b4c2eec02851d9a3edf6761c57bcb2bbe9581c35e39c535b",
+    "expectedBlob": "d0304ada2a5d21f99549ca17acc1feccead582c6",
+    "uncompressedSha256": "f2cf7c36320e3a58a0147750c88cfe8e9e016612947393e874193336ac498010",
+    "reproducibility": "Full source Python script reproducibly renders six candidate PNGs",
+    "blob": "d0304ada2a5d21f99549ca17acc1feccead582c6",
+    "sourceCommit": "68a5274e6c79a38f1d6ab93702a9fe8c09c8c510"
+  },
+  "previews": [
+    "art-review/polish-v021/houses/previews/house-2-orientations-native3x.png",
+    "art-review/polish-v021/houses/previews/house-2-orientations-world24.png",
+    "art-review/polish-v021/houses/previews/house-2-orientations-world34.png",
+    "art-review/polish-v021/houses/previews/house-3-orientations-native3x.png",
+    "art-review/polish-v021/houses/previews/house-3-orientations-world24.png",
+    "art-review/polish-v021/houses/previews/house-3-orientations-world34.png"
+  ],
+  "comparison": {
+    "sizePixels": [
+      96,
+      24,
+      34
+    ],
+    "note": "33.6px requested world width approximated with 34px integer nearest-neighbor; official southern references are fetched directly from immutable main GitHub blobs; no true Chrome screenshot captured in authoring runtime",
+    "htmlPath": "art-review/polish-v021/houses/compare-house23.html"
+  },
+  "items": [
+    {
+      "id": "house-2-east",
+      "path": "art-review/polish-v021/houses/house-2-east.png",
+      "mode": "RGBA",
+      "width": 96,
+      "height": 96,
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "frame": [
+          96,
+          96
+        ]
+      },
+      "anchor": [
+        48,
+        96
+      ],
+      "orientation": "east",
+      "doorPoint": [
+        62,
+        75
+      ],
+      "entryOffset": [
+        1,
+        0
+      ],
+      "bytes": 3455,
+      "sha256": "ea5c0496bcc0db6f41bcd34fc00ec40e075f2097133ff4016d8ea1b1fdfec0c8",
+      "expectedBlob": "33913b64c1a63f249f9f8a5b5612dab12c991e30",
+      "alphaBBox": [
+        8,
+        12,
+        92,
+        90
+      ],
+      "transparentMargins": [
+        8,
+        12,
+        4,
+        6
+      ],
+      "source": {
+        "path": "art-review/polish-v021/houses/source/house-2-east-source-rgba.png",
+        "width": 96,
+        "height": 96,
+        "mode": "RGBA",
+        "bytes": 3455,
+        "sha256": "ea5c0496bcc0db6f41bcd34fc00ec40e075f2097133ff4016d8ea1b1fdfec0c8",
+        "expectedBlob": "33913b64c1a63f249f9f8a5b5612dab12c991e30",
+        "pixelsEqual": true,
+        "bytesEqual": true,
+        "blob": "33913b64c1a63f249f9f8a5b5612dab12c991e30",
+        "sourceCommit": "68a5274e6c79a38f1d6ab93702a9fe8c09c8c510"
+      },
+      "qualityReview": {
+        "status": "candidate, not engineering accepted",
+        "method": "Native 96px hand-composed architecture with separately arranged three-quarter side and rear elevations, terracotta (house-2) or slate-dormer (house-3) roof shading, individual tiles, masonry, bracing, and painted doors. Not a mirror of official south.",
+        "potentialLimit": "Fine tiles and plaster details collapse at 24px; compare in real game with original south before acceptance."
+      },
+      "pngChunksVerified": 3,
+      "blob": "33913b64c1a63f249f9f8a5b5612dab12c991e30",
+      "sourceCommit": "68a5274e6c79a38f1d6ab93702a9fe8c09c8c510"
+    },
+    {
+      "id": "house-2-west",
+      "path": "art-review/polish-v021/houses/house-2-west.png",
+      "mode": "RGBA",
+      "width": 96,
+      "height": 96,
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "frame": [
+          96,
+          96
+        ]
+      },
+      "anchor": [
+        48,
+        96
+      ],
+      "orientation": "west",
+      "doorPoint": [
+        29,
+        76
+      ],
+      "entryOffset": [
+        -1,
+        0
+      ],
+      "bytes": 3449,
+      "sha256": "996e723efef7a183f85a61325e886d7eb206fceacade557bff740bfc4ec70d21",
+      "expectedBlob": "07bcc507e6b607239fd792e9b053392f91103aa7",
+      "alphaBBox": [
+        6,
+        14,
+        90,
+        91
+      ],
+      "transparentMargins": [
+        6,
+        14,
+        6,
+        5
+      ],
+      "source": {
+        "path": "art-review/polish-v021/houses/source/house-2-west-source-rgba.png",
+        "width": 96,
+        "height": 96,
+        "mode": "RGBA",
+        "bytes": 3449,
+        "sha256": "996e723efef7a183f85a61325e886d7eb206fceacade557bff740bfc4ec70d21",
+        "expectedBlob": "07bcc507e6b607239fd792e9b053392f91103aa7",
+        "pixelsEqual": true,
+        "bytesEqual": true,
+        "blob": "07bcc507e6b607239fd792e9b053392f91103aa7",
+        "sourceCommit": "68a5274e6c79a38f1d6ab93702a9fe8c09c8c510"
+      },
+      "qualityReview": {
+        "status": "candidate, not engineering accepted",
+        "method": "Native 96px hand-composed architecture with separately arranged three-quarter side and rear elevations, terracotta (house-2) or slate-dormer (house-3) roof shading, individual tiles, masonry, bracing, and painted doors. Not a mirror of official south.",
+        "potentialLimit": "Fine tiles and plaster details collapse at 24px; compare in real game with original south before acceptance."
+      },
+      "pngChunksVerified": 3,
+      "blob": "07bcc507e6b607239fd792e9b053392f91103aa7",
+      "sourceCommit": "68a5274e6c79a38f1d6ab93702a9fe8c09c8c510"
+    },
+    {
+      "id": "house-2-north",
+      "path": "art-review/polish-v021/houses/house-2-north.png",
+      "mode": "RGBA",
+      "width": 96,
+      "height": 96,
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "frame": [
+          96,
+          96
+        ]
+      },
+      "anchor": [
+        48,
+        96
+      ],
+      "orientation": "north",
+      "doorPoint": [
+        60,
+        76
+      ],
+      "entryOffset": [
+        0,
+        -1
+      ],
+      "bytes": 3356,
+      "sha256": "cf4b51763ce91cab6e1b573ab62b7cf0fe11d1750bb0719bb6e0097e5382ac83",
+      "expectedBlob": "4381b7d0f76640ca19efce432070a30aab2b354f",
+      "alphaBBox": [
+        7,
+        15,
+        89,
+        90
+      ],
+      "transparentMargins": [
+        7,
+        15,
+        7,
+        6
+      ],
+      "source": {
+        "path": "art-review/polish-v021/houses/source/house-2-north-source-rgba.png",
+        "width": 96,
+        "height": 96,
+        "mode": "RGBA",
+        "bytes": 3356,
+        "sha256": "cf4b51763ce91cab6e1b573ab62b7cf0fe11d1750bb0719bb6e0097e5382ac83",
+        "expectedBlob": "4381b7d0f76640ca19efce432070a30aab2b354f",
+        "pixelsEqual": true,
+        "bytesEqual": true,
+        "blob": "4381b7d0f76640ca19efce432070a30aab2b354f",
+        "sourceCommit": "68a5274e6c79a38f1d6ab93702a9fe8c09c8c510"
+      },
+      "qualityReview": {
+        "status": "candidate, not engineering accepted",
+        "method": "Native 96px hand-composed architecture with separately arranged three-quarter side and rear elevations, terracotta (house-2) or slate-dormer (house-3) roof shading, individual tiles, masonry, bracing, and painted doors. Not a mirror of official south.",
+        "potentialLimit": "Fine tiles and plaster details collapse at 24px; compare in real game with original south before acceptance."
+      },
+      "pngChunksVerified": 3,
+      "blob": "4381b7d0f76640ca19efce432070a30aab2b354f",
+      "sourceCommit": "68a5274e6c79a38f1d6ab93702a9fe8c09c8c510"
+    },
+    {
+      "id": "house-3-east",
+      "path": "art-review/polish-v021/houses/house-3-east.png",
+      "mode": "RGBA",
+      "width": 96,
+      "height": 96,
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "frame": [
+          96,
+          96
+        ]
+      },
+      "anchor": [
+        48,
+        96
+      ],
+      "orientation": "east",
+      "doorPoint": [
+        62,
+        75
+      ],
+      "entryOffset": [
+        1,
+        0
+      ],
+      "bytes": 3776,
+      "sha256": "3fa33a1bbb3b6e3b50354f84bb30580bd528b46df409a377bf90e3873c43e78f",
+      "expectedBlob": "fd3667689df10eb0c6eadff5b91efb681bf4ae33",
+      "alphaBBox": [
+        9,
+        9,
+        90,
+        90
+      ],
+      "transparentMargins": [
+        9,
+        9,
+        6,
+        6
+      ],
+      "source": {
+        "path": "art-review/polish-v021/houses/source/house-3-east-source-rgba.png",
+        "width": 96,
+        "height": 96,
+        "mode": "RGBA",
+        "bytes": 3776,
+        "sha256": "3fa33a1bbb3b6e3b50354f84bb30580bd528b46df409a377bf90e3873c43e78f",
+        "expectedBlob": "fd3667689df10eb0c6eadff5b91efb681bf4ae33",
+        "pixelsEqual": true,
+        "bytesEqual": true,
+        "blob": "fd3667689df10eb0c6eadff5b91efb681bf4ae33",
+        "sourceCommit": "68a5274e6c79a38f1d6ab93702a9fe8c09c8c510"
+      },
+      "qualityReview": {
+        "status": "candidate, not engineering accepted",
+        "method": "Native 96px hand-composed architecture with separately arranged three-quarter side and rear elevations, terracotta (house-2) or slate-dormer (house-3) roof shading, individual tiles, masonry, bracing, and painted doors. Not a mirror of official south.",
+        "potentialLimit": "Fine tiles and plaster details collapse at 24px; compare in real game with original south before acceptance."
+      },
+      "pngChunksVerified": 3,
+      "blob": "fd3667689df10eb0c6eadff5b91efb681bf4ae33",
+      "sourceCommit": "68a5274e6c79a38f1d6ab93702a9fe8c09c8c510"
+    },
+    {
+      "id": "house-3-west",
+      "path": "art-review/polish-v021/houses/house-3-west.png",
+      "mode": "RGBA",
+      "width": 96,
+      "height": 96,
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "frame": [
+          96,
+          96
+        ]
+      },
+      "anchor": [
+        48,
+        96
+      ],
+      "orientation": "west",
+      "doorPoint": [
+        29,
+        76
+      ],
+      "entryOffset": [
+        -1,
+        0
+      ],
+      "bytes": 3881,
+      "sha256": "a2f0da994b68a7adf779b212404e72ddcb4933c9968800fb4a2d99cc7a35c053",
+      "expectedBlob": "085afcc1e38edc88c3de5dc569a09701664e778d",
+      "alphaBBox": [
+        7,
+        12,
+        91,
+        91
+      ],
+      "transparentMargins": [
+        7,
+        12,
+        5,
+        5
+      ],
+      "source": {
+        "path": "art-review/polish-v021/houses/source/house-3-west-source-rgba.png",
+        "width": 96,
+        "height": 96,
+        "mode": "RGBA",
+        "bytes": 3881,
+        "sha256": "a2f0da994b68a7adf779b212404e72ddcb4933c9968800fb4a2d99cc7a35c053",
+        "expectedBlob": "085afcc1e38edc88c3de5dc569a09701664e778d",
+        "pixelsEqual": true,
+        "bytesEqual": true,
+        "blob": "085afcc1e38edc88c3de5dc569a09701664e778d",
+        "sourceCommit": "68a5274e6c79a38f1d6ab93702a9fe8c09c8c510"
+      },
+      "qualityReview": {
+        "status": "candidate, not engineering accepted",
+        "method": "Native 96px hand-composed architecture with separately arranged three-quarter side and rear elevations, terracotta (house-2) or slate-dormer (house-3) roof shading, individual tiles, masonry, bracing, and painted doors. Not a mirror of official south.",
+        "potentialLimit": "Fine tiles and plaster details collapse at 24px; compare in real game with original south before acceptance."
+      },
+      "pngChunksVerified": 3,
+      "blob": "085afcc1e38edc88c3de5dc569a09701664e778d",
+      "sourceCommit": "68a5274e6c79a38f1d6ab93702a9fe8c09c8c510"
+    },
+    {
+      "id": "house-3-north",
+      "path": "art-review/polish-v021/houses/house-3-north.png",
+      "mode": "RGBA",
+      "width": 96,
+      "height": 96,
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "frame": [
+          96,
+          96
+        ]
+      },
+      "anchor": [
+        48,
+        96
+      ],
+      "orientation": "north",
+      "doorPoint": [
+        60,
+        76
+      ],
+      "entryOffset": [
+        0,
+        -1
+      ],
+      "bytes": 3640,
+      "sha256": "9decc8c832077fb798cba99d4ad80babfb9acbbdaa8b6cf0f2c864a1ec212c97",
+      "expectedBlob": "bbbb8a6b9095af6f668249ed2b14bc0bb8ab0364",
+      "alphaBBox": [
+        6,
+        12,
+        90,
+        90
+      ],
+      "transparentMargins": [
+        6,
+        12,
+        6,
+        6
+      ],
+      "source": {
+        "path": "art-review/polish-v021/houses/source/house-3-north-source-rgba.png",
+        "width": 96,
+        "height": 96,
+        "mode": "RGBA",
+        "bytes": 3640,
+        "sha256": "9decc8c832077fb798cba99d4ad80babfb9acbbdaa8b6cf0f2c864a1ec212c97",
+        "expectedBlob": "bbbb8a6b9095af6f668249ed2b14bc0bb8ab0364",
+        "pixelsEqual": true,
+        "bytesEqual": true,
+        "blob": "bbbb8a6b9095af6f668249ed2b14bc0bb8ab0364",
+        "sourceCommit": "68a5274e6c79a38f1d6ab93702a9fe8c09c8c510"
+      },
+      "qualityReview": {
+        "status": "candidate, not engineering accepted",
+        "method": "Native 96px hand-composed architecture with separately arranged three-quarter side and rear elevations, terracotta (house-2) or slate-dormer (house-3) roof shading, individual tiles, masonry, bracing, and painted doors. Not a mirror of official south.",
+        "potentialLimit": "Fine tiles and plaster details collapse at 24px; compare in real game with original south before acceptance."
+      },
+      "pngChunksVerified": 3,
+      "blob": "bbbb8a6b9095af6f668249ed2b14bc0bb8ab0364",
+      "sourceCommit": "68a5274e6c79a38f1d6ab93702a9fe8c09c8c510"
+    }
+  ],
+  "assetCommit": "68a5274e6c79a38f1d6ab93702a9fe8c09c8c510",
+  "sourceAndPreviewCommit": "68a5274e6c79a38f1d6ab93702a9fe8c09c8c510",
+  "engineeringAccepted": false,
+  "submissionState": "Uploaded to GitHub native blobs; engineering art review pending",
+  "formalStatus": "candidate only - neither merged nor Chrome quality accepted",
+  "readback": {
+    "remoteFilesVerified": 19,
+    "method": "GitHub fetch_file returned original byte-identical Git blobs and Base64 sizes for 6 sprites, 6 RGBA sources, 1 authoring gzip, 6 original/24px/34px previews",
+    "gitCommit": "68a5274e6c79a38f1d6ab93702a9fe8c09c8c510"
+  }
+}
