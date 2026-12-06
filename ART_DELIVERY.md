@@ -241,3 +241,10 @@ art-browser與art-crops均未設ART_ALLOW_PENDING；全庫218PNG／775來源及�
 正式修稿只在指定「圖書館素材上傳驗證」：規格見[完整工作單](art-review/requests/polish-v021.md)。剩餘人物／冬裝身份、搬運工、農牧、物流及表面材質一致性持續開放，依[總表G01](PRODUCT_GOALS.md)驗收，不以檔案數／版本發布湊完成。
 
 2026-12-06追加：素材8937ed1新增二三級住宅／麵包店／鐵匠鋪12張方向及原稿等42檔237584bytes全部完整實收；累計15方向54檔287574bytes，原生來源技術通過，通用房型／材質與北入口不一致，未接受未啟用。工程v0.21.1完成八室內木框與窄版顯示，仍不自行繪製正式PNG。完整審查：validation/house-directions-v021-expanded-review.json；工程驗收：validation/interior-readability-v0211.json。
+
+
+### 2026-12-06 image_gen住宅代表稿來源與實景預審（遊戲維持v0.21.1）
+
+指定ChatGPT交付6b2e1d1e60e334c731b5927853dc3b3917cee9de：兩版96×96東向住宅、相同native RGBA、兩份1263×1246完整生成原稿與ledger均已實收並獨立核對長度／SHA256／Gitblob／CRC及完整解碼。明暗背景原稿對照、96／34px與同43人村莊6場真Chrome比較後，v1材質／輪廓較協調，通過工程風格預審；v2不選。
+
+尚待製作端最終原稿審定、窗／煙囪點位與實際朝街入口、日夜／季節／遮擋整合；未啟用正式PNG或改任何世界規則。已成功請同一指定對話接續west／north，原15張幾何方向與8幼樹仍未接受；G01／G03與整體任務保持開放。詳細證據：[住宅原稿與實景預審](validation/house-imagegen-v021-pre-review.json)。這是部分來源驗證存檔點，程式測試沿用未變的v0.21.1，不冒稱新遊戲版本或品質全結案。

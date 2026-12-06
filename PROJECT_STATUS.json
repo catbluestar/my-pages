@@ -285,7 +285,7 @@
     "生產／經濟變更要新跑三seed10/35/60及120天；瀏覽器耐久另驗不混稱",
     "無任意人口上限，不重做整個遊戲"
   ],
-  "latestFeatureCommit": "4344d02d475055f4fc69641b5b9bb9245906e8e6",
+  "latestFeatureCommit": "b8becdb2847201fef6fa903146389b9dc3f2f669",
   "publicUrl": "https://genesis.catbluestar0416.workers.dev/",
   "completionScope": "2026-11-25 accepted seven-group backlog, including recorded performance limits; not a claim that all future v1.0 ideas are finished.",
   "followUps": [
@@ -930,15 +930,15 @@
   "goalReviewScope": "2026-12-05唯讀核對本串／保存設計／main449a82f及正式站24來源；新43人村莊與真1420人舊城實景。區分已實作、品質差距、待驗與明確暫緩案，不虛構完成百分比。",
   "publicVerification": {
     "status": "passed",
-    "scope": "v0.20village scale/readability/wayfinding and preserved existinggame",
-    "commit": "4344d02d475055f4fc69641b5b9bb9245906e8e6",
+    "scope": "v0.21.1 scene/trim/narrow-view and preserved existing game",
+    "commit": "b8becdb2847201fef6fa903146389b9dc3f2f669",
     "url": "https://genesis.catbluestar0416.workers.dev/",
     "runtimeSHA256Files": 24,
-    "chromePrograms": 21,
+    "chromePrograms": 23,
     "correctWorkerBuild": "success",
-    "evidence": "validation/village-readability-v020.json"
+    "evidence": "validation/interior-readability-v0211.json"
   },
-  "updatedAt": "2026-12-06T12:06:19.934646+08:00",
+  "updatedAt": "2026-12-06T17:13:04.714705+08:00",
   "proposals": [
     {
       "id": "future_letters",
@@ -1013,5 +1013,11 @@
     "deferredFileSection": "PRODUCT_GOALS.md D01-D04",
     "lastFullReviewDate": "2026-12-06",
     "setupScope": "This batch creates the ledger/workflow; it does not complete the remaining game-quality goals"
+  },
+  "activeArtReview": {
+    "status": "active; first imagegen representative v1 provisionally accepted for style; not enabled",
+    "sourceCommit": "6b2e1d1e60e334c731b5927853dc3b3917cee9de",
+    "evidence": "validation/house-imagegen-v021-pre-review.json",
+    "next": "creator final review and west/north, logical doorway and lighting/occlusion integration"
   }
 }

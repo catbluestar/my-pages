@@ -2,7 +2,7 @@
 
 整體狀態：進行中
 
-建立：2026-12-05；最近全面核對：2026-12-06（Asia/Taipei）。正式版v0.20.0；功能提交`4344d02d475055f4fc69641b5b9bb9245906e8e6`已在main與正確genesis Worker發布，24實際來源SHA一致，55Node／26本機Chrome／21公開Chrome／4模型等價通過。
+建立：2026-12-05；最近全面核對：2026-12-06（Asia/Taipei）。正式版v0.21.1；功能提交`b8becdb2847201fef6fa903146389b9dc3f2f669`已在main與正確genesis Worker發布，24實際來源SHA一致，55Node／28本機Chrome／23公開Chrome／4模型等價通過。
 
 **本檔是成品目標、現況、改善方法及完成狀態的唯一總表。** [差距審查](PRODUCT_GAP_REVIEW.md)保留當次觀察；[操作驗收表](PLAYER_EXPERIENCE_ACCEPTANCE.md)及validation目錄提供證據。它們不能取代本檔的整體結案判定。不得因某次版本、功能批次或文件工作完成，把尚未達標的成品目標一起結案。
 
@@ -37,7 +37,7 @@
 
 證據：[v0.21.1牆框與窄版](validation/interior-readability-v0211.json)、[v0.21工程檢查](validation/scene-polish-v021.json)、[完整美術審查與未完項](validation/art-design-v021-review.json)、[v0.20完整驗收](validation/village-readability-v020.json)、[現況審查](validation/product-gap-review-v019.json)、[美術交付](ART_DELIVERY.md)。最近核對：2026-12-06。
 
-下一步：牆框／窄版顯示已公開通過；代表east具體退修已成功送達指定ChatGPT，接續實收／品質／實景接受後再擴其餘正式素材風格與入口。15張新方向與8幼樹未接受不啟用，不因工程完成結束美術任務。
+下一步：兩版image_gen住宅與完整高解析原稿已從真GitHub提交實收，CRC／完整解碼／原生來源與6個同村Chrome場景通過；v1材質／輪廓風格預審接受，仍待製作端最終審定、入口／窗光／遮擋整合後才啟用。指定ChatGPT正接續同房型west／north；其餘15張幾何方向與8幼樹仍未接受。詳見validation/house-imagegen-v021-pre-review.json，不因單張代表稿完成結束美術任務。
 
 ## G02 — 城鎮中心
 
@@ -342,3 +342,5 @@
 - 2026-12-06 v0.21.1：G01/A10木框及A11窄版近景已完成本機實作與驗收；55Node／28Chrome、4組10天精確等價及真UI120天保留。正式修稿仍受指定對話busy阻擋，已通知並開啟原對話；全部18項狀態重查，11項仍開放。
 
 - 2026-12-06 v0.21.1公開重查：23公開Chrome、27場景與正確Worker24SHA通過；G01/A10/A11工程缺陷已修，正式15方向／8幼樹未達品質仍不啟用。代表east退修已成功送達，繼續正式素材而不結束整體任務。
+
+- 2026-12-06 image_gen代表稿：素材HEAD6b2e1d1，兩份1263×1246完整原稿與兩份96PNG皆實收；工程逐整檔hash／CRC／解碼、明暗背景原稿及6場正常43人村莊實景比較後優先v1。這是來源與風格預審，未啟用正式manifest、未改世界；G01及G03保持開放，接續真實朝街入口與整組正式修稿。

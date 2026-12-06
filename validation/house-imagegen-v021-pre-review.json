@@ -1,0 +1,223 @@
+{
+  "sourceCommit": "6b2e1d1e60e334c731b5927853dc3b3917cee9de",
+  "status": "full native PNG and high-resolution source package independently received and visually pre-reviewed",
+  "items": [
+    {
+      "id": "house-1-east-imagegen-v1.png",
+      "bytes": 17836,
+      "sha256": "6e6def904dfcb0d8f2641a1a326d3ce858212e10545166d086cc57dbd68e69d7",
+      "gitBlob": "643e3525c8c7fb3f2044c74c22e030044da28c19",
+      "bbox": [
+        7,
+        7,
+        89,
+        89
+      ],
+      "margins": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "sourcePixelsMatch": true,
+      "CRCAndFullDecode": "passed",
+      "rgbaSHA256": "2b8ae89c00e44f60fb47435634028fdc45a44b378dc3d3c273840c06154b80d5"
+    },
+    {
+      "id": "house-1-east-imagegen-v2.png",
+      "bytes": 18329,
+      "sha256": "6849366ba9b81b42ab1876ba836b207c1dbd3a0b410ba0fa2e5c9b36fa21f07c",
+      "gitBlob": "ad2c709c7c9b3c967814b8322c8280452c588b82",
+      "bbox": [
+        5,
+        7,
+        91,
+        92
+      ],
+      "margins": [
+        5,
+        7,
+        5,
+        4
+      ],
+      "sourcePixelsMatch": true,
+      "CRCAndFullDecode": "passed",
+      "rgbaSHA256": "143b5a48fa235a95874aa787cf50d804f7e2a71a1ef01a787771b84b8c0dade1"
+    }
+  ],
+  "worldRenderer": {
+    "scope": "temporary candidate-image override in real v0.21.1 renderer; no production manifest or game files changed; logical street-facing selection not yet implemented",
+    "pngs": [
+      {
+        "name": "house-1-east-imagegen-v1.png",
+        "sha256": "6e6def904dfcb0d8f2641a1a326d3ce858212e10545166d086cc57dbd68e69d7"
+      },
+      {
+        "name": "house-1-east-imagegen-v2.png",
+        "sha256": "6849366ba9b81b42ab1876ba836b207c1dbd3a0b410ba0fa2e5c9b36fa21f07c"
+      }
+    ],
+    "scenes": [
+      {
+        "label": "god-original-south",
+        "residents": 43,
+        "camera": {
+          "x": 45,
+          "y": 22,
+          "z": 1.6
+        },
+        "mode": "god",
+        "worldUnchanged": true,
+        "audit": {
+          "ready": 243,
+          "loading": 0,
+          "waiting": 0,
+          "error": 0
+        }
+      },
+      {
+        "label": "god-house-1-east-imagegen-v1",
+        "residents": 43,
+        "camera": {
+          "x": 45,
+          "y": 22,
+          "z": 1.6
+        },
+        "mode": "god",
+        "worldUnchanged": true,
+        "audit": {
+          "ready": 243,
+          "loading": 0,
+          "waiting": 0,
+          "error": 0
+        }
+      },
+      {
+        "label": "god-house-1-east-imagegen-v2",
+        "residents": 43,
+        "camera": {
+          "x": 45,
+          "y": 22,
+          "z": 1.6
+        },
+        "mode": "god",
+        "worldUnchanged": true,
+        "audit": {
+          "ready": 243,
+          "loading": 0,
+          "waiting": 0,
+          "error": 0
+        }
+      },
+      {
+        "label": "player-original-south",
+        "residents": 43,
+        "camera": {
+          "x": 45.5,
+          "y": 22.5,
+          "z": 2
+        },
+        "mode": "player",
+        "worldUnchanged": true,
+        "audit": {
+          "ready": 243,
+          "loading": 0,
+          "waiting": 0,
+          "error": 0
+        }
+      },
+      {
+        "label": "player-house-1-east-imagegen-v1",
+        "residents": 43,
+        "camera": {
+          "x": 45.5,
+          "y": 22.5,
+          "z": 2
+        },
+        "mode": "player",
+        "worldUnchanged": true,
+        "audit": {
+          "ready": 243,
+          "loading": 0,
+          "waiting": 0,
+          "error": 0
+        }
+      },
+      {
+        "label": "player-house-1-east-imagegen-v2",
+        "residents": 43,
+        "camera": {
+          "x": 45.5,
+          "y": 22.5,
+          "z": 2
+        },
+        "mode": "player",
+        "worldUnchanged": true,
+        "audit": {
+          "ready": 243,
+          "loading": 0,
+          "waiting": 0,
+          "error": 0
+        }
+      }
+    ],
+    "errors": [],
+    "httpErrors": [],
+    "status": "all six scenes independently visually reviewed; v1 preferred; no production orientation logic enabled"
+  },
+  "engineeringVisualDecision": {
+    "preferred": "v1",
+    "v1": "material/roof volume and native-world readability substantially match accepted warm thatch style; provisional style acceptance",
+    "v2": "denser vegetation/roof accents at33.6px; not selected for integration",
+    "notYetFinal": [
+      "creator final original/style review and exact window/chimney points",
+      "directional selection and actual logical entrance consistency",
+      "lighting/season/occlusion final regression after integration"
+    ]
+  },
+  "qualityAcceptedForProduction": false,
+  "enabled": false,
+  "scope": "temporary image override only; no formal manifest, PNG or world data changed",
+  "nativePNGCommit": "4eb1fd04fe058ce139327b3f7d5a4ccd3a7ffa14",
+  "recordedAt": "2026-12-06T17:10:41.381661+08:00",
+  "highResolutionSources": [
+    {
+      "path": "art-inbox/full-polish-v021/house-imagegen/source/house-1-east-imagegen-v1-original-highres.received.png",
+      "bytes": 1427064,
+      "sha256": "03ddcb50eafd18fbb0592deb706d300ea3d975d5e911013665b2055416da5c9d",
+      "gitBlob": "8d16f5fed6152e4a1f4b013fe18ec060c4854395",
+      "width": 1263,
+      "height": 1246,
+      "CRCAndCompleteDecompression": "passed",
+      "chunksReceived": 40,
+      "completeBytesBeforeAtomicWrite": true
+    },
+    {
+      "path": "art-inbox/full-polish-v021/house-imagegen/source/house-1-east-imagegen-v2-original-highres.received.png",
+      "bytes": 1491718,
+      "sha256": "a6913b521ec58e89ae0c518cd16a6e5a3e0fcc655792e90bc1240bd7c7232915",
+      "gitBlob": "21ec4e3ee6a6981708a6adb07b839e63acfc337a",
+      "width": 1263,
+      "height": 1246,
+      "CRCAndCompleteDecompression": "passed",
+      "chunksReceived": 42,
+      "completeBytesBeforeAtomicWrite": true
+    }
+  ],
+  "sourceVisualReview": {
+    "reviewer": "Codex engineering",
+    "montage": "art-completion-review-v021/imagegen-source-review/original-native-world-light-dark.png",
+    "scope": "Both exact high-resolution originals, 96px exports, 34px scale, light/dark mattes; no missing house silhouette/components observed. No formal PNG bytes changed.",
+    "creatorFinalArtReview": "requested from designated ChatGPT; pending",
+    "originalGenerationIDs": [
+      "5a170df9-5ddc-4935-970d-d155f750a738",
+      "0a55e5fb-82b7-492e-b639-54fcaecabd6f"
+    ]
+  },
+  "feedback": {
+    "status": "sent successfully",
+    "threadId": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+    "scope": "v1 preferred and material/silhouette pre-review passed; request final creator original review, exact window/chimney/door points and same-style west/north; no mass generic expansion"
+  },
+  "nextStep": "Finish source creator review and direction/lighting/occlusion integration for preferred v1; continue west/north and all remaining formal quality groups."
+}
