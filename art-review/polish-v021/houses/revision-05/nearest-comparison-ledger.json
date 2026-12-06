@@ -1,0 +1,172 @@
+{
+  "schema": "GENESIS-polish-v021-house2-house3-nearest-comparison",
+  "status": "PNG_AND_PREPARED_RGBA_COMMITTED; ENGINEERING_REAL_CHROME_PENDING",
+  "referenceBranch": "art/genesis-v09-20261122",
+  "referenceRevision05": "986a8d24cf990fe017399eebbf364cf6052fc560",
+  "targetDirectory": "art-review/polish-v021/houses/revision-05/",
+  "sourcePreparedHighresRGBAAlreadyExisting": true,
+  "sourceOriginalRGBAndLANCZOSUnchanged": true,
+  "referenceNote": "Same crop rectangle, same native bounding placement and anchor. Only resampling filter differs from prior LANCZOS; transparent pixel margin >=4. Native source copies are PNG-byte-identical to derived candidates, not the high-resolution source.",
+  "items": [
+    {
+      "id": "house-2-east-nearest",
+      "path": "/mnt/data/genesis-polish-v021/houses/revision-05/house-2-east-nearest.png",
+      "nativeSource": "/mnt/data/genesis-polish-v021/houses/revision-05/source/house-2-east-nearest-native-rgba.png",
+      "preparedSource": "/mnt/data/genesis-polish-v021/houses/revision-05/source/house-2-east-prepared-highres-rgba.png",
+      "referenceLANCZOS": "/mnt/data/genesis-polish-v021/houses/revision-05/house-2-east.png",
+      "imageMode": "RGBA",
+      "width": 96,
+      "height": 96,
+      "anchor": [
+        48,
+        96
+      ],
+      "bbox": [
+        5,
+        7,
+        91,
+        91
+      ],
+      "margins": [
+        5,
+        7,
+        5,
+        5
+      ],
+      "png": {
+        "bytes": 20736,
+        "sha256": "7c5dbb89f88b6ed1b9581f58cbc9f6dc8683fe6ada3e9a446c9d509bd90c4c09",
+        "gitBlob": "7fa91b57ec7f5dcde3010b45b35677c93f4b93d2"
+      },
+      "nativeSourceSignature": {
+        "bytes": 20736,
+        "sha256": "7c5dbb89f88b6ed1b9581f58cbc9f6dc8683fe6ada3e9a446c9d509bd90c4c09",
+        "gitBlob": "7fa91b57ec7f5dcde3010b45b35677c93f4b93d2"
+      },
+      "preparedSignature": {
+        "bytes": 2387904,
+        "sha256": "a8ece4984257f7b6fc28908f285b35b954cf58c98242e05317ecbf12ef8de8ed",
+        "gitBlob": "bcab6e8e1601723332a342e27e7d6b75fdfe6190"
+      },
+      "processing": {
+        "cropBBox": [
+          16,
+          22,
+          1229,
+          1208
+        ],
+        "scale": 0.07089859851607584,
+        "finalXY": [
+          5,
+          7
+        ],
+        "resample": "Pillow.Image.Resampling.NEAREST",
+        "sourceRGBA": true,
+        "originalLANCZOSUnchanged": true
+      },
+      "status": "CANDIDATE_ONLY_NOT_CHROME_ACCEPTED",
+      "originalLANCZOS": {
+        "path": "/mnt/data/genesis-polish-v021/houses/revision-05/house-2-east.png",
+        "signature": {
+          "bytes": 19362,
+          "sha256": "4769b6099c76acf38b98e26855b81e86bda5221858f7a1d4fdccec599658b2ba",
+          "gitBlob": "b329d3b257a9213aad5daba38c9826197dde0668"
+        }
+      },
+      "worldComparison": {
+        "worldScale": 48,
+        "left": "original LANCZOS file rendered NEAREST to world size",
+        "right": "new NEAREST file rendered NEAREST to world size"
+      },
+      "candidateNotEnabled": true,
+      "visualReview": "NEAREST source is visibly more pixel-sharp but contains noticeably blockier thatch/tile/stones and potential aliasing at 48px/72px; do not preselect over LANCZOS. Requires independent real Chrome comparison.",
+      "binaryCommit": "1c9c209d1b66098983def8c56a511fc1ccda2e3d",
+      "pngPathGitHub": "art-review/polish-v021/houses/revision-05/house-2-east-nearest.png",
+      "nativeSourcePathGitHub": "art-review/polish-v021/houses/revision-05/source/house-2-east-nearest-native-rgba.png",
+      "preparedSourcePathGitHub": "art-review/polish-v021/houses/revision-05/source/house-2-east-prepared-highres-rgba.png",
+      "localPreparedRGBAConfirmedFromSHA": true
+    },
+    {
+      "id": "house-3-east-nearest",
+      "path": "/mnt/data/genesis-polish-v021/houses/revision-05/house-3-east-nearest.png",
+      "nativeSource": "/mnt/data/genesis-polish-v021/houses/revision-05/source/house-3-east-nearest-native-rgba.png",
+      "preparedSource": "/mnt/data/genesis-polish-v021/houses/revision-05/source/house-3-east-prepared-highres-rgba.png",
+      "referenceLANCZOS": "/mnt/data/genesis-polish-v021/houses/revision-05/house-3-east.png",
+      "imageMode": "RGBA",
+      "width": 96,
+      "height": 96,
+      "anchor": [
+        48,
+        96
+      ],
+      "bbox": [
+        5,
+        9,
+        91,
+        91
+      ],
+      "margins": [
+        5,
+        9,
+        5,
+        5
+      ],
+      "png": {
+        "bytes": 20039,
+        "sha256": "dd49fafbfd9cee52687011f114f21ba9f4987aa7080d02bebedaa5bce6310fe8",
+        "gitBlob": "6bcec2867e5f1986151b6266a2c15d7fc12f8dab"
+      },
+      "nativeSourceSignature": {
+        "bytes": 20039,
+        "sha256": "dd49fafbfd9cee52687011f114f21ba9f4987aa7080d02bebedaa5bce6310fe8",
+        "gitBlob": "6bcec2867e5f1986151b6266a2c15d7fc12f8dab"
+      },
+      "preparedSignature": {
+        "bytes": 1966888,
+        "sha256": "fa959d9de07490127dcd1a7ff71807d758a0e4817c00466183c14c5f9a3f3744",
+        "gitBlob": "d34ec4ddd874426969ab357ae46b12d249aa901e"
+      },
+      "processing": {
+        "cropBBox": [
+          37,
+          32,
+          1224,
+          1157
+        ],
+        "scale": 0.07245155855096883,
+        "finalXY": [
+          5,
+          9
+        ],
+        "resample": "Pillow.Image.Resampling.NEAREST",
+        "sourceRGBA": true,
+        "originalLANCZOSUnchanged": true
+      },
+      "status": "CANDIDATE_ONLY_NOT_CHROME_ACCEPTED",
+      "originalLANCZOS": {
+        "path": "/mnt/data/genesis-polish-v021/houses/revision-05/house-3-east.png",
+        "signature": {
+          "bytes": 18489,
+          "sha256": "e028b16e72fc1c9163b7663ac4d4e402d495d55d7ac76b61cc1d82307780fc1c",
+          "gitBlob": "00b8bfc74680c29c0a3e90547e2a00339e9d92a8"
+        }
+      },
+      "worldComparison": {
+        "worldScale": 72,
+        "left": "original LANCZOS file rendered NEAREST to world size",
+        "right": "new NEAREST file rendered NEAREST to world size"
+      },
+      "candidateNotEnabled": true,
+      "visualReview": "NEAREST source is visibly more pixel-sharp but contains noticeably blockier thatch/tile/stones and potential aliasing at 48px/72px; do not preselect over LANCZOS. Requires independent real Chrome comparison.",
+      "binaryCommit": "1c9c209d1b66098983def8c56a511fc1ccda2e3d",
+      "pngPathGitHub": "art-review/polish-v021/houses/revision-05/house-3-east-nearest.png",
+      "nativeSourcePathGitHub": "art-review/polish-v021/houses/revision-05/source/house-3-east-nearest-native-rgba.png",
+      "preparedSourcePathGitHub": "art-review/polish-v021/houses/revision-05/source/house-3-east-prepared-highres-rgba.png",
+      "localPreparedRGBAConfirmedFromSHA": true
+    }
+  ],
+  "acceptance": "NOT_ENGINEERING_ACCEPTED / COMPARE_AT_REAL_WORLD_SIZE",
+  "binaryCommit": "1c9c209d1b66098983def8c56a511fc1ccda2e3d",
+  "remoteOriginalBytesVerified": true,
+  "remoteBinaryPathsChecked": 6
+}
