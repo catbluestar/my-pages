@@ -1,7 +1,7 @@
 # my-pages
 [開啟 GENESIS](https://genesis.catbluestar0416.workers.dev/)
 
-目前工程版：v0.21.0；場景修整已完成本機驗收，公開驗收進行中；整體美術仍依 PRODUCT_GOALS.md 持續改善。
+目前工程版：v0.21.1；八室內木框與窄版近景完成本機驗收，正式站目前v0.21.0。整體美術依 PRODUCT_GOALS.md 持續改善。
 
 ## GENESIS 專案文件
 

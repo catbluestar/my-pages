@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');const {run,el}=require('./helpers/game-vm.cjs')();
 (async()=>{
 assert.equal(run('new Set(world.filter(t=>t.type==="farm").map(t=>t.cropId)).size'),10);
-assert.equal(run('snapshot().gameVersion'),'0.21.0');
+assert.equal(run('snapshot().gameVersion'),'0.21.1');
 // Real player harvest: every crop, no double stock, actual fodder inventory.
 run("mode='player';player.x=25;player.y=12;player.energy=100;player.food=0;player.feed=0");
 for(const id of run('Object.keys(GenesisAgriculture.crops)')){

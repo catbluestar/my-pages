@@ -239,3 +239,5 @@ art-browser與art-crops均未設ART_ALLOW_PENDING；全庫218PNG／775來源及�
 從素材add360d實收forest v3的20檔52065bytes（8PNG+8RGBA原稿等），全部blob／SHA／CRC／像素／安全邊／高度比通過，但葉簇／樹皮細節未與成熟樹一致，不啟用。從f17bf27實收house東西北12檔49990bytes，來源／技術通過，但風格與北入口不一致，未啟用；[第一稿審查](validation/house-directions-v021-first-review.json)。原稿保留在真實素材分支與工作區art-inbox，沒有冒稱新圖已正式採用。
 
 正式修稿只在指定「圖書館素材上傳驗證」：規格見[完整工作單](art-review/requests/polish-v021.md)。剩餘人物／冬裝身份、搬運工、農牧、物流及表面材質一致性持續開放，依[總表G01](PRODUCT_GOALS.md)驗收，不以檔案數／版本發布湊完成。
+
+2026-12-06追加：素材8937ed1新增二三級住宅／麵包店／鐵匠鋪12張方向及原稿等42檔237584bytes全部完整實收；累計15方向54檔287574bytes，原生來源技術通過，通用房型／材質與北入口不一致，未接受未啟用。工程v0.21.1完成八室內木框與窄版顯示，仍不自行繪製正式PNG。完整審查：validation/house-directions-v021-expanded-review.json；工程驗收：validation/interior-readability-v0211.json。

@@ -77,6 +77,10 @@ function restoreGodView() {
   if(godCamera)cam=godCamera;
   godCamera=null;
 }
+function playerViewZoom(){
+ const width=canvas.getBoundingClientRect?.().width||960;
+ return width<600?clamp(1200/Math.max(1,width),2,3):2;
+}
 
 function toggleWorldMode() {
   if(jumping||transitioning||simulationBusy)return false;
@@ -84,11 +88,12 @@ function toggleWorldMode() {
   if(mode==='player')return cameraTransition('ascent','返回上帝視角',godCamera||{x:player.x,y:player.y,z:.85},restoreGodView);
   const landing=playerLanding();if(!landing){playerMessage('目前沒有可降臨的通路，請先整理陸地或道路。');return false}
   const originalCamera={...cam};player.x=landing.x;player.y=landing.y;motion.reset();
-  return cameraTransition('descent','降臨 · '+(cities[cityAt(player.x,player.y)]?.name||'世界'),{x:player.x+.5,y:player.y+.5,z:2},()=>{
+  const landingCamera={x:player.x+.5,y:player.y+.5,z:playerViewZoom()};
+  return cameraTransition('descent','降臨 · '+(cities[cityAt(player.x,player.y)]?.name||'世界'),landingCamera,()=>{
     godCamera=originalCamera;
     mode='player';
     motion.reset();
-    cam={x:player.x+.5,y:player.y+.5,z:2};
+    cam={...landingCamera};
     if(landing.relocated)playerMessage('原位置已被阻擋，已降臨至附近可行走的通路。');
   });
 }
@@ -142,13 +147,27 @@ else if(type==='wardrobe'){piece(x+10,y+8,w-20,h-22,'#866247');piece(x+w/2-2,y+1
 else{let cols=Math.max(2,Math.floor(w/28));for(let row=0;row<2;row++){let yy=y+10+row*(h-19)/2;piece(x+7,yy+(h-19)/2-5,w-14,5,dark);for(let j=0;j<cols;j++){let xx=x+12+j*(w-24)/cols,cc=type==='bread'?['#e6bd77','#c98a47']:type==='tools'?['#aeb5b8','#6c777a']:type==='books'?['#a35e50','#5c8091','#ccb16e','#789165']:type==='fabric'||type==='cloth'?['#b8749c','#82a4b0','#e6c59a']:type==='produce'||type==='goods'?['#779c4b','#d78c55','#ccb45e']:['#d9c19a','#9e7650'];piece(xx,yy+4,Math.max(6,(w-24)/cols-7),Math.max(8,(h-19)/2-10),cc[(j+row)%cc.length]);piece(xx+2,yy+6,3,8,'#ffffff33')}}}}
 function roomPerson(x,y,c,highlight=false,entity=null){let m=entity===room?indoorMotion.sample(entity,performance.now(),180,false):{x,y,moving:false,direction:'down'},px=m.x*I,py=m.y*I;if(sprite(entity,px,py,I,m.moving,m.direction)){if(highlight){ctx.strokeStyle='#f7dfa2';ctx.strokeRect(px+5,py+3,I-10,I-6)}return}piece(px+12,py+39,24,5,'#493b3366');piece(px+16,py+7,16,16,'#e9c09a');piece(px+15,py+5,18,6,'#684a35');piece(px+13,py+23,22,14,c);piece(px+16,py+36,6,7,'#403c38');piece(px+26,py+36,6,7,'#403c38');piece(px+18,py+16,3,3,'#514238');piece(px+28,py+16,3,3,'#514238');if(highlight){ctx.strokeStyle='#f7dfa2';ctx.strokeRect(px+5,py+3,I-10,I-6)}}
 function interiorDecor(type,d){const tile=(x,y,w,h,c)=>piece(x,y,w,h,c);for(let x=38;x<900;x+=48){tile(x,74,30,3,'#ffffff18');tile(x+7,76,20,3,'#5a463333')}if(type==='school'){tile(320,12,112,55,'#705c3f');tile(326,18,100,43,'#4e725e');for(let y=25;y<55;y+=9)tile(337,y,55+(y%3)*8,2,'#d4dfb5');tile(422,55,7,6,'#e2d3a2')}else if(type==='clinic'){tile(520,18,80,48,'#6b8b7d');tile(525,23,70,38,'#ebead8');tile(554,29,12,27,'#568d77');tile(545,37,30,12,'#568d77')}else{for(let x of [290,650]){tile(x,30,22,34,d.trim);tile(x+5,35,12,18,'#ebcb82');tile(x+8,38,6,12,'#fff0b4');tile(x+1,63,20,4,'#8a6846')}}for(let x of [49,878]){tile(x,488,26,25,'#705642');tile(x+7,476,12,14,'#5d8c53');tile(x+2,480,23,8,'#789c5f')}}
+const interiorTrimSurfaces=new WeakMap();
+function interiorTrimSurface(asset,vertical){
+ const {image,def}=asset,strip=Math.min(16,def.frameHeight),key=[def.sourceX||0,def.sourceY||0,def.frameWidth,strip,vertical].join(',');
+ let variants=interiorTrimSurfaces.get(image);if(!variants){variants=new Map();interiorTrimSurfaces.set(image,variants)}
+ if(variants.has(key))return variants.get(key);
+ // Trim is a repeatable material, not a foreground object. Its upper wood
+ // strip forms continuous beams; the atlas's lower backing color is not a wall.
+ const texture=document.createElement('canvas');texture.width=vertical?strip:def.frameWidth;texture.height=vertical?def.frameWidth:strip;
+ const g=texture.getContext('2d');g.imageSmoothingEnabled=false;if(vertical){g.translate(strip,0);g.rotate(Math.PI/2)}
+ g.drawImage(image,def.sourceX||0,def.sourceY||0,def.frameWidth,strip,0,0,def.frameWidth,strip);
+ if(variants.size>=4)variants.clear();variants.set(key,texture);return texture;
+}
 function tileInterior(shop,slot,x,y,width,height,size=I){
  const image=assets.get('interiors',shop+'-'+slot);if(!image)return false;
- const {def}=image,h=size*def.frameHeight/def.frameWidth;
+ const {def}=image,vertical=slot==='trim'&&height>width,texture=slot==='trim'?interiorTrimSurface(image,vertical):image.image;
+ const sw=slot==='trim'?texture.width:def.frameWidth,sh=slot==='trim'?texture.height:def.frameHeight;
+ const w=vertical?size*sw/sh:size,h=vertical?size:size*sh/sw;
  ctx.save();ctx.beginPath();ctx.rect(x,y,width,height);ctx.clip();
  // Adjacent surfaces share backing-pixel boundaries just like outdoor chunks.
  // Unrounded48px tiles can otherwise leave pale seams on a1035px canvas.
- for(let yy=y;yy<y+height;yy+=h)for(let xx=x;xx<x+width;xx+=size)drawWorldImage(image.image,def.sourceX||0,def.sourceY||0,def.frameWidth,def.frameHeight,xx,yy,size,h);
+ for(let yy=y;yy<y+height;yy+=h)for(let xx=x;xx<x+width;xx+=w)drawWorldImage(texture,slot==='trim'?0:def.sourceX||0,slot==='trim'?0:def.sourceY||0,sw,sh,xx,yy,w,h);
  ctx.restore();return true;
 }
 function drawInterior(){

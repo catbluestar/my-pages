@@ -5,25 +5,23 @@
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
   "status": "active",
   "currentBatch": {
-    "id": "v0.21.0-scene-polish",
-    "status": "local complete; public pending; overall art work active",
+    "id": "v0.21.1-interior-and-narrow-view",
+    "status": "local complete; public pending; whole art task active",
     "requestedDate": "2026-12-06",
     "goalIds": [
       "G01",
       "G03",
+      "G08",
       "G14",
       "G18"
     ],
-    "baseCommit": "9032703dfefce74e0d31f3a13c652f31ae86be04",
+    "baseCommit": "b998bd94969d393728aaf2db35fffded33b79065",
     "scope": [
-      "existing grass/sand boundary composition and seasonal road underlay, native road palette preserved",
-      "alpha-based foreground building reveal, compatible visual preference",
-      "interior pixel-boundary tiling, no atlas seams at three fractional backing widths",
-      "source-coordinate window glow at object depth, no floating tile rectangles; subtle indoor night shade",
-      "diagonal streamed visual cache invalidation, each affected chunk stamped once",
-      "file-origin readback SecurityError fallback preserves original roads and game loop"
+      "8room trim uses exact accepted32x16 wood strip, rotated90degrees for upright beams; no backing-color blocks",
+      "bounded trim material cache with source-region identity, all foreground furniture still whole PNG",
+      "narrow player entry/load default zoom2–3,390px yields3; preserve zoom controls, player/world and exact God camera"
     ],
-    "evidence": "validation/scene-polish-v021.json"
+    "evidence": "validation/interior-readability-v0211.json"
   },
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "items": [

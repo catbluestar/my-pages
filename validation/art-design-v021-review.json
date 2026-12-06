@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "recordedAt": "2026-12-06T16:08:49.791523+08:00",
+  "recordedAt": "2026-12-06T16:31:49.795986+08:00",
   "status": "active; not overall art acceptance",
   "baseCommit": "9032703dfefce74e0d31f3a13c652f31ae86be04",
   "reviewed": {
@@ -343,26 +343,44 @@
       "id": "A10",
       "kind": "engineering",
       "issue": "室內水平trim原材質沿直立牆柱平鋪，露出灰色底段，畫框方向不自然",
-      "state": "next engineering step after first verified publication",
-      "evidence": "27-scene matrix, market/tailor/bakery borders"
+      "state": "verified locally in0.21.1; public pending",
+      "evidence": "validation/interior-readability-v0211.json"
     },
     {
       "id": "A11",
       "kind": "engineering",
       "issue": "390px降臨預設視野人物仍偏小，需提高入場時的近景清晰度並保持縮放控制及原上帝鏡頭",
-      "state": "next engineering step after first verified publication"
+      "state": "verified locally in0.21.1; public pending",
+      "evidence": "validation/interior-readability-v0211.json"
     }
   ],
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "artBlocker": {
     "initialRequest": "only text until follow-up activated production",
-    "currentStatus": "designated ChatGPT active; first12files/49990bytes received and independently rejected on style/north-entry consistency",
-    "feedbackDelivery": "first rejection send declined: ChatGPT already responding; preserve and deliver after current response",
-    "independentEngineeringContinuing": true
+    "currentStatus": "ChatGPT continues producing candidates; first15PNG/54deliveryfiles fully received, all native/source checks passed but quality not accepted",
+    "feedbackDelivery": "Two attempted review messages rejected: already responding; manual idle notification sent",
+    "independentEngineeringContinuing": true,
+    "userAction": "Exact designated conversation opened via navigate_to_codex_page after user could not find it"
   },
   "scopeLimits": [
     "Clock/weather matrix explicitly changes presentation fixtures, not evidence of new natural seasons",
     "930 source frames include fallback/reference files; not930newformalassets",
     "No source PNG has been repainted, recompressed or enabled on the basis of technical checks alone"
+  ],
+  "candidateReceipts": [
+    {
+      "commit": "f17bf27b79f8ded08769c86ba724478b52884e82",
+      "images": 3,
+      "files": 12,
+      "bytes": 49990,
+      "qualityAccepted": false
+    },
+    {
+      "commit": "8937ed100e2517d94d39e4efd06b00c5cb62123c",
+      "images": 12,
+      "files": 42,
+      "bytes": 237584,
+      "qualityAccepted": false
+    }
   ]
 }
