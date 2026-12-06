@@ -262,3 +262,10 @@ constructionCandidates在密集世界合併WorldIndex的grass／必要tree座標
 worldTransition只存執行期呈現資料；900ms鏡頭插值、略過與減少動態效果不得暫停或重置世界。普通室內fade需先實際paint才切換；token防止舊動畫覆蓋新世界。過場可保留方向按住狀態，放開即取消；交易／存檔／輸入焦點及失焦清除按鍵。重複keydown由held表去重，不能直接丟掉所有repeat而使過場按鍵永遠無效。指標以pointerId持有方向，放開不可誤取消另一個鍵盤鍵。返回控制按鈕不能因focusin立即隱藏而收不到click。
 
 降臨落點僅尋找既有可行走通路，不憑空造地、補資源或掃虛擬全世界。玩家步行動畫用呈現時間，世界暫停仍可移動；NPC時計照原規則。新實際Chrome測試player-controls-browser與player-life-journey-browser使用真實按鈕／鍵盤／觸控輸入；自然1420人備份以正常匯入UI讀取，步行到既有店鋪，不注入mode、傳送角色或免費金錢。
+
+
+## v0.20 村莊導覽及街景呈現
+
+villageGuide在player-life.js僅存執行期指路／選單，不能寫入snapshot、消耗世界亂數、搬動角色或改物資。只以walk／既有城市與服務資料找路，4096訪問預算；串流不得配置虛擬W×H。快取依世界／地形revision／目標與玩家位置失效，讀檔／init清除；實際店主／營業／庫存保持即時，不憑空提供可交易承諾。導覽在跳躍鎖內，標記帶回地圖但不傳送玩家。
+
+villageLabels在render.js統一排版核心／街名／商店／倉庫／E提示，優先目標與核心，防重疊／越界並保護角色；限制標示／文字寬快取數，避免每幀全城商店掃描。原PNG完整且顯示比例與占地分開；不得為辨識度自行改畫正式素材。tests/village-readability-integration及village-guide-browser驗世界不變、有界指路、正常43人及真1420人／390px完整操作；舊v0.19操作回歸仍必須保留。

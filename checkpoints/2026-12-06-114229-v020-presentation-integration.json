@@ -1,0 +1,26 @@
+{
+  "phase": "prototype village scale/labels/wayfinding implemented; Node invariants passed; full actual journey retesting",
+  "verified": [
+    "main與工程基線bd71f79的全部662blob核對後保留不可變副本；原入口／部署及全部PNG保持",
+    "已以正常UI10天12→43人村莊和真1420人舊城留下修改前／初版畫面對照，無人工加人或投放資源",
+    "新增現有通路的有界指路、城鎮／服務導覽、下一步提示；街景文字統一按優先避讓，窄版與桌面有不同標示數量；初級住宅沿用完整PNG等比調整",
+    "village-readability-integration與原player-experience-integration通過：完整世界不變、標示不重疊／不越界、房屋錨點／占地保持、阻路／遠距／串流路線有界、新世界清理及2010G守恆",
+    "正在以實際導覽按鈕／WASD／E進店付款與讀回續玩查驗；已修正切換後導覽舊提示未立即更新"
+  ],
+  "evidence": [
+    "village-readability-review-v020/baseline-scenes/public-observation.json",
+    "village-readability-review-v020/revised-scenes/public-observation.json",
+    "tests/village-readability-integration.cjs"
+  ],
+  "nextStep": "完成真UI村莊導覽旅程與390px、大城標示驗收，修正後凍結來源，完整回歸／模型等價，工程保存及main／實際Worker公開驗證；更新PRODUCT_GOALS但不清除尚未完成項目。",
+  "limitations": [
+    "本批仍在本機開發，尚未提交或正式發布",
+    "正式美術材質／新朝向候選仍需指定ChatGPT品質接受；本批沒有新PNG或世界規則改動",
+    "全部12個開放目標未因本批程式初步通過而整體結案"
+  ],
+  "schemaVersion": 1,
+  "id": "2026-12-06-114229-v020-presentation-integration",
+  "recordedAt": "2026-12-06T11:42:29.651717+08:00",
+  "baseMain": "bd71f79db91ed31c6a16a57f78655aedad3ca58c",
+  "engineeringHead": "bd71f79db91ed31c6a16a57f78655aedad3ca58c"
+}

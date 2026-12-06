@@ -27,7 +27,7 @@ function indoorNPC(n,sample=null){
  return !!(home&&homeIndoorActions.has(n.action)&&inside(home.x,home.y)&&at(home.x,home.y)?.type==='house'&&adjacent(n,home)&&!sample?.moving);
 }
 function hideSceneTransition(){const fade=$('sceneFade');fade.classList.remove('visible');fade.replaceChildren();fade.setAttribute('aria-hidden','true');fade.removeAttribute?.('role');fade.style.removeProperty?.('--arrival-progress')}
-function clearRoom(){playerShopCache=null;playerInput.clear();transitionToken++;transitioning=false;worldTransition=null;room=null;roomMessage='';openShop=null;shopSignature='';if($('shop').open)$('shop').close();hideSceneTransition()}
+function clearRoom(){resetVillageGuide();playerShopCache=null;playerInput.clear();transitionToken++;transitioning=false;worldTransition=null;room=null;roomMessage='';openShop=null;shopSignature='';if($('shop').open)$('shop').close();hideSceneTransition()}
 function presentationFrame(callback){if(window.requestAnimationFrame)return window.requestAnimationFrame(callback);return setTimeout(()=>callback(performance.now()),16)}
 function paintedFrame(){return new Promise(resolve=>presentationFrame(()=>presentationFrame(resolve)))}
 async function sceneTransition(label,change){
@@ -35,7 +35,7 @@ async function sceneTransition(label,change){
  const fade=$('sceneFade');fade.classList.remove('world-flight');fade.textContent=label;fade.setAttribute('aria-hidden','false');fade.setAttribute('role','status');fade.classList.add('visible');
  try{
   await paintedFrame();await new Promise(r=>setTimeout(r,250));if(token!==transitionToken)return false;
-  change();draw();controls();fade.classList.remove('visible');await new Promise(r=>setTimeout(r,250));if(token!==transitionToken)return false;return true;
+  change();controls();refresh();draw();fade.classList.remove('visible');await new Promise(r=>setTimeout(r,250));if(token!==transitionToken)return false;return true;
  }catch(error){if(token===transitionToken){({mode,room,cam,godCamera}=before);note('場景切換未完成，已保留原位置');playerMessage('切換未完成，請再試一次。')}return false}
  finally{if(token===transitionToken){transitioning=false;hideSceneTransition();canvas.focus({preventScroll:true});renderPlayerExperienceUI()}}
 }
@@ -66,7 +66,7 @@ function cameraTransition(kind,label,to,change){
     worldTransition.progress=progress;for(const key of ['x','y','z'])cam[key]=from[key]+(to[key]-from[key])*ease;
     fade.style.setProperty?.('--arrival-progress',String(progress));
     if(progress<1){presentationFrame(frame);return}
-    change();worldTransition=null;transitioning=false;hideSceneTransition();controls();draw();canvas.focus({preventScroll:true});renderPlayerExperienceUI();resolve(true);
+    change();worldTransition=null;transitioning=false;hideSceneTransition();controls();refresh();draw();canvas.focus({preventScroll:true});renderPlayerExperienceUI();resolve(true);
    }catch(error){({mode,room,cam,godCamera}=before);worldTransition=null;transitioning=false;playerInput.clear();hideSceneTransition();controls();canvas.focus({preventScroll:true});playerMessage('視角切換未完成，原世界已保留，請重試。');resolve(false)}
   };
   presentationFrame(frame);

@@ -1,0 +1,494 @@
+{
+  "schemaVersion": 1,
+  "version": "0.20.0",
+  "scope": "Existing village scale/readability and contextual service-wayfinding; no new formal art or simulation rules",
+  "status": "frozen local product journeys/model equality passed; full regression/public pending",
+  "baseCommit": "bd71f79db91ed31c6a16a57f78655aedad3ca58c",
+  "goalIds": [
+    "G01",
+    "G02",
+    "G03",
+    "G12"
+  ],
+  "runtimeSHA256": {
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "js/chunks.js": "ee946b58cbdfe98c7691cda64874568adf894d451d6f321cd034e69fa4134e42",
+    "js/city.js": "e6deda293be927f6f326844d75e78c3ec62f9ba999c92905e01b4153a2af4bc1",
+    "js/civilization.js": "fa727d31f908b75c9f65390b3293014f014c125e7edb9e79ac190de0ad17ad0a",
+    "js/clock.js": "aa96de6e79485c6e7f2363f7ddc8866e1e812ff7ca9d30435a55f6c9f0cd95cb",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/economy.js": "9669f7badbbe84aaeacc02f363d831b9bea2bd78d8e85d0a900c411653ea4a86",
+    "js/game.js": "6e4f54f4969a0cbf26b572fc8fac3d1eedbfdf126d28c189e429bc36ea855302",
+    "js/input.js": "5329efe34472e1816da89cfdbec33c343b3481c7cec2285cba0585a58b3bad95",
+    "js/interface.js": "b0b3e627250a81a2a54a272a83c0b1f256ad160c160fba9e2090f3b2c655fd1f",
+    "js/motion.js": "aeb66655755360d102af03ca58cfe90a8ad07743080b3d1abe6d50c089334d97",
+    "js/player-life.js": "78cbaa69731e9a49de5a9a721527a4c0eafb7f08759d5be7d25209ee3219fd30",
+    "js/regions.js": "486c186ec5574e300759abbda0dd619a23eda2d300ec66626ea33c7038ff69af",
+    "js/render.js": "be29f98cb3b2020d287d7ff5584c8996b6c44489da0c7f404e8d14b8e311949d",
+    "js/scenes.js": "057c76fb2bdff5195d76009b82c7102ebbaf923221c765508bd87c7f52db7b44",
+    "js/simulation.js": "7c3d3ed3a32c8b2e37eea8ed452bb0e7ca9c080b2948bb5e83d002e32b4c65e3",
+    "js/storage.js": "f4f9df60fa9899ac725e09974fa3dc685f5ebd7b48cb1b900ee2ef6e1d0b06ee",
+    "js/village.js": "ce20b39d06fd0b1795726e156534d8a63215a61feb788d4423ee1b6f7a4ef6a7",
+    "js/world-index.js": "042c53918f270ac06782d59935901f1e6cf24679903fe477fdd39bda79429bdf",
+    "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+    "assets/manifest.js": "2873ab7812f63ca4c28cac403bc791c356be1367af349ed3593b0e05db2ecbdd",
+    "styles/game.css": "ce2cace169580c06a74bc5e3072506cd7350efac70cd22d749422df9736b2d7a",
+    "index.html": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76"
+  },
+  "localProductJourney": {
+    "source": "http://127.0.0.1:62837",
+    "normalVillage": {
+      "residents": 43,
+      "hubs": [
+        {
+          "id": "capital-hub-1",
+          "name": "工坊市集",
+          "x": 47,
+          "y": 24,
+          "well": {
+            "x": 47,
+            "y": 24
+          },
+          "size": 3,
+          "primary": true,
+          "active": true,
+          "openedAt": 288,
+          "visits": 81,
+          "marketVisits": 67,
+          "industryDetail": {
+            "x": 50,
+            "y": 25
+          }
+        }
+      ],
+      "valid": true,
+      "cash": 2010
+    },
+    "approach": {
+      "id": "bakery",
+      "path": [
+        {
+          "x": 45,
+          "y": 22
+        },
+        {
+          "x": 46,
+          "y": 22
+        },
+        {
+          "x": 47,
+          "y": 22
+        },
+        {
+          "x": 48,
+          "y": 22
+        },
+        {
+          "x": 49,
+          "y": 22
+        }
+      ],
+      "visited": 23
+    },
+    "purchase": {
+      "before": {
+        "gold": 10,
+        "bread": 0,
+        "cash": 207,
+        "stock": 28,
+        "price": 4
+      },
+      "after": {
+        "gold": 6,
+        "bread": 1,
+        "cash": 211,
+        "stock": 27
+      }
+    },
+    "restored": {
+      "residents": 43,
+      "bread": 1,
+      "gold": 6
+    },
+    "largeCityLabels": [
+      {
+        "id": "hub:capital-hub-1",
+        "text": "翠河城 · 工坊市集（老街）",
+        "kind": "center",
+        "priority": 90,
+        "color": "#fff0cf",
+        "font": 12.1,
+        "width": 173.22725581395346,
+        "height": 20.472093023255816,
+        "anchorX": 682.8,
+        "anchorY": 308.1,
+        "distance": 9.375,
+        "x": 596.1863720930232,
+        "y": 287.6279069767442
+      },
+      {
+        "id": "hub:capital-hub-2",
+        "text": "西北第2街坊廣場",
+        "kind": "center",
+        "priority": 70,
+        "color": "#fff0cf",
+        "font": 12.1,
+        "width": 105.3376631625863,
+        "height": 20.472093023255816,
+        "anchorX": 152.39999999999992,
+        "anchorY": 120.9,
+        "distance": 13.625,
+        "x": 99.73116841870677,
+        "y": 100.4279069767442
+      },
+      {
+        "id": "shop:888,144",
+        "text": "旅館",
+        "kind": "shop",
+        "priority": 45,
+        "color": "#fff0cf",
+        "font": 10.2,
+        "width": 33.42325581395349,
+        "height": 18.572093023255814,
+        "anchorX": 526.8,
+        "anchorY": 260,
+        "distance": 2.833333333333334,
+        "x": 510.0883720930232,
+        "y": 241.4279069767442
+      },
+      {
+        "id": "shop:792,48",
+        "text": "裁縫店",
+        "kind": "shop",
+        "priority": 45,
+        "color": "#fff0cf",
+        "font": 10.2,
+        "width": 43.623255813953485,
+        "height": 18.572093023255814,
+        "anchorX": 401.99999999999994,
+        "anchorY": 135.20000000000002,
+        "distance": 5.166666666666667,
+        "x": 380.1883720930232,
+        "y": 116.6279069767442
+      },
+      {
+        "id": "shop:768,192",
+        "text": "麵包店",
+        "kind": "shop",
+        "priority": 45,
+        "color": "#fff0cf",
+        "font": 10.2,
+        "width": 43.623255813953485,
+        "height": 18.572093023255814,
+        "anchorX": 370.79999999999995,
+        "anchorY": 322.40000000000003,
+        "distance": 6.833333333333334,
+        "x": 348.9883720930232,
+        "y": 303.8279069767442
+      },
+      {
+        "id": "shop:984,168",
+        "text": "市集",
+        "kind": "shop",
+        "priority": 45,
+        "color": "#fff0cf",
+        "font": 10.2,
+        "width": 33.42325581395349,
+        "height": 18.572093023255814,
+        "anchorX": 651.5999999999999,
+        "anchorY": 291.2,
+        "distance": 7.833333333333334,
+        "x": 634.8883720930231,
+        "y": 248.05581395348835
+      },
+      {
+        "id": "shop:672,96",
+        "text": "鐵匠鋪",
+        "kind": "shop",
+        "priority": 45,
+        "color": "#fff0cf",
+        "font": 10.2,
+        "width": 43.623255813953485,
+        "height": 18.572093023255814,
+        "anchorX": 245.99999999999991,
+        "anchorY": 197.6,
+        "distance": 8.166666666666668,
+        "x": 224.18837209302316,
+        "y": 179.0279069767442
+      },
+      {
+        "id": "shop:1032,72",
+        "text": "鐵匠鋪",
+        "kind": "shop",
+        "priority": 45,
+        "color": "#fff0cf",
+        "font": 10.2,
+        "width": 43.623255813953485,
+        "height": 18.572093023255814,
+        "anchorX": 714,
+        "anchorY": 166.4,
+        "distance": 9.166666666666668,
+        "x": 692.1883720930233,
+        "y": 147.8279069767442
+      },
+      {
+        "id": "shop:792,288",
+        "text": "旅館",
+        "kind": "shop",
+        "priority": 45,
+        "color": "#fff0cf",
+        "font": 10.2,
+        "width": 33.42325581395349,
+        "height": 18.572093023255814,
+        "anchorX": 401.99999999999994,
+        "anchorY": 447.2,
+        "distance": 9.833333333333334,
+        "x": 385.2883720930232,
+        "y": 428.62790697674416
+      },
+      {
+        "id": "shop:960,264",
+        "text": "學校",
+        "kind": "shop",
+        "priority": 45,
+        "color": "#fff0cf",
+        "font": 10.2,
+        "width": 33.42325581395349,
+        "height": 18.572093023255814,
+        "anchorX": 620.4,
+        "anchorY": 416,
+        "distance": 10.833333333333334,
+        "x": 603.6883720930232,
+        "y": 397.42790697674417
+      },
+      {
+        "id": "shop:1128,120",
+        "text": "裁縫店",
+        "kind": "shop",
+        "priority": 45,
+        "color": "#fff0cf",
+        "font": 10.2,
+        "width": 43.623255813953485,
+        "height": 18.572093023255814,
+        "anchorX": 838.8,
+        "anchorY": 228.8,
+        "distance": 11.833333333333332,
+        "x": 816.9883720930233,
+        "y": 210.2279069767442
+      },
+      {
+        "id": "shop:672,216",
+        "text": "裁縫店",
+        "kind": "shop",
+        "priority": 45,
+        "color": "#fff0cf",
+        "font": 10.2,
+        "width": 43.623255813953485,
+        "height": 18.572093023255814,
+        "anchorX": 245.99999999999991,
+        "anchorY": 353.6,
+        "distance": 11.833333333333334,
+        "x": 224.18837209302316,
+        "y": 335.0279069767442
+      },
+      {
+        "id": "shop:576,72",
+        "text": "圖書館",
+        "kind": "shop",
+        "priority": 45,
+        "color": "#fff0cf",
+        "font": 10.2,
+        "width": 43.623255813953485,
+        "height": 18.572093023255814,
+        "anchorX": 121.19999999999992,
+        "anchorY": 166.4,
+        "distance": 13.166666666666668,
+        "x": 99.38837209302318,
+        "y": 147.8279069767442
+      },
+      {
+        "id": "shop:1056,240",
+        "text": "麵包店",
+        "kind": "shop",
+        "priority": 45,
+        "color": "#fff0cf",
+        "font": 10.2,
+        "width": 43.623255813953485,
+        "height": 18.572093023255814,
+        "anchorX": 745.1999999999999,
+        "anchorY": 384.8,
+        "distance": 13.833333333333334,
+        "x": 723.3883720930232,
+        "y": 366.2279069767442
+      },
+      {
+        "id": "shop:1008,336",
+        "text": "診所",
+        "kind": "shop",
+        "priority": 45,
+        "color": "#fff0cf",
+        "font": 10.2,
+        "width": 33.42325581395349,
+        "height": 18.572093023255814,
+        "anchorX": 682.8,
+        "anchorY": 509.6,
+        "distance": 15.833333333333332,
+        "x": 666.0883720930232,
+        "y": 491.0279069767442
+      },
+      {
+        "id": "shop:504,144",
+        "text": "市集",
+        "kind": "shop",
+        "priority": 45,
+        "color": "#fff0cf",
+        "font": 10.2,
+        "width": 33.42325581395349,
+        "height": 18.572093023255814,
+        "anchorX": 27.59999999999992,
+        "anchorY": 260,
+        "distance": 15.833333333333334,
+        "x": 10.888372093023175,
+        "y": 241.4279069767442
+      },
+      {
+        "id": "shop:1152,216",
+        "text": "診所",
+        "kind": "shop",
+        "priority": 45,
+        "color": "#fff0cf",
+        "font": 10.2,
+        "width": 33.42325581395349,
+        "height": 18.572093023255814,
+        "anchorX": 870,
+        "anchorY": 353.6,
+        "distance": 16.833333333333336,
+        "x": 853.2883720930232,
+        "y": 335.0279069767442
+      },
+      {
+        "id": "shop:528,240",
+        "text": "麵包店",
+        "kind": "shop",
+        "priority": 45,
+        "color": "#fff0cf",
+        "font": 10.2,
+        "width": 43.623255813953485,
+        "height": 18.572093023255814,
+        "anchorX": 58.79999999999992,
+        "anchorY": 384.8,
+        "distance": 18.833333333333336,
+        "x": 36.98837209302317,
+        "y": 366.2279069767442
+      }
+    ],
+    "largeCity": {
+      "residents": 1420,
+      "primary": {
+        "id": "capital-hub-1",
+        "name": "工坊市集",
+        "x": 42,
+        "y": 11,
+        "well": {
+          "x": 42,
+          "y": 11
+        },
+        "size": 3,
+        "primary": true,
+        "active": true,
+        "openedAt": 432,
+        "visits": 3528,
+        "marketVisits": 390,
+        "historicAt": 576,
+        "industryDetail": {
+          "x": 44,
+          "y": 9
+        }
+      },
+      "hubs": 16,
+      "cash": 2010,
+      "valid": true,
+      "labels": 18,
+      "hidden": 3
+    },
+    "errors": [],
+    "httpErrors": [],
+    "mobile": {
+      "width": 390,
+      "labels": 6,
+      "guide": "沿標示走 4 格，到 麵包店。抵達後按 E 進門，到櫃台再按 E 交易。",
+      "touchEmulation": true,
+      "physicalDevice": false
+    }
+  },
+  "modelEquivalence": [
+    {
+      "seed": 1,
+      "stream": false,
+      "days": 10,
+      "same": true,
+      "firstDifference": null,
+      "population": 43,
+      "cash": 2010,
+      "valid": true,
+      "journalEntries": 3,
+      "wallMilliseconds": 3380,
+      "modelSHA256": "482745d4b61bd99c906ba105deac0a1ac8c639dcd76ca8797fc06ad1b2f0ea66"
+    },
+    {
+      "seed": 2,
+      "stream": false,
+      "days": 10,
+      "same": true,
+      "firstDifference": null,
+      "population": 43,
+      "cash": 2010,
+      "valid": true,
+      "journalEntries": 4,
+      "wallMilliseconds": 4664,
+      "modelSHA256": "2e357e12c1360c6499db0c507fa5872bc2e5f66b4edce944d2bddc6435778608"
+    },
+    {
+      "seed": 3,
+      "stream": false,
+      "days": 10,
+      "same": true,
+      "firstDifference": null,
+      "population": 43,
+      "cash": 2010,
+      "valid": true,
+      "journalEntries": 3,
+      "wallMilliseconds": 3091,
+      "modelSHA256": "a0a9bcf00d3e154eeb7092b8373b450ae65f92b42ec869487c244c8f838bba7c"
+    },
+    {
+      "seed": 1,
+      "stream": true,
+      "days": 10,
+      "same": true,
+      "firstDifference": null,
+      "population": 43,
+      "cash": 2010,
+      "valid": true,
+      "journalEntries": 3,
+      "wallMilliseconds": 8761,
+      "modelSHA256": "f424b103889e9ce4870d32e9c9957dd856c8a4c21403a3ca69bd521f84c7a187"
+    }
+  ],
+  "worldPreservation": "Complete model JSON equal to v0.19 in3dense/1stream seeds10days, onlygameVersion excluded; logs/chronicle included",
+  "art": "All261existing PNG bytes and manifest preserved; only original cottage image display size scaled1.4with fixed anchor/footprint; no candidate enabled",
+  "bounds": {
+    "desktopLabelLimit": 18,
+    "mediumLabelLimit": 12,
+    "mobileLabelLimit": 6,
+    "widthCacheEntries": 256,
+    "routeVisitedBudget": 4096,
+    "routeDrawPoints": 256
+  },
+  "limits": [
+    "Formal-art material consistency and doorway orientation remain open",
+    "No new physical device endurance or allseed guarantee",
+    "This feature batch does not close all PRODUCT_GOALS"
+  ]
+}

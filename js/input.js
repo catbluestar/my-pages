@@ -94,6 +94,7 @@ function renderPlayerExperienceUI(){
  else if(playerFeedback.entity===player&&performance.now()<playerFeedback.until)text=playerFeedback.text;
  else if(active&&paused)text+=' 世界暫停時，你仍可行走與互動。';
  set('playerControlHint',text);
+ renderVillageGuide();
 }
 
 function setupGameControls(){

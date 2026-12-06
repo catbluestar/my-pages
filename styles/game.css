@@ -109,6 +109,19 @@ canvas { width: 100%; display: block; height: auto; image-rendering: pixelated }
 .player-controls p { margin:5px 0 0; line-height:1.5; min-height:1.5em; }
 .player-controls #playerControlPosition { font-variant-numeric:tabular-nums; }
 .movement-button { touch-action:none; user-select:none; min-width:40px; }
+.village-guide { margin:8px 10px; padding:10px; border:1px solid #b89d66; border-radius:6px; background:#efe2bf; color:#423b2c; font-size:.83rem; }
+.village-guide-heading { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 12px; margin-bottom:7px; }
+.village-guide-heading strong { font-size:.92rem; color:#2d4836; }
+.village-guide-heading span { color:#655a43; font-size:.78rem; }
+.village-guide-controls { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+.village-guide-controls select { flex:1 1 160px; min-width:0; max-width:340px; color:#332b22; background:#fff7df; }
+.village-guide button { background:#405637; color:#fff0cf; font-size:.8rem; }
+.village-guide button:hover { background:#536b47; }
+.village-guide #villageClear { background:#594632; }
+.village-guide p { margin:7px 0 0; line-height:1.55; overflow-wrap:anywhere; }
+.village-guide-next { display:flex; align-items:center; flex-wrap:wrap; gap:5px 12px; margin-top:8px; padding-top:7px; border-top:1px solid #c5b185; }
+.village-guide-next p { flex:1 1 260px; margin:0; }
+.village-guide-next button { flex:none; }
 #tools { padding: 10px; border-top: 1px solid #806347 }
 #tools button { font-size: .85rem }
 #tools label { margin-left: auto; color: #eed2a5 }

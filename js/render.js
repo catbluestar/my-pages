@@ -1,6 +1,55 @@
 'use strict';
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
 const mapSurface={scale:1,width:960,height:576,cssWidth:960,dpr:1,dirty:true,measure:true};
+const villageLabels={pending:[],visible:[],blockers:[],hidden:0,view:null,widthCache:new Map()};
+function villageLabelOverlap(a,b,gap=3){return a.x<b.x+b.width+gap&&a.x+a.width+gap>b.x&&a.y<b.y+b.height+gap&&a.y+a.height+gap>b.y}
+function layoutVillageLabels(candidates,blockers=[],width=960,height=576,limit=24){
+ const placed=[];
+ for(const c of [...candidates].sort((a,b)=>b.priority-a.priority||a.distance-b.distance||a.id.localeCompare(b.id))){
+  if(placed.length>=limit)break;
+  const offsets=c.kind==='street'?[[0,0],[0,1],[0,-1]]:[[0,0],[0,1],[0,-1],[1,0],[-1,0],[0,2],[0,-2]];
+  for(const [dx,dy]of offsets){
+   const r={...c,x:clamp(c.anchorX-c.width/2+dx*c.width*.35,5,width-c.width-5),y:clamp(c.anchorY-c.height+dy*(c.height+6),5,height-c.height-5)};
+   if(c.width>width-10||placed.some(p=>villageLabelOverlap(r,p))||blockers.some(p=>villageLabelOverlap(r,p)))continue;
+   placed.push(r);break;
+  }
+ }
+ return placed;
+}
+function beginVillageLabels(view){villageLabels.pending=[];villageLabels.visible=[];villageLabels.blockers=[];villageLabels.hidden=0;villageLabels.view=view}
+function queueVillageLabel(id,text,x,y,priority=40,kind='shop',color='#fff0cf'){
+ const view=villageLabels.view;if(!view||!text)return;
+ const anchorX=(x-view.x*S)*cam.z,anchorY=(y-view.y*S)*cam.z;
+ if(anchorX<0||anchorY<0||anchorX>960||anchorY>576)return;
+ const scale=clamp(960/(mapSurface.cssWidth||960),.85,2.75),font=Math.round((kind==='center'?13:kind==='entry'?13:11)*scale*10)/10,key=font+'|'+text;
+ let measured=villageLabels.widthCache.get(key);
+ if(measured==null){ctx.save();ctx.font='600 '+font+'px system-ui, sans-serif';const estimate=[...text].reduce((n,c)=>n+font*(c.charCodeAt(0)>127?1:.62),0);measured=Math.max(ctx.measureText(text).width,estimate);ctx.restore();if(villageLabels.widthCache.size>=256)villageLabels.widthCache.delete(villageLabels.widthCache.keys().next().value);villageLabels.widthCache.set(key,measured)}
+ const width=measured+14*scale;
+ const focus=mode==='player'?player:(cities[selectedCity]||{x:cam.x,y:cam.y});
+ villageLabels.pending.push({id,text,kind,priority,color,font,width,height:font+9*scale,anchorX,anchorY,distance:Math.abs(x/S-focus.x)+Math.abs(y/S-focus.y)});
+}
+function drawVillageLabels(){
+ const limit=mapSurface.cssWidth<500?6:mapSurface.cssWidth<850?12:18;
+ const visible=layoutVillageLabels(villageLabels.pending,villageLabels.blockers,960,576,limit);villageLabels.visible=visible;villageLabels.hidden=villageLabels.pending.length-visible.length;
+ ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
+ for(const r of visible){
+  rect(r.x,r.y,r.width,r.height,r.kind==='center'?'#263d32ed':r.kind==='entry'?'#263b2ff2':'#33291fe8');
+  ctx.strokeStyle=r.kind==='center'?'#d7c997':r.kind==='entry'?'#c5d392':'#a98a5d';ctx.lineWidth=1;ctx.strokeRect(r.x+.5,r.y+.5,r.width-1,r.height-1);
+  ctx.font='600 '+r.font+'px system-ui, sans-serif';ctx.fillStyle=r.color;ctx.fillText(r.text,r.x+r.width/2,r.y+r.height/2);
+ }
+ ctx.restore();
+}
+function drawVillageRoute(view){
+ const target=resolveVillageDestination(villageGuide.target);if(!target)return;
+ const route=villageRoute(),point=p=>({x:(p.x+.5-view.x)*S*cam.z,y:(p.y+.5-view.y)*S*cam.z});
+ ctx.save();
+ if(route?.status==='ready'&&route.path.length>1){
+  const points=route.path.slice(0,256).map(point);ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.lineWidth=5;ctx.strokeStyle='#263d32c0';ctx.stroke();ctx.setLineDash([7,6]);ctx.lineWidth=2;ctx.strokeStyle='#fff0a9';ctx.stroke();ctx.setLineDash([]);
+ }
+ const p=point(target);
+ if(p.x>=0&&p.x<=960&&p.y>=0&&p.y<=576){ctx.strokeStyle='#ffdf8b';ctx.lineWidth=2;ctx.beginPath();ctx.arc(p.x,p.y,8+Math.sin(performance.now()/240)*2,0,Math.PI*2);ctx.stroke();if(!(mode==='player'&&target.kind==='shop'&&playerShopTarget()===target.shopId))queueVillageLabel('destination:'+target.id,'目的地 · '+target.name,(target.x+.5)*S,(target.y-1)*S,95,'destination')}
+ ctx.restore();
+}
 function setupMapSurface(){
  if(typeof window.ResizeObserver==='function'){
   const observer=new window.ResizeObserver(entries=>{const width=entries[0]?.contentRect.width;if(width>0){mapSurface.cssWidth=width;mapSurface.measure=false;mapSurface.dirty=true}});
@@ -103,10 +152,11 @@ function draw(){
  prepareMapSurface();
  sceneDetailStats.shadows=sceneDetailStats.fadedTrees=sceneDetailStats.alignedTiles=0;
  art.tick(performance.now(),paused||jumping||document.hidden||transitioning);
- if(room){weatherEffects.hold(art.now);drawInterior();return}
+ if(room){villageLabels.visible=[];villageLabels.pending=[];weatherEffects.hold(art.now);drawInterior();return}
  rect(0,0,960,576,'#26382c');
  if(mode==='player'&&!worldTransition){const follow=motion.sample(player,performance.now(),180,false);cam.x=follow.x+.5;cam.y=follow.y+.5}
  const view=getView(),objects=[],lamps=[],overview=cam.z<.5;
+ beginVillageLabels(view);
  const left=Math.max(0,Math.floor(view.x)-2),top=Math.max(0,Math.floor(view.y)-3);
  ctx.save();ctx.translate(-view.x*S*cam.z,-view.y*S*cam.z);ctx.scale(cam.z,cam.z);
  const windows=[],right=view.x+40/cam.z+2,bottom=view.y+24/cam.z+3;
@@ -152,6 +202,7 @@ function draw(){
   const sample=motion.sample(focus,focus===player?now:art.now,focus===player?180:900/speed,jumping);
   if(focus===player||!indoorNPC(focus,sample))focusPosition={x:(sample.x+.5)*S,head:(sample.y+.3)*S,foot:(sample.y+1)*S};
  }
+ if(focusPosition){const p=focusPosition;villageLabels.blockers.push({x:(p.x-S*.65-view.x*S)*cam.z,y:(p.head-S*.7-view.y*S)*cam.z,width:S*1.3*cam.z,height:(p.foot-p.head+S*.8)*cam.z})}
  if(!overview)for(const {x,y,t}of objects)if(t){
   if(t.type==='tree')drawContactShadow(x+S*.62,y+S*.93,S*1.15,S*.3,.13);
   else if(t.type==='house'||t.type==='hall'||t.type==='warehouse'||isShop(t.type)){
@@ -188,7 +239,7 @@ function draw(){
  if(mode==='god'&&moveSelection){
   const {x,y}=moveSelection,size=at(x,y).footprint||1;ctx.strokeStyle='#ffda73';ctx.lineWidth=2;ctx.strokeRect(x*S+1,(y-size+1)*S+1,size*S-2,size*S-2);
  }
- for(const city of Object.values(cities))if(visible({x:city.x*S,y:city.y*S}))textAt(city.name,city.x*S+12,city.y*S-8,12,'#fff0c0');
+ for(const city of Object.values(cities))if(cam.z<.85&&visible({x:city.x*S,y:city.y*S}))queueVillageLabel('city:'+city.id,city.name,city.x*S+12,city.y*S-8,80,'center');
  drawUrbanLandmarks(view);
  ctx.restore();
  const h=minutes()%1440/60,darkness=h<5||h>=20?.52:h<7?.52*(7-h)/2:h>=17?.52*(h-17)/3:0;
@@ -199,16 +250,16 @@ function draw(){
  }
  drawWeather(view);
  drawTerrainBrushPreview(view);
+ if(!transitioning)drawVillageRoute(view);
  if(mode==='player'&&!transitioning)drawShopEntryHint(view);
+ drawVillageLabels();
 }
 function drawShopEntryHint(view){
- const entry=shopEntryInfo();if(!entry)return;
- const sh=shops[entry.id];ctx.save();ctx.font='bold 13px system-ui, sans-serif';
- const width=Math.min(530,ctx.measureText(entry.label).width+20),height=27;
- const x=clamp((sh.x+.5-view.x)*S*cam.z-width/2,8,952-width),y=clamp((sh.y-1-view.y)*S*cam.z-height-8,8,540);
- rect(x,y,width,height,entry.open?'#263b2ff2':'#493327f2');ctx.strokeStyle=entry.open?'#c5d392':'#c99d76';ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,width-1,height-1);
- ctx.fillStyle='#fff0c9';ctx.textAlign='center';ctx.fillText(entry.label,x+width/2,y+18);ctx.restore();
+ const entry=shopEntryInfo();if(!entry)return;const sh=shops[entry.id];
+ const target=resolveVillageDestination(villageGuide.target),label=target?.kind==='shop'&&target.shopId!==entry.id?'附近 · '+entry.label:entry.label;
+ queueVillageLabel('entry:'+entry.id,label,(sh.x+.5)*S,(sh.y-1)*S,110,'entry');
 }
+
 function weatherSurface(x,y){
  const tx=Math.floor(weatherView.x+x/(S*weatherView.zoom)),ty=Math.floor(weatherView.y+y/(S*weatherView.zoom));
  if(!inside(tx,ty))return null;
@@ -340,27 +391,9 @@ function drawWaterBank(tx,ty,x,y){
 function terrainDetail(t,tx,ty,x,y,g=ctx){const paintRect=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(a,b,w,h)};let v=Math.floor(t.shade*1000);if(t.type==='grass'||t.type==='tree'){let dry=weather==='drought',snow=weather==='snow',dark=snow?'#bacdcb':dry?'#a98b55':'#6c9255',light=snow?'#f6faf8':dry?'#d6ba7d':'#a8bc7d';for(let i=0;i<5;i++){let a=2+(v*7+i*11)%20,b=2+(v*3+i*7)%20;paintRect(x+a,y+b,2,2,dark);if(i%2===0)paintRect(x+a+2,y+b-2,1,3,light)}if(t.type==='grass'&&v%13===0&&!snow&&!dry){let a=7+v%9;paintRect(x+a,y+11,1,5,'#557d46');paintRect(x+a-1,y+10,3,2,v%2?'#f1da88':'#d7b5bd')}}if(t.type==='road'||t.type==='sand'){for(let i=0;i<5;i++){let a=2+(v+i*11)%20,b=2+(v*3+i*7)%20;paintRect(x+a,y+b,3,1,t.type==='road'?'#9e865f':'#b4a36f')}}if(t.type==='water'){let frame=Math.floor(performance.now()/450)%4;paintRect(x+(v+frame*2)%13,y+5,8,1,'#94c3cc');paintRect(x+(v*3+frame)%15,y+16,6,1,'#76b0bd');for(const [dx,dy] of moves){if(inside(tx+dx,ty+dy)&&!['water','bridge'].includes(at(tx+dx,ty+dy).type)){if(dx)paintRect(x+(dx>0?22:0),y,2,24,'#a1c5bd');else paintRect(x,y+(dy>0?22:0),24,2,'#a1c5bd')}}}}
 function drawShopNameSign(x,y,name,type) {
  const frame=Object.keys(shopDefs).indexOf(type),size=cam.z>=.65?24:14;
- if(frame>=0&&assets.frame(ctx,'props','shop-sign',frame,0,x+S/2-size/2,y+S,size,size)){
-  if(cam.z>=.65){
-   const font=Math.ceil(9/Math.min(cam.z,1)),width=name.length*font+8;
-   rect(x+S/2-width/2,y+S+size-5,width,font+5,'#41281ddd');
-   textAt(name,x+S/2,y+S+size+font-3,font,'#fff0c9');
-  }
-  return;
- }
-  const readable=cam.z>=.65;
-  const fontSize=readable?Math.ceil(10/Math.min(cam.z,1)):0;
-  const width=readable?name.length*fontSize+8:14;
-  const height=readable?fontSize+5:7;
-  const left=Math.round(x+S/2-width/2),top=y+S;
-  rect(x+7,top-1,2,height+3,'#563922');
-  rect(x+15,top-1,2,height+3,'#563922');
-  rect(left,top,width,height,'#41281d');
-  rect(left+1,top+1,width-2,height-2,'#85552f');
-  rect(left+2,top+2,width-4,1,'#ad7949');
-  rect(left+2,top+height-3,1,1,'#d8af6d');
-  rect(left+width-3,top+height-3,1,1,'#d8af6d');
-  if(readable)textAt(name,x+S/2,top+fontSize+2,fontSize,'#fff0c9');
+ if(frame>=0)assets.frame(ctx,'props','shop-sign',frame,0,x+S/2-size/2,y+S,size,size);
+ const marked=resolveVillageDestination(villageGuide.target),near=mode==='player'?shops[playerShopTarget()]:null;
+ if(cam.z>=.65&&!(marked?.kind==='shop'&&marked.x*S===x&&marked.y*S===y)&&!(near&&near.x*S===x&&near.y*S===y))queueVillageLabel('shop:'+x+','+y,name,x+S/2,y+S+size+8,45,'shop');
 }
 
 function drawSapling(x,y,t){
@@ -377,24 +410,31 @@ function drawUrbanFeature(t,x,y){
  assets.frame(ctx,'props',fallback,0,0,x+S/2,y+S,t.urbanFeature==='well'?S*1.3:S*.65,t.urbanFeature==='well'?S*1.3:S);
 }
 function drawUrbanLandmarks(view){
- if(cam.z<.85)return;
+ if(cam.z<.65)return;
  const visible=p=>p.x>=view.x&&p.x<=view.x+40/cam.z&&p.y>=view.y&&p.y<=view.y+24/cam.z;
  for(const city of Object.values(cities)){
   const plan=city.urbanPlan;if(!plan)continue;
-  for(const h of plan.hubs)if(urbanHubOpen(h)&&visible(h))textAt((h.historicAt!=null?'老市集 · ':'')+h.name,(h.x+.5)*S,(h.y-(h.size-1)/2)*S-3,11/cam.z,'#fff0c0');
-  const names=new Set();for(const street of plan.streets){if(names.has(street.name))continue;const mid=street.path[Math.floor(street.path.length/2)];if(street.path.length>=8&&visible(mid)&&!plan.hubs.some(h=>urbanHubOpen(h)&&urbanDistance(h,mid)<6)&&!Object.values(shops).some(s=>(s.city||'capital')===city.id&&urbanDistance(s,mid)<3)){textAt(street.name,(mid.x+.5)*S,mid.y*S+S*.6,10/cam.z,'#fff0c0');names.add(street.name)}}
+  for(const h of plan.hubs)if(urbanHubOpen(h)&&visible(h)&&villageGuide.target?.id!=='hub:'+h.id){
+   const name=(h.primary?city.name+' · ':'')+h.name+(h.historicAt!=null?'（老街）':'');
+   queueVillageLabel('hub:'+h.id,name,(h.x+.5)*S,(h.y-(h.size-1)/2)*S-3,h.primary?90:70,'center');
+  }
+  if(cam.z<1.35)continue;
+  const names=new Set();for(const street of plan.streets){const mid=street.path[Math.floor(street.path.length/2)];if(names.has(street.name)||street.path.length<8||!visible(mid))continue;
+   queueVillageLabel('street:'+city.id+':'+street.id,street.name,(mid.x+.5)*S,mid.y*S+S*.6,15,'street','#e5dec4');names.add(street.name);
+  }
  }
 }
+
 function drawTree(x,y,t) {
   const id = (t.shade < .12 ? 'pine' : 'tree') + (weather === 'snow' ? '-snow' : '');
   if(assets.frame(ctx,'terrain',id+'-original',0,0,x+S/2,y+S,S*1.5,S*2.25))return;
   if (!assets.frame(ctx, 'terrain', id, 0, 0, x, y, S, S)) treeArt(x,y,t);
 }
 function drawBuilding(x,y,t,width=S) {
-  if(t.type==='warehouse'){if(!assets.frame(ctx,'buildings','warehouse-original',0,0,x+width/2,y+S,width,width))assets.frame(ctx,'buildings','hall-original',0,0,x+width/2,y+S,width,width);if(cam.z>=.65)textAt('倉庫',x+width/2,y+S+10,10,'#fff0c9');return}
+  if(t.type==='warehouse'){if(!assets.frame(ctx,'buildings','warehouse-original',0,0,x+width/2,y+S,width,width))assets.frame(ctx,'buildings','hall-original',0,0,x+width/2,y+S,width,width);if(cam.z>=.65)queueVillageLabel('warehouse:'+x+','+y,'倉庫',x+width/2,y+S+14,40,'shop');return}
   const id = t.type === 'house' ? 'house-' + (t.level || 1) : t.type;
   if(isShop(t.type)&&assets.frame(ctx,'buildings',id+'-original',0,0,x+S/2,y+S,S*2,S*2))return;
-  if (t.type === 'house' && assets.frame(ctx, 'buildings', id+'-original', 0, 0, x+width/2, y+S, width, width)) return;
+  if(t.type==='house'){const visualWidth=width===S?width*1.4:width;if(assets.frame(ctx,'buildings',id+'-original',0,0,x+width/2,y+S,visualWidth,visualWidth))return;}
   if (assets.frame(ctx, 'buildings', id, 0, 0, x, y+S-width, width, width)) return;
   ctx.save();
   ctx.translate(x,y+S-width);

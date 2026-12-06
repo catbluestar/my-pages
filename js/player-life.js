@@ -11,7 +11,7 @@ let commissionMenuSignature='';
 function renderPlayerLife(){if(!player||!cities.capital)return;renderDialogue();syncCity();const c=playerCity(),order=player.contract,pop=npcs.filter(n=>(n.city||'capital')===c.id).length,offers=GenesisContracts.offers(c,pop,time),signature=c.id+'|'+offers.map(o=>o.key+o.quantity+o.reward+(c.treasury>=o.reward)).join('|');if(signature!==commissionMenuSignature){const previous=$('commissionGood').value;commissionMenuSignature=signature;$('commissionGood').replaceChildren();for(const o of offers){const op=document.createElement('option');op.value=o.key;op.textContent=GenesisContracts.names[o.key]+' '+o.quantity+' → '+o.reward+' G'+(c.treasury<o.reward?'（公庫不足）':'');op.disabled=c.treasury<o.reward;$('commissionGood').append(op)}if(offers.some(o=>o.key===previous))$('commissionGood').value=previous}
  $('lifeReport').textContent=c.name+'｜聲望 '+(player.reputation?.[c.id]||0)+'\n背包：糧食 '+player.food+'、木材 '+player.wood+'、礦石 '+(player.ore||0)+'、纖維 '+player.fiber+'\n金幣 '+player.gold+' G｜體力 '+Math.round(player.energy)+'｜健康 '+Math.round(player.health??100)+'\n'+(order?'委託：'+cities[order.city].name+' 需要 '+GenesisContracts.names[order.key]+' '+order.quantity+'｜酬金 '+order.reward+' G\n剩餘 '+Math.max(0,order.expires-minutes())+' 遊戲分鐘':'目前沒有承接委託。'+(!offers.length?'本城物資充足，暫無採購需求。':''));
  const enabled=mode==='player'&&!jumping&&!transitioning,board=atCommissionBoard();$('acceptCommission').disabled=!enabled||!board||!!order||!offers.some(o=>o.key===$('commissionGood').value&&c.treasury>=o.reward)||c.lastContractDay===Math.floor(minutes()/1440);$('deliverCommission').disabled=!enabled||!board||!order||order.city!==c.id;$('cancelCommission').disabled=!order||jumping;$('talkResident').disabled=!enabled;const recipient=interactionResident(),giftDone=recipient?.lastGiftDay===Math.floor(minutes()/1440);$('giftResident').disabled=!enabled||!recipient||player.food<1||giftDone;$('giftResident').textContent=giftDone?'今天已送過禮物':'贈送附近居民 1 份糧食';$('donateResource').disabled=!enabled||!board;renderNearbyContext();$('boardHint').textContent=mode!=='player'?'降臨世界後可接取委託與交談。':board?'可在此辦理委託。':'到城市中心、議事廳旁或市集櫃台辦理委託。';}
-function setupPlayerLife(){setupUrbanTownUI();setupChronicleUI();setupPopulationUI();setupAgricultureUI();setupFreightUI();setupCommerceUI();setupDialogueUI();setupGovernanceUI();setupWorldScaleUI();setupOfflineUI();setupAudioUI();setupVisualUI();setupWorldEventsUI();setupGrowthPlanningUI(); $('giftResident').onclick=giftResident;$('donateResource').onclick=donateResource; $('acceptCommission').onclick=acceptCommission;$('deliverCommission').onclick=deliverCommission;$('cancelCommission').onclick=cancelCommission;$('talkResident').onclick=()=>talkToResident()}
+function setupPlayerLife(){setupVillageGuide();setupUrbanTownUI();setupChronicleUI();setupPopulationUI();setupAgricultureUI();setupFreightUI();setupCommerceUI();setupDialogueUI();setupGovernanceUI();setupWorldScaleUI();setupOfflineUI();setupAudioUI();setupVisualUI();setupWorldEventsUI();setupGrowthPlanningUI(); $('giftResident').onclick=giftResident;$('donateResource').onclick=donateResource; $('acceptCommission').onclick=acceptCommission;$('deliverCommission').onclick=deliverCommission;$('cancelCommission').onclick=cancelCommission;$('talkResident').onclick=()=>talkToResident()}
 
 function interactionResident(){
  if(room)return atCounter()&&ownerPresent(room.id)?npcIndex.get(shops[room.id].owner):null;
@@ -474,4 +474,114 @@ function renderGrowthPlanningUI(){
  for(const [id,key]of [['growthHousing','housing'],['growthProduction','production'],['growthIndustry','industry'],['growthServices','services']]){$(id).value=g?.[key]||0;$(id).setAttribute('aria-label',({housing:'住宅需求',production:'糧食生產需求',industry:'建材工坊需求',services:'公共服務需求'})[key]+' '+(g?.[key]||0)+'%')}
  $('cityGrowthReport').textContent=city.name+'｜'+(g?.reason||'正在觀察居民需求')+'\n'+(city.constructionStatus||'居民將依建材、空地與需求安排建設')+'\n追蹤後新增支路 '+(g?.roadsBuilt||0)+' 格';
  for(const id of ['paintResidential','paintCommercial','paintIndustry'])$(id).disabled=mode!=='god'||simulationBusy||jumping;
+}
+
+// Presentation-only wayfinding. It neither moves actors nor changes a save.
+const villageGuide={world:null,target:null,menu:[],menuKey:'',menuWorld:null,menuShops:null,route:null,routeKey:'',routeStats:{searches:0,visited:0},message:''};
+function resetVillageGuide(){villageGuide.world=null;villageGuide.target=null;villageGuide.menu=[];villageGuide.menuKey='';villageGuide.route=null;villageGuide.routeKey='';villageGuide.message=''}
+function resolveVillageDestination(target){
+ if(!target)return null;
+ if(target.kind==='shop'){const s=shops[target.shopId];return s?{...target,x:s.x,y:s.y,city:s.city||'capital',name:def(target.shopId).name}:null}
+ const city=cities[target.city];if(!city)return null;
+ if(target.kind==='hub'){const hub=city.urbanPlan?.hubs.find(h=>h.id===target.hubId&&urbanHubOpen(h));return hub?{...target,x:hub.x,y:hub.y,size:hub.size,name:hub.name}:null}
+ return {...target,x:city.x,y:city.y,name:city.name+' · 委託與捐助'};
+}
+function villageDestinations(){
+ if(villageGuide.world!==world){resetVillageGuide();villageGuide.world=world}
+ const city=cities[mode==='god'?selectedCity:cityAt(player.x,player.y)]||cities.capital;
+ if(!city)return [];
+ const point=mode==='god'?city:player,key=city.id+'|'+Math.floor(point.x/4)+','+Math.floor(point.y/4)+'|'+worldRevision+'|'+Math.floor(minutes()/10);
+ if(villageGuide.menuWorld===world&&villageGuide.menuShops===shops&&villageGuide.menuKey===key)return villageGuide.menu;
+ const distance=p=>Math.abs(point.x-p.x)+Math.abs(point.y-p.y),hubs=(city.urbanPlan?.hubs||[]).filter(urbanHubOpen).sort((a,b)=>Number(b.primary)-Number(a.primary)||distance(a)-distance(b));
+ const menu=hubs.slice(0,3).map(h=>({id:'hub:'+h.id,kind:'hub',hubId:h.id,city:city.id,x:h.x,y:h.y,size:h.size,name:h.name,label:(h.primary?'城鎮核心':'街坊廣場')+' · '+h.name}));
+ menu.push({id:'board:'+city.id,kind:'board',city:city.id,x:city.x,y:city.y,name:city.name+' · 委託與捐助',label:'市民委託與捐助'});
+ const best={};
+ for(const id of Object.keys(shops)){
+  const s=shops[id];if((s.city||'capital')!==city.id)continue;
+  const score=distance(s)+(shopOpen(id)?0:10000)+(ownerPresent(id)?0:5000)+(s.commerce?.status==='closed'?20000:0);
+  if(!best[s.type]||score<best[s.type].score)best[s.type]={id,score};
+ }
+ for(const type of Object.keys(shopDefs))if(best[type]){const id=best[type].id,s=shops[id];menu.push({id:'shop:'+id,kind:'shop',shopId:id,city:city.id,x:s.x,y:s.y,name:def(id).name,label:def(id).name+' · '+(shopOpen(id)?ownerPresent(id)?'營業中':'店主未到':'暫未營業')})}
+ const marked=resolveVillageDestination(villageGuide.target);if(marked&&!menu.some(t=>t.id===marked.id))menu.push({...marked,label:marked.name+' · 已標記'});
+ villageGuide.menuKey=key;villageGuide.menuWorld=world;villageGuide.menuShops=shops;villageGuide.menu=menu;return menu;
+}
+function villageDestinationReached(point,target){
+ const d=Math.abs(point.x-target.x)+Math.abs(point.y-target.y);
+ return d<=(target.kind==='board'?2:target.kind==='hub'?Math.max(1,(target.size||3)-1):1);
+}
+function findVillageRoute(start,target,budget=4096){
+ // Budget applies to actual visited land, including streamed worlds. No virtual
+ // W*H array, world expansion, terrain edits, production or world RNG here.
+ if(!inside(start.x,start.y)||!walk(start.x,start.y))return {status:'blocked',path:[],visited:0};
+ const queue=[{x:start.x,y:start.y,parent:-1}],seen=new Set([start.x+','+start.y]);let head=0;
+ while(head<queue.length&&head<budget){const point=queue[head];
+  if(villageDestinationReached(point,target)){
+   const path=[];for(let i=head;i>=0;i=queue[i].parent)path.push({x:queue[i].x,y:queue[i].y});return {status:'ready',path:path.reverse(),visited:head+1};
+  }
+  for(const [dx,dy]of moves){const x=point.x+dx,y=point.y+dy,key=x+','+y;if(!seen.has(key)&&inside(x,y)&&walk(x,y)){seen.add(key);queue.push({x,y,parent:head})}}
+  head++;
+ }
+ return {status:head>=budget?'far':'blocked',path:[],visited:head};
+}
+function villageRoute(){
+ if(villageGuide.world!==world){resetVillageGuide();villageGuide.world=world}
+ const target=resolveVillageDestination(villageGuide.target);if(!target||mode!=='player'||room)return null;
+ const key=worldRevision+'|'+target.id+'|'+target.x+','+target.y+'|'+player.x+','+player.y;
+ if(villageGuide.routeKey===key)return villageGuide.route;
+ const previous=villageGuide.route,oldKey=villageGuide.routeKey.split('|'),sameTerrain=oldKey[0]===String(worldRevision)&&oldKey[1]===target.id&&oldKey[2]===target.x+','+target.y;
+ let result=null;
+ if(previous?.status==='ready'&&sameTerrain){const i=previous.path.findIndex(p=>p.x===player.x&&p.y===player.y);if(i>=0)result={...previous,path:previous.path.slice(i)}}
+ if(!result){result=findVillageRoute(player,target);villageGuide.routeStats.searches++;villageGuide.routeStats.visited=result.visited}
+ villageGuide.routeKey=key;villageGuide.route=result;return result;
+}
+function markVillageDestination(id){
+ if(jumping||transitioning||room||$('shop').open||$('saveManager').open)return false;
+ const target=villageDestinations().find(t=>t.id===id);if(!target)return false;
+ villageGuide.target={...target};villageGuide.routeKey='';villageGuide.message='';
+ if(mode==='god'){cam.x=target.x+.5;cam.y=target.y+.5;cam.z=Math.max(1,cam.z)}
+ canvas.scrollIntoView?.({block:'center',behavior:'auto'});canvas.focus({preventScroll:true});renderVillageGuide();return true;
+}
+function villageNextActivity(menu){
+ const shop=type=>menu.find(t=>t.kind==='shop'&&kind(t.shopId)===type&&shopOpen(t.shopId)&&ownerPresent(t.shopId));
+ if(mode==='god')return {text:'先觀察城鎮核心與街道，再降臨成為其中一員。新設施會由居民依需求建立。',label:'降臨開始生活',action:'descent'};
+ if(room)return {text:atCounter()?ownerPresent(room.id)?'櫃台前按 E 交易；購物使用這間店的真實庫存。':'店主暫時不在櫃台，可稍候或從下方門口離開。':atDoor()?'門口按 E 返回室外。':'沿中央通道走到櫃台前按 E；下方門口可離開。',label:'查看生活與委託',action:'life'};
+ if(player.bread>0||player.food>0)return {text:'背包已有食物。可以認識居民、學習手藝，或到市集出售材料；先保存這個世界，稍後可讀回續玩。',label:'保存目前世界',action:'save'};
+ const bakery=shop('bakery');if(bakery&&shops[bakery.shopId].stock.bread>0)return {text:'先找到營業中的麵包店，走近按 E 進門，再到櫃台購買食物。麵包 '+itemPrice(bakery.shopId,'bread')+' G；你有 '+player.gold+' G。',label:'尋找麵包店',target:bakery.id};
+ const library=shop('library');if(library)return {text:'城市暫無採購需求時，仍可去圖書館、認識居民或累積工作經驗；參與生活會留下真實結果。',label:'尋找圖書館',target:library.id};
+ return {text:'服務正在形成，或店主尚未就位。可以先採集、照料農田、認識居民，再到生活面板查看本城需求與委託。',label:'查看生活與委託',action:'life'};
+}
+function setupVillageGuide(){
+ const section=document.createElement('section');section.id='villageGuide';section.className='village-guide';section.setAttribute('aria-labelledby','villageGuideTitle');
+ section.innerHTML='<div class="village-guide-heading"><strong id="villageGuideTitle">村莊導覽</strong><span id="villageGuideSummary"></span></div><div class="village-guide-controls"><label for="villageDestination">目的地</label><select id="villageDestination"></select><button id="villageTrack" type="button">標出路線</button><button id="villageClear" type="button">取消標記</button></div><p id="villageGuideStatus" role="status"></p><div class="village-guide-next"><p id="villageNextStep"></p><button id="villageAction" type="button"></button></div>';
+ $('weatherStatus').before?.(section);
+ $('villageTrack').onclick=()=>markVillageDestination($('villageDestination').value);
+ $('villageClear').onclick=()=>{villageGuide.target=null;villageGuide.route=null;villageGuide.routeKey='';canvas.focus({preventScroll:true});renderVillageGuide()};
+ $('villageAction').onclick=()=>{
+  if(jumping||transitioning)return;const activity=villageNextActivity(villageDestinations());
+  if(activity.target){$('villageDestination').value=activity.target;markVillageDestination(activity.target)}
+  else if(activity.action==='descent'){canvas.scrollIntoView?.({block:'center',behavior:'auto'});$('mode').click?.()}
+  else if(activity.action==='save')$('openSaves').click?.();
+  else{$('tab-life').click?.();$('panel-life').scrollIntoView?.({block:'nearest',behavior:'auto'})}
+ };
+}
+function renderVillageGuide(){
+ if(!player||!cities.capital)return;
+ const menu=villageDestinations(),city=cities[mode==='god'?selectedCity:cityAt(player.x,player.y)]||cities.capital,select=$('villageDestination');
+ const set=(id,text)=>{const e=$(id);if(e.textContent!==text)e.textContent=text};
+ const signature=menu.map(t=>t.id+':'+t.label).join('|');
+ if(select.dataset.signature!==signature){const previous=select.value;select.replaceChildren();for(const t of menu){const option=document.createElement('option');option.value=t.id;option.textContent=t.label;select.append(option)}select.value=menu.some(t=>t.id===previous)?previous:menu[0]?.id||'';select.dataset.signature=signature}
+ const hubs=(city.urbanPlan?.hubs||[]).filter(urbanHubOpen);set('villageGuideSummary',city.name+' · '+(hubs.length?'核心與廣場 '+hubs.length+' 處':'聚落正在形成'));
+ set('villageTrack',mode==='god'?'標記並定位':'標出路線');$('villageTrack').disabled=jumping||transitioning||!!room||!menu.length;$('villageClear').disabled=!villageGuide.target;
+ const target=resolveVillageDestination(villageGuide.target),route=villageRoute();
+ let status='選擇核心、廣場或附近服務；標記只會指路，不會自動移動角色。';
+ if(villageGuide.target&&!target){status='原目的地已經改變，請重新選擇服務。';villageGuide.target=null}
+ else if(target){
+  const service=target.kind==='shop'?shopEntryInfo(target.shopId):null;
+  if(room)status='你正在'+def(room.id).name+'內。到櫃台前交易，或從下方出口返回街道。';
+  else if(mode==='god')status='已標記 '+target.name+'。降臨後會從角色原位置沿現有通路指引。';
+  else if(route?.status==='ready'){
+   const steps=route.path.length-1;status=(steps?'沿標示走 '+steps+' 格，到 '+target.name+'。':'已到 '+target.name+' 附近。')+(target.kind==='shop'?(service.open?(steps?'抵達後按 E 進門，到櫃台再按 E 交易。':'按 E 進門，到櫃台再按 E 交易。'):service.message):target.kind==='board'?'打開「生活」可辦委託與捐助；本城沒有需求時可先學習或交談。':'觀察居民採買與休憩；沿主街可找到商店與住宅。');
+  }else status=route?.status==='far'?'目的地較遠，請先沿現有街道靠近，再重新標記。':'目前沒有找到可通行的路，請尋找橋梁或整理通路後再試。';
+ }
+ set('villageGuideStatus',status);const activity=villageNextActivity(menu);set('villageNextStep',activity.text);set('villageAction',activity.label);$('villageAction').disabled=jumping||transitioning;
 }

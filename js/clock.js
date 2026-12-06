@@ -34,7 +34,7 @@ async function jumpDays(days){
  await waitForSimulation();if(jumping||transitioning||mode!=='god'||!Number.isInteger(days)||days<1||days>90)return false;
  clockScheduler.reset();motion.reset();const oldPaused=paused,startMinute=minutes(),start=time,initialPop=npcs.length,initialShops=Object.keys(shops).length,total=days*1440;
  jumping=true;canvas.classList.add('jump-panning');cancelJump=false;paused=true;
- const buttons=[...document.querySelectorAll('#mode,#pause,[data-speed],#expand,#tools button,#tools select,#tools input,#jump,#jumpDays,#save,#load,#reset')],disabled=buttons.map(b=>b.disabled);buttons.forEach(b=>b.disabled=true);setSimulationLock(true);
+ const buttons=[...document.querySelectorAll('#mode,#pause,[data-speed],#expand,#tools button,#tools select,#tools input,#villageGuide button,#villageDestination,#jump,#jumpDays,#save,#load,#reset')],disabled=buttons.map(b=>b.disabled);buttons.forEach(b=>b.disabled=true);setSimulationLock(true);
  $('cancelJump').hidden=false;$('jumpProgress').hidden=false;$('jumpProgress').max=total;$('jumpProgress').value=0;let lastProgress=-Infinity;
  try{
   while(minutes()-startMinute<total&&!cancelJump){

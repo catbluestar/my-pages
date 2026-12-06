@@ -1,0 +1,25 @@
+{
+  "phase": "frozen product journeys and full model equality passed; all regression stillrunning",
+  "verified": [
+    "24執行來源已凍結，原入口／部署與全部PNG未變",
+    "正常43人村莊核心81次使用／67市集使用，真UI核心定位不移角色或改世界；導覽降臨、沿既有4格道路、進店付款4G、保存／重開讀回通過",
+    "真1420人舊城主／副核心均可辨；桌面18／390px6個畫面標示均不重疊或越界，手機導覽會把地圖帶回視野",
+    "新Node整合及原玩家整合通過完整世界／占地不變、有界阻路／遠距／串流、新世界清理及2010G",
+    "3個密集seed與1串流各10天完整世界精確等價於v0.19，僅排除gameVersion；日誌與重大記事保留，無人口／經濟規則改動"
+  ],
+  "evidence": [
+    "validation/village-readability-v020.json",
+    "village-readability-review-v020/chrome/village-guide-browser/report.json",
+    "village-readability-review-v020/model-equivalence/report.json"
+  ],
+  "nextStep": "保存工程分支已驗成果，收齊55Node／26本機Chrome後發布main；待正確Worker24來源一致再跑21公開Chrome，更新PRODUCT_GOALS對應驗收但保持整體active。",
+  "limitations": [
+    "完整回歸與正式站尚未通過，不宣稱已發布",
+    "G01材質／候選品質、G03朝向及河岸樣板等未在本批全部完成；動物降臨仍備案"
+  ],
+  "schemaVersion": 1,
+  "id": "2026-12-06-115216-v020-local-journey-models",
+  "recordedAt": "2026-12-06T11:52:16.006246+08:00",
+  "baseMain": "bd71f79db91ed31c6a16a57f78655aedad3ca58c",
+  "engineeringHead": "bd71f79db91ed31c6a16a57f78655aedad3ca58c"
+}

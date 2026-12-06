@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 (async()=>{const session=await require('./helpers/browser-session.cjs').open({seed:7}),{page}=session,out=process.env.EPIDEMIC_BALANCE_SCREENSHOTS||path.resolve('../epidemic-balance-review/browser');fs.mkdirSync(out,{recursive:true});page.on('dialog',d=>d.accept());try{
- await page.evaluate(()=>{paused=true});assert.equal(await page.evaluate(()=>GENESIS_VERSION),'0.19.0');
+ await page.evaluate(()=>{paused=true});assert.equal(await page.evaluate(()=>GENESIS_VERSION),'0.20.0');
  await page.locator('#tab-policy').click();assert((await page.locator('#worldEventPanel').textContent()).includes('5%'));
  const lottery=await page.evaluate(()=>{while(npcs.length<100)spawn(cities.capital.x,cities.capital.y);const original=GenesisWorld.noise;GenesisWorld.noise=(salt,x,y)=>salt===seed+5201?.9:original(salt,x,y);try{scheduleWorldEvents();scheduleWorldEvents()}finally{GenesisWorld.noise=original}syncCity();refresh();return {checks:{...worldEvents.populationChecks},event:worldEvents.active,cash:GenesisCommerce.worldCash(snapshot())}});
  assert.equal(lottery.event,null);assert.equal(lottery.checks.next,150);assert.equal(lottery.checks.evaluated,2);assert.equal(lottery.cash,2010);assert((await page.locator('#worldEventReport').textContent()).includes('150'));

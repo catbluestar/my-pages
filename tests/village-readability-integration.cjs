@@ -1,0 +1,18 @@
+'use strict';
+const assert=require('node:assert/strict'),create=require('./helpers/game-vm.cjs');
+const g=create(7),{run}=g;
+run(`paused=true;const presentationBefore=JSON.stringify(snapshot());villageDestinations();renderVillageGuide();draw()`);
+assert.equal(run('JSON.stringify(snapshot())'),run('presentationBefore'),'rendering and guide suggestions preserve every saved world field');
+run(`const crowdedLabels=Array.from({length:90},(_,i)=>({id:String(i),text:'service',kind:'shop',priority:i===0?100:30,distance:i,anchorX:480+i%3,anchorY:280,width:100,height:22}));const crowdedLayout=layoutVillageLabels(crowdedLabels,[{x:470,y:290,width:25,height:40}],960,576,18)`);
+assert(run(`crowdedLayout.some(x=>x.id==='0')`),'highest-priority destination is retained');
+assert(run(`crowdedLayout.every((a,i)=>a.x>=0&&a.y>=0&&a.x+a.width<=960&&a.y+a.height<=576&&crowdedLayout.slice(i+1).every(b=>!villageLabelOverlap(a,b)))`),'labels stay inside the view and never overlap');
+run(`const oldFrame=assets.frame;let houseDraw=null;assets.frame=(...args)=>{houseDraw=args;return true};const smallHouse={type:'house',level:1,footprint:1};const smallHouseBefore=JSON.stringify(smallHouse);drawBuilding(100,200,smallHouse,24);assets.frame=oldFrame`);
+assert(run(`houseDraw[7]>=32&&houseDraw[7]===houseDraw[8]`),'small cottage uses larger, undistorted accepted image');assert.equal(run('houseDraw[5]'),112);assert.equal(run('houseDraw[6]'),224);assert.equal(run('JSON.stringify(smallHouse)'),run('smallHouseBefore'),'drawing never changes the occupied footprint');
+run(`world=Array.from({length:W*H},()=>({type:'water'}));chunkWorld.rebuild(world,W,H);for(let x=10;x<=14;x++)at(x,12).type='road';invalidate();player.x=10;player.y=12;const routeBefore=JSON.stringify(snapshot());const destination={id:'test',kind:'shop',x:15,y:12};const actualRoute=findVillageRoute(player,destination)`);
+assert.equal(run('actualRoute.status'),'ready');assert(run(`actualRoute.path.every(p=>walk(p.x,p.y))`));assert(run(`actualRoute.path.slice(1).every((p,i)=>Math.abs(p.x-actualRoute.path[i].x)+Math.abs(p.y-actualRoute.path[i].y)===1)`));assert.equal(run('JSON.stringify(snapshot())'),run('routeBefore'),'routing creates no land/resources and never teleports');
+run(`at(12,12).type='water';invalidate();const guideBlockedCase=findVillageRoute(player,destination)`);assert.equal(run('guideBlockedCase.status'),'blocked');
+run(`world=Array.from({length:W*H},()=>({type:'grass'}));chunkWorld.rebuild(world,W,H);invalidate();const guideFarCase=findVillageRoute({x:1,y:1},{kind:'shop',x:W-2,y:H-2},32)`);assert.equal(run('guideFarCase.status'),'far');assert(run('guideFarCase.visited<=32'),'far search has a strict visited-land budget');
+run('init({seed:7});enableStreamWorld()');assert(run(`findVillageRoute(player,{kind:'shop',x:player.x+500,y:player.y+500},32).visited<=32`),'streamed world never allocates a virtual whole-world search');
+run(`villageGuide.target={id:'board:capital',kind:'board',city:'capital'};villageGuide.route={status:'ready',path:[{x:1,y:1}]};init({seed:42})`);assert.equal(run('villageGuide.target'),null);assert.equal(run('villageGuide.route'),null,'old-world route state cannot leak after load/reset');
+assert(run('GenesisCivilization.validState(snapshot())'));assert.equal(run('GenesisCommerce.worldCash(snapshot())'),2010);
+console.log('Village presentation passed: complete world preservation, non-overlapping priority labels, unclipped footprint-preserving cottage scaling, real walkable routes, barriers/far budget/stream bounds, reset isolation and2010G');

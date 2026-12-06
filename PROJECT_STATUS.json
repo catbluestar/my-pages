@@ -5,19 +5,21 @@
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
   "status": "active",
   "currentBatch": {
-    "id": "v0.19.0-player-product-experience",
-    "status": "complete; actual public product journeys and all regression gates passed",
-    "requestedDate": "2026-12-05",
-    "scope": [
-      "按先前約定成品體驗核對，實際按鈕／鍵盤完成降臨、四向平滑行走與過場",
-      "焦點、觸控、碰撞、真實城市入店／交易／離開／返回視角",
-      "舊檔／多存檔／備份、既有完整模擬回歸、GitHub與實際Worker公開操作驗收"
+    "id": "v0.20.0-village-readability",
+    "status": "active; actual village presentation/guide journey acceptance in progress",
+    "requestedDate": "2026-12-06",
+    "goalIds": [
+      "G01",
+      "G02",
+      "G03",
+      "G12"
     ],
-    "acceptance": "PLAYER_EXPERIENCE_ACCEPTANCE.md",
-    "baseCommit": "e92f8628faeed2071b7c60a67ab4bc099e5b9bd3",
-    "publishedCommit": "5178e7832c6411dfabe0fd86cc9fb07d7cb11594",
-    "completedAt": "2026-12-05T21:04:04.300693+08:00",
-    "evidence": "validation/player-experience-v019.json"
+    "scope": [
+      "既有PNG的住宅比例與清晰核心／商鋪／街名",
+      "同一世界的服務定位、實際通路指引及上下文下一步",
+      "真UI正常村莊與千人舊城／存讀檔／窄版、完整模型與公開回歸"
+    ],
+    "baseCommit": "bd71f79db91ed31c6a16a57f78655aedad3ca58c"
   },
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "items": [
