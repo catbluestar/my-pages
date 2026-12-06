@@ -1,0 +1,245 @@
+{
+  "project": "GENESIS",
+  "version": "v0.21-polish",
+  "batch": "house-1-three-orientations",
+  "status": "candidate awaiting independent engineering quality acceptance",
+  "previousArtHead": "add360dbbe7ec1e105e691f5f984ccac4aaa705d",
+  "mainUntouched": true,
+  "existingSouthPath": "assets/buildings/house-1.png",
+  "sourceMethod": "Pillow native 96x96 RGBA hand-composed distinct 3/4 view roof, gable, doorway, irregular pixel thatch, window, wood beam and stone textures; no resampling of main art and not just mirrored southern facade.",
+  "referenceArtifacts": {
+    "house-1": {
+      "path": "assets/buildings/house-1.png",
+      "blob": "55ca026d28915f750b698df72f1e0bfa149daff8"
+    },
+    "house-2": {
+      "path": "assets/buildings/house-2.png",
+      "blob": "4362de37cddcec638eb1dea1cbf748d1cf4e6e92"
+    },
+    "inn": {
+      "path": "assets/buildings/inn.png",
+      "blob": "d5b4a634513560fd6a3761853806f5b7cdbe3427"
+    },
+    "farmer": {
+      "path": "assets/characters/farmer.png",
+      "blob": "87f6d1e1928e417067f832f108fdba29bce05f3a"
+    }
+  },
+  "authoringSource": {
+    "path": "art-review/polish-v021/houses/source/draw_house1_orientations.py.gz",
+    "format": "gzip of full native source",
+    "bytes": 4379,
+    "sha256": "47cdcddb5fd12bd49b1178b01ef1604d343b03dc96056eda592cc4acde681e82",
+    "gitBlob": "ab4bdf8257a2505f843ccbe110556222a5265177",
+    "commit": "22bfafd08455d0a20f4063f3fa9ae770c7b0c6e6",
+    "reproducibility": "Source renders native 96x96 RGBA pixels and losslessly PNG-optimizes; actual RGBAs match output files."
+  },
+  "reviewScale": [
+    96,
+    24,
+    33.6
+  ],
+  "items": [
+    {
+      "id": "house-1-east",
+      "path": "art-review/polish-v021/houses/house-1-east.png",
+      "orientation": "east",
+      "canvas": [
+        96,
+        96
+      ],
+      "grid": [
+        1,
+        1,
+        96,
+        96
+      ],
+      "mode": "RGBA",
+      "anchor": [
+        48,
+        96
+      ],
+      "doorPoint": [
+        61,
+        77
+      ],
+      "entryOffset": [
+        1,
+        0
+      ],
+      "alphaBBox": [
+        9,
+        9,
+        91,
+        91
+      ],
+      "transparentMargins": [
+        9,
+        9,
+        5,
+        5
+      ],
+      "bytes": 3399,
+      "sha256": "c51e034622942fdbd17b178089e506dd475b4597d8d0f3b5340856dc0bf6c13c",
+      "gitBlob": "ae9c8ca0ff9ec8e791046440aa9a0dbf32195014",
+      "source": {
+        "path": "art-review/polish-v021/houses/source/house-1-east-source-rgba.png",
+        "mode": "RGBA",
+        "pixelsEqual": true,
+        "bytes": 3399,
+        "sha256": "c51e034622942fdbd17b178089e506dd475b4597d8d0f3b5340856dc0bf6c13c",
+        "gitBlob": "ae9c8ca0ff9ec8e791046440aa9a0dbf32195014",
+        "commit": "3072577a8d1472e4763889af63a48262e762cd6b",
+        "githubBlob": "ae9c8ca0ff9ec8e791046440aa9a0dbf32195014"
+      },
+      "artReview": {
+        "decision": "submitted candidate, no independent Chrome quality acceptance yet",
+        "details": "Independent pixel art: distinct gable/roof angle, side or rear door, thatch irregular texture, timber and masonry. At world 24px, direction remains readable, but fine straw and plaster details become compressed. Existing south asset is not overwritten. East-west front fascia and roof drawing have distinct geometry, not mirrored copies; north rear uses separate hip/back roof with secondary entrance."
+      },
+      "assetCommit": "3072577a8d1472e4763889af63a48262e762cd6b",
+      "sourceCommit": "3072577a8d1472e4763889af63a48262e762cd6b"
+    },
+    {
+      "id": "house-1-west",
+      "path": "art-review/polish-v021/houses/house-1-west.png",
+      "orientation": "west",
+      "canvas": [
+        96,
+        96
+      ],
+      "grid": [
+        1,
+        1,
+        96,
+        96
+      ],
+      "mode": "RGBA",
+      "anchor": [
+        48,
+        96
+      ],
+      "doorPoint": [
+        30,
+        75
+      ],
+      "entryOffset": [
+        -1,
+        0
+      ],
+      "alphaBBox": [
+        7,
+        13,
+        89,
+        91
+      ],
+      "transparentMargins": [
+        7,
+        13,
+        7,
+        5
+      ],
+      "bytes": 3186,
+      "sha256": "d52537e2afa9b64c942987d6639cea6ae14f287972e62bf6cacc0572c338919a",
+      "gitBlob": "5431cace6c8222284fbe6a2e683c1a41eae161e2",
+      "source": {
+        "path": "art-review/polish-v021/houses/source/house-1-west-source-rgba.png",
+        "mode": "RGBA",
+        "pixelsEqual": true,
+        "bytes": 3186,
+        "sha256": "d52537e2afa9b64c942987d6639cea6ae14f287972e62bf6cacc0572c338919a",
+        "gitBlob": "5431cace6c8222284fbe6a2e683c1a41eae161e2",
+        "commit": "3072577a8d1472e4763889af63a48262e762cd6b",
+        "githubBlob": "5431cace6c8222284fbe6a2e683c1a41eae161e2"
+      },
+      "artReview": {
+        "decision": "submitted candidate, no independent Chrome quality acceptance yet",
+        "details": "Independent pixel art: distinct gable/roof angle, side or rear door, thatch irregular texture, timber and masonry. At world 24px, direction remains readable, but fine straw and plaster details become compressed. Existing south asset is not overwritten. East-west front fascia and roof drawing have distinct geometry, not mirrored copies; north rear uses separate hip/back roof with secondary entrance."
+      },
+      "assetCommit": "3072577a8d1472e4763889af63a48262e762cd6b",
+      "sourceCommit": "3072577a8d1472e4763889af63a48262e762cd6b"
+    },
+    {
+      "id": "house-1-north",
+      "path": "art-review/polish-v021/houses/house-1-north.png",
+      "orientation": "north",
+      "canvas": [
+        96,
+        96
+      ],
+      "grid": [
+        1,
+        1,
+        96,
+        96
+      ],
+      "mode": "RGBA",
+      "anchor": [
+        48,
+        96
+      ],
+      "doorPoint": [
+        60,
+        74
+      ],
+      "entryOffset": [
+        0,
+        -1
+      ],
+      "alphaBBox": [
+        8,
+        17,
+        89,
+        90
+      ],
+      "transparentMargins": [
+        8,
+        17,
+        7,
+        6
+      ],
+      "bytes": 2943,
+      "sha256": "b380746ff9bff835728a830e373b5994e9e8621c020f0d01d95a09e9149e66e2",
+      "gitBlob": "fd2ffcc22cbadd2ec3e3bb7e4fd4df4892538cd2",
+      "source": {
+        "path": "art-review/polish-v021/houses/source/house-1-north-source-rgba.png",
+        "mode": "RGBA",
+        "pixelsEqual": true,
+        "bytes": 2943,
+        "sha256": "b380746ff9bff835728a830e373b5994e9e8621c020f0d01d95a09e9149e66e2",
+        "gitBlob": "fd2ffcc22cbadd2ec3e3bb7e4fd4df4892538cd2",
+        "commit": "3072577a8d1472e4763889af63a48262e762cd6b",
+        "githubBlob": "fd2ffcc22cbadd2ec3e3bb7e4fd4df4892538cd2"
+      },
+      "artReview": {
+        "decision": "submitted candidate, no independent Chrome quality acceptance yet",
+        "details": "Independent pixel art: distinct gable/roof angle, side or rear door, thatch irregular texture, timber and masonry. At world 24px, direction remains readable, but fine straw and plaster details become compressed. Existing south asset is not overwritten. East-west front fascia and roof drawing have distinct geometry, not mirrored copies; north rear uses separate hip/back roof with secondary entrance."
+      },
+      "assetCommit": "3072577a8d1472e4763889af63a48262e762cd6b",
+      "sourceCommit": "3072577a8d1472e4763889af63a48262e762cd6b"
+    }
+  ],
+  "delivery": {
+    "partial": false,
+    "engineeringAccepted": false,
+    "formalMainReplacement": false,
+    "assetCommit": "3072577a8d1472e4763889af63a48262e762cd6b",
+    "sourceAndPreviewsCommit": "22bfafd08455d0a20f4063f3fa9ae770c7b0c6e6",
+    "deliveryState": "submitted for independent engineering art quality review"
+  },
+  "comparison": {
+    "path": "art-review/polish-v021/houses/compare-actual.html",
+    "currentSouthMainRef": "9032703dfefce74e0d31f3a13c652f31ae86be04",
+    "scales": [
+      96,
+      24,
+      34
+    ],
+    "33.6pxImplementation": "render at nearest whole pixel 34px as approximation",
+    "sameScalePreview": [
+      "previews/house1-three-native2x.png",
+      "previews/house1-three-world24.png",
+      "previews/house1-three-world34.png"
+    ],
+    "limitation": "No true Chrome screenshot captured in this authoring environment. Southern baseline referenced as actual immutable main PNG via raw Github; local preview sprite sheet shows the 3 new views only."
+  }
+}
