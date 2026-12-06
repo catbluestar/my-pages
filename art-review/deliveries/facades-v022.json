@@ -1,0 +1,474 @@
+{
+  "batch": "v0.22-house-1-east",
+  "status": "four house1 facade PNGs accepted locally; full engineering release gates pending",
+  "artistConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+  "originalPNGCommit": "4eb1fd04fe058ce139327b3f7d5a4ccd3a7ffa14",
+  "fullSourcePackageCommit": "6b2e1d1e60e334c731b5927853dc3b3917cee9de",
+  "creatorFinalReviewCommit": "e0698b3908ca3fe6f988c8498b670115f57c6737",
+  "items": [
+    {
+      "id": "house-1-east-original",
+      "file": "assets/buildings/house-1-east.png",
+      "blob": "643e3525c8c7fb3f2044c74c22e030044da28c19",
+      "sha256": "6e6def904dfcb0d8f2641a1a326d3ce858212e10545166d086cc57dbd68e69d7",
+      "status": "accepted",
+      "sourceCommit": "6b2e1d1e60e334c731b5927853dc3b3917cee9de",
+      "original": {
+        "path": "art-review/polish-v021/accepted-house-1-east/house-1-east-original-highres.png",
+        "blob": "8d16f5fed6152e4a1f4b013fe18ec060c4854395",
+        "sha256": "03ddcb50eafd18fbb0592deb706d300ea3d975d5e911013665b2055416da5c9d",
+        "width": 1263,
+        "height": 1246
+      },
+      "nativeRGBA": {
+        "path": "art-review/polish-v021/accepted-house-1-east/house-1-east-native-rgba.png",
+        "pixelIdentical": true,
+        "sha256": "6e6def904dfcb0d8f2641a1a326d3ce858212e10545166d086cc57dbd68e69d7"
+      },
+      "artReview": "Designated ChatGPT actual image_gen original +96/34px material/silhouette and full visible structure review passed; source review e0698b3, message64055810-00e3-42e7-a318-8fbf81a8c798",
+      "engineeringReview": [
+        "Full original received, exact bytes/SHA/Gitblob/CRC/decode and native RGBA equality; no missing eaves/foundation/door/steps on light/dark matte",
+        "Six same43-person actual game comparisons prefer v1; original south retained",
+        "Actual east-road source selection, complete96x96 source,33.6 square display, unchanged1tile footprint",
+        "Actual real-time last NPC step remains visible then hides inside; actual E rear-blocked and four-key walk to front-door entry/exit",
+        "Day/night/rain/snow/drought full silhouette and native window coordinate/roof fade0.35→1 pass; no rendering world/RNG change"
+      ],
+      "reviewedAt": "2026-12-06T17:37:09.089027+08:00",
+      "publicationStatus": "local accepted; full release/natural population regression pending"
+    },
+    {
+      "id": "house-1-west-original",
+      "file": "assets/buildings/house-1-west.png",
+      "blob": "d32c8a1bd242b7921538c763f6e9e85def364c7f",
+      "sha256": "a6115ee9a3136552448ed39075e49c66e3ce9ec9db5764ae36d1115f9b022988",
+      "status": "accepted",
+      "sourceCommit": "e0698b3908ca3fe6f988c8498b670115f57c6737",
+      "original": {
+        "path": "art-review/polish-v021/house-1-facades/west-original-highres.png",
+        "width": 1254,
+        "height": 1254,
+        "blob": "ebb1c5823b016358f1a281e191c6861f2e0bf26d",
+        "sha256": "a7ff86499a1eb0ac85c134d4808299eec689ef99e21ec3236f2eda58db1fa9b1"
+      },
+      "nativeRGBA": {
+        "path": "art-review/polish-v021/house-1-facades/west-native-rgba.png",
+        "pixelIdentical": true,
+        "sha256": "a6115ee9a3136552448ed39075e49c66e3ce9ec9db5764ae36d1115f9b022988"
+      },
+      "artReview": "Designated ChatGPT real ImageGen back/west body and full originals; west explicit author acceptance; north complete body/independent door supplied with honest occlusion limits, engineering composite separately accepted. No claim of a visible door in the north body itself.",
+      "engineeringReview": [
+        "Exact GitHub bytes/Gitblob/SHA, PNG CRC/decode, native equality, full original received and four-edge/component review",
+        "Actual same43person world-scale preview and controlled full-facade scenes preserve world/RNG",
+        "West/East real visible door and source window positions; north complete rear-door component projects under its roof",
+        "North porch→resident→body actual depth,1157 source pixels connect; original floating roof-portal placement rejected",
+        "North threshold reveals roof to0.35 and complete hidden door; away restores1; normal view has no floating porch",
+        "Actual day/night/snow and390px source-aware framing passed; no PNG byte rewriting"
+      ],
+      "reviewedAt": "2026-12-06T17:56:31.888821+08:00",
+      "publicationStatus": "local accepted; full release/natural growth regression pending"
+    },
+    {
+      "id": "house-1-north-original",
+      "file": "assets/buildings/house-1-north.png",
+      "blob": "60359a0438145de67142001b85853039cbe614e3",
+      "sha256": "ee6626505a1a4c2401e32554821194f8abd4d4c7c2ef3eafbf42dcf49de00750",
+      "status": "accepted",
+      "sourceCommit": "e0698b3908ca3fe6f988c8498b670115f57c6737",
+      "original": {
+        "path": "art-review/polish-v021/house-1-facades/north-original-highres.png",
+        "width": 1254,
+        "height": 1254,
+        "blob": "a84e3d633ec0c27a26e2abc623bd1aaf3897d5b4",
+        "sha256": "a4b09c3352e126c30da37e954b4cb49bb355cab66f3bc69ec47cd24a07cd1ceb"
+      },
+      "nativeRGBA": {
+        "path": "art-review/polish-v021/house-1-facades/north-native-rgba.png",
+        "pixelIdentical": true,
+        "sha256": "ee6626505a1a4c2401e32554821194f8abd4d4c7c2ef3eafbf42dcf49de00750"
+      },
+      "artReview": "Designated ChatGPT real ImageGen back/west body and full originals; west explicit author acceptance; north complete body/independent door supplied with honest occlusion limits, engineering composite separately accepted. No claim of a visible door in the north body itself.",
+      "engineeringReview": [
+        "Exact GitHub bytes/Gitblob/SHA, PNG CRC/decode, native equality, full original received and four-edge/component review",
+        "Actual same43person world-scale preview and controlled full-facade scenes preserve world/RNG",
+        "West/East real visible door and source window positions; north complete rear-door component projects under its roof",
+        "North porch→resident→body actual depth,1157 source pixels connect; original floating roof-portal placement rejected",
+        "North threshold reveals roof to0.35 and complete hidden door; away restores1; normal view has no floating porch",
+        "Actual day/night/snow and390px source-aware framing passed; no PNG byte rewriting"
+      ],
+      "reviewedAt": "2026-12-06T17:56:31.888821+08:00",
+      "publicationStatus": "local accepted; full release/natural growth regression pending"
+    },
+    {
+      "id": "house-1-north-porch",
+      "file": "assets/buildings/house-1-north-porch.png",
+      "blob": "2e6177c3ee9a0a913ec4e7d2adac8e1b2446bd90",
+      "sha256": "e1f1da2d34e04a16beff7878a34b9b1e828174f8c9d5329b125321786d68b9cb",
+      "status": "accepted",
+      "sourceCommit": "da0991f96530b5a5577e168e6413524eb7118170",
+      "original": {
+        "path": "art-review/polish-v021/house-1-facades/west-original-highres.png",
+        "width": 1254,
+        "height": 1254,
+        "blob": "ebb1c5823b016358f1a281e191c6861f2e0bf26d",
+        "sha256": "a7ff86499a1eb0ac85c134d4808299eec689ef99e21ec3236f2eda58db1fa9b1",
+        "derivation": "Artist extracted/finished complete real ImageGen west door/hood/posts/stairs. Original full crop/mask/assembly instructions retained; engineering did not repaint or run artist code."
+      },
+      "nativeRGBA": {
+        "path": "art-review/polish-v021/house-1-facades/north-porch-native-rgba.png",
+        "pixelIdentical": true,
+        "sha256": "e1f1da2d34e04a16beff7878a34b9b1e828174f8c9d5329b125321786d68b9cb"
+      },
+      "artReview": "Designated ChatGPT real ImageGen back/west body and full originals; west explicit author acceptance; north complete body/independent door supplied with honest occlusion limits, engineering composite separately accepted. No claim of a visible door in the north body itself.",
+      "engineeringReview": [
+        "Exact GitHub bytes/Gitblob/SHA, PNG CRC/decode, native equality, full original received and four-edge/component review",
+        "Actual same43person world-scale preview and controlled full-facade scenes preserve world/RNG",
+        "West/East real visible door and source window positions; north complete rear-door component projects under its roof",
+        "North porch→resident→body actual depth,1157 source pixels connect; original floating roof-portal placement rejected",
+        "North threshold reveals roof to0.35 and complete hidden door; away restores1; normal view has no floating porch",
+        "Actual day/night/snow and390px source-aware framing passed; no PNG byte rewriting"
+      ],
+      "reviewedAt": "2026-12-06T17:56:31.888821+08:00",
+      "publicationStatus": "local accepted; full release/natural growth regression pending"
+    }
+  ],
+  "actualChrome": {
+    "source": "http://127.0.0.1:50135",
+    "scope": "Controlled actual Chrome entrance/animation/rendering regression; fixtures are not natural growth evidence.",
+    "rehearsalGate": {
+      "enabled": false,
+      "accepted": false
+    },
+    "geometry": {
+      "direction": "east",
+      "entry": {
+        "x": 25,
+        "y": 16
+      },
+      "asset": "house-1-east-original",
+      "fullNativeSource": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "display": [
+        33.599999999999994,
+        33.599999999999994
+      ],
+      "footprint": 1,
+      "points": [
+        {
+          "point": [
+            32,
+            66
+          ],
+          "rgba": [
+            124,
+            66,
+            38,
+            252
+          ]
+        },
+        {
+          "point": [
+            68,
+            74
+          ],
+          "rgba": [
+            174,
+            100,
+            50,
+            252
+          ]
+        },
+        {
+          "point": [
+            27,
+            10
+          ],
+          "rgba": [
+            111,
+            90,
+            80,
+            252
+          ]
+        }
+      ],
+      "worldAndRandomUnchanged": true
+    },
+    "arrival": {
+      "position": {
+        "x": 25,
+        "y": 16
+      },
+      "moving": true,
+      "indoor": false,
+      "action": "回家休息",
+      "finishedIndoors": true
+    },
+    "scenes": [
+      {
+        "name": "day",
+        "weather": "clear",
+        "time": 0,
+        "facade": "house-1-east-original",
+        "lights": 0,
+        "worldUnchanged": true
+      },
+      {
+        "name": "night",
+        "weather": "clear",
+        "time": 84,
+        "facade": "house-1-east-original",
+        "lights": 2,
+        "worldUnchanged": true
+      },
+      {
+        "name": "rain",
+        "weather": "rain",
+        "time": 0,
+        "facade": "house-1-east-original",
+        "lights": 0,
+        "worldUnchanged": true
+      },
+      {
+        "name": "snow",
+        "weather": "snow",
+        "time": 0,
+        "facade": "house-1-east-original",
+        "lights": 0,
+        "worldUnchanged": true
+      },
+      {
+        "name": "drought",
+        "weather": "drought",
+        "time": 0,
+        "facade": "house-1-east-original",
+        "lights": 0,
+        "worldUnchanged": true
+      }
+    ],
+    "lightsAndRoof": {
+      "sourceWindow": [
+        32,
+        66
+      ],
+      "worldWindow": [
+        582.4000000000001,
+        397.5
+      ],
+      "locations": [
+        {
+          "x": 582.4000000000001,
+          "y": 397.5
+        }
+      ],
+      "faded": 0.35,
+      "restored": 1,
+      "worldUnchanged": true
+    },
+    "legacy": {
+      "disabledKeepsSouth": true,
+      "blockedOldBuildingHasFallback": true,
+      "newAcceptedResolvesEast": true
+    },
+    "realE": {
+      "rearBlocked": true,
+      "walkedKeys": [
+        "a",
+        "s",
+        "s",
+        "d"
+      ],
+      "enteredAndExitedThroughDoor": true
+    },
+    "errors": [],
+    "httpErrors": [],
+    "status": "passed"
+  },
+  "originalsPreserved": true,
+  "wholeArtComplete": false,
+  "directionsChrome": {
+    "source": "http://127.0.0.1:50308",
+    "scope": "Controlled orientation/depth/season fixtures; one staged resident is not a natural town or population result.",
+    "directions": [
+      {
+        "direction": "east",
+        "entry": {
+          "x": 25,
+          "y": 16
+        },
+        "asset": "house-1-east-original",
+        "displayWidth": 33.599999999999994,
+        "footprint": 1,
+        "rear": null,
+        "worldUnchanged": true,
+        "scenes": [
+          {
+            "name": "day",
+            "lights": 0,
+            "worldUnchanged": true
+          },
+          {
+            "name": "night",
+            "lights": 2,
+            "worldUnchanged": true
+          },
+          {
+            "name": "snow",
+            "lights": 0,
+            "worldUnchanged": true
+          }
+        ],
+        "nativePoints": [
+          {
+            "point": [
+              32,
+              66
+            ],
+            "rgba": [
+              124,
+              66,
+              38,
+              252
+            ]
+          }
+        ]
+      },
+      {
+        "direction": "west",
+        "entry": {
+          "x": 23,
+          "y": 16
+        },
+        "asset": "house-1-west-original",
+        "displayWidth": 33.599999999999994,
+        "footprint": 1,
+        "rear": null,
+        "worldUnchanged": true,
+        "scenes": [
+          {
+            "name": "day",
+            "lights": 0,
+            "worldUnchanged": true
+          },
+          {
+            "name": "night",
+            "lights": 2,
+            "worldUnchanged": true
+          },
+          {
+            "name": "snow",
+            "lights": 0,
+            "worldUnchanged": true
+          }
+        ],
+        "nativePoints": [
+          {
+            "point": [
+              64,
+              67
+            ],
+            "rgba": [
+              131,
+              65,
+              31,
+              253
+            ]
+          }
+        ]
+      },
+      {
+        "direction": "north",
+        "entry": {
+          "x": 24,
+          "y": 15
+        },
+        "asset": "house-1-north-original",
+        "displayWidth": 33.599999999999994,
+        "footprint": 1,
+        "rear": {
+          "id": "house-1-north-porch",
+          "anchorX": 588,
+          "anchorY": 399.6,
+          "depth": 383.99,
+          "width": 33.599999999999994,
+          "height": 33.599999999999994
+        },
+        "worldUnchanged": true,
+        "scenes": [
+          {
+            "name": "day",
+            "lights": 0,
+            "worldUnchanged": true
+          },
+          {
+            "name": "night",
+            "lights": 3,
+            "worldUnchanged": true
+          },
+          {
+            "name": "snow",
+            "lights": 0,
+            "worldUnchanged": true
+          }
+        ],
+        "nativePoints": [
+          {
+            "point": [
+              32,
+              69
+            ],
+            "rgba": [
+              255,
+              241,
+              121,
+              253
+            ]
+          },
+          {
+            "point": [
+              64,
+              70
+            ],
+            "rgba": [
+              149,
+              77,
+              37,
+              253
+            ]
+          }
+        ],
+        "depth": {
+          "order": [
+            "porch",
+            "resident",
+            "body"
+          ],
+          "incompleteGroupRejected": true,
+          "worldUnchanged": true
+        },
+        "connection": {
+          "opaqueSourceOverlap": 1157,
+          "verticalOffsetInSourcePixels": -23.99999999999994
+        },
+        "rearDoorReveal": {
+          "alpha": 0.35836203299331126,
+          "completeRearDoorVisibleThroughRoof": true
+        },
+        "narrow": {
+          "cssWidth": 364,
+          "zoom": 3,
+          "direction": "north",
+          "overflow": false,
+          "touchEmulation": false,
+          "physicalDevice": false
+        }
+      }
+    ],
+    "errors": [],
+    "httpErrors": [],
+    "status": "passed"
+  },
+  "scopeLimit": "Original south retained. Higher-level houses/shops/forest/characters/etc remain active. Natural town placement currently retains existing south-frontage construction; newly accepted sides apply to actual roads in old/edited plots. Do not claim all G03 is complete."
+}

@@ -122,6 +122,28 @@ for(const [id,height]of [['urban-bench',48],['urban-well',80],['urban-log-stack'
  receivedArtFiles.add('assets/props/'+id+'.png');artManifest.props[id]=artFile('H','assets/props/'+id+'.png',64,height,1,1,{standalone:true,safeInset:4,anchorX:32,anchorY:height-4,reviewStructure:'complete-town-object'});
 }
 
+// v0.22 accepted ChatGPT imagegen east facade: exact highres/native sources,
+// real doorway/last-step/E/night/season/occlusion rehearsal passed locally.
+receivedArtFiles.add('assets/buildings/house-1-east.png');
+artManifest.buildings['house-1-east-original']=artFile('I','assets/buildings/house-1-east.png',96,96,1,1,{
+ enabled:true,qualityAccepted:true,facade:'east',entryOffset:[1,0],doorPoint:[68,74],windowPoints:[[32,66]],chimneyPoint:[27,10],
+ anchorX:48,anchorY:96,standalone:true,safeInset:4,reviewStructure:'complete-house-and-east-door'
+});
+// West/north and the complete rear door passed independent source and in-game
+// review. Rear sprite projection is separate from the physical north doorway.
+for(const path of ['assets/buildings/house-1-west.png','assets/buildings/house-1-north.png','assets/buildings/house-1-north-porch.png'])receivedArtFiles.add(path);
+artManifest.buildings['house-1-west-original']=artFile('I','assets/buildings/house-1-west.png',96,96,1,1,{
+ enabled:true,qualityAccepted:true,facade:'west',entryOffset:[-1,0],doorPoint:[24,70],windowPoints:[[64,67]],chimneyPoint:[66,10],
+ anchorX:48,anchorY:96,standalone:true,safeInset:4,reviewStructure:'complete-house-and-west-door'
+});
+artManifest.buildings['house-1-north-original']=artFile('I','assets/buildings/house-1-north.png',96,96,1,1,{
+ enabled:true,qualityAccepted:true,facade:'north',entryOffset:[0,-1],doorPoint:null,windowPoints:[[32,69],[64,70]],chimneyPoint:[64,10],
+ rearLayer:{id:'house-1-north-porch',offset:[0,-.35]},anchorX:48,anchorY:96,standalone:true,safeInset:4,reviewStructure:'complete-back-house-with-separate-north-porch'
+});
+artManifest.buildings['house-1-north-porch']=artFile('I','assets/buildings/house-1-north-porch.png',96,96,1,1,{
+ enabled:true,qualityAccepted:true,doorPoint:[48,69],windowPoints:[],anchorX:48,anchorY:96,standalone:true,safeInset:4,reviewStructure:'complete-independent-rear-door-and-stairs'
+});
+
 const artSpecs=[];window.GENESIS_ART_FILES=artSpecs;
 for(const [group,entries] of Object.entries(artManifest))for(const [id,d] of Object.entries(entries))if(d.batch){
   let file=artSpecs.find(f=>f.path===d.src);

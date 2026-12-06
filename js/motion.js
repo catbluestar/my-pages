@@ -47,7 +47,32 @@ function reachableTiles(){
 
 function around(t){return moves.map(([dx,dy])=>({x:t.x+dx,y:t.y+dy})).filter(p=>walk(p.x,p.y))}
 
-function approach(n,t){if(!t)return false;if(remoteEligible(n)){advanceRemoteResident(n);if(adjacent(n,t))return true;remotePath(n,around(t));return false}if(adjacent(n,t))return true;path(n,around(t));return false}
+// One doorway contract is shared by navigation, indoor presence, the guide and
+// rendering. Only accepted facade definitions may add directions. Geometry is
+// derived from the real footprint; it never creates streets or rewrites saves.
+const buildingAccessCache=new WeakMap();
+function buildingBaseId(tile){return tile.type==='house'?'house-'+(tile.level||1):isShop(tile.type)||['hall','warehouse'].includes(tile.type)?tile.type:null}
+function buildingAccess(point){
+ if(!point||!inside(point.x,point.y))return null;
+ const tile=at(point.x,point.y),base=buildingBaseId(tile);if(!base)return null;
+ const previous=buildingAccessCache.get(tile);
+ if(previous&&previous.world===world&&previous.revision===worldRevision&&previous.width===W&&previous.x===point.x&&previous.y===point.y&&previous.base===base)return previous.value;
+ const size=tile.footprint||1,middle=Math.floor((size-1)/2),positions={south:{x:point.x+middle,y:point.y+1},east:{x:point.x+size,y:point.y-middle},west:{x:point.x-1,y:point.y-middle},north:{x:point.x+middle,y:point.y-size}},candidates=[];
+ for(const direction of ['south','east','west','north']){
+  const id=base+(direction==='south'?'-original':'-'+direction+'-original'),definition=GENESIS_ASSETS.buildings[id],entry=positions[direction];
+  if(!definition||definition.enabled===false||direction!=='south'&&(!definition.qualityAccepted||definition.facade!==direction)||!inside(entry.x,entry.y)||!walk(entry.x,entry.y))continue;
+  if(definition.rearLayer){const layer=GENESIS_ASSETS.buildings[definition.rearLayer.id];if(!layer?.enabled||!layer.qualityAccepted)continue}
+  candidates.push({direction,id,entry,road:isRoad(at(entry.x,entry.y).type)});
+ }
+ const selected=candidates.find(c=>c.road)||candidates[0];
+ // An old/edited building with no usable accepted doorway retains its former
+ // emergency access. Missing artwork must never strand residents or old saves.
+ const value=selected?{base,direction:selected.direction,assetId:selected.id,entry:selected.entry,goals:[selected.entry],fallback:false}:{base,direction:null,assetId:base+'-original',entry:null,goals:null,fallback:true};
+ buildingAccessCache.set(tile,{world,revision:worldRevision,width:W,x:point.x,y:point.y,base,value});return value;
+}
+function approachGoals(target){return buildingAccess(target)?.goals||around(target)}
+function atApproachTarget(person,target){const entry=buildingAccess(target)?.entry;return entry?sameHome(person,entry):adjacent(person,target)}
+function approach(n,t){if(!t)return false;if(remoteEligible(n)){advanceRemoteResident(n);if(atApproachTarget(n,t))return true;remotePath(n,approachGoals(t));return false}if(atApproachTarget(n,t))return true;path(n,approachGoals(t));return false}
 
 let residentRoutePlans=new WeakMap();
 function path(n,goals){if(remoteEligible(n)){remotePath(n,goals);return}simulationStats.plans++;if(!goals.length){travelIntents.delete(n);return;}let entry=goalSignatures.get(goals),sig;if(entry&&entry.width===W)sig=entry.sig;else{sig=goals.map(t=>t.y*W+t.x).sort((a,b)=>a-b).join(',');goalSignatures.set(goals,{width:W,sig})}const sparse=GenesisStream.is(world);if(sparse){const nearest=goals.reduce((a,b)=>Math.abs(a.x-n.x)+Math.abs(a.y-n.y)<=Math.abs(b.x-n.x)+Math.abs(b.y-n.y)?a:b);if(Math.abs(nearest.x-n.x)+Math.abs(nearest.y-n.y)>160){const route=sparseRoute(n,nearest)?.slice(1)||[];travelIntents.set(n,{goals,route,index:1,revision:terrainRevision});if(route[0])Object.assign(n,route[0]);return}sig+='@'+Math.floor(n.x/32)+','+Math.floor(n.y/32)}const previous=residentRoutePlans.get(n),next=previous?.route[previous.index],atPrevious=previous?.route[previous.index-1];if(previous&&previous.signature===sig&&previous.revision===terrainRevision&&atPrevious&&sameHome(n,atPrevious)&&next&&walk(next.x,next.y)&&Math.abs(next.x-n.x)+Math.abs(next.y-n.y)===1){previous.goals=goals;n.x=next.x;n.y=next.y;previous.index++;travelIntents.set(n,previous);simulationStats.routeHits=(simulationStats.routeHits||0)+1;return}let d=flows.get(sig);if(d){flows.delete(sig);flows.set(sig,d)}if(!d){d=sparse?GenesisStream.sparse():new Int32Array(W*H);if(!sparse)d.fill(-1);let q=sparse?[]:new Int32Array(W*H),end=0;if(sparse)d.bounds=navigationBounds(n,goals,32);for(const t of goals){if(!walk(t.x,t.y))continue;let k=t.y*W+t.x;if(d[k]<0){d[k]=0;q[end++]=k}}d.frontier=q;d.head=0;d.tail=end;const maxFlows=sparse?48:Math.max(4,Math.min(512,Math.floor(24*1024*1024/(W*H*8))));while(flows.size>=maxFlows)flows.delete(flows.keys().next().value);flows.set(sig,d)}extendField(d,n);const route=routeFromField(n,d);const intent={goals,route,index:1,revision:terrainRevision,signature:sig};travelIntents.set(n,intent);residentRoutePlans.set(n,intent);moveOnField(n,d)}
@@ -58,7 +83,7 @@ function moveOnField(n,d){extendField(d,n);let best=d[n.y*W+n.x];if(best===0)ret
 
 function routeFromField(n,d){const result=[];let x=n.x,y=n.y,best=d[y*W+x];if(best<0)return result;while(best>0){let next=null;for(const [dx,dy] of moves){const a=x+dx,b=y+dy,value=d[b*W+a];if(value>=0&&value<best&&walk(a,b)){next={x:a,y:b};break}}if(!next)break;result.push(next);x=next.x;y=next.y;best=d[y*W+x]}return result}
 
-function travel(){for(const n of npcs){if(n.remoteJourney)continue;const intent=travelIntents.get(n);if(intent){if(intent.revision!==terrainRevision){path(n,intent.goals);continue}const next=intent.route[intent.index];if(next){if(walk(next.x,next.y)&&Math.abs(n.x-next.x)+Math.abs(n.y-next.y)===1){n.x=next.x;n.y=next.y;intent.index++}else path(n,intent.goals)}}else if(n.shop&&shops[n.shop]&&n.action.startsWith('經營')){if(!adjacent(n,shops[n.shop]))path(n,around(shops[n.shop]))}else if(n.home&&['回家休息','休息','退休生活','在住宅附近成長'].includes(n.action)){if(!adjacent(n,n.home))path(n,around(n.home))}else if((n.action==='探索'||n.action==='採集野生食材及纖維')&&Math.random()<.2){const [dx,dy]=moves[Math.floor(Math.random()*4)];if(walk(n.x+dx,n.y+dy)){n.x+=dx;n.y+=dy}}}updateLocalFreightPositions()}
+function travel(){for(const n of npcs){if(n.remoteJourney)continue;const intent=travelIntents.get(n);if(intent){if(intent.revision!==terrainRevision){path(n,intent.goals);continue}const next=intent.route[intent.index];if(next){if(walk(next.x,next.y)&&Math.abs(n.x-next.x)+Math.abs(n.y-next.y)===1){n.x=next.x;n.y=next.y;intent.index++}else path(n,intent.goals)}}else if(n.shop&&shops[n.shop]&&n.action.startsWith('經營')){if(!atApproachTarget(n,shops[n.shop]))path(n,approachGoals(shops[n.shop]))}else if(n.home&&['回家休息','休息','退休生活','在住宅附近成長'].includes(n.action)){if(!atApproachTarget(n,n.home))path(n,approachGoals(n.home))}else if((n.action==='探索'||n.action==='採集野生食材及纖維')&&Math.random()<.2){const [dx,dy]=moves[Math.floor(Math.random()*4)];if(walk(n.x+dx,n.y+dy)){n.x+=dx;n.y+=dy}}}updateLocalFreightPositions()}
 
 function adjacent(n,t){return Math.abs(n.x-t.x)+Math.abs(n.y-t.y)<=1}
 

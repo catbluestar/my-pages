@@ -11,7 +11,7 @@ assert.equal(run('player.wood'),15);assert.equal(run('wood'),35);assert.equal(ru
 run('donateResource()');assert.equal(run('player.reputation.capital'),1);el('donationQuantity').value='0.5';run('donateResource()');assert.equal(run('player.wood'),10);
 // Cross-city donation updates the recipient without overwriting the capital.
 run(`cities.east=GenesisCivilization.city('east','East',60,12);territoryOwner=null;player.x=60;player.y=12;syncCity()`);el('donationQuantity').value='5';run('donateResource()');assert.equal(run('cities.east.wood'),5);assert.equal(run('wood'),40);
-els.saveSlot.value='slot1';await els.save.onclick();const oldPersonality=run('neighbour.personality');run('init({terrainVersion:4})');await els.load.onclick();assert.equal(run('npcs[0].personality'),oldPersonality);assert.equal(run('npcs[0].playerAffinity'),4);assert.equal(run('player.lastDonationDay.east'),1);assert.equal(run("snapshot().gameVersion"),'0.21.1');
+els.saveSlot.value='slot1';await els.save.onclick();const oldPersonality=run('neighbour.personality');run('init({terrainVersion:4})');await els.load.onclick();assert.equal(run('npcs[0].personality'),oldPersonality);assert.equal(run('npcs[0].playerAffinity'),4);assert.equal(run('player.lastDonationDay.east'),1);assert.equal(run("snapshot().gameVersion"),'0.22.0');
 run(`init({terrainVersion:4});paused=true;shops={};const a=npcs[0],b=npcs[1];npcs=[a,b];a.age=b.age=25;a.home=b.home={x:24,y:15};a.x=23;a.y=15;b.x=24;b.y=16;a.hunger=b.hunger=10;a.energy=b.energy=90;a.health=b.health=100;a.personality=b.personality='family';time=60;prepareVillageResidents(npcs);residentCommunityTime(a);residentCommunityTime(b)`);
 assert.equal(run('a.routine'),'family');assert.equal(run('a.familyBond'),1);run('residentCommunityTime(a)');assert.equal(run('a.familyBond'),1);
 run(`a.personality=b.personality='social';a.x=24;a.y=12;b.x=25;b.y=12;a.friend=b.friend=null;a.affinity=b.affinity=0;a.socialNeed=b.socialNeed=40;prepareVillageResidents(npcs);residentCommunityTime(a);residentCommunityTime(b)`);
@@ -24,6 +24,8 @@ run(`a.hunger=80;prepareVillageResidents(npcs)`);assert.equal(run('residentCommu
 run(`time=144;food=0;wood=100;ore=100;a.hunger=0;a.job=a.baseJob='礦工';b.job=b.baseJob='礦工';prepareVillageResidents(npcs);adaptVillageJobs()`);assert.equal(run('a.job'),'農夫');assert.equal(run('a.lastJobChangeDay'),1);
 // An inn marked open at night must actually have its keeper working.
 run(`init({terrainVersion:4});paused=true;const keeper=npcs[0];keeper.age=30;keeper.hunger=0;keeper.energy=100;keeper.health=100;keeper.x=24;keeper.y=12;keeper.shop='nightInn';shops={nightInn:{type:'inn',city:'capital',x:25,y:12,owner:keeper.id,cash:100,stock:{rest:4},sales:0}};at(25,12).type='inn';wood=0;time=73;invalidate();updateCityEconomy()`);
+// The keeper starts beside the rear/side wall; walk to the actual front door first.
+run('for(let i=0;i<10&&!ownerPresent("nightInn");i++)travel()');
 assert.equal(run('ownerPresent("nightInn")'),true);
 run('time=115;updateCityEconomy()');assert.equal(run('ownerPresent("nightInn")'),false);assert.equal(run('keeper.action'),'回家休息');
 // Service roads cannot cross reserved green space, water or housing reservations.
@@ -52,8 +54,8 @@ run(`const homeDraws=[];const originalHomePerson=person;person=(n,...args)=>{hom
 for(const level of [1,2,3]){
  run(`init({terrainVersion:4});paused=true;mode='god';for(const t of world){t.type='grass';delete t.footprint;delete t.anchorX;delete t.anchorY}shops={};npcs=[npcs[0]];npcIndex.clear();npcIndex.set(npcs[0].id,npcs[0]);placeBuilding(24,15,'capital','house',${level});invalidate();Object.assign(npcs[0],{age:30,shop:null,x:20,y:15,home:{x:24,y:15},hunger:0,health:100,energy:90});time=84;cam={x:24,y:15,z:1};motion.reset();updateCityEconomy()`);
  assert.equal(run('npcs[0].action'),'回家休息');assert.equal(run('indoorNPC(npcs[0])'),false);assert.equal(run('drawHomeResident()'),true,'a resident walking home stays visible');
- run('for(let i=0;i<30&&!adjacent(npcs[0],npcs[0].home);i++)travel();motion.reset()');
- assert(run('adjacent(npcs[0],npcs[0].home)'));assert.equal(run('indoorNPC(npcs[0])'),true,`level ${level} home arrival`);
+ run('for(let i=0;i<30&&!atApproachTarget(npcs[0],npcs[0].home);i++)travel();motion.reset()');
+ assert(run('atApproachTarget(npcs[0],npcs[0].home)'));assert.equal(run('indoorNPC(npcs[0])'),true,`level ${level} home arrival`);
  assert.equal(run('drawHomeResident()'),false,'resident is not rendered outside while resting indoors');
  assert.equal(run('indoorNPC(npcs[0],{moving:true})'),false,'finish the last interpolated step');
  assert.equal(run('indoorNPC(npcs[0],{moving:false})'),true);
@@ -66,7 +68,7 @@ for(const level of [1,2,3]){
  run('at(24,15).type="house";npcs[0].home={x:30,y:15}');assert.equal(run('drawHomeResident()'),true,'near another house is not inside their assigned home');
  run('npcs[0].home=null');assert.equal(run('drawHomeResident()'),true,'a resident without a home stays visible');
 }
-run(`init({terrainVersion:4});paused=true;mode='god';const sleeping=npcs[0];sleeping.home=homeList()[0];Object.assign(sleeping,around(sleeping.home)[0],{action:'回家休息'});selected=sleeping`);
+run(`init({terrainVersion:4});paused=true;mode='god';const sleeping=npcs[0];sleeping.home=homeList()[0];Object.assign(sleeping,approachGoals(sleeping.home)[0],{action:'回家休息'});selected=sleeping`);
 els.saveSlot.value='slot1';await els.save.onclick();run('init({terrainVersion:4})');await els.load.onclick();
 assert.equal(run('indoorNPC(npcs[0])'),true,'old-format saved home and action restore indoor presence');
 run('person=originalHomePerson');

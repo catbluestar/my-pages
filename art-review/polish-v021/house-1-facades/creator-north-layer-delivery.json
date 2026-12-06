@@ -1,0 +1,160 @@
+{
+  "schema": "GENESIS-house1-revision04-v1",
+  "partial": true,
+  "branch": "art/genesis-v09-20261122",
+  "originalSouthUnchanged": true,
+  "priorRevisionUnchanged": true,
+  "referenceRevision03": "e0698b3908ca3fe6f988c8498b670115f57c6737",
+  "pixelValidation": {
+    "pngCRCAndZlib": "passed locally",
+    "fullRGBA": "passed",
+    "minAlphaEdgePx": 4,
+    "sourceNativePixelIdentical": true
+  },
+  "items": [
+    {
+      "id": "house-1-west-imagegen",
+      "status": "ART_AUTHOR_ACCEPTED; CHROME_ENGINEERING_PREVIEW_ACCEPTED",
+      "sourceVersion": "art-review/polish-v021/houses/revision-03/house-1-west-imagegen.png",
+      "native": "art-review/polish-v021/houses/revision-03/source/house-1-west-native-rgba.png",
+      "highResolutionImageGen": "art-review/polish-v021/houses/revision-03/source/house-1-west-imagegen-original-highres.png",
+      "dimensions": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        96
+      ],
+      "entryOffset": [
+        -1,
+        0
+      ],
+      "doorPoint": [
+        24,
+        70
+      ],
+      "doorStepPoint": [
+        23,
+        84
+      ],
+      "windowPoints": [
+        {
+          "xy": [
+            68,
+            66
+          ],
+          "description": "lower side-wall window"
+        },
+        {
+          "xy": [
+            31,
+            36
+          ],
+          "description": "upper gable window"
+        }
+      ],
+      "chimneyMouth": [
+        66,
+        10
+      ],
+      "bytes": 17486,
+      "sha256": "a6115ee9a3136552448ed39075e49c66e3ce9ec9db5764ae36d1115f9b022988",
+      "blob": "d32c8a1bd242b7921538c763f6e9e85def364c7f",
+      "originalHighRes": {
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1561347,
+        "sha256": "a7ff86499a1eb0ac85c134d4808299eec689ef99e21ec3236f2eda58db1fa9b1",
+        "blob": "ebb1c5823b016358f1a281e191c6861f2e0bf26d"
+      },
+      "nativeRGBAandPNGPixelMatch": true,
+      "alphaBBox": [
+        7,
+        8,
+        89,
+        92
+      ],
+      "minTransparentMargin": 4,
+      "review": "Original high-res, 96x96 RGBA, native 8x and 34px nearest-neighbor presentation checked. The thick stepped yellow thatch, timber joinery, west door, both windows, and whole stone stair/footing remain complete; warm shading compares coherently to accepted east v1.",
+      "caveat": "Chimney/window centers are visual art anchors, not per-pixel illumination masks. Actual light and smoke overlap still requires engine validation."
+    },
+    {
+      "id": "house-1-north-back-porch-layer",
+      "status": "SELF_REVIEW_PENDING / NOT_ENGINEERING_ACCEPTED",
+      "bodyRef": "art-review/polish-v021/houses/revision-03/house-1-north-imagegen.png",
+      "bodyIsUnmodified": true,
+      "bodyDoorPoint": null,
+      "bodyHasVisibleNorthDoor": false,
+      "png": "art-review/polish-v021/houses/revision-04/house-1-north-back-porch-layer.png",
+      "nativeRGBA": "art-review/polish-v021/houses/revision-04/source/house-1-north-back-porch-native-rgba.png",
+      "drawingCode": "art-review/polish-v021/houses/revision-04/source/create_north_porch_v4.py",
+      "mode": "RGBA",
+      "dimensions": [
+        96,
+        96
+      ],
+      "frames": 1,
+      "anchor": [
+        48,
+        96
+      ],
+      "entryOffset": [
+        0,
+        -1
+      ],
+      "bytes": 4519,
+      "sha256": "e1f1da2d34e04a16beff7878a34b9b1e828174f8c9d5329b125321786d68b9cb",
+      "blob": "2e6177c3ee9a0a913ec4e7d2adac8e1b2446bd90",
+      "sourceBytes": 4519,
+      "sourceSha256": "e1f1da2d34e04a16beff7878a34b9b1e828174f8c9d5329b125321786d68b9cb",
+      "sourceBlob": "2e6177c3ee9a0a913ec4e7d2adac8e1b2446bd90",
+      "alphaBBox": [
+        32,
+        40,
+        64,
+        89
+      ],
+      "marginsPx": [
+        32,
+        40,
+        32,
+        7
+      ],
+      "minimumMarginPx": 4,
+      "doorPointLocal": [
+        48,
+        69
+      ],
+      "doorStepPointLocal": [
+        48,
+        82
+      ],
+      "placement": {
+        "relativeWorldTile": [
+          0,
+          -1
+        ],
+        "depth": "behind house body/roof; render rear porch first and house second",
+        "relativePixelOffset": "ENGINE_MUST_CALCULATE_FROM_WORLD_TILE",
+        "northApproach": "NPC approaches from negative map Y"
+      },
+      "sourceMethod": "Texture and real thatch/wood/stone entrance was selected from original accepted west ImageGen native RGBA, masked as independent entrance/steps, finished with matched post pixels; Pillow used for pixel-accurate cutout/assembly, not a newly generated generic building.",
+      "sourceImageGen": "art-review/polish-v021/houses/revision-03/source/house-1-west-imagegen-original-highres.png",
+      "sourceWestNativeCrop": [
+        7,
+        42,
+        39,
+        91
+      ],
+      "destinationPasteXY": [
+        32,
+        40
+      ],
+      "qualityLimitations": "A separate independent rear porch sprite is provided, but its complete visibility when one tile north and roof-occluded has NOT been tested in real Chrome. North back-house body has no visible north door; do not use its rear windows as an entrance.",
+      "qualityDecision": "CANDIDATE_ONLY; needs real north-facing approach and depth/occlusion acceptance before game integration."
+    }
+  ],
+  "description": "Art-side west final review and independent north rear-door porch/stone-stairs overlay without falsely claiming a visible door on unchanged north body.",
+  "engineeringStatus": "NOT_ENGINEERING_ACCEPTED_FOR_NORTH_ENTRANCE"
+}

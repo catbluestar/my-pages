@@ -57,7 +57,7 @@ const {pathToFileURL}=require('node:url');const path=require('node:path');
  await page.click('#cancelJump');
  await page.waitForFunction(() => !jumping);
  // Interior transition and counter transaction on a controlled fixture.
- await page.evaluate(async()=>{time=144;minutePart=0;const id=ofType('bakery')[0],sh=shops[id],owner=npcs[0];sh.owner=owner.id;sh.stock.bread=5;owner.shop=id;owner.action='經營麵包店';const p=around(sh)[0];owner.x=p.x;owner.y=p.y;player.x=p.x;player.y=p.y;player.gold=100;mode='player';await enterShop(id);room.x=9;room.y=5;act('interact')});
+ await page.evaluate(async()=>{time=144;minutePart=0;const id=ofType('bakery')[0],sh=shops[id],owner=npcs[0];sh.owner=owner.id;sh.stock.bread=5;owner.shop=id;owner.action='經營麵包店';const p=approachGoals(sh)[0];owner.x=p.x;owner.y=p.y;player.x=p.x;player.y=p.y;player.gold=100;mode='player';await enterShop(id);room.x=9;room.y=5;act('interact')});
  assert(await page.locator('#shop').evaluate(e=>e.open));await page.locator('#shopItems button').first().click();assert.equal(await page.evaluate(()=>player.bread),1);await page.click('#shopClose');await page.evaluate(async()=>{room.x=9;room.y=10;await leaveShop(true)});assert.equal(await page.evaluate(()=>room),null);
  // Independent IDB slots, automatic slot and portable backup round trip.
  await openSaves();await page.selectOption('#saveSlot','slot2');await page.fill('#saveName','測試世界二');await page.click('#save');await page.waitForFunction(()=>!saving);assert.equal(await page.evaluate(async()=>{const r=await saveStore.load('slot2');return r.name}),'測試世界二');

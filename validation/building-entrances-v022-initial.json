@@ -1,0 +1,34 @@
+{
+  "status": "initial targeted passed; full browser and long-term validation still pending",
+  "recordedAt": "2026-12-06T17:27:18.650747+08:00",
+  "productionMain": "c781fd0a87687c844458a796fe28abfab4b004c5",
+  "sourceSHA256": {
+    "js/motion.js": "97a79d9808e9a301cd5b8e2ee4c8e4a9ca712339600a0fbaddbad364d08292bf",
+    "js/village.js": "64687ce62c0c54e50dd4301fea6e7db7e1a8defde4276ddcef8a582a551b6d4b",
+    "js/scenes.js": "4b03d48ced9b53c01cee1eb79f46be818faf38c4f367e017410048149d1d70de",
+    "js/player-life.js": "2b2f1a5298082f2930de4801e7743b6c7348ddd70fed8b39942dd422342d0c7a",
+    "js/render.js": "2fed917393a0cf625170bf48eb211926a3f54fc50bcf4e4eddde6419648b5c07",
+    "js/input.js": "8d5d6709dd5487e6a25906d2a2e1f0cce086c9e1be6b7b7a9be989f0c92e7f66"
+  },
+  "passedPrograms": [
+    "tests/building-entrances-integration.cjs",
+    "tests/interaction.cjs",
+    "tests/village-integration.cjs",
+    "tests/urban-town-integration.cjs",
+    "tests/remote-integration.cjs",
+    "tests/village-readability-integration.cjs"
+  ],
+  "scope": [
+    "shared actual footprint doorway for NPC, indoor presence, E and guide",
+    "walk to actual door before hide, including last interpolated step",
+    "three-tile facade center and full-footprint outdoor house interaction",
+    "accepted-only directional metadata and unchanged legacy emergency fallback",
+    "dense/stream, remote route, ordinary save reload, no saved-field or random changes for queries"
+  ],
+  "newFormalPNGEnabled": false,
+  "limits": [
+    "These are initial integration fixtures, not proof of natural1000 or full day NPC life",
+    "Existing fixtures corrected to actually walk to the door or declare decoded image readiness; no acceptance assertions removed",
+    "Full regression and real Chrome still pending; behavior change requires fresh long population tests"
+  ]
+}

@@ -21,8 +21,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
   await approach('bakery');await page.evaluate(()=>{time=84;refresh();draw()});await page.keyboard.press('e');assert.equal(await page.evaluate(()=>room),null);await page.waitForTimeout(300);assert((await page.locator('#hint').innerText()).includes('營業時間 07:00–20:00'));
   await page.locator('#map').screenshot({path:path.join(out,'closed-shop.png')});
   await approach('bakery');await page.evaluate(()=>{shops.bakery.commerce.status='closed';refresh()});await page.keyboard.press('e');assert.equal(await page.evaluate(()=>room),null);assert((await page.locator('#hint').innerText()).includes('停業整頓'));await page.evaluate(()=>{shops.bakery.commerce.status='open'});
-  // An open branch wins a tie with a closed one, without reaching a farther one.
-  await approach('bakery',1,1);await page.evaluate(()=>{shops.bakery.commerce.status='closed';const sh=shops.market;at(sh.x,sh.y).type='grass';sh.x=10;sh.y=13;at(10,13).type='market';invalidate()});await enter('market');
+  // Match actual south-door distances: the player stands between two doorways.
+  // An open branch wins the tie without reaching a farther shop.
+  await approach('bakery',1,1);await page.evaluate(()=>{shops.bakery.commerce.status='closed';const sh=shops.market;at(sh.x,sh.y).type='grass';sh.x=10;sh.y=11;at(10,11).type='market';invalidate()});await enter('market');
   await page.evaluate(()=>{prepareArtTown();initializeCommerce();mode='player';const sh=shops.bakery,n=npcs[0];sh.owner=n.id;n.shop='bakery';n.x=sh.x;n.y=sh.y+1;n.action='經營麵包店';player.gold=100;controls()});await approach('bakery');
   await page.locator('#tab-economy').click();await page.locator('#branchDetails > summary').click();await page.locator('#branchSelect').focus();assert.equal(await page.evaluate(()=>document.activeElement.id),'branchSelect');await page.keyboard.press('e');await page.waitForTimeout(650);assert.equal(await page.evaluate(()=>room),null);
   // Clicking the map hands keyboard control back from a settings selector.

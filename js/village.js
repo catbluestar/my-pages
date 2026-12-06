@@ -96,7 +96,7 @@ function nearbyResident(n){
   return best;
 }
 function communityApproach(n,target){
-  if(adjacent(n,target))return true;
+  if(atApproachTarget(n,target))return true;
   const intent=travelIntents.get(n);
   if(routinePlanning||!intent||intent.index>=intent.route.length)approach(n,target);
   return false;

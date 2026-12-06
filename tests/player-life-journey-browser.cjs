@@ -7,14 +7,15 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
  const session=await require('./helpers/browser-session.cjs').open({seed:7}),{page}=session,report={source:session.url,worldSource:source,residents:data.npcs.length};page.on('dialog',dialog=>dialog.accept());
  const openSaves=()=>page.locator('#openSaves').click(),closeSaves=()=>page.getByRole('button',{name:'關閉存檔管理'}).click();
  try{
-  assert.equal(await page.evaluate(()=>GENESIS_VERSION),'0.21.1');await journey.pause(page);
+  assert.equal(await page.evaluate(()=>GENESIS_VERSION),'0.22.0');await journey.pause(page);
   // Normal JSON import/load UI. No forced player mode, teleports or added money.
   await openSaves();await page.locator('#saveSlot').selectOption('slot4');await page.locator('#importSave').setInputFiles(fixture);await page.waitForFunction(()=>$('saveStatus').textContent.startsWith('備份已匯入'));await page.locator('#load').click();await page.waitForFunction(()=>npcs.length>=1000&&$('saveStatus').textContent==='讀取成功');await closeSaves();await journey.pause(page);
   assert.deepEqual(await page.evaluate(()=>npcs.map(n=>n.id)),data.npcs.map(n=>n.id));assert.equal(await page.evaluate(()=>seed),data.seed);
   const original=await page.evaluate(()=>({...cam}));await page.locator('#mode').click();await page.waitForFunction(()=>mode==='player'&&!transitioning);
+  // Find the actual accepted doorway; standing by a back wall is no longer an entrance.
   const target=await page.evaluate(()=>{
    const queue=[{x:player.x,y:player.y,keys:[]}],seen=new Set([player.x+','+player.y]);
-   for(let i=0;i<queue.length;i++){const p=queue[i];for(const id of ofType('bakery')){const sh=shops[id];if(adjacent(p,sh)&&shopOpen(id)&&ownerPresent(id)&&sh.stock.bread>0&&itemPrice(id,'bread')<=player.gold)return {...p,id}}
+   for(let i=0;i<queue.length;i++){const p=queue[i];for(const id of ofType('bakery')){const sh=shops[id];if(atApproachTarget(p,sh)&&shopOpen(id)&&ownerPresent(id)&&sh.stock.bread>0&&itemPrice(id,'bread')<=player.gold)return {...p,id}}
     for(const [key,dx,dy]of [['w',0,-1],['a',-1,0],['s',0,1],['d',1,0]]){const x=p.x+dx,y=p.y+dy,k=x+','+y;if(!seen.has(k)&&inside(x,y)&&walk(x,y)){seen.add(k);queue.push({x,y,keys:[...p.keys,key]})}}
    }return null;
   });assert(target,'normal city has a reachable staffed bakery and affordable stock');await journey.follow(page,target.keys);assert.deepEqual(await journey.point(page),{x:target.x,y:target.y});report.approach=target;

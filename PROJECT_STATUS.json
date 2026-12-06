@@ -5,25 +5,22 @@
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
   "status": "active",
   "currentBatch": {
-    "id": "v0.21.1-interior-and-narrow-view",
-    "status": "complete local andpublic; formal art task continues",
-    "requestedDate": "2026-12-06",
+    "id": "v0.22-building-doors-and-facades",
+    "status": "in_progress; local targeted passed; full release gates pending",
+    "baseCommit": "c781fd0a87687c844458a796fe28abfab4b004c5",
     "goalIds": [
       "G01",
       "G03",
       "G08",
-      "G14",
+      "G13",
       "G18"
     ],
-    "baseCommit": "b998bd94969d393728aaf2db35fffded33b79065",
     "scope": [
-      "8room trim uses exact accepted32x16 wood strip, rotated90degrees for upright beams; no backing-color blocks",
-      "bounded trim material cache with source-region identity, all foreground furniture still whole PNG",
-      "narrow player entry/load default zoom2–3,390px yields3; preserve zoom controls, player/world and exact God camera"
+      "shared physical doors for NPC/indoor presence/E/guide, full-footprint house interaction",
+      "accepted original imagegen facade integration with whole native bytes and source-based light positions",
+      "north porch as independent depth object; unaccepted directions remain gated"
     ],
-    "evidence": "validation/interior-readability-v0211.json",
-    "publishedCommit": "b8becdb2847201fef6fa903146389b9dc3f2f669",
-    "completedAt": "2026-12-06T16:42:08.478337+08:00"
+    "evidence": "validation/building-entrances-v022-initial.json"
   },
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "items": [
@@ -938,7 +935,7 @@
     "correctWorkerBuild": "success",
     "evidence": "validation/interior-readability-v0211.json"
   },
-  "updatedAt": "2026-12-06T17:13:04.714705+08:00",
+  "updatedAt": "2026-12-06T17:42:00.007343+08:00",
   "proposals": [
     {
       "id": "future_letters",
@@ -1015,8 +1012,8 @@
     "setupScope": "This batch creates the ledger/workflow; it does not complete the remaining game-quality goals"
   },
   "activeArtReview": {
-    "status": "active; first imagegen representative v1 provisionally accepted for style; not enabled",
-    "sourceCommit": "6b2e1d1e60e334c731b5927853dc3b3917cee9de",
+    "status": "active; east accepted locally, west/north/porch rehearsal and further house2/3 representatives in progress",
+    "sourceCommit": "da0991f96530b5a5577e168e6413524eb7118170",
     "evidence": "validation/house-imagegen-v021-pre-review.json",
     "next": "creator final review and west/north, logical doorway and lighting/occlusion integration"
   }

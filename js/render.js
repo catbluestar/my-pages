@@ -176,7 +176,10 @@ function draw(){
    if(!drawGroundAsset(p.t,p.x,p.y))terrainDetail(p.t,p.x/S,p.y/S,p.x,p.y);
    else if(p.t.type==='water')drawWaterBank(p.x/S,p.y/S,p.x,p.y);
   }
-  for(const p of records.props)if(visible(p))objects.push(p);
+  for(const p of records.props)if(visible(p)){
+   objects.push(p);
+   if(p.t&&buildingBaseId(p.t)){const rear=buildingRearLayer(p.t,p.x,p.y,(p.t.footprint||1)*S);if(rear)objects.push({x:rear.anchorX,y:rear.anchorY-S,depth:rear.depth,rearLayer:rear})}
+  }
   for(const p of records.lamps)if(visible(p)){objects.push(p);lamps.push(p)}
   for(const p of records.bridges)if(visible(p))drawStreetTile(p.x/S,p.y/S,p.t);
   if(!overview)for(const {x,y,t}of records.farms)if(visible({x,y})){
@@ -218,7 +221,8 @@ function draw(){
  }
  for(const object of objects){
   const {x,y,t,resident,color}=object;let objectOpacity=1;
-  if(resident){if(cam.z<.4&&resident!==selected&&resident!==player)rect(x+8,y+8,5,5,'#f0d8a0');else person(resident,color)}
+  if(object.rearLayer){const rear=object.rearLayer;assets.frame(ctx,'buildings',rear.id,0,0,rear.anchorX,rear.anchorY,rear.width,rear.height)}
+  else if(resident){if(cam.z<.4&&resident!==selected&&resident!==player)rect(x+8,y+8,5,5,'#f0d8a0');else person(resident,color)}
   else if(object.lamp)drawStreetLamp(x,y);
   else if(object.city){
    assets.frame(ctx,'props','notice-board',0,0,x+S*.92,y+S,S*.5,S*.75);
@@ -435,14 +439,29 @@ function drawNaturalGroundEdge(g,t,tx,ty,x,y,size){
  g.clip();const drawn=drawStaticGround(g,{type:'grass',shade:t.shade},tx,ty,x,y,size);g.restore();return drawn;
 }
 function buildingVisual(t,x,y,width=S){
- const id=t.type==='house'?'house-'+(t.level||1)+'-original':t.type==='hall'?'hall-original':t.type==='warehouse'?'warehouse-original':t.type+'-original';
- const size=isShop(t.type)||t.type==='hall'?S*2:t.type==='house'&&width===S?width*1.4:width,asset=assets.get('buildings',id);
+ const original=(buildingBaseId(t)||t.type)+'-original',point={x:x/S,y:y/S},access=inside(point.x,point.y)&&at(point.x,point.y)===t?buildingAccess(point):null;let id=access?.assetId||original,asset=assets.get('buildings',id);
+ if(asset?.def.rearLayer&&!assets.get('buildings',asset.def.rearLayer.id))asset=null;
+ if(!asset&&id!==original){id=original;asset=assets.get('buildings',id)}
+ const size=isShop(t.type)||t.type==='hall'?S*2:t.type==='house'&&width===S?width*1.4:width;
  if(!asset)return null;
- return {asset,x:x+(t.type==='hall'?S:width/2)-size/2,y:y+S-size,width:size,height:size};
+ return {id,asset,x:x+(t.type==='hall'?S:width/2)-size/2,y:y+S-size,width:size,height:size};
+}
+function buildingRearLayer(tile,x,y,width=S){
+ const visual=buildingVisual(tile,x,y,width),definition=visual?.asset.def.rearLayer;if(!definition||!assets.get('buildings',definition.id))return null;
+ // Sprite placement is a projection, independent of the real navigation tile.
+ // The rear door stays under the roof rather than protruding as a roof tower.
+ const [dx,dy]=definition.offset,entry=buildingAccess({x:x/S,y:y/S})?.entry;if(!entry)return null;
+ return {id:definition.id,anchorX:visual.x+visual.width/2+dx*S,anchorY:y+S+dy*S,depth:(entry.y+1)*S-.01,width:visual.width,height:visual.height};
 }
 function buildingOpacity(tile,x,y,width,focus,now){
  const visual=visualPreferences.revealCanopy&&focus&&focus.foot<y+S-.5?buildingVisual(tile,x,y,width):null;
  let covered=false;
+ if(visual?.asset.def.rearLayer){
+  const entry=buildingAccess({x:x/S,y:y/S})?.entry;
+  // A north door is genuinely behind its roof. Reveal the full accepted door
+  // component when the player/selected resident reaches that real threshold.
+  if(entry&&Math.abs(focus.x-(entry.x+.5)*S)<S*.7&&Math.abs(focus.foot-(entry.y+1)*S)<S*.65)covered=true;
+ }
  if(visual&&focus.x+S*.3>visual.x&&focus.x-S*.3<visual.x+visual.width&&focus.head<visual.y+visual.height&&focus.foot>visual.y){
   const {image,def}=visual.asset;let mask=buildingMasks.get(image);
   if(!mask){
@@ -474,7 +493,7 @@ const buildingWindowPoints={
 };
 function drawBuildingWindowLights(tile,x,y,width,darkness,opacity=1){
  if(!['house','hall'].includes(tile.type)&&!isShop(tile.type))return;
- const visual=buildingVisual(tile,x,y,width),points=visual&&buildingWindowPoints[tile.type==='house'?'house-'+(tile.level||1)+'-original':tile.type+'-original'];if(!points)return;
+ const visual=buildingVisual(tile,x,y,width),points=visual&&(visual.asset.def.windowPoints||buildingWindowPoints[visual.id]);if(!points)return;
  ctx.save();ctx.globalCompositeOperation='screen';ctx.globalAlpha=darkness*opacity*1.3;
  for(const [sx,sy]of points)if(assets.frame(ctx,'effects','light',art.frame(4),0,visual.x+sx/visual.asset.def.frameWidth*visual.width,visual.y+sy/visual.asset.def.frameHeight*visual.height,visual.width*.38,visual.height*.38))sceneDetailStats.windowLights++;
  ctx.restore();
@@ -529,10 +548,10 @@ function drawTree(x,y,t) {
   if (!assets.frame(ctx, 'terrain', id, 0, 0, x, y, S, S)) treeArt(x,y,t);
 }
 function drawBuilding(x,y,t,width=S) {
-  if(t.type==='warehouse'){if(!assets.frame(ctx,'buildings','warehouse-original',0,0,x+width/2,y+S,width,width))assets.frame(ctx,'buildings','hall-original',0,0,x+width/2,y+S,width,width);if(cam.z>=.65)queueVillageLabel('warehouse:'+x+','+y,'倉庫',x+width/2,y+S+14,40,'shop');return}
+  const visual=buildingVisual(t,x,y,width);
+  if(t.type==='warehouse'){if(!visual||!assets.frame(ctx,'buildings',visual.id,0,0,x+width/2,y+S,width,width))assets.frame(ctx,'buildings','hall-original',0,0,x+width/2,y+S,width,width);if(cam.z>=.65)queueVillageLabel('warehouse:'+x+','+y,'倉庫',x+width/2,y+S+14,40,'shop');return}
   const id = t.type === 'house' ? 'house-' + (t.level || 1) : t.type;
-  if(isShop(t.type)&&assets.frame(ctx,'buildings',id+'-original',0,0,x+S/2,y+S,S*2,S*2))return;
-  if(t.type==='house'){const visualWidth=width===S?width*1.4:width;if(assets.frame(ctx,'buildings',id+'-original',0,0,x+width/2,y+S,visualWidth,visualWidth))return;}
+  if((isShop(t.type)||t.type==='house')&&visual&&assets.frame(ctx,'buildings',visual.id,0,0,visual.x+visual.width/2,y+S,visual.width,visual.height))return;
   if (assets.frame(ctx, 'buildings', id, 0, 0, x, y+S-width, width, width)) return;
   ctx.save();
   ctx.translate(x,y+S-width);
@@ -605,7 +624,8 @@ function drawConnectedProp(type,mask,x,y,size=S,target=ctx){
 }
 
 function drawTownHall(x,y) {
- if(assets.frame(ctx,'buildings','hall-original',0,0,x+S,y+S,S*2,S*2))return;
+ const tile=at(x/S,y/S),visual=tile?.type==='hall'?buildingVisual(tile,x,y,S*2):null;
+ if(assets.frame(ctx,'buildings',visual?.id||'hall-original',0,0,x+S,y+S,S*2,S*2))return;
   const top=y-S;
   rect(x+2,top+39,44,9,'#4c5747');
   rect(x+6,top+15,36,27,'#c6b490');

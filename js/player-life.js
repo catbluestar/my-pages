@@ -39,7 +39,7 @@ function renderNearbyContext(){
  if(mode!=='player'){$('nearbyReport').textContent='降臨後可用 WASD 移動，E 互動；走近居民交談、贈禮，或到市集與城市中心參與生活。';return}
  const resident=interactionResident(),buildings=room?[def(room.id).name]:nearPlayerTiles().map(p=>p.t.type==='building-part'?at(p.t.anchorX,p.t.anchorY).type:p.t.type).filter(type=>type==='house'||type==='hall'||isShop(type));
  const names=buildings.map(type=>shopDefs[type]?.name||({'house':'住宅','hall':'議事廳'})[type]||type);
- $('nearbyReport').textContent=(resident?'附近居民：'+resident.name+'｜'+resident.action+'\n':'')+(names.length?'附近建築：'+[...new Set(names)].join('、')+'\n':'')+(room?'櫃台前 E 交易，門口 E 離開。':shopEntryInfo()?.message||'城市中心／議事廳可交委託與捐助；營業商鋪旁 E 進入。');
+ $('nearbyReport').textContent=(resident?'附近居民：'+resident.name+'｜'+resident.action+'\n':'')+(names.length?'附近建築：'+[...new Set(names)].join('、')+'\n':'')+(room?'櫃台前 E 交易，門口 E 離開。':shopEntryInfo()?.message||shopDoorHint()||'城市中心／議事廳可交委託與捐助；營業商鋪旁 E 進入。');
 }
 function renderAssetStatus(){
  const status=assets.audit(),coverage=assets.coverage();
@@ -392,7 +392,7 @@ function refresh(){
  if(people||city)renderVillageOverview(true);
  if(people&&$('populationDetails')?.open)renderPopulation();
  if(policyVisible)renderWorldEventsUI();if(city){renderGrowthPlanningUI();renderUrbanTown();renderChronicle()}refreshTerrainEditorUI();refreshArtUI();renderPlayerExperienceUI();$('sceneBadge').textContent=room?def(room.id).name+' · '+(shopOpen(room.id)?'營業中':'休息中'):(cities[mode==='god'?selectedCity:cityAt(player.x,player.y)]?.name||'翠河城')+' · '+(mode==='god'?'上帝模式':'降臨模式')+(cities.capital.origin?.generation===5&&terrainVersion>=5?' · '+cities.capital.origin.label:'');drawMini();
- if(mode==='player')$('hint').textContent=(room?(roomMessage||'WASD 移動至櫃台前按 E；走到門口按 E 離開。')+'\n':'WASD / 方向鍵移動。'+(shopEntryInfo()?.message||'靠近商鋪，看到「E 進入」提示後按 E。')+'\n')+'背包：糧食 '+player.food+'、木材 '+player.wood+'、金幣 '+player.gold+'、麵包 '+player.bread+'、纖維 '+player.fiber+'、礦石 '+(player.ore||0)+'\n飢餓 '+Math.round(player.hunger)+'%｜體力 '+Math.round(player.energy)+'%｜健康 '+Math.round(player.health??100)+'%｜知識 '+player.knowledge+'｜工具 '+([player.hoe?'鋤頭':'',player.axe?'採集斧':'',player.coat?'外套':''].filter(Boolean).join('、')||'無');
+ if(mode==='player')$('hint').textContent=(room?(roomMessage||'WASD 移動至櫃台前按 E；走到門口按 E 離開。')+'\n':'WASD / 方向鍵移動。'+(shopEntryInfo()?.message||shopDoorHint()||'靠近商鋪，看到「E 進入」提示後按 E。')+'\n')+'背包：糧食 '+player.food+'、木材 '+player.wood+'、金幣 '+player.gold+'、麵包 '+player.bread+'、纖維 '+player.fiber+'、礦石 '+(player.ore||0)+'\n飢餓 '+Math.round(player.hunger)+'%｜體力 '+Math.round(player.energy)+'%｜健康 '+Math.round(player.health??100)+'%｜知識 '+player.knowledge+'｜工具 '+([player.hoe?'鋤頭':'',player.axe?'採集斧':'',player.coat?'外套':''].filter(Boolean).join('、')||'無');
 }
 
 function renderSelectedLife(){
@@ -506,6 +506,7 @@ function villageDestinations(){
  villageGuide.menuKey=key;villageGuide.menuWorld=world;villageGuide.menuShops=shops;villageGuide.menu=menu;return menu;
 }
 function villageDestinationReached(point,target){
+ if(target.kind==='shop'){const entry=buildingAccess(target)?.entry;if(entry)return sameHome(point,entry)}
  const d=Math.abs(point.x-target.x)+Math.abs(point.y-target.y);
  return d<=(target.kind==='board'?2:target.kind==='hub'?Math.max(1,(target.size||3)-1):1);
 }

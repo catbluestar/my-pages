@@ -16,15 +16,15 @@ const furniture=[
 function roomWalk(x,y){return x>=1&&x<=18&&y>=2&&y<=10&&!furniture.some(f=>x>=f.x&&x<f.x+f.w&&y>=f.y&&y<f.y+f.h)&&!(x>=9&&x<=10&&y===3)}
 function atCounter(){return room&&room.y===5&&room.x>=7&&room.x<=12}
 function atDoor(){return room&&room.y===10&&room.x>=9&&room.x<=10}
-function ownerPresent(id){let sh=shops[id],n=sh&&npcIndex.get(sh.owner);return !!(n&&adjacent(n,sh)&&n.shop===id&&n.action.startsWith('經營')&&shopOpen(id))}
+function ownerPresent(id){let sh=shops[id],n=sh&&npcIndex.get(sh.owner);return !!(n&&atApproachTarget(n,sh)&&n.shop===id&&n.action.startsWith('經營')&&shopOpen(id))}
 const homeIndoorActions=new Set(['回家休息','休息','清晨在家休息','在家準備出門','返家陪伴家人','病中居家休養','減少聚集・輪休']);
 function indoorNPC(n,sample=null){
  const sh=n.shop&&shops[n.shop];
- if(sh&&sh.owner===n.id&&adjacent(n,sh)&&n.action.startsWith('經營')&&shopOpen(n.shop))return true;
+ if(sh&&sh.owner===n.id&&atApproachTarget(n,sh)&&n.action.startsWith('經營')&&shopOpen(n.shop))return !sample?.moving;
  // Houses use an adjacent entrance tile for navigation. Hide only after the
  // last visual step reaches it; derive presence so existing saves need no flag.
  const home=n.home;
- return !!(home&&homeIndoorActions.has(n.action)&&inside(home.x,home.y)&&at(home.x,home.y)?.type==='house'&&adjacent(n,home)&&!sample?.moving);
+ return !!(home&&homeIndoorActions.has(n.action)&&inside(home.x,home.y)&&at(home.x,home.y)?.type==='house'&&atApproachTarget(n,home)&&!sample?.moving);
 }
 function hideSceneTransition(){const fade=$('sceneFade');fade.classList.remove('visible');fade.replaceChildren();fade.setAttribute('aria-hidden','true');fade.removeAttribute?.('role');fade.style.removeProperty?.('--arrival-progress')}
 function clearRoom(){resetVillageGuide();playerShopCache=null;playerInput.clear();transitionToken++;transitioning=false;worldTransition=null;room=null;roomMessage='';openShop=null;shopSignature='';if($('shop').open)$('shop').close();hideSceneTransition()}
@@ -100,6 +100,8 @@ function toggleWorldMode() {
 
 let playerShopCache=null;
 function playerShopDistance(sh){
+ const entry=buildingAccess(sh)?.entry;
+ if(entry){const distance=Math.abs(player.x-entry.x)+Math.abs(player.y-entry.y);return walk(player.x,player.y)&&distance<=1?distance+1:Infinity}
  const distance=Math.abs(player.x-sh.x)+Math.abs(player.y-sh.y);
  if(distance<=1)return distance;
  if(distance>2||!walk(player.x,player.y))return Infinity;
@@ -110,10 +112,11 @@ function playerShopDistance(sh){
 function playerShopTarget(){
  if(!player)return null;
  if(!playerShopCache||playerShopCache.world!==world||playerShopCache.shops!==shops||playerShopCache.revision!==worldRevision||playerShopCache.x!==player.x||playerShopCache.y!==player.y){
-  const candidates=[];
-  for(const id in shops){const distance=playerShopDistance(shops[id]);if(Number.isFinite(distance))candidates.push({id,distance})}
+  const candidates=[],nearby=[];
+  for(const id in shops){const distance=playerShopDistance(shops[id]);if(Number.isFinite(distance))candidates.push({id,distance});const entry=buildingAccess(shops[id]);if(entry?.entry&&Math.abs(player.x-shops[id].x)+Math.abs(player.y-shops[id].y)<=4)nearby.push({id,entry:entry.entry,direction:entry.direction})}
   candidates.sort((a,b)=>a.distance-b.distance||a.id.localeCompare(b.id));
-  playerShopCache={world,shops,revision:worldRevision,x:player.x,y:player.y,candidates};
+  nearby.sort((a,b)=>Math.abs(player.x-a.entry.x)+Math.abs(player.y-a.entry.y)-Math.abs(player.x-b.entry.x)-Math.abs(player.y-b.entry.y)||a.id.localeCompare(b.id));
+  playerShopCache={world,shops,revision:worldRevision,x:player.x,y:player.y,candidates,nearby};
  }
  let target=null,bestDistance=Infinity;
  for(const {id,distance}of playerShopCache.candidates){
@@ -122,6 +125,12 @@ function playerShopTarget(){
   if(!target||!shopOpen(target)&&shopOpen(id)){target=id;bestDistance=distance}
  }
  return target;
+}
+function shopDoorHint(){
+ if(playerShopTarget())return '';
+ const nearby=playerShopCache.nearby[0];if(!nearby)return '';
+ const side={south:'南側（畫面下方）',east:'東側（右方）',west:'西側（左方）',north:'北側（上方）'}[nearby.direction];
+ return def(nearby.id).name+'的入口在'+side+'，請沿通路走到門前再按 E。';
 }
 function shopEntryInfo(id=playerShopTarget()){
  if(!id||!shops[id])return null;

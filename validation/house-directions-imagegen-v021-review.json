@@ -1,0 +1,114 @@
+{
+  "sourceCommit": "e0698b3908ca3fe6f988c8498b670115f57c6737",
+  "items": [
+    {
+      "id": "house-1-west-imagegen",
+      "bytes": 17486,
+      "sha256": "a6115ee9a3136552448ed39075e49c66e3ce9ec9db5764ae36d1115f9b022988",
+      "gitBlob": "d32c8a1bd242b7921538c763f6e9e85def364c7f",
+      "nativePixelsMatch": true,
+      "bbox": [
+        7,
+        8,
+        89,
+        92
+      ],
+      "CRCAndFullDecode": "passed",
+      "points": {
+        "doorPoint": {
+          "point": [
+            24,
+            70
+          ],
+          "rgba": [
+            167,
+            84,
+            38,
+            253
+          ]
+        },
+        "doorStepPoint": {
+          "point": [
+            23,
+            84
+          ],
+          "rgba": [
+            121,
+            97,
+            90,
+            253
+          ]
+        },
+        "chimneyMouthPoint": {
+          "point": [
+            66,
+            10
+          ],
+          "rgba": [
+            112,
+            87,
+            82,
+            250
+          ]
+        }
+      },
+      "highresReceived": true,
+      "qualityAccepted": false,
+      "highres": {
+        "bytes": 1561347,
+        "sha256": "a7ff86499a1eb0ac85c134d4808299eec689ef99e21ec3236f2eda58db1fa9b1",
+        "gitBlob": "ebb1c5823b016358f1a281e191c6861f2e0bf26d",
+        "CRCAndFullDecompression": "passed",
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "id": "house-1-north-imagegen",
+      "bytes": 17950,
+      "sha256": "ee6626505a1a4c2401e32554821194f8abd4d4c7c2ef3eafbf42dcf49de00750",
+      "gitBlob": "60359a0438145de67142001b85853039cbe614e3",
+      "nativePixelsMatch": true,
+      "bbox": [
+        6,
+        8,
+        89,
+        92
+      ],
+      "CRCAndFullDecode": "passed",
+      "points": {
+        "chimneyMouthPoint": {
+          "point": [
+            64,
+            10
+          ],
+          "rgba": [
+            180,
+            144,
+            125,
+            248
+          ]
+        }
+      },
+      "highresReceived": true,
+      "qualityAccepted": false,
+      "highres": {
+        "bytes": 1597694,
+        "sha256": "a4b09c3352e126c30da37e954b4cb49bb355cab66f3bc69ec47cd24a07cd1ceb",
+        "gitBlob": "a84e3d633ec0c27a26e2abc623bd1aaf3897d5b4",
+        "CRCAndFullDecompression": "passed",
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  ],
+  "status": "technical passed; independent in-game/style review pending; north lacks demonstrated entrance",
+  "codeExecuted": false,
+  "productionEnabled": false,
+  "qualityReview": {
+    "west": "native source and same-world6scene material/silhouette pre-review passed; creator final source review requested",
+    "north": "back facade material acceptable, actual north porch/threshold not yet demonstrated; revision requested",
+    "reviewer": "Codex engineering",
+    "sourceCodeExecuted": false
+  }
+}
