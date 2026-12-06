@@ -224,3 +224,8 @@ art-browser與art-crops均未設ART_ALLOW_PENDING；全庫218PNG／775來源及�
 ### 第二版幼樹候選512609bd實收與比例檢查
 
 19原bytes再次完整接收，8PNG／8RGBA原稿／完整gzip來源、最終ledger及比較頁均核對Git blob。CRC、zlib、逐行RGBA、metadata／四邊與常雪alpha全通過，來源未執行。真Chrome同原圖對照有改善；以實際alpha測得普通成熟闊葉高76、雪景84、松樹兩版95。新普通闊葉幼苗28/76=36.84%、青年58/76=76.32%，超出20–35%／50–70%要求，已只交ChatGPT續修這四件至約26／53px；松樹四件比例通過，保留不重做。全批仍未正式品質接受／未啟用；本版fallback不變。逐件結果見[validation/forest-art-v017-quality2-review.json](validation/forest-art-v017-quality2-review.json)。
+
+
+## v0.20顯示整合（2026-12-06，無新正式美術）
+
+沿用已接受house-1.png完整96×96來源等比調整1.4倍顯示，腳底錨點與占地／碰撞不變；招牌PNG保留，名稱／核心／街名由介面統一避讓。原261PNG完整bytes與manifest未變，930來源frame回歸通過；沒有新圖、代畫、改原稿或啟用未接受候選。材質一致性、朝向與精修候選仍依指定ChatGPT分工及PRODUCT_GOALS追蹤。[工程驗收](validation/village-readability-v020.json)。

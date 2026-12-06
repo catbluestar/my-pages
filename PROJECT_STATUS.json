@@ -6,7 +6,7 @@
   "status": "active",
   "currentBatch": {
     "id": "v0.20.0-village-readability",
-    "status": "active; actual village presentation/guide journey acceptance in progress",
+    "status": "complete; correctWorker24sourceSHA and21publicChrome passed",
     "requestedDate": "2026-12-06",
     "goalIds": [
       "G01",
@@ -19,7 +19,10 @@
       "同一世界的服務定位、實際通路指引及上下文下一步",
       "真UI正常村莊與千人舊城／存讀檔／窄版、完整模型與公開回歸"
     ],
-    "baseCommit": "bd71f79db91ed31c6a16a57f78655aedad3ca58c"
+    "baseCommit": "bd71f79db91ed31c6a16a57f78655aedad3ca58c",
+    "publishedCommit": "4344d02d475055f4fc69641b5b9bb9245906e8e6",
+    "completedAt": "2026-12-06T12:06:19.934646+08:00",
+    "evidence": "validation/village-readability-v020.json"
   },
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "items": [
@@ -281,7 +284,7 @@
     "生產／經濟變更要新跑三seed10/35/60及120天；瀏覽器耐久另驗不混稱",
     "無任意人口上限，不重做整個遊戲"
   ],
-  "latestFeatureCommit": "5178e7832c6411dfabe0fd86cc9fb07d7cb11594",
+  "latestFeatureCommit": "4344d02d475055f4fc69641b5b9bb9245906e8e6",
   "publicUrl": "https://genesis.catbluestar0416.workers.dev/",
   "completionScope": "2026-11-25 accepted seven-group backlog, including recorded performance limits; not a claim that all future v1.0 ideas are finished.",
   "followUps": [
@@ -904,6 +907,20 @@
       "verification": "54Node,25localChrome,20actualPublicChrome,24runtimeSHA,correctWorker success;4fullModel equal",
       "publishedCommit": "5178e7832c6411dfabe0fd86cc9fb07d7cb11594",
       "scopeLimit": "This batch complete; whole-game art and deeper product quality remain open."
+    },
+    {
+      "id": "village_readability_v020",
+      "title": "正常村莊尺度、核心／街景辨識與服務導覽",
+      "status": "complete",
+      "implementation": "complete",
+      "remaining": [],
+      "verification": "55Node/26localChrome/21publicChrome/24sourceSHA/4fullModel equal",
+      "publishedCommit": "4344d02d475055f4fc69641b5b9bb9245906e8e6",
+      "evidence": [
+        "validation/village-readability-v020.json",
+        "PRODUCT_GOALS.md"
+      ],
+      "scopeLimit": "Batch complete; G02 accepted within normalsample scope,11wholeproduct goals remainopen"
     }
   ],
   "priorBatchCompletedAt": "2026-11-30T16:33:33.023868+08:00",
@@ -911,16 +928,16 @@
   "goalReview": "PRODUCT_GOALS.md",
   "goalReviewScope": "2026-12-05唯讀核對本串／保存設計／main449a82f及正式站24來源；新43人村莊與真1420人舊城實景。區分已實作、品質差距、待驗與明確暫緩案，不虛構完成百分比。",
   "publicVerification": {
-    "scope": "v0.19 player operation and complete descent-life-save journey",
     "status": "passed",
-    "commit": "5178e7832c6411dfabe0fd86cc9fb07d7cb11594",
+    "scope": "v0.20village scale/readability/wayfinding and preserved existinggame",
+    "commit": "4344d02d475055f4fc69641b5b9bb9245906e8e6",
     "url": "https://genesis.catbluestar0416.workers.dev/",
     "runtimeSHA256Files": 24,
-    "chromePrograms": 20,
+    "chromePrograms": 21,
     "correctWorkerBuild": "success",
-    "evidence": "validation/player-experience-v019.json"
+    "evidence": "validation/village-readability-v020.json"
   },
-  "updatedAt": "2026-12-05T22:43:15.652890+08:00",
+  "updatedAt": "2026-12-06T12:06:19.934646+08:00",
   "proposals": [
     {
       "id": "future_letters",
@@ -993,7 +1010,7 @@
     "allCompleteGate": "python3 tools/check-product-goals.py --require-complete",
     "evidenceReuse": "reuse unchanged verified source; rerun affected or failed scopes",
     "deferredFileSection": "PRODUCT_GOALS.md D01-D04",
-    "lastFullReviewDate": "2026-12-05",
+    "lastFullReviewDate": "2026-12-06",
     "setupScope": "This batch creates the ledger/workflow; it does not complete the remaining game-quality goals"
   }
 }

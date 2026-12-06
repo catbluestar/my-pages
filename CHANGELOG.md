@@ -589,3 +589,10 @@ v0.19本機發布門檻：54Node、25實際Chrome及4組完整模型等價均通
 
 
 v0.20本機完整門檻通過：55Node、26實際Chrome、4組完整模型等價與930來源frame／pending0；真UI120天1531人、2010G及有效狀態。原261PNG全部bytes保持。工程保存83799a85746508aac4f03f77a96508119fad95ac；main與正確Worker24來源／21公開Chrome待本輪發布後驗證，不提前宣稱成功。
+
+
+### v0.20.0正式發布與成品目標核對（2026-12-06）
+
+功能提交[4344d02d](https://github.com/catbluestar/my-pages/commit/4344d02d475055f4fc69641b5b9bb9245906e8e6)已在工程分支與main，正確genesis Worker成功，24實際執行來源SHA一致。55Node／26本機Chrome／21公開Chrome／4組完整模型等價通過；真UI120日1531人／2010G，原入口／部署／261PNG保持。正常43人核心81次使用與67市集使用、導覽真走4格、支付4G購物、保存重開讀回，以及真1420人舊城主副中心／18個非重疊標示、390px6標示均公開通過；正常村莊修改前後真存檔僅gameVersion不同，其餘全世界完全相同。
+
+[完整證據](validation/village-readability-v020.json)。PRODUCT_GOALS的G02按樣本完成兩條驗收，其他11項保持開放；G01材質／候選、G03朝街入口／河岸樣板、G12原料與事件引導等不因本批完成結案。動物降臨維持備案。
