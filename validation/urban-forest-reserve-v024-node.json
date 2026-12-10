@@ -1,0 +1,333 @@
+{
+  "status": "passed",
+  "recordedAt": "2026-12-10",
+  "scope": "Frozen v0.24 full59Node; localChrome and affected fresh natural long simulations still running",
+  "sourceSHA256": {
+    "js/interface.js": "b0b3e627250a81a2a54a272a83c0b1f256ad160c160fba9e2090f3b2c655fd1f",
+    "js/clock.js": "a50a15c28173f24db14f345a0a59c88a164f437f032a944d824ea4862a48e83c",
+    "js/regions.js": "bac29aab3f91a86de6ea728d2d31f63e5cf6623e64436091957c8bd3e637d397",
+    "js/game.js": "a5002fd6f10f62d8693bb7aebcc1db2648fa38b2c4a533b5f1d8517d4585b378",
+    "js/civilization.js": "b7b4251694776d0ef01c5cf2ef47d37c25e940588b48530ae035506baa3dfd38",
+    "js/city.js": "2f9441d043d06b32d4bf0cc68dadca997c224c68add58b95087ef3630019a900",
+    "js/player-life.js": "5a626287a176a9b522a63a1ce20b7243cbb7d685635802621449b947ab5771ba",
+    "js/simulation.js": "95d50ce7fa9a5ff667e36dfaef23a9d325796ed8250c212cbf1a4b8f0c961d54",
+    "js/render.js": "4c59cea8fcef74d53cac3b24d81f03e54962b87c9973bceec87e696561005e4c",
+    "js/economy.js": "e9aa59fbf49d1cc37a504b2d24da6fe894f739f3c969a8bc9adc4a2713a8f026",
+    "js/world-index.js": "042c53918f270ac06782d59935901f1e6cf24679903fe477fdd39bda79429bdf",
+    "js/chunks.js": "c296a95c726f7f16db964c7193f5736091c6b9735b30a4198af9e65c68f3b5c4",
+    "js/village.js": "64687ce62c0c54e50dd4301fea6e7db7e1a8defde4276ddcef8a582a551b6d4b",
+    "js/motion.js": "5ff0d9fe550d37ca969a34ceb8a1911954b87a05119c01d720accbdbfc515002",
+    "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/scenes.js": "22f0bb4be2f2322ebbf8da3b18c96a42917ba3e15d5113a1c0089057d5e20d5e",
+    "js/input.js": "3e35e8f3863b464fc773bb8334820ed3d39835da6e8ff11006a1e4f9138ed0ba",
+    "js/storage.js": "f4f9df60fa9899ac725e09974fa3dc685f5ebd7b48cb1b900ee2ef6e1d0b06ee",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "assets/manifest.js": "bb714840bae6e68779d06a64f5436b883e47b40277f3d3653f81d0f1558d314d",
+    "styles/game.css": "04217a1923a371ea1a4b9e9996ef89798a4b775c9d8d7cd9f3cba47295fc28c4",
+    "index.html": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76"
+  },
+  "tests": [
+    {
+      "test": "agriculture.test.js",
+      "exit": 0,
+      "seconds": 0.26
+    },
+    {
+      "test": "art.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "assets-motion.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "city-world.test.js",
+      "exit": 0,
+      "seconds": 0.09
+    },
+    {
+      "test": "civilization.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "clock.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "commerce.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "epidemic-balance.test.js",
+      "exit": 0,
+      "seconds": 0.14
+    },
+    {
+      "test": "governance.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "life.test.js",
+      "exit": 0,
+      "seconds": 0.09
+    },
+    {
+      "test": "logistics.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "offline.test.js",
+      "exit": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "rivers.test.js",
+      "exit": 0,
+      "seconds": 0.67
+    },
+    {
+      "test": "storage.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "stream-height-rollback.test.js",
+      "exit": 0,
+      "seconds": 0.21
+    },
+    {
+      "test": "streaming.test.js",
+      "exit": 0,
+      "seconds": 5.31
+    },
+    {
+      "test": "urban-forest-reserve.test.js",
+      "exit": 0,
+      "seconds": 0.32
+    },
+    {
+      "test": "v08.test.js",
+      "exit": 0,
+      "seconds": 0.09
+    },
+    {
+      "test": "village.test.js",
+      "exit": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "weather-effects.test.js",
+      "exit": 0,
+      "seconds": 0.14
+    },
+    {
+      "test": "world-diversity.test.js",
+      "exit": 0,
+      "seconds": 0.86
+    },
+    {
+      "test": "world-events.test.js",
+      "exit": 0,
+      "seconds": 0.08
+    },
+    {
+      "test": "agriculture-integration.cjs",
+      "exit": 0,
+      "seconds": 0.36
+    },
+    {
+      "test": "animal-descent-integration.cjs",
+      "exit": 0,
+      "seconds": 0.77
+    },
+    {
+      "test": "building-entrances-integration.cjs",
+      "exit": 0,
+      "seconds": 0.5
+    },
+    {
+      "test": "chronicle-jump-integration.cjs",
+      "exit": 0,
+      "seconds": 1.05
+    },
+    {
+      "test": "city-sandbox-integration.cjs",
+      "exit": 0,
+      "seconds": 0.3
+    },
+    {
+      "test": "commerce-integration.cjs",
+      "exit": 0,
+      "seconds": 0.14
+    },
+    {
+      "test": "construction-slices-integration.cjs",
+      "exit": 0,
+      "seconds": 44.56
+    },
+    {
+      "test": "cooperative-city-integration.cjs",
+      "exit": 0,
+      "seconds": 8.63
+    },
+    {
+      "test": "display-integration.cjs",
+      "exit": 0,
+      "seconds": 0.42
+    },
+    {
+      "test": "epidemic-balance-integration.cjs",
+      "exit": 0,
+      "seconds": 0.36
+    },
+    {
+      "test": "farm-street-integration.cjs",
+      "exit": 0,
+      "seconds": 0.29
+    },
+    {
+      "test": "frontier-forestry-integration.cjs",
+      "exit": 0,
+      "seconds": 18.49
+    },
+    {
+      "test": "governance-integration.cjs",
+      "exit": 0,
+      "seconds": 0.38
+    },
+    {
+      "test": "hotpath-integration.cjs",
+      "exit": 0,
+      "seconds": 0.43
+    },
+    {
+      "test": "housing-frontier-integration.cjs",
+      "exit": 0,
+      "seconds": 0.71
+    },
+    {
+      "test": "life-integration.cjs",
+      "exit": 0,
+      "seconds": 0.47
+    },
+    {
+      "test": "logistics-integration.cjs",
+      "exit": 0,
+      "seconds": 0.6
+    },
+    {
+      "test": "pasture-space-integration.cjs",
+      "exit": 0,
+      "seconds": 0.43
+    },
+    {
+      "test": "player-experience-integration.cjs",
+      "exit": 0,
+      "seconds": 0.83
+    },
+    {
+      "test": "regions-integration.cjs",
+      "exit": 0,
+      "seconds": 0.82
+    },
+    {
+      "test": "remote-integration.cjs",
+      "exit": 0,
+      "seconds": 0.35
+    },
+    {
+      "test": "rivers-integration.cjs",
+      "exit": 0,
+      "seconds": 2.04
+    },
+    {
+      "test": "route-continuation-integration.cjs",
+      "exit": 0,
+      "seconds": 0.42
+    },
+    {
+      "test": "scale-integration.cjs",
+      "exit": 0,
+      "seconds": 215.09
+    },
+    {
+      "test": "streaming-integration.cjs",
+      "exit": 0,
+      "seconds": 2.83
+    },
+    {
+      "test": "urban-forest-reserve-integration.cjs",
+      "exit": 0,
+      "seconds": 12.71
+    },
+    {
+      "test": "urban-town-integration.cjs",
+      "exit": 0,
+      "seconds": 12.43
+    },
+    {
+      "test": "v08-integration.cjs",
+      "exit": 0,
+      "seconds": 0.31
+    },
+    {
+      "test": "village-integration.cjs",
+      "exit": 0,
+      "seconds": 0.48
+    },
+    {
+      "test": "village-readability-integration.cjs",
+      "exit": 0,
+      "seconds": 0.42
+    },
+    {
+      "test": "world-diversity-integration.cjs",
+      "exit": 0,
+      "seconds": 0.71
+    },
+    {
+      "test": "world-events-integration.cjs",
+      "exit": 0,
+      "seconds": 0.65
+    },
+    {
+      "test": "interaction.cjs",
+      "exit": 0,
+      "seconds": 1.96
+    },
+    {
+      "test": "city-consistency.cjs",
+      "exit": 0,
+      "seconds": 0.74
+    },
+    {
+      "test": "construction-streaming.cjs",
+      "exit": 0,
+      "seconds": 0.64
+    },
+    {
+      "test": "async-simulation.cjs",
+      "exit": 0,
+      "seconds": 1.01
+    },
+    {
+      "test": "stress.cjs",
+      "exit": 0,
+      "seconds": 2.18
+    }
+  ],
+  "originalFailure": "Two incremental landscape projects now both executed by town fixtures; original assertions retained and mature reserve checks added. Original failure logs saved in town-polish-review-v024/attempt1. Runtime unchanged.",
+  "limits": [
+    "Not the public release receipt",
+    "Whole product remains active"
+  ]
+}

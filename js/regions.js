@@ -8,7 +8,20 @@ function ensureUrbanPlan(city,legacy=false){
   const farms=targets('farm');if(farms.length)p.farmAnchor={x:farms[0].x,y:farms[0].y};
   if(p.form==='river'){let bank=null;for(let y=Math.max(0,city.y-14);y<Math.min(H,city.y+15);y++)for(let x=Math.max(0,city.x-14);x<Math.min(W,city.x+15);x++)if(at(x,y).type==='water'&&(!bank||urbanDistance(city,{x,y})<urbanDistance(city,bank)))bank={x,y};if(bank)p.bank=bank}
  }
+ ensureWoodlandReserve(city);
  return city.urbanPlan;
+}
+function protectedWoodlandTree(tile){return tile?.type==='tree'&&tile.urbanForestReserve===true&&tile.zone==='green'}
+function ensureWoodlandReserve(city){
+ const plan=city.urbanPlan;if(!plan||plan.form!=='woodland'||!plan.workAnchor||plan.forestReserve||plan.forestReserveReviewAt!=null&&time-plan.forestReserveReviewAt<144)return false;
+ plan.forestReserveReviewAt=time;const candidates=[];
+ for(let y=Math.max(0,plan.workAnchor.y-9);y<=Math.min(H-1,plan.workAnchor.y+9);y++)for(let x=Math.max(0,plan.workAnchor.x-9);x<=Math.min(W-1,plan.workAnchor.x+9);x++){
+  const t=at(x,y);if(t.type==='tree'&&(t.stock??24)>=1&&(!t.zone||['auto','green'].includes(t.zone))&&cityAt(x,y)===city.id&&urbanDistance(city,{x,y})>=4&&!housingReservation(x,y)&&!pastureReservation(x,y))candidates.push({x,y});
+ }
+ const points=GenesisUrban.forestBand(plan,candidates);if(!points.length)return false;
+ plan.forestReserve={version:1,designatedAt:time,points};
+ for(const p of points)Object.assign(at(p.x,p.y),{zone:'green',urbanForestReserve:true});
+ GenesisUrban.record(plan,time,'forest-reserve',points[0],'保留'+points.length+'格現存成熟林帶；居民改採其他林地，手動改地仍由玩家決定');invalidate(false);return true;
 }
 function initializeUrbanTowns(legacy=false){for(const c of Object.values(cities))withCity(c.id,()=>ensureUrbanPlan(c,legacy))}
 function urbanDistance(a,b){return Math.abs(a.x-b.x)+Math.abs(a.y-b.y)}
@@ -121,7 +134,7 @@ function urbanRegisterBuilding(type,point,street=[]){
  if(['market','hall','school','clinic','library','warehouse'].includes(type))GenesisUrban.record(plan,time,'building',point,(shopDefs[type]?.name||{hall:'議事廳',warehouse:'倉庫'}[type])+'接入'+(hub?.name||'既有街區'));
 }
 function urbanHubEntrance(hub){const half=(hub.size-1)/2;for(const p of [{x:hub.x,y:hub.y+half},{x:hub.x-half,y:hub.y},{x:hub.x+half,y:hub.y},{x:hub.x,y:hub.y-half}])if(walk(p.x,p.y))return p;return null}
-function releaseUrbanTile(tile){for(const key of ['urbanRole','urbanFeature','urbanObstacle','urbanHub'])delete tile[key]}
+function releaseUrbanTile(tile){for(const key of ['urbanRole','urbanFeature','urbanObstacle','urbanHub','urbanForestReserve'])delete tile[key]}
 function promoteUrbanMainStreet(){
  const city=cities[activeCity],plan=city.urbanPlan,hub=plan.hubs.find(h=>h.primary&&urbanHubOpen(h));
  if(!hub)return false;const start=urbanHubEntrance(hub);if(!start)return false;
@@ -148,7 +161,8 @@ function promoteUrbanMainStreet(){
 }
 function developUrbanLandscape(){
  const city=cities[activeCity],plan=city.urbanPlan,hub=plan.hubs.find(urbanHubOpen);if(!hub)return false;
- if(plan.form==='woodland'&&plan.workAnchor&&!plan.forestBelt){let marked=0;for(let y=Math.max(0,plan.workAnchor.y-3);y<=Math.min(H-1,plan.workAnchor.y+3);y++)for(let x=Math.max(0,plan.workAnchor.x-3);x<=Math.min(W-1,plan.workAnchor.x+3);x++){const t=at(x,y);if(t.type==='tree'&&(!t.zone||t.zone==='auto')&&cityAt(x,y)===activeCity){t.zone='green';marked++}}plan.forestBelt={...plan.workAnchor,trees:marked};GenesisUrban.record(plan,time,'forest',plan.workAnchor,'沿林業工作區保留'+marked+'格林帶，伐採後依原規則補種');invalidate(false);return true}
+ if(ensureWoodlandReserve(city))return true;
+ if(plan.form==='woodland'&&plan.workAnchor&&!plan.forestBelt){let marked=0;for(let y=Math.max(0,plan.workAnchor.y-3);y<=Math.min(H-1,plan.workAnchor.y+3);y++)for(let x=Math.max(0,plan.workAnchor.x-3);x<=Math.min(W-1,plan.workAnchor.x+3);x++){const t=at(x,y);if(t.type==='tree'&&(!t.zone||['auto','green'].includes(t.zone))&&cityAt(x,y)===activeCity){t.zone='green';marked++}}plan.forestBelt={...plan.workAnchor,trees:marked};GenesisUrban.record(plan,time,'forest',plan.workAnchor,'沿林業工作區保留'+marked+'格林地，其中'+(plan.forestReserve?.points.length||0)+'格現存成熟林帶免於自動砍伐，其餘林地輪伐後依30日補種');invalidate(false);return true}
  if(plan.form!=='river'||!plan.bank||plan.promenade)return false;
  let bank=null;for(let y=Math.max(0,plan.bank.y-6);y<=Math.min(H-1,plan.bank.y+6);y++)for(let x=Math.max(0,plan.bank.x-6);x<=Math.min(W-1,plan.bank.x+6);x++){
   if(!urbanRoadAllowed(x,y)||!moves.some(([dx,dy])=>inside(x+dx,y+dy)&&at(x+dx,y+dy).type==='water'))continue;

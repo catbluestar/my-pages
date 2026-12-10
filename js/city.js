@@ -661,6 +661,26 @@ function initializeGrowthPlanning(missingOnly=false){
  const forms={river:'河岸橋頭鎮',farming:'農業集鎮',woodland:'林業鎮',mining:'礦業工坊鎮'};
  const distance=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
  function create(city,tick,profile,legacy=false){return {version:1,form:profile.focus,rotation:profile.rotation,adoptedAt:tick,legacy:!!legacy,origin:{x:city.x,y:city.y},nextHub:1,hubs:[],streets:[],blocks:[],history:[],lastReviewAt:-144,lastBuiltAt:-144,surveyCursor:0,woodSpent:0,farmsMoved:0,status:'等待公共中心與街區建設'}}
+ // Reserve a small, connected canopy from real existing mature trees. This
+ // never invents trees, shortens growth, or caps forestry/population. The two
+ // tile wide, seven tile long band leaves most woodland available for work.
+ function forestBand(plan,candidates){
+  if(plan.form!=='woodland'||!plan.workAnchor||candidates.length<6)return [];
+  const keys=new Map(candidates.map(p=>[p.x+','+p.y,p])),vertical=Math.abs(plan.workAnchor.x-plan.origin.x)>=Math.abs(plan.workAnchor.y-plan.origin.y);let best=null;
+  for(const center of candidates)for(const sign of [-1,1]){
+   const points=[];for(let along=-3;along<=3;along++)for(let across=0;across<2;across++){
+    const x=center.x+(vertical?across*sign:along),y=center.y+(vertical?along:across*sign),p=keys.get(x+','+y);if(p)points.push(p);
+   }
+   const available=new Map(points.map(p=>[p.x+','+p.y,p]));let connected=[];
+   while(available.size){const first=available.values().next().value,group=[first];available.delete(first.x+','+first.y);
+    for(let i=0;i<group.length;i++)for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const key=(group[i].x+dx)+','+(group[i].y+dy),p=available.get(key);if(p){available.delete(key);group.push(p)}}
+    if(group.length>connected.length)connected=group;
+   }
+   if(connected.length<6)continue;const score=connected.length*20-distance(center,plan.workAnchor)-distance(center,plan.origin)*.1;
+   if(!best||score>best.score)best={score,points:connected};
+  }
+  return (best?.points||[]).map(p=>({x:p.x,y:p.y})).sort((a,b)=>a.y-b.y||a.x-b.x);
+ }
  function nearest(plan,p){let found=null;for(const hub of plan.hubs)if(hub.active&&(!found||distance(hub,p)<distance(found,p)))found=hub;return found}
  function zone(plan,x,y){
   const hub=nearest(plan,{x,y})||plan.origin,dx=x-hub.x,dy=y-hub.y,d=Math.abs(dx)+Math.abs(dy);
@@ -693,6 +713,8 @@ function initializeGrowthPlanning(missingOnly=false){
    for(const key of ['workAnchor','farmAnchor','bank'])if(p[key]!=null&&!point(p[key]))return false;
    if(p.projectCursor!=null&&(!integer(p.projectCursor)||p.projectCursor>5))return false;
    if(p.forestBelt!=null&&(!point(p.forestBelt)||!integer(p.forestBelt.trees)))return false;
+   if(p.forestReserveReviewAt!=null&&!integer(p.forestReserveReviewAt))return false;
+   if(p.forestReserve!=null){const r=p.forestReserve;if(p.form!=='woodland'||r.version!==1||!integer(r.designatedAt)||!Array.isArray(r.points)||r.points.length<6||r.points.length>14||!r.points.every(point)||new Set(r.points.map(p=>p.x+','+p.y)).size!==r.points.length)return false}
    if(p.promenade!=null&&(!point(p.promenade)||!integer(p.promenade.length)||p.promenade.length>12))return false;
    const ids=new Set();for(const h of p.hubs){
     if(!point(h)||!text(h.id)||ids.has(h.id)||allHubs.has(h.id)||!text(h.name,60)||typeof h.active!=='boolean'||![3,5].includes(h.size)||!integer(h.openedAt)||!integer(h.visits)||!integer(h.marketVisits)||typeof h.primary!=='boolean')return false;
@@ -709,6 +731,7 @@ function initializeGrowthPlanning(missingOnly=false){
    if(t.urbanRole!=null&&!['square','main','lane','yard','promenade'].includes(t.urbanRole))return false;
    if(t.urbanFeature!=null&&!['bench','well','log-stack','ore-cart','grain-sacks'].includes(t.urbanFeature))return false;
    if(t.urbanObstacle!=null&&typeof t.urbanObstacle!=='boolean')return false;
+   if(t.urbanForestReserve!=null&&typeof t.urbanForestReserve!=='boolean')return false;
    if(t.urbanHub!=null&&(!text(t.urbanHub)||!allHubs.has(t.urbanHub)))return false;
   }
   for(const n of data.npcs||[]){
@@ -717,5 +740,5 @@ function initializeGrowthPlanning(missingOnly=false){
   }
   return true;
  }
- root.GenesisUrban={forms,create,nearest,zone,score,record,validState,distance};
+ root.GenesisUrban={forms,create,forestBand,nearest,zone,score,record,validState,distance};
 })(typeof window==='undefined'?globalThis:window);

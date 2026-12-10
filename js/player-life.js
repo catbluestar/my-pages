@@ -327,18 +327,20 @@ function renderWorldStats() {
 function managementVisible(id){return !$(id)?.hidden}
 function setupUrbanTownUI(){
  const section=document.createElement('section');section.id='urbanTownPanel';section.className='agriculture-panel';
- section.innerHTML='<h3>城鎮街坊</h3><p id="urbanTownReport" class="report"></p><label>公共中心 <select id="urbanHubSelect"></select></label><button id="urbanHubLocate" type="button">定位公共中心</button><details id="urbanHistory"><summary>老街與城鎮紀錄</summary><p id="urbanHistoryReport" class="report"></p></details>';
+ section.innerHTML='<h3>城鎮街坊</h3><p id="urbanTownReport" class="report"></p><label>公共中心 <select id="urbanHubSelect"></select></label><button id="urbanHubLocate" type="button">定位公共中心</button><button id="urbanForestLocate" type="button" hidden>查看保留林帶</button><details id="urbanHistory"><summary>老街與城鎮紀錄</summary><p id="urbanHistoryReport" class="report"></p></details>';
  $('panel-cities').append(section);
  $('urbanHubLocate').onclick=()=>{const hub=cities[selectedCity]?.urbanPlan?.hubs.find(h=>h.id===$('urbanHubSelect').value);if(hub&&mode==='god'){cam.x=hub.x+.5;cam.y=hub.y+.5;cam.z=Math.max(.85,cam.z)}};
+ $('urbanForestLocate').onclick=()=>{const points=cities[selectedCity]?.urbanPlan?.forestReserve?.points.filter(p=>protectedWoodlandTree(at(p.x,p.y)))||[];if(mode==='god'&&!jumping&&!transitioning&&points.length){cam.x=points.reduce((s,p)=>s+p.x+.5,0)/points.length;cam.y=points.reduce((s,p)=>s+p.y+.5,0)/points.length;cam.z=Math.max(1.1,cam.z)}};
  $('urbanHistory').addEventListener?.('toggle',()=>{if($('urbanHistory').open)renderUrbanTown()});
 }
 function renderUrbanTown(){
  const c=cities[selectedCity],p=c?.urbanPlan;if(!p)return;
  const hubs=p.hubs.filter(urbanHubOpen),yards=p.blocks.reduce((sum,b)=>sum+b.yards.filter(y=>at(y.x,y.y)?.urbanRole==='yard').length,0);
- $('urbanTownReport').textContent=GenesisUrban.forms[p.form]+'｜公共中心 '+hubs.length+' 處｜住宅街坊 '+p.blocks.filter(b=>b.homes.some(h=>at(h.x,h.y)?.type==='house')).length+' 組｜共同前院 '+yards+' 處\n主街 '+p.streets.length+' 段｜街區建設 '+p.woodSpent+' 木材｜保留作物遷田 '+p.farmsMoved+' 次\n'+hubs.map(h=>(h.historicAt!=null?'老市集 · ':'')+h.name+'：實際休憩 '+h.visits+'、市集採買 '+h.marketVisits+' 次').join('\n')+'\n'+p.status;
+ $('urbanTownReport').textContent=GenesisUrban.forms[p.form]+'｜公共中心 '+hubs.length+' 處｜住宅街坊 '+p.blocks.filter(b=>b.homes.some(h=>at(h.x,h.y)?.type==='house')).length+' 組｜共同前院 '+yards+' 處\n主街 '+p.streets.length+' 段｜街區建設 '+p.woodSpent+' 木材｜保留作物遷田 '+p.farmsMoved+' 次\n'+hubs.map(h=>(h.historicAt!=null?'老市集 · ':'')+h.name+'：實際休憩 '+h.visits+'、市集採買 '+h.marketVisits+' 次').join('\n')+'\n'+p.status+(p.forestReserve?'\n成熟林帶 '+p.forestReserve.points.filter(q=>protectedWoodlandTree(at(q.x,q.y))).length+' / '+p.forestReserve.points.length+' 格保留；居民在其他林地作業。手動改地或分區可調整保留範圍。':'');
  const select=$('urbanHubSelect'),signature=hubs.map(h=>h.id+':'+h.name).join('|');
  if(select.dataset.signature!==signature){const previous=select.value;select.replaceChildren();for(const h of hubs){const o=document.createElement('option');o.value=h.id;o.textContent=h.name;select.append(o)}if(hubs.some(h=>h.id===previous))select.value=previous;select.dataset.signature=signature}
  $('urbanHubLocate').disabled=mode!=='god'||!hubs.length;
+ $('urbanForestLocate').hidden=!p.forestReserve;$('urbanForestLocate').disabled=mode!=='god'||jumping||transitioning||!p.forestReserve?.points.some(q=>protectedWoodlandTree(at(q.x,q.y)));
  if($('urbanHistory').open)$('urbanHistoryReport').textContent=p.history.map(e=>'第'+(Math.floor((480+e.tick*10)/1440)+1)+'天：'+e.text).join('\n')||'重要建設會在此留下紀錄。';
 }
 let chronicleView={world:null,key:'',cities:'',page:0};

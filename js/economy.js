@@ -6,7 +6,7 @@ const water=cities[activeCity].waterSupply??100, cold=coldWeather();
 const waterStress=Math.max(0,(55-water)/55);
 
 maintainLocalFreight();recoverWarehouseFood();tickCityPastures();
-const farms=targets('farm',true),trees=resourceCandidates('tree',p=>(GenesisStream.store(world)?.stockAt(p.x,p.y)??at(p.x,p.y).stock)>=1),rocks=resourceCandidates('rock');let treeGoals=null,rockGoals=null,readyFarms=null;
+const farms=targets('farm',true),trees=resourceCandidates('tree',p=>!protectedWoodlandTree(at(p.x,p.y))&&(GenesisStream.store(world)?.stockAt(p.x,p.y)??at(p.x,p.y).stock)>=1),rocks=resourceCandidates('rock');let treeGoals=null,rockGoals=null,readyFarms=null;
 let sliceStart=cooperative?performance.now():0;
 for(const n of npcs){
 try{
@@ -31,7 +31,7 @@ if(n.job==='運輸員'&&workLocalFreight(n))continue;
 if(n.job==='畜牧人'&&workPasture(n))continue;
 if(n.job==='伐木工'&&workReplanting(n))continue;
 if(n.job==='農夫'&&farms.length){n.action='耕作';const yieldBase=(n.hoe?6:4)+Math.min(2,Math.floor(n.learn/5))+Math.floor(n.skill/50);let f=nearTile(n,'farm',t=>t.growth>=100&&canStoreHarvest(t,yieldBase));if(f){travelIntents.delete(n);delete n.remoteJourney;const result=harvestField(at(f.x,f.y),(n.hoe?6:4)+Math.min(2,Math.floor(n.learn/5))+Math.floor(n.skill/50));readyFarms=null;wage(n,3);gainWorkSkill(n,result.food+result.feed);n.action=result.feed?'採收牧草':'採收糧食'}else if(routinePlanning){if(!readyFarms)readyFarms=farms.filter(t=>at(t.x,t.y).growth>=100&&canStoreHarvest(at(t.x,t.y),yieldBase));path(n,readyFarms)}}
-else if(n.job==='伐木工'&&trees.length){n.action='採集木材';let t=nearTile(n,'tree',t=>t.stock>=1);if(t){travelIntents.delete(n);delete n.remoteJourney;const result=cutTreeAt(t,Math.min(n.axe?2:1,storageSpace('wood')),n);wood+=result.quantity;wage(n,result.quantity);if(result.quantity)gainWorkSkill(n,result.quantity);if(result.felled)treeGoals=null}else if(routinePlanning){treeGoals??=trees.filter(p=>at(p.x,p.y).type==='tree').flatMap(around);path(n,treeGoals)}}
+else if(n.job==='伐木工'&&trees.length){n.action='採集木材';let t=nearTile(n,'tree',t=>t.stock>=1&&!protectedWoodlandTree(t));if(t){travelIntents.delete(n);delete n.remoteJourney;const result=cutTreeAt(t,Math.min(n.axe?2:1,storageSpace('wood')),n);wood+=result.quantity;wage(n,result.quantity);if(result.quantity)gainWorkSkill(n,result.quantity);if(result.felled)treeGoals=null}else if(routinePlanning){treeGoals??=trees.filter(p=>at(p.x,p.y).type==='tree').flatMap(around);path(n,treeGoals)}}
 else if(n.job==='礦工'&&rocks.length){n.action='開採礦石';if(nearTile(n,'rock')){travelIntents.delete(n);delete n.remoteJourney;if(time%3===0&&storageSpace('ore')>0){ore++;wage(n,2);gainWorkSkill(n)}}else if(routinePlanning){rockGoals??=rocks.flatMap(around);path(n,rockGoals)}}
 else{delete n.remoteJourney;n.action=n.job==='採集者'?'採集野生食材及纖維':'探索';if(Math.random()<.2){let [dx,dy]=moves[Math.floor(Math.random()*4)];if(walk(n.x+dx,n.y+dy)){n.x+=dx;n.y+=dy}}if(n.job==='採集者'&&time%8===0){const meals=Math.min(2,storageSpace('food')),cloth=Math.min(1,storageSpace('fiber'));food+=meals;fiber+=cloth;if(meals||cloth){wage(n,2);gainWorkSkill(n,meals+cloth)}}}
 }finally{if(cooperative){const elapsed=performance.now()-sliceStart;if(elapsed>=4){economySliceStats.slices++;economySliceStats.maxMs=Math.max(economySliceStats.maxMs,elapsed);economySliceStats.totalMs+=elapsed;yield; sliceStart=performance.now()}}}
@@ -435,6 +435,7 @@ function registerFelledTree(point,actor=null){
  invalidate();return plot;
 }
 function cutTreeAt(point,limit,actor=null){
+ if(actor!==player&&protectedWoodlandTree(at(point.x,point.y)))return {quantity:0,felled:false};
  const result=GenesisForestry.harvest(at(point.x,point.y),limit);forestry.harvested+=result.quantity;
  if(result.felled)registerFelledTree(point,actor);return result;
 }

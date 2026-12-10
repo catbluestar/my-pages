@@ -1,0 +1,9 @@
+'use strict';
+const assert=require('node:assert/strict'),create=require('./helpers/game-vm.cjs');const {run}=create(12);
+run(`const forestPlan={form:'woodland',origin:{x:0,y:0},workAnchor:{x:8,y:8}},forestCandidates=[];for(let y=4;y<=14;y++)for(let x=6;x<=11;x++)forestCandidates.push({x,y});const pureBefore=JSON.stringify({forestPlan,forestCandidates}),randomBefore=Math.random;let randomCount=0;Math.random=()=>{randomCount++;return .5};const pureBand=GenesisUrban.forestBand(forestPlan,forestCandidates);Math.random=randomBefore`);
+assert(run('pureBand.length>=6&&pureBand.length<=14'));assert.equal(run('randomCount'),0);assert.equal(run('JSON.stringify({forestPlan,forestCandidates})'),run('pureBefore'));assert(run('pureBand.every(p=>forestCandidates.some(q=>p.x===q.x&&p.y===q.y))'));
+run(`const seen=new Set([pureBand[0].x+','+pureBand[0].y]),queue=[pureBand[0]];for(let i=0;i<queue.length;i++)for(const p of pureBand)if(!seen.has(p.x+','+p.y)&&Math.max(Math.abs(queue[i].x-p.x),Math.abs(queue[i].y-p.y))<=1){seen.add(p.x+','+p.y);queue.push(p)}`);assert.equal(run('seen.size'),run('pureBand.length'));
+assert.equal(run("GenesisUrban.forestBand({...forestPlan,form:'river'},forestCandidates).length"),0);assert.equal(run('GenesisUrban.forestBand(forestPlan,forestCandidates.slice(0,5)).length'),0);
+run(`init({seed:12});paused=true;const state=snapshot(),duplicate=JSON.parse(JSON.stringify(state));duplicate.cities.capital.urbanPlan.forestReserve.points.push({...duplicate.cities.capital.urbanPlan.forestReserve.points[0]});const badTile=JSON.parse(JSON.stringify(state));badTile.world[0].urbanForestReserve='yes'`);
+assert(run('GenesisUrban.validState(state)'));assert.equal(run('GenesisUrban.validState(duplicate)'),false);assert.equal(run('GenesisUrban.validState(badTile)'),false);
+console.log('Pure deterministic connected existing-tree bands, no synthetic trees/RNG, bounded layout and strict new/old schema validation passed');

@@ -3,7 +3,7 @@
 function prepareUrbanTown(form){
  init({seed:507784373});paused=true;mode='god';time=144;minutePart=0;weather='clear';weatherOverride={type:'clear',until:minutes()+10000};
  shops={};forestry=GenesisForestry.create();cities.capital.x=20;cities.capital.y=12;cities.capital.name=GenesisUrban.forms[form]+'驗收';
- for(const t of world){Object.assign(t,{type:'grass',zone:'auto',growth:0,stock:24});for(const key of ['footprint','plannedSize','anchorX','anchorY','ranch','warehouseId','urbanRole','urbanHub','urbanFeature','urbanObstacle','forestPlot','streetLamp'])delete t[key]}
+ for(const t of world){Object.assign(t,{type:'grass',zone:'auto',growth:0,stock:24});for(const key of ['footprint','plannedSize','anchorX','anchorY','ranch','warehouseId','urbanRole','urbanHub','urbanFeature','urbanObstacle','forestPlot','urbanForestReserve','streetLamp'])delete t[key]}
  for(let y=3;y<=11;y++)for(let x=2;x<=8;x++)at(x,y).type='tree';for(let y=3;y<=10;y++)for(let x=43;x<=48;x++)at(x,y).type='rock';
  for(let y=0;y<H;y++)for(let x=34;x<=36;x++)Object.assign(at(x,y),{type:y===16?'bridge':'water',bridgeAxis:'horizontal'});
  for(let x=7;x<=45;x++)if(x<34||x>36)Object.assign(at(x,16),{type:'road',city:'capital'});
@@ -20,7 +20,7 @@ function prepareUrbanTown(form){
  while(npcs.length<36)spawn(12,16);
  buildWarehouse();buildPasture('sheep');
  for(let i=0;i<15;i++){if(!promoteUrbanMainStreet())break}
- developUrbanLandscape();for(let i=0;i<12;i++)buildUrbanCourtyard();addUrbanIndustryDetail();
+ developUrbanLandscape();if(form==='woodland'&&!plan.forestBelt)developUrbanLandscape();for(let i=0;i<12;i++)buildUrbanCourtyard();addUrbanIndustryDetail();
  for(const n of npcs){if(!n.home)n.home=chooseHome();n.hunger=20;n.health=100;n.energy=85}
  for(const id of Object.keys(shops)){assignOwner(id);const owner=npcIndex.get(shops[id].owner);if(owner){owner.x=shops[id].x;owner.y=shops[id].y+1;owner.action='經營'+shopDefs[shops[id].type].name}}
  invalidate();syncCity();cam={x:25,y:15,z:.8};selected=null;art.reset();refresh();draw();

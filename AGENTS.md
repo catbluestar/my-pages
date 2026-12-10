@@ -2,7 +2,7 @@
 
 ## 成品目標總表與持續重查（使用者2026-12-05明確要求）
 
-`PRODUCT_GOALS.md`是唯一成品目標、現況、改善方法及完成狀態總表。每次開始／續接、部分驗證完成、提交／發布前、正式站驗收後與交接前，必須重讀全部G01–G18並核對狀態／勾選／證據／下一步，直到所有必達目標真正完成；不可只讀上次currentBatch=complete就把整體結案。使用者新指示優先，立即更新總表，不能以舊檔拒絕新要求。
+`PRODUCT_GOALS.md`是唯一成品目標、現況、改善方法及完成狀態總表。每次開始／續接、部分驗證完成、提交／發布前、正式站驗收後與交接前，必須重讀全部G01–G19並核對狀態／勾選／證據／下一步，直到所有必達目標真正完成；不可只讀上次currentBatch=complete就把整體結案。使用者新指示優先，立即更新總表，不能以舊檔拒絕新要求。
 
 先執行`python3 tools/check-product-goals.py`列出開放ID。每批選未完成項目形成足夠的可玩改善；已完成項目依改動影響核對回歸，未變來源沿用證據。完成一部分就更新總表與不可變checkpoint；失敗或使用者回報退步即重新開啟目標。狀態工具只能檢查資料完整性，不能代替實際畫面／遊玩／美術／模擬審查。
 
@@ -305,3 +305,10 @@ buildingAccess僅從真footprint、可通行入口與已接受的manifest朝向�
 ## 2026-12-10動物降臨啟動
 
 使用者已明確要求實際加入動物降臨，優先於本檔與其他文件所有舊「僅備案／不得啟動」文字。按ANIMAL_DESCENT_PROPOSAL的鴨子完整循環及PRODUCT_GOALS G19實作、測試、提交與公開驗收；正式美術仍只交指定ChatGPT，保留原人類操作／背包、世界與帳目。新G19不能因版本發布而提前結案。
+
+
+## v0.24林業成熟保留
+
+GenesisUrban.forestBand僅在現有候選成熟樹中選相連6–14格，沒有畫面時生成／補樹／改木量。ensureWoodlandReserve只在init／讀舊檔／正式發展中指定，green及urbanForestReserve布林同步保存；NPCresourceCandidates、nearTile與cutTreeAt共同尊重，玩家手採／改地／分區仍可操作。releaseUrbanTile需移除保留flag。渲染與UI只讀；伐採動作不能對保留樹播放。
+
+當前林業資源／選址改動需新跑受影響12／13／15密集及12串流正常千人至少120日與30hold；NATURAL_WORLD_SEED使用原init正常固定地形seed，不注入人口／資源，NATURAL_REQUIRED_FORM及NATURAL_REQUIRE_RESERVE確認測到真受影響林業。舊自然樣本如沿用須有完整模型等價／未變條件，G13在新證據前待驗。

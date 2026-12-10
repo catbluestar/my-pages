@@ -1,15 +1,14 @@
 # GENESIS 開發續接點
 
-動物降臨v0.23進行中；v0.22已合main0b4fafe，正確Worker24來源+4PNG通過，公開Chrome續跑。
+聚落品質v0.24進行中；v0.23動物降臨0278bc4及完整公開收據6852f05已main，57Node／33本機／28公開Chrome通過。
 
-[目前快照](checkpoints/2026-12-10-190447-v023-public-complete-continue-town-quality.json)
+[目前快照](checkpoints/2026-12-10-193126-v024-full-node59-and-town-regression-passed.json)
 
-- 已驗證：Feature0278bc4fd189c40a127b01df1752afde74b8562a inmain;correctWorker success
-- 已驗證：24runtime+6new/4preservedPNG exact;28publicChrome passed
-- 已驗證：57Node/3Python/33localChrome/4model-equivalence;G19 accepted forduckcycle
-- 已驗證：Normal43 fulljourney,1420activeoldcity,390px touch/nooverflow, IndexedDB/export/reopen and2010G
-- 已驗證：Four43person genuine normal settlement forms,24hour production/life and uninstrumented model equality preserved
+- 已驗證：Full59Node programs passed with frozen24runtime unchanged
+- 已驗證：Mature reserve and ordinary forestBelt tested as separate real incremental projects; original town road/courtyard/paid-transaction assertions retained
+- 已驗證：Both original fixture failures preserved; no runtime change or weakened assertion
+- 已驗證：TrueUI targeted reserve and first21localChrome passed; others continue
 
-下一步：提交正式收據；在獨立v0.24工作樹接續林業保留成熟林帶／聚落特色，保留v0.23凍結來源。G01／G03／G05與其他原開放目標持續。
+下一步：將已驗部分保存工程分支；續跑完整Chrome及四個受影響林業自然120日與達千後30日，全部門檻通過才合main。
 
 整體美術與其他成品目標依PRODUCT_GOALS保持開放，發布一批後仍接續。

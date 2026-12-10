@@ -5,20 +5,22 @@
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
   "status": "active",
   "currentBatch": {
-    "id": "v0.23-animal-descent",
-    "status": "complete",
-    "baseCommit": "0b4fafe37c21d8a21696e5a2a6967b7b71410c81",
+    "id": "v0.24-town-quality",
+    "status": "in_progress; targeted mature woodland/UI passed, frozen full suites and affected natural long tests running",
+    "baseCommit": "6852f050676379ddedf03118bab3021b63ab2b8f",
     "goalIds": [
-      "G19",
       "G01",
-      "G08",
+      "G03",
+      "G05",
       "G13",
-      "G15",
       "G18"
     ],
-    "evidence": "validation/animal-descent-v023.json",
-    "publishedCommit": "0278bc4fd189c40a127b01df1752afde74b8562a",
-    "verification": "57Node/3Python/33localChrome/28publicChrome/4complete-model-equivalence;correctWorker/sourcebytes"
+    "scope": [
+      "Reserve a connected small band of real mature woodland trees before automatic logging; normal forestry outside remains",
+      "Strict save/state compatibility and manual terrain/harvest/rezoning agency",
+      "Source-based forestry animation avoids pretending to chop protected trees"
+    ],
+    "evidence": "validation/urban-forest-reserve-v024-initial.json"
   },
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "items": [
@@ -967,8 +969,8 @@
       "title": "動物降臨 城鎮裡的一隻鴨",
       "status": "implemented and publicly accepted v0.23 duck cycle",
       "document": "ANIMAL_DESCENT_PROPOSAL.md",
-      "authorizedForImplementation": false,
-      "scopeGuard": "僅備案；禁止本輪程式／素材製作或啟用",
+      "authorizedForImplementation": true,
+      "scopeGuard": "使用者2026-12-10明確啟動；v0.23鴨子完整循環已公開驗收，其他動物能力後續另行擴充",
       "evidence": "validation/animal-descent-v023.json",
       "publishedCommit": "0278bc4fd189c40a127b01df1752afde74b8562a"
     }
@@ -1009,14 +1011,14 @@
     "allCompleteGate": "python3 tools/check-product-goals.py --require-complete",
     "evidenceReuse": "reuse unchanged verified source; rerun affected or failed scopes",
     "deferredFileSection": "PRODUCT_GOALS.md D01-D04",
-    "lastFullReviewDate": "2026-12-06",
-    "setupScope": "This batch creates the ledger/workflow; it does not complete the remaining game-quality goals"
+    "lastFullReviewDate": "2026-12-10",
+    "setupScope": "All19requiredgoals tracked; current batch v0.24 does not complete remaining whole-product quality goals"
   },
   "activeArtReview": {
-    "status": "active; east accepted locally, west/north/porch rehearsal and further house2/3 representatives in progress",
-    "sourceCommit": "da0991f96530b5a5577e168e6413524eb7118170",
-    "evidence": "validation/house-imagegen-v021-pre-review.json",
-    "next": "creator final review and west/north, logical doorway and lighting/occlusion integration"
+    "status": "active; v0.22 house1 facades and v0.23 duck assets publicly accepted; house2/3 east sampling reviewed, not enabled",
+    "sourceCommit": "8d5420073e0a33720c7eaface57d97d81d759b7d",
+    "evidence": "validation/house23-sampling-v023.json",
+    "next": "Remaining house directions, saplings and scene consistency; formal production stays with designated ChatGPT"
   },
   "nextBatch": {
     "id": "v0.24-town-quality",
@@ -1029,21 +1031,19 @@
     "evidence": "validation/town-four-forms-v023.json"
   },
   "priorBatch": {
-    "id": "v0.22-building-doors-and-facades",
-    "status": "complete v0.22 batch; overall goals and animal v0.23 active",
-    "baseCommit": "c781fd0a87687c844458a796fe28abfab4b004c5",
+    "id": "v0.23-animal-descent",
+    "status": "complete",
+    "baseCommit": "0b4fafe37c21d8a21696e5a2a6967b7b71410c81",
     "goalIds": [
+      "G19",
       "G01",
-      "G03",
       "G08",
       "G13",
+      "G15",
       "G18"
     ],
-    "scope": [
-      "shared physical doors for NPC/indoor presence/E/guide, full-footprint house interaction",
-      "accepted original imagegen facade integration with whole native bytes and source-based light positions",
-      "north porch as independent depth object; unaccepted directions remain gated"
-    ],
-    "evidence": "validation/building-entrances-v022.json"
+    "evidence": "validation/animal-descent-v023.json",
+    "publishedCommit": "0278bc4fd189c40a127b01df1752afde74b8562a",
+    "verification": "57Node/3Python/33localChrome/28publicChrome/4complete-model-equivalence;correctWorker/sourcebytes"
   }
 }

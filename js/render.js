@@ -326,7 +326,7 @@ function residentArtAction(n){
  const kind=n.action==='耕作'||n.action==='採收糧食'||n.action==='採收牧草'?'farm':n.action==='採集木材'?'chop':n.action==='開採礦石'?'mine':null;
  if(kind){
   const type={farm:'farm',chop:'tree',mine:'rock'}[kind];
-  for(const [dx,dy] of [[0,0],...moves])if(inside(n.x+dx,n.y+dy)&&at(n.x+dx,n.y+dy).type===type)return {kind,target:{x:n.x+dx,y:n.y+dy}};
+  for(const [dx,dy] of [[0,0],...moves])if(inside(n.x+dx,n.y+dy)&&at(n.x+dx,n.y+dy).type===type&&!(kind==='chop'&&protectedWoodlandTree(at(n.x+dx,n.y+dy))))return {kind,target:{x:n.x+dx,y:n.y+dy}};
  }
  if(n.action==='用餐'||n.action==='購買並食用麵包'||n.action==='午餐與小憩'||n.action?.includes('購買並享用午餐'))return {kind:'eat'};
  if(n.urbanVisit?.arrived&&n.action?.includes('休憩交流'))return {kind:'talk'};
