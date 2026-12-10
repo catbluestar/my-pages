@@ -1,0 +1,6443 @@
+{
+  "files": [
+    "assets/characters/gatherer.png",
+    "assets/characters/baker.png",
+    "assets/characters/blacksmith.png",
+    "assets/characters/tailor.png",
+    "assets/characters/innkeeper.png",
+    "assets/characters/librarian.png",
+    "assets/characters/teacher.png",
+    "assets/characters/healer.png",
+    "assets/characters/farmer-work.png",
+    "assets/characters/woodcutter-work.png",
+    "assets/characters/miner-work.png",
+    "assets/characters/adult-farm.png",
+    "assets/characters/adult-chop.png",
+    "assets/characters/adult-mine.png",
+    "assets/characters/work-tools.png",
+    "assets/characters/porter.png",
+    "assets/terrain/sand.png",
+    "assets/terrain/grass-drought.png",
+    "assets/terrain/grass-snow.png",
+    "assets/terrain/road-connections.png",
+    "assets/terrain/shore.png",
+    "assets/terrain/grass-refined.png",
+    "assets/terrain/urban-main-road.png",
+    "assets/terrain/urban-plaza.png",
+    "assets/buildings/warehouse.png",
+    "assets/buildings/house-1-east.png",
+    "assets/buildings/house-1-west.png",
+    "assets/buildings/house-1-north.png",
+    "assets/buildings/house-1-north-porch.png",
+    "assets/interiors/bakery/left.png",
+    "assets/interiors/bakery/right.png",
+    "assets/interiors/bakery/extra.png",
+    "assets/interiors/bakery/counter.png",
+    "assets/interiors/smith/left.png",
+    "assets/interiors/smith/right.png",
+    "assets/interiors/smith/extra.png",
+    "assets/interiors/smith/counter.png",
+    "assets/interiors/market/left.png",
+    "assets/interiors/market/right.png",
+    "assets/interiors/market/extra.png",
+    "assets/interiors/market/counter.png",
+    "assets/interiors/tailor/left.png",
+    "assets/interiors/tailor/right.png",
+    "assets/interiors/tailor/extra.png",
+    "assets/interiors/tailor/counter.png",
+    "assets/interiors/inn/left.png",
+    "assets/interiors/inn/right.png",
+    "assets/interiors/inn/extra.png",
+    "assets/interiors/inn/counter.png",
+    "assets/interiors/library/left.png",
+    "assets/interiors/library/right.png",
+    "assets/interiors/library/extra.png",
+    "assets/interiors/library/counter.png",
+    "assets/interiors/school/left.png",
+    "assets/interiors/school/right.png",
+    "assets/interiors/school/extra.png",
+    "assets/interiors/school/counter.png",
+    "assets/interiors/clinic/left.png",
+    "assets/interiors/clinic/right.png",
+    "assets/interiors/clinic/extra.png",
+    "assets/interiors/clinic/counter.png",
+    "assets/interiors/bakery-atlas.png",
+    "assets/interiors/smith-atlas.png",
+    "assets/interiors/market-atlas.png",
+    "assets/interiors/tailor-atlas.png",
+    "assets/interiors/inn-atlas.png",
+    "assets/interiors/library-atlas.png",
+    "assets/interiors/school-atlas.png",
+    "assets/interiors/clinic-atlas.png",
+    "assets/interiors/bakery/rug.png",
+    "assets/interiors/bakery/window.png",
+    "assets/interiors/bakery/decor.png",
+    "assets/interiors/bakery/door.png",
+    "assets/interiors/smith/rug.png",
+    "assets/interiors/smith/window.png",
+    "assets/interiors/smith/decor.png",
+    "assets/interiors/smith/door.png",
+    "assets/interiors/market/rug.png",
+    "assets/interiors/market/window.png",
+    "assets/interiors/market/decor.png",
+    "assets/interiors/market/door.png",
+    "assets/interiors/tailor/rug.png",
+    "assets/interiors/tailor/window.png",
+    "assets/interiors/tailor/decor.png",
+    "assets/interiors/tailor/door.png",
+    "assets/interiors/inn/rug.png",
+    "assets/interiors/inn/window.png",
+    "assets/interiors/inn/decor.png",
+    "assets/interiors/inn/door.png",
+    "assets/interiors/library/rug.png",
+    "assets/interiors/library/window.png",
+    "assets/interiors/library/decor.png",
+    "assets/interiors/library/door.png",
+    "assets/interiors/school/rug.png",
+    "assets/interiors/school/window.png",
+    "assets/interiors/school/decor.png",
+    "assets/interiors/school/door.png",
+    "assets/interiors/clinic/rug.png",
+    "assets/interiors/clinic/window.png",
+    "assets/interiors/clinic/decor.png",
+    "assets/interiors/clinic/door.png",
+    "assets/items/icons.png",
+    "assets/items/bread-loose.png",
+    "assets/effects/rain.png",
+    "assets/effects/snow.png",
+    "assets/effects/smoke.png",
+    "assets/effects/flame.png",
+    "assets/effects/talk.png",
+    "assets/effects/light.png",
+    "assets/effects/life.png",
+    "assets/ui/icons.png",
+    "assets/props/fence-atlas.png",
+    "assets/props/wall-atlas.png",
+    "assets/props/bridge-atlas.png",
+    "assets/props/lamp-atlas.png",
+    "assets/props/caravan.png",
+    "assets/props/city-center.png",
+    "assets/props/notice-board.png",
+    "assets/props/shop-sign.png",
+    "assets/props/cargo-crate.png",
+    "assets/props/urban-bench.png",
+    "assets/props/urban-well.png",
+    "assets/props/urban-log-stack.png",
+    "assets/props/urban-ore-cart.png",
+    "assets/props/urban-grain-sacks.png",
+    "assets/crops/wheat.png",
+    "assets/crops/rice.png",
+    "assets/crops/corn.png",
+    "assets/crops/potato.png",
+    "assets/crops/carrot.png",
+    "assets/crops/tomato.png",
+    "assets/crops/cabbage.png",
+    "assets/crops/pumpkin.png",
+    "assets/crops/soybean.png",
+    "assets/crops/fodder.png",
+    "assets/animals/chicken.png",
+    "assets/animals/duck.png",
+    "assets/animals/sheep.png",
+    "assets/animals/cow.png",
+    "assets/animals/pig.png",
+    "assets/animals/duck-call.png",
+    "assets/animals/duck-swim.png",
+    "assets/animals/duck-carry-walk.png",
+    "assets/animals/duck-carry-swim.png",
+    "assets/animals/duck-pick-drop.png"
+  ],
+  "regions": [
+    {
+      "id": "gatherer",
+      "frames": 16,
+      "unique": 16,
+      "pixelsRead": 10093,
+      "bounds": [
+        [
+          3,
+          13,
+          28,
+          46
+        ],
+        [
+          3,
+          13,
+          28,
+          46
+        ],
+        [
+          3,
+          13,
+          28,
+          46
+        ],
+        [
+          3,
+          15,
+          27,
+          46
+        ],
+        [
+          3,
+          13,
+          27,
+          45
+        ],
+        [
+          3,
+          13,
+          27,
+          45
+        ],
+        [
+          3,
+          12,
+          27,
+          45
+        ],
+        [
+          3,
+          13,
+          27,
+          45
+        ],
+        [
+          3,
+          17,
+          27,
+          45
+        ],
+        [
+          3,
+          17,
+          27,
+          45
+        ],
+        [
+          3,
+          17,
+          27,
+          45
+        ],
+        [
+          3,
+          17,
+          27,
+          45
+        ],
+        [
+          3,
+          12,
+          27,
+          45
+        ],
+        [
+          3,
+          11,
+          27,
+          45
+        ],
+        [
+          3,
+          10,
+          27,
+          45
+        ],
+        [
+          3,
+          12,
+          27,
+          45
+        ]
+      ]
+    },
+    {
+      "id": "baker",
+      "frames": 16,
+      "unique": 16,
+      "pixelsRead": 11371,
+      "bounds": [
+        [
+          3,
+          7,
+          28,
+          46
+        ],
+        [
+          3,
+          8,
+          28,
+          46
+        ],
+        [
+          3,
+          9,
+          27,
+          46
+        ],
+        [
+          3,
+          6,
+          27,
+          46
+        ],
+        [
+          3,
+          10,
+          27,
+          45
+        ],
+        [
+          3,
+          10,
+          27,
+          45
+        ],
+        [
+          2,
+          9,
+          27,
+          45
+        ],
+        [
+          2,
+          7,
+          27,
+          45
+        ],
+        [
+          3,
+          15,
+          27,
+          45
+        ],
+        [
+          3,
+          14,
+          27,
+          45
+        ],
+        [
+          3,
+          15,
+          27,
+          45
+        ],
+        [
+          3,
+          15,
+          27,
+          45
+        ],
+        [
+          3,
+          10,
+          27,
+          45
+        ],
+        [
+          3,
+          11,
+          27,
+          45
+        ],
+        [
+          3,
+          10,
+          27,
+          45
+        ],
+        [
+          3,
+          10,
+          27,
+          45
+        ]
+      ]
+    },
+    {
+      "id": "blacksmith",
+      "frames": 16,
+      "unique": 16,
+      "pixelsRead": 11279,
+      "bounds": [
+        [
+          3,
+          12,
+          28,
+          46
+        ],
+        [
+          3,
+          12,
+          27,
+          46
+        ],
+        [
+          3,
+          11,
+          27,
+          46
+        ],
+        [
+          3,
+          11,
+          27,
+          46
+        ],
+        [
+          3,
+          11,
+          27,
+          45
+        ],
+        [
+          3,
+          10,
+          27,
+          45
+        ],
+        [
+          3,
+          9,
+          27,
+          45
+        ],
+        [
+          3,
+          8,
+          27,
+          45
+        ],
+        [
+          3,
+          13,
+          27,
+          45
+        ],
+        [
+          3,
+          13,
+          27,
+          45
+        ],
+        [
+          3,
+          14,
+          27,
+          45
+        ],
+        [
+          3,
+          14,
+          27,
+          45
+        ],
+        [
+          3,
+          8,
+          27,
+          45
+        ],
+        [
+          3,
+          6,
+          27,
+          45
+        ],
+        [
+          3,
+          7,
+          27,
+          45
+        ],
+        [
+          3,
+          6,
+          27,
+          45
+        ]
+      ]
+    },
+    {
+      "id": "tailor",
+      "frames": 16,
+      "unique": 16,
+      "pixelsRead": 11625,
+      "bounds": [
+        [
+          3,
+          11,
+          27,
+          46
+        ],
+        [
+          3,
+          10,
+          27,
+          46
+        ],
+        [
+          3,
+          11,
+          27,
+          46
+        ],
+        [
+          3,
+          9,
+          27,
+          46
+        ],
+        [
+          3,
+          10,
+          27,
+          45
+        ],
+        [
+          2,
+          10,
+          27,
+          45
+        ],
+        [
+          2,
+          8,
+          27,
+          45
+        ],
+        [
+          2,
+          7,
+          27,
+          45
+        ],
+        [
+          3,
+          15,
+          27,
+          45
+        ],
+        [
+          3,
+          14,
+          27,
+          45
+        ],
+        [
+          3,
+          14,
+          27,
+          45
+        ],
+        [
+          3,
+          15,
+          27,
+          45
+        ],
+        [
+          3,
+          8,
+          27,
+          45
+        ],
+        [
+          3,
+          5,
+          27,
+          45
+        ],
+        [
+          3,
+          4,
+          27,
+          45
+        ],
+        [
+          3,
+          6,
+          27,
+          45
+        ]
+      ]
+    },
+    {
+      "id": "innkeeper",
+      "frames": 16,
+      "unique": 16,
+      "pixelsRead": 11689,
+      "bounds": [
+        [
+          3,
+          7,
+          27,
+          46
+        ],
+        [
+          3,
+          7,
+          27,
+          46
+        ],
+        [
+          3,
+          7,
+          27,
+          46
+        ],
+        [
+          3,
+          6,
+          27,
+          46
+        ],
+        [
+          3,
+          10,
+          27,
+          45
+        ],
+        [
+          3,
+          10,
+          27,
+          45
+        ],
+        [
+          3,
+          10,
+          27,
+          45
+        ],
+        [
+          2,
+          9,
+          27,
+          45
+        ],
+        [
+          3,
+          14,
+          27,
+          45
+        ],
+        [
+          3,
+          15,
+          27,
+          45
+        ],
+        [
+          3,
+          13,
+          27,
+          45
+        ],
+        [
+          3,
+          14,
+          27,
+          45
+        ],
+        [
+          3,
+          6,
+          27,
+          45
+        ],
+        [
+          3,
+          8,
+          27,
+          45
+        ],
+        [
+          3,
+          6,
+          27,
+          45
+        ],
+        [
+          3,
+          7,
+          27,
+          45
+        ]
+      ]
+    },
+    {
+      "id": "librarian",
+      "frames": 16,
+      "unique": 16,
+      "pixelsRead": 12319,
+      "bounds": [
+        [
+          3,
+          8,
+          28,
+          46
+        ],
+        [
+          3,
+          8,
+          27,
+          46
+        ],
+        [
+          3,
+          7,
+          27,
+          46
+        ],
+        [
+          3,
+          5,
+          27,
+          46
+        ],
+        [
+          3,
+          12,
+          27,
+          45
+        ],
+        [
+          3,
+          12,
+          27,
+          45
+        ],
+        [
+          2,
+          9,
+          27,
+          45
+        ],
+        [
+          2,
+          8,
+          27,
+          45
+        ],
+        [
+          3,
+          12,
+          27,
+          45
+        ],
+        [
+          3,
+          12,
+          27,
+          45
+        ],
+        [
+          3,
+          12,
+          27,
+          45
+        ],
+        [
+          3,
+          12,
+          27,
+          45
+        ],
+        [
+          3,
+          5,
+          27,
+          45
+        ],
+        [
+          3,
+          4,
+          27,
+          45
+        ],
+        [
+          3,
+          5,
+          27,
+          45
+        ],
+        [
+          3,
+          4,
+          27,
+          45
+        ]
+      ]
+    },
+    {
+      "id": "teacher",
+      "frames": 16,
+      "unique": 16,
+      "pixelsRead": 11593,
+      "bounds": [
+        [
+          3,
+          7,
+          27,
+          46
+        ],
+        [
+          3,
+          7,
+          27,
+          46
+        ],
+        [
+          3,
+          7,
+          27,
+          46
+        ],
+        [
+          3,
+          7,
+          27,
+          46
+        ],
+        [
+          3,
+          10,
+          27,
+          45
+        ],
+        [
+          3,
+          10,
+          27,
+          45
+        ],
+        [
+          2,
+          8,
+          27,
+          45
+        ],
+        [
+          2,
+          7,
+          27,
+          45
+        ],
+        [
+          3,
+          13,
+          27,
+          45
+        ],
+        [
+          3,
+          12,
+          27,
+          45
+        ],
+        [
+          3,
+          12,
+          27,
+          45
+        ],
+        [
+          3,
+          11,
+          27,
+          45
+        ],
+        [
+          3,
+          10,
+          27,
+          45
+        ],
+        [
+          3,
+          9,
+          27,
+          45
+        ],
+        [
+          3,
+          8,
+          27,
+          45
+        ],
+        [
+          3,
+          9,
+          27,
+          45
+        ]
+      ]
+    },
+    {
+      "id": "healer",
+      "frames": 16,
+      "unique": 16,
+      "pixelsRead": 11563,
+      "bounds": [
+        [
+          3,
+          10,
+          27,
+          46
+        ],
+        [
+          3,
+          10,
+          27,
+          46
+        ],
+        [
+          3,
+          10,
+          27,
+          46
+        ],
+        [
+          3,
+          10,
+          27,
+          46
+        ],
+        [
+          2,
+          9,
+          27,
+          45
+        ],
+        [
+          2,
+          8,
+          27,
+          45
+        ],
+        [
+          2,
+          6,
+          27,
+          45
+        ],
+        [
+          2,
+          6,
+          27,
+          45
+        ],
+        [
+          3,
+          14,
+          28,
+          45
+        ],
+        [
+          3,
+          14,
+          27,
+          45
+        ],
+        [
+          3,
+          14,
+          27,
+          45
+        ],
+        [
+          3,
+          14,
+          27,
+          45
+        ],
+        [
+          3,
+          10,
+          27,
+          45
+        ],
+        [
+          3,
+          9,
+          27,
+          45
+        ],
+        [
+          3,
+          9,
+          27,
+          45
+        ],
+        [
+          3,
+          9,
+          27,
+          45
+        ]
+      ]
+    },
+    {
+      "id": "farmer-work",
+      "frames": 16,
+      "unique": 16,
+      "pixelsRead": 10902,
+      "bounds": [
+        [
+          10,
+          28,
+          37,
+          63
+        ],
+        [
+          10,
+          20,
+          37,
+          63
+        ],
+        [
+          10,
+          30,
+          37,
+          63
+        ],
+        [
+          10,
+          28,
+          37,
+          63
+        ],
+        [
+          10,
+          27,
+          37,
+          63
+        ],
+        [
+          10,
+          22,
+          37,
+          63
+        ],
+        [
+          10,
+          28,
+          37,
+          63
+        ],
+        [
+          10,
+          27,
+          37,
+          63
+        ],
+        [
+          10,
+          28,
+          37,
+          63
+        ],
+        [
+          10,
+          21,
+          37,
+          63
+        ],
+        [
+          10,
+          30,
+          37,
+          63
+        ],
+        [
+          10,
+          28,
+          37,
+          63
+        ],
+        [
+          10,
+          29,
+          37,
+          63
+        ],
+        [
+          10,
+          20,
+          37,
+          63
+        ],
+        [
+          10,
+          31,
+          37,
+          63
+        ],
+        [
+          10,
+          29,
+          37,
+          63
+        ]
+      ]
+    },
+    {
+      "id": "woodcutter-work",
+      "frames": 16,
+      "unique": 16,
+      "pixelsRead": 11986,
+      "bounds": [
+        [
+          10,
+          23,
+          36,
+          63
+        ],
+        [
+          10,
+          20,
+          36,
+          63
+        ],
+        [
+          10,
+          26,
+          37,
+          63
+        ],
+        [
+          10,
+          23,
+          36,
+          63
+        ],
+        [
+          10,
+          24,
+          37,
+          63
+        ],
+        [
+          10,
+          20,
+          37,
+          63
+        ],
+        [
+          10,
+          25,
+          37,
+          63
+        ],
+        [
+          10,
+          24,
+          37,
+          63
+        ],
+        [
+          10,
+          27,
+          37,
+          63
+        ],
+        [
+          10,
+          21,
+          37,
+          63
+        ],
+        [
+          10,
+          27,
+          37,
+          63
+        ],
+        [
+          10,
+          27,
+          37,
+          63
+        ],
+        [
+          10,
+          28,
+          37,
+          63
+        ],
+        [
+          10,
+          21,
+          37,
+          63
+        ],
+        [
+          10,
+          26,
+          37,
+          63
+        ],
+        [
+          10,
+          28,
+          37,
+          63
+        ]
+      ]
+    },
+    {
+      "id": "miner-work",
+      "frames": 16,
+      "unique": 16,
+      "pixelsRead": 13530,
+      "bounds": [
+        [
+          11,
+          23,
+          36,
+          63
+        ],
+        [
+          11,
+          20,
+          35,
+          63
+        ],
+        [
+          11,
+          23,
+          37,
+          63
+        ],
+        [
+          10,
+          23,
+          35,
+          63
+        ],
+        [
+          10,
+          23,
+          36,
+          63
+        ],
+        [
+          10,
+          22,
+          37,
+          63
+        ],
+        [
+          10,
+          23,
+          37,
+          63
+        ],
+        [
+          10,
+          23,
+          36,
+          63
+        ],
+        [
+          10,
+          24,
+          37,
+          63
+        ],
+        [
+          10,
+          21,
+          37,
+          63
+        ],
+        [
+          10,
+          23,
+          37,
+          63
+        ],
+        [
+          10,
+          24,
+          37,
+          63
+        ],
+        [
+          10,
+          23,
+          37,
+          63
+        ],
+        [
+          10,
+          20,
+          37,
+          63
+        ],
+        [
+          10,
+          23,
+          37,
+          63
+        ],
+        [
+          10,
+          23,
+          37,
+          63
+        ]
+      ]
+    },
+    {
+      "id": "adult-farm",
+      "frames": 16,
+      "unique": 16,
+      "pixelsRead": 9503,
+      "bounds": [
+        [
+          11,
+          22,
+          36,
+          61
+        ],
+        [
+          13,
+          20,
+          34,
+          61
+        ],
+        [
+          12,
+          21,
+          37,
+          61
+        ],
+        [
+          10,
+          21,
+          35,
+          61
+        ],
+        [
+          11,
+          21,
+          36,
+          61
+        ],
+        [
+          12,
+          21,
+          37,
+          61
+        ],
+        [
+          12,
+          20,
+          37,
+          61
+        ],
+        [
+          10,
+          21,
+          35,
+          61
+        ],
+        [
+          11,
+          21,
+          36,
+          61
+        ],
+        [
+          12,
+          20,
+          36,
+          61
+        ],
+        [
+          12,
+          21,
+          37,
+          61
+        ],
+        [
+          10,
+          20,
+          35,
+          61
+        ],
+        [
+          11,
+          21,
+          36,
+          61
+        ],
+        [
+          13,
+          20,
+          34,
+          61
+        ],
+        [
+          12,
+          20,
+          37,
+          61
+        ],
+        [
+          11,
+          20,
+          35,
+          61
+        ]
+      ]
+    },
+    {
+      "id": "adult-chop",
+      "frames": 16,
+      "unique": 16,
+      "pixelsRead": 9493,
+      "bounds": [
+        [
+          11,
+          22,
+          36,
+          61
+        ],
+        [
+          13,
+          20,
+          34,
+          61
+        ],
+        [
+          12,
+          21,
+          37,
+          61
+        ],
+        [
+          10,
+          21,
+          35,
+          61
+        ],
+        [
+          11,
+          21,
+          36,
+          61
+        ],
+        [
+          13,
+          20,
+          37,
+          61
+        ],
+        [
+          10,
+          20,
+          35,
+          61
+        ],
+        [
+          10,
+          21,
+          35,
+          61
+        ],
+        [
+          11,
+          21,
+          36,
+          61
+        ],
+        [
+          12,
+          20,
+          37,
+          61
+        ],
+        [
+          12,
+          21,
+          37,
+          61
+        ],
+        [
+          10,
+          20,
+          35,
+          61
+        ],
+        [
+          11,
+          21,
+          36,
+          61
+        ],
+        [
+          13,
+          20,
+          34,
+          61
+        ],
+        [
+          12,
+          20,
+          37,
+          61
+        ],
+        [
+          10,
+          20,
+          35,
+          61
+        ]
+      ]
+    },
+    {
+      "id": "adult-mine",
+      "frames": 16,
+      "unique": 16,
+      "pixelsRead": 9571,
+      "bounds": [
+        [
+          11,
+          22,
+          36,
+          61
+        ],
+        [
+          13,
+          20,
+          34,
+          61
+        ],
+        [
+          12,
+          21,
+          37,
+          61
+        ],
+        [
+          10,
+          21,
+          35,
+          61
+        ],
+        [
+          11,
+          21,
+          36,
+          61
+        ],
+        [
+          12,
+          21,
+          37,
+          61
+        ],
+        [
+          12,
+          20,
+          37,
+          61
+        ],
+        [
+          10,
+          21,
+          35,
+          61
+        ],
+        [
+          11,
+          21,
+          36,
+          61
+        ],
+        [
+          12,
+          20,
+          37,
+          61
+        ],
+        [
+          12,
+          21,
+          37,
+          61
+        ],
+        [
+          10,
+          20,
+          35,
+          61
+        ],
+        [
+          11,
+          21,
+          36,
+          61
+        ],
+        [
+          13,
+          20,
+          34,
+          61
+        ],
+        [
+          12,
+          20,
+          37,
+          61
+        ],
+        [
+          10,
+          20,
+          35,
+          61
+        ]
+      ]
+    },
+    {
+      "id": "work-tools",
+      "frames": 48,
+      "unique": 48,
+      "pixelsRead": 8858,
+      "bounds": [
+        [
+          11,
+          39,
+          36,
+          54
+        ],
+        [
+          16,
+          20,
+          33,
+          49
+        ],
+        [
+          12,
+          45,
+          37,
+          54
+        ],
+        [
+          10,
+          36,
+          35,
+          53
+        ],
+        [
+          11,
+          38,
+          36,
+          55
+        ],
+        [
+          12,
+          22,
+          37,
+          48
+        ],
+        [
+          12,
+          43,
+          37,
+          57
+        ],
+        [
+          10,
+          37,
+          35,
+          53
+        ],
+        [
+          11,
+          37,
+          36,
+          56
+        ],
+        [
+          12,
+          21,
+          36,
+          49
+        ],
+        [
+          12,
+          44,
+          37,
+          55
+        ],
+        [
+          10,
+          37,
+          35,
+          53
+        ],
+        [
+          11,
+          37,
+          36,
+          56
+        ],
+        [
+          18,
+          20,
+          31,
+          49
+        ],
+        [
+          12,
+          43,
+          37,
+          56
+        ],
+        [
+          11,
+          34,
+          35,
+          56
+        ],
+        [
+          11,
+          42,
+          36,
+          52
+        ],
+        [
+          18,
+          20,
+          32,
+          49
+        ],
+        [
+          12,
+          46,
+          37,
+          54
+        ],
+        [
+          10,
+          39,
+          35,
+          51
+        ],
+        [
+          11,
+          42,
+          36,
+          51
+        ],
+        [
+          13,
+          20,
+          37,
+          49
+        ],
+        [
+          10,
+          45,
+          35,
+          54
+        ],
+        [
+          10,
+          39,
+          35,
+          51
+        ],
+        [
+          11,
+          40,
+          36,
+          53
+        ],
+        [
+          12,
+          21,
+          37,
+          49
+        ],
+        [
+          12,
+          45,
+          37,
+          54
+        ],
+        [
+          10,
+          37,
+          35,
+          53
+        ],
+        [
+          11,
+          38,
+          36,
+          55
+        ],
+        [
+          16,
+          21,
+          34,
+          49
+        ],
+        [
+          12,
+          44,
+          37,
+          55
+        ],
+        [
+          10,
+          36,
+          35,
+          53
+        ],
+        [
+          11,
+          37,
+          36,
+          56
+        ],
+        [
+          15,
+          20,
+          34,
+          49
+        ],
+        [
+          12,
+          43,
+          37,
+          56
+        ],
+        [
+          10,
+          34,
+          35,
+          55
+        ],
+        [
+          11,
+          38,
+          36,
+          56
+        ],
+        [
+          12,
+          22,
+          37,
+          48
+        ],
+        [
+          12,
+          42,
+          37,
+          57
+        ],
+        [
+          10,
+          35,
+          35,
+          54
+        ],
+        [
+          11,
+          37,
+          36,
+          56
+        ],
+        [
+          12,
+          21,
+          37,
+          49
+        ],
+        [
+          12,
+          43,
+          37,
+          57
+        ],
+        [
+          10,
+          35,
+          35,
+          55
+        ],
+        [
+          11,
+          37,
+          36,
+          56
+        ],
+        [
+          15,
+          20,
+          34,
+          49
+        ],
+        [
+          12,
+          44,
+          37,
+          56
+        ],
+        [
+          10,
+          34,
+          35,
+          55
+        ]
+      ]
+    },
+    {
+      "id": "porter",
+      "frames": 16,
+      "unique": 16,
+      "pixelsRead": 8211,
+      "bounds": [
+        [
+          7,
+          9,
+          25,
+          44
+        ],
+        [
+          7,
+          8,
+          25,
+          43
+        ],
+        [
+          7,
+          9,
+          25,
+          44
+        ],
+        [
+          7,
+          8,
+          25,
+          43
+        ],
+        [
+          8,
+          9,
+          25,
+          44
+        ],
+        [
+          8,
+          8,
+          25,
+          43
+        ],
+        [
+          8,
+          9,
+          25,
+          44
+        ],
+        [
+          8,
+          8,
+          25,
+          43
+        ],
+        [
+          7,
+          9,
+          24,
+          44
+        ],
+        [
+          7,
+          8,
+          24,
+          43
+        ],
+        [
+          7,
+          9,
+          24,
+          44
+        ],
+        [
+          7,
+          8,
+          24,
+          43
+        ],
+        [
+          7,
+          9,
+          25,
+          44
+        ],
+        [
+          7,
+          8,
+          25,
+          43
+        ],
+        [
+          7,
+          9,
+          25,
+          44
+        ],
+        [
+          7,
+          8,
+          25,
+          43
+        ]
+      ]
+    },
+    {
+      "id": "sand-original",
+      "frames": 4,
+      "unique": 4,
+      "pixelsRead": 4096,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ]
+      ]
+    },
+    {
+      "id": "grass-drought-original",
+      "frames": 4,
+      "unique": 4,
+      "pixelsRead": 4096,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ]
+      ]
+    },
+    {
+      "id": "grass-snow-original",
+      "frames": 4,
+      "unique": 4,
+      "pixelsRead": 4096,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ]
+      ]
+    },
+    {
+      "id": "road-connections",
+      "frames": 16,
+      "unique": 16,
+      "pixelsRead": 16384,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ]
+      ]
+    },
+    {
+      "id": "shore",
+      "frames": 16,
+      "unique": 16,
+      "pixelsRead": 4965,
+      "bounds": [
+        [
+          32,
+          32,
+          -1,
+          -1
+        ],
+        [
+          0,
+          0,
+          31,
+          7
+        ],
+        [
+          23,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          24,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          8,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ]
+      ]
+    },
+    {
+      "id": "grass-refined",
+      "frames": 4,
+      "unique": 4,
+      "pixelsRead": 16384,
+      "bounds": [
+        [
+          0,
+          0,
+          63,
+          63
+        ],
+        [
+          0,
+          0,
+          63,
+          63
+        ],
+        [
+          0,
+          0,
+          63,
+          63
+        ],
+        [
+          0,
+          0,
+          63,
+          63
+        ]
+      ]
+    },
+    {
+      "id": "urban-main-road",
+      "frames": 4,
+      "unique": 4,
+      "pixelsRead": 4096,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ]
+      ]
+    },
+    {
+      "id": "urban-plaza",
+      "frames": 4,
+      "unique": 4,
+      "pixelsRead": 4096,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ],
+        [
+          0,
+          0,
+          31,
+          31
+        ]
+      ]
+    },
+    {
+      "id": "warehouse-original",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 8769,
+      "bounds": [
+        [
+          10,
+          10,
+          118,
+          123
+        ]
+      ]
+    },
+    {
+      "id": "house-1-east-original",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 6097,
+      "bounds": [
+        [
+          7,
+          7,
+          88,
+          88
+        ]
+      ]
+    },
+    {
+      "id": "house-1-west-original",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 5449,
+      "bounds": [
+        [
+          7,
+          8,
+          88,
+          91
+        ]
+      ]
+    },
+    {
+      "id": "house-1-north-original",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 5741,
+      "bounds": [
+        [
+          6,
+          8,
+          88,
+          91
+        ]
+      ]
+    },
+    {
+      "id": "house-1-north-porch",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1238,
+      "bounds": [
+        [
+          33,
+          40,
+          63,
+          86
+        ]
+      ]
+    },
+    {
+      "id": "bakery-left",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 16350,
+      "bounds": [
+        [
+          14,
+          4,
+          177,
+          123
+        ]
+      ]
+    },
+    {
+      "id": "bakery-right",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 12980,
+      "bounds": [
+        [
+          24,
+          4,
+          167,
+          123
+        ]
+      ]
+    },
+    {
+      "id": "bakery-extra",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 7525,
+      "bounds": [
+        [
+          4,
+          12,
+          139,
+          83
+        ]
+      ]
+    },
+    {
+      "id": "bakery-counter",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 9361,
+      "bounds": [
+        [
+          4,
+          4,
+          283,
+          41
+        ]
+      ]
+    },
+    {
+      "id": "smith-left",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 16132,
+      "bounds": [
+        [
+          14,
+          5,
+          176,
+          122
+        ]
+      ]
+    },
+    {
+      "id": "smith-right",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 13400,
+      "bounds": [
+        [
+          19,
+          5,
+          172,
+          122
+        ]
+      ]
+    },
+    {
+      "id": "smith-extra",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 7213,
+      "bounds": [
+        [
+          5,
+          12,
+          138,
+          83
+        ]
+      ]
+    },
+    {
+      "id": "smith-counter",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 8277,
+      "bounds": [
+        [
+          5,
+          5,
+          282,
+          42
+        ]
+      ]
+    },
+    {
+      "id": "market-left",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 17951,
+      "bounds": [
+        [
+          5,
+          10,
+          186,
+          116
+        ]
+      ]
+    },
+    {
+      "id": "market-right",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 13880,
+      "bounds": [
+        [
+          5,
+          12,
+          186,
+          114
+        ]
+      ]
+    },
+    {
+      "id": "market-extra",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 6503,
+      "bounds": [
+        [
+          5,
+          18,
+          138,
+          77
+        ]
+      ]
+    },
+    {
+      "id": "market-counter",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 8179,
+      "bounds": [
+        [
+          5,
+          5,
+          282,
+          42
+        ]
+      ]
+    },
+    {
+      "id": "tailor-left",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 13185,
+      "bounds": [
+        [
+          29,
+          4,
+          161,
+          123
+        ]
+      ]
+    },
+    {
+      "id": "tailor-right",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 15393,
+      "bounds": [
+        [
+          23,
+          4,
+          168,
+          123
+        ]
+      ]
+    },
+    {
+      "id": "tailor-extra",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 6960,
+      "bounds": [
+        [
+          26,
+          4,
+          117,
+          91
+        ]
+      ]
+    },
+    {
+      "id": "tailor-counter",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 9092,
+      "bounds": [
+        [
+          5,
+          4,
+          282,
+          43
+        ]
+      ]
+    },
+    {
+      "id": "inn-left",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 16748,
+      "bounds": [
+        [
+          8,
+          4,
+          183,
+          123
+        ]
+      ]
+    },
+    {
+      "id": "inn-right",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 15633,
+      "bounds": [
+        [
+          23,
+          4,
+          168,
+          123
+        ]
+      ]
+    },
+    {
+      "id": "inn-extra",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 6380,
+      "bounds": [
+        [
+          26,
+          4,
+          117,
+          91
+        ]
+      ]
+    },
+    {
+      "id": "inn-counter",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 9104,
+      "bounds": [
+        [
+          4,
+          4,
+          283,
+          43
+        ]
+      ]
+    },
+    {
+      "id": "library-left",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 16789,
+      "bounds": [
+        [
+          14,
+          5,
+          177,
+          122
+        ]
+      ]
+    },
+    {
+      "id": "library-right",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 9962,
+      "bounds": [
+        [
+          47,
+          5,
+          144,
+          122
+        ]
+      ]
+    },
+    {
+      "id": "library-extra",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 6559,
+      "bounds": [
+        [
+          8,
+          5,
+          134,
+          90
+        ]
+      ]
+    },
+    {
+      "id": "library-counter",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 8116,
+      "bounds": [
+        [
+          4,
+          5,
+          283,
+          42
+        ]
+      ]
+    },
+    {
+      "id": "school-left",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 15925,
+      "bounds": [
+        [
+          18,
+          5,
+          172,
+          122
+        ]
+      ]
+    },
+    {
+      "id": "school-right",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 15239,
+      "bounds": [
+        [
+          25,
+          5,
+          166,
+          122
+        ]
+      ]
+    },
+    {
+      "id": "school-extra",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 6088,
+      "bounds": [
+        [
+          28,
+          5,
+          115,
+          90
+        ]
+      ]
+    },
+    {
+      "id": "school-counter",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 7778,
+      "bounds": [
+        [
+          5,
+          5,
+          282,
+          42
+        ]
+      ]
+    },
+    {
+      "id": "clinic-left",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 15947,
+      "bounds": [
+        [
+          14,
+          4,
+          176,
+          123
+        ]
+      ]
+    },
+    {
+      "id": "clinic-right",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 14610,
+      "bounds": [
+        [
+          28,
+          4,
+          163,
+          123
+        ]
+      ]
+    },
+    {
+      "id": "clinic-extra",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 6748,
+      "bounds": [
+        [
+          26,
+          4,
+          116,
+          91
+        ]
+      ]
+    },
+    {
+      "id": "clinic-counter",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 9489,
+      "bounds": [
+        [
+          4,
+          4,
+          283,
+          43
+        ]
+      ]
+    },
+    {
+      "id": "bakery-floor",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1024,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          31
+        ]
+      ]
+    },
+    {
+      "id": "bakery-wall",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 2048,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          63
+        ]
+      ]
+    },
+    {
+      "id": "bakery-trim",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1024,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          31
+        ]
+      ]
+    },
+    {
+      "id": "smith-floor",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1024,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          31
+        ]
+      ]
+    },
+    {
+      "id": "smith-wall",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 2048,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          63
+        ]
+      ]
+    },
+    {
+      "id": "smith-trim",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1024,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          31
+        ]
+      ]
+    },
+    {
+      "id": "market-floor",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1024,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          31
+        ]
+      ]
+    },
+    {
+      "id": "market-wall",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 2048,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          63
+        ]
+      ]
+    },
+    {
+      "id": "market-trim",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1024,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          31
+        ]
+      ]
+    },
+    {
+      "id": "tailor-floor",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1024,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          31
+        ]
+      ]
+    },
+    {
+      "id": "tailor-wall",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 2048,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          63
+        ]
+      ]
+    },
+    {
+      "id": "tailor-trim",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1024,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          31
+        ]
+      ]
+    },
+    {
+      "id": "inn-floor",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1024,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          31
+        ]
+      ]
+    },
+    {
+      "id": "inn-wall",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 2048,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          63
+        ]
+      ]
+    },
+    {
+      "id": "inn-trim",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1024,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          31
+        ]
+      ]
+    },
+    {
+      "id": "library-floor",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1024,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          31
+        ]
+      ]
+    },
+    {
+      "id": "library-wall",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 2048,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          63
+        ]
+      ]
+    },
+    {
+      "id": "library-trim",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1024,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          31
+        ]
+      ]
+    },
+    {
+      "id": "school-floor",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1024,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          31
+        ]
+      ]
+    },
+    {
+      "id": "school-wall",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 2048,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          63
+        ]
+      ]
+    },
+    {
+      "id": "school-trim",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1024,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          31
+        ]
+      ]
+    },
+    {
+      "id": "clinic-floor",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1024,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          31
+        ]
+      ]
+    },
+    {
+      "id": "clinic-wall",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 2048,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          63
+        ]
+      ]
+    },
+    {
+      "id": "clinic-trim",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1024,
+      "bounds": [
+        [
+          0,
+          0,
+          31,
+          31
+        ]
+      ]
+    },
+    {
+      "id": "bakery-rug",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 9761,
+      "bounds": [
+        [
+          4,
+          14,
+          155,
+          80
+        ]
+      ]
+    },
+    {
+      "id": "bakery-window",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1346,
+      "bounds": [
+        [
+          12,
+          4,
+          51,
+          43
+        ]
+      ]
+    },
+    {
+      "id": "bakery-decor",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 754,
+      "bounds": [
+        [
+          9,
+          4,
+          37,
+          43
+        ]
+      ]
+    },
+    {
+      "id": "bakery-door",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1424,
+      "bounds": [
+        [
+          11,
+          4,
+          51,
+          43
+        ]
+      ]
+    },
+    {
+      "id": "smith-rug",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 9682,
+      "bounds": [
+        [
+          5,
+          14,
+          154,
+          81
+        ]
+      ]
+    },
+    {
+      "id": "smith-window",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1278,
+      "bounds": [
+        [
+          12,
+          5,
+          50,
+          42
+        ]
+      ]
+    },
+    {
+      "id": "smith-decor",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 620,
+      "bounds": [
+        [
+          11,
+          5,
+          36,
+          41
+        ]
+      ]
+    },
+    {
+      "id": "smith-door",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1360,
+      "bounds": [
+        [
+          11,
+          5,
+          52,
+          42
+        ]
+      ]
+    },
+    {
+      "id": "market-rug",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 8505,
+      "bounds": [
+        [
+          5,
+          18,
+          154,
+          77
+        ]
+      ]
+    },
+    {
+      "id": "market-window",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1091,
+      "bounds": [
+        [
+          15,
+          5,
+          48,
+          42
+        ]
+      ]
+    },
+    {
+      "id": "market-decor",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 792,
+      "bounds": [
+        [
+          9,
+          5,
+          38,
+          42
+        ]
+      ]
+    },
+    {
+      "id": "market-door",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1197,
+      "bounds": [
+        [
+          15,
+          5,
+          48,
+          42
+        ]
+      ]
+    },
+    {
+      "id": "tailor-rug",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 8504,
+      "bounds": [
+        [
+          4,
+          15,
+          155,
+          80
+        ]
+      ]
+    },
+    {
+      "id": "tailor-window",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1541,
+      "bounds": [
+        [
+          10,
+          4,
+          52,
+          43
+        ]
+      ]
+    },
+    {
+      "id": "tailor-decor",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 889,
+      "bounds": [
+        [
+          8,
+          4,
+          39,
+          43
+        ]
+      ]
+    },
+    {
+      "id": "tailor-door",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1172,
+      "bounds": [
+        [
+          15,
+          4,
+          47,
+          43
+        ]
+      ]
+    },
+    {
+      "id": "inn-rug",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 9440,
+      "bounds": [
+        [
+          4,
+          13,
+          155,
+          82
+        ]
+      ]
+    },
+    {
+      "id": "inn-window",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1690,
+      "bounds": [
+        [
+          9,
+          4,
+          54,
+          43
+        ]
+      ]
+    },
+    {
+      "id": "inn-decor",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 936,
+      "bounds": [
+        [
+          4,
+          7,
+          43,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "inn-door",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1247,
+      "bounds": [
+        [
+          15,
+          4,
+          48,
+          43
+        ]
+      ]
+    },
+    {
+      "id": "library-rug",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 12081,
+      "bounds": [
+        [
+          5,
+          6,
+          154,
+          88
+        ]
+      ]
+    },
+    {
+      "id": "library-window",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1126,
+      "bounds": [
+        [
+          15,
+          4,
+          48,
+          43
+        ]
+      ]
+    },
+    {
+      "id": "library-decor",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1013,
+      "bounds": [
+        [
+          7,
+          4,
+          40,
+          43
+        ]
+      ]
+    },
+    {
+      "id": "library-door",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1542,
+      "bounds": [
+        [
+          8,
+          4,
+          55,
+          43
+        ]
+      ]
+    },
+    {
+      "id": "school-rug",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 9140,
+      "bounds": [
+        [
+          5,
+          13,
+          154,
+          82
+        ]
+      ]
+    },
+    {
+      "id": "school-window",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1659,
+      "bounds": [
+        [
+          8,
+          5,
+          55,
+          42
+        ]
+      ]
+    },
+    {
+      "id": "school-decor",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 795,
+      "bounds": [
+        [
+          5,
+          7,
+          42,
+          39
+        ]
+      ]
+    },
+    {
+      "id": "school-door",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1175,
+      "bounds": [
+        [
+          15,
+          5,
+          48,
+          42
+        ]
+      ]
+    },
+    {
+      "id": "clinic-rug",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 9408,
+      "bounds": [
+        [
+          4,
+          13,
+          155,
+          82
+        ]
+      ]
+    },
+    {
+      "id": "clinic-window",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1834,
+      "bounds": [
+        [
+          7,
+          4,
+          56,
+          43
+        ]
+      ]
+    },
+    {
+      "id": "clinic-decor",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 792,
+      "bounds": [
+        [
+          4,
+          10,
+          43,
+          36
+        ]
+      ]
+    },
+    {
+      "id": "clinic-door",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1268,
+      "bounds": [
+        [
+          14,
+          4,
+          49,
+          43
+        ]
+      ]
+    },
+    {
+      "id": "food",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 516,
+      "bounds": [
+        [
+          2,
+          3,
+          28,
+          27
+        ]
+      ]
+    },
+    {
+      "id": "wood",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 403,
+      "bounds": [
+        [
+          2,
+          4,
+          28,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "ore",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 382,
+      "bounds": [
+        [
+          2,
+          5,
+          28,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "fiber",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 453,
+      "bounds": [
+        [
+          2,
+          4,
+          28,
+          27
+        ]
+      ]
+    },
+    {
+      "id": "bread",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 448,
+      "bounds": [
+        [
+          2,
+          5,
+          28,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "hoe",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 258,
+      "bounds": [
+        [
+          2,
+          3,
+          28,
+          27
+        ]
+      ]
+    },
+    {
+      "id": "axe",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 331,
+      "bounds": [
+        [
+          2,
+          3,
+          28,
+          27
+        ]
+      ]
+    },
+    {
+      "id": "coat",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 482,
+      "bounds": [
+        [
+          2,
+          4,
+          28,
+          27
+        ]
+      ]
+    },
+    {
+      "id": "gold",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 419,
+      "bounds": [
+        [
+          2,
+          5,
+          28,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "rest",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 572,
+      "bounds": [
+        [
+          2,
+          3,
+          28,
+          28
+        ]
+      ]
+    },
+    {
+      "id": "study",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 469,
+      "bounds": [
+        [
+          2,
+          6,
+          28,
+          24
+        ]
+      ]
+    },
+    {
+      "id": "lesson",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 431,
+      "bounds": [
+        [
+          2,
+          5,
+          28,
+          25
+        ]
+      ]
+    },
+    {
+      "id": "care",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 484,
+      "bounds": [
+        [
+          2,
+          3,
+          28,
+          27
+        ]
+      ]
+    },
+    {
+      "id": "water",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 389,
+      "bounds": [
+        [
+          5,
+          2,
+          26,
+          28
+        ]
+      ]
+    },
+    {
+      "id": "culture",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 476,
+      "bounds": [
+        [
+          2,
+          4,
+          28,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "home",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 461,
+      "bounds": [
+        [
+          2,
+          4,
+          28,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "bread-loose",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 90,
+      "bounds": [
+        [
+          9,
+          18,
+          22,
+          25
+        ]
+      ]
+    },
+    {
+      "id": "rain",
+      "frames": 4,
+      "unique": 4,
+      "pixelsRead": 779,
+      "bounds": [
+        [
+          7,
+          3,
+          28,
+          29
+        ],
+        [
+          6,
+          3,
+          27,
+          29
+        ],
+        [
+          5,
+          3,
+          26,
+          29
+        ],
+        [
+          5,
+          3,
+          25,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "snow",
+      "frames": 4,
+      "unique": 4,
+      "pixelsRead": 473,
+      "bounds": [
+        [
+          6,
+          3,
+          26,
+          29
+        ],
+        [
+          6,
+          3,
+          23,
+          29
+        ],
+        [
+          4,
+          5,
+          23,
+          29
+        ],
+        [
+          5,
+          3,
+          25,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "smoke",
+      "frames": 4,
+      "unique": 4,
+      "pixelsRead": 784,
+      "bounds": [
+        [
+          3,
+          3,
+          27,
+          28
+        ],
+        [
+          3,
+          3,
+          27,
+          27
+        ],
+        [
+          4,
+          3,
+          28,
+          28
+        ],
+        [
+          3,
+          2,
+          27,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "flame",
+      "frames": 4,
+      "unique": 4,
+      "pixelsRead": 1804,
+      "bounds": [
+        [
+          4,
+          3,
+          26,
+          28
+        ],
+        [
+          4,
+          3,
+          26,
+          28
+        ],
+        [
+          3,
+          3,
+          27,
+          28
+        ],
+        [
+          3,
+          4,
+          27,
+          28
+        ]
+      ]
+    },
+    {
+      "id": "talk",
+      "frames": 4,
+      "unique": 4,
+      "pixelsRead": 1491,
+      "bounds": [
+        [
+          2,
+          6,
+          28,
+          25
+        ],
+        [
+          2,
+          6,
+          28,
+          25
+        ],
+        [
+          2,
+          7,
+          28,
+          24
+        ],
+        [
+          2,
+          6,
+          28,
+          25
+        ]
+      ]
+    },
+    {
+      "id": "light",
+      "frames": 4,
+      "unique": 4,
+      "pixelsRead": 11988,
+      "bounds": [
+        [
+          9,
+          9,
+          54,
+          54
+        ],
+        [
+          9,
+          9,
+          54,
+          54
+        ],
+        [
+          9,
+          9,
+          54,
+          54
+        ],
+        [
+          9,
+          9,
+          54,
+          54
+        ]
+      ]
+    },
+    {
+      "id": "life",
+      "frames": 12,
+      "unique": 12,
+      "pixelsRead": 4217,
+      "bounds": [
+        [
+          2,
+          6,
+          27,
+          24
+        ],
+        [
+          2,
+          6,
+          27,
+          24
+        ],
+        [
+          2,
+          6,
+          28,
+          24
+        ],
+        [
+          3,
+          3,
+          27,
+          26
+        ],
+        [
+          2,
+          7,
+          28,
+          23
+        ],
+        [
+          2,
+          6,
+          28,
+          25
+        ],
+        [
+          2,
+          5,
+          28,
+          25
+        ],
+        [
+          2,
+          5,
+          28,
+          25
+        ],
+        [
+          2,
+          5,
+          28,
+          26
+        ],
+        [
+          3,
+          6,
+          28,
+          25
+        ],
+        [
+          2,
+          5,
+          28,
+          25
+        ],
+        [
+          2,
+          5,
+          28,
+          25
+        ]
+      ]
+    },
+    {
+      "id": "commission",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 366,
+      "bounds": [
+        [
+          2,
+          5,
+          28,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "deliver",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 513,
+      "bounds": [
+        [
+          2,
+          4,
+          28,
+          27
+        ]
+      ]
+    },
+    {
+      "id": "mine",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 285,
+      "bounds": [
+        [
+          2,
+          4,
+          28,
+          27
+        ]
+      ]
+    },
+    {
+      "id": "talk",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 454,
+      "bounds": [
+        [
+          2,
+          4,
+          28,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "reputation",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 465,
+      "bounds": [
+        [
+          4,
+          2,
+          26,
+          28
+        ]
+      ]
+    },
+    {
+      "id": "irrigation",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 411,
+      "bounds": [
+        [
+          2,
+          7,
+          28,
+          24
+        ]
+      ]
+    },
+    {
+      "id": "housing",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 494,
+      "bounds": [
+        [
+          2,
+          3,
+          28,
+          27
+        ]
+      ]
+    },
+    {
+      "id": "logistics",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 458,
+      "bounds": [
+        [
+          2,
+          5,
+          28,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "academy",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 453,
+      "bounds": [
+        [
+          2,
+          4,
+          28,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "festival",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 242,
+      "bounds": [
+        [
+          2,
+          7,
+          28,
+          23
+        ]
+      ]
+    },
+    {
+      "id": "save",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 480,
+      "bounds": [
+        [
+          2,
+          4,
+          28,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "load",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 461,
+      "bounds": [
+        [
+          3,
+          4,
+          28,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "export",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 364,
+      "bounds": [
+        [
+          2,
+          6,
+          28,
+          24
+        ]
+      ]
+    },
+    {
+      "id": "import",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 372,
+      "bounds": [
+        [
+          2,
+          6,
+          28,
+          24
+        ]
+      ]
+    },
+    {
+      "id": "gift",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 486,
+      "bounds": [
+        [
+          2,
+          4,
+          28,
+          27
+        ]
+      ]
+    },
+    {
+      "id": "donate",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 472,
+      "bounds": [
+        [
+          2,
+          5,
+          28,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "inspect",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 354,
+      "bounds": [
+        [
+          2,
+          4,
+          28,
+          27
+        ]
+      ]
+    },
+    {
+      "id": "relocate",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 221,
+      "bounds": [
+        [
+          2,
+          4,
+          28,
+          27
+        ]
+      ]
+    },
+    {
+      "id": "plant",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 283,
+      "bounds": [
+        [
+          2,
+          6,
+          28,
+          24
+        ]
+      ]
+    },
+    {
+      "id": "harvest",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 469,
+      "bounds": [
+        [
+          2,
+          2,
+          28,
+          28
+        ]
+      ]
+    },
+    {
+      "id": "gather",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 482,
+      "bounds": [
+        [
+          2,
+          4,
+          28,
+          27
+        ]
+      ]
+    },
+    {
+      "id": "trade",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 280,
+      "bounds": [
+        [
+          2,
+          6,
+          28,
+          25
+        ]
+      ]
+    },
+    {
+      "id": "eat",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 379,
+      "bounds": [
+        [
+          2,
+          5,
+          28,
+          27
+        ]
+      ]
+    },
+    {
+      "id": "rest",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 412,
+      "bounds": [
+        [
+          2,
+          4,
+          28,
+          27
+        ]
+      ]
+    },
+    {
+      "id": "pause",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 562,
+      "bounds": [
+        [
+          3,
+          4,
+          27,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "play",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 399,
+      "bounds": [
+        [
+          5,
+          3,
+          26,
+          27
+        ]
+      ]
+    },
+    {
+      "id": "city",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 310,
+      "bounds": [
+        [
+          2,
+          7,
+          28,
+          24
+        ]
+      ]
+    },
+    {
+      "id": "research",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 370,
+      "bounds": [
+        [
+          2,
+          5,
+          28,
+          25
+        ]
+      ]
+    },
+    {
+      "id": "policy",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 461,
+      "bounds": [
+        [
+          2,
+          4,
+          28,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "people",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 425,
+      "bounds": [
+        [
+          2,
+          5,
+          28,
+          25
+        ]
+      ]
+    },
+    {
+      "id": "economy",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 480,
+      "bounds": [
+        [
+          2,
+          3,
+          28,
+          27
+        ]
+      ]
+    },
+    {
+      "id": "weather",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 353,
+      "bounds": [
+        [
+          2,
+          5,
+          28,
+          25
+        ]
+      ]
+    },
+    {
+      "id": "fence",
+      "frames": 5,
+      "unique": 5,
+      "pixelsRead": 637,
+      "bounds": [
+        [
+          8,
+          40,
+          22,
+          63
+        ],
+        [
+          8,
+          32,
+          24,
+          55
+        ],
+        [
+          22,
+          46,
+          31,
+          53
+        ],
+        [
+          9,
+          49,
+          23,
+          63
+        ],
+        [
+          0,
+          46,
+          11,
+          53
+        ]
+      ]
+    },
+    {
+      "id": "wall",
+      "frames": 5,
+      "unique": 5,
+      "pixelsRead": 697,
+      "bounds": [
+        [
+          7,
+          38,
+          23,
+          63
+        ],
+        [
+          8,
+          32,
+          24,
+          55
+        ],
+        [
+          23,
+          43,
+          31,
+          54
+        ],
+        [
+          22,
+          49,
+          23,
+          63
+        ],
+        [
+          0,
+          43,
+          9,
+          54
+        ]
+      ]
+    },
+    {
+      "id": "bridge",
+      "frames": 4,
+      "unique": 4,
+      "pixelsRead": 2307,
+      "bounds": [
+        [
+          0,
+          7,
+          31,
+          25
+        ],
+        [
+          8,
+          0,
+          27,
+          31
+        ],
+        [
+          0,
+          4,
+          31,
+          27
+        ],
+        [
+          5,
+          0,
+          27,
+          31
+        ]
+      ]
+    },
+    {
+      "id": "lamp",
+      "frames": 2,
+      "unique": 2,
+      "pixelsRead": 1313,
+      "bounds": [
+        [
+          3,
+          8,
+          29,
+          60
+        ],
+        [
+          1,
+          8,
+          27,
+          63
+        ]
+      ]
+    },
+    {
+      "id": "caravan",
+      "frames": 16,
+      "unique": 16,
+      "pixelsRead": 10708,
+      "bounds": [
+        [
+          13,
+          4,
+          35,
+          46
+        ],
+        [
+          13,
+          6,
+          35,
+          46
+        ],
+        [
+          12,
+          4,
+          35,
+          46
+        ],
+        [
+          12,
+          4,
+          35,
+          46
+        ],
+        [
+          3,
+          22,
+          43,
+          46
+        ],
+        [
+          3,
+          22,
+          42,
+          46
+        ],
+        [
+          3,
+          22,
+          43,
+          46
+        ],
+        [
+          2,
+          22,
+          42,
+          46
+        ],
+        [
+          8,
+          21,
+          45,
+          43
+        ],
+        [
+          7,
+          21,
+          45,
+          43
+        ],
+        [
+          8,
+          22,
+          45,
+          44
+        ],
+        [
+          6,
+          21,
+          44,
+          43
+        ],
+        [
+          10,
+          18,
+          37,
+          44
+        ],
+        [
+          10,
+          18,
+          38,
+          44
+        ],
+        [
+          9,
+          18,
+          38,
+          44
+        ],
+        [
+          10,
+          18,
+          39,
+          44
+        ]
+      ]
+    },
+    {
+      "id": "city-center",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 2281,
+      "bounds": [
+        [
+          3,
+          13,
+          60,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "notice-board",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 638,
+      "bounds": [
+        [
+          2,
+          18,
+          29,
+          45
+        ]
+      ]
+    },
+    {
+      "id": "shop-sign",
+      "frames": 8,
+      "unique": 8,
+      "pixelsRead": 4050,
+      "bounds": [
+        [
+          7,
+          4,
+          26,
+          29
+        ],
+        [
+          3,
+          2,
+          27,
+          30
+        ],
+        [
+          4,
+          3,
+          27,
+          29
+        ],
+        [
+          4,
+          3,
+          27,
+          29
+        ],
+        [
+          5,
+          2,
+          27,
+          29
+        ],
+        [
+          5,
+          3,
+          27,
+          29
+        ],
+        [
+          4,
+          2,
+          27,
+          29
+        ],
+        [
+          4,
+          1,
+          27,
+          30
+        ]
+      ]
+    },
+    {
+      "id": "cargo-crate",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 385,
+      "bounds": [
+        [
+          5,
+          7,
+          26,
+          28
+        ]
+      ]
+    },
+    {
+      "id": "urban-bench",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1134,
+      "bounds": [
+        [
+          10,
+          8,
+          56,
+          43
+        ]
+      ]
+    },
+    {
+      "id": "urban-well",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 2211,
+      "bounds": [
+        [
+          11,
+          7,
+          57,
+          74
+        ]
+      ]
+    },
+    {
+      "id": "urban-log-stack",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1235,
+      "bounds": [
+        [
+          6,
+          9,
+          53,
+          43
+        ]
+      ]
+    },
+    {
+      "id": "urban-ore-cart",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1159,
+      "bounds": [
+        [
+          10,
+          9,
+          59,
+          43
+        ]
+      ]
+    },
+    {
+      "id": "urban-grain-sacks",
+      "frames": 1,
+      "unique": 1,
+      "pixelsRead": 1194,
+      "bounds": [
+        [
+          5,
+          8,
+          55,
+          43
+        ]
+      ]
+    },
+    {
+      "id": "wheat",
+      "frames": 4,
+      "unique": 4,
+      "pixelsRead": 550,
+      "bounds": [
+        [
+          13,
+          23,
+          19,
+          29
+        ],
+        [
+          9,
+          19,
+          22,
+          29
+        ],
+        [
+          6,
+          12,
+          26,
+          29
+        ],
+        [
+          3,
+          7,
+          29,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "rice",
+      "frames": 4,
+      "unique": 4,
+      "pixelsRead": 561,
+      "bounds": [
+        [
+          12,
+          20,
+          20,
+          29
+        ],
+        [
+          9,
+          20,
+          22,
+          29
+        ],
+        [
+          6,
+          12,
+          26,
+          29
+        ],
+        [
+          2,
+          7,
+          29,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "corn",
+      "frames": 4,
+      "unique": 4,
+      "pixelsRead": 483,
+      "bounds": [
+        [
+          13,
+          23,
+          19,
+          29
+        ],
+        [
+          9,
+          16,
+          23,
+          29
+        ],
+        [
+          8,
+          10,
+          23,
+          29
+        ],
+        [
+          8,
+          4,
+          23,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "potato",
+      "frames": 4,
+      "unique": 4,
+      "pixelsRead": 502,
+      "bounds": [
+        [
+          13,
+          23,
+          19,
+          29
+        ],
+        [
+          11,
+          19,
+          21,
+          29
+        ],
+        [
+          10,
+          9,
+          22,
+          29
+        ],
+        [
+          7,
+          6,
+          23,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "carrot",
+      "frames": 4,
+      "unique": 4,
+      "pixelsRead": 464,
+      "bounds": [
+        [
+          13,
+          23,
+          19,
+          29
+        ],
+        [
+          11,
+          19,
+          21,
+          29
+        ],
+        [
+          10,
+          12,
+          22,
+          29
+        ],
+        [
+          9,
+          6,
+          23,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "tomato",
+      "frames": 4,
+      "unique": 4,
+      "pixelsRead": 480,
+      "bounds": [
+        [
+          13,
+          23,
+          19,
+          29
+        ],
+        [
+          11,
+          19,
+          21,
+          29
+        ],
+        [
+          9,
+          12,
+          22,
+          29
+        ],
+        [
+          6,
+          6,
+          23,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "cabbage",
+      "frames": 4,
+      "unique": 4,
+      "pixelsRead": 714,
+      "bounds": [
+        [
+          13,
+          23,
+          19,
+          29
+        ],
+        [
+          4,
+          18,
+          24,
+          28
+        ],
+        [
+          2,
+          14,
+          26,
+          28
+        ],
+        [
+          2,
+          13,
+          26,
+          28
+        ]
+      ]
+    },
+    {
+      "id": "pumpkin",
+      "frames": 4,
+      "unique": 4,
+      "pixelsRead": 499,
+      "bounds": [
+        [
+          13,
+          23,
+          19,
+          29
+        ],
+        [
+          6,
+          18,
+          18,
+          29
+        ],
+        [
+          6,
+          14,
+          23,
+          29
+        ],
+        [
+          6,
+          10,
+          28,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "soybean",
+      "frames": 4,
+      "unique": 4,
+      "pixelsRead": 494,
+      "bounds": [
+        [
+          13,
+          23,
+          19,
+          29
+        ],
+        [
+          11,
+          19,
+          21,
+          29
+        ],
+        [
+          8,
+          12,
+          22,
+          29
+        ],
+        [
+          6,
+          6,
+          24,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "fodder",
+      "frames": 4,
+      "unique": 4,
+      "pixelsRead": 654,
+      "bounds": [
+        [
+          12,
+          20,
+          20,
+          29
+        ],
+        [
+          7,
+          19,
+          25,
+          29
+        ],
+        [
+          3,
+          12,
+          29,
+          29
+        ],
+        [
+          3,
+          5,
+          29,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "chicken",
+      "frames": 16,
+      "unique": 16,
+      "pixelsRead": 3944,
+      "bounds": [
+        [
+          8,
+          7,
+          23,
+          29
+        ],
+        [
+          8,
+          8,
+          23,
+          29
+        ],
+        [
+          8,
+          7,
+          23,
+          29
+        ],
+        [
+          8,
+          6,
+          23,
+          29
+        ],
+        [
+          4,
+          8,
+          26,
+          29
+        ],
+        [
+          4,
+          9,
+          26,
+          29
+        ],
+        [
+          4,
+          8,
+          26,
+          29
+        ],
+        [
+          4,
+          7,
+          26,
+          29
+        ],
+        [
+          5,
+          8,
+          26,
+          29
+        ],
+        [
+          5,
+          9,
+          26,
+          29
+        ],
+        [
+          5,
+          8,
+          26,
+          29
+        ],
+        [
+          5,
+          7,
+          26,
+          29
+        ],
+        [
+          8,
+          7,
+          23,
+          29
+        ],
+        [
+          8,
+          8,
+          23,
+          29
+        ],
+        [
+          8,
+          7,
+          23,
+          29
+        ],
+        [
+          8,
+          6,
+          23,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "duck",
+      "frames": 16,
+      "unique": 16,
+      "pixelsRead": 4140,
+      "bounds": [
+        [
+          7,
+          9,
+          24,
+          29
+        ],
+        [
+          7,
+          10,
+          24,
+          29
+        ],
+        [
+          7,
+          9,
+          24,
+          29
+        ],
+        [
+          7,
+          8,
+          24,
+          29
+        ],
+        [
+          3,
+          10,
+          27,
+          29
+        ],
+        [
+          3,
+          11,
+          27,
+          29
+        ],
+        [
+          3,
+          10,
+          27,
+          29
+        ],
+        [
+          3,
+          9,
+          27,
+          29
+        ],
+        [
+          4,
+          10,
+          28,
+          29
+        ],
+        [
+          4,
+          11,
+          28,
+          29
+        ],
+        [
+          4,
+          10,
+          28,
+          29
+        ],
+        [
+          4,
+          9,
+          28,
+          29
+        ],
+        [
+          7,
+          12,
+          24,
+          29
+        ],
+        [
+          7,
+          13,
+          24,
+          29
+        ],
+        [
+          7,
+          12,
+          24,
+          29
+        ],
+        [
+          7,
+          11,
+          24,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "sheep",
+      "frames": 16,
+      "unique": 16,
+      "pixelsRead": 5792,
+      "bounds": [
+        [
+          5,
+          6,
+          27,
+          29
+        ],
+        [
+          5,
+          7,
+          27,
+          29
+        ],
+        [
+          5,
+          6,
+          27,
+          29
+        ],
+        [
+          5,
+          5,
+          27,
+          29
+        ],
+        [
+          2,
+          8,
+          27,
+          29
+        ],
+        [
+          2,
+          9,
+          27,
+          29
+        ],
+        [
+          2,
+          8,
+          27,
+          29
+        ],
+        [
+          2,
+          7,
+          27,
+          29
+        ],
+        [
+          3,
+          8,
+          28,
+          29
+        ],
+        [
+          3,
+          9,
+          28,
+          29
+        ],
+        [
+          3,
+          8,
+          28,
+          29
+        ],
+        [
+          3,
+          7,
+          28,
+          29
+        ],
+        [
+          5,
+          6,
+          27,
+          29
+        ],
+        [
+          5,
+          7,
+          27,
+          29
+        ],
+        [
+          5,
+          6,
+          27,
+          29
+        ],
+        [
+          5,
+          5,
+          27,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "cow",
+      "frames": 16,
+      "unique": 16,
+      "pixelsRead": 5491,
+      "bounds": [
+        [
+          6,
+          7,
+          26,
+          29
+        ],
+        [
+          6,
+          8,
+          26,
+          29
+        ],
+        [
+          6,
+          7,
+          26,
+          29
+        ],
+        [
+          6,
+          6,
+          26,
+          29
+        ],
+        [
+          3,
+          8,
+          29,
+          29
+        ],
+        [
+          3,
+          9,
+          29,
+          29
+        ],
+        [
+          3,
+          8,
+          29,
+          29
+        ],
+        [
+          3,
+          7,
+          29,
+          29
+        ],
+        [
+          2,
+          8,
+          29,
+          29
+        ],
+        [
+          2,
+          9,
+          29,
+          29
+        ],
+        [
+          2,
+          8,
+          29,
+          29
+        ],
+        [
+          2,
+          7,
+          29,
+          29
+        ],
+        [
+          6,
+          12,
+          26,
+          29
+        ],
+        [
+          6,
+          13,
+          26,
+          29
+        ],
+        [
+          6,
+          12,
+          26,
+          29
+        ],
+        [
+          6,
+          11,
+          26,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "pig",
+      "frames": 16,
+      "unique": 16,
+      "pixelsRead": 4740,
+      "bounds": [
+        [
+          6,
+          10,
+          26,
+          29
+        ],
+        [
+          6,
+          11,
+          26,
+          29
+        ],
+        [
+          6,
+          10,
+          26,
+          29
+        ],
+        [
+          6,
+          9,
+          26,
+          29
+        ],
+        [
+          3,
+          11,
+          29,
+          29
+        ],
+        [
+          3,
+          12,
+          29,
+          29
+        ],
+        [
+          3,
+          11,
+          29,
+          29
+        ],
+        [
+          3,
+          10,
+          29,
+          29
+        ],
+        [
+          2,
+          11,
+          29,
+          29
+        ],
+        [
+          2,
+          12,
+          29,
+          29
+        ],
+        [
+          2,
+          11,
+          29,
+          29
+        ],
+        [
+          2,
+          10,
+          29,
+          29
+        ],
+        [
+          6,
+          13,
+          26,
+          29
+        ],
+        [
+          6,
+          14,
+          26,
+          29
+        ],
+        [
+          6,
+          13,
+          26,
+          29
+        ],
+        [
+          6,
+          12,
+          26,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "duck-call",
+      "frames": 16,
+      "unique": 16,
+      "pixelsRead": 4171,
+      "bounds": [
+        [
+          7,
+          9,
+          24,
+          29
+        ],
+        [
+          7,
+          10,
+          24,
+          29
+        ],
+        [
+          7,
+          9,
+          24,
+          29
+        ],
+        [
+          7,
+          8,
+          24,
+          29
+        ],
+        [
+          3,
+          10,
+          27,
+          29
+        ],
+        [
+          3,
+          11,
+          27,
+          29
+        ],
+        [
+          3,
+          10,
+          27,
+          29
+        ],
+        [
+          3,
+          9,
+          27,
+          29
+        ],
+        [
+          4,
+          10,
+          28,
+          29
+        ],
+        [
+          4,
+          11,
+          28,
+          29
+        ],
+        [
+          4,
+          10,
+          28,
+          29
+        ],
+        [
+          4,
+          9,
+          28,
+          29
+        ],
+        [
+          7,
+          12,
+          24,
+          29
+        ],
+        [
+          7,
+          13,
+          24,
+          29
+        ],
+        [
+          7,
+          12,
+          24,
+          29
+        ],
+        [
+          7,
+          11,
+          24,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "duck-swim",
+      "frames": 16,
+      "unique": 16,
+      "pixelsRead": 3984,
+      "bounds": [
+        [
+          3,
+          9,
+          28,
+          28
+        ],
+        [
+          3,
+          9,
+          28,
+          28
+        ],
+        [
+          3,
+          9,
+          28,
+          28
+        ],
+        [
+          3,
+          7,
+          28,
+          28
+        ],
+        [
+          3,
+          10,
+          27,
+          28
+        ],
+        [
+          3,
+          10,
+          28,
+          28
+        ],
+        [
+          3,
+          10,
+          27,
+          28
+        ],
+        [
+          3,
+          8,
+          27,
+          28
+        ],
+        [
+          4,
+          10,
+          28,
+          28
+        ],
+        [
+          3,
+          10,
+          28,
+          28
+        ],
+        [
+          4,
+          10,
+          28,
+          28
+        ],
+        [
+          4,
+          8,
+          28,
+          28
+        ],
+        [
+          4,
+          12,
+          27,
+          28
+        ],
+        [
+          4,
+          12,
+          27,
+          28
+        ],
+        [
+          4,
+          12,
+          27,
+          28
+        ],
+        [
+          4,
+          10,
+          27,
+          28
+        ]
+      ]
+    },
+    {
+      "id": "duck-carry-walk",
+      "frames": 16,
+      "unique": 16,
+      "pixelsRead": 4262,
+      "bounds": [
+        [
+          7,
+          9,
+          24,
+          29
+        ],
+        [
+          7,
+          10,
+          24,
+          29
+        ],
+        [
+          7,
+          9,
+          24,
+          29
+        ],
+        [
+          7,
+          8,
+          24,
+          29
+        ],
+        [
+          2,
+          10,
+          27,
+          29
+        ],
+        [
+          2,
+          11,
+          27,
+          29
+        ],
+        [
+          2,
+          10,
+          27,
+          29
+        ],
+        [
+          2,
+          9,
+          27,
+          29
+        ],
+        [
+          4,
+          10,
+          29,
+          29
+        ],
+        [
+          4,
+          11,
+          29,
+          29
+        ],
+        [
+          4,
+          10,
+          29,
+          29
+        ],
+        [
+          4,
+          9,
+          29,
+          29
+        ],
+        [
+          7,
+          12,
+          24,
+          29
+        ],
+        [
+          7,
+          13,
+          24,
+          29
+        ],
+        [
+          7,
+          12,
+          24,
+          29
+        ],
+        [
+          7,
+          11,
+          24,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "duck-carry-swim",
+      "frames": 16,
+      "unique": 16,
+      "pixelsRead": 4122,
+      "bounds": [
+        [
+          3,
+          9,
+          28,
+          28
+        ],
+        [
+          3,
+          9,
+          28,
+          28
+        ],
+        [
+          3,
+          9,
+          28,
+          28
+        ],
+        [
+          3,
+          7,
+          28,
+          28
+        ],
+        [
+          2,
+          10,
+          27,
+          28
+        ],
+        [
+          2,
+          10,
+          28,
+          28
+        ],
+        [
+          2,
+          10,
+          27,
+          28
+        ],
+        [
+          2,
+          8,
+          27,
+          28
+        ],
+        [
+          4,
+          10,
+          29,
+          28
+        ],
+        [
+          3,
+          10,
+          29,
+          28
+        ],
+        [
+          4,
+          10,
+          29,
+          28
+        ],
+        [
+          4,
+          8,
+          29,
+          28
+        ],
+        [
+          4,
+          12,
+          27,
+          28
+        ],
+        [
+          4,
+          12,
+          27,
+          28
+        ],
+        [
+          4,
+          12,
+          27,
+          28
+        ],
+        [
+          4,
+          10,
+          27,
+          28
+        ]
+      ]
+    },
+    {
+      "id": "duck-pick-drop",
+      "frames": 16,
+      "unique": 16,
+      "pixelsRead": 4425,
+      "bounds": [
+        [
+          7,
+          9,
+          25,
+          29
+        ],
+        [
+          7,
+          10,
+          24,
+          29
+        ],
+        [
+          7,
+          9,
+          24,
+          29
+        ],
+        [
+          7,
+          8,
+          25,
+          29
+        ],
+        [
+          2,
+          10,
+          27,
+          29
+        ],
+        [
+          2,
+          11,
+          27,
+          29
+        ],
+        [
+          2,
+          10,
+          27,
+          29
+        ],
+        [
+          2,
+          9,
+          27,
+          29
+        ],
+        [
+          4,
+          10,
+          28,
+          29
+        ],
+        [
+          4,
+          11,
+          29,
+          29
+        ],
+        [
+          4,
+          10,
+          29,
+          29
+        ],
+        [
+          4,
+          9,
+          28,
+          29
+        ],
+        [
+          7,
+          12,
+          25,
+          29
+        ],
+        [
+          7,
+          13,
+          24,
+          29
+        ],
+        [
+          7,
+          12,
+          24,
+          29
+        ],
+        [
+          7,
+          11,
+          25,
+          29
+        ]
+      ]
+    }
+  ],
+  "connections": {
+    "fence": 16,
+    "wall": 16
+  },
+  "audit": {
+    "ready": 253,
+    "loading": 0,
+    "waiting": 0,
+    "error": 0
+  },
+  "coverage": {
+    "formalReady": 238,
+    "formalWaiting": 0,
+    "formalError": 0,
+    "fallback": 15
+  }
+}
