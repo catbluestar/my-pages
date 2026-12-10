@@ -1,0 +1,171 @@
+{
+  "schema": "GENESIS-house23-east-visual-review-v1",
+  "revision": "06",
+  "branch": "art/genesis-v09-20261122",
+  "reviewDate": "2026-12-11",
+  "coordinateSystem": {
+    "origin": "top-left",
+    "axes": "x right, y down",
+    "indexing": "zero-based",
+    "units": "native PNG pixels",
+    "precision": "approximate visual centers from full native PNG and 8× nearest-neighbor grid; no lighting mask"
+  },
+  "highResolution": {
+    "engineeringReceipt": "工程已完整實收驗證（依交接）",
+    "visuallyReviewedInThisBatch": false,
+    "scope": "本批僅目視完整 96×96 RGBA 東向 PNG。兩棟高解析原稿及高解析 RGBA 中間檔未目視。"
+  },
+  "items": [
+    {
+      "id": "house-2-east",
+      "doorPoint": [
+        66,
+        70
+      ],
+      "doorStepPoint": [
+        74,
+        83
+      ],
+      "windowPoints": [
+        [
+          30,
+          49
+        ],
+        [
+          30,
+          68
+        ],
+        [
+          60,
+          40
+        ],
+        [
+          72,
+          44
+        ]
+      ],
+      "windowDescriptions": [
+        "左牆二樓亮窗",
+        "左牆一樓亮窗",
+        "中央凸窗亮玻璃",
+        "右側簷下、門廊上方的部分可見小窗"
+      ],
+      "chimneyMouth": [
+        25,
+        10
+      ],
+      "alphaBBoxExclusive": [
+        5,
+        7,
+        91,
+        91
+      ],
+      "visualReview": "橘紅主屋頂、左側石煙囪、兩層石木牆與右下有頂入口均可見。門點落在門扇內，右側明亮門燈單獨排除，階梯與底座完整。",
+      "orientation": "east",
+      "dimension": [
+        96,
+        96
+      ],
+      "mode": "RGBA",
+      "anchor": [
+        48,
+        96
+      ],
+      "entryOffset": [
+        1,
+        0
+      ],
+      "source": {
+        "path": "art-review/polish-v021/houses/revision-05/house-2-east.png",
+        "gitBlob": "b329d3b257a9213aad5daba38c9826197dde0668",
+        "sha256": "4769b6099c76acf38b98e26855b81e86bda5221858f7a1d4fdccec599658b2ba",
+        "matchesLocalNativeRGBAByteForByte": true
+      }
+    },
+    {
+      "id": "house-3-east",
+      "doorPoint": [
+        68,
+        72
+      ],
+      "doorStepPoint": [
+        73,
+        83
+      ],
+      "windowPoints": [
+        [
+          23,
+          40
+        ],
+        [
+          50,
+          43
+        ],
+        [
+          78,
+          52
+        ],
+        [
+          24,
+          67
+        ],
+        [
+          47,
+          69
+        ]
+      ],
+      "windowDescriptions": [
+        "左上山牆小窗",
+        "中央山牆花箱上方亮窗",
+        "右側簷下的局部亮玻璃，部分被門廊遮住",
+        "左下一樓亮窗",
+        "中央下一樓亮窗"
+      ],
+      "uncertainWindowPoints": [
+        {
+          "xy": [
+            70,
+            37
+          ],
+          "note": "右上屋頂疑似小窗，亮度與周圍屋瓦相近，暫不納入窗光點。"
+        }
+      ],
+      "chimneyMouth": [
+        33,
+        11
+      ],
+      "alphaBBoxExclusive": [
+        5,
+        9,
+        91,
+        91
+      ],
+      "visualReview": "灰藍多重山牆與右下有頂木門可辨，入口階梯完整。門右側亮斑為門燈，中央山牆下方淺色木構亮斑與兩側細長裝飾未算作窗光點。",
+      "orientation": "east",
+      "dimension": [
+        96,
+        96
+      ],
+      "mode": "RGBA",
+      "anchor": [
+        48,
+        96
+      ],
+      "entryOffset": [
+        1,
+        0
+      ],
+      "source": {
+        "path": "art-review/polish-v021/houses/revision-05/house-3-east.png",
+        "gitBlob": "00b8bfc74680c29c0a3e90547e2a00339e9d92a8",
+        "sha256": "e028b16e72fc1c9163b7663ac4d4e402d495d55d7ac76b61cc1d82307780fc1c",
+        "matchesLocalNativeRGBAByteForByte": true
+      }
+    }
+  ],
+  "continuation": {
+    "completed": "H2/H3 東向完整原生圖目視標註",
+    "next": "以同一份 H2/H3 96×96 原生圖各作 ImageGen 參照，製作並驗證西向代表稿。",
+    "engineeringStatus": "本批未執行遊戲內驗收。"
+  }
+}
