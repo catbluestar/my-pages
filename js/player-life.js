@@ -11,7 +11,7 @@ let commissionMenuSignature='';
 function renderPlayerLife(){if(!player||!cities.capital)return;renderDialogue();syncCity();const c=playerCity(),order=player.contract,pop=npcs.filter(n=>(n.city||'capital')===c.id).length,offers=GenesisContracts.offers(c,pop,time),signature=c.id+'|'+offers.map(o=>o.key+o.quantity+o.reward+(c.treasury>=o.reward)).join('|');if(signature!==commissionMenuSignature){const previous=$('commissionGood').value;commissionMenuSignature=signature;$('commissionGood').replaceChildren();for(const o of offers){const op=document.createElement('option');op.value=o.key;op.textContent=GenesisContracts.names[o.key]+' '+o.quantity+' → '+o.reward+' G'+(c.treasury<o.reward?'（公庫不足）':'');op.disabled=c.treasury<o.reward;$('commissionGood').append(op)}if(offers.some(o=>o.key===previous))$('commissionGood').value=previous}
  $('lifeReport').textContent=c.name+'｜聲望 '+(player.reputation?.[c.id]||0)+'\n背包：糧食 '+player.food+'、木材 '+player.wood+'、礦石 '+(player.ore||0)+'、纖維 '+player.fiber+'\n金幣 '+player.gold+' G｜體力 '+Math.round(player.energy)+'｜健康 '+Math.round(player.health??100)+'\n'+(order?'委託：'+cities[order.city].name+' 需要 '+GenesisContracts.names[order.key]+' '+order.quantity+'｜酬金 '+order.reward+' G\n剩餘 '+Math.max(0,order.expires-minutes())+' 遊戲分鐘':'目前沒有承接委託。'+(!offers.length?'本城物資充足，暫無採購需求。':''));
  const enabled=mode==='player'&&!animalActive()&&!jumping&&!transitioning,board=atCommissionBoard();$('acceptCommission').disabled=!enabled||!board||!!order||!offers.some(o=>o.key===$('commissionGood').value&&c.treasury>=o.reward)||c.lastContractDay===Math.floor(minutes()/1440);$('deliverCommission').disabled=!enabled||!board||!order||order.city!==c.id;$('cancelCommission').disabled=!order||jumping;$('talkResident').disabled=!enabled;const recipient=interactionResident(),giftDone=recipient?.lastGiftDay===Math.floor(minutes()/1440);$('giftResident').disabled=!enabled||!recipient||player.food<1||giftDone;$('giftResident').textContent=giftDone?'今天已送過禮物':'贈送附近居民 1 份糧食';$('donateResource').disabled=!enabled||!board;renderNearbyContext();$('boardHint').textContent=mode!=='player'?'降臨世界後可接取委託與交談。':board?'可在此辦理委託。':'到城市中心、議事廳旁或市集櫃台辦理委託。';}
-function setupPlayerLife(){setupVillageGuide();setupUrbanTownUI();setupChronicleUI();setupPopulationUI();setupAgricultureUI();setupFreightUI();setupCommerceUI();setupDialogueUI();setupGovernanceUI();setupWorldScaleUI();setupOfflineUI();setupAudioUI();setupVisualUI();setupWorldEventsUI();setupGrowthPlanningUI();setupAnimalUI(); $('giftResident').onclick=giftResident;$('donateResource').onclick=donateResource; $('acceptCommission').onclick=acceptCommission;$('deliverCommission').onclick=deliverCommission;$('cancelCommission').onclick=cancelCommission;$('talkResident').onclick=()=>talkToResident()}
+function setupPlayerLife(){setupVillageGuide();setupUrbanTownUI();setupChronicleUI();setupPopulationUI();setupCitizenObservationUI();setupAgricultureUI();setupFreightUI();setupCommerceUI();setupDialogueUI();setupGovernanceUI();setupWorldScaleUI();setupOfflineUI();setupAudioUI();setupVisualUI();setupWorldEventsUI();setupGrowthPlanningUI();setupAnimalUI(); $('giftResident').onclick=giftResident;$('donateResource').onclick=donateResource; $('acceptCommission').onclick=acceptCommission;$('deliverCommission').onclick=deliverCommission;$('cancelCommission').onclick=cancelCommission;$('talkResident').onclick=()=>talkToResident()}
 
 function interactionResident(){
  if(animalActive())return null;
@@ -368,7 +368,7 @@ function renderChronicle(force=false){
 }
 function setupPopulationUI(){
  const details=document.createElement('details');details.id='populationDetails';details.innerHTML='<summary>人口增長原因</summary><p id="populationReport" class="report"></p><p class="muted">每8個遊戲小時評估移民與出生；每批人數依空房、城鎮規模及糧食餘裕決定。居民每3個遊戲日增加1歲，退休與離世會分別統計。人口沒有固定500人上限。</p>';$('panel-people').append(details);details.addEventListener?.('toggle',()=>{if(details.open)renderPopulation()});
- const section=document.createElement('section');section.className='agriculture-panel';section.id='treasuryPanel';section.innerHTML='<h3>公庫與城市發展</h3><p id="treasuryReport" class="report"></p><p class="muted">公庫是本城共同基金，用於城市工作薪資、公共服務補助、部分建設與新城啟動。收入來自商鋪稅收、維護費、公共糧食交易及對外銷售；居民錢包、商鋪資金和物資庫存分開記帳。</p>';$('panel-policy').append(section);
+ const section=document.createElement('section');section.className='agriculture-panel';section.id='treasuryPanel';section.innerHTML='<h3>公庫與城市發展</h3><p id="treasuryReport" class="report"></p><details id="treasuryDistribution"><summary>資金分布與回流</summary><p id="treasuryDistributionReport" class="report"></p></details><p class="muted">公庫是本城共同基金，用於城市工作薪資、公共服務補助、部分建設與新城啟動。收入來自商鋪稅收、維護費、公共糧食交易及對外銷售；居民錢包、商鋪資金和物資庫存分開記帳。</p>';$('panel-policy').append(section);
 }
 function populationOverview(id){
  const c=cities[id],residents=npcs.filter(n=>(n.city||'capital')===id),index=ensureWorldIndex();let capacity=0;
@@ -383,6 +383,7 @@ function renderPopulation(){
 }
 function renderTreasurySummary(){
  if(!player||!cities.capital)return;const c=cities[mode==='god'?selectedCity:playerCity().id],r=c.budgetReport;
+ renderTreasuryDistribution(c);
  $('treasuryReport').textContent=c.name+'｜公庫餘額 '+Math.floor(c.treasury)+' G\n昨日店鋪稅 '+r.tax+' G｜昨日公共補助 '+r.spent+' G\n其他交易、薪資與建設直接計入公庫餘額。\n新城啟動需200 G：'+(c.treasury>=200?'資金足夠，另需物資、人員及新址。':'尚差 '+Math.ceil(200-c.treasury)+' G；物資充足也需要籌備這筆資金。');
 }
 function refresh(){
@@ -394,6 +395,7 @@ function refresh(){
  refreshWeatherStatus();renderWorldStats();$('clock').textContent='第 '+day()+' 天　'+stamp()+'　'+phase();
  if(city){$('log').textContent=logs.join('\n');$('log').style.whiteSpace='pre-line';const next=Object.keys(shopDefs).find(k=>!shops[k]);$('growth').textContent='地圖 '+W+' × '+H+'｜商鋪 '+Object.keys(shops).length+' 間\n住宅 '+homeList().length+' 棟｜容量 '+housingCapacity()+' 人｜主城農田 '+targets('farm').length+' 塊\n'+(next?'下一設施：'+shopDefs[next].name+'（人口 '+shopDefs[next].pop+'、木材 '+shopDefs[next].cost+'）':'商鋪持續按人口需求擴展')}
  if(people){renderPopulationStats();if(selected)$('inspect').textContent=selected.name+'｜'+selected.job+'｜'+selected.action+'｜飢餓 '+Math.round(selected.hunger)+'｜體力 '+Math.round(selected.energy)+'｜金錢 '+selected.money+' G\n年齡 '+selected.age+'｜健康 '+Math.round(selected.health)+'%'+(selected.sickUntil>time?'・生病':'')+'｜住所 '+(selected.home?selected.home.x+','+selected.home.y:'無')+'\n家庭：'+(selected.parents.map(id=>npcIndex.get(id)?.name||'未知').join('、')||'無紀錄')+'\n教育 '+selected.learn+'｜好友 '+(npcIndex.get(selected.friend)?.name||'尚無')+' ('+(selected.affinity||0)+')';renderSelectedLife()}
+ if(people)renderCitizenObservation();
  if(people||city)renderVillageOverview(true);
  if(people&&$('populationDetails')?.open)renderPopulation();
  if(policyVisible)renderWorldEventsUI();if(city){renderGrowthPlanningUI();renderUrbanTown();renderChronicle()}refreshTerrainEditorUI();refreshArtUI();renderPlayerExperienceUI();$('sceneBadge').textContent=room?def(room.id).name+' · '+(shopOpen(room.id)?'營業中':'休息中'):(cities[mode==='god'?selectedCity:cityAt(player.x,player.y)]?.name||'翠河城')+' · '+(mode==='god'?'上帝模式':'降臨模式')+(cities.capital.origin?.generation===5&&terrainVersion>=5?' · '+cities.capital.origin.label:'');drawMini();
@@ -402,7 +404,7 @@ function refresh(){
 
 function renderSelectedLife(){
  if(!selected)return;const n=selected,partner=npcIndex.get(n.partnerId),guardians=(n.guardianIds||[]).map(id=>npcIndex.get(id)?.name).filter(Boolean);
- $('inspect').textContent+='\n'+(n.age<18?'監護：'+(guardians.join('、')||'等待安排'):'職涯：'+['見習','熟練','資深','專家','大師'][n.profession?.rank||0]+'｜成功工作 '+(n.profession?.actions||0)+'次')+'\n'+(n.age<18?'家庭：與監護人共同生活':partner?'伴侶：'+partner.name:n.widowedDay!=null?'家庭：記念已故伴侶':'家庭：尚未建立伴侶家庭')+(n.decision?'\n目前選擇：'+n.decision.reason:'');
+ $('inspect').textContent+='\n'+(n.age<18?'監護：'+(guardians.join('、')||'等待安排'):'職涯：'+['見習','熟練','資深','專家','大師'][n.profession?.rank||0]+'｜成功工作 '+(n.profession?.actions||0)+'次')+'\n'+(n.age<18?'家庭：與監護人共同生活':partner?'伴侶：'+partner.name:n.widowedDay!=null?'家庭：記念已故伴侶':'家庭：尚未建立伴侶家庭')+(n.decision?'\n最近自主評估（'+chronicleTime(n.decision.tick*10)+'）：'+n.decision.reason:'');
 }
 
 
@@ -791,3 +793,53 @@ function drawDuck(entity,x,y,size,moving,direction){
 
 function animalGroundVisible(item){return !(animalRuntime.pose==='drop'&&at(player.x,player.y).type!=='water'&&animalRuntime.poseItemId===item.id&&art.now<animalRuntime.poseUntil&&animalActive()&&!motion.sample(player,animalClock(),playerMoveDuration(),false).moving)}
 function drawAnimalReaction(n,x,y){const r=animalState()?.reactors.find(r=>r.id===n.id);if(!r)return;const label=r.phase==='notice'?'咦，鴨子？':r.kind==='recover'?'我的麵包！':'看看這隻鴨';queueVillageLabel('duck-reaction:'+n.id,label,x+S/2,y-S*.45,82,'entry')}
+
+// Read-only resident and fund views, integrated with the original roster.
+function setupCitizenObservationUI(){
+ const host=document.createElement('div');host.id='citizenRosterControls';host.innerHTML='<details id="citizenDirectory"><summary>篩選居民</summary><label>城市 <select id="citizenDirectoryCity"></select></label><label>姓名、編號或職業 <input type="search" id="citizenDirectoryQuery" maxlength="80" placeholder="例如：農夫"></label></details><p id="citizenDirectorySummary" class="muted"></p><div id="citizenRosterSlot"></div><div class="citizen-observation-actions"><button type="button" id="citizenDirectoryPrev">上一頁</button><button type="button" id="citizenDirectoryNext">下一頁</button></div>';
+ const panel=$('panel-people'),inspect=$('inspect');if(panel.insertBefore)panel.insertBefore(host,inspect);else panel.append(host);
+ const label=$('residentSelect').closest?.('label');if(label)$('citizenRosterSlot').append(label);$('citizenRosterSlot').append($('locateResident'));
+ const details=document.createElement('details');details.id='citizenObservation';details.innerHTML='<summary>行動與目的地</summary><p id="citizenObservationReport" class="report"></p><div class="citizen-observation-actions"><button type="button" id="citizenHomeLocate">查看住家</button><button type="button" id="citizenWorkLocate">查看工作地</button></div><p class="muted">定位只移動上帝視角。居民繼續原本行動，進屋後仍在建物內休息或工作。</p>';if(inspect.after)inspect.after(details);else panel.append(details);
+ for(const[id,kind]of[['citizenHomeLocate','home'],['citizenWorkLocate','work']])$(id).onclick=()=>locateObservedCitizen(kind);
+ for(const id of ['citizenDirectoryCity','citizenDirectoryQuery'])$(id).addEventListener?.(id.endsWith('Query')?'input':'change',()=>{citizenDirectoryView.page=0;citizenDirectoryView.key='';renderCitizenDirectory()});
+ $('citizenDirectoryPrev').onclick=()=>{citizenDirectoryView.page=Math.max(0,citizenDirectoryView.page-1);renderCitizenDirectory()};$('citizenDirectoryNext').onclick=()=>{citizenDirectoryView.page++;renderCitizenDirectory()};
+ $('treasuryDistribution').addEventListener?.('toggle',()=>{if($('treasuryDistribution').open&&!simulationBusy&&!jumping)renderTreasuryDistribution(cities[mode==='god'?selectedCity:playerCity().id])});
+}
+function citizenObservation(n){
+ if(!n||npcIndex.get(n.id)!==n)return null;
+ const shop=n.shop&&shops[n.shop]?.owner===n.id?shops[n.shop]:null,home=n.home&&inside(n.home.x,n.home.y)&&at(n.home.x,n.home.y).type==='house'?{x:n.home.x,y:n.home.y}:null;
+ const intent=travelIntents.get(n),remote=n.remoteJourney,route=intent?.revision===terrainRevision&&intent.index<intent.route.length?intent:null;
+ const remotePoints=remote&&cities[n.city||'capital']?.remote?.routes?.[remote.route]?.points;
+ const destination=route?route.route[route.route.length-1]:remotePoints?.[remotePoints.length-1]||null;
+ const remaining=route?route.route.length-route.index:remotePoints?Math.max(0,remotePoints.length-1-remote.index):null,guardians=(n.guardianIds||[]).map(id=>npcIndex.get(id)?.name).filter(Boolean),partner=npcIndex.get(n.partnerId),insideBuilding=indoorNPC(n);
+ return {id:n.id,name:n.name,job:n.job,action:n.action||'觀察環境',routine:routineNames[n.routine]||'依當下需求安排',position:{x:n.x,y:n.y},home,work:shop?{x:shop.x,y:shop.y,name:shopDefs[shop.type].name}:null,destination:destination&&inside(destination.x,destination.y)?{x:destination.x,y:destination.y}:null,remaining,indoors:insideBuilding,hunger:Math.round(n.hunger),energy:Math.round(n.energy),health:Math.round(n.health),decision:n.decision?{reason:n.decision.reason,minute:n.decision.tick*10}:null,partner:partner?.name||null,guardians,careerActions:n.profession?.actions||0,skill:Math.round(n.skill||0),familyBond:Math.round(n.familyBond||0)};
+}
+function renderCitizenObservation(){
+ const view=citizenObservation(selected),locked=mode!=='god'||jumping||simulationBusy||transitioning;
+ $('citizenHomeLocate').disabled=locked||!view?.home;$('citizenWorkLocate').disabled=locked||!view?.work;
+ if(!view){$('citizenObservationReport').textContent='從原有名冊或地圖選取一位居民。';return}
+ const where=view.indoors?'正在建物內':'室外 '+view.position.x+','+view.position.y,destination=view.destination?'目的地 '+view.destination.x+','+view.destination.y+(view.remaining===null?'':'｜尚餘 '+view.remaining+' 格既有路線'):'沒有正在執行的步行路線';
+ $('citizenObservationReport').textContent='位置：'+where+'\n'+destination+'\n作息：'+view.routine+'\n住家：'+(view.home?view.home.x+','+view.home.y:'尚無住所')+'\n工作地：'+(view.work?view.work.name+' '+view.work.x+','+view.work.y:'依職業前往實際工作地點');
+}
+function locateObservedCitizen(kind){
+ if(mode!=='god'||jumping||simulationBusy||transitioning)return false;
+ const view=citizenObservation(selected),target=view&&(kind==='home'?view.home:kind==='work'?view.work:view.position);if(!target||!inside(target.x,target.y))return false;
+ cam.x=target.x+.5;cam.y=target.y+.5;cam.z=Math.max(.85,cam.z);draw();return true;
+}
+function renderTreasuryDistribution(city){
+ if(!$('treasuryDistribution')?.open||!city||simulationBusy||jumping)return;
+ const m=GenesisCivic.accountBreakdown({cities,npcs,shops,player},city.id),low=city.treasury<Math.max(40,(city.governance?.metrics?.population||0)*2);
+ $('treasuryDistributionReport').textContent=city.name+'的資金\n公庫 '+m.cityTreasury+' G｜居民錢包 '+m.residentWallets+' G｜商鋪 '+m.shopCash+' G\n對外交易備金 '+m.tradeReserve+' G｜運輸託管 '+m.shipmentEscrow+' G｜委託託管 '+m.contractEscrow+' G\n玩家錢包 '+m.playerWallet+' G（隨玩家保留）\n全世界總金額 '+m.worldTotal+' G\n'+(low?'公庫儲備偏低：店鋪稅、維護費與公共糧食交易可逐步回流；城市會按需求保留必要支出。':'公庫目前有儲備，公共工程仍須符合人口、資源及通路條件。')+'\n居民與商鋪資金各自使用；糧食、木材與倉庫物資依實際交易換成公庫收入。';
+}
+
+const citizenDirectoryView={world:null,page:0,key:'',cities:''};
+function renderCitizenDirectory(){
+ if(simulationBusy||jumping)return;
+ if(citizenDirectoryView.world!==cities){citizenDirectoryView.world=cities;citizenDirectoryView.page=0;citizenDirectoryView.key='';citizenDirectoryView.cities='';$('citizenDirectoryQuery').value=''}
+ const select=$('citizenDirectoryCity'),citySignature=Object.values(cities).map(c=>c.id+':'+c.name).join('|');
+ if(citySignature!==citizenDirectoryView.cities){const previous=select.value;select.replaceChildren();for(const c of [{id:'all',name:'全部城市'},...Object.values(cities)]){const option=document.createElement('option');option.value=c.id;option.textContent=c.name;select.append(option)}select.value=previous==='all'||cities[previous]?previous:mode==='god'?selectedCity:playerCity().id;citizenDirectoryView.cities=citySignature}
+ const city=select.value,query=$('citizenDirectoryQuery').value.trim().slice(0,80).toLowerCase(),rows=npcs.filter(n=>(city==='all'||(n.city||'capital')===city)&&(!query||[n.name,n.id,n.job].some(v=>String(v).toLowerCase().includes(query)))),pages=Math.max(1,Math.ceil(rows.length/20));citizenDirectoryView.page=Math.max(0,Math.min(pages-1,citizenDirectoryView.page));
+ const locked=mode!=='god'||simulationBusy||jumping||transitioning,visible=rows.slice(citizenDirectoryView.page*20,(citizenDirectoryView.page+1)*20),entries=visible.map(n=>({n,indoor:indoorNPC(n)})),key=[city,query,citizenDirectoryView.page,rows.length,...entries.map(({n,indoor})=>n.id+':'+n.name+':'+n.job+':'+indoor)].join('|');
+ $('citizenDirectorySummary').textContent='共 '+rows.length+' 人｜第 '+(citizenDirectoryView.page+1)+' / '+pages+' 頁｜每頁20人';$('citizenDirectoryPrev').disabled=citizenDirectoryView.page===0;$('citizenDirectoryNext').disabled=citizenDirectoryView.page+1>=pages;$('locateResident').disabled=locked||!rows.length;
+ if(key===citizenDirectoryView.key)return;citizenDirectoryView.key=key;const roster=$('residentSelect'),previous=roster.value;roster.replaceChildren();for(const{n,indoor}of entries){const option=document.createElement('option');option.value=String(n.id);option.textContent=n.name+' · '+n.job+' · '+(indoor?'建物內':'室外');roster.append(option)}if(visible.some(n=>String(n.id)===previous))roster.value=previous;
+}

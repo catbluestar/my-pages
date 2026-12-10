@@ -5,25 +5,18 @@
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
   "status": "active",
   "currentBatch": {
-    "id": "v0.24-town-quality",
-    "status": "complete",
-    "baseCommit": "6852f050676379ddedf03118bab3021b63ab2b8f",
+    "id": "v0.25-citizen-observation",
+    "status": "local_complete; correctWorker andpublic30Chrome pending",
+    "baseCommit": "b5182b0c50263a05bbf48557c6ca272502a2087e",
     "goalIds": [
-      "G01",
-      "G03",
-      "G05",
-      "G13",
+      "G06",
+      "G07",
+      "G10",
+      "G12",
       "G18"
     ],
-    "scope": [
-      "Reserve a connected small band of real mature woodland trees before automatic logging; normal forestry outside remains",
-      "Strict save/state compatibility and manual terrain/harvest/rezoning agency",
-      "Source-based forestry animation avoids pretending to chop protected trees"
-    ],
-    "evidence": "validation/urban-forest-reserve-v024.json",
-    "verification": "59Node/34localChrome/29publicChrome/26freshstandardseason/fourfreshaffectednatural1000;correctWorker+24runtime+10PNGsha",
-    "publishedCommit": "ca49c6825c11d1eb1e15a57bd06d5e4a6852acd5",
-    "scopeLimit": "This batch complete;11wholeproduct goals remainopen"
+    "evidence": "validation/citizen-observation-v025.json",
+    "verification": "60Node/35localChrome+scopedvisualrecheck/4complete10day models; all291PNG preserved"
   },
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "items": [
@@ -1027,31 +1020,41 @@
     "handoffEvidence": "validation/art-chat-continuation-20261210.json"
   },
   "nextBatch": {
-    "id": "v0.25-citizen-observation",
-    "status": "isolated full60Node35Chrome4modelequivalence complete; scopedcontrast recheck passed; publication pending",
+    "id": "remaining-product-quality",
+    "status": "continue afterthis release",
     "goalIds": [
+      "G01",
+      "G03",
+      "G04",
+      "G05",
       "G06",
       "G07",
+      "G09",
       "G10",
+      "G11",
       "G12",
-      "G18"
-    ],
-    "evidence": "validation/resident-days-v024.json"
+      "G14"
+    ]
   },
   "priorBatch": {
-    "id": "v0.23-animal-descent",
+    "id": "v0.24-town-quality",
     "status": "complete",
-    "baseCommit": "0b4fafe37c21d8a21696e5a2a6967b7b71410c81",
+    "baseCommit": "6852f050676379ddedf03118bab3021b63ab2b8f",
     "goalIds": [
-      "G19",
       "G01",
-      "G08",
+      "G03",
+      "G05",
       "G13",
-      "G15",
       "G18"
     ],
-    "evidence": "validation/animal-descent-v023.json",
-    "publishedCommit": "0278bc4fd189c40a127b01df1752afde74b8562a",
-    "verification": "57Node/3Python/33localChrome/28publicChrome/4complete-model-equivalence;correctWorker/sourcebytes"
+    "scope": [
+      "Reserve a connected small band of real mature woodland trees before automatic logging; normal forestry outside remains",
+      "Strict save/state compatibility and manual terrain/harvest/rezoning agency",
+      "Source-based forestry animation avoids pretending to chop protected trees"
+    ],
+    "evidence": "validation/urban-forest-reserve-v024.json",
+    "verification": "59Node/34localChrome/29publicChrome/26freshstandardseason/fourfreshaffectednatural1000;correctWorker+24runtime+10PNGsha",
+    "publishedCommit": "ca49c6825c11d1eb1e15a57bd06d5e4a6852acd5",
+    "scopeLimit": "This batch complete;11wholeproduct goals remainopen"
   }
 }

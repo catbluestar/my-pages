@@ -227,13 +227,7 @@ function renderVillageOverview(visibleOnly=false){
   $('settlementReport').textContent=labels[profile.focus]+'｜'+(need.length?'優先需求：'+need.join('、'):'民生供給穩定')+'\n道路沿建築需求延伸；商鋪依人口與服務距離增建。'+(city.constructionStatus?'\n'+city.constructionStatus:'');
   }
   if(!showPeople)return;
-  const signatures=residents.map(n=>n.id+':'+n.job).join(',');
-  if($('residentSelect').dataset.signature!==signatures){
-    const previous=$('residentSelect').value;$('residentSelect').dataset.signature=signatures;$('residentSelect').replaceChildren();
-    for(const n of residents){const op=document.createElement('option');op.value=n.id;op.textContent=n.name+' · '+n.job;$('residentSelect').append(op)}
-    if(residents.some(n=>String(n.id)===previous))$('residentSelect').value=previous;
-  }
-  $('locateResident').disabled=mode!=='god'||!residents.length;
+  renderCitizenDirectory();
   if(selected){GenesisVillage.ensure(selected,seed);$('inspect').textContent+='\n個性：'+GenesisVillage.personalities[selected.personality]+'｜'+(routineNames[selected.routine]||'觀察中')+'\n社交需求 '+Math.round(selected.socialNeed)+'｜家庭連結 '+Math.round(selected.familyBond)+'｜職業熟練 '+Math.round(selected.skill)}
 }
 

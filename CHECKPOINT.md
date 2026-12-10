@@ -1,15 +1,14 @@
-# GENESIS 開發續接點
+# GENESIS 居民／公庫資訊改善續接點
 
-聚落品質v0.24進行中；v0.23動物降臨0278bc4及完整公開收據6852f05已main，57Node／33本機／28公開Chrome通過。
+隔離v0.25工程，v0.24凍結來源與發布門檻另行驗收，不混用證據。
 
-[目前快照](checkpoints/2026-12-11-042918-v024-full-public-accepted-continue-citizen-ui.json)
+[目前快照](checkpoints/2026-12-11-043327-v025-all-local-accepted-ready-publish.json)
 
-- 已驗證：mainca49c68 correctgenesisWorker success and24runtime+10preservedPNG completeSHA match
-- 已驗證：All29actualpublicChrome workflows passed; sameactualrenderer finaldoorstep assertions preserved aftercapturetiming fixturefix
-- 已驗證：Full59Node34localChrome26standardseason andfouraffectednatural1000 accepted; G13current source restored
-- 已驗證：All19requiredgoal statuses rereviewed;8acceptedwithinrecordedscope11open; no wholeproduct completion
-- 已驗證：v0.25isolated60Node35Chrome4wholemodel equality andscopedcontrast recheck passed
+- 已驗證：60Node35realChrome and4whole10day models passed; all291PNG/index/deploy preserved
+- 已驗證：Scoped searchcontrast/linebreak fix currentsource affected43/1429realUI and390px/saveReload passed; originalfullCSS provenance preserved
+- 已驗證：CurrenttrueUI120day1587people andnatural1397oldsave normalplay valid; v0.24natural26cases explicitlyreused byexactmodel equality
+- 已驗證：Nonruntime baseline synchronized to fullyacceptedv0.24receiptb5182b0; all19goal states reviewed,11open
 
-下一步：提交v0.24完整公開收據並讀回main／正確Worker；同步非程式基底文件到隔離v0.25，完成其收據與公開發布，再繼續原開放目標。美術等使用者新分支連結，已有小圖短任務。
+下一步：核對refs／全部目標，提交v0.25已驗功能到工程／main；驗正確Worker及24來源／10PNG，跑30公開Chrome，補正式收據並繼續原未完目標。
 
-整體美術與其他成品目標依PRODUCT_GOALS保持開放，發布一批後仍接續。
+整體仍依PRODUCT_GOALS保持進行中；正式美術只交使用者指定新ChatGPT。

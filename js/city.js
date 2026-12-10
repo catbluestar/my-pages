@@ -214,7 +214,22 @@ root.GenesisForestry={year,maturity,timber,create,harvest,progress,validState};
   const g=ensure(city);g.metrics=metrics;if(g.mode!=='auto'||g.lastDecisionDay===day)return false;g.lastDecisionDay=day;const decision=decide(metrics);city.policy.tax=decision.tax;city.policy.services=decision.services;g.priority=decision.priority;g.reasons=decision.reasons;g.history.push({day,tax:decision.tax,services:decision.services,priority:decision.priority,reasons:decision.reasons});g.history=g.history.slice(-14);return true;
  }
  function validState(data){for(const city of Object.values(data.cities||{})){const g=city.governance;if(g==null)continue;if(!['manual','auto'].includes(g.mode)||!['balanced','food','health','housing','finance'].includes(g.priority)||!Number.isSafeInteger(g.lastDecisionDay)||g.lastDecisionDay< -1||!Array.isArray(g.reasons)||g.reasons.length>6||g.reasons.some(x=>typeof x!=='string'||x.length>300)||!Array.isArray(g.history)||g.history.length>14||g.history.some(h=>!h||!Number.isSafeInteger(h.day)||h.day<0||!['low','normal','high'].includes(h.tax)||!['low','normal','high'].includes(h.services)))return false;if(g.metrics&&Object.values(g.metrics).some(n=>!Number.isFinite(n)||n<0))return false}return true}
- root.GenesisCivic={ensure,measure,decide,apply,validState};
+ // Account display reads the same existing public/private funds. It never
+ // exchanges resources, pays wages, creates reserves, or serializes a new ledger.
+ function accountBreakdown(data,id){
+  const amount=v=>Number.isFinite(v)&&v>=0?v:0,result={cityTreasury:0,residentWallets:0,shopCash:0,tradeReserve:0,shipmentEscrow:0,contractEscrow:0,playerWallet:amount(data.player?.gold),worldTotal:amount(data.player?.gold)+amount(data.player?.contract?.reward)};
+  for(const c of Object.values(data.cities||{})){
+   const reserve=amount(c.finance?.externalGold),escrow=(c.logistics?.shipments||[]).reduce((sum,shipment)=>sum+amount(shipment.escrow),0);
+   result.worldTotal+=amount(c.treasury)+reserve+escrow;
+   if(c.id===id){result.cityTreasury=amount(c.treasury);result.tradeReserve=reserve;result.shipmentEscrow=escrow}
+  }
+  for(const n of data.npcs||[]){result.worldTotal+=amount(n.money);if((n.city||'capital')===id)result.residentWallets+=amount(n.money)}
+  for(const s of Object.values(data.shops||{})){result.worldTotal+=amount(s.cash);if((s.city||'capital')===id)result.shopCash+=amount(s.cash)}
+  if(data.player?.contract?.city===id)result.contractEscrow=amount(data.player.contract.reward);
+  result.cityTotal=result.cityTreasury+result.residentWallets+result.shopCash+result.tradeReserve+result.shipmentEscrow+result.contractEscrow;
+  return result;
+ }
+ root.GenesisCivic={ensure,measure,decide,apply,validState,accountBreakdown};
 })(typeof window==='undefined'?globalThis:window);
 
 // Runtime adapter: extracted without changing function bodies or shared state.

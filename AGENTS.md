@@ -320,3 +320,7 @@ GenesisUrban.forestBand僅在現有候選成熟樹中選相連6–14格，沒有
 ## 2026-12-11美術上下文限制修正
 
 新指定ChatGPT也由使用者回報對話達上限；少量可見訊息不能排除大量GitHub工具結果占滿上下文。後續以一張完整原生小圖／小JSON分批交接，不再要求同一輪拉取數MB高解析原稿／全倉庫樹或回傳長二進位文字。工程已完整保有高解析原稿並獨立驗收，原稿／本輪製圖自審範圍仍如實區分。短任務見art-review/requests/short-art-task-20261211.md；待使用者提供早期分支或空白ChatGPT新連結才更新指定目標，保持ChatGPT正式製圖分工。
+
+## v0.25居民與資金只讀介面
+
+沿用residentSelect／locateResident與原人物檢視，避免另建重複名冊。篩選／分頁只存執行期，最多20個option，不在查詢中規劃路徑、建立remoteState、改NPC／金錢或消耗世界亂數。住家／工作定位只改既有cam，鎖住jump／simulationBusy／transition；陳舊NPC物件不得讀作當前居民。accountBreakdown依真city ID、居民／店鋪與託管歸屬計算，玩家錢包另列，不能把物資當免費G。只讀改動以完整模型等價明示保留自然證據；CSS限定新選擇器的修整記前後來源並重驗受影響實景，不反覆跑未變重型測試。
