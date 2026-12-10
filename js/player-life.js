@@ -226,6 +226,7 @@ function setupGovernanceUI(){
 function renderGovernance(){
  if(!player||!cities.capital)return;const id=mode==='god'?selectedCity:playerCity().id,c=cities[id],g=GenesisCivic.ensure(c,true),m=cityWellbeing(id);$('governanceMode').value=g.mode;$('governanceMode').disabled=mode!=='god'||jumping;
  $('wellbeingReport').textContent=c.name+'｜糧食約 '+m.foodDays.toFixed(1)+' 天\n平均健康 '+Math.round(m.health)+'%｜飢餓 '+m.hungry+' 人\n住房 '+m.population+' / '+m.capacity+'｜無住所 '+m.homeless+' 人\n工作成年居民 '+m.working+' / '+m.adults+'｜營業店鋪 '+m.openShops+'\n公庫 '+Math.floor(m.treasury)+'G';
+ const careClinics=Object.values(shops).filter(sh=>sh.type==='clinic'&&(sh.city||'capital')===id),careCredit=careClinics.reduce((sum,sh)=>sum+(sh.publicCareCredit||0),0),careVisits=careClinics.reduce((sum,sh)=>sum+(sh.publicCareVisits||0),0);$('wellbeingReport').textContent+='\n健康偏低、需要照護 '+m.careNeed+' 人\n公費照護：已付服務額度 '+careCredit+' G｜完成 '+careVisits+' 人次\n需要就醫但私款不足的本城居民，可由診所已收補助補足療程費用。';
  $('governanceReason').textContent='目前優先：'+({balanced:'平穩發展',food:'農業與補給',health:'醫療照護',housing:'住宅',finance:'公庫與必要支出'})[g.priority]+'\n'+(g.reasons.length?g.reasons.join('；'):g.mode==='manual'?'保留玩家的政策設定。':'等待下一次城市日結。');
 }
 
@@ -404,7 +405,7 @@ function refresh(){
 
 function renderSelectedLife(){
  if(!selected)return;const n=selected,partner=npcIndex.get(n.partnerId),guardians=(n.guardianIds||[]).map(id=>npcIndex.get(id)?.name).filter(Boolean);
- $('inspect').textContent+='\n'+(n.age<18?'監護：'+(guardians.join('、')||'等待安排'):'職涯：'+['見習','熟練','資深','專家','大師'][n.profession?.rank||0]+'｜成功工作 '+(n.profession?.actions||0)+'次')+'\n'+(n.age<18?'家庭：與監護人共同生活':partner?'伴侶：'+partner.name:n.widowedDay!=null?'家庭：記念已故伴侶':'家庭：尚未建立伴侶家庭')+(n.decision?'\n最近自主評估（'+chronicleTime(n.decision.tick*10)+'）：'+n.decision.reason:'');
+ $('inspect').textContent+='\n'+(n.age<18?'監護：'+(guardians.join('、')||'等待安排'):'職涯：'+['見習','熟練','資深','專家','大師'][n.profession?.rank||0]+'｜成功工作 '+(n.profession?.actions||0)+'次')+'\n'+(n.age<18?'家庭：與監護人共同生活':partner?'伴侶：'+partner.name:n.widowedDay!=null?'家庭：記念已故伴侶':'家庭：尚未建立伴侶家庭')+(n.decision?'\n最近自主評估（'+chronicleTime(n.decision.tick*10)+'）：'+n.decision.reason:'')+(n.lastPublicCare!=null?'\n最近公費照護：'+chronicleTime(n.lastPublicCare*10)+'｜已獲支持 '+n.publicCareVisits+' 次':'');
 }
 
 

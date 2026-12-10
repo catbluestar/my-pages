@@ -7,7 +7,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
   const naturalPath=process.env.NATURAL_TEST_SAVE||path.resolve('../town-review-v018/natural-final/seed-2/natural-1000-save.json');
   const saved=JSON.parse(fs.readFileSync(naturalPath));assert(saved.npcs.length>=1000);
   await page.evaluate(data=>{applySavedRecord({name:'自然城市效能驗收',data});paused=true;$('autoSave').checked=false},saved);
-  assert.equal(await page.evaluate(()=>GENESIS_VERSION),'0.25.0');
+  assert.equal(await page.evaluate(()=>GENESIS_VERSION),'0.26.0');
   const catalog=await page.evaluate(()=>{
    const before=JSON.stringify(snapshot());shopDirectoryCache=null;const rebuilds=shopDirectoryStats.rebuilds,scanned=shopDirectoryStats.scanned;
    for(let i=0;i<1000;i++)for(const type of ['library','bakery','market'])localOfType(type);

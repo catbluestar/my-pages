@@ -6,6 +6,7 @@ const water=cities[activeCity].waterSupply??100, cold=coldWeather();
 const waterStress=Math.max(0,(55-water)/55);
 
 maintainLocalFreight();recoverWarehouseFood();tickCityPastures();
+yield* preparePublicCareSteps(cooperative);
 const farms=targets('farm',true),trees=resourceCandidates('tree',p=>!protectedWoodlandTree(at(p.x,p.y))&&(GenesisStream.store(world)?.stockAt(p.x,p.y)??at(p.x,p.y).stock)>=1),rocks=resourceCandidates('rock');let treeGoals=null,rockGoals=null,readyFarms=null;
 let sliceStart=cooperative?performance.now():0;
 for(const n of npcs){
@@ -240,10 +241,14 @@ function exportCitySurplus(){
   stock(key,-q);finance.externalGold-=q*2;treasury+=q*2;finance.exportRevenue+=q*2;
  }
 }
-function reviewCityBusinesses(){
+function collectPrivateBusinessUpkeep(){
  if(time%144!==0)return;
+ for(const sh of Object.values(shops))if((sh.city||'capital')===activeCity&&GenesisCommerce.privateTypes.includes(sh.type)&&sh.commerce?.status!=='closed'){const fee=Math.min(2,sh.cash);sh.cash-=fee;treasury+=fee;recordShopFinance(sh,'maintenance',fee)}
+}
+function reviewCityBusinesses(feesPaid=false){
+ if(time%144!==0)return;
+ if(!feesPaid)collectPrivateBusinessUpkeep();
  for(const [id,sh]of Object.entries(shops))if((sh.city||'capital')===activeCity){
-  if(GenesisCommerce.privateTypes.includes(sh.type)&&sh.commerce?.status!=='closed'){const fee=Math.min(2,sh.cash);sh.cash-=fee;treasury+=fee;recordShopFinance(sh,'maintenance',fee)}
   const result=GenesisCommerce.review(sh,time,npcs.length);if(result?.closed){const keeper=npcIndex.get(sh.owner);if(keeper&&keeper.shop===id){keeper.shop=null;keeper.job=keeper.baseJob||'採集者';travelIntents.delete(keeper)}sh.owner=null;note(cities[activeCity].name+' 的'+shopDefs[sh.type].name+'因持續虧損暫停營業，保留全部庫存與資金。')}
  }
  maintainLocalFreight();
@@ -323,7 +328,43 @@ function itemPrice(type,key){let d=def(type).goods.find(g=>g.key===key),base=key
 
 function shopOpen(type){if(shops[type]?.commerce?.status==='closed'||GenesisWorldEvents.ill(npcIndex.get(shops[type]?.owner),time))return false;return businessHours()||kind(type)==='inn'&&(hour()>=5||hour()<2)}
 
-function buy(n,type,key){const sh=shops[type],cost=itemPrice(type,key),bal=n===player?'gold':'money';if(!sh||!shopOpen(type)||(sh.stock[key]||0)<=0||n[bal]<cost||(['hoe','axe','coat'].includes(key)&&n[key]))return false;n[bal]-=cost;sh.cash+=cost;recordShopFinance(sh,'sales',cost);if((n.city||cityAt(n.x,n.y))!==(sh.city||'capital'))recordShopFinance(sh,'foreignRevenue',cost);sh.stock[key]--;sh.sales++;if(key==='rest')n.energy=100;else if(key==='study'||key==='lesson'){if(n===player)n.knowledge++;else {n.learn++;n.lastLesson=time}census.lessons++}else if(key==='care'){delete n.sickUntil;n.health=Math.min(100,(n.health??100)+35);n.lastCare=time;census.treatments++;GenesisWorldEvents.recover(worldEvents,n,time)}else if(['hoe','axe','coat'].includes(key))n[key]=true;else n[key]=(n[key]||0)+1;if(n===player)sound.effect('trade',performance.now());return true}
+let publicCareSchedule=null;
+function canUsePublicCare(n,id,cost=null,planning=false){
+ const sh=shops[id];if(!n||n===player||npcIndex.get(n.id)!==n||!sh||kind(id)!=='clinic'||(n.city||'capital')!==(sh.city||'capital'))return false;if(cost===null)cost=itemPrice(id,'care');if(!Number.isFinite(cost)||cost<=0||n.money>=cost)return false;
+ if(!planning&&publicCareSchedule?.shops===shops&&publicCareSchedule.tick===time&&publicCareSchedule.city===(n.city||'capital')&&publicCareSchedule.eligible.get(n)!==id)return false;
+ const shortfall=cost-Math.max(0,n.money);if((sh.publicCareCredit||0)<shortfall||!shopOpen(id)||(sh.stock.care||0)<1||time-(n.lastCare??-144)<72)return false;
+ if(!(n.health<65||GenesisWorldEvents.ill(n,time)&&n.health<80))return false;
+ const selfCare=sh.owner===n.id&&n.shop===id&&atApproachTarget(n,sh)&&n.action==='前往診所';
+ return ownerPresent(id)||selfCare;
+}
+function* preparePublicCareSteps(cooperative=false){
+ const eligible=new WeakMap(),assigned=new Set(),needy=npcs.filter(n=>(n.city||'capital')===activeCity&&time-(n.lastCare??-144)>=72&&(n.health<65||GenesisWorldEvents.ill(n,time)&&n.health<80)),rank=n=>[n.action==='前往診所'?0:1,n.health<30?0:1];let sliceStart=performance.now();
+ if(needy.length)for(const[id,sh]of Object.entries(shops)){
+  if(sh.type!=='clinic'||(sh.city||'capital')!==activeCity||!(sh.publicCareCredit>0)||!(sh.stock.care>0))continue;
+  const cost=itemPrice(id,'care'),limit=Math.min(12,Math.floor(sh.stock.care)),candidates=[];
+  const compare=(a,b)=>a.rank[0]-b.rank[0]||a.rank[1]-b.rank[1]||a.distance-b.distance||a.n.health-b.n.health||a.n.id-b.n.id;
+  for(const n of needy){if(assigned.has(n)||!canUsePublicCare(n,id,cost,true))continue;const c={n,rank:rank(n),distance:Math.abs(n.x-sh.x)+Math.abs(n.y-sh.y)};if(candidates.length===limit&&compare(c,candidates[candidates.length-1])>=0)continue;let i=0;while(i<candidates.length&&compare(candidates[i],c)<=0)i++;candidates.splice(i,0,c);if(candidates.length>limit)candidates.pop()}
+  let remaining=sh.publicCareCredit;for(const{n}of candidates){const need=cost-Math.max(0,n.money);if(need<=remaining){eligible.set(n,id);assigned.add(n);remaining-=need}}
+  // A whole clinic's selection is a read-only scheduling unit. No resource,
+  // money or prepaid entitlement is held until the real treatment succeeds.
+  if(cooperative&&performance.now()-sliceStart>=4){yield;sliceStart=performance.now()}
+ }
+ publicCareSchedule={shops,city:activeCity,tick:time,eligible};
+}
+function buy(n,type,key){
+ const sh=shops[type];if(!sh)return false;const cost=itemPrice(type,key),bal=n===player?'gold':'money',supported=key==='care'&&canUsePublicCare(n,type,cost);
+ if(!shopOpen(type)||(sh.stock[key]||0)<=0||n[bal]<cost&&!supported||(['hoe','axe','coat'].includes(key)&&n[key]))return false;
+ const paid=supported?Math.min(cost,Math.max(0,n[bal])):cost,covered=cost-paid;
+ n[bal]-=paid;sh.cash+=paid;recordShopFinance(sh,'sales',paid);
+ if((n.city||cityAt(n.x,n.y))!==(sh.city||'capital'))recordShopFinance(sh,'foreignRevenue',paid);
+ if(covered>0){sh.publicCareCredit-=covered;sh.publicCareSpent+=covered;sh.publicCareVisits++;n.publicCareVisits=(n.publicCareVisits||0)+1;n.lastPublicCare=time}
+ sh.stock[key]--;sh.sales++;
+ if(key==='rest')n.energy=100;
+ else if(key==='study'||key==='lesson'){if(n===player)n.knowledge++;else{n.learn++;n.lastLesson=time}census.lessons++}
+ else if(key==='care'){delete n.sickUntil;n.health=Math.min(100,(n.health??100)+35);n.lastCare=time;census.treatments++;GenesisWorldEvents.recover(worldEvents,n,time)}
+ else if(['hoe','axe','coat'].includes(key))n[key]=true;else n[key]=(n[key]||0)+1;
+ if(n===player)sound.effect('trade',performance.now());return true;
+}
 
 function assignOwner(id) {
   if(shops[id]?.commerce?.status==='closed')return;
@@ -385,10 +426,11 @@ function* developmentSteps(cooperative=false) {
   if(time%144===0){
     updateCityGovernance();if(cities[activeCity].governance.priority==='housing')improveHousing();
     if(cooperative&&developmentDue(sliceStart,'governance')){yield;sliceStart=performance.now()}
-    const report=GenesisCity.daily(Object.fromEntries(Object.entries(shops).filter(([,sh])=>(sh.city||'capital')===activeCity)),treasury,policy);
+    const healthPriority=cities[activeCity].governance?.priority==='health';if(healthPriority)collectPrivateBusinessUpkeep();
+    const report=GenesisCity.daily(Object.fromEntries(Object.entries(shops).filter(([,sh])=>(sh.city||'capital')===activeCity)),treasury,policy,cities[activeCity].governance?.priority||'balanced');
     treasury=report.treasury;
     budgetReport=report;
-    reviewCityBusinesses();
+    reviewCityBusinesses(healthPriority);
     if(cooperative&&developmentDue(sliceStart,'business-review')){yield;sliceStart=performance.now()}
     developUrbanTown();
     if(cooperative&&developmentDue(sliceStart,'town')){yield;sliceStart=performance.now()}

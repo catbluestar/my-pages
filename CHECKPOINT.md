@@ -1,15 +1,18 @@
-# GENESIS 居民／公庫資訊改善續接點
+# GENESIS 公共照護改善續接點
 
-隔離v0.25工程，v0.24凍結來源與發布門檻另行驗收，不混用證據。
+隔離v0.26工程；正式v0.25已公開驗收，補助與醫療新來源門檻另驗，不混用證據。
 
-[目前快照](checkpoints/2026-12-11-045351-v025-full-public-accepted-continue-health-services.json)
+[目前快照](checkpoints/2026-12-11-053824-v026-genuine-care-and-browser-passed-full-gates-running.json)
 
-- 已驗證：main4e3c66a correctWorkersBuildgenesis success,24runtime10preservedPNG exactSHA
-- 已驗證：All30actualpublicChrome passed including new43/1429realUI/money/indoor/route/camera/390px/IndexedDB andpriorG19duck
-- 已驗證：Full60Node35localChrome+scopedcontrast recheck4wholemodel equivalence accepted; all291PNG/index/deploy retained
-- 已驗證：All19goals rereviewed:8acceptedwithinrecordedscope,11open; no wholeproduct closure
-- 已驗證：Concrete healthbudget contradiction andzero-wallet patientaccess documented intrue1598/1569samples
+- 已驗證：real paid grants back capped service credits; tax and actual private maintenance available before health allocation
+- 已驗證：health need count prevents average recovery hiding a sizable lowhealth group
+- 已驗證：funded stock/credits bound clinic appointments; planner leaves serialized world andRNG unchanged
+- 已驗證：dense+stream poor actualNPC care/partialcopay/cooldown/absentdoctor/closed/foreign/stock/no-credit atomicity
+- 已驗證：patient/clinic schema andoldsave queries do not mint funding
+- 已驗證：real 1598/1569 existing-city3days gave29/23 funded visits with2010G everyhour
+- 已驗證：actualChrome true1569 import+3day jump,23 real supportedcare,23 returned to otheractivities, actualclinic/provider/stock/credits/cash verified
+- 已驗證：actualnamedIndexedDB reload and390px passed
 
-下一步：提交v0.25完整公開收據與真SHA，讀回後同步基底文件至隔離v0.26；修正可達醫療補助與預付照護兌付流程，全部新金流／存檔／自然成長驗收後才能main。美術等使用者早期分支連結，後續只發單張原生小圖短任務。
+下一步：工程分支提交可核對的待驗v0.26；完整凍結62Node／36Chrome／26標準季節＋四自然門檻正在進行，完成後才main與正式站。並接續指定Work北向美術，不把代表審查當整體完成。
 
-整體仍依PRODUCT_GOALS保持進行中；正式美術只交使用者指定新ChatGPT。
+整體仍依PRODUCT_GOALS保持進行中；正式美術只交使用者最新指定美術Work。

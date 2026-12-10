@@ -4,16 +4,24 @@ const zones={auto:{name:'自動規劃',color:'#a8b49b'},residential:{name:'住�
 const zoneFor=type=>type==='house'?'residential':['farm','pasture'].includes(type)?'agriculture':type==='warehouse'||type==='smith'||type==='tailor'?'industry':['hall','library','school','clinic'].includes(type)?'public':'commercial';
 function preferred(x,y){if(y<10)return 'agriculture';if(y>14)return 'residential';return x>30?'industry':'commercial'}
 function accepts(tile,type){return !tile.zone||tile.zone==='auto'||tile.zone===zoneFor(type)}
-function daily(shops,treasury,policy){let tax=0,spent=0;const rate={low:.05,normal:.12,high:.22}[policy.tax]??.12,budget={low:0,normal:5,high:12}[policy.services]??5;
- for(const sh of Object.values(shops)){
-  const sales=sh.sales||0,delta=Math.max(0,sales-(sh.previousSales||0));sh.previousSales=sales;
-  const stock=Object.values(sh.stock).reduce((a,b)=>a+b,0);sh.priceFactor=Math.max(.8,Math.min(1.2,(sh.priceFactor||1)+(delta>8?.03:stock>8?-.03:0)));
-  const levy=Math.floor(Math.max(0,sh.cash-40)*rate);sh.cash-=levy;treasury+=levy;tax+=levy;if(root.GenesisCommerce)root.GenesisCommerce.record(sh,'tax',levy);
-  if(['school','clinic','library'].includes(sh.type)){const grant=Math.min(budget,treasury);treasury-=grant;sh.cash+=grant;spent+=grant;if(root.GenesisCommerce)root.GenesisCommerce.record(sh,'grants',grant);const upkeep=Math.min(2,sh.cash);sh.cash-=upkeep;treasury+=upkeep;if(root.GenesisCommerce)root.GenesisCommerce.record(sh,'maintenance',upkeep);}
- }
+const publicCareCap=120;
+function creditCare(sh,amount){
+ if(sh.type!=='clinic'||!Number.isFinite(amount)||amount<=0)return 0;
+ const before=sh.publicCareCredit||0;sh.publicCareFunded=(sh.publicCareFunded||0)+amount;sh.publicCareCredit=Math.min(publicCareCap,before+amount);sh.publicCareSpent??=0;sh.publicCareVisits??=0;return sh.publicCareCredit-before;
+}
+function daily(shops,treasury,policy,priority='balanced'){
+ let tax=0,spent=0;const rows=Object.values(shops),rate={low:.05,normal:.12,high:.22}[policy.tax]??.12,budget={low:0,normal:5,high:12}[policy.services]??5;
+ const tradeAndTax=sh=>{const sales=sh.sales||0,delta=Math.max(0,sales-(sh.previousSales||0));sh.previousSales=sales;const stock=Object.values(sh.stock).reduce((a,b)=>a+b,0);sh.priceFactor=Math.max(.8,Math.min(1.2,(sh.priceFactor||1)+(delta>8?.03:stock>8?-.03:0)));const levy=Math.floor(Math.max(0,sh.cash-40)*rate);sh.cash-=levy;treasury+=levy;tax+=levy;if(root.GenesisCommerce)root.GenesisCommerce.record(sh,'tax',levy)};
+ const support=sh=>{if(!['school','clinic','library'].includes(sh.type))return;const grant=Math.min(budget,treasury);treasury-=grant;sh.cash+=grant;spent+=grant;if(root.GenesisCommerce)root.GenesisCommerce.record(sh,'grants',grant);creditCare(sh,grant);const upkeep=Math.min(2,sh.cash);sh.cash-=upkeep;treasury+=upkeep;if(root.GenesisCommerce)root.GenesisCommerce.record(sh,'maintenance',upkeep)};
+ if(priority==='health'){
+  // Collect real tax receipts before prioritizing actual clinic grants.
+  for(const sh of rows)tradeAndTax(sh);
+  for(const sh of rows.filter(sh=>sh.type==='clinic'))support(sh);
+  for(const sh of rows.filter(sh=>sh.type!=='clinic'))support(sh);
+ }else for(const sh of rows){tradeAndTax(sh);support(sh)}
  return {treasury,tax,spent};
 }
-root.GenesisCity={zones,zoneFor,preferred,accepts,daily};
+root.GenesisCity={zones,zoneFor,preferred,accepts,daily,creditCare,publicCareCap};
 })(typeof window==='undefined'?globalThis:window);
 
 // A tree is finite timber. A new planting takes ten resident-age years
@@ -183,6 +191,8 @@ root.GenesisForestry={year,maturity,timber,create,harvest,progress,validState};
  function reopen(shop,tick){const c=ensure(shop,tick),day=Math.floor(tick/144);if(c.status!=='closed'||c.lastReopenedDay===day)return false;c.status='open';c.openedAt=tick;c.badDays=0;c.lastReopenedDay=day;c.lastReviewDay=day;return true}
  function validState(data){
   for(const sh of Object.values(data.shops||{})){
+   const careKeys=['publicCareCredit','publicCareFunded','publicCareSpent','publicCareVisits'];
+   if(careKeys.some(k=>sh?.[k]!=null)&&(!sh||sh.type!=='clinic'||careKeys.some(k=>!Number.isFinite(sh[k])||sh[k]<0)||sh.publicCareCredit>GenesisCity.publicCareCap||!Number.isSafeInteger(sh.publicCareVisits)||sh.publicCareCredit+sh.publicCareSpent>sh.publicCareFunded+1e-6))return false;
    const c=sh?.commerce;if(c==null)continue;
    if(!['open','at_risk','closed'].includes(c.status)||!Number.isSafeInteger(c.openedAt)||c.openedAt<0||!Number.isSafeInteger(c.lastReviewDay)||!Number.isSafeInteger(c.badDays)||c.badDays<0||!Number.isFinite(c.lastSales)||c.lastSales<0||!c.period||[...income,...expenses,'foreignRevenue'].some(k=>!Number.isFinite(c.period[k])||c.period[k]<0)||!Array.isArray(c.history)||c.history.length>14||c.history.some(d=>!d||!['day','income','expenses','sales','foreignRevenue','cash'].every(k=>Number.isFinite(d[k])&&d[k]>=0)||!Number.isFinite(d.cashFlow))||c.closedAt!=null&&(!Number.isSafeInteger(c.closedAt)||c.closedAt<0)||!Number.isFinite(c.closedPopulation)||c.closedPopulation<0||!Number.isSafeInteger(c.lastReopenedDay))return false;
   }
@@ -198,14 +208,14 @@ root.GenesisForestry={year,maturity,timber,create,harvest,progress,validState};
  function ensure(city,legacy=false){return city.governance??={mode:legacy?'manual':'auto',priority:'balanced',lastDecisionDay:-1,reasons:[],history:[],metrics:null}}
  function measure(city,residents,shops,capacity){
   const pop=residents.length,adults=residents.filter(n=>n.age>=18&&n.age<65),stores=shops.filter(s=>s.commerce?.status!=='closed'),availableFood=city.food+(city.logistics?.warehouses||[]).reduce((n,w)=>n+w.stock.food,0);
-  return {population:pop,foodDays:pop?availableFood/(pop*2):0,health:pop?residents.reduce((n,p)=>n+p.health,0)/pop:100,hungry:residents.filter(n=>n.hunger>65).length,capacity,homeless:residents.filter(n=>!n.home).length,working:adults.filter(n=>n.job&&n.job!=='待業').length,adults:adults.length,openShops:stores.length,riskShops:shops.filter(s=>s.commerce?.status==='at_risk').length,clinics:stores.filter(s=>s.type==='clinic'&&s.owner!=null).length,schools:stores.filter(s=>s.type==='school'&&s.owner!=null).length,treasury:city.treasury};
+  return {population:pop,foodDays:pop?availableFood/(pop*2):0,health:pop?residents.reduce((n,p)=>n+p.health,0)/pop:100,careNeed:residents.filter(n=>n.health<65).length,hungry:residents.filter(n=>n.hunger>65).length,capacity,homeless:residents.filter(n=>!n.home).length,working:adults.filter(n=>n.job&&n.job!=='待業').length,adults:adults.length,openShops:stores.length,riskShops:shops.filter(s=>s.commerce?.status==='at_risk').length,clinics:stores.filter(s=>s.type==='clinic'&&s.owner!=null).length,schools:stores.filter(s=>s.type==='school'&&s.owner!=null).length,treasury:city.treasury};
  }
  function decide(metrics){
   const m=metrics,reasons=[];let tax='normal',services='normal',priority='balanced';
   if(m.treasury<Math.max(40,m.population*2)){tax='high';services='low';priority='finance';reasons.push('公庫儲備偏低，先維持必要支出')}
   else if(m.riskShops>Math.max(1,m.openShops/3)){tax='low';reasons.push('部分商鋪收支吃緊，降低稅負')}
   if(m.population&&m.foodDays<3){priority='food';reasons.push('糧食不足三天，優先農業與補給')}
-  if(m.health<65){priority='health';if(m.treasury>m.population*4)services='high';reasons.push('居民健康偏低，優先照護與診所')}
+  if(m.health<65||(m.careNeed||0)>=Math.max(1,Math.ceil(m.population*.1))){priority='health';services=m.treasury>=12?'high':'normal';reasons.push('仍有居民需要照護，依實有公庫先撥診所補助')}
   else if(m.population>=m.capacity||m.homeless>0){if(priority==='balanced')priority='housing';reasons.push('住房吃緊，優先安排住宅')}
   if(!reasons.length)reasons.push('民生與公庫平穩，維持目前基本政策');
   return {tax,services,priority,reasons};
@@ -213,7 +223,7 @@ root.GenesisForestry={year,maturity,timber,create,harvest,progress,validState};
  function apply(city,metrics,day){
   const g=ensure(city);g.metrics=metrics;if(g.mode!=='auto'||g.lastDecisionDay===day)return false;g.lastDecisionDay=day;const decision=decide(metrics);city.policy.tax=decision.tax;city.policy.services=decision.services;g.priority=decision.priority;g.reasons=decision.reasons;g.history.push({day,tax:decision.tax,services:decision.services,priority:decision.priority,reasons:decision.reasons});g.history=g.history.slice(-14);return true;
  }
- function validState(data){for(const city of Object.values(data.cities||{})){const g=city.governance;if(g==null)continue;if(!['manual','auto'].includes(g.mode)||!['balanced','food','health','housing','finance'].includes(g.priority)||!Number.isSafeInteger(g.lastDecisionDay)||g.lastDecisionDay< -1||!Array.isArray(g.reasons)||g.reasons.length>6||g.reasons.some(x=>typeof x!=='string'||x.length>300)||!Array.isArray(g.history)||g.history.length>14||g.history.some(h=>!h||!Number.isSafeInteger(h.day)||h.day<0||!['low','normal','high'].includes(h.tax)||!['low','normal','high'].includes(h.services)))return false;if(g.metrics&&Object.values(g.metrics).some(n=>!Number.isFinite(n)||n<0))return false}return true}
+ function validState(data){for(const n of data.npcs||[])if((n.publicCareVisits!=null||n.lastPublicCare!=null)&&(!Number.isSafeInteger(n.publicCareVisits)||n.publicCareVisits<1||!Number.isSafeInteger(n.lastPublicCare)||n.lastPublicCare<0||n.lastPublicCare>data.time))return false;for(const city of Object.values(data.cities||{})){const g=city.governance;if(g==null)continue;if(!['manual','auto'].includes(g.mode)||!['balanced','food','health','housing','finance'].includes(g.priority)||!Number.isSafeInteger(g.lastDecisionDay)||g.lastDecisionDay< -1||!Array.isArray(g.reasons)||g.reasons.length>6||g.reasons.some(x=>typeof x!=='string'||x.length>300)||!Array.isArray(g.history)||g.history.length>14||g.history.some(h=>!h||!Number.isSafeInteger(h.day)||h.day<0||!['low','normal','high'].includes(h.tax)||!['low','normal','high'].includes(h.services)))return false;if(g.metrics&&Object.values(g.metrics).some(n=>!Number.isFinite(n)||n<0))return false}return true}
  // Account display reads the same existing public/private funds. It never
  // exchanges resources, pays wages, creates reserves, or serializes a new ledger.
  function accountBreakdown(data,id){

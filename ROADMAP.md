@@ -632,3 +632,11 @@ NPC取資源、就近伐採及底層runtimeharvest都遵守保留；畫面不對
 功能提交[4e3c66a](https://github.com/catbluestar/my-pages/commit/4e3c66a94321ac79e8060417b73971d62f12086d)已main，正確genesis Worker成功，24來源與10既有PNG完整SHA相符，30公開Chrome全部通過。60Node／35本機Chrome＋限定CSS實景重驗／4全模型等價有完整來源收據；真43／1429人名冊、室內居民、目的地、住家工作鏡頭、公私資金／託管、存讀與390px接受。
 
 [完整公開收據](validation/citizen-observation-v025.json)。本批完成；全部成品仍11項開放。新確認公共醫療的population*4門檻超過固定世界貨幣，healthpriority卻維持low，低收入居民也缺少可支付服務；[真長測稽核](validation/public-health-policy-audit-v025.json)。下一批用實際已付款的公共補助支持照護，保留錢／庫存守恆及正常成長門檻，不加免費貨幣或直接改居民健康。正式美術仍ChatGPT，小圖短任務待新分支。
+
+## v0.26公共照護（2026-12-11，工程分支保存，完整回歸中）
+
+自治改看實際照護需求人數與可支付預算；先收既有商家維護費／真稅，再優先診所。真補助形成有上限的預付服務額度，缺款本城居民仍需真醫師、營業庫存與步行抵達，實際療程才核銷額度／私款與care，保留12小時間隔、既有需求／工作及2010G守恆。按實際額度／庫存有界安排就醫，介面顯示真需求、公費人次與居民歷史。不是憑空增加金錢／健康或免費診療庫存。
+
+純函式、密集／串流及實際Chrome舊城流程通過；真1598／1569人舊城3日對照29／23次公費照護，實際Chrome1569→1614且23次療程／23位恢復其他生活、IndexedDB與390px通過。完整62Node／36Chrome／標準季節與四全新自然長測正在跑，G13當前來源待驗，main仍v0.25。詳見validation/public-care-v026-focused.json與PUBLIC_CARE_DESIGN.md。
+
+正式美術交使用者指定Work「追加 GENESIS 東西向美術 revision」；rev06東／rev07西完整來源及24實景代表品質通過，未啟用新方向，真入口／夜間光仍待驗，H2北向一組已交辦。入口／部署／291PNG bytes保持，所有G01–G19繼續核對。

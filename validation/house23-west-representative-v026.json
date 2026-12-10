@@ -1,0 +1,173 @@
+{
+  "status": "Representative visual/source accepted; live directional access/night light and production integration pending",
+  "reviewer": "root engineering",
+  "formalArtWork": "01a2619c-4768-7942-aeef-4daf1301f760",
+  "artCommit": "bff398dc751b4af370b2f2063d946ecafa3fcc16",
+  "selfReviewCommit": "e83578fa9d04a1f024a29f18a683ba8edc8a79c0",
+  "githubNativeRefetched": true,
+  "originalsReceived": true,
+  "originalDelivery": "complete same-workspace files matched actual remote Git blobs; original bytes preserved",
+  "sourceScriptExecuted": false,
+  "manifestEnabled": false,
+  "visualFindings": [
+    "H2 and H3 full 1254-square originals and native96 and east96 independently viewed",
+    "Roofs, chimneys, porches, greenery and steps fully inside originals; only alpha1 noise reaches edges",
+    "H2 west visibly taller/narrower than east; require actual same-scale game review",
+    "H3 west chimney and porch differ; actual game identity and windows still pending"
+  ],
+  "rows": [
+    {
+      "id": "house-2-west",
+      "kind": "native",
+      "path": "art-inbox/house23-work-20261211/revision-07/house-2-west.png",
+      "size": [
+        96,
+        96
+      ],
+      "bytes": 18042,
+      "sha256": "6467bd2b5ee562fe9d4a8f008f51c1062d112f858e706602cd83f5b1afa72a54",
+      "gitBlob": "f2502fa65690a056f58943d0788ca201e841a405",
+      "edgeOrder": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ],
+      "maxEdgeAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "alphaAtLeast8Bounds": [
+        10,
+        5,
+        86,
+        91
+      ],
+      "decodedRGBABytes": 36864
+    },
+    {
+      "id": "house-2-west",
+      "kind": "original",
+      "path": "art-inbox/house23-work-20261211/revision-07/source/house-2-west-imagegen-original.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 1421975,
+      "sha256": "a085570103aa21ee122cfd2e4134d73ccd663e05f0295a0c790e026b0ea5e5b4",
+      "gitBlob": "4bac2fcb0f6c19067dfad3ffce7d2ac5269be255",
+      "edgeOrder": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ],
+      "maxEdgeAlpha": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "alphaAtLeast8Bounds": [
+        149,
+        93,
+        1077,
+        1138
+      ],
+      "decodedRGBABytes": 6290064
+    },
+    {
+      "id": "house-3-west",
+      "kind": "native",
+      "path": "art-inbox/house23-work-20261211/revision-07/house-3-west.png",
+      "size": [
+        96,
+        96
+      ],
+      "bytes": 18437,
+      "sha256": "08ac84ee4cc38b8284b452c768a3108b29e3347de32206b16ebbecfdfa1177eb",
+      "gitBlob": "a950e2f88c393909784a52c7e0f59bee75fedb8d",
+      "edgeOrder": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ],
+      "maxEdgeAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "alphaAtLeast8Bounds": [
+        6,
+        5,
+        89,
+        91
+      ],
+      "decodedRGBABytes": 36864
+    },
+    {
+      "id": "house-3-west",
+      "kind": "original",
+      "path": "art-inbox/house23-work-20261211/revision-07/source/house-3-west-imagegen-original.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 1493654,
+      "sha256": "c94f915867b478f604634f231a48ad1112e42a2558e3f87a975bad39399e5da2",
+      "gitBlob": "6bcdd6291a55f0b3d6b1dd2de091813e9d9c5ef6",
+      "edgeOrder": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ],
+      "maxEdgeAlpha": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "alphaAtLeast8Bounds": [
+        106,
+        88,
+        1125,
+        1140
+      ],
+      "decodedRGBABytes": 6290064
+    }
+  ],
+  "gameEvidence": "service-health-review-v026/art-house23/game-preview-css/report.json",
+  "gameCases": {
+    "genuinePopulations": [
+      43,
+      1429
+    ],
+    "cssPixelWidths": [
+      48,
+      72
+    ],
+    "modes": [
+      "god",
+      "human descent"
+    ],
+    "images": [
+      "original south",
+      "east candidate",
+      "west candidate"
+    ],
+    "scenes": 24,
+    "all24IndependentlyViewed": true,
+    "originalSouthEntryPreserved": true,
+    "directionalGameplayAcceptance": false
+  },
+  "visualDecision": {
+    "H2": "west narrower than east but accepted at same48/72 CSSpx scale as same ceramic-roof stone-timber family; complete door/porch/steps and material hierarchy",
+    "H3": "west chimney/porch more prominent but accepted slate/multiple-gable family; complete component outlines",
+    "overlayFollowUp": "existing nearby-market E label overlaps upper H3 image in player review; all source images complete; UI followup separate"
+  }
+}

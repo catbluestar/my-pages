@@ -511,7 +511,7 @@ function nearestShop(n,type,key){
  const listKey=city+':'+type;let entry=nearestShopLists.get(listKey);
  if(!entry||entry.shops!==shops||entry.tick!==time){const home=cities[city],neighbours=new Set(Object.values(cities).filter(c=>Math.abs(c.x-home.x)+Math.abs(c.y-home.y)<=80).map(c=>c.id));entry={shops,tick:time,ids:ofType(type).filter(id=>neighbours.has(shops[id].city||'capital'))};nearestShopLists.set(listKey,entry)}
  let best=null,score=Infinity;
- for(const id of entry.ids){const sh=shops[id];if(!shopOpen(id)||!(sh.stock[key]>0)||n.money<itemPrice(id,key))continue;const distance=Math.abs(n.x-sh.x)+Math.abs(n.y-sh.y);if((sh.city||'capital')!==city&&(distance>48||!around(sh).some(p=>reachableTiles()[p.y*W+p.x])))continue;const value=distance+itemPrice(id,key)*2;if(value<score){best=id;score=value}}
+ for(const id of entry.ids){const sh=shops[id],cost=itemPrice(id,key);if(!shopOpen(id)||!(sh.stock[key]>0)||n.money<cost&&!(key==='care'&&canUsePublicCare(n,id,cost)))continue;const distance=Math.abs(n.x-sh.x)+Math.abs(n.y-sh.y);if((sh.city||'capital')!==city&&(distance>48||!around(sh).some(p=>reachableTiles()[p.y*W+p.x])))continue;const value=distance+itemPrice(id,key)*2;if(value<score){best=id;score=value}}
  return best;
 }
 

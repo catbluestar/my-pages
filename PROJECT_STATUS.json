@@ -5,20 +5,16 @@
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
   "status": "active",
   "currentBatch": {
-    "id": "v0.25-citizen-observation",
-    "status": "complete",
-    "baseCommit": "b5182b0c50263a05bbf48557c6ca272502a2087e",
+    "id": "v0.26-public-care",
+    "status": "targetedpure/dense/stream passed; browser/realoldcomparison/full/natural/public pending",
+    "baseCommit": "470b0aadc850aa99f0b42198f37a0aab541136a7",
     "goalIds": [
-      "G06",
       "G07",
       "G10",
-      "G12",
+      "G13",
       "G18"
     ],
-    "evidence": "validation/citizen-observation-v025.json",
-    "verification": "60Node/35localChrome+scopedvisualrecheck/30publicChrome/4complete10day models;correctWorker24runtime10PNGsha",
-    "publishedCommit": "4e3c66a94321ac79e8060417b73971d62f12086d",
-    "scopeLimit": "ReadonlyUI batch accepted;11wholeproduct goals remainopen"
+    "evidence": "validation/public-care-v026-initial.json"
   },
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "items": [
@@ -1013,17 +1009,18 @@
     "setupScope": "All19requiredgoals tracked; current batch v0.24 does not complete remaining whole-product quality goals"
   },
   "activeArtReview": {
-    "status": "active; fullhandoff sentto newuserdesignated ChatGPT, firstH2/H3 artreview pending; no newPNG received",
-    "sourceCommit": "8d5420073e0a33720c7eaface57d97d81d759b7d",
-    "evidence": "validation/house23-sampling-v023.json",
-    "next": "Remaining house directions, saplings and scene consistency; formal production stays with designated ChatGPT",
-    "threadId": "6b1a8ee5-18f0-83ee-a695-2dbf0541509f",
-    "threadUserTitle": "接手專案美術",
-    "handoffEvidence": "validation/art-chat-continuation-20261210.json"
+    "status": "east/west representative visual accepted at24 actualgame scenes; directionalaccess/nightlight stillpending; H2north representative assigned",
+    "threadId": "01a2619c-4768-7942-aeef-4daf1301f760",
+    "hostId": "local",
+    "threadUserTitle": "追加 GENESIS 東西向美術 revision",
+    "sourceCommit": "bff398dc751b4af370b2f2063d946ecafa3fcc16",
+    "selfReviewCommit": "e83578fa9d04a1f024a29f18a683ba8edc8a79c0",
+    "evidence": "validation/house23-west-representative-v026.json",
+    "next": "integrate trueeast/west accesses only after technicalgates; receive H2 north body+complete porch"
   },
   "nextBatch": {
     "id": "v0.26-public-health-services",
-    "status": "isolated diagnosis confirmed; implementation pending",
+    "status": "candidate implemented, focused pure/dense/stream passed; existing-city comparison running; new full gates pending",
     "goalIds": [
       "G07",
       "G10",
@@ -1034,24 +1031,19 @@
     "scope": "Reachable healthpriority budget and real paidgrant-funded clinicalcare access; maintain currencyconservation"
   },
   "priorBatch": {
-    "id": "v0.24-town-quality",
+    "id": "v0.25-citizen-observation",
     "status": "complete",
-    "baseCommit": "6852f050676379ddedf03118bab3021b63ab2b8f",
+    "baseCommit": "b5182b0c50263a05bbf48557c6ca272502a2087e",
     "goalIds": [
-      "G01",
-      "G03",
-      "G05",
-      "G13",
+      "G06",
+      "G07",
+      "G10",
+      "G12",
       "G18"
     ],
-    "scope": [
-      "Reserve a connected small band of real mature woodland trees before automatic logging; normal forestry outside remains",
-      "Strict save/state compatibility and manual terrain/harvest/rezoning agency",
-      "Source-based forestry animation avoids pretending to chop protected trees"
-    ],
-    "evidence": "validation/urban-forest-reserve-v024.json",
-    "verification": "59Node/34localChrome/29publicChrome/26freshstandardseason/fourfreshaffectednatural1000;correctWorker+24runtime+10PNGsha",
-    "publishedCommit": "ca49c6825c11d1eb1e15a57bd06d5e4a6852acd5",
-    "scopeLimit": "This batch complete;11wholeproduct goals remainopen"
+    "evidence": "validation/citizen-observation-v025.json",
+    "verification": "60Node/35localChrome+scopedvisualrecheck/30publicChrome/4complete10day models;correctWorker24runtime10PNGsha",
+    "publishedCommit": "4e3c66a94321ac79e8060417b73971d62f12086d",
+    "scopeLimit": "ReadonlyUI batch accepted;11wholeproduct goals remainopen"
   }
 }

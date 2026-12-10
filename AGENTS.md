@@ -1,5 +1,9 @@
 # GENESIS — Codex 專案指引
 
+## 2026-12-11最新正式美術工作指定（優先於舊ChatGPT目的地）
+
+使用者明確指定「追加 GENESIS 東西向美術 revision 都給這個對話製作」。已查得為本機Work `01a2619c-4768-7942-aeef-4daf1301f760`，之後全部正式美術交此工作；根工程對話只做程式、整合與驗收，不自行繪正式圖。此最新明確指定取代先前ChatGPT-only目的地限制，無須再次確認同一分工。停止向舊ChatGPT／程式專案發想發新工作。新Work已交rev06東向JSON與rev07兩西向／完整ImageGen原稿6檔，工程已實收匹配Gitblob但未品質啟用。後續代表稿先驗後擴，完整來源保留、每批提交／讀回／續接點；來源與最新進度見validation/art-work-intake-20261211.json。
+
 ## 2026-12-10 最新正式美術對話（使用者指定，優先於下方歷史）
 
 正式美術之後一律交 ChatGPT「接手專案美術」：https://chatgpt.com/c/6b1a8ee5-18f0-83ee-a695-2dbf0541509f 。使用者已提供此新對話並授權後續美術任務傳送；原「圖書館素材上傳驗證」已達對話上限，停止傳送新任務，原稿與舊證據仍保留。禁止向「程式專案發想」發新指令；正式美術分工沒有改給Codex。最新完整交接及待件見art-review/requests/art-continuation-20261210.md，實際送達文字見art-review/requests/art-handoff-message-20261210.txt。
