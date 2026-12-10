@@ -1,0 +1,183 @@
+{
+  "schema": "GENESIS-house3-north-representative-v1",
+  "status": "ART_REPRESENTATIVE_PENDING_ENGINEERING",
+  "orientation": "north",
+  "coordinateSystem": "PNG-local [x,y], zero-based top-left. Points are approximate. Anchor uses the canvas edge.",
+  "entryOffset": [
+    0,
+    -1
+  ],
+  "imageGenReferences": [
+    {
+      "direction": "east",
+      "path": "art-review/polish-v021/houses/revision-05/house-3-east.png",
+      "gitBlob": "00b8bfc74680c29c0a3e90547e2a00339e9d92a8",
+      "sha256": "e028b16e72fc1c9163b7663ac4d4e402d495d55d7ac76b61cc1d82307780fc1c"
+    },
+    {
+      "direction": "west",
+      "path": "art-review/polish-v021/houses/revision-07/house-3-west.png",
+      "gitBlob": "a950e2f88c393909784a52c7e0f59bee75fedb8d",
+      "sha256": "08ac84ee4cc38b8284b452c768a3108b29e3347de32206b16ebbecfdfa1177eb"
+    }
+  ],
+  "assets": [
+    {
+      "role": "body",
+      "native": {
+        "path": "art-review/polish-v021/houses/revision-11/house-3-north.png",
+        "size": [
+          96,
+          96
+        ],
+        "mode": "RGBA",
+        "bytes": 17520,
+        "sha256": "550c8d68452e035d68b42a23307ffdeb9e9c2dc0cf529a6ece1e6593afbb9b98",
+        "gitBlob": "c75f449025ab4c7334b3b60ea28f9d3b82c5b7e5",
+        "alphaBBoxExclusive": [
+          5,
+          8,
+          91,
+          91
+        ]
+      },
+      "source": {
+        "path": "art-review/polish-v021/houses/revision-11/source/house-3-north-imagegen-original.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "bytes": 1283938,
+        "sha256": "8f9dfcbbada0cd7ef46782f968343159a34af59b7101bf1c1a3d7d8fc408f4b7",
+        "gitBlob": "05d59cff33b48bf795c9f847d828db14796fac28",
+        "alpha8BBoxExclusive": [
+          155,
+          132,
+          1095,
+          1043
+        ]
+      }
+    },
+    {
+      "role": "rearPorch",
+      "native": {
+        "path": "art-review/polish-v021/houses/revision-11/house-3-north-rear-porch.png",
+        "size": [
+          96,
+          96
+        ],
+        "mode": "RGBA",
+        "bytes": 3718,
+        "sha256": "02e57f85bbcaee98751c40739415d52f5164c471a5bceb53a4094f8fe5938760",
+        "gitBlob": "98ca9ac25fa45b32468fd97e76e4696516dd62a5",
+        "alphaBBoxExclusive": [
+          32,
+          56,
+          64,
+          91
+        ]
+      },
+      "source": {
+        "path": "art-review/polish-v021/houses/revision-11/source/house-3-north-rear-porch-imagegen-original.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "bytes": 526258,
+        "sha256": "84e5dd846218019dfd42f734f0f9ccafc119e8f6b6226283e3dfc6631fe80dd6",
+        "gitBlob": "0fc51d0bf0dedf7d83af31754f34d76db618326e",
+        "alpha8BBoxExclusive": [
+          330,
+          396,
+          908,
+          1035
+        ]
+      }
+    }
+  ],
+  "body": {
+    "anchor": [
+      48,
+      96
+    ],
+    "doorPoint": null,
+    "doorStepPoint": null,
+    "windowPoints": [
+      [
+        29,
+        49
+      ],
+      [
+        54,
+        52
+      ],
+      [
+        76,
+        43
+      ],
+      [
+        80,
+        56
+      ],
+      [
+        28,
+        75
+      ],
+      [
+        55,
+        75
+      ],
+      [
+        77,
+        72
+      ]
+    ],
+    "chimneyMouth": [
+      39,
+      11
+    ],
+    "visualReview": "灰藍板岩、左右重疊山牆、石造下層與木構上層均可見；七組亮窗與一座開口石煙囪可辨。96×96 輪廓為 86×83，東向 86×82、西向 83×86。兩組山牆顯得更正面且窗面較整齊，旋轉時的量體一致性待實景驗收。"
+  },
+  "rearLayer": {
+    "anchor": [
+      48,
+      96
+    ],
+    "suggestedRelativeWorldTile": [
+      0,
+      -1
+    ],
+    "doorPoint": [
+      47,
+      75
+    ],
+    "doorStepPoint": [
+      45,
+      87
+    ],
+    "lanternPoint": [
+      35,
+      73
+    ],
+    "windowPoints": [],
+    "chimneyMouth": null,
+    "drawOrderSuggestion": [
+      "rearPorch",
+      "resident",
+      "body"
+    ],
+    "placement": "Door and step points are local annotations of the porch PNG. The logical north entrance is the world tile (0,-1) relative to the building. Compute projection, screen offset, resident alignment and occlusion in-engine.",
+    "visualReview": "32×35 輪廓，板岩棚頂、低矮木柱、門扇、門燈、平台與完整階梯可辨，四邊留透明畫布。"
+  },
+  "preparation": "Two independent ImageGen originals, copied byte-for-byte. For the 96px derivatives only, clear alpha 1–7, crop and fit body to 86×86 and porch to 32×38 using Lanczos, center horizontally and place bottom at y=90. Both originals and derivatives fully decoded and visually reviewed. Meaningful contours remain within all four edges.",
+  "continuation": {
+    "next": "工程驗收 H3 北向屋身量體及後門廊深度、遮擋、腳底對門、碰撞與夜間光效，再接續待辦。",
+    "pending": [
+      "商店方向",
+      "幼樹",
+      "人物冬裝"
+    ]
+  }
+}
