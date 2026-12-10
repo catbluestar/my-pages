@@ -1,0 +1,92 @@
+{
+  "status": "observed; product quality review pending",
+  "sourceSHA256": {
+    "js/interface.js": "b0b3e627250a81a2a54a272a83c0b1f256ad160c160fba9e2090f3b2c655fd1f",
+    "js/clock.js": "a50a15c28173f24db14f345a0a59c88a164f437f032a944d824ea4862a48e83c",
+    "js/regions.js": "bac29aab3f91a86de6ea728d2d31f63e5cf6623e64436091957c8bd3e637d397",
+    "js/game.js": "a5002fd6f10f62d8693bb7aebcc1db2648fa38b2c4a533b5f1d8517d4585b378",
+    "js/civilization.js": "b7b4251694776d0ef01c5cf2ef47d37c25e940588b48530ae035506baa3dfd38",
+    "js/city.js": "2f9441d043d06b32d4bf0cc68dadca997c224c68add58b95087ef3630019a900",
+    "js/player-life.js": "5a626287a176a9b522a63a1ce20b7243cbb7d685635802621449b947ab5771ba",
+    "js/simulation.js": "95d50ce7fa9a5ff667e36dfaef23a9d325796ed8250c212cbf1a4b8f0c961d54",
+    "js/render.js": "4c59cea8fcef74d53cac3b24d81f03e54962b87c9973bceec87e696561005e4c",
+    "js/economy.js": "e9aa59fbf49d1cc37a504b2d24da6fe894f739f3c969a8bc9adc4a2713a8f026",
+    "js/world-index.js": "042c53918f270ac06782d59935901f1e6cf24679903fe477fdd39bda79429bdf",
+    "js/chunks.js": "c296a95c726f7f16db964c7193f5736091c6b9735b30a4198af9e65c68f3b5c4",
+    "js/village.js": "64687ce62c0c54e50dd4301fea6e7db7e1a8defde4276ddcef8a582a551b6d4b",
+    "js/motion.js": "5ff0d9fe550d37ca969a34ceb8a1911954b87a05119c01d720accbdbfc515002",
+    "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/scenes.js": "22f0bb4be2f2322ebbf8da3b18c96a42917ba3e15d5113a1c0089057d5e20d5e",
+    "js/input.js": "3e35e8f3863b464fc773bb8334820ed3d39835da6e8ff11006a1e4f9138ed0ba",
+    "js/storage.js": "f4f9df60fa9899ac725e09974fa3dc685f5ebd7b48cb1b900ee2ef6e1d0b06ee",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "assets/manifest.js": "bb714840bae6e68779d06a64f5436b883e47b40277f3d3653f81d0f1558d314d",
+    "styles/game.css": "04217a1923a371ea1a4b9e9996ef89798a4b775c9d8d7cd9f3cba47295fc28c4",
+    "index.html": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76"
+  },
+  "reports": [
+    {
+      "id": "normal43",
+      "scope": "Real saved world, three fullgame days; hourly public/private ledgers; no funding, policy or NPC injection",
+      "input": "town-polish-review-v024/normal-four-forms/woodland-seed-12/normal-village-save.json",
+      "saveSHA256": "9400c6a8467762fb4d29012d012ed52d0326e579b254c833d2c100c22dd0e757",
+      "elapsedMinutes": 4320,
+      "initialPopulation": 43,
+      "finalPopulation": 60,
+      "initialTreasury": 39,
+      "finalTreasury": 53,
+      "minTreasury": 0,
+      "maxTreasury": 112,
+      "recoveredAfterZero": true,
+      "initialFinance": {
+        "externalGold": 0,
+        "exportRevenue": 36,
+        "constructionWages": 40
+      },
+      "finalFinance": {
+        "externalGold": 0,
+        "exportRevenue": 36,
+        "constructionWages": 160
+      },
+      "cashAtEverySample": 2010,
+      "exactUnobservedWorldEqual": true,
+      "worldRNGUnchanged": true,
+      "valid": true
+    },
+    {
+      "id": "legacy1420",
+      "scope": "Real saved world, three fullgame days; hourly public/private ledgers; no funding, policy or NPC injection",
+      "input": "frontier-forestry-review/natural-final/seed-2/natural-1000-save.json",
+      "saveSHA256": "42a9b377ded7ed617779e0867ac2a97cfb0c123a3a98cf3285812db2b5f19e50",
+      "elapsedMinutes": 4320,
+      "initialPopulation": 1429,
+      "finalPopulation": 1474,
+      "initialTreasury": 0,
+      "finalTreasury": 28,
+      "minTreasury": 0,
+      "maxTreasury": 40,
+      "recoveredAfterZero": true,
+      "initialFinance": {
+        "externalGold": 0,
+        "exportRevenue": 16,
+        "constructionWages": 160
+      },
+      "finalFinance": {
+        "externalGold": 0,
+        "exportRevenue": 16,
+        "constructionWages": 160
+      },
+      "cashAtEverySample": 2010,
+      "exactUnobservedWorldEqual": true,
+      "worldRNGUnchanged": true,
+      "valid": true
+    }
+  ],
+  "limits": [
+    "Threegame-day observations are not a complete long-term finance balance acceptance",
+    "No funding or policy injection; public/private aggregate2010 at everyhour; exact unobserved model and RNG equal",
+    "Legacy sample actual imported population1429; label legacy1420 was an internal historical tag, not an exact population claim"
+  ]
+}
