@@ -6,7 +6,7 @@
   "status": "active",
   "currentBatch": {
     "id": "v0.25-citizen-observation",
-    "status": "local_complete; correctWorker andpublic30Chrome pending",
+    "status": "complete",
     "baseCommit": "b5182b0c50263a05bbf48557c6ca272502a2087e",
     "goalIds": [
       "G06",
@@ -16,7 +16,9 @@
       "G18"
     ],
     "evidence": "validation/citizen-observation-v025.json",
-    "verification": "60Node/35localChrome+scopedvisualrecheck/4complete10day models; all291PNG preserved"
+    "verification": "60Node/35localChrome+scopedvisualrecheck/30publicChrome/4complete10day models;correctWorker24runtime10PNGsha",
+    "publishedCommit": "4e3c66a94321ac79e8060417b73971d62f12086d",
+    "scopeLimit": "ReadonlyUI batch accepted;11wholeproduct goals remainopen"
   },
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "items": [
@@ -923,14 +925,14 @@
   "goalReviewScope": "2026-12-05唯讀核對本串／保存設計／main449a82f及正式站24來源；新43人村莊與真1420人舊城實景。區分已實作、品質差距、待驗與明確暫緩案，不虛構完成百分比。",
   "publicVerification": {
     "status": "passed",
-    "commit": "ca49c6825c11d1eb1e15a57bd06d5e4a6852acd5",
+    "commit": "4e3c66a94321ac79e8060417b73971d62f12086d",
     "url": "https://genesis.catbluestar0416.workers.dev/",
     "runtimeSHA256Files": 24,
     "newFormalPNG": 0,
     "preservedPNG": 10,
-    "chromePrograms": 29,
+    "chromePrograms": 30,
     "correctWorkerBuild": "success",
-    "evidence": "validation/urban-forest-reserve-v024.json"
+    "evidence": "validation/citizen-observation-v025.json"
   },
   "updatedAt": "2026-12-11",
   "proposals": [
@@ -1020,21 +1022,16 @@
     "handoffEvidence": "validation/art-chat-continuation-20261210.json"
   },
   "nextBatch": {
-    "id": "remaining-product-quality",
-    "status": "continue afterthis release",
+    "id": "v0.26-public-health-services",
+    "status": "isolated diagnosis confirmed; implementation pending",
     "goalIds": [
-      "G01",
-      "G03",
-      "G04",
-      "G05",
-      "G06",
       "G07",
-      "G09",
       "G10",
-      "G11",
-      "G12",
-      "G14"
-    ]
+      "G13",
+      "G18"
+    ],
+    "evidence": "validation/public-health-policy-audit-v025.json",
+    "scope": "Reachable healthpriority budget and real paidgrant-funded clinicalcare access; maintain currencyconservation"
   },
   "priorBatch": {
     "id": "v0.24-town-quality",

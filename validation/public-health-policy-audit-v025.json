@@ -1,0 +1,53 @@
+{
+  "status": "confirmed policy threshold/affordability gap; remediation notimplementedyet",
+  "reviewDate": "2026-12-11",
+  "sourceRuntime": "GENESIS_CITIZEN_UI_FROZEN_SOURCE.json",
+  "sourceRules": [
+    "GenesisCivic.decide sets serviceshigh for health<65 only iftreasury>population*4; finance branch already sets low",
+    "nearestShop already checks actual affordability; do not invent a missing affordability guard",
+    "Publicgrant currently keeps clinics funded but resident must still pay privatecare price"
+  ],
+  "evidence": [
+    {
+      "seed": 13,
+      "source": "town-polish-review-v024/natural/woodland-13/natural-1000-save.json",
+      "sourceSHA256": "95db59f63d088741d92bce81261d54b7ef5ee6483b618592620932d9ceeee848",
+      "population": 1598,
+      "meanHealth": 52.591874217760804,
+      "lowHealth": 912,
+      "lowHealthWithoutCoins": 899,
+      "withoutCoat": 1588,
+      "healthPriority": "health",
+      "serviceLevel": "low",
+      "treasury": 67,
+      "highServiceCashRequired": 6392,
+      "worldCash": 2010,
+      "clinics": 15
+    },
+    {
+      "seed": 15,
+      "source": "town-polish-review-v024/natural/woodland-15/natural-1000-save.json",
+      "sourceSHA256": "a0a9a58edca0d102f58d54c000602aa51f10d22c4e9591bb145082c476abbcb4",
+      "population": 1569,
+      "meanHealth": 53.394987253016126,
+      "lowHealth": 842,
+      "lowHealthWithoutCoins": 825,
+      "withoutCoat": 1559,
+      "healthPriority": "health",
+      "serviceLevel": "low",
+      "treasury": 0,
+      "highServiceCashRequired": 6276,
+      "worldCash": 2010,
+      "clinics": 15
+    }
+  ],
+  "limits": [
+    "Growththrough1000 remains accepted; this is unresolvedhealth/publicservice quality underG07/G10",
+    "Lowhealth causes beyond policy/cash may include winterclothes/age; do not attributeall to one rule without controlled comparison"
+  ],
+  "proposedScope": [
+    "Replace unreachable perpopulation cash threshold with actual available publicservice budget andhealthpriority",
+    "Use actual paid clinic grants to fund limited, staffed, real-stock publiccare for needy residents; spend each funded entitlement once, no new money",
+    "Validate conservation, cooldowns, legacy saves, actual walk/return-work, andfresh affectednatural1000 beforemain"
+  ]
+}

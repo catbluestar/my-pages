@@ -715,3 +715,10 @@ NPC取資源、就近伐採及底層runtimeharvest都遵守保留；畫面不對
 60Node／35真本機Chrome、3密集＋1串流各10日全模型精確等價通過；完整世界及logs只排除gameVersion。保留已接受v0.24四組自然長測與26標準季節證據並明示沿用，另有本輪真UI120日1587人。新搜尋欄對比及資訊換行在完整回歸後作限定選擇器修整，已保留舊全回歸CSS來源，重新驗證受影響43／1429人與390px流程；沒有重跑無關重型測試。全部291PNG、index與部署保持。
 
 [完整本機證據](validation/citizen-observation-v025.json)。主線／正確Worker／30公開Chrome仍待驗。G06／G07／G10／G12只是本輪改善，完整成品仍11項開放；美術由使用者指定ChatGPT接續，小圖短任務已備。
+
+
+### v0.25正式發布與完整公開驗收（2026-12-11）
+
+功能提交[4e3c66a](https://github.com/catbluestar/my-pages/commit/4e3c66a94321ac79e8060417b73971d62f12086d)已main，正確genesis Worker成功，24來源與10既有PNG完整SHA相符，30公開Chrome全部通過。60Node／35本機Chrome＋限定CSS實景重驗／4全模型等價有完整來源收據；真43／1429人名冊、室內居民、目的地、住家工作鏡頭、公私資金／託管、存讀與390px接受。
+
+[完整公開收據](validation/citizen-observation-v025.json)。本批完成；全部成品仍11項開放。新確認公共醫療的population*4門檻超過固定世界貨幣，healthpriority卻維持low，低收入居民也缺少可支付服務；[真長測稽核](validation/public-health-policy-audit-v025.json)。下一批用實際已付款的公共補助支持照護，保留錢／庫存守恆及正常成長門檻，不加免費貨幣或直接改居民健康。正式美術仍ChatGPT，小圖短任務待新分支。
