@@ -28,6 +28,7 @@ function validState(d){
  if(root.GenesisForestry&&!root.GenesisForestry.validState(d))return false;
  if(root.GenesisUrban&&!root.GenesisUrban.validState(d))return false;
  if(root.GenesisChronicle&&!root.GenesisChronicle.validState(d))return false;
+ if(root.GenesisAnimal&&!root.GenesisAnimal.validState(d))return false;
  if(typeof validPioneeringState==='function'&&!validPioneeringState(d))return false;
  if(!d.cities)return true;
  if(!d.cities.capital||typeof d.cities!=='object'||!Array.isArray(d.caravans))return false;

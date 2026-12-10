@@ -5,22 +5,18 @@
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
   "status": "active",
   "currentBatch": {
-    "id": "v0.22-building-doors-and-facades",
-    "status": "local full passed; public pending",
-    "baseCommit": "c781fd0a87687c844458a796fe28abfab4b004c5",
+    "id": "v0.23-animal-descent",
+    "status": "in_progress; core targeted passed; formal art and full release pending",
+    "baseCommit": "0b4fafe37c21d8a21696e5a2a6967b7b71410c81",
     "goalIds": [
+      "G19",
       "G01",
-      "G03",
       "G08",
       "G13",
+      "G15",
       "G18"
     ],
-    "scope": [
-      "shared physical doors for NPC/indoor presence/E/guide, full-footprint house interaction",
-      "accepted original imagegen facade integration with whole native bytes and source-based light positions",
-      "north porch as independent depth object; unaccepted directions remain gated"
-    ],
-    "evidence": "validation/building-entrances-v022.json"
+    "evidence": "validation/animal-descent-v023-initial.json"
   },
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "items": [
@@ -927,13 +923,13 @@
   "goalReviewScope": "2026-12-05唯讀核對本串／保存設計／main449a82f及正式站24來源；新43人村莊與真1420人舊城實景。區分已實作、品質差距、待驗與明確暫緩案，不虛構完成百分比。",
   "publicVerification": {
     "status": "passed",
-    "scope": "v0.21.1 scene/trim/narrow-view and preserved existing game",
-    "commit": "b8becdb2847201fef6fa903146389b9dc3f2f669",
+    "commit": "0b4fafe37c21d8a21696e5a2a6967b7b71410c81",
     "url": "https://genesis.catbluestar0416.workers.dev/",
     "runtimeSHA256Files": 24,
-    "chromePrograms": 23,
+    "newFormalPNGBytes": 4,
+    "chromePrograms": 25,
     "correctWorkerBuild": "success",
-    "evidence": "validation/interior-readability-v0211.json"
+    "evidence": "validation/building-entrances-v022.json"
   },
   "updatedAt": "2026-12-10",
   "proposals": [
@@ -1022,5 +1018,23 @@
     "status": "authorized; implementation next",
     "authorization": "User explicitly requested actual animal descent on2026-12-10",
     "document": "ANIMAL_DESCENT_PROPOSAL.md"
+  },
+  "priorBatch": {
+    "id": "v0.22-building-doors-and-facades",
+    "status": "complete v0.22 batch; overall goals and animal v0.23 active",
+    "baseCommit": "c781fd0a87687c844458a796fe28abfab4b004c5",
+    "goalIds": [
+      "G01",
+      "G03",
+      "G08",
+      "G13",
+      "G18"
+    ],
+    "scope": [
+      "shared physical doors for NPC/indoor presence/E/guide, full-footprint house interaction",
+      "accepted original imagegen facade integration with whole native bytes and source-based light positions",
+      "north porch as independent depth object; unaccepted directions remain gated"
+    ],
+    "evidence": "validation/building-entrances-v022.json"
   }
 }

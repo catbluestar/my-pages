@@ -1,14 +1,14 @@
 # GENESIS 開發續接點
 
-更新：2026-12-10T18:07:40.747365+08:00。[目前快照](checkpoints/2026-12-10-180740-v022-all-local-passed-animal-authorized.json)。
+動物降臨v0.23進行中；v0.22已合main0b4fafe，正確Worker24來源+4PNG通過，公開Chrome續跑。
 
-v0.21美術檢查與顯示修正進行中；延續既有遊戲，保留入口、部署、原PNG與舊世界。動物降臨仍為備案。
+[目前快照](checkpoints/2026-12-10-182854-v023-normal-43-journey-verified.json)
 
-- 已驗證：56Node and30localChrome passed
-- 已驗證：26standard/seasonal model samples passed
-- 已驗證：4fresh natural1000 samples allpassed,120/151/120/144 elapsed days and >=30postthreshold hold
-- 已驗證：Frozen24source and272PNG unchanged; index/deployment/original261PNG preserved
+- 已驗證：Dense and streamed full five-wish fixtures; unique bread and no inventory leakage
+- 已驗證：Normal43 genuine import/UI: duck selection, movement, take/return, swimming/shore
+- 已驗證：Water-save/export/reopen exact player and2010G;390px held pointer moved3cells, overflow0
+- 已驗證：81new action frames received and examined; north carry occlusion refinement required; no rejected assets enabled
 
-下一步：發布v0.22並驗正確Worker／公開Chrome；獨立工作樹接續實作G19鴨子降臨，正式圖已交指定ChatGPT。
+下一步：保存已驗工程到GitHub工程分支；接收ChatGPT背向叼物精修，動畫整合與完整回歸／公開驗收；接續住宅nearest等原美術未完成項。
 
-整體美術品質仍開放；正式修稿由指定ChatGPT製作。每批保存／提交後必須繼續未完部分，不等待重複指令。
+整體美術與其他成品目標依PRODUCT_GOALS保持開放，發布一批後仍接續。

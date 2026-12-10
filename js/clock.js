@@ -28,7 +28,7 @@
 })(typeof window === 'undefined' ? globalThis : window);
 
 // Runtime adapter: extracted without changing function bodies or shared state.
-function advanceMinute(){advanceCaravans();minutePart++;if(minutePart===10){minutePart=0;minuteDriven=true;try{step()}finally{minuteDriven=false}}else{if(weatherOverride&&minutes()>=weatherOverride.until)updateWeather();travel()}expirePlayerContract()}
+function advanceMinute(){advanceCaravans();minutePart++;if(minutePart===10){minutePart=0;minuteDriven=true;try{step()}finally{minuteDriven=false}}else{if(weatherOverride&&minutes()>=weatherOverride.until)updateWeather();travel()}updateAnimalMinute();expirePlayerContract()}
 
 async function jumpDays(days){
  await waitForSimulation();if(jumping||transitioning||mode!=='god'||!Number.isInteger(days)||days<1||days>90)return false;
@@ -66,5 +66,5 @@ async function advanceMinuteAsync(){
  if(minutePart!==9){advanceMinute();return}
  advanceCaravans();minutePart=0;minuteDriven=true;simulationBusy=true;const ownsLock=!jumping;if(ownsLock)setSimulationLock(true);const started=performance.now();
  try{const iterator=simulationSteps();let complete=false;while(!complete){const start=performance.now();do{complete=iterator.next().done}while(!complete&&performance.now()-start<8);if(!complete){if(jumping)await yieldSimulationTask();else await new Promise(resolve=>setTimeout(resolve,0))}}}
- finally{simulationStats.lastTickWallMs=performance.now()-started;currentCityTier='near';routinePlanning=true;minuteDriven=false;simulationBusy=false;if(ownsLock)setSimulationLock(false);clockScheduler.reset();expirePlayerContract()}
+ finally{simulationStats.lastTickWallMs=performance.now()-started;currentCityTier='near';routinePlanning=true;minuteDriven=false;simulationBusy=false;if(ownsLock)setSimulationLock(false);clockScheduler.reset();updateAnimalMinute();expirePlayerContract()}
 }

@@ -86,8 +86,8 @@ function toggleWorldMode() {
   if(jumping||transitioning||simulationBusy)return false;
   if(room)return leaveShop(true);
   if(mode==='player')return cameraTransition('ascent','返回上帝視角',godCamera||{x:player.x,y:player.y,z:.85},restoreGodView);
-  const landing=playerLanding();if(!landing){playerMessage('目前沒有可降臨的通路，請先整理陸地或道路。');return false}
-  const originalCamera={...cam};player.x=landing.x;player.y=landing.y;motion.reset();
+  const landing=animalLanding();if(!landing){playerMessage('目前沒有可降臨的通路，請先整理陸地或道路。');return false}
+  const originalCamera={...cam};player.x=landing.x;player.y=landing.y;if(animalActive())animalSetPosition();motion.reset();
   const landingCamera={x:player.x+.5,y:player.y+.5,z:playerViewZoom()};
   return cameraTransition('descent','降臨 · '+(cities[cityAt(player.x,player.y)]?.name||'世界'),landingCamera,()=>{
     godCamera=originalCamera;
@@ -139,6 +139,7 @@ function shopEntryInfo(id=playerShopTarget()){
  return {id,name,open,label:open?'E 進入 · '+name:name+' · '+(closed?'停業整頓':ill?'店主休養':'打烊'),message:open?'按 E 進入'+name+'，到櫃台前再按 E 交易。':closed?name+'停業整頓中，請到經濟分頁查看營運原因。':ill?name+'店主正在病中休養，暫停營業。':name+'已打烊，營業時間 '+hours+'。'};
 }
 async function enterShop(id){
+ if(animalActive()){animalFeedback('鴨子在室外探索；可以在店門前叼起或歸還麵包。');return false}
  const sh=shops[id];if(mode!=='player'||room||!sh||!Number.isFinite(playerShopDistance(sh))||jumping||transitioning)return false;
  const entry=shopEntryInfo(id);if(!entry.open){note(entry.message);$('hint').textContent=entry.message;return false}
  return sceneTransition('進入 · '+def(id).name,()=>{room={id,x:9,y:10};roomMessage='';note('降臨者進入'+def(id).name)});
