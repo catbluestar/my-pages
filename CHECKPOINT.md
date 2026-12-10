@@ -1,15 +1,14 @@
 # GENESIS 開發續接點
 
-更新：2026-12-06T18:06:08.375247+08:00。[目前快照](checkpoints/2026-12-06-180608-v022-56node-and-four-facades-frozen.json)。
+更新：2026-12-10T18:07:40.747365+08:00。[目前快照](checkpoints/2026-12-10-180740-v022-all-local-passed-animal-authorized.json)。
 
 v0.21美術檢查與顯示修正進行中；延續既有遊戲，保留入口、部署、原PNG與舊世界。動物降臨仍為備案。
 
-- 已驗證：凍結v0.22.0的全部56Node程式通過，包括新入口、全四向真居民行走、8192稀疏查詢、既有帳目與完整刻
-- 已驗證：house-1新3本體／1完整門廊本機審查通過；原south與261既有PNG／index／部署保護保持
-- 已驗證：北門廊在正常屋頂內，真門檻時透視0.35並還原；獨立深度porch→resident→body，原浮空投影退回
-- 已驗證：真Chrome已通過新入口／方向／木框／導覽／WASD及真1420人完整付款保存旅程，完整30套仍進行中
-- 已驗證：第一個正常seed經過90日自然達千，持續觀察30日中；不是自然千人最終通過
+- 已驗證：56Node and30localChrome passed
+- 已驗證：26standard/seasonal model samples passed
+- 已驗證：4fresh natural1000 samples allpassed,120/151/120/144 elapsed days and >=30postthreshold hold
+- 已驗證：Frozen24source and272PNG unchanged; index/deployment/original261PNG preserved
 
-下一步：以工程分支保存此凍結／已驗部分；main保持舊正式版。繼續完整Chrome與26模型／四組120日自然千人，全部門檻通過再合main及正確Worker公開驗收。指定ChatGPT的house2／3代表稿在獨立inbox審查，不改凍結來源；發布後繼續全部美術缺口。
+下一步：發布v0.22並驗正確Worker／公開Chrome；獨立工作樹接續實作G19鴨子降臨，正式圖已交指定ChatGPT。
 
 整體美術品質仍開放；正式修稿由指定ChatGPT製作。每批保存／提交後必須繼續未完部分，不等待重複指令。

@@ -6,7 +6,7 @@
   "status": "active",
   "currentBatch": {
     "id": "v0.22-building-doors-and-facades",
-    "status": "in_progress; local targeted passed; full release gates pending",
+    "status": "local full passed; public pending",
     "baseCommit": "c781fd0a87687c844458a796fe28abfab4b004c5",
     "goalIds": [
       "G01",
@@ -20,7 +20,7 @@
       "accepted original imagegen facade integration with whole native bytes and source-based light positions",
       "north porch as independent depth object; unaccepted directions remain gated"
     ],
-    "evidence": "validation/building-entrances-v022-initial.json"
+    "evidence": "validation/building-entrances-v022.json"
   },
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "items": [
@@ -935,7 +935,7 @@
     "correctWorkerBuild": "success",
     "evidence": "validation/interior-readability-v0211.json"
   },
-  "updatedAt": "2026-12-06T17:42:00.007343+08:00",
+  "updatedAt": "2026-12-10",
   "proposals": [
     {
       "id": "future_letters",
@@ -966,7 +966,7 @@
     {
       "id": "animal_descent",
       "title": "動物降臨 城鎮裡的一隻鴨",
-      "status": "deferred by explicit user instruction; do not implement until user reactivates",
+      "status": "activated by user2026-12-10; implementation and validation pending",
       "document": "ANIMAL_DESCENT_PROPOSAL.md",
       "authorizedForImplementation": false,
       "scopeGuard": "僅備案；禁止本輪程式／素材製作或啟用"
@@ -1016,5 +1016,11 @@
     "sourceCommit": "da0991f96530b5a5577e168e6413524eb7118170",
     "evidence": "validation/house-imagegen-v021-pre-review.json",
     "next": "creator final review and west/north, logical doorway and lighting/occlusion integration"
+  },
+  "nextBatch": {
+    "id": "v0.23-animal-descent",
+    "status": "authorized; implementation next",
+    "authorization": "User explicitly requested actual animal descent on2026-12-10",
+    "document": "ANIMAL_DESCENT_PROPOSAL.md"
   }
 }

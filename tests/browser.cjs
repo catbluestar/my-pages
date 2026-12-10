@@ -119,7 +119,7 @@ const {pathToFileURL}=require('node:url');const path=require('node:path');
  await page.evaluate(()=>{
    init({terrainVersion:4});paused=true;time=59;
    for(const n of npcs){n.age=25;n.shop=null;n.energy=100;n.hunger=0;n.health=100;n.personality='social'}
-   const a=npcs[0],b=npcs[1];a.personality=b.personality='family';a.action=b.action='返家陪伴家人';b.home={...a.home};a.x=a.home.x-1;a.y=a.home.y;b.x=a.home.x;b.y=a.home.y+1;
+   const a=npcs[0],b=npcs[1];a.personality=b.personality='family';a.action=b.action='返家陪伴家人';b.home={...a.home};const familyDoor=buildingAccess(a.home).entry;a.x=b.x=familyDoor.x;a.y=b.y=familyDoor.y;
    step();refresh();draw();
  });
  assert.equal(await page.evaluate(()=>npcs[0].routine),'family');assert.equal(await page.evaluate(()=>npcs[0].familyBond),1,JSON.stringify(await page.evaluate(()=>({seed,time,minutePart,weather,a:npcs[0],b:npcs[1],homes:[...villageHomes].map(([key,list])=>({key,ids:list.map(n=>n.id)}))}))));

@@ -20,7 +20,7 @@ def main():
     identifiers = [match[1] for match in headings]
     if len(identifiers) != len(set(identifiers)):
         errors.append('Duplicate required goal IDs')
-    for number in range(1, 19):
+    for number in range(1, 20):
         if f'G{number:02}' not in identifiers:
             errors.append(f'Missing existing goal G{number:02}; do not delete goals to close the project')
     for index, match in enumerate(headings):

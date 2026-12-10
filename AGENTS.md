@@ -300,3 +300,8 @@ buildingAccess僅從真footprint、可通行入口與已接受的manifest朝向�
 新增朝向需enabled與qualityAccepted；有rearLayer的本體必須整組通過，不能留下缺門邏輯。完整來源與source window點分張核對，frame仍取整張PNG。North的邏輯入口在北格，rearLayer.offset只是圖像投影；深度依真入口，順序門廊→居民→主屋。北門廊應藏於屋頂後，到門檻時依原revealCanopy淡化屋頂，離開恢復；不可把完整門廊直移一格而凸成屋頂高塔。
 
 本輪改變真實行走／到達規則，必須新跑自然人口與季節／多seed，不能沿用全模型等價冒稱；G13當前來源在新資料前保持待驗。自然建設的原南側付費街巷仍保留，正常多朝向選址待升級房型／商鋪圖組與通路整批驗，不把本次4PNG或fixture當成全部G03完成。測試用beforeReady只可為明載素材rehearsal設定前置條件；完整回歸的嚴格ready／waiting=0與無略過規則不變。
+
+
+## 2026-12-10動物降臨啟動
+
+使用者已明確要求實際加入動物降臨，優先於本檔與其他文件所有舊「僅備案／不得啟動」文字。按ANIMAL_DESCENT_PROPOSAL的鴨子完整循環及PRODUCT_GOALS G19實作、測試、提交與公開驗收；正式美術仍只交指定ChatGPT，保留原人類操作／背包、世界與帳目。新G19不能因版本發布而提前結案。
