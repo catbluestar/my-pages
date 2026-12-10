@@ -1,0 +1,171 @@
+{
+  "schema": "GENESIS-house2-north-representative-v1",
+  "status": "ART_REPRESENTATIVE_PENDING_ENGINEERING",
+  "orientation": "north",
+  "coordinateSystem": "zero-based [x,y] from each 96×96 canvas top-left; points approximate; anchor uses canvas edge",
+  "anchor": [
+    48,
+    96
+  ],
+  "entryOffset": [
+    0,
+    -1
+  ],
+  "references": {
+    "east": "art-review/polish-v021/houses/revision-05/house-2-east.png",
+    "eastSHA256": "4769b6099c76acf38b98e26855b81e86bda5221858f7a1d4fdccec599658b2ba",
+    "west": "art-review/polish-v021/houses/revision-07/house-2-west.png",
+    "westSHA256": "6467bd2b5ee562fe9d4a8f008f51c1062d112f858e706602cd83f5b1afa72a54",
+    "westChimneyCommit": "9449af0ed2529498fd853074cd6acd9c4b16efad"
+  },
+  "assets": [
+    {
+      "role": "body",
+      "native": {
+        "path": "art-review/polish-v021/houses/revision-10/house-2-north.png",
+        "size": [
+          96,
+          96
+        ],
+        "mode": "RGBA",
+        "bytes": 16504,
+        "sha256": "141e7eacfa3e0d4986b223fc052431be199fcd24ace6475e3b2cf7cad6211d79",
+        "gitBlob": "52a08c969b9086b99badf0df6c9e0fc7cecbbf73",
+        "alphaBBoxExclusive": [
+          9,
+          5,
+          87,
+          91
+        ]
+      },
+      "source": {
+        "path": "art-review/polish-v021/houses/revision-10/source/house-2-north-imagegen-original.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "bytes": 1131877,
+        "sha256": "53a24e666a538d42d6b8ae1f2b46ebcb48e809f0f782c3db67f6227067433e94",
+        "gitBlob": "eb59a296689b8484d0cee270f891cbd812150b26",
+        "alpha8BBoxExclusive": [
+          202,
+          142,
+          1055,
+          1084
+        ]
+      }
+    },
+    {
+      "role": "rearPorch",
+      "native": {
+        "path": "art-review/polish-v021/houses/revision-10/house-2-north-rear-porch.png",
+        "size": [
+          96,
+          96
+        ],
+        "mode": "RGBA",
+        "bytes": 3402,
+        "sha256": "9a81c9ffad9c9b50e9ab6b728e7a5f75364c1c7b2971a6b81bb69fc2ad5a78e0",
+        "gitBlob": "e5611550f8009cf7a59fd3296ab1be8ef7e014ee",
+        "alphaBBoxExclusive": [
+          32,
+          57,
+          64,
+          91
+        ]
+      },
+      "source": {
+        "path": "art-review/polish-v021/houses/revision-10/source/house-2-north-rear-porch-imagegen-original.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "bytes": 580471,
+        "sha256": "f87373720e04410eb25319d0c0fb7d74b833a9e3b70aeb827ed49d2786639f9b",
+        "gitBlob": "8b318cb38c20b399cbde10475b0e5c487ef0081d",
+        "alpha8BBoxExclusive": [
+          320,
+          313,
+          934,
+          963
+        ]
+      }
+    }
+  ],
+  "body": {
+    "doorPoint": null,
+    "windowPoints": [
+      [
+        40,
+        51
+      ],
+      [
+        28,
+        73
+      ],
+      [
+        50,
+        73
+      ],
+      [
+        73,
+        36
+      ],
+      [
+        74,
+        53
+      ],
+      [
+        74,
+        71
+      ]
+    ],
+    "chimneyMouth": [
+      51,
+      8
+    ],
+    "visualReview": "主山牆轉為可見主面、屋脊向右後方延伸。橘紅陶瓦、老虎窗、雙層石木牆、裸露石煙囪與完整基座可見。可見輪廓 78×86，東 86×84、西 76×86；北向房屋量體待實景確認。右上屋面與煙囪位置與已接受的東西向有差異。"
+  },
+  "rearLayer": {
+    "anchor": [
+      48,
+      96
+    ],
+    "relativeWorldTile": [
+      0,
+      -1
+    ],
+    "doorPointLocal": [
+      48,
+      75
+    ],
+    "doorStepPointLocal": [
+      43,
+      86
+    ],
+    "lanternPointLocal": [
+      39,
+      73
+    ],
+    "windowPoints": [],
+    "chimneyMouth": null,
+    "drawOrder": [
+      "rearPorch",
+      "body"
+    ],
+    "placement": "Use projected north approach tile and layer anchor for in-world position. Use the porch-local door and step points for visual placement. Keep the canopy at ground-level module scale and let the body occlude it; verify screen offset, step access and depth in gameplay before integration.",
+    "visualReview": "完整低矮陶瓦棚頂、門扇、木柱、門燈、平台與石階；構件輪廓 32×34，無煙囪或突出高塔。"
+  },
+  "preparation": "Two separately generated ImageGen originals copied byte-for-byte and visually reviewed. For 96px derivatives set source alpha 1–7 to zero, crop and fit body to 86×86 and porch to 32×38 using Lanczos, center horizontally and put bottom at y=90. Both 96×96 transparent PNGs decoded and visually reviewed.",
+  "continuation": {
+    "next": "工程先驗收 H2 北向同占地量體、後門廊屋後遮擋、從 (0,-1) 進門、碰撞與夜間光效。收到代表稿回饋後再擴 H3 北向。",
+    "remaining": [
+      "H3 北向",
+      "house 後續方向",
+      "幼樹",
+      "人物冬裝"
+    ]
+  }
+}
