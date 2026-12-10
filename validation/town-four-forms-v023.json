@@ -1,0 +1,5455 @@
+{
+  "status": "four genuine normal samples, full day production/visits and independent scenes verified; full form-quality acceptance still open",
+  "sourceVersion": "0.23.0",
+  "sourceCommit": "0278bc4fd189c40a127b01df1752afde74b8562a",
+  "sourceSHA256": {
+    "js/interface.js": "b0b3e627250a81a2a54a272a83c0b1f256ad160c160fba9e2090f3b2c655fd1f",
+    "js/clock.js": "a50a15c28173f24db14f345a0a59c88a164f437f032a944d824ea4862a48e83c",
+    "js/regions.js": "486c186ec5574e300759abbda0dd619a23eda2d300ec66626ea33c7038ff69af",
+    "js/game.js": "0f0ad51ab87b05f45cb9cd51bd25f4be6c122c56932b3284cc17b2857f0f7bd1",
+    "js/civilization.js": "b7b4251694776d0ef01c5cf2ef47d37c25e940588b48530ae035506baa3dfd38",
+    "js/city.js": "e6deda293be927f6f326844d75e78c3ec62f9ba999c92905e01b4153a2af4bc1",
+    "js/player-life.js": "b40dce36e3600d574d480196aa4d8240f77e8e3660dadc2a2941cb59b95ea3af",
+    "js/simulation.js": "95d50ce7fa9a5ff667e36dfaef23a9d325796ed8250c212cbf1a4b8f0c961d54",
+    "js/render.js": "88ccdd8de93637fb192d5387a91eefe9aec065464107c2b173c236e6361b9c42",
+    "js/economy.js": "3c14fd002bdaeb0e6a75408899dc3e11caf61a144d671399342c759813618c17",
+    "js/world-index.js": "042c53918f270ac06782d59935901f1e6cf24679903fe477fdd39bda79429bdf",
+    "js/chunks.js": "c296a95c726f7f16db964c7193f5736091c6b9735b30a4198af9e65c68f3b5c4",
+    "js/village.js": "64687ce62c0c54e50dd4301fea6e7db7e1a8defde4276ddcef8a582a551b6d4b",
+    "js/motion.js": "5ff0d9fe550d37ca969a34ceb8a1911954b87a05119c01d720accbdbfc515002",
+    "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/scenes.js": "22f0bb4be2f2322ebbf8da3b18c96a42917ba3e15d5113a1c0089057d5e20d5e",
+    "js/input.js": "3e35e8f3863b464fc773bb8334820ed3d39835da6e8ff11006a1e4f9138ed0ba",
+    "js/storage.js": "f4f9df60fa9899ac725e09974fa3dc685f5ebd7b48cb1b900ee2ef6e1d0b06ee",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "assets/manifest.js": "bb714840bae6e68779d06a64f5436b883e47b40277f3d3653f81d0f1558d314d",
+    "styles/game.css": "04217a1923a371ea1a4b9e9996ef89798a4b775c9d8d7cd9f3cba47295fc28c4",
+    "index.html": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76"
+  },
+  "injectedPopulationOrResources": false,
+  "sampleGeneration": "Normal12NPC starts, seed1/6/12/20,10elapsed days,43people each,2010G and exactcensus daily",
+  "scenes": {
+    "scope": "Unmodified normal new12resident starts grown to40–50, observational camera and save loading only; distinct form must be judged beyond label",
+    "rows": [
+      {
+        "form": "river",
+        "seed": 1,
+        "population": 43,
+        "cash": 2010,
+        "valid": true,
+        "hubs": [
+          {
+            "id": "capital-hub-1",
+            "name": "橋頭市集",
+            "x": 18,
+            "y": 12,
+            "well": {
+              "x": 18,
+              "y": 12
+            },
+            "size": 3,
+            "primary": true,
+            "active": true,
+            "openedAt": 432,
+            "visits": 70,
+            "marketVisits": 30
+          }
+        ],
+        "streets": [
+          {
+            "id": "bridge:27,25",
+            "name": "橋頭大街",
+            "path": [
+              {
+                "x": 18,
+                "y": 13
+              },
+              {
+                "x": 17,
+                "y": 13
+              },
+              {
+                "x": 17,
+                "y": 12
+              },
+              {
+                "x": 17,
+                "y": 11
+              },
+              {
+                "x": 16,
+                "y": 11
+              },
+              {
+                "x": 15,
+                "y": 11
+              },
+              {
+                "x": 14,
+                "y": 11
+              },
+              {
+                "x": 14,
+                "y": 10
+              },
+              {
+                "x": 13,
+                "y": 10
+              },
+              {
+                "x": 12,
+                "y": 10
+              },
+              {
+                "x": 11,
+                "y": 10
+              },
+              {
+                "x": 10,
+                "y": 10
+              },
+              {
+                "x": 9,
+                "y": 10
+              },
+              {
+                "x": 8,
+                "y": 10
+              },
+              {
+                "x": 7,
+                "y": 10
+              },
+              {
+                "x": 6,
+                "y": 10
+              },
+              {
+                "x": 6,
+                "y": 11
+              },
+              {
+                "x": 5,
+                "y": 11
+              },
+              {
+                "x": 5,
+                "y": 12
+              },
+              {
+                "x": 4,
+                "y": 12
+              },
+              {
+                "x": 4,
+                "y": 13
+              },
+              {
+                "x": 4,
+                "y": 14
+              },
+              {
+                "x": 3,
+                "y": 14
+              },
+              {
+                "x": 3,
+                "y": 15
+              },
+              {
+                "x": 3,
+                "y": 16
+              },
+              {
+                "x": 2,
+                "y": 16
+              },
+              {
+                "x": 1,
+                "y": 16
+              },
+              {
+                "x": 1,
+                "y": 17
+              },
+              {
+                "x": 1,
+                "y": 18
+              },
+              {
+                "x": 1,
+                "y": 19
+              },
+              {
+                "x": 1,
+                "y": 20
+              },
+              {
+                "x": 1,
+                "y": 21
+              },
+              {
+                "x": 1,
+                "y": 22
+              },
+              {
+                "x": 1,
+                "y": 23
+              },
+              {
+                "x": 1,
+                "y": 24
+              },
+              {
+                "x": 1,
+                "y": 25
+              },
+              {
+                "x": 2,
+                "y": 25
+              },
+              {
+                "x": 3,
+                "y": 25
+              },
+              {
+                "x": 4,
+                "y": 25
+              },
+              {
+                "x": 5,
+                "y": 25
+              },
+              {
+                "x": 6,
+                "y": 25
+              },
+              {
+                "x": 7,
+                "y": 25
+              },
+              {
+                "x": 8,
+                "y": 25
+              },
+              {
+                "x": 9,
+                "y": 25
+              },
+              {
+                "x": 10,
+                "y": 25
+              },
+              {
+                "x": 11,
+                "y": 25
+              },
+              {
+                "x": 12,
+                "y": 25
+              },
+              {
+                "x": 13,
+                "y": 25
+              },
+              {
+                "x": 14,
+                "y": 25
+              },
+              {
+                "x": 14,
+                "y": 24
+              },
+              {
+                "x": 15,
+                "y": 24
+              },
+              {
+                "x": 16,
+                "y": 24
+              },
+              {
+                "x": 17,
+                "y": 24
+              },
+              {
+                "x": 18,
+                "y": 24
+              },
+              {
+                "x": 19,
+                "y": 24
+              },
+              {
+                "x": 19,
+                "y": 23
+              },
+              {
+                "x": 19,
+                "y": 22
+              },
+              {
+                "x": 20,
+                "y": 22
+              },
+              {
+                "x": 21,
+                "y": 22
+              },
+              {
+                "x": 22,
+                "y": 22
+              },
+              {
+                "x": 22,
+                "y": 21
+              },
+              {
+                "x": 23,
+                "y": 21
+              },
+              {
+                "x": 24,
+                "y": 21
+              },
+              {
+                "x": 25,
+                "y": 21
+              },
+              {
+                "x": 26,
+                "y": 21
+              },
+              {
+                "x": 27,
+                "y": 21
+              },
+              {
+                "x": 28,
+                "y": 21
+              },
+              {
+                "x": 28,
+                "y": 22
+              },
+              {
+                "x": 28,
+                "y": 23
+              },
+              {
+                "x": 28,
+                "y": 24
+              },
+              {
+                "x": 27,
+                "y": 24
+              },
+              {
+                "x": 27,
+                "y": 25
+              },
+              {
+                "x": 27,
+                "y": 26
+              }
+            ],
+            "knownSince": 576,
+            "builtAt": 576
+          },
+          {
+            "id": "shore:capital-hub-1",
+            "name": "河岸步道",
+            "path": [
+              {
+                "x": 18,
+                "y": 13
+              },
+              {
+                "x": 17,
+                "y": 13
+              },
+              {
+                "x": 17,
+                "y": 12
+              },
+              {
+                "x": 17,
+                "y": 11
+              },
+              {
+                "x": 16,
+                "y": 11
+              },
+              {
+                "x": 15,
+                "y": 11
+              },
+              {
+                "x": 14,
+                "y": 11
+              },
+              {
+                "x": 13,
+                "y": 11
+              },
+              {
+                "x": 12,
+                "y": 11
+              },
+              {
+                "x": 12,
+                "y": 10
+              },
+              {
+                "x": 11,
+                "y": 10
+              },
+              {
+                "x": 10,
+                "y": 10
+              },
+              {
+                "x": 9,
+                "y": 10
+              },
+              {
+                "x": 8,
+                "y": 10
+              },
+              {
+                "x": 7,
+                "y": 10
+              },
+              {
+                "x": 6,
+                "y": 10
+              },
+              {
+                "x": 5,
+                "y": 10
+              },
+              {
+                "x": 5,
+                "y": 11
+              },
+              {
+                "x": 4,
+                "y": 11
+              },
+              {
+                "x": 3,
+                "y": 11
+              },
+              {
+                "x": 2,
+                "y": 11
+              },
+              {
+                "x": 1,
+                "y": 11
+              },
+              {
+                "x": 1,
+                "y": 12
+              },
+              {
+                "x": 1,
+                "y": 13
+              },
+              {
+                "x": 1,
+                "y": 14
+              },
+              {
+                "x": 1,
+                "y": 15
+              },
+              {
+                "x": 1,
+                "y": 16
+              },
+              {
+                "x": 1,
+                "y": 17
+              },
+              {
+                "x": 1,
+                "y": 18
+              },
+              {
+                "x": 2,
+                "y": 18
+              },
+              {
+                "x": 2,
+                "y": 19
+              },
+              {
+                "x": 3,
+                "y": 19
+              },
+              {
+                "x": 3,
+                "y": 20
+              },
+              {
+                "x": 3,
+                "y": 21
+              },
+              {
+                "x": 3,
+                "y": 22
+              },
+              {
+                "x": 4,
+                "y": 22
+              },
+              {
+                "x": 4,
+                "y": 23
+              },
+              {
+                "x": 4,
+                "y": 24
+              },
+              {
+                "x": 4,
+                "y": 25
+              },
+              {
+                "x": 5,
+                "y": 25
+              },
+              {
+                "x": 6,
+                "y": 25
+              },
+              {
+                "x": 7,
+                "y": 25
+              },
+              {
+                "x": 8,
+                "y": 25
+              },
+              {
+                "x": 9,
+                "y": 25
+              },
+              {
+                "x": 10,
+                "y": 25
+              },
+              {
+                "x": 11,
+                "y": 25
+              },
+              {
+                "x": 12,
+                "y": 25
+              },
+              {
+                "x": 13,
+                "y": 25
+              },
+              {
+                "x": 14,
+                "y": 25
+              },
+              {
+                "x": 15,
+                "y": 25
+              },
+              {
+                "x": 16,
+                "y": 25
+              },
+              {
+                "x": 17,
+                "y": 25
+              },
+              {
+                "x": 18,
+                "y": 25
+              },
+              {
+                "x": 19,
+                "y": 25
+              },
+              {
+                "x": 20,
+                "y": 25
+              },
+              {
+                "x": 19,
+                "y": 25
+              },
+              {
+                "x": 18,
+                "y": 25
+              },
+              {
+                "x": 17,
+                "y": 25
+              },
+              {
+                "x": 16,
+                "y": 25
+              },
+              {
+                "x": 15,
+                "y": 25
+              },
+              {
+                "x": 14,
+                "y": 25
+              },
+              {
+                "x": 13,
+                "y": 25
+              },
+              {
+                "x": 12,
+                "y": 25
+              },
+              {
+                "x": 11,
+                "y": 25
+              },
+              {
+                "x": 10,
+                "y": 25
+              },
+              {
+                "x": 9,
+                "y": 25
+              }
+            ],
+            "knownSince": 720,
+            "builtAt": 720
+          },
+          {
+            "id": "shop:capital-hub-1:school",
+            "name": "學院街",
+            "path": [
+              {
+                "x": 18,
+                "y": 13
+              },
+              {
+                "x": 17,
+                "y": 13
+              },
+              {
+                "x": 17,
+                "y": 12
+              },
+              {
+                "x": 17,
+                "y": 11
+              }
+            ],
+            "knownSince": 1152,
+            "builtAt": 1152
+          },
+          {
+            "id": "shop:capital-hub-1:library",
+            "name": "學院街",
+            "path": [
+              {
+                "x": 18,
+                "y": 13
+              },
+              {
+                "x": 17,
+                "y": 13
+              },
+              {
+                "x": 17,
+                "y": 12
+              },
+              {
+                "x": 17,
+                "y": 11
+              },
+              {
+                "x": 16,
+                "y": 11
+              },
+              {
+                "x": 15,
+                "y": 11
+              },
+              {
+                "x": 14,
+                "y": 11
+              },
+              {
+                "x": 13,
+                "y": 11
+              },
+              {
+                "x": 12,
+                "y": 11
+              },
+              {
+                "x": 12,
+                "y": 10
+              },
+              {
+                "x": 11,
+                "y": 10
+              },
+              {
+                "x": 10,
+                "y": 10
+              },
+              {
+                "x": 9,
+                "y": 10
+              },
+              {
+                "x": 8,
+                "y": 10
+              },
+              {
+                "x": 7,
+                "y": 10
+              },
+              {
+                "x": 6,
+                "y": 10
+              },
+              {
+                "x": 5,
+                "y": 10
+              },
+              {
+                "x": 5,
+                "y": 11
+              },
+              {
+                "x": 4,
+                "y": 11
+              },
+              {
+                "x": 3,
+                "y": 11
+              },
+              {
+                "x": 2,
+                "y": 11
+              },
+              {
+                "x": 1,
+                "y": 11
+              },
+              {
+                "x": 1,
+                "y": 12
+              },
+              {
+                "x": 1,
+                "y": 13
+              },
+              {
+                "x": 1,
+                "y": 14
+              },
+              {
+                "x": 1,
+                "y": 15
+              },
+              {
+                "x": 1,
+                "y": 16
+              },
+              {
+                "x": 1,
+                "y": 17
+              },
+              {
+                "x": 1,
+                "y": 18
+              },
+              {
+                "x": 2,
+                "y": 18
+              },
+              {
+                "x": 2,
+                "y": 19
+              },
+              {
+                "x": 3,
+                "y": 19
+              },
+              {
+                "x": 3,
+                "y": 20
+              },
+              {
+                "x": 3,
+                "y": 21
+              },
+              {
+                "x": 3,
+                "y": 22
+              },
+              {
+                "x": 4,
+                "y": 22
+              },
+              {
+                "x": 4,
+                "y": 23
+              },
+              {
+                "x": 4,
+                "y": 24
+              },
+              {
+                "x": 4,
+                "y": 25
+              },
+              {
+                "x": 5,
+                "y": 25
+              },
+              {
+                "x": 6,
+                "y": 25
+              },
+              {
+                "x": 7,
+                "y": 25
+              },
+              {
+                "x": 8,
+                "y": 25
+              },
+              {
+                "x": 9,
+                "y": 25
+              },
+              {
+                "x": 10,
+                "y": 25
+              },
+              {
+                "x": 11,
+                "y": 25
+              },
+              {
+                "x": 12,
+                "y": 25
+              },
+              {
+                "x": 13,
+                "y": 25
+              },
+              {
+                "x": 14,
+                "y": 25
+              },
+              {
+                "x": 15,
+                "y": 25
+              },
+              {
+                "x": 16,
+                "y": 25
+              },
+              {
+                "x": 17,
+                "y": 25
+              },
+              {
+                "x": 18,
+                "y": 25
+              },
+              {
+                "x": 19,
+                "y": 25
+              },
+              {
+                "x": 19,
+                "y": 24
+              },
+              {
+                "x": 19,
+                "y": 23
+              },
+              {
+                "x": 19,
+                "y": 22
+              },
+              {
+                "x": 18,
+                "y": 22
+              }
+            ],
+            "knownSince": 1440,
+            "builtAt": 1440
+          }
+        ],
+        "blocks": [
+          {
+            "id": "capital-hub-1:row:15:block:0",
+            "hub": "capital-hub-1",
+            "frontY": 15,
+            "homes": [
+              {
+                "x": 27,
+                "y": 14
+              }
+            ],
+            "yards": [
+              {
+                "x": 29,
+                "y": 16
+              }
+            ]
+          },
+          {
+            "id": "capital-hub-1:row:19:block:0",
+            "hub": "capital-hub-1",
+            "frontY": 19,
+            "homes": [
+              {
+                "x": 28,
+                "y": 18
+              }
+            ],
+            "yards": [
+              {
+                "x": 25,
+                "y": 20
+              }
+            ]
+          },
+          {
+            "id": "capital-hub-1:row:21:block:-1",
+            "hub": "capital-hub-1",
+            "frontY": 21,
+            "homes": [
+              {
+                "x": 17,
+                "y": 20
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:21:block:0",
+            "hub": "capital-hub-1",
+            "frontY": 21,
+            "homes": [
+              {
+                "x": 23,
+                "y": 20
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:21:block:1",
+            "hub": "capital-hub-1",
+            "frontY": 21,
+            "homes": [
+              {
+                "x": 32,
+                "y": 20
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:22:block:0",
+            "hub": "capital-hub-1",
+            "frontY": 22,
+            "homes": [
+              {
+                "x": 20,
+                "y": 21
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:24:block:0",
+            "hub": "capital-hub-1",
+            "frontY": 24,
+            "homes": [
+              {
+                "x": 26,
+                "y": 23
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:9:block:-1",
+            "hub": "capital-hub-1",
+            "frontY": 9,
+            "homes": [
+              {
+                "x": 14,
+                "y": 8
+              },
+              {
+                "x": 6,
+                "y": 8
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:20:block:-2",
+            "hub": "capital-hub-1",
+            "frontY": 20,
+            "homes": [
+              {
+                "x": 4,
+                "y": 19
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:7:block:0",
+            "hub": "capital-hub-1",
+            "frontY": 7,
+            "homes": [
+              {
+                "x": 20,
+                "y": 6
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:25:block:-2",
+            "hub": "capital-hub-1",
+            "frontY": 25,
+            "homes": [
+              {
+                "x": 2,
+                "y": 24
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:11:block:-2",
+            "hub": "capital-hub-1",
+            "frontY": 11,
+            "homes": [
+              {
+                "x": 1,
+                "y": 10
+              }
+            ],
+            "yards": []
+          }
+        ],
+        "nearby": {
+          "tree": 132,
+          "grass": 272,
+          "road": 94,
+          "sand": 77,
+          "water": 160,
+          "house": 9,
+          "farm": 23,
+          "school": 1,
+          "rock": 107,
+          "clinic": 1,
+          "building-part": 6,
+          "warehouse": 1,
+          "bakery": 1,
+          "market": 1,
+          "tailor": 1,
+          "library": 1,
+          "smith": 1,
+          "inn": 1,
+          "bridge": 2
+        },
+        "jobs": {
+          "鐵匠": 1,
+          "伐木工": 10,
+          "礦工": 9,
+          "教師": 1,
+          "麵包師": 1,
+          "畜牧人": 1,
+          "管理員": 1,
+          "農夫": 9,
+          "醫師": 1,
+          "商人": 1,
+          "運輸員": 2,
+          "採集者": 6
+        },
+        "worldAndRNGUnchanged": true,
+        "source": "town-review-v023/natural-four-forms-40/river-seed-1/normal-village-save.json"
+      },
+      {
+        "form": "mining",
+        "seed": 6,
+        "population": 43,
+        "cash": 2010,
+        "valid": true,
+        "hubs": [
+          {
+            "id": "capital-hub-1",
+            "name": "工坊市集",
+            "x": 39,
+            "y": 24,
+            "well": {
+              "x": 39,
+              "y": 24
+            },
+            "size": 3,
+            "primary": true,
+            "active": true,
+            "openedAt": 288,
+            "visits": 65,
+            "marketVisits": 36,
+            "historicAt": 720,
+            "industryDetail": {
+              "x": 36,
+              "y": 25
+            }
+          },
+          {
+            "id": "capital-hub-2",
+            "name": "西北第2街坊廣場",
+            "x": 31,
+            "y": 8,
+            "well": {
+              "x": 31,
+              "y": 8
+            },
+            "size": 3,
+            "primary": false,
+            "active": true,
+            "openedAt": 720,
+            "visits": 32,
+            "marketVisits": 0
+          }
+        ],
+        "streets": [
+          {
+            "id": "shop:capital-hub-1:market",
+            "name": "市集街",
+            "path": [
+              {
+                "x": 39,
+                "y": 25
+              },
+              {
+                "x": 40,
+                "y": 25
+              },
+              {
+                "x": 41,
+                "y": 25
+              },
+              {
+                "x": 41,
+                "y": 24
+              }
+            ],
+            "knownSince": 432,
+            "builtAt": 432
+          },
+          {
+            "id": "shop:capital-hub-1:school",
+            "name": "學院街",
+            "path": [
+              {
+                "x": 39,
+                "y": 25
+              },
+              {
+                "x": 40,
+                "y": 25
+              },
+              {
+                "x": 40,
+                "y": 24
+              },
+              {
+                "x": 40,
+                "y": 23
+              },
+              {
+                "x": 39,
+                "y": 23
+              },
+              {
+                "x": 39,
+                "y": 22
+              },
+              {
+                "x": 39,
+                "y": 21
+              },
+              {
+                "x": 39,
+                "y": 20
+              },
+              {
+                "x": 38,
+                "y": 20
+              },
+              {
+                "x": 38,
+                "y": 19
+              }
+            ],
+            "knownSince": 1008,
+            "builtAt": 1008
+          }
+        ],
+        "blocks": [
+          {
+            "id": "capital-hub-1:row:11:block:-1",
+            "hub": "capital-hub-1",
+            "frontY": 11,
+            "homes": [],
+            "yards": [
+              {
+                "x": 35,
+                "y": 10
+              }
+            ]
+          },
+          {
+            "id": "capital-hub-1:row:12:block:0",
+            "hub": "capital-hub-1",
+            "frontY": 12,
+            "homes": [],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:20:block:0",
+            "hub": "capital-hub-1",
+            "frontY": 20,
+            "homes": [
+              {
+                "x": 41,
+                "y": 19
+              },
+              {
+                "x": 44,
+                "y": 19
+              }
+            ],
+            "yards": [
+              {
+                "x": 43,
+                "y": 21
+              }
+            ]
+          },
+          {
+            "id": "capital-hub-1:row:23:block:-1",
+            "hub": "capital-hub-1",
+            "frontY": 23,
+            "homes": [
+              {
+                "x": 37,
+                "y": 22
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:23:block:0",
+            "hub": "capital-hub-1",
+            "frontY": 23,
+            "homes": [
+              {
+                "x": 40,
+                "y": 22
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:25:block:1",
+            "hub": "capital-hub-1",
+            "frontY": 25,
+            "homes": [
+              {
+                "x": 59,
+                "y": 24
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:18:block:-1",
+            "hub": "capital-hub-1",
+            "frontY": 18,
+            "homes": [],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-2:row:11:block:0",
+            "hub": "capital-hub-2",
+            "frontY": 11,
+            "homes": [
+              {
+                "x": 33,
+                "y": 10
+              },
+              {
+                "x": 37,
+                "y": 10
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-2:row:12:block:0",
+            "hub": "capital-hub-2",
+            "frontY": 12,
+            "homes": [
+              {
+                "x": 40,
+                "y": 11
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-2:row:18:block:0",
+            "hub": "capital-hub-2",
+            "frontY": 18,
+            "homes": [
+              {
+                "x": 33,
+                "y": 17
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-2:row:9:block:0",
+            "hub": "capital-hub-2",
+            "frontY": 9,
+            "homes": [
+              {
+                "x": 35,
+                "y": 8
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:19:block:1",
+            "hub": "capital-hub-1",
+            "frontY": 19,
+            "homes": [
+              {
+                "x": 51,
+                "y": 18
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-2:row:14:block:0",
+            "hub": "capital-hub-2",
+            "frontY": 14,
+            "homes": [
+              {
+                "x": 32,
+                "y": 13
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-2:row:6:block:-1",
+            "hub": "capital-hub-2",
+            "frontY": 6,
+            "homes": [
+              {
+                "x": 25,
+                "y": 5
+              }
+            ],
+            "yards": []
+          }
+        ],
+        "nearby": {
+          "grass": 252,
+          "building-part": 10,
+          "sand": 405,
+          "rock": 90,
+          "house": 12,
+          "pasture": 1,
+          "road": 107,
+          "clinic": 1,
+          "library": 1,
+          "farm": 23,
+          "tailor": 1,
+          "school": 1,
+          "bakery": 1,
+          "smith": 1,
+          "inn": 1,
+          "market": 1,
+          "water": 16
+        },
+        "jobs": {
+          "鐵匠": 1,
+          "商人": 1,
+          "運輸員": 2,
+          "管理員": 1,
+          "農夫": 10,
+          "麵包師": 1,
+          "畜牧人": 1,
+          "礦工": 8,
+          "教師": 1,
+          "醫師": 1,
+          "伐木工": 8,
+          "採集者": 8
+        },
+        "worldAndRNGUnchanged": true,
+        "source": "town-review-v023/natural-four-forms-40/mining-seed-6/normal-village-save.json"
+      },
+      {
+        "form": "woodland",
+        "seed": 12,
+        "population": 43,
+        "cash": 2010,
+        "valid": true,
+        "hubs": [
+          {
+            "id": "capital-hub-1",
+            "name": "木作廣場",
+            "x": 39,
+            "y": 7,
+            "well": {
+              "x": 39,
+              "y": 7
+            },
+            "size": 3,
+            "primary": true,
+            "active": true,
+            "openedAt": 432,
+            "visits": 76,
+            "marketVisits": 65,
+            "industryDetail": {
+              "x": 41,
+              "y": 9
+            }
+          }
+        ],
+        "streets": [
+          {
+            "id": "shop:capital-hub-1:market",
+            "name": "市集街",
+            "path": [
+              {
+                "x": 39,
+                "y": 8
+              },
+              {
+                "x": 38,
+                "y": 8
+              },
+              {
+                "x": 37,
+                "y": 8
+              },
+              {
+                "x": 37,
+                "y": 7
+              }
+            ],
+            "knownSince": 576,
+            "builtAt": 576
+          },
+          {
+            "id": "shop:capital-hub-1:school",
+            "name": "學院街",
+            "path": [
+              {
+                "x": 39,
+                "y": 8
+              },
+              {
+                "x": 38,
+                "y": 8
+              },
+              {
+                "x": 37,
+                "y": 8
+              },
+              {
+                "x": 36,
+                "y": 8
+              },
+              {
+                "x": 36,
+                "y": 9
+              },
+              {
+                "x": 36,
+                "y": 10
+              },
+              {
+                "x": 36,
+                "y": 11
+              },
+              {
+                "x": 37,
+                "y": 11
+              },
+              {
+                "x": 37,
+                "y": 12
+              },
+              {
+                "x": 38,
+                "y": 12
+              },
+              {
+                "x": 39,
+                "y": 12
+              },
+              {
+                "x": 39,
+                "y": 11
+              },
+              {
+                "x": 39,
+                "y": 10
+              }
+            ],
+            "knownSince": 1152,
+            "builtAt": 1152
+          },
+          {
+            "id": "shop:capital-hub-1:library",
+            "name": "學院街",
+            "path": [
+              {
+                "x": 39,
+                "y": 8
+              },
+              {
+                "x": 38,
+                "y": 8
+              },
+              {
+                "x": 37,
+                "y": 8
+              },
+              {
+                "x": 36,
+                "y": 8
+              },
+              {
+                "x": 36,
+                "y": 7
+              },
+              {
+                "x": 36,
+                "y": 6
+              },
+              {
+                "x": 36,
+                "y": 5
+              },
+              {
+                "x": 36,
+                "y": 4
+              },
+              {
+                "x": 36,
+                "y": 3
+              },
+              {
+                "x": 37,
+                "y": 3
+              },
+              {
+                "x": 38,
+                "y": 3
+              }
+            ],
+            "knownSince": 1440,
+            "builtAt": 1440
+          }
+        ],
+        "blocks": [
+          {
+            "id": "capital-hub-1:row:3:block:-1",
+            "hub": "capital-hub-1",
+            "frontY": 3,
+            "homes": [
+              {
+                "x": 36,
+                "y": 2
+              }
+            ],
+            "yards": [
+              {
+                "x": 39,
+                "y": 4
+              }
+            ]
+          },
+          {
+            "id": "capital-hub-1:row:6:block:-1",
+            "hub": "capital-hub-1",
+            "frontY": 6,
+            "homes": [
+              {
+                "x": 37,
+                "y": 5
+              }
+            ],
+            "yards": [
+              {
+                "x": 40,
+                "y": 5
+              }
+            ]
+          },
+          {
+            "id": "capital-hub-1:row:9:block:-1",
+            "hub": "capital-hub-1",
+            "frontY": 9,
+            "homes": [
+              {
+                "x": 34,
+                "y": 8
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:11:block:-1",
+            "hub": "capital-hub-1",
+            "frontY": 11,
+            "homes": [
+              {
+                "x": 37,
+                "y": 10
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:12:block:-1",
+            "hub": "capital-hub-1",
+            "frontY": 12,
+            "homes": [
+              {
+                "x": 30,
+                "y": 11
+              },
+              {
+                "x": 34,
+                "y": 11
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:12:block:0",
+            "hub": "capital-hub-1",
+            "frontY": 12,
+            "homes": [
+              {
+                "x": 40,
+                "y": 11
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:3:block:0",
+            "hub": "capital-hub-1",
+            "frontY": 3,
+            "homes": [
+              {
+                "x": 39,
+                "y": 2
+              },
+              {
+                "x": 42,
+                "y": 2
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:5:block:-1",
+            "hub": "capital-hub-1",
+            "frontY": 5,
+            "homes": [
+              {
+                "x": 34,
+                "y": 4
+              },
+              {
+                "x": 31,
+                "y": 4
+              },
+              {
+                "x": 28,
+                "y": 4
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:5:block:-2",
+            "hub": "capital-hub-1",
+            "frontY": 5,
+            "homes": [
+              {
+                "x": 25,
+                "y": 4
+              }
+            ],
+            "yards": []
+          }
+        ],
+        "nearby": {
+          "grass": 709,
+          "rock": 16,
+          "tree": 66,
+          "house": 13,
+          "library": 1,
+          "road": 83,
+          "inn": 1,
+          "market": 1,
+          "building-part": 36,
+          "school": 1,
+          "bakery": 1,
+          "smith": 1,
+          "tailor": 1,
+          "farm": 23,
+          "clinic": 1,
+          "warehouse": 1,
+          "pasture": 2
+        },
+        "jobs": {
+          "麵包師": 1,
+          "鐵匠": 1,
+          "商人": 1,
+          "教師": 1,
+          "農夫": 10,
+          "醫師": 1,
+          "運輸員": 2,
+          "管理員": 1,
+          "伐木工": 9,
+          "畜牧人": 1,
+          "礦工": 8,
+          "採集者": 7
+        },
+        "worldAndRNGUnchanged": true,
+        "source": "town-review-v023/natural-four-forms-40/woodland-seed-12/normal-village-save.json"
+      },
+      {
+        "form": "farming",
+        "seed": 20,
+        "population": 43,
+        "cash": 2010,
+        "valid": true,
+        "hubs": [
+          {
+            "id": "capital-hub-1",
+            "name": "穀倉市集",
+            "x": 27,
+            "y": 23,
+            "well": {
+              "x": 27,
+              "y": 23
+            },
+            "size": 3,
+            "primary": true,
+            "active": true,
+            "openedAt": 288,
+            "visits": 85,
+            "marketVisits": 57,
+            "industryDetail": {
+              "x": 29,
+              "y": 25
+            }
+          }
+        ],
+        "streets": [
+          {
+            "id": "shop:capital-hub-1:smith",
+            "name": "工坊街",
+            "path": [
+              {
+                "x": 27,
+                "y": 24
+              },
+              {
+                "x": 26,
+                "y": 24
+              },
+              {
+                "x": 26,
+                "y": 23
+              },
+              {
+                "x": 26,
+                "y": 22
+              },
+              {
+                "x": 25,
+                "y": 22
+              },
+              {
+                "x": 24,
+                "y": 22
+              }
+            ],
+            "knownSince": 432,
+            "builtAt": 432
+          },
+          {
+            "id": "shop:capital-hub-1:market",
+            "name": "市集街",
+            "path": [
+              {
+                "x": 27,
+                "y": 24
+              },
+              {
+                "x": 28,
+                "y": 24
+              },
+              {
+                "x": 28,
+                "y": 23
+              },
+              {
+                "x": 28,
+                "y": 22
+              },
+              {
+                "x": 28,
+                "y": 21
+              },
+              {
+                "x": 28,
+                "y": 20
+              }
+            ],
+            "knownSince": 864,
+            "builtAt": 864
+          },
+          {
+            "id": "shop:capital-hub-1:school",
+            "name": "學院街",
+            "path": [
+              {
+                "x": 27,
+                "y": 24
+              },
+              {
+                "x": 27,
+                "y": 25
+              },
+              {
+                "x": 27,
+                "y": 26
+              },
+              {
+                "x": 26,
+                "y": 26
+              }
+            ],
+            "knownSince": 1152,
+            "builtAt": 1152
+          },
+          {
+            "id": "shop:capital-hub-1:library",
+            "name": "學院街",
+            "path": [
+              {
+                "x": 27,
+                "y": 24
+              },
+              {
+                "x": 28,
+                "y": 24
+              },
+              {
+                "x": 28,
+                "y": 23
+              },
+              {
+                "x": 28,
+                "y": 22
+              },
+              {
+                "x": 27,
+                "y": 22
+              },
+              {
+                "x": 27,
+                "y": 21
+              },
+              {
+                "x": 27,
+                "y": 20
+              },
+              {
+                "x": 27,
+                "y": 19
+              },
+              {
+                "x": 27,
+                "y": 18
+              },
+              {
+                "x": 26,
+                "y": 18
+              },
+              {
+                "x": 25,
+                "y": 18
+              },
+              {
+                "x": 24,
+                "y": 18
+              },
+              {
+                "x": 23,
+                "y": 18
+              }
+            ],
+            "knownSince": 1440,
+            "builtAt": 1440
+          }
+        ],
+        "blocks": [
+          {
+            "id": "capital-hub-1:row:16:block:0",
+            "hub": "capital-hub-1",
+            "frontY": 16,
+            "homes": [
+              {
+                "x": 29,
+                "y": 15
+              }
+            ],
+            "yards": [
+              {
+                "x": 26,
+                "y": 17
+              }
+            ]
+          },
+          {
+            "id": "capital-hub-1:row:18:block:-1",
+            "hub": "capital-hub-1",
+            "frontY": 18,
+            "homes": [
+              {
+                "x": 24,
+                "y": 17
+              },
+              {
+                "x": 21,
+                "y": 17
+              }
+            ],
+            "yards": [
+              {
+                "x": 19,
+                "y": 17
+              }
+            ]
+          },
+          {
+            "id": "capital-hub-1:row:18:block:0",
+            "hub": "capital-hub-1",
+            "frontY": 18,
+            "homes": [
+              {
+                "x": 27,
+                "y": 17
+              }
+            ],
+            "yards": [
+              {
+                "x": 24,
+                "y": 19
+              }
+            ]
+          },
+          {
+            "id": "capital-hub-1:row:21:block:-1",
+            "hub": "capital-hub-1",
+            "frontY": 21,
+            "homes": [
+              {
+                "x": 25,
+                "y": 20
+              },
+              {
+                "x": 19,
+                "y": 20
+              },
+              {
+                "x": 16,
+                "y": 20
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:21:block:0",
+            "hub": "capital-hub-1",
+            "frontY": 21,
+            "homes": [
+              {
+                "x": 29,
+                "y": 20
+              },
+              {
+                "x": 34,
+                "y": 20
+              },
+              {
+                "x": 38,
+                "y": 20
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:21:block:1",
+            "hub": "capital-hub-1",
+            "frontY": 21,
+            "homes": [
+              {
+                "x": 41,
+                "y": 20
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:15:block:-1",
+            "hub": "capital-hub-1",
+            "frontY": 15,
+            "homes": [
+              {
+                "x": 26,
+                "y": 14
+              },
+              {
+                "x": 23,
+                "y": 14
+              }
+            ],
+            "yards": []
+          }
+        ],
+        "nearby": {
+          "rock": 9,
+          "grass": 720,
+          "tree": 1,
+          "farm": 23,
+          "house": 13,
+          "road": 78,
+          "clinic": 1,
+          "library": 1,
+          "building-part": 36,
+          "market": 1,
+          "tailor": 1,
+          "bakery": 1,
+          "warehouse": 1,
+          "smith": 1,
+          "inn": 1,
+          "school": 1,
+          "pasture": 2
+        },
+        "jobs": {
+          "鐵匠": 1,
+          "麵包師": 1,
+          "醫師": 1,
+          "教師": 1,
+          "農夫": 10,
+          "伐木工": 9,
+          "運輸員": 2,
+          "礦工": 8,
+          "商人": 1,
+          "畜牧人": 1,
+          "管理員": 1,
+          "採集者": 7
+        },
+        "worldAndRNGUnchanged": true,
+        "source": "town-review-v023/natural-four-forms-40/farming-seed-20/normal-village-save.json"
+      }
+    ],
+    "errors": [],
+    "httpErrors": [],
+    "status": "captured; independent visual/life acceptance pending"
+  },
+  "visualReview": {
+    "reviewer": "Codex",
+    "allFourMapScenesViewed": true,
+    "river": "Real east/south water and bridge, riverbank road/market corridor",
+    "woodland": "Retained external woodland/seedlings, woodworking plaza and log storage",
+    "mining": "Exposed mineral terrain, workshop market with active oldcore/subcore",
+    "farming": "Low mineral/wood local terrain, grain market, external farms/pastures",
+    "limits": "Layout partly distinct, but current job counts are similar; full form-specific real production/life comparison and roadfrontage work remain open. Do not closeG05 from four labels/screenshots."
+  },
+  "samples": [
+    {
+      "seed": 1,
+      "form": "river",
+      "origin": {
+        "generation": 5,
+        "landscape": "mineral",
+        "label": "礦脈原野",
+        "initialResources": {
+          "water": 272,
+          "tree": 365,
+          "rock": 239,
+          "grass": 974,
+          "sand": 155
+        },
+        "roads": 21
+      },
+      "urban": {
+        "version": 1,
+        "form": "river",
+        "rotation": 3,
+        "adoptedAt": 0,
+        "legacy": false,
+        "origin": {
+          "x": 27,
+          "y": 21
+        },
+        "nextHub": 2,
+        "hubs": [
+          {
+            "id": "capital-hub-1",
+            "name": "橋頭市集",
+            "x": 18,
+            "y": 12,
+            "well": {
+              "x": 18,
+              "y": 12
+            },
+            "size": 3,
+            "primary": true,
+            "active": true,
+            "openedAt": 432,
+            "visits": 70,
+            "marketVisits": 30
+          }
+        ],
+        "streets": [
+          {
+            "id": "bridge:27,25",
+            "name": "橋頭大街",
+            "path": [
+              {
+                "x": 18,
+                "y": 13
+              },
+              {
+                "x": 17,
+                "y": 13
+              },
+              {
+                "x": 17,
+                "y": 12
+              },
+              {
+                "x": 17,
+                "y": 11
+              },
+              {
+                "x": 16,
+                "y": 11
+              },
+              {
+                "x": 15,
+                "y": 11
+              },
+              {
+                "x": 14,
+                "y": 11
+              },
+              {
+                "x": 14,
+                "y": 10
+              },
+              {
+                "x": 13,
+                "y": 10
+              },
+              {
+                "x": 12,
+                "y": 10
+              },
+              {
+                "x": 11,
+                "y": 10
+              },
+              {
+                "x": 10,
+                "y": 10
+              },
+              {
+                "x": 9,
+                "y": 10
+              },
+              {
+                "x": 8,
+                "y": 10
+              },
+              {
+                "x": 7,
+                "y": 10
+              },
+              {
+                "x": 6,
+                "y": 10
+              },
+              {
+                "x": 6,
+                "y": 11
+              },
+              {
+                "x": 5,
+                "y": 11
+              },
+              {
+                "x": 5,
+                "y": 12
+              },
+              {
+                "x": 4,
+                "y": 12
+              },
+              {
+                "x": 4,
+                "y": 13
+              },
+              {
+                "x": 4,
+                "y": 14
+              },
+              {
+                "x": 3,
+                "y": 14
+              },
+              {
+                "x": 3,
+                "y": 15
+              },
+              {
+                "x": 3,
+                "y": 16
+              },
+              {
+                "x": 2,
+                "y": 16
+              },
+              {
+                "x": 1,
+                "y": 16
+              },
+              {
+                "x": 1,
+                "y": 17
+              },
+              {
+                "x": 1,
+                "y": 18
+              },
+              {
+                "x": 1,
+                "y": 19
+              },
+              {
+                "x": 1,
+                "y": 20
+              },
+              {
+                "x": 1,
+                "y": 21
+              },
+              {
+                "x": 1,
+                "y": 22
+              },
+              {
+                "x": 1,
+                "y": 23
+              },
+              {
+                "x": 1,
+                "y": 24
+              },
+              {
+                "x": 1,
+                "y": 25
+              },
+              {
+                "x": 2,
+                "y": 25
+              },
+              {
+                "x": 3,
+                "y": 25
+              },
+              {
+                "x": 4,
+                "y": 25
+              },
+              {
+                "x": 5,
+                "y": 25
+              },
+              {
+                "x": 6,
+                "y": 25
+              },
+              {
+                "x": 7,
+                "y": 25
+              },
+              {
+                "x": 8,
+                "y": 25
+              },
+              {
+                "x": 9,
+                "y": 25
+              },
+              {
+                "x": 10,
+                "y": 25
+              },
+              {
+                "x": 11,
+                "y": 25
+              },
+              {
+                "x": 12,
+                "y": 25
+              },
+              {
+                "x": 13,
+                "y": 25
+              },
+              {
+                "x": 14,
+                "y": 25
+              },
+              {
+                "x": 14,
+                "y": 24
+              },
+              {
+                "x": 15,
+                "y": 24
+              },
+              {
+                "x": 16,
+                "y": 24
+              },
+              {
+                "x": 17,
+                "y": 24
+              },
+              {
+                "x": 18,
+                "y": 24
+              },
+              {
+                "x": 19,
+                "y": 24
+              },
+              {
+                "x": 19,
+                "y": 23
+              },
+              {
+                "x": 19,
+                "y": 22
+              },
+              {
+                "x": 20,
+                "y": 22
+              },
+              {
+                "x": 21,
+                "y": 22
+              },
+              {
+                "x": 22,
+                "y": 22
+              },
+              {
+                "x": 22,
+                "y": 21
+              },
+              {
+                "x": 23,
+                "y": 21
+              },
+              {
+                "x": 24,
+                "y": 21
+              },
+              {
+                "x": 25,
+                "y": 21
+              },
+              {
+                "x": 26,
+                "y": 21
+              },
+              {
+                "x": 27,
+                "y": 21
+              },
+              {
+                "x": 28,
+                "y": 21
+              },
+              {
+                "x": 28,
+                "y": 22
+              },
+              {
+                "x": 28,
+                "y": 23
+              },
+              {
+                "x": 28,
+                "y": 24
+              },
+              {
+                "x": 27,
+                "y": 24
+              },
+              {
+                "x": 27,
+                "y": 25
+              },
+              {
+                "x": 27,
+                "y": 26
+              }
+            ],
+            "knownSince": 576,
+            "builtAt": 576
+          },
+          {
+            "id": "shore:capital-hub-1",
+            "name": "河岸步道",
+            "path": [
+              {
+                "x": 18,
+                "y": 13
+              },
+              {
+                "x": 17,
+                "y": 13
+              },
+              {
+                "x": 17,
+                "y": 12
+              },
+              {
+                "x": 17,
+                "y": 11
+              },
+              {
+                "x": 16,
+                "y": 11
+              },
+              {
+                "x": 15,
+                "y": 11
+              },
+              {
+                "x": 14,
+                "y": 11
+              },
+              {
+                "x": 13,
+                "y": 11
+              },
+              {
+                "x": 12,
+                "y": 11
+              },
+              {
+                "x": 12,
+                "y": 10
+              },
+              {
+                "x": 11,
+                "y": 10
+              },
+              {
+                "x": 10,
+                "y": 10
+              },
+              {
+                "x": 9,
+                "y": 10
+              },
+              {
+                "x": 8,
+                "y": 10
+              },
+              {
+                "x": 7,
+                "y": 10
+              },
+              {
+                "x": 6,
+                "y": 10
+              },
+              {
+                "x": 5,
+                "y": 10
+              },
+              {
+                "x": 5,
+                "y": 11
+              },
+              {
+                "x": 4,
+                "y": 11
+              },
+              {
+                "x": 3,
+                "y": 11
+              },
+              {
+                "x": 2,
+                "y": 11
+              },
+              {
+                "x": 1,
+                "y": 11
+              },
+              {
+                "x": 1,
+                "y": 12
+              },
+              {
+                "x": 1,
+                "y": 13
+              },
+              {
+                "x": 1,
+                "y": 14
+              },
+              {
+                "x": 1,
+                "y": 15
+              },
+              {
+                "x": 1,
+                "y": 16
+              },
+              {
+                "x": 1,
+                "y": 17
+              },
+              {
+                "x": 1,
+                "y": 18
+              },
+              {
+                "x": 2,
+                "y": 18
+              },
+              {
+                "x": 2,
+                "y": 19
+              },
+              {
+                "x": 3,
+                "y": 19
+              },
+              {
+                "x": 3,
+                "y": 20
+              },
+              {
+                "x": 3,
+                "y": 21
+              },
+              {
+                "x": 3,
+                "y": 22
+              },
+              {
+                "x": 4,
+                "y": 22
+              },
+              {
+                "x": 4,
+                "y": 23
+              },
+              {
+                "x": 4,
+                "y": 24
+              },
+              {
+                "x": 4,
+                "y": 25
+              },
+              {
+                "x": 5,
+                "y": 25
+              },
+              {
+                "x": 6,
+                "y": 25
+              },
+              {
+                "x": 7,
+                "y": 25
+              },
+              {
+                "x": 8,
+                "y": 25
+              },
+              {
+                "x": 9,
+                "y": 25
+              },
+              {
+                "x": 10,
+                "y": 25
+              },
+              {
+                "x": 11,
+                "y": 25
+              },
+              {
+                "x": 12,
+                "y": 25
+              },
+              {
+                "x": 13,
+                "y": 25
+              },
+              {
+                "x": 14,
+                "y": 25
+              },
+              {
+                "x": 15,
+                "y": 25
+              },
+              {
+                "x": 16,
+                "y": 25
+              },
+              {
+                "x": 17,
+                "y": 25
+              },
+              {
+                "x": 18,
+                "y": 25
+              },
+              {
+                "x": 19,
+                "y": 25
+              },
+              {
+                "x": 20,
+                "y": 25
+              },
+              {
+                "x": 19,
+                "y": 25
+              },
+              {
+                "x": 18,
+                "y": 25
+              },
+              {
+                "x": 17,
+                "y": 25
+              },
+              {
+                "x": 16,
+                "y": 25
+              },
+              {
+                "x": 15,
+                "y": 25
+              },
+              {
+                "x": 14,
+                "y": 25
+              },
+              {
+                "x": 13,
+                "y": 25
+              },
+              {
+                "x": 12,
+                "y": 25
+              },
+              {
+                "x": 11,
+                "y": 25
+              },
+              {
+                "x": 10,
+                "y": 25
+              },
+              {
+                "x": 9,
+                "y": 25
+              }
+            ],
+            "knownSince": 720,
+            "builtAt": 720
+          },
+          {
+            "id": "shop:capital-hub-1:school",
+            "name": "學院街",
+            "path": [
+              {
+                "x": 18,
+                "y": 13
+              },
+              {
+                "x": 17,
+                "y": 13
+              },
+              {
+                "x": 17,
+                "y": 12
+              },
+              {
+                "x": 17,
+                "y": 11
+              }
+            ],
+            "knownSince": 1152,
+            "builtAt": 1152
+          },
+          {
+            "id": "shop:capital-hub-1:library",
+            "name": "學院街",
+            "path": [
+              {
+                "x": 18,
+                "y": 13
+              },
+              {
+                "x": 17,
+                "y": 13
+              },
+              {
+                "x": 17,
+                "y": 12
+              },
+              {
+                "x": 17,
+                "y": 11
+              },
+              {
+                "x": 16,
+                "y": 11
+              },
+              {
+                "x": 15,
+                "y": 11
+              },
+              {
+                "x": 14,
+                "y": 11
+              },
+              {
+                "x": 13,
+                "y": 11
+              },
+              {
+                "x": 12,
+                "y": 11
+              },
+              {
+                "x": 12,
+                "y": 10
+              },
+              {
+                "x": 11,
+                "y": 10
+              },
+              {
+                "x": 10,
+                "y": 10
+              },
+              {
+                "x": 9,
+                "y": 10
+              },
+              {
+                "x": 8,
+                "y": 10
+              },
+              {
+                "x": 7,
+                "y": 10
+              },
+              {
+                "x": 6,
+                "y": 10
+              },
+              {
+                "x": 5,
+                "y": 10
+              },
+              {
+                "x": 5,
+                "y": 11
+              },
+              {
+                "x": 4,
+                "y": 11
+              },
+              {
+                "x": 3,
+                "y": 11
+              },
+              {
+                "x": 2,
+                "y": 11
+              },
+              {
+                "x": 1,
+                "y": 11
+              },
+              {
+                "x": 1,
+                "y": 12
+              },
+              {
+                "x": 1,
+                "y": 13
+              },
+              {
+                "x": 1,
+                "y": 14
+              },
+              {
+                "x": 1,
+                "y": 15
+              },
+              {
+                "x": 1,
+                "y": 16
+              },
+              {
+                "x": 1,
+                "y": 17
+              },
+              {
+                "x": 1,
+                "y": 18
+              },
+              {
+                "x": 2,
+                "y": 18
+              },
+              {
+                "x": 2,
+                "y": 19
+              },
+              {
+                "x": 3,
+                "y": 19
+              },
+              {
+                "x": 3,
+                "y": 20
+              },
+              {
+                "x": 3,
+                "y": 21
+              },
+              {
+                "x": 3,
+                "y": 22
+              },
+              {
+                "x": 4,
+                "y": 22
+              },
+              {
+                "x": 4,
+                "y": 23
+              },
+              {
+                "x": 4,
+                "y": 24
+              },
+              {
+                "x": 4,
+                "y": 25
+              },
+              {
+                "x": 5,
+                "y": 25
+              },
+              {
+                "x": 6,
+                "y": 25
+              },
+              {
+                "x": 7,
+                "y": 25
+              },
+              {
+                "x": 8,
+                "y": 25
+              },
+              {
+                "x": 9,
+                "y": 25
+              },
+              {
+                "x": 10,
+                "y": 25
+              },
+              {
+                "x": 11,
+                "y": 25
+              },
+              {
+                "x": 12,
+                "y": 25
+              },
+              {
+                "x": 13,
+                "y": 25
+              },
+              {
+                "x": 14,
+                "y": 25
+              },
+              {
+                "x": 15,
+                "y": 25
+              },
+              {
+                "x": 16,
+                "y": 25
+              },
+              {
+                "x": 17,
+                "y": 25
+              },
+              {
+                "x": 18,
+                "y": 25
+              },
+              {
+                "x": 19,
+                "y": 25
+              },
+              {
+                "x": 19,
+                "y": 24
+              },
+              {
+                "x": 19,
+                "y": 23
+              },
+              {
+                "x": 19,
+                "y": 22
+              },
+              {
+                "x": 18,
+                "y": 22
+              }
+            ],
+            "knownSince": 1440,
+            "builtAt": 1440
+          }
+        ],
+        "blocks": [
+          {
+            "id": "capital-hub-1:row:15:block:0",
+            "hub": "capital-hub-1",
+            "frontY": 15,
+            "homes": [
+              {
+                "x": 27,
+                "y": 14
+              }
+            ],
+            "yards": [
+              {
+                "x": 29,
+                "y": 16
+              }
+            ]
+          },
+          {
+            "id": "capital-hub-1:row:19:block:0",
+            "hub": "capital-hub-1",
+            "frontY": 19,
+            "homes": [
+              {
+                "x": 28,
+                "y": 18
+              }
+            ],
+            "yards": [
+              {
+                "x": 25,
+                "y": 20
+              }
+            ]
+          },
+          {
+            "id": "capital-hub-1:row:21:block:-1",
+            "hub": "capital-hub-1",
+            "frontY": 21,
+            "homes": [
+              {
+                "x": 17,
+                "y": 20
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:21:block:0",
+            "hub": "capital-hub-1",
+            "frontY": 21,
+            "homes": [
+              {
+                "x": 23,
+                "y": 20
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:21:block:1",
+            "hub": "capital-hub-1",
+            "frontY": 21,
+            "homes": [
+              {
+                "x": 32,
+                "y": 20
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:22:block:0",
+            "hub": "capital-hub-1",
+            "frontY": 22,
+            "homes": [
+              {
+                "x": 20,
+                "y": 21
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:24:block:0",
+            "hub": "capital-hub-1",
+            "frontY": 24,
+            "homes": [
+              {
+                "x": 26,
+                "y": 23
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:9:block:-1",
+            "hub": "capital-hub-1",
+            "frontY": 9,
+            "homes": [
+              {
+                "x": 14,
+                "y": 8
+              },
+              {
+                "x": 6,
+                "y": 8
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:20:block:-2",
+            "hub": "capital-hub-1",
+            "frontY": 20,
+            "homes": [
+              {
+                "x": 4,
+                "y": 19
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:7:block:0",
+            "hub": "capital-hub-1",
+            "frontY": 7,
+            "homes": [
+              {
+                "x": 20,
+                "y": 6
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:25:block:-2",
+            "hub": "capital-hub-1",
+            "frontY": 25,
+            "homes": [
+              {
+                "x": 2,
+                "y": 24
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:11:block:-2",
+            "hub": "capital-hub-1",
+            "frontY": 11,
+            "homes": [
+              {
+                "x": 1,
+                "y": 10
+              }
+            ],
+            "yards": []
+          }
+        ],
+        "history": [
+          {
+            "tick": 168,
+            "kind": "building",
+            "x": 29,
+            "y": 19,
+            "text": "市集接入既有街區"
+          },
+          {
+            "tick": 288,
+            "kind": "building",
+            "x": 16,
+            "y": 15,
+            "text": "倉庫接入既有街區"
+          },
+          {
+            "tick": 432,
+            "kind": "center",
+            "x": 18,
+            "y": 12,
+            "text": "橋頭市集落成，實付22木材"
+          },
+          {
+            "tick": 504,
+            "kind": "building",
+            "x": 17,
+            "y": 10,
+            "text": "學校接入橋頭市集"
+          },
+          {
+            "tick": 576,
+            "kind": "street",
+            "x": 27,
+            "y": 26,
+            "text": "橋頭大街連通橋頭市集，道路材料0木材"
+          },
+          {
+            "tick": 600,
+            "kind": "building",
+            "x": 18,
+            "y": 21,
+            "text": "圖書館接入橋頭市集"
+          },
+          {
+            "tick": 720,
+            "kind": "shore",
+            "x": 20,
+            "y": 25,
+            "text": "沿真實水岸修築步道，連通橋頭市集，使用24木材"
+          },
+          {
+            "tick": 792,
+            "kind": "building",
+            "x": 14,
+            "y": 13,
+            "text": "診所接入橋頭市集"
+          },
+          {
+            "tick": 1008,
+            "kind": "courtyard",
+            "x": 29,
+            "y": 16,
+            "text": "住宅街坊設置可步行抵達的共同前院與座椅，使用7木材"
+          },
+          {
+            "tick": 1152,
+            "kind": "street",
+            "x": 17,
+            "y": 11,
+            "text": "學院街連通橋頭市集，道路材料0木材"
+          },
+          {
+            "tick": 1296,
+            "kind": "courtyard",
+            "x": 25,
+            "y": 20,
+            "text": "住宅街坊設置可步行抵達的共同前院與座椅，使用6木材"
+          },
+          {
+            "tick": 1440,
+            "kind": "street",
+            "x": 18,
+            "y": 22,
+            "text": "學院街連通橋頭市集，道路材料0木材"
+          }
+        ],
+        "lastReviewAt": 1440,
+        "lastBuiltAt": 432,
+        "surveyCursor": 6,
+        "woodSpent": 59,
+        "farmsMoved": 0,
+        "status": "已連通主街，接續改善住宅與公共空間",
+        "farmAnchor": {
+          "x": 28,
+          "y": 6
+        },
+        "bank": {
+          "x": 26,
+          "y": 25
+        },
+        "projectCursor": 1,
+        "promenade": {
+          "x": 20,
+          "y": 25,
+          "length": 12
+        }
+      },
+      "population": 43,
+      "shops": [
+        "bakery",
+        "smith",
+        "market",
+        "tailor",
+        "inn",
+        "school",
+        "library",
+        "clinic"
+      ],
+      "food": 942,
+      "wood": 359,
+      "census": {
+        "births": 0,
+        "arrivals": 31,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "jobs": {
+        "鐵匠": 1,
+        "伐木工": 10,
+        "礦工": 9,
+        "教師": 1,
+        "麵包師": 1,
+        "畜牧人": 1,
+        "管理員": 1,
+        "農夫": 9,
+        "醫師": 1,
+        "商人": 1,
+        "運輸員": 2,
+        "採集者": 6
+      },
+      "daily": [
+        {
+          "elapsedDays": 1,
+          "population": 15,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 3,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 2,
+          "population": 18,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 6,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 3,
+          "population": 21,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 9,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 4,
+          "population": 24,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 12,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 5,
+          "population": 27,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 15,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 6,
+          "population": 30,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 18,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 7,
+          "population": 33,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 21,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 8,
+          "population": 36,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 24,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 9,
+          "population": 39,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 27,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 10,
+          "population": 43,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 31,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        }
+      ],
+      "save": "validation/town-samples-v023/river/normal-village-save.json",
+      "injectedPopulationOrResources": false
+    },
+    {
+      "seed": 6,
+      "form": "mining",
+      "origin": {
+        "generation": 5,
+        "landscape": "terraces",
+        "label": "乾燥沙地",
+        "initialResources": {
+          "water": 93,
+          "tree": 146,
+          "rock": 194,
+          "grass": 525,
+          "sand": 1044
+        },
+        "roads": 24
+      },
+      "urban": {
+        "version": 1,
+        "form": "mining",
+        "rotation": 1,
+        "adoptedAt": 0,
+        "legacy": false,
+        "origin": {
+          "x": 39,
+          "y": 20
+        },
+        "nextHub": 3,
+        "hubs": [
+          {
+            "id": "capital-hub-1",
+            "name": "工坊市集",
+            "x": 39,
+            "y": 24,
+            "well": {
+              "x": 39,
+              "y": 24
+            },
+            "size": 3,
+            "primary": true,
+            "active": true,
+            "openedAt": 288,
+            "visits": 65,
+            "marketVisits": 36,
+            "historicAt": 720,
+            "industryDetail": {
+              "x": 36,
+              "y": 25
+            }
+          },
+          {
+            "id": "capital-hub-2",
+            "name": "西北第2街坊廣場",
+            "x": 31,
+            "y": 8,
+            "well": {
+              "x": 31,
+              "y": 8
+            },
+            "size": 3,
+            "primary": false,
+            "active": true,
+            "openedAt": 720,
+            "visits": 32,
+            "marketVisits": 0
+          }
+        ],
+        "streets": [
+          {
+            "id": "shop:capital-hub-1:market",
+            "name": "市集街",
+            "path": [
+              {
+                "x": 39,
+                "y": 25
+              },
+              {
+                "x": 40,
+                "y": 25
+              },
+              {
+                "x": 41,
+                "y": 25
+              },
+              {
+                "x": 41,
+                "y": 24
+              }
+            ],
+            "knownSince": 432,
+            "builtAt": 432
+          },
+          {
+            "id": "shop:capital-hub-1:school",
+            "name": "學院街",
+            "path": [
+              {
+                "x": 39,
+                "y": 25
+              },
+              {
+                "x": 40,
+                "y": 25
+              },
+              {
+                "x": 40,
+                "y": 24
+              },
+              {
+                "x": 40,
+                "y": 23
+              },
+              {
+                "x": 39,
+                "y": 23
+              },
+              {
+                "x": 39,
+                "y": 22
+              },
+              {
+                "x": 39,
+                "y": 21
+              },
+              {
+                "x": 39,
+                "y": 20
+              },
+              {
+                "x": 38,
+                "y": 20
+              },
+              {
+                "x": 38,
+                "y": 19
+              }
+            ],
+            "knownSince": 1008,
+            "builtAt": 1008
+          }
+        ],
+        "blocks": [
+          {
+            "id": "capital-hub-1:row:11:block:-1",
+            "hub": "capital-hub-1",
+            "frontY": 11,
+            "homes": [],
+            "yards": [
+              {
+                "x": 35,
+                "y": 10
+              }
+            ]
+          },
+          {
+            "id": "capital-hub-1:row:12:block:0",
+            "hub": "capital-hub-1",
+            "frontY": 12,
+            "homes": [],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:20:block:0",
+            "hub": "capital-hub-1",
+            "frontY": 20,
+            "homes": [
+              {
+                "x": 41,
+                "y": 19
+              },
+              {
+                "x": 44,
+                "y": 19
+              }
+            ],
+            "yards": [
+              {
+                "x": 43,
+                "y": 21
+              }
+            ]
+          },
+          {
+            "id": "capital-hub-1:row:23:block:-1",
+            "hub": "capital-hub-1",
+            "frontY": 23,
+            "homes": [
+              {
+                "x": 37,
+                "y": 22
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:23:block:0",
+            "hub": "capital-hub-1",
+            "frontY": 23,
+            "homes": [
+              {
+                "x": 40,
+                "y": 22
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:25:block:1",
+            "hub": "capital-hub-1",
+            "frontY": 25,
+            "homes": [
+              {
+                "x": 59,
+                "y": 24
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:18:block:-1",
+            "hub": "capital-hub-1",
+            "frontY": 18,
+            "homes": [],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-2:row:11:block:0",
+            "hub": "capital-hub-2",
+            "frontY": 11,
+            "homes": [
+              {
+                "x": 33,
+                "y": 10
+              },
+              {
+                "x": 37,
+                "y": 10
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-2:row:12:block:0",
+            "hub": "capital-hub-2",
+            "frontY": 12,
+            "homes": [
+              {
+                "x": 40,
+                "y": 11
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-2:row:18:block:0",
+            "hub": "capital-hub-2",
+            "frontY": 18,
+            "homes": [
+              {
+                "x": 33,
+                "y": 17
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-2:row:9:block:0",
+            "hub": "capital-hub-2",
+            "frontY": 9,
+            "homes": [
+              {
+                "x": 35,
+                "y": 8
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:19:block:1",
+            "hub": "capital-hub-1",
+            "frontY": 19,
+            "homes": [
+              {
+                "x": 51,
+                "y": 18
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-2:row:14:block:0",
+            "hub": "capital-hub-2",
+            "frontY": 14,
+            "homes": [
+              {
+                "x": 32,
+                "y": 13
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-2:row:6:block:-1",
+            "hub": "capital-hub-2",
+            "frontY": 6,
+            "homes": [
+              {
+                "x": 25,
+                "y": 5
+              }
+            ],
+            "yards": []
+          }
+        ],
+        "history": [
+          {
+            "tick": 144,
+            "kind": "building",
+            "x": 58,
+            "y": 20,
+            "text": "倉庫接入既有街區"
+          },
+          {
+            "tick": 168,
+            "kind": "building",
+            "x": 41,
+            "y": 23,
+            "text": "市集接入既有街區"
+          },
+          {
+            "tick": 288,
+            "kind": "center",
+            "x": 39,
+            "y": 24,
+            "text": "工坊市集落成，實付16木材"
+          },
+          {
+            "tick": 432,
+            "kind": "street",
+            "x": 41,
+            "y": 24,
+            "text": "市集街連通工坊市集，道路材料2木材"
+          },
+          {
+            "tick": 504,
+            "kind": "building",
+            "x": 38,
+            "y": 18,
+            "text": "學校接入工坊市集"
+          },
+          {
+            "tick": 576,
+            "kind": "courtyard",
+            "x": 35,
+            "y": 10,
+            "text": "住宅街坊設置可步行抵達的共同前院與座椅，使用8木材"
+          },
+          {
+            "tick": 600,
+            "kind": "building",
+            "x": 36,
+            "y": 9,
+            "text": "圖書館接入工坊市集"
+          },
+          {
+            "tick": 720,
+            "kind": "heritage",
+            "x": 39,
+            "y": 24,
+            "text": "工坊市集保留為老市集，新街坊另設中心而不搬遷舊商鋪"
+          },
+          {
+            "tick": 720,
+            "kind": "subcenter",
+            "x": 31,
+            "y": 8,
+            "text": "西北第2街坊廣場落成，實付22木材"
+          },
+          {
+            "tick": 792,
+            "kind": "building",
+            "x": 33,
+            "y": 7,
+            "text": "診所接入西北第2街坊廣場"
+          },
+          {
+            "tick": 864,
+            "kind": "field",
+            "x": 34,
+            "y": 24,
+            "text": "中心農田保留高麗菜與生長進度，付8木材移至(34,15)"
+          },
+          {
+            "tick": 1008,
+            "kind": "street",
+            "x": 38,
+            "y": 19,
+            "text": "學院街連通工坊市集，道路材料0木材"
+          },
+          {
+            "tick": 1152,
+            "kind": "courtyard",
+            "x": 43,
+            "y": 21,
+            "text": "住宅街坊設置可步行抵達的共同前院與座椅，使用6木材"
+          },
+          {
+            "tick": 1296,
+            "kind": "field",
+            "x": 36,
+            "y": 25,
+            "text": "中心農田保留南瓜與生長進度，付8木材移至(35,16)"
+          }
+        ],
+        "lastReviewAt": 1440,
+        "lastBuiltAt": 720,
+        "surveyCursor": 8,
+        "woodSpent": 74,
+        "farmsMoved": 2,
+        "status": "已完成在地產業街景",
+        "workAnchor": {
+          "x": 39,
+          "y": 16
+        },
+        "farmAnchor": {
+          "x": 38,
+          "y": 17
+        },
+        "projectCursor": 0
+      },
+      "population": 43,
+      "shops": [
+        "bakery",
+        "smith",
+        "market",
+        "tailor",
+        "inn",
+        "school",
+        "library",
+        "clinic"
+      ],
+      "food": 945,
+      "wood": 976,
+      "census": {
+        "births": 0,
+        "arrivals": 31,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "jobs": {
+        "鐵匠": 1,
+        "商人": 1,
+        "運輸員": 2,
+        "管理員": 1,
+        "農夫": 10,
+        "麵包師": 1,
+        "畜牧人": 1,
+        "礦工": 8,
+        "教師": 1,
+        "醫師": 1,
+        "伐木工": 8,
+        "採集者": 8
+      },
+      "daily": [
+        {
+          "elapsedDays": 1,
+          "population": 15,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 3,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 2,
+          "population": 18,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 6,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 3,
+          "population": 21,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 9,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 4,
+          "population": 24,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 12,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 5,
+          "population": 27,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 15,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 6,
+          "population": 30,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 18,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 7,
+          "population": 33,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 21,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 8,
+          "population": 36,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 24,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 9,
+          "population": 39,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 27,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 10,
+          "population": 43,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 31,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        }
+      ],
+      "save": "validation/town-samples-v023/mining/normal-village-save.json",
+      "injectedPopulationOrResources": false
+    },
+    {
+      "seed": 12,
+      "form": "woodland",
+      "origin": {
+        "generation": 5,
+        "landscape": "plains",
+        "label": "開闊平原",
+        "initialResources": {
+          "water": 118,
+          "tree": 204,
+          "rock": 16,
+          "grass": 1603,
+          "sand": 62
+        },
+        "roads": 23
+      },
+      "urban": {
+        "version": 1,
+        "form": "woodland",
+        "rotation": 2,
+        "adoptedAt": 0,
+        "legacy": false,
+        "origin": {
+          "x": 36,
+          "y": 12
+        },
+        "nextHub": 2,
+        "hubs": [
+          {
+            "id": "capital-hub-1",
+            "name": "木作廣場",
+            "x": 39,
+            "y": 7,
+            "well": {
+              "x": 39,
+              "y": 7
+            },
+            "size": 3,
+            "primary": true,
+            "active": true,
+            "openedAt": 432,
+            "visits": 76,
+            "marketVisits": 65,
+            "industryDetail": {
+              "x": 41,
+              "y": 9
+            }
+          }
+        ],
+        "streets": [
+          {
+            "id": "shop:capital-hub-1:market",
+            "name": "市集街",
+            "path": [
+              {
+                "x": 39,
+                "y": 8
+              },
+              {
+                "x": 38,
+                "y": 8
+              },
+              {
+                "x": 37,
+                "y": 8
+              },
+              {
+                "x": 37,
+                "y": 7
+              }
+            ],
+            "knownSince": 576,
+            "builtAt": 576
+          },
+          {
+            "id": "shop:capital-hub-1:school",
+            "name": "學院街",
+            "path": [
+              {
+                "x": 39,
+                "y": 8
+              },
+              {
+                "x": 38,
+                "y": 8
+              },
+              {
+                "x": 37,
+                "y": 8
+              },
+              {
+                "x": 36,
+                "y": 8
+              },
+              {
+                "x": 36,
+                "y": 9
+              },
+              {
+                "x": 36,
+                "y": 10
+              },
+              {
+                "x": 36,
+                "y": 11
+              },
+              {
+                "x": 37,
+                "y": 11
+              },
+              {
+                "x": 37,
+                "y": 12
+              },
+              {
+                "x": 38,
+                "y": 12
+              },
+              {
+                "x": 39,
+                "y": 12
+              },
+              {
+                "x": 39,
+                "y": 11
+              },
+              {
+                "x": 39,
+                "y": 10
+              }
+            ],
+            "knownSince": 1152,
+            "builtAt": 1152
+          },
+          {
+            "id": "shop:capital-hub-1:library",
+            "name": "學院街",
+            "path": [
+              {
+                "x": 39,
+                "y": 8
+              },
+              {
+                "x": 38,
+                "y": 8
+              },
+              {
+                "x": 37,
+                "y": 8
+              },
+              {
+                "x": 36,
+                "y": 8
+              },
+              {
+                "x": 36,
+                "y": 7
+              },
+              {
+                "x": 36,
+                "y": 6
+              },
+              {
+                "x": 36,
+                "y": 5
+              },
+              {
+                "x": 36,
+                "y": 4
+              },
+              {
+                "x": 36,
+                "y": 3
+              },
+              {
+                "x": 37,
+                "y": 3
+              },
+              {
+                "x": 38,
+                "y": 3
+              }
+            ],
+            "knownSince": 1440,
+            "builtAt": 1440
+          }
+        ],
+        "blocks": [
+          {
+            "id": "capital-hub-1:row:3:block:-1",
+            "hub": "capital-hub-1",
+            "frontY": 3,
+            "homes": [
+              {
+                "x": 36,
+                "y": 2
+              }
+            ],
+            "yards": [
+              {
+                "x": 39,
+                "y": 4
+              }
+            ]
+          },
+          {
+            "id": "capital-hub-1:row:6:block:-1",
+            "hub": "capital-hub-1",
+            "frontY": 6,
+            "homes": [
+              {
+                "x": 37,
+                "y": 5
+              }
+            ],
+            "yards": [
+              {
+                "x": 40,
+                "y": 5
+              }
+            ]
+          },
+          {
+            "id": "capital-hub-1:row:9:block:-1",
+            "hub": "capital-hub-1",
+            "frontY": 9,
+            "homes": [
+              {
+                "x": 34,
+                "y": 8
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:11:block:-1",
+            "hub": "capital-hub-1",
+            "frontY": 11,
+            "homes": [
+              {
+                "x": 37,
+                "y": 10
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:12:block:-1",
+            "hub": "capital-hub-1",
+            "frontY": 12,
+            "homes": [
+              {
+                "x": 30,
+                "y": 11
+              },
+              {
+                "x": 34,
+                "y": 11
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:12:block:0",
+            "hub": "capital-hub-1",
+            "frontY": 12,
+            "homes": [
+              {
+                "x": 40,
+                "y": 11
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:3:block:0",
+            "hub": "capital-hub-1",
+            "frontY": 3,
+            "homes": [
+              {
+                "x": 39,
+                "y": 2
+              },
+              {
+                "x": 42,
+                "y": 2
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:5:block:-1",
+            "hub": "capital-hub-1",
+            "frontY": 5,
+            "homes": [
+              {
+                "x": 34,
+                "y": 4
+              },
+              {
+                "x": 31,
+                "y": 4
+              },
+              {
+                "x": 28,
+                "y": 4
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:5:block:-2",
+            "hub": "capital-hub-1",
+            "frontY": 5,
+            "homes": [
+              {
+                "x": 25,
+                "y": 4
+              }
+            ],
+            "yards": []
+          }
+        ],
+        "history": [
+          {
+            "tick": 168,
+            "kind": "building",
+            "x": 37,
+            "y": 6,
+            "text": "市集接入既有街區"
+          },
+          {
+            "tick": 288,
+            "kind": "building",
+            "x": 30,
+            "y": 14,
+            "text": "倉庫接入既有街區"
+          },
+          {
+            "tick": 432,
+            "kind": "center",
+            "x": 39,
+            "y": 7,
+            "text": "木作廣場落成，實付22木材"
+          },
+          {
+            "tick": 504,
+            "kind": "building",
+            "x": 39,
+            "y": 9,
+            "text": "學校接入木作廣場"
+          },
+          {
+            "tick": 576,
+            "kind": "street",
+            "x": 37,
+            "y": 7,
+            "text": "市集街連通木作廣場，道路材料1木材"
+          },
+          {
+            "tick": 600,
+            "kind": "building",
+            "x": 38,
+            "y": 2,
+            "text": "圖書館接入木作廣場"
+          },
+          {
+            "tick": 720,
+            "kind": "forest",
+            "x": 41,
+            "y": 13,
+            "text": "沿林業工作區保留2格林帶，伐採後依原規則補種"
+          },
+          {
+            "tick": 792,
+            "kind": "building",
+            "x": 38,
+            "y": 13,
+            "text": "診所接入木作廣場"
+          },
+          {
+            "tick": 864,
+            "kind": "courtyard",
+            "x": 39,
+            "y": 4,
+            "text": "住宅街坊設置可步行抵達的共同前院與座椅，使用6木材"
+          },
+          {
+            "tick": 1152,
+            "kind": "street",
+            "x": 39,
+            "y": 10,
+            "text": "學院街連通木作廣場，道路材料0木材"
+          },
+          {
+            "tick": 1296,
+            "kind": "courtyard",
+            "x": 40,
+            "y": 5,
+            "text": "住宅街坊設置可步行抵達的共同前院與座椅，使用6木材"
+          },
+          {
+            "tick": 1440,
+            "kind": "street",
+            "x": 38,
+            "y": 3,
+            "text": "學院街連通木作廣場，道路材料0木材"
+          }
+        ],
+        "lastReviewAt": 1440,
+        "lastBuiltAt": 432,
+        "surveyCursor": 7,
+        "woodSpent": 39,
+        "farmsMoved": 0,
+        "status": "已連通主街，接續改善住宅與公共空間",
+        "workAnchor": {
+          "x": 41,
+          "y": 13
+        },
+        "farmAnchor": {
+          "x": 33,
+          "y": 14
+        },
+        "projectCursor": 1,
+        "forestBelt": {
+          "x": 41,
+          "y": 13,
+          "trees": 2
+        }
+      },
+      "population": 43,
+      "shops": [
+        "bakery",
+        "smith",
+        "market",
+        "tailor",
+        "inn",
+        "school",
+        "library",
+        "clinic"
+      ],
+      "food": 933,
+      "wood": 943,
+      "census": {
+        "births": 0,
+        "arrivals": 31,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "jobs": {
+        "麵包師": 1,
+        "鐵匠": 1,
+        "商人": 1,
+        "教師": 1,
+        "農夫": 10,
+        "醫師": 1,
+        "運輸員": 2,
+        "管理員": 1,
+        "伐木工": 9,
+        "畜牧人": 1,
+        "礦工": 8,
+        "採集者": 7
+      },
+      "daily": [
+        {
+          "elapsedDays": 1,
+          "population": 15,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 3,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 2,
+          "population": 18,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 6,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 3,
+          "population": 21,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 9,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 4,
+          "population": 24,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 12,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 5,
+          "population": 27,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 15,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 6,
+          "population": 30,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 18,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 7,
+          "population": 33,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 21,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 8,
+          "population": 36,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 24,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 9,
+          "population": 39,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 27,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 10,
+          "population": 43,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 31,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        }
+      ],
+      "save": "validation/town-samples-v023/woodland/normal-village-save.json",
+      "injectedPopulationOrResources": false
+    },
+    {
+      "seed": 20,
+      "form": "farming",
+      "origin": {
+        "generation": 5,
+        "landscape": "plains",
+        "label": "開闊平原",
+        "initialResources": {
+          "water": 23,
+          "tree": 171,
+          "rock": 35,
+          "grass": 1759,
+          "sand": 17
+        },
+        "roads": 21
+      },
+      "urban": {
+        "version": 1,
+        "form": "farming",
+        "rotation": 2,
+        "adoptedAt": 0,
+        "legacy": false,
+        "origin": {
+          "x": 31,
+          "y": 21
+        },
+        "nextHub": 2,
+        "hubs": [
+          {
+            "id": "capital-hub-1",
+            "name": "穀倉市集",
+            "x": 27,
+            "y": 23,
+            "well": {
+              "x": 27,
+              "y": 23
+            },
+            "size": 3,
+            "primary": true,
+            "active": true,
+            "openedAt": 288,
+            "visits": 85,
+            "marketVisits": 57,
+            "industryDetail": {
+              "x": 29,
+              "y": 25
+            }
+          }
+        ],
+        "streets": [
+          {
+            "id": "shop:capital-hub-1:smith",
+            "name": "工坊街",
+            "path": [
+              {
+                "x": 27,
+                "y": 24
+              },
+              {
+                "x": 26,
+                "y": 24
+              },
+              {
+                "x": 26,
+                "y": 23
+              },
+              {
+                "x": 26,
+                "y": 22
+              },
+              {
+                "x": 25,
+                "y": 22
+              },
+              {
+                "x": 24,
+                "y": 22
+              }
+            ],
+            "knownSince": 432,
+            "builtAt": 432
+          },
+          {
+            "id": "shop:capital-hub-1:market",
+            "name": "市集街",
+            "path": [
+              {
+                "x": 27,
+                "y": 24
+              },
+              {
+                "x": 28,
+                "y": 24
+              },
+              {
+                "x": 28,
+                "y": 23
+              },
+              {
+                "x": 28,
+                "y": 22
+              },
+              {
+                "x": 28,
+                "y": 21
+              },
+              {
+                "x": 28,
+                "y": 20
+              }
+            ],
+            "knownSince": 864,
+            "builtAt": 864
+          },
+          {
+            "id": "shop:capital-hub-1:school",
+            "name": "學院街",
+            "path": [
+              {
+                "x": 27,
+                "y": 24
+              },
+              {
+                "x": 27,
+                "y": 25
+              },
+              {
+                "x": 27,
+                "y": 26
+              },
+              {
+                "x": 26,
+                "y": 26
+              }
+            ],
+            "knownSince": 1152,
+            "builtAt": 1152
+          },
+          {
+            "id": "shop:capital-hub-1:library",
+            "name": "學院街",
+            "path": [
+              {
+                "x": 27,
+                "y": 24
+              },
+              {
+                "x": 28,
+                "y": 24
+              },
+              {
+                "x": 28,
+                "y": 23
+              },
+              {
+                "x": 28,
+                "y": 22
+              },
+              {
+                "x": 27,
+                "y": 22
+              },
+              {
+                "x": 27,
+                "y": 21
+              },
+              {
+                "x": 27,
+                "y": 20
+              },
+              {
+                "x": 27,
+                "y": 19
+              },
+              {
+                "x": 27,
+                "y": 18
+              },
+              {
+                "x": 26,
+                "y": 18
+              },
+              {
+                "x": 25,
+                "y": 18
+              },
+              {
+                "x": 24,
+                "y": 18
+              },
+              {
+                "x": 23,
+                "y": 18
+              }
+            ],
+            "knownSince": 1440,
+            "builtAt": 1440
+          }
+        ],
+        "blocks": [
+          {
+            "id": "capital-hub-1:row:16:block:0",
+            "hub": "capital-hub-1",
+            "frontY": 16,
+            "homes": [
+              {
+                "x": 29,
+                "y": 15
+              }
+            ],
+            "yards": [
+              {
+                "x": 26,
+                "y": 17
+              }
+            ]
+          },
+          {
+            "id": "capital-hub-1:row:18:block:-1",
+            "hub": "capital-hub-1",
+            "frontY": 18,
+            "homes": [
+              {
+                "x": 24,
+                "y": 17
+              },
+              {
+                "x": 21,
+                "y": 17
+              }
+            ],
+            "yards": [
+              {
+                "x": 19,
+                "y": 17
+              }
+            ]
+          },
+          {
+            "id": "capital-hub-1:row:18:block:0",
+            "hub": "capital-hub-1",
+            "frontY": 18,
+            "homes": [
+              {
+                "x": 27,
+                "y": 17
+              }
+            ],
+            "yards": [
+              {
+                "x": 24,
+                "y": 19
+              }
+            ]
+          },
+          {
+            "id": "capital-hub-1:row:21:block:-1",
+            "hub": "capital-hub-1",
+            "frontY": 21,
+            "homes": [
+              {
+                "x": 25,
+                "y": 20
+              },
+              {
+                "x": 19,
+                "y": 20
+              },
+              {
+                "x": 16,
+                "y": 20
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:21:block:0",
+            "hub": "capital-hub-1",
+            "frontY": 21,
+            "homes": [
+              {
+                "x": 29,
+                "y": 20
+              },
+              {
+                "x": 34,
+                "y": 20
+              },
+              {
+                "x": 38,
+                "y": 20
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:21:block:1",
+            "hub": "capital-hub-1",
+            "frontY": 21,
+            "homes": [
+              {
+                "x": 41,
+                "y": 20
+              }
+            ],
+            "yards": []
+          },
+          {
+            "id": "capital-hub-1:row:15:block:-1",
+            "hub": "capital-hub-1",
+            "frontY": 15,
+            "homes": [
+              {
+                "x": 26,
+                "y": 14
+              },
+              {
+                "x": 23,
+                "y": 14
+              }
+            ],
+            "yards": []
+          }
+        ],
+        "history": [
+          {
+            "tick": 168,
+            "kind": "building",
+            "x": 28,
+            "y": 19,
+            "text": "市集接入既有街區"
+          },
+          {
+            "tick": 288,
+            "kind": "building",
+            "x": 22,
+            "y": 21,
+            "text": "倉庫接入既有街區"
+          },
+          {
+            "tick": 288,
+            "kind": "center",
+            "x": 27,
+            "y": 23,
+            "text": "穀倉市集落成，實付21木材"
+          },
+          {
+            "tick": 432,
+            "kind": "street",
+            "x": 24,
+            "y": 22,
+            "text": "工坊街連通穀倉市集，道路材料0木材"
+          },
+          {
+            "tick": 504,
+            "kind": "building",
+            "x": 26,
+            "y": 25,
+            "text": "學校接入穀倉市集"
+          },
+          {
+            "tick": 576,
+            "kind": "courtyard",
+            "x": 26,
+            "y": 17,
+            "text": "住宅街坊設置可步行抵達的共同前院與座椅，使用6木材"
+          },
+          {
+            "tick": 600,
+            "kind": "building",
+            "x": 23,
+            "y": 17,
+            "text": "圖書館接入穀倉市集"
+          },
+          {
+            "tick": 792,
+            "kind": "building",
+            "x": 30,
+            "y": 16,
+            "text": "診所接入穀倉市集"
+          },
+          {
+            "tick": 864,
+            "kind": "street",
+            "x": 28,
+            "y": 20,
+            "text": "市集街連通穀倉市集，道路材料1木材"
+          },
+          {
+            "tick": 1008,
+            "kind": "courtyard",
+            "x": 19,
+            "y": 17,
+            "text": "住宅街坊設置可步行抵達的共同前院與座椅，使用8木材"
+          },
+          {
+            "tick": 1152,
+            "kind": "street",
+            "x": 26,
+            "y": 26,
+            "text": "學院街連通穀倉市集，道路材料0木材"
+          },
+          {
+            "tick": 1296,
+            "kind": "courtyard",
+            "x": 24,
+            "y": 19,
+            "text": "住宅街坊設置可步行抵達的共同前院與座椅，使用6木材"
+          },
+          {
+            "tick": 1440,
+            "kind": "street",
+            "x": 23,
+            "y": 18,
+            "text": "學院街連通穀倉市集，道路材料0木材"
+          }
+        ],
+        "lastReviewAt": 1440,
+        "lastBuiltAt": 288,
+        "surveyCursor": 8,
+        "woodSpent": 46,
+        "farmsMoved": 0,
+        "status": "已連通主街，接續改善住宅與公共空間",
+        "farmAnchor": {
+          "x": 34,
+          "y": 12
+        },
+        "projectCursor": 1
+      },
+      "population": 43,
+      "shops": [
+        "bakery",
+        "smith",
+        "market",
+        "tailor",
+        "inn",
+        "school",
+        "library",
+        "clinic"
+      ],
+      "food": 931,
+      "wood": 947,
+      "census": {
+        "births": 0,
+        "arrivals": 31,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "jobs": {
+        "鐵匠": 1,
+        "麵包師": 1,
+        "醫師": 1,
+        "教師": 1,
+        "農夫": 10,
+        "伐木工": 9,
+        "運輸員": 2,
+        "礦工": 8,
+        "商人": 1,
+        "畜牧人": 1,
+        "管理員": 1,
+        "採集者": 7
+      },
+      "daily": [
+        {
+          "elapsedDays": 1,
+          "population": 15,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 3,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 2,
+          "population": 18,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 6,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 3,
+          "population": 21,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 9,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 4,
+          "population": 24,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 12,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 5,
+          "population": 27,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 15,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 6,
+          "population": 30,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 18,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 7,
+          "population": 33,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 21,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 8,
+          "population": 36,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 24,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 9,
+          "population": 39,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 27,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        },
+        {
+          "elapsedDays": 10,
+          "population": 43,
+          "cash": 2010,
+          "valid": true,
+          "census": {
+            "births": 0,
+            "arrivals": 31,
+            "departures": 0,
+            "retired": 0,
+            "treatments": 0,
+            "lessons": 0
+          }
+        }
+      ],
+      "save": "validation/town-samples-v023/farming/normal-village-save.json",
+      "injectedPopulationOrResources": false
+    }
+  ],
+  "actual24HourProductionAndPublicLife": {
+    "status": "all four observed; product-quality review pending",
+    "scope": "Actual normal production/service actions over24gamehours; wrappers are read-only metrics and exact complete model equality verified against uninstrumented controls",
+    "rows": [
+      {
+        "form": "river",
+        "seed": 1,
+        "fromPopulation": 43,
+        "toPopulation": 48,
+        "elapsedMinutes": 1440,
+        "metrics": {
+          "harvestFood": 159,
+          "harvestFeed": 0,
+          "woodCut": 161,
+          "treesFelled": 7,
+          "work": {
+            "伐木工": 109,
+            "農夫": 26,
+            "礦工": 18,
+            "運輸員": 8,
+            "採集者": 53,
+            "畜牧人": 4
+          },
+          "paidWages": {
+            "伐木工": 27,
+            "農夫": 18,
+            "礦工": 6,
+            "採集者": 15,
+            "畜牧人": 2
+          },
+          "purchases": {
+            "bread": 25,
+            "food": 3
+          }
+        },
+        "actualPublicSpaceVisits": [
+          {
+            "id": "capital-hub-1",
+            "visits": 92,
+            "marketVisits": 33
+          }
+        ],
+        "cash": 2010,
+        "valid": true,
+        "exactUninstrumentedModelEqual": true,
+        "injectedPopulationOrResources": false
+      },
+      {
+        "form": "mining",
+        "seed": 6,
+        "fromPopulation": 43,
+        "toPopulation": 49,
+        "elapsedMinutes": 1440,
+        "metrics": {
+          "harvestFood": 210,
+          "harvestFeed": 12,
+          "woodCut": 184,
+          "treesFelled": 8,
+          "work": {
+            "伐木工": 145,
+            "農夫": 37,
+            "礦工": 22,
+            "採集者": 4,
+            "運輸員": 4
+          },
+          "paidWages": {
+            "伐木工": 25,
+            "農夫": 29,
+            "礦工": 11,
+            "採集者": 2
+          },
+          "purchases": {
+            "hoe": 1
+          }
+        },
+        "actualPublicSpaceVisits": [
+          {
+            "id": "capital-hub-1",
+            "visits": 76,
+            "marketVisits": 36
+          },
+          {
+            "id": "capital-hub-2",
+            "visits": 42,
+            "marketVisits": 0
+          }
+        ],
+        "cash": 2010,
+        "valid": true,
+        "exactUninstrumentedModelEqual": true,
+        "injectedPopulationOrResources": false
+      },
+      {
+        "form": "woodland",
+        "seed": 12,
+        "fromPopulation": 43,
+        "toPopulation": 48,
+        "elapsedMinutes": 1440,
+        "metrics": {
+          "harvestFood": 154,
+          "harvestFeed": 0,
+          "woodCut": 172,
+          "treesFelled": 7,
+          "work": {
+            "伐木工": 132,
+            "礦工": 18,
+            "運輸員": 8,
+            "採集者": 50,
+            "畜牧人": 5,
+            "農夫": 22
+          },
+          "paidWages": {
+            "伐木工": 40,
+            "礦工": 12,
+            "採集者": 10,
+            "畜牧人": 0,
+            "農夫": 27
+          },
+          "purchases": {
+            "bread": 26,
+            "food": 12
+          }
+        },
+        "actualPublicSpaceVisits": [
+          {
+            "id": "capital-hub-1",
+            "visits": 91,
+            "marketVisits": 77
+          }
+        ],
+        "cash": 2010,
+        "valid": true,
+        "exactUninstrumentedModelEqual": true,
+        "injectedPopulationOrResources": false
+      },
+      {
+        "form": "farming",
+        "seed": 20,
+        "fromPopulation": 43,
+        "toPopulation": 49,
+        "elapsedMinutes": 1440,
+        "metrics": {
+          "harvestFood": 110,
+          "harvestFeed": 30,
+          "woodCut": 153,
+          "treesFelled": 6,
+          "work": {
+            "伐木工": 113,
+            "畜牧人": 6,
+            "運輸員": 11,
+            "礦工": 18,
+            "採集者": 58,
+            "農夫": 20
+          },
+          "paidWages": {
+            "伐木工": 30,
+            "畜牧人": 2,
+            "礦工": 20,
+            "採集者": 11,
+            "農夫": 23
+          },
+          "purchases": {
+            "bread": 27,
+            "food": 14
+          }
+        },
+        "actualPublicSpaceVisits": [
+          {
+            "id": "capital-hub-1",
+            "visits": 103,
+            "marketVisits": 71
+          }
+        ],
+        "cash": 2010,
+        "valid": true,
+        "exactUninstrumentedModelEqual": true,
+        "injectedPopulationOrResources": false
+      }
+    ]
+  }
+}

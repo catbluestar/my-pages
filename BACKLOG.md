@@ -245,3 +245,10 @@ ChatGPT七件正式街景PNG及七原稿完整接收，原bytes／RGBA／四邊�
 - [x] 54Node／25本機Chrome／20公開Chrome、24正式來源SHA、正確Worker及GitHub紀錄
 
 公開功能提交5178e7832c6411dfabe0fd86cc9fb07d7cb11594；具體流程及其餘成品差距見PLAYER_EXPERIENCE_ACCEPTANCE.md，完整收據validation/player-experience-v019.json。安全落點與失敗回復邊界由Node驗證；不把觸控模擬當實體手機、不把本輪操作改善當全遊戲／美術終驗。正式美術仍由指定ChatGPT負責，動物降臨保持備案。
+
+
+### v0.23正式發布與公開驗收（2026-12-10）
+
+功能提交[0278bc4](https://github.com/catbluestar/my-pages/commit/0278bc4fd189c40a127b01df1752afde74b8562a)已main，正確Workers Builds: genesis成功、24執行來源及6新動物／4既有門面PNG完整SHA一致，28公開Chrome全部通過。配合57Node／3Python／33本機Chrome／4全模型等價，G19鴨子三條驗收完成；從上方「降臨形態」選「鴨子」再降臨即可遊玩。IndexedDB／匯出／重開續玩、實際庫存守恆／居民復工、游泳上岸與390px均通過。
+
+[完整證據](validation/animal-descent-v023.json)。原11項成品目標仍開放，不能以本批完成結束整體工作。四型seed1／6／12／20正常43人世界與24小時生產／生活觀察已保存，觀測前後與無觀測完整模型相同；林業成熟林帶與其他聚落品質仍需接續改善。正式美術全部由指定ChatGPT交付，工程只做完整原圖分層；原入口／部署／261舊PNG／世界保留。
