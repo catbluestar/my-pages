@@ -1,0 +1,167 @@
+{
+  "schema": "GENESIS-house23-west-visual-audit-v1",
+  "revision": "08",
+  "branch": "art/genesis-v09-20261122",
+  "reviewDate": "2026-12-11",
+  "referenceWestCommit": "bff398dc751b4af370b2f2063d946ecafa3fcc16",
+  "referenceEastReviewCommit": "b29ae0e0e39dd4fa33a62ff11eb580aca219c36f",
+  "method": {
+    "originals": "完整解碼兩張 1254×1254 RGBA 原稿。目視淺色底全畫布、低 alpha 強化標記與東西向 96×96 並排放大；用原始像素量測四邊、alpha 邊界及門檻遮罩。",
+    "removedPixels": "僅計 alpha 1–7；距離以 alpha≥8 遮罩向各方向擴張 2px 的方形範圍判定。",
+    "reproduction": "依 revision-07 門檻、裁切、縮放與放置重做，兩張 96×96 解碼 RGBA 都逐像素一致。",
+    "eastHighResolutionVisuallyReviewed": false
+  },
+  "items": [
+    {
+      "house": "H2",
+      "eastBounds": [
+        5,
+        7,
+        91,
+        91
+      ],
+      "westBounds": [
+        10,
+        5,
+        86,
+        91
+      ],
+      "eastWH": [
+        86,
+        84
+      ],
+      "westWH": [
+        76,
+        86
+      ],
+      "originalBlob": "4bac2fcb0f6c19067dfad3ffce7d2ac5269be255",
+      "originalSha256": "a085570103aa21ee122cfd2e4134d73ccd663e05f0295a0c790e026b0ea5e5b4",
+      "meaningfulAlphaBounds": [
+        149,
+        93,
+        1077,
+        1138
+      ],
+      "meaningfulMargins": [
+        149,
+        93,
+        177,
+        116
+      ],
+      "removedAlpha1to7": {
+        "total": 35588,
+        "within2": 8123,
+        "outside2": 27465
+      },
+      "borderVisual": "完整屋簷、煙囪、植栽、門廊與石階在四邊內均有留白，未見可見主體裁切。",
+      "alphaVisual": "遠處低透明度點分散於背景；近處沿屋瓦、煙囪、門廊、植栽與階梯輪廓形成淡邊。清理包含這些抗鋸齒邊緣，未見結構細節消失，無法逐點判定屬陰影。",
+      "comparison": "陶瓦、雙層石木牆、老虎窗與石煙囪仍可辨識為同一家族房型。西向可見輪廓少 10px 寬、多 2px 高，側牆看起來收窄，門廊與雙燈也重新構圖；作為同棟的轉向稿，量體一致仍待確認。保留為代表稿，先看同占地實景轉向是否出現明顯收窄。",
+      "eastPNG": "art-review/polish-v021/houses/revision-05/house-2-east.png",
+      "westPNG": "art-review/polish-v021/houses/revision-07/house-2-west.png",
+      "westOriginal": "art-review/polish-v021/houses/revision-07/source/house-2-west-imagegen-original.png",
+      "originalSize": [
+        1254,
+        1254
+      ],
+      "edgeOrder": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ],
+      "edgeAlphaMax": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "boundsConvention": "exclusive x0,y0,x1,y1",
+      "marginOrder": [
+        "left",
+        "top",
+        "right",
+        "bottom"
+      ]
+    },
+    {
+      "house": "H3",
+      "eastBounds": [
+        5,
+        9,
+        91,
+        91
+      ],
+      "westBounds": [
+        6,
+        5,
+        89,
+        91
+      ],
+      "eastWH": [
+        86,
+        82
+      ],
+      "westWH": [
+        83,
+        86
+      ],
+      "originalBlob": "6bcdd6291a55f0b3d6b1dd2de091813e9d9c5ef6",
+      "originalSha256": "c94f915867b478f604634f231a48ad1112e42a2558e3f87a975bad39399e5da2",
+      "meaningfulAlphaBounds": [
+        106,
+        88,
+        1125,
+        1140
+      ],
+      "meaningfulMargins": [
+        106,
+        88,
+        129,
+        114
+      ],
+      "removedAlpha1to7": {
+        "total": 32917,
+        "within2": 8218,
+        "outside2": 24699
+      },
+      "borderVisual": "重疊山牆、煙囪、植栽、門廊與石階均有完整外輪廓，四邊未見可見主體裁切。",
+      "alphaVisual": "遠處低透明度點分散於背景；近處沿山牆、煙囪、植栽與石階輪廓分布。清理包含輪廓淡邊，未見結構細節消失，無法逐點判定屬陰影。",
+      "comparison": "灰藍板岩、多重山牆、暖窗及石木牆維持房型辨識；西向煙囪更高更突出，拱門廊造型有差，輪廓窄 3px、高 4px。代表稿保留，遊戲內量體待驗。",
+      "eastPNG": "art-review/polish-v021/houses/revision-05/house-3-east.png",
+      "westPNG": "art-review/polish-v021/houses/revision-07/house-3-west.png",
+      "westOriginal": "art-review/polish-v021/houses/revision-07/source/house-3-west-imagegen-original.png",
+      "originalSize": [
+        1254,
+        1254
+      ],
+      "edgeOrder": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ],
+      "edgeAlphaMax": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "boundsConvention": "exclusive x0,y0,x1,y1",
+      "marginOrder": [
+        "left",
+        "top",
+        "right",
+        "bottom"
+      ]
+    }
+  ],
+  "continuation": {
+    "state": "awaiting_engineering_representative_feedback",
+    "next": "工程先核對西向同占地量體、進出與光效，尤其 H2 轉向收窄。若需修正，追加候選 revision。收到代表稿工程回饋後再處理北向。",
+    "queued": [
+      "house 後續方向",
+      "幼樹",
+      "人物冬裝"
+    ]
+  }
+}
