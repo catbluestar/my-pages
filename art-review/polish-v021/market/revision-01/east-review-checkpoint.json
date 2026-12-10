@@ -1,0 +1,93 @@
+{
+  "schema": "GENESIS-market-east-representative-v1",
+  "status": "ART_REPRESENTATIVE_PENDING_ENGINEERING",
+  "coordinateSystem": "Zero-based [x,y] from the top-left of each 128×128 PNG; anchor uses the canvas edge; points are approximate.",
+  "referenceSouth": {
+    "ref": "main",
+    "path": "assets/buildings/market.png",
+    "size": [
+      128,
+      128
+    ],
+    "gitBlob": "790794c23d7e3395e1b9db6518a73e9d573bf2b2",
+    "sha256": "dafa37a03b96991aba63e03d80b286fcd362384d4aac37862d1274fe59f6b2d5",
+    "alphaBBoxExclusive": [
+      2,
+      55,
+      126,
+      128
+    ],
+    "doorPoint": null,
+    "doorStepPoint": null,
+    "visualReview": "南向原圖可見紅米條紋布棚、木架、旗幟與裝滿蔬果的貨攤。中段有木柱和攤位構件，未目視辨認可確認的通行門洞中心或完整石階，因此未填南向門／階點。"
+  },
+  "east": {
+    "orientation": "east",
+    "entryOffset": [
+      1,
+      0
+    ],
+    "suggestedAnchor": [
+      64,
+      128
+    ],
+    "doorPoint": [
+      106,
+      103
+    ],
+    "doorThresholdPoint": [
+      106,
+      113
+    ],
+    "doorStepPoint": [
+      110,
+      121
+    ],
+    "windowPoints": [],
+    "chimneyMouth": null,
+    "native": {
+      "path": "art-review/polish-v021/market/revision-01/market-east.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 19544,
+      "sha256": "791ae03fec522930628b55aaaa6c9022c6a4059a5814bcac44be1495f1343356",
+      "gitBlob": "3f6e484bf92125ef98b22997d6e41bad69f1f51c",
+      "alphaBBoxExclusive": [
+        4,
+        49,
+        124,
+        125
+      ]
+    },
+    "imageGenOriginal": {
+      "path": "art-review/polish-v021/market/revision-01/source/market-east-imagegen-original.png",
+      "size": [
+        1263,
+        1246
+      ],
+      "mode": "RGBA",
+      "bytes": 862143,
+      "sha256": "f4766ca7f56d0279c054b3cb3930ac53466b7e05f5bc800dcce2e50f7f4dc90d",
+      "gitBlob": "ac54e0050be2b2b25afaba174be908809120b0c1",
+      "alpha8BBoxExclusive": [
+        89,
+        274,
+        1166,
+        956
+      ]
+    },
+    "visualReview": "低矮木柱攤架、雙面紅／米色布棚、旗幟與綠橘蔬果木箱維持同市場辨識。右側小棚下有清楚的開放門洞、落地平台和完整兩級石階，貨箱沒有擋住入口。原圖以布棚為主，新稿右棚加一條陶紅色檐邊；兩張均未見煙囪，東稿無獨立窗光點或文字。東向輪廓120×76，南向124×73。目視整張原稿與128稿，兩側棚角、旗桿、木箱與石階均完整。128稿透明邊距左4、上49、右4、下3。",
+    "preparation": "獨立 ImageGen 原稿逐位元組保留。只在128×128衍生稿把原稿 alpha 1–7 清成透明，裁到主體後以 Lanczos 等比縮入120×76，水平置中並讓主體底部落在 y=124。"
+  },
+  "continuation": {
+    "next": "市場東向代表稿先等工程驗收同占地量體、東向進出、夜間效果及128px anchor位置。",
+    "pending": [
+      "其他商店方向",
+      "8 幼樹",
+      "人物外套動作一致性"
+    ]
+  }
+}
