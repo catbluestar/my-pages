@@ -144,6 +144,19 @@ artManifest.buildings['house-1-north-porch']=artFile('I','assets/buildings/house
  enabled:true,qualityAccepted:true,doorPoint:[48,69],windowPoints:[],anchorX:48,anchorY:96,standalone:true,safeInset:4,reviewStructure:'complete-independent-rear-door-and-stairs'
 });
 
+// v0.23 designated ChatGPT action cels: source/native/edges reviewed.
+for(const id of ['duck-call','duck-swim']){
+ const src='assets/animals/'+id+'.png';receivedArtFiles.add(src);artManifest.animals[id]=artFile('J',src,32,32,4,4,{safeInset:2,anchorX:16,anchorY:30,fps:7,directions:{down:0,left:1,right:2,up:3},idleFrame:0,walkFrames:[0,1,2,3],qualityAccepted:true});
+}
+receivedArtFiles.add('assets/items/bread-loose.png');artManifest.items['bread-loose']=artFile('J','assets/items/bread-loose.png',32,32,1,1,{safeInset:2,anchorX:16,anchorY:30,qualityAccepted:true});
+
+// These whole cels are rear-item layers for the up direction. The complete
+// existing ChatGPT duck/swim body is drawn in front, preserving natural mouth
+// occlusion. No source PNG or pixel is painted/rewritten by engineering.
+for(const id of ['duck-carry-walk','duck-carry-swim','duck-pick-drop']){
+ const src='assets/animals/'+id+'.png';receivedArtFiles.add(src);artManifest.animals[id]=artFile('J',src,32,32,4,4,{safeInset:2,anchorX:16,anchorY:30,fps:7,directions:{down:0,left:1,right:2,up:3},idleFrame:0,walkFrames:[0,1,2,3],qualityAccepted:true,upBodyOcclusion:true,approvedUsage:'whole-cell-rear-item-plus-original-body-front'});
+}
+
 const artSpecs=[];window.GENESIS_ART_FILES=artSpecs;
 for(const [group,entries] of Object.entries(artManifest))for(const [id,d] of Object.entries(entries))if(d.batch){
   let file=artSpecs.find(f=>f.path===d.src);
@@ -152,3 +165,4 @@ for(const [group,entries] of Object.entries(artManifest))for(const [id,d] of Obj
     ...(d.safeInset?{safeInset:d.safeInset}:{}),...(d.referenceHeight?{referenceHeight:d.referenceHeight}:{}),...(d.opaquePoints?{opaquePoints:d.opaquePoints}:{}),
     ...(d.standalone?{standalone:true,reviewStructure:d.reviewStructure}:{}),...(d.approvedUsage?{approvedUsage:d.approvedUsage}:{})});
 }
+

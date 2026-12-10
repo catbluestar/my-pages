@@ -1,0 +1,269 @@
+"""GENESIS v0.23 original duck pixel-by-pixel action cel edits.
+
+Source: exact GitHub main/assets/animals/duck.png, Git blob
+036de2ec33b61a5c69395c828b07b29c5384996f.
+
+The original sixteen PNG sprites are the subject layers. New work consists of
+manually painted beak poses, feather pixels, tiny bread cels and water ripples.
+No procedurally constructed replacement duck; no scaling or geometric body
+construction. Pillow only composites those hand-authored edits/cels.
+"""
+from PIL import Image
+from pathlib import Path
+from collections import defaultdict
+import hashlib, json, zlib, struct, base64, binascii
+
+ROOT=Path('/mnt/data/genesis-v023')
+SRC=Image.open(ROOT/'duck-original-source.png').convert('RGBA')
+DARK=(71,55,46,255); INK=(53,52,50,255); FEATHER=(243,237,219,255)
+WING=(157,149,144,255); ORANGE=(219,118,50,255)
+GOLD=(242,182,85,255); CRUST=(165,87,43,255); TOAST=(198,124,60,255)
+CREAM=(255,227,149,255); RIPPLE=(120,176,186,255); WATERSHADOW=(67,132,153,255)
+FROTH=(205,229,219,255)
+ZERO=(0,0,0,0)
+
+# Explicit 1px cel textures drawn for this project: no resampling of ducks.
+BREAD_SMALL=[
+'..dddd..',
+'.dtyytd.',
+'dtyYyYtd',
+'dYyYyYyd',
+'.dttttd.',
+'..dddd..',
+]
+BREAD_LOOSE=[
+'....dddddd....',
+'..ddtyyYtyddd..',
+'.dtyyyyyyyYtd.',
+'dtYyYyYyYyYytd',
+'dYyYyYyYyYyYd',
+'dtyyyyyyyyyYtd',
+'.ddttttttttdd.',
+'...dddddddd...',
+]
+BREADCOL={'d':DARK,'t':CRUST,'y':GOLD,'Y':CREAM}
+
+# Distinct per-direction mouth/loaf center points in 32px local coordinates.
+MOUTH={
+'down':[(16,18),(16,19),(16,18),(16,19)],
+'left':[(6,17),(5,18),(6,17),(5,18)],
+'right':[(26,17),(27,18),(26,17),(27,18)],
+'up':[(15,15),(14,16),(15,15),(14,16)]
+}
+DIRS=['down','left','right','up']; ACTS=['duck-call','duck-carry-walk','duck-swim','duck-carry-swim','duck-pick-drop']
+
+def pix(im,coords,color):
+ for x,y in coords:
+  if 0<=x<32 and 0<=y<32:im.putpixel((x,y),color)
+
+def draw_patch(im,pattern,x0,y0,palette):
+ for j,s in enumerate(pattern):
+  for i,ch in enumerate(s):
+   if ch!='.' and 0<=x0+i<32 and 0<=y0+j<32:
+    im.putpixel((x0+i,y0+j),palette[ch])
+
+def base(dir_idx,frame):
+ return SRC.crop((frame*32,dir_idx*32,frame*32+32,dir_idx*32+32)).copy()
+
+def wave_cel(im,d,c):
+ # Remove original walking feet; the same bird lies in the water at the same
+ # anchor. Water cel is intentionally small and open on both sides.
+ for yy in range(27,30):
+  for xx in range(2,30):
+   if im.getpixel((xx,yy))==ORANGE or (yy==27 and im.getpixel((xx,yy))==DARK):
+    im.putpixel((xx,yy),ZERO)
+ # Original dark foot joints at y27 are cleared along with the orange feet.
+ if c%2:
+  # One-pixel feather bob, keeping feet invisible and ripple anchored.
+  im2=Image.new('RGBA',(32,32));im2.alpha_composite(im,(0,-1)); im.paste(im2)
+  for x in range(32):im.putpixel((x,31),ZERO)
+ # Hand-authored fragment pattern. Not a tile or full water floor.
+ offsets=[0,1,-1,0]
+ dx=offsets[c]
+ wave_sets={
+  0:[(5,26),(6,26),(7,27),(8,27),(21,28),(22,28),(23,28),(24,27),(25,27)],
+  1:[(4,26),(5,26),(6,27),(7,27),(24,27),(25,27),(26,26),(27,27)],
+  2:[(4,26),(5,26),(6,27),(7,27),(24,27),(25,27),(26,26),(27,27)],
+  3:[(6,26),(7,26),(8,27),(9,27),(22,28),(23,28),(24,27),(25,27)]
+ }
+ if d==0:
+  wave_sets[0]=[(3,25),(4,26),(5,27),(6,28),(25,28),(26,27),(27,26),(28,25)]
+ elif d==3:
+  wave_sets[3]=[(4,26),(5,27),(6,27),(7,28),(24,28),(25,27),(26,27),(27,26)]
+ for i,(x,y) in enumerate(wave_sets[d]):
+  xp=max(2,min(29,x+(dx if d==1 else -dx if d==2 else 0)))
+  im.putpixel((xp,y),WATERSHADOW if i%4==0 else RIPPLE if i%3 else FROTH)
+ # Delicate underside ripples, no large water ellipse.
+ for x in ((13,16,19) if d in (0,3) else (12,16,20)):
+  im.putpixel((x+(c%2),28),FROTH if x==16 else RIPPLE)
+ return im
+
+def call_cel(im,d,c):
+ # Opening and lowering the *original* orange bill: no new duck silhouette.
+ if d==0:
+  if c in (1,3):
+   pix(im,[(x,18) for x in range(12,19)],DARK)
+   pix(im,[(x,19) for x in range(13,18)],ORANGE)
+   pix(im,[(15,20),(16,20)],ORANGE)
+  elif c==2:
+   pix(im,[(x,18) for x in range(13,18)],DARK)
+   pix(im,[(15,19),(16,19)],ORANGE)
+ elif d==1:
+  if c in (1,3):
+   pix(im,[(3,18),(4,18),(5,18),(6,18)],DARK)
+   pix(im,[(3,19),(4,19),(5,19),(6,19)],ORANGE)
+   pix(im,[(5,20)],ORANGE)
+  elif c==2:
+   pix(im,[(3,18),(4,18),(5,18)],DARK)
+ elif d==2:
+  if c in (1,3):
+   pix(im,[(25,18),(26,18),(27,18),(28,18)],DARK)
+   pix(im,[(26,19),(27,19),(28,19)],ORANGE)
+   pix(im,[(27,20)],ORANGE)
+  elif c==2:
+   pix(im,[(27,18),(28,18)],DARK)
+ else:
+  # Rear-facing bill invisible; animated wing/shoulder feather uplift instead.
+  if c in (1,3):
+   pix(im,[(10,17),(9,18),(8,19),(9,20)],FEATHER)
+   pix(im,[(22,17),(23,18),(24,19),(23,20)],FEATHER)
+   pix(im,[(11,18),(21,18)],WING)
+  elif c==2:pix(im,[(9,20),(23,20),(10,21),(22,21)],WING)
+ return im
+
+def attach_bread(im,d,c,near=False):
+ # For left/right, partially cover the bill instead of extending outside
+ # the frame. 8x6 cel remains inside safe inset; individual mouth positions
+ # are encoded independently from bread bbox in the ledger.
+ if d==0:xy=(12+(c%2),18 if near else 19)
+ elif d==1:xy=(2,15+(c%2))
+ elif d==2:xy=(22,15+(c%2))
+ else:xy=(12+(c%2),14) # carried but partially occluded by rear head feathers
+ draw_patch(im,BREAD_SMALL,*xy,BREADCOL)
+ return xy
+
+def discard_bread(im,d,c):
+ # Loose food on the ground while duck noses down toward it.
+ if d==0:x0,y0=18,24
+ elif d==1:x0,y0=2,24
+ elif d==2:x0,y0=21,24
+ else:x0,y0=18,24
+ # Reduced loose loaf within 32x32, independent uncut prop below.
+ draw_patch(im,BREAD_SMALL,x0,y0,BREADCOL)
+ return (x0,y0)
+
+def pick_drop(im,d,c):
+ if c==0:discard_bread(im,d,c)
+ if c==1:
+  # lowered bill touches bread before lifting
+  call_cel(im,d,2)
+  attach_bread(im,d,c,near=True)
+ elif c==2:attach_bread(im,d,c)
+ else:
+  # frame 3 releases loaf after beak closes
+  discard_bread(im,d,c)
+  if d in (1,2): call_cel(im,d,0)
+ return im
+
+FRAMES={}; BREAD_BBOX={}
+for act in ACTS:
+ atlas=Image.new('RGBA',(128,128),(0,0,0,0))
+ for d in range(4):
+  for c in range(4):
+   im=base(d,c)
+   if act=='duck-call':call_cel(im,d,c)
+   elif act=='duck-carry-walk':attach_bread(im,d,c)
+   elif act=='duck-swim':wave_cel(im,d,c)
+   elif act=='duck-carry-swim':
+    wave_cel(im,d,c);attach_bread(im,d,c)
+   elif act=='duck-pick-drop':pick_drop(im,d,c)
+   # Hand-placed wing / shoulder highlights: a readable 4-phase flutter even
+   # when the base walk atlas repeats the neutral standing cel at col 0/2.
+   if c==2:
+    pix(im,[(11,22)] if d==0 else [(16,20)] if d in (1,2) else [(13,19)], WING)
+   elif c==3:
+    pix(im,[(10,21)] if d==0 else [(15,21)] if d in (1,2) else [(13,20)], WING)
+   atlas.alpha_composite(im,(32*c,32*d))
+   FRAMES[(act,d,c)]=im.copy()
+ atlas.save(ROOT/f'{act}.png',format='PNG',optimize=True)
+
+bread=Image.new('RGBA',(32,32))
+draw_patch(bread,BREAD_LOOSE,9,18,BREADCOL)
+# Additional loose baguette curved highlights, hand placed.
+pix(bread,[(13,19),(17,20),(20,21)],CREAM)
+bread.save(ROOT/'bread-loose.png',format='PNG',optimize=True)
+
+# Source native images intentionally retain pixel identity with delivery; editable
+# operations are fully captured in this script, source original preserved separately.
+source=ROOT/'source';source.mkdir(exist_ok=True)
+for act in ACTS: (source/f'{act}-native-rgba.png').write_bytes((ROOT/f'{act}.png').read_bytes())
+(source/'bread-loose-native-rgba.png').write_bytes((ROOT/'bread-loose.png').read_bytes())
+
+# All 80 atlas cels visibly nonempty and directionally distinct with within row
+# 4 different frames. Automatically enforce and report no frame exceeds inset.
+frameChecks={}
+for act in ACTS:
+ arr=[]
+ for d in range(4):
+  frames=[FRAMES[(act,d,c)] for c in range(4)]
+  assert all(f.getbbox() for f in frames)
+  assert len(set(f.tobytes() for f in frames))==4,(act,d)
+  bboxes=[]
+  for c,f in enumerate(frames):
+   bb=f.getbbox();assert bb is not None
+   # 2px transparent inset = bounding x >=2, bbox right <=30, y>=2,bottom<=30
+   assert bb[0]>=2 and bb[1]>=2 and bb[2]<=30 and bb[3]<=30,(act,d,c,bb)
+   bboxes.append(bb)
+  arr.append(bboxes)
+ frameChecks[act]=arr
+assert bread.getbbox() and bread.getbbox()[0]>=2 and bread.getbbox()[1]>=2 and bread.getbbox()[2]<=30 and bread.getbbox()[3]<=30
+
+# Color key labels and frame metadata are intentionally stable for engineers.
+ACTIVITY={
+'duck-call':['beak closed / inhale','bill open / quack','bill partly open / quack tail','bill open / quack finish'],
+'duck-carry-walk':['walk hold neutral','walk hold step-L','walk hold center','walk hold step-R'],
+'duck-swim':['float neutral + ripple','body bob up + wave','float phase + current','body bob up + release wake'],
+'duck-carry-swim':['float holding + ripple','hold bob up','hold center + wakes','hold bob up finish'],
+'duck-pick-drop':['approach loose loaf','lower bill / take loaf','carry loaf fully','release loaf / drop'],
+}
+def sha(b):return hashlib.sha256(b).hexdigest()
+def blob(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+def validate_png(p):
+ b=p.read_bytes();i=8;count=0;idats=[]
+ assert b[:8]==b'\x89PNG\r\n\x1a\n'
+ while i<len(b):
+  n=struct.unpack('>I',b[i:i+4])[0]; tag=b[i+4:i+8];dat=b[i+8:i+8+n];crc=struct.unpack('>I',b[i+8+n:i+12+n])[0]
+  assert (binascii.crc32(tag+dat)&0xffffffff)==crc,(p,tag)
+  if tag==b'IDAT':idats.append(dat)
+  i+=12+n;count+=1
+  if tag==b'IEND':break
+ assert i==len(b) and zlib.decompress(b''.join(idats))
+ im=Image.open(p);assert im.size==(128,128) if p.name!='bread-loose.png' else im.size==(32,32)
+ assert im.mode=='RGBA';im.load()
+ return count,im
+
+LEDGER={'schema':'GENESIS-animal-descent-v023-candidate',
+'partial':False,'artReview':{'decision':'ART_AUTHOR_CANDIDATE','engineeringAccepted':False,'notes':'Original 16-frame GitHub duck is preserved pixel-for-pixel as the movement body. Original pixel animation edited with hand-painted bills, feather accents, bread cels and water wakes. Chrome testing/acceptance pending.'},
+'branch':'art/genesis-v09-20261122','targetFolder':'art-review/animal-descent-v023',
+'originalDuck':{'path':'assets/animals/duck.png','ref':'main','bytes':len((ROOT/'duck-original-source.png').read_bytes()),'sha256':sha((ROOT/'duck-original-source.png').read_bytes()),'gitBlob':blob((ROOT/'duck-original-source.png').read_bytes()),'nativeStoredPath':'source/duck-original-source.png'},
+'animation':{'directions':['down','left','right','up'],'columns':4,'fps':7,'frameSize':[32,32],'anchor':[16,30],'safeInsetPx':2},
+'cels':ACTIVITY,'mouthPointsByDirection':MOUTH,'files':[],
+'sourceMethods':{'editor':'Pixel-authored source-cel edits with Pillow used exclusively for compositing existing art; editable manual cel patterns and coordinates in source/draw_duck_v023.py','code':'source/draw_duck_v023.py','sourceCopyPolicy':'Native RGBA copies are byte-identical to their delivered PNG, not a separate high-resolution painted original. Original duck source PNG is kept without modification.'}}
+for name in ACTS+['bread-loose']:
+ p=ROOT/f'{name}.png';count,im=validate_png(p);b=p.read_bytes();sb=(source/f'{name}-native-rgba.png').read_bytes()
+ assert b==sb
+ entry={'id':name,'path':f'{name}.png','nativeSourcePath':f'source/{name}-native-rgba.png','width':im.width,'height':im.height,'bytes':len(b),'sha256':sha(b),'gitBlob':blob(b),'nativeSourceBytes':len(sb),'nativeSourceSHA256':sha(sb),'nativeSourceBlob':blob(sb),'mode':'RGBA','pngChunksCRCChecked':count,'zlibDecoding':'PASSED','bbox':list(im.getbbox()),'anchor':[16,30], 'safeInsetPx':2, 'frames':16 if name!='bread-loose' else 1, 'fps':7 if name!='bread-loose' else None}
+ if name!='bread-loose':entry['frameBoundingBoxes']=frameChecks[name]
+ LEDGER['files'].append(entry)
+(source/'source-notes.md').write_text('''# Duck descent v0.23 art source\n\nDerived directly from the exact original duck atlas Git blob `036de2ec33b61a5c69395c828b07b29c5384996f` (unmodified source/duck-original-source.png). Every finished atlas cell retains the corresponding authentic source duck shape and pose. Color and texture details were pixel-painted onto original poses. Separate loose loaf and in-beak loaf are newly authored 1px cels. No font, emoji, geometry-generated replacement animal, or source rescaling was used.\n\nMovement order: down, left, right, up; 4 columns. Crops are 32x32. Frame rate intended 7fps, anchor (16,30). A source-native RGBA file is a byte-identical copy of the finished PNG, not a pretended external original. PNG files contain transparent background and handdrawn wake only, no persistent water floor. All five animations are new variants, not replacements for `assets/animals/duck.png`. Duck carry mouth placements and pick/drop cels are documented in delivery.json.\n''')
+(source/'duck-original-source.png').write_bytes((ROOT/'duck-original-source.png').read_bytes())
+(source/'draw_duck_v023.py').write_bytes((ROOT/'draw_duck_v023.py').read_bytes())
+LEDGER['sourceHashes']={file:{'bytes':len((source/file).read_bytes()),'sha256':sha((source/file).read_bytes()),'gitBlob':blob((source/file).read_bytes())} for file in ['draw_duck_v023.py','source-notes.md','duck-original-source.png'] if (source/file).exists()}
+(ROOT/'delivery.json').write_text(json.dumps(LEDGER,ensure_ascii=False,indent=2),encoding='utf8')
+
+# Inspected source cel contact views, annotated with frame rows, show unscaled 32px
+# and 4x nearest enlargement. Exports are review-only and never mistaken for sprites.
+for act in ACTS:
+ im=Image.open(ROOT/f'{act}.png').convert('RGBA')
+ im.resize((512,512),Image.Resampling.NEAREST).save(ROOT/f'preview-{act}-4x.png')
+print('validated',json.dumps([{'name':f['id'],'bytes':f['bytes'],'sha':f['sha256'][:12],'bbox':f['bbox']} for f in LEDGER['files']]))

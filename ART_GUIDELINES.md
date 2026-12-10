@@ -237,3 +237,12 @@ ChatGPT 產出素材後由使用者或可用工具交給 Codex 工作區；未�
 原south保留，新增east／west／north與north-porch共4個96×96完整透明RGBA，anchor48,96；原圖bytes不重編。完整image_gen高解析原稿、nativeRGBA與製作端來源見art-review/polish-v021，個別工程與來源雜湊見art-review/deliveries/facades-v022.json。北本體doorPoint維持null；真正門點在獨立完整門廊PNG48,69，邏輯入口(0,-1)。這是實際完整構件／遮擋整合，不能以缺門圖寫個north標籤代替。
 
 工程按實景校準主窗中心：east32,66／west64,67；製作端west上窗31,36落於屋頂邊，未拿來發光。門廊投影offset(0,-.35)不改世界入口，深度依實際北門；正常屋頂遮住完整門廊，靠近入口依既有透視偏好顯示，避免變成屋頂上的獨立門塔。所有來源、試失敗投影、修正與限制保留，不將工程接受冒稱全遊戲美術完成。house-2／3代表稿與其餘材質／角色／幼樹／農牧物流仍由指定ChatGPT接續。
+
+
+## v0.23鴨子降臨正式素材（2026-12-10，本機整合接受，公開待驗）
+
+指定ChatGPT在8d542007交付六張新PNG：5張128×128四向四幀動作、1張32×32麵包，合計81新來源格。逐一原blob／SHA／CRC／RGBA、原角色703bytes、native一致與四邊至少2px、80動畫格差異／構件，以及全格原生與實際48px目視已完成。原始source／可編輯gz程式保留，工程只讀程式，不執行或重畫原圖。
+
+背向叼物採明確分層用途：完整持物cell先畫，完整原duck或duck-swim身體再畫在前，遮住頭／背後方的麵包；沒有改PNG或用alpha-bbox重新裁切。原未分層的背上麵包顯示未接受；接受的是完整合成契約。water時保持游泳身體，叫喚顯示叫聲，不用陸地腳站在水上。pickup依0/1/2、drop依2/1/3依序播放，移動優先，地面唯一物件不重複畫。
+
+契約145PNG／1015總來源格（含舊fallback／參照，非1015新圖）、載入253，完整回歸禁止ART_ALLOW_PENDING。全部291份repoPNG包括原稿／native副本，既有261份bytes保持。來源與局部／整體驗收分開記錄：art-review/deliveries/animal-descent-v023.json、assets/object-reviews.json。完整發布與公開驗收仍進行，不把本批等同G01全遊戲美術結案。

@@ -6967,6 +6967,186 @@
       ],
       "reviewedAt": "2026-12-06T17:56:31.888821+08:00",
       "publicationStatus": "local accepted; full release/natural growth regression pending"
+    },
+    {
+      "id": "duck-call",
+      "file": "assets/animals/duck-call.png",
+      "blob": "71986c857153d72b52bd2a01b1119d22b947e863",
+      "sha256": "992efc4dc9f93def14c56fba428bfcdb9edd40a0178ee8406bab2e2cbe6497ef",
+      "status": "accepted",
+      "sourceCommit": "8d5420073e0a33720c7eaface57d97d81d759b7d",
+      "original": {
+        "path": "art-review/animal-descent-v023/source/duck-original-source.png",
+        "bytes": 703,
+        "gitBlob": "036de2ec33b61a5c69395c828b07b29c5384996f",
+        "derivation": "Designated ChatGPT authored original-source pixel cels; engineering read but never executed artist script."
+      },
+      "nativeRGBA": {
+        "path": "art-review/animal-descent-v023/source/duck-call-native-rgba.png",
+        "pixelIdentical": true,
+        "sha256": "992efc4dc9f93def14c56fba428bfcdb9edd40a0178ee8406bab2e2cbe6497ef"
+      },
+      "artReview": "Complete native cels supplied by designated ChatGPT; same accepted source duck. No separate higher-resolution source claimed.",
+      "engineeringReview": [
+        "Exact GitHub bytes/Gitblob/SHA, PNG CRC/RGBA and all81 native cells, four-edge2px margin and complete body/beak/bread",
+        "80new animation cells viewed uncut at native4x and actual48px; no source PNG repainted",
+        "Up carry/pick/drop are accepted only as rear-item layers with complete original ChatGPT duck/swim body in front; body758/776/758 head/back pixels exact, loaf not on back",
+        "Actual drawDuck land/water four directions; pickup0,1,2 anddrop2,1,3; world/RNG unchanged",
+        "Normal43resident real UI journey and1420resident real old-city test; complete release regression remainspending"
+      ],
+      "reviewedAt": "2026-12-10",
+      "approvedUsage": "whole source-cell",
+      "publicationStatus": "local accepted; full regression/public pending"
+    },
+    {
+      "id": "duck-carry-walk",
+      "file": "assets/animals/duck-carry-walk.png",
+      "blob": "3ee47c168106a8de6b47d7616ae74ed90a610b7a",
+      "sha256": "e74e9b53896f4ea9700cee4bf56cd619cb439db33d31a257f82499554d544f0f",
+      "status": "accepted",
+      "sourceCommit": "8d5420073e0a33720c7eaface57d97d81d759b7d",
+      "original": {
+        "path": "art-review/animal-descent-v023/source/duck-original-source.png",
+        "bytes": 703,
+        "gitBlob": "036de2ec33b61a5c69395c828b07b29c5384996f",
+        "derivation": "Designated ChatGPT authored original-source pixel cels; engineering read but never executed artist script."
+      },
+      "nativeRGBA": {
+        "path": "art-review/animal-descent-v023/source/duck-carry-walk-native-rgba.png",
+        "pixelIdentical": true,
+        "sha256": "e74e9b53896f4ea9700cee4bf56cd619cb439db33d31a257f82499554d544f0f"
+      },
+      "artReview": "Complete native cels supplied by designated ChatGPT; same accepted source duck. No separate higher-resolution source claimed.",
+      "engineeringReview": [
+        "Exact GitHub bytes/Gitblob/SHA, PNG CRC/RGBA and all81 native cells, four-edge2px margin and complete body/beak/bread",
+        "80new animation cells viewed uncut at native4x and actual48px; no source PNG repainted",
+        "Up carry/pick/drop are accepted only as rear-item layers with complete original ChatGPT duck/swim body in front; body758/776/758 head/back pixels exact, loaf not on back",
+        "Actual drawDuck land/water four directions; pickup0,1,2 anddrop2,1,3; world/RNG unchanged",
+        "Normal43resident real UI journey and1420resident real old-city test; complete release regression remainspending"
+      ],
+      "reviewedAt": "2026-12-10",
+      "approvedUsage": "whole source-cell; up rear-item plus original-body foreground",
+      "publicationStatus": "local accepted; full regression/public pending"
+    },
+    {
+      "id": "duck-swim",
+      "file": "assets/animals/duck-swim.png",
+      "blob": "1041d6eed017a2a218fecccc7a5e3cc22fa4239c",
+      "sha256": "e27022580e7adaf01b30900ba77abc7775b296c3db85e9d5c0b87df56299a5ca",
+      "status": "accepted",
+      "sourceCommit": "8d5420073e0a33720c7eaface57d97d81d759b7d",
+      "original": {
+        "path": "art-review/animal-descent-v023/source/duck-original-source.png",
+        "bytes": 703,
+        "gitBlob": "036de2ec33b61a5c69395c828b07b29c5384996f",
+        "derivation": "Designated ChatGPT authored original-source pixel cels; engineering read but never executed artist script."
+      },
+      "nativeRGBA": {
+        "path": "art-review/animal-descent-v023/source/duck-swim-native-rgba.png",
+        "pixelIdentical": true,
+        "sha256": "e27022580e7adaf01b30900ba77abc7775b296c3db85e9d5c0b87df56299a5ca"
+      },
+      "artReview": "Complete native cels supplied by designated ChatGPT; same accepted source duck. No separate higher-resolution source claimed.",
+      "engineeringReview": [
+        "Exact GitHub bytes/Gitblob/SHA, PNG CRC/RGBA and all81 native cells, four-edge2px margin and complete body/beak/bread",
+        "80new animation cells viewed uncut at native4x and actual48px; no source PNG repainted",
+        "Up carry/pick/drop are accepted only as rear-item layers with complete original ChatGPT duck/swim body in front; body758/776/758 head/back pixels exact, loaf not on back",
+        "Actual drawDuck land/water four directions; pickup0,1,2 anddrop2,1,3; world/RNG unchanged",
+        "Normal43resident real UI journey and1420resident real old-city test; complete release regression remainspending"
+      ],
+      "reviewedAt": "2026-12-10",
+      "approvedUsage": "whole source-cell",
+      "publicationStatus": "local accepted; full regression/public pending"
+    },
+    {
+      "id": "duck-carry-swim",
+      "file": "assets/animals/duck-carry-swim.png",
+      "blob": "f77209b3250d4b571828a606986417c85e04e0d9",
+      "sha256": "be3ca84e75920c0982f28910d869ff3d275e91fb9e6b29699364152e1ef3783e",
+      "status": "accepted",
+      "sourceCommit": "8d5420073e0a33720c7eaface57d97d81d759b7d",
+      "original": {
+        "path": "art-review/animal-descent-v023/source/duck-original-source.png",
+        "bytes": 703,
+        "gitBlob": "036de2ec33b61a5c69395c828b07b29c5384996f",
+        "derivation": "Designated ChatGPT authored original-source pixel cels; engineering read but never executed artist script."
+      },
+      "nativeRGBA": {
+        "path": "art-review/animal-descent-v023/source/duck-carry-swim-native-rgba.png",
+        "pixelIdentical": true,
+        "sha256": "be3ca84e75920c0982f28910d869ff3d275e91fb9e6b29699364152e1ef3783e"
+      },
+      "artReview": "Complete native cels supplied by designated ChatGPT; same accepted source duck. No separate higher-resolution source claimed.",
+      "engineeringReview": [
+        "Exact GitHub bytes/Gitblob/SHA, PNG CRC/RGBA and all81 native cells, four-edge2px margin and complete body/beak/bread",
+        "80new animation cells viewed uncut at native4x and actual48px; no source PNG repainted",
+        "Up carry/pick/drop are accepted only as rear-item layers with complete original ChatGPT duck/swim body in front; body758/776/758 head/back pixels exact, loaf not on back",
+        "Actual drawDuck land/water four directions; pickup0,1,2 anddrop2,1,3; world/RNG unchanged",
+        "Normal43resident real UI journey and1420resident real old-city test; complete release regression remainspending"
+      ],
+      "reviewedAt": "2026-12-10",
+      "approvedUsage": "whole source-cell; up rear-item plus original-body foreground",
+      "publicationStatus": "local accepted; full regression/public pending"
+    },
+    {
+      "id": "duck-pick-drop",
+      "file": "assets/animals/duck-pick-drop.png",
+      "blob": "128ac6580b9846c71c309001b905b0b3407ed0ea",
+      "sha256": "d6945e09b71c20cba2e541af73d8e726089c3c16213e32b908ab9f2d5f9fb0c6",
+      "status": "accepted",
+      "sourceCommit": "8d5420073e0a33720c7eaface57d97d81d759b7d",
+      "original": {
+        "path": "art-review/animal-descent-v023/source/duck-original-source.png",
+        "bytes": 703,
+        "gitBlob": "036de2ec33b61a5c69395c828b07b29c5384996f",
+        "derivation": "Designated ChatGPT authored original-source pixel cels; engineering read but never executed artist script."
+      },
+      "nativeRGBA": {
+        "path": "art-review/animal-descent-v023/source/duck-pick-drop-native-rgba.png",
+        "pixelIdentical": true,
+        "sha256": "d6945e09b71c20cba2e541af73d8e726089c3c16213e32b908ab9f2d5f9fb0c6"
+      },
+      "artReview": "Complete native cels supplied by designated ChatGPT; same accepted source duck. No separate higher-resolution source claimed.",
+      "engineeringReview": [
+        "Exact GitHub bytes/Gitblob/SHA, PNG CRC/RGBA and all81 native cells, four-edge2px margin and complete body/beak/bread",
+        "80new animation cells viewed uncut at native4x and actual48px; no source PNG repainted",
+        "Up carry/pick/drop are accepted only as rear-item layers with complete original ChatGPT duck/swim body in front; body758/776/758 head/back pixels exact, loaf not on back",
+        "Actual drawDuck land/water four directions; pickup0,1,2 anddrop2,1,3; world/RNG unchanged",
+        "Normal43resident real UI journey and1420resident real old-city test; complete release regression remainspending"
+      ],
+      "reviewedAt": "2026-12-10",
+      "approvedUsage": "whole source-cell; up rear-item plus original-body foreground",
+      "publicationStatus": "local accepted; full regression/public pending"
+    },
+    {
+      "id": "bread-loose",
+      "file": "assets/items/bread-loose.png",
+      "blob": "4db9ac9e6cbf0dd99b642124972e832dabf3cc19",
+      "sha256": "1669696a4af046106be3ee6dfcc53cae6d8a8a9cf29265471da91d34cea6e3f6",
+      "status": "accepted",
+      "sourceCommit": "8d5420073e0a33720c7eaface57d97d81d759b7d",
+      "original": {
+        "path": "art-review/animal-descent-v023/source/duck-original-source.png",
+        "bytes": 703,
+        "gitBlob": "036de2ec33b61a5c69395c828b07b29c5384996f",
+        "derivation": "Designated ChatGPT authored original-source pixel cels; engineering read but never executed artist script."
+      },
+      "nativeRGBA": {
+        "path": "art-review/animal-descent-v023/source/bread-loose-native-rgba.png",
+        "pixelIdentical": true,
+        "sha256": "1669696a4af046106be3ee6dfcc53cae6d8a8a9cf29265471da91d34cea6e3f6"
+      },
+      "artReview": "Complete native cels supplied by designated ChatGPT; same accepted source duck. No separate higher-resolution source claimed.",
+      "engineeringReview": [
+        "Exact GitHub bytes/Gitblob/SHA, PNG CRC/RGBA and all81 native cells, four-edge2px margin and complete body/beak/bread",
+        "80new animation cells viewed uncut at native4x and actual48px; no source PNG repainted",
+        "Up carry/pick/drop are accepted only as rear-item layers with complete original ChatGPT duck/swim body in front; body758/776/758 head/back pixels exact, loaf not on back",
+        "Actual drawDuck land/water four directions; pickup0,1,2 anddrop2,1,3; world/RNG unchanged",
+        "Normal43resident real UI journey and1420resident real old-city test; complete release regression remainspending"
+      ],
+      "reviewedAt": "2026-12-10",
+      "approvedUsage": "whole source-cell",
+      "publicationStatus": "local accepted; full regression/public pending"
     }
   ]
 }

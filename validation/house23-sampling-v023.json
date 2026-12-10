@@ -1,0 +1,104 @@
+{
+  "status": "complete sources received and independently decoded; world quality review pending",
+  "sourceCommit": "3f0bcdbab9f541c8193db61e7962b4c3536058cb",
+  "rows": [
+    {
+      "path": "art-inbox/full-polish-v021/house23-nearest/house-3-east-nearest.png",
+      "dimensions": [
+        96,
+        96
+      ],
+      "rgbaBytes": 36864,
+      "sha256": "dd49fafbfd9cee52687011f114f21ba9f4987aa7080d02bebedaa5bce6310fe8",
+      "crcAndDecode": true
+    },
+    {
+      "path": "art-inbox/full-polish-v021/house23-nearest/house-3-east-lanczos-vs-nearest-world72.png",
+      "dimensions": [
+        640,
+        352
+      ],
+      "rgbaBytes": 901120,
+      "sha256": "690cea5b39a6be3b747e960526f8966efaa1ebde5be58fa050f156c53ab67ea0",
+      "crcAndDecode": true
+    },
+    {
+      "path": "art-inbox/full-polish-v021/house23-nearest/house-2-east-nearest.png",
+      "dimensions": [
+        96,
+        96
+      ],
+      "rgbaBytes": 36864,
+      "sha256": "7c5dbb89f88b6ed1b9581f58cbc9f6dc8683fe6ada3e9a446c9d509bd90c4c09",
+      "crcAndDecode": true
+    },
+    {
+      "path": "art-inbox/full-polish-v021/house23-nearest/house-2-east-lanczos-vs-nearest-world48.png",
+      "dimensions": [
+        448,
+        256
+      ],
+      "rgbaBytes": 458752,
+      "sha256": "fef785b4e4edb3e7ac3e5ebf6817669649def7dcd106137836fcca6632d1606d",
+      "crcAndDecode": true
+    },
+    {
+      "path": "art-inbox/full-polish-v021/house23-nearest/source/house-3-east-nearest-native-rgba.png",
+      "dimensions": [
+        96,
+        96
+      ],
+      "rgbaBytes": 36864,
+      "sha256": "dd49fafbfd9cee52687011f114f21ba9f4987aa7080d02bebedaa5bce6310fe8",
+      "crcAndDecode": true
+    },
+    {
+      "path": "art-inbox/full-polish-v021/house23-nearest/source/house-3-east-prepared-highres-rgba.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "rgbaBytes": 6290064,
+      "sha256": "fa959d9de07490127dcd1a7ff71807d758a0e4817c00466183c14c5f9a3f3744",
+      "crcAndDecode": true
+    },
+    {
+      "path": "art-inbox/full-polish-v021/house23-nearest/source/house-2-east-nearest-native-rgba.png",
+      "dimensions": [
+        96,
+        96
+      ],
+      "rgbaBytes": 36864,
+      "sha256": "7c5dbb89f88b6ed1b9581f58cbc9f6dc8683fe6ada3e9a446c9d509bd90c4c09",
+      "crcAndDecode": true
+    },
+    {
+      "path": "art-inbox/full-polish-v021/house23-nearest/source/house-2-east-prepared-highres-rgba.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "rgbaBytes": 6290064,
+      "sha256": "a8ece4984257f7b6fc28908f285b35b954cf58c98242e05317ecbf12ef8de8ed",
+      "crcAndDecode": true
+    }
+  ],
+  "artistScriptsExecuted": false,
+  "nativeAndWorldReview": {
+    "reviewer": "Codex",
+    "lanczosScenes": "facade-review-v022/next-house23-game-review/report.json",
+    "nearestScenes": "facade-review-v022/house23-nearest-game-review/report.json",
+    "actualDisplayPixels": [
+      48,
+      72
+    ],
+    "normalPopulations": [
+      43,
+      1420
+    ],
+    "allScenesWorldAndRNGUnchanged": true,
+    "preferredSampling": "existing LANCZOS candidates",
+    "reason": "NEAREST produces conspicuous high-contrast roof/stone flecks at actual display sizes; LANCZOS preserves coherent material and tier silhouette. Original South assets are retained.",
+    "acceptance": "Source/sampling selection only; directional tier integration, full facade sets and placement validation remain open"
+  }
+}

@@ -45,4 +45,7 @@ for(const streamed of [false,true]){
  const {run}=create(1);run('paused=true;const oldState=JSON.stringify(snapshot());for(let i=0;i<5;i++){renderAnimalUI();animalOpportunities();updateAnimalMinute()}');assert.equal(run('JSON.stringify(snapshot())'),run('oldState'));assert.equal(run('player.duck'),undefined);
  const raw=fs.readFileSync('../town-review-v018/natural-final/seed-2/natural-1000-save.json','utf8');run('const genuine='+raw+';applySavedRecord({name:"真1420人舊城",data:genuine});paused=true');assert.equal(run('npcs.length'),1420);assert(run('GenesisCivilization.validState(snapshot())'));assert(run("animalFormChange('duck')"));assert(run('GenesisCivilization.validState(snapshot())'));rows.push({natural1420OldSave:true,noInjectedPopulation:true});
 }
+{
+ const {run}=create(7);run('paused=true;enableStreamWorld();GenesisStream.store(world).resize(8192,8192);W=H=8192;animalFormChange("duck");const sparseBefore=JSON.stringify(snapshot()),oldRandom=Math.random;let sparseRandom=0;Math.random=()=>{sparseRandom++;return .5};animalOpportunities();renderAnimalUI();Math.random=oldRandom');assert.equal(run('JSON.stringify(snapshot())'),run('sparseBefore'));assert.equal(run('sparseRandom'),0);assert(run('GenesisCivilization.validState(snapshot())'));rows.push({sparse8192World:true,boundedQueries:true,noWorldMutationOrRNG:true});
+}
 console.log(JSON.stringify({status:'passed',scope:'Controlled correctness fixtures plus genuine old-save compatibility, not natural-growth evidence',rows},null,2));
