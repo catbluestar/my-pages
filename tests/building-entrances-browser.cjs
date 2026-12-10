@@ -26,18 +26,22 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
    if(before!==JSON.stringify(snapshot()))throw Error('door queries/drawing changed saved world');return {...result,worldAndRandomUnchanged:true};
   });
   await page.evaluate(()=>{
-   window.entranceActor=npcs[0];Object.assign(entranceActor,{x:24,y:15,home:{x:24,y:16},shop:null,energy:20,action:'回家休息'});selected=entranceActor;cam={x:24,y:16,z:2.4};motion.reset();draw();
+   window.entranceActor=npcs[0];Object.assign(entranceActor,{x:24,y:15,home:{x:24,y:16},shop:null,energy:20,action:'回家休息'});selected=entranceActor;cam={x:24,y:16,z:2.4};motion.reset();
+   // Capture the actual renderer's arrival sample before a second DevTools
+   // round-trip can outlast the900ms visual step under concurrent load.
+   window.entranceArrivalCapture=null;window.entranceOriginalSample=motion.sample;
+   motion.sample=function(entity,now,duration,snap){const sample=entranceOriginalSample(entity,now,duration,snap);if(entity===entranceActor&&entity.x===25&&entity.y===16&&sample.moving&&!entranceArrivalCapture)entranceArrivalCapture={position:{x:entity.x,y:entity.y},moving:sample.moving,indoor:indoorNPC(entity,sample),action:entity.action,actualDuration:duration,renderNow:now,capture:'original renderer motion.sample result'};return sample};draw();
    if(indoorNPC(entranceActor,{moving:false}))throw Error('north wall counts as east doorway');
   });
   await page.locator('#map').screenshot({path:path.join(output,'before-east-door.png')});
   await page.locator('#pause').click();await page.waitForFunction(()=>!paused);
   await page.evaluate(()=>{approach(entranceActor,entranceActor.home);draw()});
-  await page.waitForFunction(()=>entranceActor.x===25&&entranceActor.y===16,{},{timeout:8000});
-  report.arrival=await page.evaluate(()=>{const sample=motion.sample(entranceActor,performance.now(),900,false);return {position:{x:entranceActor.x,y:entranceActor.y},moving:sample.moving,indoor:indoorNPC(entranceActor,sample),action:entranceActor.action}});
+  await page.waitForFunction(()=>!!entranceArrivalCapture,{},{timeout:8000});
+  report.arrival=await page.evaluate(()=>entranceArrivalCapture);
   assert(report.arrival.moving&&!report.arrival.indoor,'NPC remains visible during the final real interpolated step');
   await page.locator('#map').screenshot({path:path.join(output,'last-step-at-east-door.png')});
   await page.waitForFunction(()=>indoorNPC(entranceActor,motion.sample(entranceActor,performance.now(),900,false)),{},{timeout:4000});
-  await page.locator('#pause').click();await page.waitForFunction(()=>paused);report.arrival.finishedIndoors=await page.evaluate(()=>indoorNPC(entranceActor,{moving:false}));
+  await page.locator('#pause').click();await page.waitForFunction(()=>paused);report.arrival.finishedIndoors=await page.evaluate(()=>{motion.sample=entranceOriginalSample;return indoorNPC(entranceActor,{moving:false})});
   await page.locator('#map').screenshot({path:path.join(output,'inside-after-walking.png')});
   report.scenes=[];
   for(const [name,type,tick]of [['day','clear',0],['night','clear',84],['rain','rain',0],['snow','snow',0],['drought','drought',0]]){

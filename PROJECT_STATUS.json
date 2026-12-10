@@ -6,7 +6,7 @@
   "status": "active",
   "currentBatch": {
     "id": "v0.24-town-quality",
-    "status": "local_complete; main/Worker/public29Chrome pending",
+    "status": "complete",
     "baseCommit": "6852f050676379ddedf03118bab3021b63ab2b8f",
     "goalIds": [
       "G01",
@@ -21,7 +21,9 @@
       "Source-based forestry animation avoids pretending to chop protected trees"
     ],
     "evidence": "validation/urban-forest-reserve-v024.json",
-    "verification": "59Node/34localChrome/26freshstandardseason samples/fourfreshaffected natural1000;291PNG unchanged"
+    "verification": "59Node/34localChrome/29publicChrome/26freshstandardseason/fourfreshaffectednatural1000;correctWorker+24runtime+10PNGsha",
+    "publishedCommit": "ca49c6825c11d1eb1e15a57bd06d5e4a6852acd5",
+    "scopeLimit": "This batch complete;11wholeproduct goals remainopen"
   },
   "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
   "items": [
@@ -928,16 +930,16 @@
   "goalReviewScope": "2026-12-05唯讀核對本串／保存設計／main449a82f及正式站24來源；新43人村莊與真1420人舊城實景。區分已實作、品質差距、待驗與明確暫緩案，不虛構完成百分比。",
   "publicVerification": {
     "status": "passed",
-    "commit": "0278bc4fd189c40a127b01df1752afde74b8562a",
+    "commit": "ca49c6825c11d1eb1e15a57bd06d5e4a6852acd5",
     "url": "https://genesis.catbluestar0416.workers.dev/",
     "runtimeSHA256Files": 24,
-    "newFormalPNGBytes": 6,
-    "preservedV022Facades": 4,
-    "chromePrograms": 28,
+    "newFormalPNG": 0,
+    "preservedPNG": 10,
+    "chromePrograms": 29,
     "correctWorkerBuild": "success",
-    "evidence": "validation/animal-descent-v023.json"
+    "evidence": "validation/urban-forest-reserve-v024.json"
   },
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-11",
   "proposals": [
     {
       "id": "future_letters",
@@ -1012,7 +1014,7 @@
     "allCompleteGate": "python3 tools/check-product-goals.py --require-complete",
     "evidenceReuse": "reuse unchanged verified source; rerun affected or failed scopes",
     "deferredFileSection": "PRODUCT_GOALS.md D01-D04",
-    "lastFullReviewDate": "2026-12-10",
+    "lastFullReviewDate": "2026-12-11",
     "setupScope": "All19requiredgoals tracked; current batch v0.24 does not complete remaining whole-product quality goals"
   },
   "activeArtReview": {
@@ -1025,14 +1027,16 @@
     "handoffEvidence": "validation/art-chat-continuation-20261210.json"
   },
   "nextBatch": {
-    "id": "v0.24-town-quality",
-    "status": "start from genuine four43resident town samples; visual forest-belt deficiency observed; no newart rolechange",
+    "id": "v0.25-citizen-observation",
+    "status": "isolated full60Node35Chrome4modelequivalence complete; scopedcontrast recheck passed; publication pending",
     "goalIds": [
-      "G01",
-      "G03",
-      "G05"
+      "G06",
+      "G07",
+      "G10",
+      "G12",
+      "G18"
     ],
-    "evidence": "validation/town-four-forms-v023.json"
+    "evidence": "validation/resident-days-v024.json"
   },
   "priorBatch": {
     "id": "v0.23-animal-descent",

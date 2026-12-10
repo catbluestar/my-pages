@@ -316,3 +316,7 @@ buildingAccess僅從真footprint、可通行入口與已接受的manifest朝向�
 GenesisUrban.forestBand僅在現有候選成熟樹中選相連6–14格，沒有畫面時生成／補樹／改木量。ensureWoodlandReserve只在init／讀舊檔／正式發展中指定，green及urbanForestReserve布林同步保存；NPCresourceCandidates、nearTile與cutTreeAt共同尊重，玩家手採／改地／分區仍可操作。releaseUrbanTile需移除保留flag。渲染與UI只讀；伐採動作不能對保留樹播放。
 
 當前林業資源／選址改動需新跑受影響12／13／15密集及12串流正常千人至少120日與30hold；NATURAL_WORLD_SEED使用原init正常固定地形seed，不注入人口／資源，NATURAL_REQUIRED_FORM及NATURAL_REQUIRE_RESERVE確認測到真受影響林業。舊自然樣本如沿用須有完整模型等價／未變條件，G13在新證據前待驗。
+
+## 2026-12-11美術上下文限制修正
+
+新指定ChatGPT也由使用者回報對話達上限；少量可見訊息不能排除大量GitHub工具結果占滿上下文。後續以一張完整原生小圖／小JSON分批交接，不再要求同一輪拉取數MB高解析原稿／全倉庫樹或回傳長二進位文字。工程已完整保有高解析原稿並獨立驗收，原稿／本輪製圖自審範圍仍如實區分。短任務見art-review/requests/short-art-task-20261211.md；待使用者提供早期分支或空白ChatGPT新連結才更新指定目標，保持ChatGPT正式製圖分工。

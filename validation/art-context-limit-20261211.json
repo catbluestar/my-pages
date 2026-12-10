@@ -1,0 +1,19 @@
+{
+  "reviewDate": "2026-12-11",
+  "threadId": "6b1a8ee5-18f0-83ee-a695-2dbf0541509f",
+  "title": "接手專案美術",
+  "userReported": "Newly provided conversation also shows conversation limit",
+  "toolObserved": {
+    "turnCount": 3,
+    "hasOlderPages": false,
+    "status": "systemError",
+    "lastActualArtReply": "02a2d9e7-d217-4d93-8b1b-5de706a3108d",
+    "laterFollowupsVisible": false
+  },
+  "possibleCause": "Large connected-app highres PNG/base64 response may fill hidden context even with few visible turns; this is an inference, not confirmed from generic systemError",
+  "officialSource": "https://help.openai.com/en/articles/20001639-why-does-chatgpt-say-context-window-full-or-chat-memory-full",
+  "correction": "Use earliest-reply branch or fresh context; single native96PNG image andsmallJSON per task; keep fullhighres engineering review separate; no hugefile/tree/base64text request",
+  "minimalReadyTask": "art-review/requests/short-art-task-20261211.md",
+  "formalArtResponsibility": "ChatGPT only, unchanged",
+  "newFormalPNGReceived": false
+}
