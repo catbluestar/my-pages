@@ -1,0 +1,835 @@
+{
+  "schema": "GENESIS-animal-descent-v023-candidate-v1",
+  "status": "ART_AUTHOR_CANDIDATE; NOT_ENGINEERING_ACCEPTED",
+  "partial": false,
+  "branch": "art/genesis-v09-20261122",
+  "directory": "art-review/animal-descent-v023/",
+  "originalDuck": {
+    "path": "assets/animals/duck.png",
+    "ref": "main",
+    "bytes": 703,
+    "sha256": "82a88af9b7b608582df09c4806fe28fe96af65b3fd41e746e50070e8efe5b5c4",
+    "gitBlob": "036de2ec33b61a5c69395c828b07b29c5384996f",
+    "copy": "source/duck-original-source.png"
+  },
+  "sharedAnimation": {
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "frameSize": [
+      32,
+      32
+    ],
+    "columns": 4,
+    "rows": 4,
+    "fps": 7,
+    "anchor": [
+      16,
+      30
+    ],
+    "safeInset": 2
+  },
+  "mouthPointByDirection": {
+    "down": [
+      [
+        16,
+        18
+      ],
+      [
+        16,
+        19
+      ],
+      [
+        16,
+        18
+      ],
+      [
+        16,
+        19
+      ]
+    ],
+    "left": [
+      [
+        6,
+        17
+      ],
+      [
+        5,
+        18
+      ],
+      [
+        6,
+        17
+      ],
+      [
+        5,
+        18
+      ]
+    ],
+    "right": [
+      [
+        26,
+        17
+      ],
+      [
+        27,
+        18
+      ],
+      [
+        26,
+        17
+      ],
+      [
+        27,
+        18
+      ]
+    ],
+    "up": [
+      [
+        15,
+        15
+      ],
+      [
+        14,
+        16
+      ],
+      [
+        15,
+        15
+      ],
+      [
+        14,
+        16
+      ]
+    ]
+  },
+  "frameIntent": {
+    "duck-call": [
+      "closed inhale",
+      "open quack",
+      "partial bill / flap",
+      "open quack finish"
+    ],
+    "duck-carry-walk": [
+      "carry neutral",
+      "carry step left",
+      "carry center",
+      "carry step right"
+    ],
+    "duck-swim": [
+      "float / ripple",
+      "body bob / wave",
+      "float / wake",
+      "body bob / release wake"
+    ],
+    "duck-carry-swim": [
+      "float hold / ripple",
+      "hold bob",
+      "hold float / wake",
+      "hold bob finish"
+    ],
+    "duck-pick-drop": [
+      "approach loose loaf",
+      "beak down pickup",
+      "fully held",
+      "released / drop"
+    ]
+  },
+  "source": {
+    "originalRole": "Original source duck is byte-identical to accepted main duck, used as each of the 16 base character frames.",
+    "editableMethod": "Manual source-pixel cel painting/compositing of bill, wings, bread and water; no geometry-generated replacement duck.",
+    "script": "source/draw_duck_v023.py.gz",
+    "scriptCompression": "gzip lossless",
+    "scriptBytes": 5641,
+    "scriptSHA256": "7817d815849b71dc86427190bf1e6fbd55aef0a622733824c9c37cb574cb78ba",
+    "scriptBlob": "f398d2710c478e072f47cc6eea6ed3258183f32d",
+    "notes": "source/source-notes.md",
+    "notesBlob": "dd7654c62fba2176c58df743ffdab1b50488f40c",
+    "nativeSourcePolicy": "PNG in source/ is byte-identical native RGBA copy of its atlas, not a separate high-resolution painting."
+  },
+  "checks": {
+    "originalGitBlobMatched": true,
+    "eachPNGChunkCRC": true,
+    "zlibDecoded": true,
+    "allPNGModeRGBA": true,
+    "all80FramesPresent": true,
+    "everyDirectionFourDifferentFrames": true,
+    "eachCelAlphaMarginAtLeast2px": true,
+    "byteIdenticalNativeSource": true,
+    "chromeReviewed": false,
+    "engineeringAccepted": false
+  },
+  "files": [
+    {
+      "id": "duck-call",
+      "path": "duck-call.png",
+      "sourcePath": "source/duck-call-native-rgba.png",
+      "dimensions": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 1820,
+      "sha256": "992efc4dc9f93def14c56fba428bfcdb9edd40a0178ee8406bab2e2cbe6497ef",
+      "gitBlob": "71986c857153d72b52bd2a01b1119d22b947e863",
+      "nativeSourceBytes": 1820,
+      "nativeSourceSHA256": "992efc4dc9f93def14c56fba428bfcdb9edd40a0178ee8406bab2e2cbe6497ef",
+      "nativeSourceBlob": "71986c857153d72b52bd2a01b1119d22b947e863",
+      "frames": 16,
+      "anchor": [
+        16,
+        30
+      ],
+      "fps": 7,
+      "frameAlphaBBoxes": [
+        [
+          [
+            7,
+            9,
+            25,
+            30
+          ],
+          [
+            7,
+            10,
+            25,
+            30
+          ],
+          [
+            7,
+            9,
+            25,
+            30
+          ],
+          [
+            7,
+            8,
+            25,
+            30
+          ]
+        ],
+        [
+          [
+            3,
+            10,
+            28,
+            30
+          ],
+          [
+            3,
+            11,
+            28,
+            30
+          ],
+          [
+            3,
+            10,
+            28,
+            30
+          ],
+          [
+            3,
+            9,
+            28,
+            30
+          ]
+        ],
+        [
+          [
+            4,
+            10,
+            29,
+            30
+          ],
+          [
+            4,
+            11,
+            29,
+            30
+          ],
+          [
+            4,
+            10,
+            29,
+            30
+          ],
+          [
+            4,
+            9,
+            29,
+            30
+          ]
+        ],
+        [
+          [
+            7,
+            12,
+            25,
+            30
+          ],
+          [
+            7,
+            13,
+            25,
+            30
+          ],
+          [
+            7,
+            12,
+            25,
+            30
+          ],
+          [
+            7,
+            11,
+            25,
+            30
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "duck-carry-walk",
+      "path": "duck-carry-walk.png",
+      "sourcePath": "source/duck-carry-walk-native-rgba.png",
+      "dimensions": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 2066,
+      "sha256": "e74e9b53896f4ea9700cee4bf56cd619cb439db33d31a257f82499554d544f0f",
+      "gitBlob": "3ee47c168106a8de6b47d7616ae74ed90a610b7a",
+      "nativeSourceBytes": 2066,
+      "nativeSourceSHA256": "e74e9b53896f4ea9700cee4bf56cd619cb439db33d31a257f82499554d544f0f",
+      "nativeSourceBlob": "3ee47c168106a8de6b47d7616ae74ed90a610b7a",
+      "frames": 16,
+      "anchor": [
+        16,
+        30
+      ],
+      "fps": 7,
+      "frameAlphaBBoxes": [
+        [
+          [
+            7,
+            9,
+            25,
+            30
+          ],
+          [
+            7,
+            10,
+            25,
+            30
+          ],
+          [
+            7,
+            9,
+            25,
+            30
+          ],
+          [
+            7,
+            8,
+            25,
+            30
+          ]
+        ],
+        [
+          [
+            2,
+            10,
+            28,
+            30
+          ],
+          [
+            2,
+            11,
+            28,
+            30
+          ],
+          [
+            2,
+            10,
+            28,
+            30
+          ],
+          [
+            2,
+            9,
+            28,
+            30
+          ]
+        ],
+        [
+          [
+            4,
+            10,
+            30,
+            30
+          ],
+          [
+            4,
+            11,
+            30,
+            30
+          ],
+          [
+            4,
+            10,
+            30,
+            30
+          ],
+          [
+            4,
+            9,
+            30,
+            30
+          ]
+        ],
+        [
+          [
+            7,
+            12,
+            25,
+            30
+          ],
+          [
+            7,
+            13,
+            25,
+            30
+          ],
+          [
+            7,
+            12,
+            25,
+            30
+          ],
+          [
+            7,
+            11,
+            25,
+            30
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "duck-swim",
+      "path": "duck-swim.png",
+      "sourcePath": "source/duck-swim-native-rgba.png",
+      "dimensions": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 1726,
+      "sha256": "e27022580e7adaf01b30900ba77abc7775b296c3db85e9d5c0b87df56299a5ca",
+      "gitBlob": "1041d6eed017a2a218fecccc7a5e3cc22fa4239c",
+      "nativeSourceBytes": 1726,
+      "nativeSourceSHA256": "e27022580e7adaf01b30900ba77abc7775b296c3db85e9d5c0b87df56299a5ca",
+      "nativeSourceBlob": "1041d6eed017a2a218fecccc7a5e3cc22fa4239c",
+      "frames": 16,
+      "anchor": [
+        16,
+        30
+      ],
+      "fps": 7,
+      "frameAlphaBBoxes": [
+        [
+          [
+            3,
+            9,
+            29,
+            29
+          ],
+          [
+            3,
+            9,
+            29,
+            29
+          ],
+          [
+            3,
+            9,
+            29,
+            29
+          ],
+          [
+            3,
+            7,
+            29,
+            29
+          ]
+        ],
+        [
+          [
+            3,
+            10,
+            28,
+            29
+          ],
+          [
+            3,
+            10,
+            29,
+            29
+          ],
+          [
+            3,
+            10,
+            28,
+            29
+          ],
+          [
+            3,
+            8,
+            28,
+            29
+          ]
+        ],
+        [
+          [
+            4,
+            10,
+            29,
+            29
+          ],
+          [
+            3,
+            10,
+            29,
+            29
+          ],
+          [
+            4,
+            10,
+            29,
+            29
+          ],
+          [
+            4,
+            8,
+            29,
+            29
+          ]
+        ],
+        [
+          [
+            4,
+            12,
+            28,
+            29
+          ],
+          [
+            4,
+            12,
+            28,
+            29
+          ],
+          [
+            4,
+            12,
+            28,
+            29
+          ],
+          [
+            4,
+            10,
+            28,
+            29
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "duck-carry-swim",
+      "path": "duck-carry-swim.png",
+      "sourcePath": "source/duck-carry-swim-native-rgba.png",
+      "dimensions": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 2166,
+      "sha256": "be3ca84e75920c0982f28910d869ff3d275e91fb9e6b29699364152e1ef3783e",
+      "gitBlob": "f77209b3250d4b571828a606986417c85e04e0d9",
+      "nativeSourceBytes": 2166,
+      "nativeSourceSHA256": "be3ca84e75920c0982f28910d869ff3d275e91fb9e6b29699364152e1ef3783e",
+      "nativeSourceBlob": "f77209b3250d4b571828a606986417c85e04e0d9",
+      "frames": 16,
+      "anchor": [
+        16,
+        30
+      ],
+      "fps": 7,
+      "frameAlphaBBoxes": [
+        [
+          [
+            3,
+            9,
+            29,
+            29
+          ],
+          [
+            3,
+            9,
+            29,
+            29
+          ],
+          [
+            3,
+            9,
+            29,
+            29
+          ],
+          [
+            3,
+            7,
+            29,
+            29
+          ]
+        ],
+        [
+          [
+            2,
+            10,
+            28,
+            29
+          ],
+          [
+            2,
+            10,
+            29,
+            29
+          ],
+          [
+            2,
+            10,
+            28,
+            29
+          ],
+          [
+            2,
+            8,
+            28,
+            29
+          ]
+        ],
+        [
+          [
+            4,
+            10,
+            30,
+            29
+          ],
+          [
+            3,
+            10,
+            30,
+            29
+          ],
+          [
+            4,
+            10,
+            30,
+            29
+          ],
+          [
+            4,
+            8,
+            30,
+            29
+          ]
+        ],
+        [
+          [
+            4,
+            12,
+            28,
+            29
+          ],
+          [
+            4,
+            12,
+            28,
+            29
+          ],
+          [
+            4,
+            12,
+            28,
+            29
+          ],
+          [
+            4,
+            10,
+            28,
+            29
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "duck-pick-drop",
+      "path": "duck-pick-drop.png",
+      "sourcePath": "source/duck-pick-drop-native-rgba.png",
+      "dimensions": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 2293,
+      "sha256": "d6945e09b71c20cba2e541af73d8e726089c3c16213e32b908ab9f2d5f9fb0c6",
+      "gitBlob": "128ac6580b9846c71c309001b905b0b3407ed0ea",
+      "nativeSourceBytes": 2293,
+      "nativeSourceSHA256": "d6945e09b71c20cba2e541af73d8e726089c3c16213e32b908ab9f2d5f9fb0c6",
+      "nativeSourceBlob": "128ac6580b9846c71c309001b905b0b3407ed0ea",
+      "frames": 16,
+      "anchor": [
+        16,
+        30
+      ],
+      "fps": 7,
+      "frameAlphaBBoxes": [
+        [
+          [
+            7,
+            9,
+            26,
+            30
+          ],
+          [
+            7,
+            10,
+            25,
+            30
+          ],
+          [
+            7,
+            9,
+            25,
+            30
+          ],
+          [
+            7,
+            8,
+            26,
+            30
+          ]
+        ],
+        [
+          [
+            2,
+            10,
+            28,
+            30
+          ],
+          [
+            2,
+            11,
+            28,
+            30
+          ],
+          [
+            2,
+            10,
+            28,
+            30
+          ],
+          [
+            2,
+            9,
+            28,
+            30
+          ]
+        ],
+        [
+          [
+            4,
+            10,
+            29,
+            30
+          ],
+          [
+            4,
+            11,
+            30,
+            30
+          ],
+          [
+            4,
+            10,
+            30,
+            30
+          ],
+          [
+            4,
+            9,
+            29,
+            30
+          ]
+        ],
+        [
+          [
+            7,
+            12,
+            26,
+            30
+          ],
+          [
+            7,
+            13,
+            25,
+            30
+          ],
+          [
+            7,
+            12,
+            25,
+            30
+          ],
+          [
+            7,
+            11,
+            26,
+            30
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "bread-loose",
+      "path": "bread-loose.png",
+      "sourcePath": "source/bread-loose-native-rgba.png",
+      "dimensions": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "bytes": 245,
+      "sha256": "1669696a4af046106be3ee6dfcc53cae6d8a8a9cf29265471da91d34cea6e3f6",
+      "gitBlob": "4db9ac9e6cbf0dd99b642124972e832dabf3cc19",
+      "nativeSourceBytes": 245,
+      "nativeSourceSHA256": "1669696a4af046106be3ee6dfcc53cae6d8a8a9cf29265471da91d34cea6e3f6",
+      "nativeSourceBlob": "4db9ac9e6cbf0dd99b642124972e832dabf3cc19",
+      "frames": 1,
+      "anchor": [
+        16,
+        30
+      ],
+      "fps": null,
+      "alphaBBox": [
+        9,
+        18,
+        23,
+        26
+      ]
+    }
+  ]
+}
