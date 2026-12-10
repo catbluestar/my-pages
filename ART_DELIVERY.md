@@ -261,3 +261,7 @@ art-browser與art-crops均未設ART_ALLOW_PENDING；全庫218PNG／775來源及�
 背向叼物採明確分層用途：完整持物cell先畫，完整原duck或duck-swim身體再畫在前，遮住頭／背後方的麵包；沒有改PNG或用alpha-bbox重新裁切。原未分層的背上麵包顯示未接受；接受的是完整合成契約。water時保持游泳身體，叫喚顯示叫聲，不用陸地腳站在水上。pickup依0/1/2、drop依2/1/3依序播放，移動優先，地面唯一物件不重複畫。
 
 契約145PNG／1015總來源格（含舊fallback／參照，非1015新圖）、載入253，完整回歸禁止ART_ALLOW_PENDING。全部291份repoPNG包括原稿／native副本，既有261份bytes保持。來源與局部／整體驗收分開記錄：art-review/deliveries/animal-descent-v023.json、assets/object-reviews.json。完整發布與公開驗收仍進行，不把本批等同G01全遊戲美術結案。
+
+## 2026-12-10 最新正式美術對話（使用者指定，優先於下方歷史）
+
+正式美術之後一律交 ChatGPT「接手專案美術」：https://chatgpt.com/c/6b1a8ee5-18f0-83ee-a695-2dbf0541509f 。使用者已提供此新對話並授權後續美術任務傳送；原「圖書館素材上傳驗證」已達對話上限，停止傳送新任務，原稿與舊證據仍保留。禁止向「程式專案發想」發新指令；正式美術分工沒有改給Codex。最新完整交接及待件見art-review/requests/art-continuation-20261210.md，實際送達文字見art-review/requests/art-handoff-message-20261210.txt。
