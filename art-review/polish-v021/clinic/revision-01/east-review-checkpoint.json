@@ -1,0 +1,120 @@
+{
+  "schema": "GENESIS-clinic-east-representative-v1",
+  "status": "ART_REPRESENTATIVE_PENDING_ENGINEERING",
+  "orientation": "east",
+  "anchor": [
+    64,
+    128
+  ],
+  "entryOffset": [
+    1,
+    0
+  ],
+  "coordinateSystem": "Zero-based PNG-local [x,y]; anchor on canvas edge.",
+  "doorPoint": [
+    99,
+    103
+  ],
+  "doorThresholdPoint": [
+    99,
+    112
+  ],
+  "doorStepPoint": [
+    101,
+    119
+  ],
+  "windowPoints": [
+    [
+      42,
+      59
+    ],
+    [
+      22,
+      98
+    ],
+    [
+      42,
+      98
+    ],
+    [
+      65,
+      98
+    ]
+  ],
+  "windowLocationNotes": [
+    "山牆窗右下玻璃",
+    "左側高窗右中玻璃",
+    "中央窄窗右中玻璃",
+    "右側高窗右中玻璃"
+  ],
+  "chimneyMouth": null,
+  "imageGenReference": {
+    "path": "assets/buildings/clinic.png",
+    "ref": "main",
+    "size": [
+      128,
+      128
+    ],
+    "mode": "P",
+    "bytes": 4048,
+    "sha256": "e9aabc8bfe63b20f4f137d9a0a4f8bd85de74d49ac18f0c004e6621b36afb5e2",
+    "gitBlob": "e3d297b8a64092aa20a5c4d4b30dfe428b0c11db",
+    "alphaBBoxExclusive": [
+      2,
+      28,
+      126,
+      128
+    ]
+  },
+  "native": {
+    "path": "art-review/polish-v021/clinic/revision-01/clinic-east.png",
+    "size": [
+      128,
+      128
+    ],
+    "mode": "RGBA",
+    "bytes": 27008,
+    "sha256": "d72d7550391e7089b1652c16eb1973afbee68c2216ee6dbde7aea2081fc6bf3b",
+    "gitBlob": "798ddfa6a84047e9655024d0eedb7d7e8dc454c4",
+    "alphaBBoxExclusive": [
+      4,
+      30,
+      124,
+      124
+    ],
+    "transparentMarginsLeftTopRightBottom": [
+      4,
+      30,
+      4,
+      4
+    ]
+  },
+  "imageGenOriginal": {
+    "path": "art-review/polish-v021/clinic/revision-01/source/clinic-east-imagegen-original.png",
+    "size": [
+      1374,
+      1145
+    ],
+    "mode": "RGBA",
+    "bytes": 1046022,
+    "sha256": "1bd8cbe33e57b85fd2864da9eea383e21b58959301b6e4e4fac8c0ee28e3cb3f",
+    "gitBlob": "e2bd7db8af2b1e78b875ad9d2cf4abba683a8014",
+    "alpha8BBoxExclusive": [
+      207,
+      254,
+      1178,
+      1013
+    ]
+  },
+  "visualReview": "完整目視原稿與 128 RGBA。青綠瓦、石木牆、紅十字盾、暖燈和花箱保持診所辨識；紅十字移到右側有頂門洞，左側改為窗和連續石基。右門有木門檻及完整兩級石階，煙囪不存在。四個窗點以網格目視並取樣確認藍灰玻璃。東向輪廓 120×94，原南向 124×100。東向較略低，玻璃窗增加，實景同占地量體待驗。",
+  "preparation": "Preserved selected final ImageGen output byte-for-byte. For native only, clear alpha 1–7, crop remaining alpha, proportionally fit within 120×96 with Lanczos, center horizontally and align bottom to y=123.",
+  "continuation": {
+    "next": "等待東向代表稿量體、真入口、診療動線與光效實景回饋，再擴診所方向。",
+    "pending": [
+      "診所其他方向",
+      "其他商店方向",
+      "8 幼樹",
+      "人物冬裝"
+    ]
+  }
+}
