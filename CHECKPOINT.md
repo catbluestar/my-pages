@@ -1,7 +1,7 @@
-# GENESIS v0.28完整本機驗證續接
+# GENESIS v0.28真實自購修正續接
 
-[不可變快照](checkpoints/2026-12-12-025540-v028-66Node44Chrome8Python-first-freshnatural.json)
+[最新已驗收部分](checkpoints/2026-12-12-031359-v028-actual-proprietor-selfpurchase-fixed-refrozen.json)
 
-66Node／44本機Chrome／2Python共8項、161素材契約／1031來源裁切全部通過，原303PNG不變。第一自然密集12經過108日過千，138日1395人及30hold通過；其餘新自然與標準季節仍跑。
+本店真入口成年店主的麵包／衣物自購、實價／無自購經驗／不替他人假值勤已修；密集／串流真需求、冷天裁縫和三方向正式Chrome／全頁保存通過。
 
-main仍為已公開驗收v0.27 a259167；本機不代表已公開。下一步剩餘模型→main／正確Worker／50hash／39公開Chrome；再接總表12未完成目標。診所候選不改本批凍結來源。
+只有economy.js改動，773ade4完整舊來源證據保留，重新凍結的完整測試及四新自然／標準季節執行中。main仍已接受v0.27 a259167；不能拿舊長測當新來源通過。

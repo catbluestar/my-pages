@@ -352,7 +352,7 @@ function* preparePublicCareSteps(cooperative=false){
  publicCareSchedule={shops,city:activeCity,tick:time,eligible};
 }
 function buy(n,type,key){
- const sh=shops[type];if(!sh)return false;const provider=workingShopOwner(type);if(!provider&&!(key==='care'&&clinicianSelfCare(n,type)))return false;
+ const sh=shops[type];if(!sh)return false;const provider=workingShopOwner(type);if(!provider&&!(key==='care'&&clinicianSelfCare(n,type))&&!shopkeeperSelfPurchase(n,type,key))return false;
  const cost=itemPrice(type,key),bal=n===player?'gold':'money',supported=key==='care'&&canUsePublicCare(n,type,cost);
  if(!shopOpen(type)||(sh.stock[key]||0)<=0||n[bal]<cost&&!supported||(['hoe','axe','coat'].includes(key)&&n[key]))return false;
  const paid=supported?Math.min(cost,Math.max(0,n[bal])):cost,covered=cost-paid;
@@ -392,6 +392,14 @@ function logistics(){localLogistics()}
 function workingShopOwner(id){
  const sh=shops[id],n=sh&&npcIndex.get(sh.owner);
  return n&&n.age>=18&&n.age<65&&(n.city||'capital')===(sh.city||'capital')&&!residentWorkPaused(n)&&ownerPresent(id)?n:null;
+}
+const shopkeeperPurchaseActions={bread:'前往麵包店',coat:'購買外套',hoe:'購買工具',axe:'購買工具'};
+function shopkeeperSelfPurchase(n,id,key){
+ const sh=shops[id],intent=Object.hasOwn(shopkeeperPurchaseActions,key)&&shopkeeperPurchaseActions[key];
+ // A proprietor can pay for their own stocked goods while satisfying a need.
+ // The changed purchase action does not make them a provider for anyone else,
+ // authorize production, or award self-service professional experience.
+ return !!(intent&&n&&npcIndex.get(n.id)===n&&sh&&sh.owner===n.id&&n.shop===id&&n.age>=18&&n.age<65&&(n.city||'capital')===(sh.city||'capital')&&n.action===intent&&!residentWorkPaused(n)&&atApproachTarget(n,sh)&&shopDefs[sh.type]?.goods.some(g=>g.key===key));
 }
 function clinicianSelfCare(n,id){
  const sh=shops[id];return !!(n&&npcIndex.get(n.id)===n&&sh?.type==='clinic'&&n.age>=18&&n.age<65&&sh.owner===n.id&&n.shop===id&&(n.city||'capital')===(sh.city||'capital')&&atApproachTarget(n,sh)&&n.action==='前往診所');
