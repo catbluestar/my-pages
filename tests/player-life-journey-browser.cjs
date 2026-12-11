@@ -13,12 +13,22 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
   assert.deepEqual(await page.evaluate(()=>npcs.map(n=>n.id)),data.npcs.map(n=>n.id));assert.equal(await page.evaluate(()=>seed),data.seed);
   const original=await page.evaluate(()=>({...cam}));await page.locator('#mode').click();await page.waitForFunction(()=>mode==='player'&&!transitioning);
   // Find the actual accepted doorway; standing by a back wall is no longer an entrance.
-  const target=await page.evaluate(()=>{
+  const findStaffedBakery=()=>page.evaluate(()=>{
    const queue=[{x:player.x,y:player.y,keys:[]}],seen=new Set([player.x+','+player.y]);
    for(let i=0;i<queue.length;i++){const p=queue[i];for(const id of ofType('bakery')){const sh=shops[id];if(atApproachTarget(p,sh)&&shopOpen(id)&&ownerPresent(id)&&sh.stock.bread>0&&itemPrice(id,'bread')<=player.gold)return {...p,id}}
     for(const [key,dx,dy]of [['w',0,-1],['a',-1,0],['s',0,1],['d',1,0]]){const x=p.x+dx,y=p.y+dy,k=x+','+y;if(!seen.has(k)&&inside(x,y)&&walk(x,y)){seen.add(k);queue.push({x,y,keys:[...p.keys,key]})}}
    }return null;
-  });assert(target,'normal city has a reachable staffed bakery and affordable stock');await journey.follow(page,target.keys);assert.deepEqual(await journey.point(page),{x:target.x,y:target.y});report.approach=target;
+  });
+  let target=await findStaffedBakery();
+  if(!target){
+   const before=await page.evaluate(()=>({minute:minutes(),cash:GenesisCommerce.worldCash(snapshot())}));
+   // An old save can place shopkeepers at yesterday's door. Resume the real
+   // clock so they walk to the accepted frontage; never teleport or fake staff.
+   await page.locator('#pause').click();await page.waitForFunction(()=>!paused);
+   await page.waitForFunction(()=>ofType('bakery').some(id=>shopOpen(id)&&workingShopOwner(id)&&shops[id].stock.bread>0&&itemPrice(id,'bread')<=player.gold),null,{timeout:30000});
+   await journey.pause(page);target=await findStaffedBakery();report.staffArrival={before,after:await page.evaluate(()=>({minute:minutes(),cash:GenesisCommerce.worldCash(snapshot())})),usedNormalClock:true};assert.equal(report.staffArrival.after.cash,before.cash);
+  }
+  assert(target,'normal city has a reachable staffed bakery and affordable stock');await journey.follow(page,target.keys);assert.deepEqual(await journey.point(page),{x:target.x,y:target.y});report.approach=target;
   await page.locator('#map').screenshot({path:path.join(out,'shop-approach.png')});
   await page.keyboard.press('e');await page.waitForFunction(()=>transitioning);await page.waitForTimeout(100);assert(await page.locator('#sceneFade').evaluate(el=>Number(getComputedStyle(el).opacity)>0));await page.locator('#map').screenshot({path:path.join(out,'shop-transition.png')});await page.waitForFunction(()=>!!room&&!transitioning);assert.equal(await page.evaluate(()=>room.id),target.id);
   const outside=await journey.point(page);for(let i=0;i<5;i++)await journey.step(page,'w');assert.deepEqual(await page.evaluate(()=>({x:room.x,y:room.y})),{x:9,y:5});

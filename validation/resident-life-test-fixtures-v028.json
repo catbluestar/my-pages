@@ -1,0 +1,63 @@
+{
+  "runtimeFrozenAndUnchanged": true,
+  "records": [
+    {
+      "file": "extra-commerce-staff-fixture.json",
+      "record": {
+        "runtimeUnchanged": true,
+        "before": "c3dae8bb750555948f9b1f33c4099746f416aa1df2a21e21e793a158a447ee59",
+        "after": "08fd54619819374078c0d36808d73d9b6826d63dae990ffdac6581bbbb54cdde",
+        "reason": "Proactively align the existing controlled crosscity test to the actual-staff rule: both real adult providers have current shops/jobs/real front/workintent. Keep cheaper foreign choice, normal walking/purchase, ledger, actualUIreopen/save/mobile assertions."
+      }
+    },
+    {
+      "file": "home-presence-accepted-door-and-animation.json",
+      "record": {
+        "runtimeUnchanged": true,
+        "before": "59212026e5197b5ea61f8006337cd4a139b547f926af5a40aa56ee96e3d60af0",
+        "after": "263969a88d616378cdc9982fe373c186d32711916126af4671d7bb4b4e0b2cd1",
+        "reason": "Legacy helper stopped at any wall adjacent to house and assumed901ms finishes all presentation. Follow existing accepted actualdoor and bounded completevisualtween, restore at actualfront. Retain indoor body/overview invisibility, outdoor daywalk, no exterior interaction, demolished/reassignedhome, modelunchanged, savedinside and390px assertions."
+      }
+    },
+    {
+      "file": "interaction-staffed-delivery-fixture.json",
+      "record": {
+        "runtimeUnchanged": true,
+        "before": "a8ecca56ee948739264fe989d0a5e7c1d6f4a7c7ed62b0b674baeaca7a7addfe",
+        "after": "eb90804ee4d0855307a972a9c15921aae479eb5da3391c3d5857d558a59b27e7",
+        "reason": "delivery production fixture previously had an owner ID but no job/shop/workintent and put actor behind a nonbuilding tile. Now uses actual building/front with original adult; delivery12, material10, bread3 andpublicfood1988 assertions retained."
+      }
+    },
+    {
+      "file": "test-fixture-and-oldsave-clock-adjustments.json",
+      "record": {
+        "runtimeUnchanged": true,
+        "changes": [
+          {
+            "path": "tests/player-life-journey-browser.cjs",
+            "before": "eb2dd353e3da8c9d3afe75adbc8954e3036961faa3f797fd4eed9e33081beb11",
+            "after": "112d5dc45016782f3d91995c4c679bef15c5d35ee57a8c719a691c13954fecfa"
+          },
+          {
+            "path": "tests/world-events-integration.cjs",
+            "before": "bd930a10d7047548194bdb8a2f6855be5fdedb83c5a9d86857a22030d0da280c",
+            "after": "a4fa0f3f61e7ef0c5befe482bc8f7f0a482a21ae9eaf6e4d39836d22dd43014d"
+          }
+        ],
+        "reason": "v28 realstaff/frontage requirement. Events fixture now staffs an actual adult at accepteddoor; oldsave journey resumes actualclock for keeper migration. Preserve all price/payment/cash/illness/route/save assertions.",
+        "evidence": "resident-life-review-v028/old-entrance-migration-probe.json",
+        "probeFirstReadySampleMinute": 10
+      }
+    },
+    {
+      "file": "winter-tailor-fixture.json",
+      "record": {
+        "runtimeUnchanged": true,
+        "before": "2f2bee7c525890cf11a2ff753a36d4f627408ed3da1016dfb2022c00ae216bf7",
+        "after": "776bed4846030950cf5e588f976dfc45e2a54f5cbf66d6a343416048fe614076",
+        "reason": "Winter test previously put owner inside a nonexistent facade and without a coat, so they left duty to buy their own. Fixture now has an actual shop/front, a prepared warm keeper and actual customers at the real door; cold-weather purchase and player -0.15 energy assertions preserved."
+      }
+    }
+  ],
+  "scope": "Legacy controlledfixtures align actualregisteredadult realfront workintent; oldsave normalclock4minutes forkeeper migration; all price/payment/stock/illness/save/hiding assertions retained."
+}

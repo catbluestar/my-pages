@@ -29,11 +29,12 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
     try{
      check(n.action==='回家休息'&&!indoorNPC(n),'real nighttime decision plans home');
      check(rendered().body>0,'walking home body visible');
-     for(let i=0;i<30&&!adjacent(n,n.home);i++){
+     for(let i=0;i<30&&!atApproachTarget(n,n.home);i++){
       advanceMinute();const moving=rendered();check(moving.body>0,'body visible during every minute step');advanceVisual(901);
-      if(!adjacent(n,n.home))check(rendered().body>0,'still visible before entrance');
+      if(!atApproachTarget(n,n.home))check(rendered().body>0,'still visible before entrance');
      }
-     check(adjacent(n,n.home),'minute travel reaches assigned home');
+     check(atApproachTarget(n,n.home),'minute travel reaches assigned home doorway');
+     for(let i=0;i<16&&motion.sample(n,art.now,900,false).moving;i++){advanceVisual(250);rendered()}
      check(motion.sample(n,art.now,900,false).moving===false,'last visual step finished');
      check(rendered().body===0,'no body outside after home arrival');
      selected=null;cam.z=.3;check(rendered().dot===0,'overview hides indoor marker');
@@ -43,8 +44,8 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
      n.action='回家休息';mode='player';Object.assign(player,{x:n.x,y:n.y});const affinity=n.playerAffinity||0;player.energy=20;act('interact');
      check(!interactionResident()&&(n.playerAffinity||0)===affinity&&player.energy===100,'no exterior talking or gifting through house');
      mode='god';time=12;updateCityEconomy();check(!indoorNPC(n)&&rendered().body>0,'daytime work brings resident outside');
-     advanceMinute();rendered();check(!adjacent(n,n.home)||motion.sample(n,art.now,900,false).moving,'resident actually walks away '+JSON.stringify({x:n.x,y:n.y,action:n.action,routine:n.routine,intent:travelIntents.get(n)}));
-     n.x=23;n.y=15;n.action='回家休息';motion.reset();check(rendered().body===0,'home restored');
+     advanceMinute();rendered();check(!atApproachTarget(n,n.home)||motion.sample(n,art.now,900,false).moving,'resident actually walks away '+JSON.stringify({x:n.x,y:n.y,action:n.action,routine:n.routine,intent:travelIntents.get(n)}));
+     const front=buildingAccess(n.home).entry;n.x=front.x;n.y=front.y;n.action='回家休息';motion.reset();check(rendered().body===0,'home restored');
      const data=snapshot();delete data.cam;const before=JSON.stringify(data);rendered();rendered();const after=snapshot();delete after.cam;
      check(before===JSON.stringify(after),'rendering leaves world state unchanged');
      at(24,15).type='grass';check(rendered().body>0,'demolished home reveals resident');
