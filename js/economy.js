@@ -334,7 +334,7 @@ function canUsePublicCare(n,id,cost=null,planning=false){
  if(!planning&&publicCareSchedule?.shops===shops&&publicCareSchedule.tick===time&&publicCareSchedule.city===(n.city||'capital')&&publicCareSchedule.eligible.get(n)!==id)return false;
  const shortfall=cost-Math.max(0,n.money);if((sh.publicCareCredit||0)<shortfall||!shopOpen(id)||(sh.stock.care||0)<1||time-(n.lastCare??-144)<72)return false;
  if(!(n.health<65||GenesisWorldEvents.ill(n,time)&&n.health<80))return false;
- const selfCare=sh.owner===n.id&&n.shop===id&&atApproachTarget(n,sh)&&n.action==='前往診所';
+ const selfCare=clinicianSelfCare(n,id);
  return ownerPresent(id)||selfCare;
 }
 function* preparePublicCareSteps(cooperative=false){
@@ -352,7 +352,8 @@ function* preparePublicCareSteps(cooperative=false){
  publicCareSchedule={shops,city:activeCity,tick:time,eligible};
 }
 function buy(n,type,key){
- const sh=shops[type];if(!sh)return false;const cost=itemPrice(type,key),bal=n===player?'gold':'money',supported=key==='care'&&canUsePublicCare(n,type,cost);
+ const sh=shops[type];if(!sh)return false;const provider=workingShopOwner(type);if(!provider&&!(key==='care'&&clinicianSelfCare(n,type)))return false;
+ const cost=itemPrice(type,key),bal=n===player?'gold':'money',supported=key==='care'&&canUsePublicCare(n,type,cost);
  if(!shopOpen(type)||(sh.stock[key]||0)<=0||n[bal]<cost&&!supported||(['hoe','axe','coat'].includes(key)&&n[key]))return false;
  const paid=supported?Math.min(cost,Math.max(0,n[bal])):cost,covered=cost-paid;
  n[bal]-=paid;sh.cash+=paid;recordShopFinance(sh,'sales',paid);
@@ -363,6 +364,7 @@ function buy(n,type,key){
  else if(key==='study'||key==='lesson'){if(n===player)n.knowledge++;else{n.learn++;n.lastLesson=time}census.lessons++}
  else if(key==='care'){delete n.sickUntil;n.health=Math.min(100,(n.health??100)+35);n.lastCare=time;census.treatments++;GenesisWorldEvents.recover(worldEvents,n,time)}
  else if(['hoe','axe','coat'].includes(key))n[key]=true;else n[key]=(n[key]||0)+1;
+ if(provider&&provider!==n)gainWorkSkill(provider);
  if(n===player)sound.effect('trade',performance.now());return true;
 }
 
@@ -387,8 +389,15 @@ function buildShop(type){nearestShopLists.clear();let d=shopDefs[type],p=constru
 
 function logistics(){localLogistics()}
 
-function produce(id){let type=kind(id),sh=shops[id],n=npcIndex.get(sh.owner);if(!n||residentWorkPaused(n)||!adjacent(n,sh)||!shopOpen(id)||time%4!==0)return;
-function make(key,inputs,qty,cap){if((sh.stock[key]||0)>=cap)return;let cost=Object.values(inputs).reduce((a,b)=>a+b,0);if(Object.entries(inputs).some(([k,v])=>(sh.materials?.[k]||0)<v))return;for(let [k,v] of Object.entries(inputs))sh.materials[k]-=v;sh.stock[key]=Math.min(cap,(sh.stock[key]||0)+qty)}
+function workingShopOwner(id){
+ const sh=shops[id],n=sh&&npcIndex.get(sh.owner);
+ return n&&n.age>=18&&n.age<65&&(n.city||'capital')===(sh.city||'capital')&&!residentWorkPaused(n)&&ownerPresent(id)?n:null;
+}
+function clinicianSelfCare(n,id){
+ const sh=shops[id];return !!(n&&npcIndex.get(n.id)===n&&sh?.type==='clinic'&&n.age>=18&&n.age<65&&sh.owner===n.id&&n.shop===id&&(n.city||'capital')===(sh.city||'capital')&&atApproachTarget(n,sh)&&n.action==='前往診所');
+}
+function produce(id){let type=kind(id),sh=shops[id],n=workingShopOwner(id);if(!n||time%4!==0)return;
+function make(key,inputs,qty,cap){const before=sh.stock[key]||0;if(before>=cap)return;if(Object.entries(inputs).some(([k,v])=>(sh.materials?.[k]||0)<v))return;for(let [k,v] of Object.entries(inputs))sh.materials[k]-=v;sh.stock[key]=Math.min(cap,before+qty);const made=sh.stock[key]-before;if(made>0)gainWorkSkill(n,made)}
 if(type==='bakery'&&food>npcs.length*2)make('bread',{food:2},3,30);
 if(type==='smith'){make('hoe',{ore:1,wood:2},1,6);make('axe',{ore:1,wood:2},1,6)}
 if(type==='market'){make('food',{food:3},3,24);make('wood',{wood:3},3,24);make('fiber',{fiber:2},2,16);make('feed',{feed:2},2,16)}

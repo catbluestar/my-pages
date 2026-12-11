@@ -228,7 +228,7 @@ function renderVillageOverview(visibleOnly=false){
   }
   if(!showPeople)return;
   renderCitizenDirectory();
-  if(selected){GenesisVillage.ensure(selected,seed);$('inspect').textContent+='\n個性：'+GenesisVillage.personalities[selected.personality]+'｜'+(routineNames[selected.routine]||'觀察中')+'\n社交需求 '+Math.round(selected.socialNeed)+'｜家庭連結 '+Math.round(selected.familyBond)+'｜職業熟練 '+Math.round(selected.skill)}
+  if(selected){GenesisVillage.ensure(selected,seed);$('inspect').textContent+='\n個性：'+GenesisVillage.personalities[selected.personality]+'｜'+(routineNames[selected.routine]||'觀察中')+'\n社交需求 '+Math.round(selected.socialNeed)+'｜家庭連結 '+Math.round(selected.familyBond)+'｜職業熟練 '+Math.round(selected.skill)+'\n成功工作 '+(selected.profession?.actions||0)+' 次｜'+['見習','熟練','資深','專家','大師'][selected.profession?.rank||0]}
 }
 
 // Indexed world adapters for the agriculture data module. City feed stays on
@@ -511,7 +511,7 @@ function nearestShop(n,type,key){
  const listKey=city+':'+type;let entry=nearestShopLists.get(listKey);
  if(!entry||entry.shops!==shops||entry.tick!==time){const home=cities[city],neighbours=new Set(Object.values(cities).filter(c=>Math.abs(c.x-home.x)+Math.abs(c.y-home.y)<=80).map(c=>c.id));entry={shops,tick:time,ids:ofType(type).filter(id=>neighbours.has(shops[id].city||'capital'))};nearestShopLists.set(listKey,entry)}
  let best=null,score=Infinity;
- for(const id of entry.ids){const sh=shops[id],cost=itemPrice(id,key);if(!shopOpen(id)||!(sh.stock[key]>0)||n.money<cost&&!(key==='care'&&canUsePublicCare(n,id,cost)))continue;const distance=Math.abs(n.x-sh.x)+Math.abs(n.y-sh.y);if((sh.city||'capital')!==city&&(distance>48||!around(sh).some(p=>reachableTiles()[p.y*W+p.x])))continue;const value=distance+itemPrice(id,key)*2;if(value<score){best=id;score=value}}
+ for(const id of entry.ids){const sh=shops[id],cost=itemPrice(id,key);if(!shopOpen(id)||!(sh.stock[key]>0)||!workingShopOwner(id)&&!(key==='care'&&clinicianSelfCare(n,id))||n.money<cost&&!(key==='care'&&canUsePublicCare(n,id,cost)))continue;const distance=Math.abs(n.x-sh.x)+Math.abs(n.y-sh.y);if((sh.city||'capital')!==city&&(distance>48||!around(sh).some(p=>reachableTiles()[p.y*W+p.x])))continue;const value=distance+itemPrice(id,key)*2;if(value<score){best=id;score=value}}
  return best;
 }
 
