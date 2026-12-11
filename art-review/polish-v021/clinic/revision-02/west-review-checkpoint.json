@@ -1,0 +1,118 @@
+{
+  "schema": "GENESIS-clinic-west-representative-v1",
+  "status": "ART_REPRESENTATIVE_PENDING_ENGINEERING",
+  "orientation": "west",
+  "anchor": [
+    64,
+    128
+  ],
+  "entryOffset": [
+    -1,
+    0
+  ],
+  "coordinateSystem": "Zero-based PNG-local [x,y]; anchor on canvas edge.",
+  "doorPoint": [
+    30,
+    102
+  ],
+  "doorThresholdPoint": [
+    30,
+    112
+  ],
+  "doorStepPoint": [
+    26,
+    120
+  ],
+  "windowPoints": [
+    [
+      86,
+      57
+    ],
+    [
+      63,
+      96
+    ],
+    [
+      86,
+      97
+    ],
+    [
+      103,
+      96
+    ]
+  ],
+  "windowLocationNotes": [
+    "山牆右下玻璃",
+    "立面左寬窗右中玻璃",
+    "立面中央窄窗右中玻璃",
+    "立面右寬窗右中玻璃"
+  ],
+  "chimneyMouth": null,
+  "imageGenReferences": [
+    {
+      "direction": "south",
+      "path": "assets/buildings/clinic.png",
+      "ref": "main",
+      "gitBlob": "e3d297b8a64092aa20a5c4d4b30dfe428b0c11db",
+      "sha256": "e9aabc8bfe63b20f4f137d9a0a4f8bd85de74d49ac18f0c004e6621b36afb5e2"
+    },
+    {
+      "direction": "east",
+      "path": "art-review/polish-v021/clinic/revision-01/clinic-east.png",
+      "ref": "e933bc6795a45d17083b95183677ebcc8c859d6e",
+      "gitBlob": "798ddfa6a84047e9655024d0eedb7d7e8dc454c4",
+      "sha256": "d72d7550391e7089b1652c16eb1973afbee68c2216ee6dbde7aea2081fc6bf3b"
+    }
+  ],
+  "native": {
+    "path": "art-review/polish-v021/clinic/revision-02/clinic-west.png",
+    "size": [
+      128,
+      128
+    ],
+    "mode": "RGBA",
+    "bytes": 27283,
+    "sha256": "bef63fed08df034b4e3e8adc972df7f3dbbb9f89932a5d125a23e1a9633058f8",
+    "gitBlob": "c5faabda75535f3b227d95e456d0b5ce94266a32",
+    "alphaBBoxExclusive": [
+      4,
+      24,
+      124,
+      124
+    ],
+    "transparentMarginsLeftTopRightBottom": [
+      4,
+      24,
+      4,
+      4
+    ]
+  },
+  "imageGenOriginal": {
+    "path": "art-review/polish-v021/clinic/revision-02/source/clinic-west-imagegen-original.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "bytes": 1266186,
+    "sha256": "4b0fc42fdde996cb69301edfedb2fb8cab88adc25372b37b5075ea628e2bd8f9",
+    "gitBlob": "be9e4534a0fa761dd1d4a11a690d0d0eb1289eec",
+    "alpha8BBoxExclusive": [
+      58,
+      159,
+      1189,
+      1103
+    ]
+  },
+  "visualReview": "完整目視原稿及128圖。青綠瓦、木石牆、紅十字盾、暖燈、花箱與連續基座皆可辨。左側有唯一開放門洞、棚頂、木門檻與兩階，右側山牆下方是三扇實窗與連續石牆。西向屋脊向左下降、右側立面較正，燈具為兩盞，輪廓120×100，東向120×94、南向124×100。實際量體與進出待工程驗收。",
+  "preparation": "Preserved the final ImageGen PNG byte-for-byte. For native only, clear alpha 1–7, crop to remaining alpha, proportionally fit within 120×100 with Lanczos, horizontally center and set the bottom at y=123.",
+  "continuation": {
+    "next": "等待西向實景量體、入口及診療驗收回饋後再製作診所北向。",
+    "pending": [
+      "診所北向",
+      "其他商店方向",
+      "8 幼樹",
+      "人物冬裝"
+    ]
+  }
+}
