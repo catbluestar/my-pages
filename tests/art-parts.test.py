@@ -69,6 +69,22 @@ class TransferIntegrity(unittest.TestCase):
             parts.receive(self.delivery, self.root)
         self.assertEqual(target.read_bytes(), b'keep existing file')
 
+    def test_contract_building_keeps_whole_png_identity(self):
+        file = 'assets/buildings/house-2-east.png'
+        data = (ROOT / file).read_bytes()
+        encoded = base64.b64encode(data).decode('ascii')
+        delivery = {'file': file, 'bytes': len(data), 'width': 96, 'height': 96,
+                    'sha256': hashlib.sha256(data).hexdigest(),
+                    'blob': hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest(),
+                    'parts': [{'file': file, 'offset': i, 'totalChars': len(encoded),
+                               'data': encoded[i:i + 12000]}
+                              for i in range(0, len(encoded), 12000)]}
+        result = parts.receive(delivery, self.root)
+        self.assertEqual((self.root / file).read_bytes(), data)
+        self.assertEqual((ROOT / file).read_bytes(), data)
+        self.assertEqual(result['sha256'], delivery['sha256'])
+        self.assertEqual(result['state'], 'staged-original-bytes')
+
 
 if __name__ == '__main__':
     unittest.main()

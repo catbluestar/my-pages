@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "programs": [
+    {
+      "program": "art-parts.test.py",
+      "exit": 0,
+      "seconds": 0.318
+    },
+    {
+      "program": "art-import.test.py",
+      "exit": 0,
+      "seconds": 0.197
+    }
+  ],
+  "checks": 8,
+  "scope": "5transfer integrity +3art import, no formal art rewritten; preserves unknownpath/corruptparts/identity/existingfile guards",
+  "fixedTool": "tools/receive-art-parts.py"
+}

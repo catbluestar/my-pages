@@ -17,7 +17,8 @@ def receive(delivery, destination):
     files = {f['path']: f for f in json.loads((ROOT / 'assets/art-specs.json').read_text())['files']}
     originals = {}
     for path, asset in files.items():
-        if any(r.get('standalone') for r in asset['regions']):
+        if (PurePosixPath(path).is_relative_to('assets/interiors') and
+                any(r.get('standalone') for r in asset['regions'])):
             p = PurePosixPath(path).relative_to('assets/interiors')
             originals['art-review/' + str(p.with_name(p.stem + '-source.png'))] = asset
     path = delivery['file']
