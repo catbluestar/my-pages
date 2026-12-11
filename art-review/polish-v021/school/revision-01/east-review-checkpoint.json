@@ -1,0 +1,109 @@
+{
+  "schema": "GENESIS-school-east-representative-v1",
+  "status": "ART_REPRESENTATIVE_PENDING_ENGINEERING",
+  "orientation": "east",
+  "anchor": [
+    64,
+    128
+  ],
+  "entryOffset": [
+    1,
+    0
+  ],
+  "coordinateSystem": "Zero-based PNG-local [x,y]; anchor on canvas edge.",
+  "doorPoint": [
+    99,
+    106
+  ],
+  "doorThresholdPoint": [
+    99,
+    114
+  ],
+  "doorStepPoint": [
+    101,
+    121
+  ],
+  "windowPoints": [
+    [
+      32,
+      102
+    ],
+    [
+      57,
+      97
+    ],
+    [
+      80,
+      102
+    ]
+  ],
+  "windowLocationNotes": [
+    "左教室窗右中玻璃",
+    "中央鐘塔底部抬高窗右中玻璃",
+    "右教室窗右中玻璃"
+  ],
+  "chimneyMouth": null,
+  "imageGenReference": {
+    "path": "assets/buildings/school.png",
+    "ref": "main",
+    "size": [
+      128,
+      128
+    ],
+    "mode": "P",
+    "bytes": 4293,
+    "sha256": "b571a65c3ae78d5a7495db0bcefa951b6ea2ffe3d533c85a150e18733ad9f395",
+    "gitBlob": "94c80a28b709a99042598367872a3e92681ed685",
+    "alphaBBoxExclusive": [
+      2,
+      19,
+      126,
+      128
+    ]
+  },
+  "native": {
+    "path": "art-review/polish-v021/school/revision-01/school-east.png",
+    "size": [
+      128,
+      128
+    ],
+    "mode": "RGBA",
+    "bytes": 22616,
+    "sha256": "d100df470e32871fbab0210d1ffb4fbc250e58d8eb698c887aa8525b2fb26691",
+    "gitBlob": "020cd36586916e5037978c08f73b4c8260af4569",
+    "alphaBBoxExclusive": [
+      12,
+      15,
+      115,
+      124
+    ],
+    "transparentMarginsLeftTopRightBottom": [
+      12,
+      15,
+      13,
+      4
+    ]
+  },
+  "imageGenOriginal": {
+    "path": "art-review/polish-v021/school/revision-01/source/school-east-imagegen-original.png",
+    "size": [
+      1345,
+      1169
+    ],
+    "mode": "RGBA",
+    "bytes": 1176855,
+    "sha256": "f0e3ed873d0aeb190ef7867f2d3179d377d5aeda221110a2744574e85c00beec",
+    "gitBlob": "cb9a00b1a67c71de9a4b5464b0a0ced26d784216",
+    "alpha8BBoxExclusive": [
+      143,
+      23,
+      1197,
+      1135
+    ]
+  },
+  "visualReview": "完整目視原稿與128 RGBA。可見中央鐘塔、實鐘、圓鐘面、藍灰雙翼教室屋頂、石牆與木構。原正門位置改為有石牆基腳的高窗，右側單一有頂門洞含木門檻和完整雙階。玻璃點逐一目視及取樣。東向輪廓103×109，原南向124×109；鐘塔高度保留，教室翼較窄，並增加書本圖案旗飾，同占地量體待實景驗收。",
+  "preparation": "Final ImageGen original preserved byte-for-byte. For native derivative only, clear alpha 1–7, crop remaining alpha, fit proportionally inside 120×109 with Lanczos, center horizontally and align bottom to y=123.",
+  "continuation": {
+    "next": "先驗收學校東向同尺度量體、門階對位及真入口，再製作其他學校方向。"
+  }
+}
