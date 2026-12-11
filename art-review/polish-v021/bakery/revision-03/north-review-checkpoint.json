@@ -1,0 +1,198 @@
+{
+  "schema": "GENESIS-bakery-north-representative-v1",
+  "status": "ART_REPRESENTATIVE_PENDING_ENGINEERING",
+  "orientation": "north",
+  "coordinateSystem": "Zero-based PNG-local [x,y] from the top-left; anchor is on the canvas edge.",
+  "entryOffset": [
+    0,
+    -1
+  ],
+  "imageGenReferences": [
+    {
+      "direction": "south",
+      "ref": "main",
+      "path": "assets/buildings/bakery.png",
+      "sha256": "f303f6087c7a1f7c799d477a8c15be9edf8d47ad25f456446ce3b0bdc1eba3a1",
+      "gitBlob": "574572e25166d383012f8385ff0c7377184b67b5",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "direction": "east",
+      "ref": "77da22157101a5a12d64af98bfd3561daa4d0cdb",
+      "path": "art-review/polish-v021/bakery/revision-01/bakery-east.png",
+      "sha256": "1be423671454b57954329af94dbf47ca0cd87b44707acbd462895100f3d7d512",
+      "gitBlob": "a599299822136cb350ad81cc0f1ac29f78d38d73",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "direction": "west",
+      "ref": "1056c5d6a1350b3e3d5f132ed37e42128ad2b790",
+      "path": "art-review/polish-v021/bakery/revision-02/bakery-west.png",
+      "sha256": "796c2efe33c6b8c8a55f4406ddff31f52ec90da3079287514eb28c389ceb1486",
+      "gitBlob": "52caef66ef1a99bd785a0f44362d9d41063ba630",
+      "size": [
+        128,
+        128
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "role": "body",
+      "native": {
+        "path": "art-review/polish-v021/bakery/revision-03/bakery-north.png",
+        "size": [
+          128,
+          128
+        ],
+        "mode": "RGBA",
+        "bytes": 21919,
+        "sha256": "9d6b926206a9a085064c215cba235cb3300992c1f92e7041a0786bb91677e5e7",
+        "gitBlob": "f1764ae1d8c0fc953aa59300d3fc8ab8e5d36b36",
+        "alphaBBoxExclusive": [
+          4,
+          47,
+          124,
+          124
+        ],
+        "transparentMarginsLeftTopRightBottom": [
+          4,
+          47,
+          4,
+          4
+        ]
+      },
+      "source": {
+        "path": "art-review/polish-v021/bakery/revision-03/source/bakery-north-imagegen-original.png",
+        "size": [
+          1485,
+          1059
+        ],
+        "mode": "RGBA",
+        "bytes": 1370808,
+        "sha256": "5bbb6da5eb7dff8f4e2ed135adf5c005cae35bf11662479a6e2157031ee6c9a5",
+        "gitBlob": "070c46d9fbad64eae64f6ae6cf4fbb74b6f8cb0c",
+        "alpha8BBoxExclusive": [
+          110,
+          156,
+          1377,
+          968
+        ]
+      }
+    },
+    {
+      "role": "rearPorch",
+      "native": {
+        "path": "art-review/polish-v021/bakery/revision-03/bakery-north-rear-porch.png",
+        "size": [
+          128,
+          128
+        ],
+        "mode": "RGBA",
+        "bytes": 4585,
+        "sha256": "5d63a1901592881c875e15c46d1e27954fdd577e3391d9314f2bf64e6389941a",
+        "gitBlob": "d3eb8928d0e3d56672ed593ec0debe0b760ae44a",
+        "alphaBBoxExclusive": [
+          44,
+          84,
+          83,
+          124
+        ],
+        "transparentMarginsLeftTopRightBottom": [
+          44,
+          84,
+          45,
+          4
+        ]
+      },
+      "source": {
+        "path": "art-review/polish-v021/bakery/revision-03/source/bakery-north-rear-porch-imagegen-original.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "bytes": 438997,
+        "sha256": "2d3eed664c0b5366dd835ef4ba32f998b32293544ea6a239e6d6c895024bf37d",
+        "gitBlob": "b63f1f417404bb0ef45fd964dcb7dfe64c6ed5c7",
+        "alpha8BBoxExclusive": [
+          341,
+          361,
+          882,
+          920
+        ]
+      }
+    }
+  ],
+  "body": {
+    "anchor": [
+      64,
+      128
+    ],
+    "doorPoint": null,
+    "doorThresholdPoint": null,
+    "doorStepPoint": null,
+    "windowPoints": [
+      [
+        40,
+        100
+      ],
+      [
+        97,
+        78
+      ]
+    ],
+    "chimneyMouth": [
+      79,
+      50
+    ],
+    "pointReview": "左側石牆窗與右山牆窗的右上藍灰玻璃格，煙囪點為暗口。",
+    "visualReview": "橘陶瓦、單煙囪、米色石牆和厚木構承接原房型。右側紅米棚下可辨烤爐和麵包櫃，石牆背面未畫通行入口。完整屋簷、屋脊、石基和陳列都在畫布內。輪廓120×77，較東向120×82及西向120×84略低。"
+  },
+  "rearLayer": {
+    "anchor": [
+      64,
+      128
+    ],
+    "doorPoint": [
+      65,
+      104
+    ],
+    "doorThresholdPoint": [
+      65,
+      114
+    ],
+    "doorStepPoint": [
+      66,
+      121
+    ],
+    "windowPoints": [],
+    "chimneyMouth": null,
+    "suggestedRelativeWorldTile": [
+      0,
+      -1
+    ],
+    "drawOrderSuggestion": [
+      "rearPorch",
+      "resident",
+      "body"
+    ],
+    "placement": "Points are PNG-local. Project the north logical tile and fit the independent ground-level layer with the engine's rear-layer occlusion. Check feet at the last step, threshold and doorway together before choosing the visual offset.",
+    "visualReview": "39×40 輪廓，低矮陶瓦雨棚、雙木柱、完整開放門洞、木門檻與平台、兩級石階均可辨。無高塔、窗或煙囪。"
+  },
+  "preparation": "Two full ImageGen originals preserved byte-for-byte. For the 128px derivatives only, cleared alpha 1–7, cropped remaining alpha, fit body to 120×94 and porch to 40×40 with Lanczos, centered horizontally and aligned the bottom to y=123. Both originals and both derivatives decoded and visually reviewed; each derivative has at least 4 transparent pixels on all four edges.",
+  "continuation": {
+    "next": "先等工程驗收北向同占地量體、地面後門廊遮擋與腳底沿雙階到門洞淡出、交易及夜間效果，再擴其他商店。",
+    "pending": [
+      "其他商店方向",
+      "8 幼樹",
+      "人物冬裝"
+    ]
+  }
+}
