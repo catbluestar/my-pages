@@ -1,0 +1,104 @@
+{
+  "status": "sixofeightmodeljobs passed; dense3freshnatural andstandarddense/stream+season-dense accepted",
+  "sourceSHA256": {
+    "js/interface.js": "b0b3e627250a81a2a54a272a83c0b1f256ad160c160fba9e2090f3b2c655fd1f",
+    "js/clock.js": "a50a15c28173f24db14f345a0a59c88a164f437f032a944d824ea4862a48e83c",
+    "js/regions.js": "bac29aab3f91a86de6ea728d2d31f63e5cf6623e64436091957c8bd3e637d397",
+    "js/game.js": "b31fdb9655b02da043d28721e1061ad6b649c032c8a393681c8c28b946a2c954",
+    "js/civilization.js": "b7b4251694776d0ef01c5cf2ef47d37c25e940588b48530ae035506baa3dfd38",
+    "js/city.js": "bca320dba32abc265011de7373e01e2068ec0e6e339b470af710aa830ab2a086",
+    "js/player-life.js": "68bd4056b5a1aebba64c48eb9ef08791d6e108e79c029309b65a1902ffda57d1",
+    "js/simulation.js": "95d50ce7fa9a5ff667e36dfaef23a9d325796ed8250c212cbf1a4b8f0c961d54",
+    "js/render.js": "4c59cea8fcef74d53cac3b24d81f03e54962b87c9973bceec87e696561005e4c",
+    "js/economy.js": "5d675becdb571d6345e754681c9af4d25944f616c1f75e737715a68dcf7bf486",
+    "js/world-index.js": "042c53918f270ac06782d59935901f1e6cf24679903fe477fdd39bda79429bdf",
+    "js/chunks.js": "c296a95c726f7f16db964c7193f5736091c6b9735b30a4198af9e65c68f3b5c4",
+    "js/village.js": "78b2104f6844c8b650101ac3d8d1929462e5b7670f375fb26f2d500a6244de90",
+    "js/motion.js": "5ff0d9fe550d37ca969a34ceb8a1911954b87a05119c01d720accbdbfc515002",
+    "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/scenes.js": "22f0bb4be2f2322ebbf8da3b18c96a42917ba3e15d5113a1c0089057d5e20d5e",
+    "js/input.js": "54700a91411f813ff5ebec7bb437df57fd316b9e22339a228850419a803ce952",
+    "js/storage.js": "f4f9df60fa9899ac725e09974fa3dc685f5ebd7b48cb1b900ee2ef6e1d0b06ee",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "assets/manifest.js": "bb714840bae6e68779d06a64f5436b883e47b40277f3d3653f81d0f1558d314d",
+    "styles/game.css": "209b1315d23bfa5d0b0a1381b7636f2547189d5632846e4f2fe8a62b6b3a3ca0",
+    "index.html": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76"
+  },
+  "modelJobs": [
+    {
+      "id": "standards-dense",
+      "program": "simulation.cjs",
+      "exit": 0,
+      "seconds": 605.18,
+      "output": "service-health-review-v026/models/standards-dense.log"
+    },
+    {
+      "id": "natural-woodland-12",
+      "program": "natural-population.cjs",
+      "exit": 0,
+      "seconds": 1012.72,
+      "output": "service-health-review-v026/models/natural-woodland-12.log"
+    },
+    {
+      "id": "natural-woodland-13",
+      "program": "natural-population.cjs",
+      "exit": 0,
+      "seconds": 1036.3,
+      "output": "service-health-review-v026/models/natural-woodland-13.log"
+    },
+    {
+      "id": "standards-stream",
+      "program": "simulation.cjs",
+      "exit": 0,
+      "seconds": 823.03,
+      "output": "service-health-review-v026/models/standards-stream.log"
+    },
+    {
+      "id": "natural-woodland-15",
+      "program": "natural-population.cjs",
+      "exit": 0,
+      "seconds": 807.89,
+      "output": "service-health-review-v026/models/natural-woodland-15.log"
+    },
+    {
+      "id": "season-dense",
+      "program": "long-simulation.cjs",
+      "exit": 0,
+      "seconds": 781.3,
+      "output": "service-health-review-v026/models/season-dense.log"
+    }
+  ],
+  "freshNatural": [
+    {
+      "name": "woodland-12",
+      "first1000Day": 107,
+      "finalDay": 137,
+      "finalPopulation": 1453,
+      "reportSHA256": "465bfeb0774f8a3a1e5bd991d7f22387296ed01a4ec39579b3ef12c8f66f02d3",
+      "elapsedDaysAreNotScreenDay": true
+    },
+    {
+      "name": "woodland-13",
+      "first1000Day": 77,
+      "finalDay": 120,
+      "finalPopulation": 1666,
+      "reportSHA256": "7b98cdf1837a9b06d0e7b44936bd45054f172a0d6497aa2a81a5cacc98a6f22f",
+      "elapsedDaysAreNotScreenDay": true
+    },
+    {
+      "name": "woodland-15",
+      "first1000Day": 79,
+      "finalDay": 120,
+      "finalPopulation": 1607,
+      "reportSHA256": "85ab27ce58b1db05262969f54f51cf71a60e80b6c3cc95d1e8f25d0f84d2421b",
+      "elapsedDaysAreNotScreenDay": true
+    }
+  ],
+  "remaining": [
+    "natural-woodland-12-stream",
+    "season-stream"
+  ],
+  "scopeLimit": "Not fullcurrentnatural/season gate; no main/public26 yet. 62Node/36localChrome alreadypassed."
+}

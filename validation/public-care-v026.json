@@ -1,0 +1,815 @@
+{
+  "status": "complete local; main/correctWorker/public verification pending",
+  "reviewDate": "2026-12-11",
+  "version": "0.26.0",
+  "referenceMain": "470b0aadc850aa99f0b42198f37a0aab541136a7",
+  "sourceSHA256": {
+    "js/interface.js": "b0b3e627250a81a2a54a272a83c0b1f256ad160c160fba9e2090f3b2c655fd1f",
+    "js/clock.js": "a50a15c28173f24db14f345a0a59c88a164f437f032a944d824ea4862a48e83c",
+    "js/regions.js": "bac29aab3f91a86de6ea728d2d31f63e5cf6623e64436091957c8bd3e637d397",
+    "js/game.js": "b31fdb9655b02da043d28721e1061ad6b649c032c8a393681c8c28b946a2c954",
+    "js/civilization.js": "b7b4251694776d0ef01c5cf2ef47d37c25e940588b48530ae035506baa3dfd38",
+    "js/city.js": "bca320dba32abc265011de7373e01e2068ec0e6e339b470af710aa830ab2a086",
+    "js/player-life.js": "68bd4056b5a1aebba64c48eb9ef08791d6e108e79c029309b65a1902ffda57d1",
+    "js/simulation.js": "95d50ce7fa9a5ff667e36dfaef23a9d325796ed8250c212cbf1a4b8f0c961d54",
+    "js/render.js": "4c59cea8fcef74d53cac3b24d81f03e54962b87c9973bceec87e696561005e4c",
+    "js/economy.js": "5d675becdb571d6345e754681c9af4d25944f616c1f75e737715a68dcf7bf486",
+    "js/world-index.js": "042c53918f270ac06782d59935901f1e6cf24679903fe477fdd39bda79429bdf",
+    "js/chunks.js": "c296a95c726f7f16db964c7193f5736091c6b9735b30a4198af9e65c68f3b5c4",
+    "js/village.js": "78b2104f6844c8b650101ac3d8d1929462e5b7670f375fb26f2d500a6244de90",
+    "js/motion.js": "5ff0d9fe550d37ca969a34ceb8a1911954b87a05119c01d720accbdbfc515002",
+    "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/scenes.js": "22f0bb4be2f2322ebbf8da3b18c96a42917ba3e15d5113a1c0089057d5e20d5e",
+    "js/input.js": "54700a91411f813ff5ebec7bb437df57fd316b9e22339a228850419a803ce952",
+    "js/storage.js": "f4f9df60fa9899ac725e09974fa3dc685f5ebd7b48cb1b900ee2ef6e1d0b06ee",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "assets/manifest.js": "bb714840bae6e68779d06a64f5436b883e47b40277f3d3653f81d0f1558d314d",
+    "styles/game.css": "209b1315d23bfa5d0b0a1381b7636f2547189d5632846e4f2fe8a62b6b3a3ca0",
+    "index.html": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76"
+  },
+  "scope": "Actually paid clinic grants back capped prepaid care entitlements; reachable health policy and measured care need; real samecity poor patient partialpayment, staffedstock/cooldown and limitedappointments; actualprivate maintenance/tax collected before health funding. Preserve world2010G and all existinggameplay.",
+  "node": [
+    {
+      "test": "agriculture.test.js",
+      "exit": 0,
+      "seconds": 0.3
+    },
+    {
+      "test": "art.test.js",
+      "exit": 0,
+      "seconds": 0.08
+    },
+    {
+      "test": "assets-motion.test.js",
+      "exit": 0,
+      "seconds": 0.08
+    },
+    {
+      "test": "city-world.test.js",
+      "exit": 0,
+      "seconds": 0.13
+    },
+    {
+      "test": "civilization.test.js",
+      "exit": 0,
+      "seconds": 0.08
+    },
+    {
+      "test": "clock.test.js",
+      "exit": 0,
+      "seconds": 0.08
+    },
+    {
+      "test": "commerce.test.js",
+      "exit": 0,
+      "seconds": 0.08
+    },
+    {
+      "test": "epidemic-balance.test.js",
+      "exit": 0,
+      "seconds": 0.19
+    },
+    {
+      "test": "governance.test.js",
+      "exit": 0,
+      "seconds": 0.08
+    },
+    {
+      "test": "life.test.js",
+      "exit": 0,
+      "seconds": 0.13
+    },
+    {
+      "test": "logistics.test.js",
+      "exit": 0,
+      "seconds": 0.08
+    },
+    {
+      "test": "offline.test.js",
+      "exit": 0,
+      "seconds": 0.08
+    },
+    {
+      "test": "public-care.test.js",
+      "exit": 0,
+      "seconds": 0.13
+    },
+    {
+      "test": "rivers.test.js",
+      "exit": 0,
+      "seconds": 1.65
+    },
+    {
+      "test": "storage.test.js",
+      "exit": 0,
+      "seconds": 0.13
+    },
+    {
+      "test": "stream-height-rollback.test.js",
+      "exit": 0,
+      "seconds": 0.61
+    },
+    {
+      "test": "streaming.test.js",
+      "exit": 0,
+      "seconds": 11.06
+    },
+    {
+      "test": "urban-forest-reserve.test.js",
+      "exit": 0,
+      "seconds": 0.4
+    },
+    {
+      "test": "v08.test.js",
+      "exit": 0,
+      "seconds": 0.13
+    },
+    {
+      "test": "village.test.js",
+      "exit": 0,
+      "seconds": 0.13
+    },
+    {
+      "test": "weather-effects.test.js",
+      "exit": 0,
+      "seconds": 0.28
+    },
+    {
+      "test": "world-diversity.test.js",
+      "exit": 0,
+      "seconds": 2.48
+    },
+    {
+      "test": "world-events.test.js",
+      "exit": 0,
+      "seconds": 0.14
+    },
+    {
+      "test": "agriculture-integration.cjs",
+      "exit": 0,
+      "seconds": 1.01
+    },
+    {
+      "test": "animal-descent-integration.cjs",
+      "exit": 0,
+      "seconds": 2.15
+    },
+    {
+      "test": "building-entrances-integration.cjs",
+      "exit": 0,
+      "seconds": 1.19
+    },
+    {
+      "test": "chronicle-jump-integration.cjs",
+      "exit": 0,
+      "seconds": 2.38
+    },
+    {
+      "test": "citizen-observation-integration.cjs",
+      "exit": 0,
+      "seconds": 1.04
+    },
+    {
+      "test": "city-sandbox-integration.cjs",
+      "exit": 0,
+      "seconds": 0.85
+    },
+    {
+      "test": "commerce-integration.cjs",
+      "exit": 0,
+      "seconds": 0.34
+    },
+    {
+      "test": "construction-slices-integration.cjs",
+      "exit": 0,
+      "seconds": 119.7
+    },
+    {
+      "test": "cooperative-city-integration.cjs",
+      "exit": 0,
+      "seconds": 16.51
+    },
+    {
+      "test": "display-integration.cjs",
+      "exit": 0,
+      "seconds": 0.89
+    },
+    {
+      "test": "epidemic-balance-integration.cjs",
+      "exit": 0,
+      "seconds": 1.12
+    },
+    {
+      "test": "farm-street-integration.cjs",
+      "exit": 0,
+      "seconds": 0.6
+    },
+    {
+      "test": "frontier-forestry-integration.cjs",
+      "exit": 0,
+      "seconds": 31.78
+    },
+    {
+      "test": "governance-integration.cjs",
+      "exit": 0,
+      "seconds": 0.56
+    },
+    {
+      "test": "hotpath-integration.cjs",
+      "exit": 0,
+      "seconds": 0.66
+    },
+    {
+      "test": "housing-frontier-integration.cjs",
+      "exit": 0,
+      "seconds": 0.94
+    },
+    {
+      "test": "life-integration.cjs",
+      "exit": 0,
+      "seconds": 0.5
+    },
+    {
+      "test": "logistics-integration.cjs",
+      "exit": 0,
+      "seconds": 0.62
+    },
+    {
+      "test": "pasture-space-integration.cjs",
+      "exit": 0,
+      "seconds": 0.46
+    },
+    {
+      "test": "player-experience-integration.cjs",
+      "exit": 0,
+      "seconds": 1.06
+    },
+    {
+      "test": "public-care-integration.cjs",
+      "exit": 0,
+      "seconds": 1.37
+    },
+    {
+      "test": "regions-integration.cjs",
+      "exit": 0,
+      "seconds": 1.46
+    },
+    {
+      "test": "remote-integration.cjs",
+      "exit": 0,
+      "seconds": 0.79
+    },
+    {
+      "test": "rivers-integration.cjs",
+      "exit": 0,
+      "seconds": 3.04
+    },
+    {
+      "test": "route-continuation-integration.cjs",
+      "exit": 0,
+      "seconds": 0.51
+    },
+    {
+      "test": "scale-integration.cjs",
+      "exit": 0,
+      "seconds": 418.04
+    },
+    {
+      "test": "streaming-integration.cjs",
+      "exit": 0,
+      "seconds": 5.15
+    },
+    {
+      "test": "urban-forest-reserve-integration.cjs",
+      "exit": 0,
+      "seconds": 23.6
+    },
+    {
+      "test": "urban-town-integration.cjs",
+      "exit": 0,
+      "seconds": 23.25
+    },
+    {
+      "test": "v08-integration.cjs",
+      "exit": 0,
+      "seconds": 0.5
+    },
+    {
+      "test": "village-integration.cjs",
+      "exit": 0,
+      "seconds": 0.88
+    },
+    {
+      "test": "village-readability-integration.cjs",
+      "exit": 0,
+      "seconds": 0.67
+    },
+    {
+      "test": "world-diversity-integration.cjs",
+      "exit": 0,
+      "seconds": 1.06
+    },
+    {
+      "test": "world-events-integration.cjs",
+      "exit": 0,
+      "seconds": 0.87
+    },
+    {
+      "test": "interaction.cjs",
+      "exit": 0,
+      "seconds": 2.32
+    },
+    {
+      "test": "city-consistency.cjs",
+      "exit": 0,
+      "seconds": 1.03
+    },
+    {
+      "test": "construction-streaming.cjs",
+      "exit": 0,
+      "seconds": 1.04
+    },
+    {
+      "test": "async-simulation.cjs",
+      "exit": 0,
+      "seconds": 1.41
+    },
+    {
+      "test": "stress.cjs",
+      "exit": 0,
+      "seconds": 2.64
+    }
+  ],
+  "localChrome": [
+    {
+      "test": "public-care-browser.cjs",
+      "exit": 0,
+      "seconds": 36.03,
+      "source": "local frozen source"
+    },
+    {
+      "test": "citizen-observation-browser.cjs",
+      "exit": 0,
+      "seconds": 11.75,
+      "source": "local frozen source"
+    },
+    {
+      "test": "urban-forest-reserve-browser.cjs",
+      "exit": 0,
+      "seconds": 17.2,
+      "source": "local frozen source"
+    },
+    {
+      "test": "animal-actions-browser.cjs",
+      "exit": 0,
+      "seconds": 3.65,
+      "source": "local frozen source"
+    },
+    {
+      "test": "animal-descent-browser.cjs",
+      "exit": 0,
+      "seconds": 19.8,
+      "source": "local frozen source"
+    },
+    {
+      "test": "animal-descent-large-browser.cjs",
+      "exit": 0,
+      "seconds": 18.26,
+      "source": "local frozen source"
+    },
+    {
+      "test": "building-entrances-browser.cjs",
+      "exit": 0,
+      "seconds": 17.46,
+      "source": "local frozen source"
+    },
+    {
+      "test": "facade-directions-browser.cjs",
+      "exit": 0,
+      "seconds": 11.11,
+      "source": "local frozen source"
+    },
+    {
+      "test": "interior-readability-browser.cjs",
+      "exit": 0,
+      "seconds": 12.29,
+      "source": "local frozen source"
+    },
+    {
+      "test": "scene-polish-browser.cjs",
+      "exit": 0,
+      "seconds": 4.44,
+      "source": "local frozen source"
+    },
+    {
+      "test": "village-guide-browser.cjs",
+      "exit": 0,
+      "seconds": 19.92,
+      "source": "local frozen source"
+    },
+    {
+      "test": "player-controls-browser.cjs",
+      "exit": 0,
+      "seconds": 23.33,
+      "source": "local frozen source"
+    },
+    {
+      "test": "player-life-journey-browser.cjs",
+      "exit": 0,
+      "seconds": 17.89,
+      "source": "local frozen source"
+    },
+    {
+      "test": "construction-slices-browser.cjs",
+      "exit": 0,
+      "seconds": 15.48,
+      "source": "local frozen source"
+    },
+    {
+      "test": "hotpath-browser.cjs",
+      "exit": 0,
+      "seconds": 17.34,
+      "source": "local frozen source"
+    },
+    {
+      "test": "chronicle-jump-browser.cjs",
+      "exit": 0,
+      "seconds": 9.72,
+      "source": "local frozen source"
+    },
+    {
+      "test": "urban-town-browser.cjs",
+      "exit": 0,
+      "seconds": 13.75,
+      "source": "local frozen source"
+    },
+    {
+      "test": "frontier-forestry-browser.cjs",
+      "exit": 0,
+      "seconds": 7.51,
+      "source": "local frozen source"
+    },
+    {
+      "test": "epidemic-balance-browser.cjs",
+      "exit": 0,
+      "seconds": 4.14,
+      "source": "local frozen source"
+    },
+    {
+      "test": "city-sandbox-browser.cjs",
+      "exit": 0,
+      "seconds": 9.13,
+      "source": "local frozen source"
+    },
+    {
+      "test": "visual-polish-browser.cjs",
+      "exit": 0,
+      "seconds": 7.3,
+      "source": "local frozen source"
+    },
+    {
+      "test": "render-quality-browser.cjs",
+      "exit": 0,
+      "seconds": 9.44,
+      "source": "local frozen source"
+    },
+    {
+      "test": "shop-entry-browser.cjs",
+      "exit": 0,
+      "seconds": 14.42,
+      "source": "local frozen source"
+    },
+    {
+      "test": "pasture-space-browser.cjs",
+      "exit": 0,
+      "seconds": 8.2,
+      "source": "local frozen source"
+    },
+    {
+      "test": "agriculture-browser.cjs",
+      "exit": 0,
+      "seconds": 5.76,
+      "source": "local frozen source"
+    },
+    {
+      "test": "weather-browser.cjs",
+      "exit": 0,
+      "seconds": 10.42,
+      "source": "local frozen source"
+    },
+    {
+      "test": "logistics-browser.cjs",
+      "exit": 0,
+      "seconds": 5.26,
+      "source": "local frozen source"
+    },
+    {
+      "test": "life-governance-browser.cjs",
+      "exit": 0,
+      "seconds": 5.39,
+      "source": "local frozen source"
+    },
+    {
+      "test": "world-offline-audio-browser.cjs",
+      "exit": 0,
+      "seconds": 25.8,
+      "source": "local frozen source"
+    },
+    {
+      "test": "world-diversity-browser.cjs",
+      "exit": 0,
+      "seconds": 17.69,
+      "source": "local frozen source"
+    },
+    {
+      "test": "browser.cjs",
+      "exit": 0,
+      "seconds": 31.16,
+      "source": "local frozen source"
+    },
+    {
+      "test": "art-browser.cjs",
+      "exit": 0,
+      "seconds": 9.39,
+      "source": "local frozen source"
+    },
+    {
+      "test": "art-crops.cjs",
+      "exit": 0,
+      "seconds": 10.98,
+      "source": "local frozen source"
+    },
+    {
+      "test": "visual-assets.cjs",
+      "exit": 0,
+      "seconds": 3.11,
+      "source": "local frozen source"
+    },
+    {
+      "test": "long-browser.cjs",
+      "exit": 0,
+      "seconds": 352.71,
+      "source": "local frozen source"
+    },
+    {
+      "test": "natural-1000-browser.cjs",
+      "exit": 0,
+      "seconds": 35.67,
+      "source": "local frozen source"
+    }
+  ],
+  "modelJobs": [
+    {
+      "id": "standards-dense",
+      "program": "simulation.cjs",
+      "exit": 0,
+      "seconds": 605.18,
+      "output": "service-health-review-v026/models/standards-dense.log"
+    },
+    {
+      "id": "natural-woodland-12",
+      "program": "natural-population.cjs",
+      "exit": 0,
+      "seconds": 1012.72,
+      "output": "service-health-review-v026/models/natural-woodland-12.log"
+    },
+    {
+      "id": "natural-woodland-13",
+      "program": "natural-population.cjs",
+      "exit": 0,
+      "seconds": 1036.3,
+      "output": "service-health-review-v026/models/natural-woodland-13.log"
+    },
+    {
+      "id": "standards-stream",
+      "program": "simulation.cjs",
+      "exit": 0,
+      "seconds": 823.03,
+      "output": "service-health-review-v026/models/standards-stream.log"
+    },
+    {
+      "id": "natural-woodland-15",
+      "program": "natural-population.cjs",
+      "exit": 0,
+      "seconds": 807.89,
+      "output": "service-health-review-v026/models/natural-woodland-15.log"
+    },
+    {
+      "id": "season-dense",
+      "program": "long-simulation.cjs",
+      "exit": 0,
+      "seconds": 781.3,
+      "output": "service-health-review-v026/models/season-dense.log"
+    },
+    {
+      "id": "natural-woodland-12-stream",
+      "program": "natural-population.cjs",
+      "exit": 0,
+      "seconds": 1736.99,
+      "output": "service-health-review-v026/models/natural-woodland-12-stream.log"
+    },
+    {
+      "id": "season-stream",
+      "program": "long-simulation.cjs",
+      "exit": 0,
+      "seconds": 2593.52,
+      "output": "service-health-review-v026/models/season-stream.log"
+    }
+  ],
+  "standardAndSeasonSamples": 26,
+  "naturalGrowth": [
+    {
+      "case": "woodland-12",
+      "streaming": false,
+      "initialPopulation": 12,
+      "initialCurrency": 2010,
+      "worldSeed": 12,
+      "form": "woodland",
+      "first1000ElapsedDay": 107,
+      "finalElapsedDays": 137,
+      "post1000Days": 30,
+      "finalPopulation": 1453,
+      "largestDayLoss": 48,
+      "largestWeekLossFraction": 0.08421052631578947,
+      "reportSHA256": "465bfeb0774f8a3a1e5bd991d7f22387296ed01a4ec39579b3ef12c8f66f02d3",
+      "dailyRecords": 137,
+      "initialReservedMatureTrees": 11,
+      "noInjections": true,
+      "censusAndCurrencyChecksPassed": true
+    },
+    {
+      "case": "woodland-13",
+      "streaming": false,
+      "initialPopulation": 12,
+      "initialCurrency": 2010,
+      "worldSeed": 13,
+      "form": "woodland",
+      "first1000ElapsedDay": 77,
+      "finalElapsedDays": 120,
+      "post1000Days": 43,
+      "finalPopulation": 1666,
+      "largestDayLoss": 1,
+      "largestWeekLossFraction": 0.0006053268765133172,
+      "reportSHA256": "7b98cdf1837a9b06d0e7b44936bd45054f172a0d6497aa2a81a5cacc98a6f22f",
+      "dailyRecords": 120,
+      "initialReservedMatureTrees": 10,
+      "noInjections": true,
+      "censusAndCurrencyChecksPassed": true
+    },
+    {
+      "case": "woodland-15",
+      "streaming": false,
+      "initialPopulation": 12,
+      "initialCurrency": 2010,
+      "worldSeed": 15,
+      "form": "woodland",
+      "first1000ElapsedDay": 79,
+      "finalElapsedDays": 120,
+      "post1000Days": 41,
+      "finalPopulation": 1607,
+      "largestDayLoss": 0,
+      "largestWeekLossFraction": 0,
+      "reportSHA256": "85ab27ce58b1db05262969f54f51cf71a60e80b6c3cc95d1e8f25d0f84d2421b",
+      "dailyRecords": 120,
+      "initialReservedMatureTrees": 8,
+      "noInjections": true,
+      "censusAndCurrencyChecksPassed": true
+    },
+    {
+      "case": "woodland-12-stream",
+      "streaming": true,
+      "initialPopulation": 12,
+      "initialCurrency": 2010,
+      "worldSeed": 12,
+      "form": "woodland",
+      "first1000ElapsedDay": 109,
+      "finalElapsedDays": 139,
+      "post1000Days": 30,
+      "finalPopulation": 1406,
+      "largestDayLoss": 39,
+      "largestWeekLossFraction": 0.06914893617021277,
+      "reportSHA256": "76cd33f9bf2df2173cc79af295179e5726bdbfa4ba95e7f46148bec4f73929d5",
+      "dailyRecords": 139,
+      "initialReservedMatureTrees": 11,
+      "noInjections": true,
+      "censusAndCurrencyChecksPassed": true
+    }
+  ],
+  "oldCityComparisonEvidence": "validation/public-care-existing-cities-v026.json",
+  "oldCityFundedTreatments": [
+    29,
+    23
+  ],
+  "actualCareBrowserEvidence": "validation/public-care-browser-v026.json",
+  "actualCareBrowser": {
+    "status": "passed",
+    "scope": "Genuine 1569-person 120-day woodland city, imported through actual backup UI, three normal cooperative days through jump UI, actual staffed clinic transactions and post-care work, IndexedDB/reload and390px. No health, money, resources, NPC, positions or policy injected. Passive transaction observer delegates originals unchanged; no synthetic care fixtures.",
+    "url": "http://127.0.0.1:60603",
+    "initialPopulation": 1569,
+    "finalPopulation": 1614,
+    "actualPublicTreatments": 23,
+    "resumedOtherActivities": 23,
+    "finalCash": 2010,
+    "allTransactionsAtActualClinicWithProvider": true,
+    "privateMoneyMovedOnlyOnce": true,
+    "realStockAndPrepaidRightsDeductedOnce": true,
+    "namedIndexedDBReload": true,
+    "mobile390": true,
+    "errors": [],
+    "httpErrors": [],
+    "sourceSHA256": {
+      "js/interface.js": "b0b3e627250a81a2a54a272a83c0b1f256ad160c160fba9e2090f3b2c655fd1f",
+      "js/clock.js": "a50a15c28173f24db14f345a0a59c88a164f437f032a944d824ea4862a48e83c",
+      "js/regions.js": "bac29aab3f91a86de6ea728d2d31f63e5cf6623e64436091957c8bd3e637d397",
+      "js/game.js": "b31fdb9655b02da043d28721e1061ad6b649c032c8a393681c8c28b946a2c954",
+      "js/civilization.js": "b7b4251694776d0ef01c5cf2ef47d37c25e940588b48530ae035506baa3dfd38",
+      "js/city.js": "bca320dba32abc265011de7373e01e2068ec0e6e339b470af710aa830ab2a086",
+      "js/player-life.js": "68bd4056b5a1aebba64c48eb9ef08791d6e108e79c029309b65a1902ffda57d1",
+      "js/simulation.js": "95d50ce7fa9a5ff667e36dfaef23a9d325796ed8250c212cbf1a4b8f0c961d54",
+      "js/render.js": "4c59cea8fcef74d53cac3b24d81f03e54962b87c9973bceec87e696561005e4c",
+      "js/economy.js": "5d675becdb571d6345e754681c9af4d25944f616c1f75e737715a68dcf7bf486",
+      "js/world-index.js": "042c53918f270ac06782d59935901f1e6cf24679903fe477fdd39bda79429bdf",
+      "js/chunks.js": "c296a95c726f7f16db964c7193f5736091c6b9735b30a4198af9e65c68f3b5c4",
+      "js/village.js": "78b2104f6844c8b650101ac3d8d1929462e5b7670f375fb26f2d500a6244de90",
+      "js/motion.js": "5ff0d9fe550d37ca969a34ceb8a1911954b87a05119c01d720accbdbfc515002",
+      "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+      "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+      "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+      "js/scenes.js": "22f0bb4be2f2322ebbf8da3b18c96a42917ba3e15d5113a1c0089057d5e20d5e",
+      "js/input.js": "54700a91411f813ff5ebec7bb437df57fd316b9e22339a228850419a803ce952",
+      "js/storage.js": "f4f9df60fa9899ac725e09974fa3dc685f5ebd7b48cb1b900ee2ef6e1d0b06ee",
+      "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+      "assets/manifest.js": "bb714840bae6e68779d06a64f5436b883e47b40277f3d3653f81d0f1558d314d",
+      "styles/game.css": "209b1315d23bfa5d0b0a1381b7636f2547189d5632846e4f2fe8a62b6b3a3ca0",
+      "index.html": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76"
+    }
+  },
+  "freshUI120Day": {
+    "status": "passed",
+    "scope": "real Chrome actual UI 90+30-day time skip using same cooperative minute simulation; not 120 days of real wall time",
+    "wallMilliseconds": 349549,
+    "seed": 507784374,
+    "samples": [
+      {
+        "time": 12960,
+        "day": 91,
+        "population": 1144,
+        "cities": 1,
+        "frames": 8220,
+        "currency": 2010,
+        "valid": true,
+        "farms": 450,
+        "pastures": 2,
+        "typedFarms": true,
+        "finite": true,
+        "uniqueIds": 1144,
+        "heap": 111308866,
+        "wallMilliseconds": 152294
+      },
+      {
+        "time": 17280,
+        "day": 121,
+        "population": 1624,
+        "cities": 1,
+        "frames": 18956,
+        "currency": 2010,
+        "valid": true,
+        "farms": 607,
+        "pastures": 2,
+        "typedFarms": true,
+        "finite": true,
+        "uniqueIds": 1624,
+        "heap": 79654716,
+        "wallMilliseconds": 195076
+      }
+    ],
+    "indexedDB120DayReload": "passed",
+    "mobile390": "passed",
+    "errors": [],
+    "httpErrors": []
+  },
+  "all291PNGBytesPreserved": true,
+  "original261PNGBytesPreserved": true,
+  "indexAndDeploymentUnchanged": true,
+  "newFormalPNG": 0,
+  "strictArt": {
+    "contractFiles": 145,
+    "frames": 1015,
+    "pendingSkipped": false,
+    "evidence": "36Chrome includesart-browser/art-crops/visual-assets plusallNodeartcontracts"
+  },
+  "pythonArtImport": {
+    "status": "reuse unchanged v25 proof",
+    "evidence": "validation/citizen-observation-v025.json",
+    "reason": "all291PNG,manifest,art/assetloader/render source unchanged; no new art activated"
+  },
+  "limitations": [
+    "Overall PRODUCT_GOALS remainsactive; G01/G03/G04/G05/G06/G07/G09/G10/G11/G12/G14 are not completed by this carebatch",
+    "Actual template andbrowser workflows are distinct from naturalgrowth andartificial10000NPCpressure;390px isnotphysicalphone",
+    "Publiccare uses existingpaid budget, so it does not guarantee fullhealth, eliminate seasonalpoverty or complete longtermeconomicbalance",
+    "Art representatives/newentrance prototype are staged inanothercheckout; no newfacadePNG/logic inthisversion",
+    "Performance timings fromparallel/suspendedhost runs are not stable devicebenchmarks; elapsedgame days are exact andseparate fromwalltime"
+  ]
+}
