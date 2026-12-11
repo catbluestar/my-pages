@@ -2,12 +2,13 @@
 
 隔離v0.27入口呈現；v0.26已完整公開驗收，保留原凍結目錄及證據。
 
-[目前快照](checkpoints/2026-12-12-015105-v027-all-local-and-four-freshnatural-passed-publicnext.json)
+[目前快照](checkpoints/2026-12-12-020507-v027-full-public-accepted-continue-v028.json)
 
-- 已驗證：64Node／38Chrome／8Python／26標準季節／四全新自然全部通過
-- 已驗證：每日人口守恆，里程點金流／完整性抽查；四組過千後30日均維持1000以上，報告已入repository
-- 已驗證：24來源／303PNG與凍結一致，291舊圖保持；main6629371，工程995d08d
+- 已驗證：83f57e3main及正確genesisWorker成功，24來源22PNG實際站完整SHA相符
+- 已驗證：33公開Chrome全過；64Node38本機Chrome8Python26標準季節四全新自然全部接受
+- 已驗證：G13目前v27來源完成，19目標8接受11開放，整體仍active
+- 已驗證：未改原291PNG、index、部署或重生舊世界
 
-下一步：提交完整v27並正常FF合main，再驗正確Worker／24來源22PNG／33公開Chrome；繼續隔離v28 NPC與指定Work美術。
+下一步：保存完整公開收據至GitHub並讀回，將真v27最新父版合入隔離v28；接NPC正常完整日與已接受麵包店方向完整正式manifest/重開測試，其他美術指定Work續作。
 
 整體仍依PRODUCT_GOALS保持進行中；正式美術只交使用者最新指定美術Work。
