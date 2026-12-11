@@ -1,0 +1,158 @@
+{
+  "source": "http://127.0.0.1:62429",
+  "scope": "Controlled actual Chrome entrance/animation/rendering regression; fixtures are not natural growth evidence.",
+  "rehearsalGate": {
+    "enabled": true,
+    "accepted": true
+  },
+  "geometry": {
+    "direction": "east",
+    "entry": {
+      "x": 25,
+      "y": 16
+    },
+    "asset": "house-1-east-original",
+    "fullNativeSource": [
+      0,
+      0,
+      96,
+      96
+    ],
+    "display": [
+      33.599999999999994,
+      33.599999999999994
+    ],
+    "footprint": 1,
+    "points": [
+      {
+        "point": [
+          32,
+          66
+        ],
+        "rgba": [
+          124,
+          66,
+          38,
+          252
+        ]
+      },
+      {
+        "point": [
+          68,
+          74
+        ],
+        "rgba": [
+          174,
+          100,
+          50,
+          252
+        ]
+      },
+      {
+        "point": [
+          27,
+          10
+        ],
+        "rgba": [
+          111,
+          90,
+          80,
+          252
+        ]
+      }
+    ],
+    "worldAndRandomUnchanged": true
+  },
+  "arrival": {
+    "position": {
+      "x": 25,
+      "y": 16
+    },
+    "moving": true,
+    "indoor": false,
+    "action": "回家休息",
+    "actualDuration": 900,
+    "renderNow": 1024.9000005722046,
+    "capture": "original renderer motion.sample result",
+    "finishedIndoors": true
+  },
+  "scenes": [
+    {
+      "name": "day",
+      "weather": "clear",
+      "time": 0,
+      "facade": "house-1-east-original",
+      "lights": 0,
+      "worldUnchanged": true
+    },
+    {
+      "name": "night",
+      "weather": "clear",
+      "time": 84,
+      "facade": "house-1-east-original",
+      "lights": 2,
+      "worldUnchanged": true
+    },
+    {
+      "name": "rain",
+      "weather": "rain",
+      "time": 0,
+      "facade": "house-1-east-original",
+      "lights": 0,
+      "worldUnchanged": true
+    },
+    {
+      "name": "snow",
+      "weather": "snow",
+      "time": 0,
+      "facade": "house-1-east-original",
+      "lights": 0,
+      "worldUnchanged": true
+    },
+    {
+      "name": "drought",
+      "weather": "drought",
+      "time": 0,
+      "facade": "house-1-east-original",
+      "lights": 0,
+      "worldUnchanged": true
+    }
+  ],
+  "lightsAndRoof": {
+    "sourceWindow": [
+      32,
+      66
+    ],
+    "worldWindow": [
+      582.4000000000001,
+      397.5
+    ],
+    "locations": [
+      {
+        "x": 582.4000000000001,
+        "y": 397.5
+      }
+    ],
+    "faded": 0.35,
+    "restored": 1,
+    "worldUnchanged": true
+  },
+  "legacy": {
+    "disabledKeepsSouth": true,
+    "blockedOldBuildingHasFallback": true,
+    "newAcceptedResolvesEast": true
+  },
+  "realE": {
+    "rearBlocked": true,
+    "walkedKeys": [
+      "a",
+      "s",
+      "s",
+      "d"
+    ],
+    "enteredAndExitedThroughDoor": true
+  },
+  "errors": [],
+  "httpErrors": [],
+  "status": "passed"
+}

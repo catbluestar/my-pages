@@ -5,22 +5,27 @@
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
   "status": "active",
   "currentBatch": {
-    "id": "v0.26-public-care",
-    "status": "complete",
-    "baseCommit": "470b0aadc850aa99f0b42198f37a0aab541136a7",
+    "id": "v0.27-street-entrances",
+    "status": "ninePNG locallyintegrated;6targetedNode4Chrome passed; full/freshnatural/publicpending",
+    "baseCommit": "6629371912af95bdcb62e08a52962752b11b09a0",
     "goalIds": [
-      "G07",
-      "G10",
+      "G01",
+      "G03",
+      "G12",
       "G13",
       "G18"
     ],
-    "evidence": "validation/public-care-v026.json",
-    "verification": "62Node/36localChrome/26standardseason+fourfreshnatural/31publicChrome/correctWorker24runtime10PNG",
-    "implementation": "complete",
-    "publishedCommit": "d48cbec6ab107d0d8324df5d69b0a63fbd311583",
-    "scopeLimit": "Carebatch accepted;11wholeproduct goals remainopen"
+    "scope": "house2/3allfrontages, physicalPNGstep/door visual movement, mainstreetfrontage, marketeast andoverlay avoidance",
+    "evidence": [
+      "validation/entrance-presentation-targeted-v027.json",
+      "validation/market-east-browser-v027.json",
+      "validation/village-guide-v027.json",
+      "validation/market-west-representative-v027.json"
+    ],
+    "implementation": "active",
+    "verification": "component-only, no wholecurrentreleaseacceptance"
   },
-  "artConversation": "6b02cc4a-38d8-83ec-a27d-84f7defd8f4c",
+  "artConversation": "01a2619c-4768-7942-aeef-4daf1301f760",
   "items": [
     {
       "id": "logistics",
@@ -1013,41 +1018,37 @@
     "setupScope": "All19requiredgoals tracked; current batch v0.24 does not complete remaining whole-product quality goals"
   },
   "activeArtReview": {
-    "status": "representativehouse8native andmarketeast complete sourcesreceived; isolated27 integration active; no newPNG activatedin26",
+    "status": "H2/H3nineactivewithmarketeast localaccepted;westsource/gamevisualonly; northqueued",
     "threadId": "01a2619c-4768-7942-aeef-4daf1301f760",
     "hostId": "local",
     "threadUserTitle": "追加 GENESIS 東西向美術 revision",
-    "sourceCommit": "6aa9c63ef37fc7c478853bdb8d7c713dfee4da98",
+    "sourceCommit": "a54cbc1e65101cdb1782143822f56a52baa0774e",
     "selfReviewCommit": "e83578fa9d04a1f024a29f18a683ba8edc8a79c0",
-    "evidence": "validation/house23-west-representative-v026.json",
+    "evidence": "validation/entrance-presentation-targeted-v027.json",
     "next": "house2/3directions,doorstep/fade andstreetfrontage +market trueeast; newformalwork onlyuserdesignatedWork"
   },
   "nextBatch": {
-    "id": "v0.27-street-entrances",
-    "status": "isolated prototype in separateworkspace; not partofthisruntime",
+    "status": "remaining wholeproductgoals tracked inPRODUCT_GOALS; no unimplementedbatch markedcomplete"
+  },
+  "priorBatch": {
+    "id": "v0.26-public-care",
+    "status": "complete",
+    "baseCommit": "470b0aadc850aa99f0b42198f37a0aab541136a7",
     "goalIds": [
-      "G01",
-      "G03",
-      "G12",
+      "G07",
+      "G10",
       "G13",
       "G18"
     ],
-    "scope": "CompleteH2/H3directionset, actualdoorstep/fade, bridge/mainstreet frontage andentrylabel roofavoidance; formalPNG onlydesignatedWork"
+    "evidence": "validation/public-care-v026.json",
+    "verification": "62Node/36localChrome/26standardseason+fourfreshnatural/31publicChrome/correctWorker24runtime10PNG",
+    "implementation": "complete",
+    "publishedCommit": "d48cbec6ab107d0d8324df5d69b0a63fbd311583",
+    "scopeLimit": "Carebatch accepted;11wholeproduct goals remainopen"
   },
-  "priorBatch": {
-    "id": "v0.25-citizen-observation",
-    "status": "complete",
-    "baseCommit": "b5182b0c50263a05bbf48557c6ca272502a2087e",
-    "goalIds": [
-      "G06",
-      "G07",
-      "G10",
-      "G12",
-      "G18"
-    ],
-    "evidence": "validation/citizen-observation-v025.json",
-    "verification": "60Node/35localChrome+scopedvisualrecheck/30publicChrome/4complete10day models;correctWorker24runtime10PNGsha",
-    "publishedCommit": "4e3c66a94321ac79e8060417b73971d62f12086d",
-    "scopeLimit": "ReadonlyUI batch accepted;11wholeproduct goals remainopen"
+  "artDesignatedWork": {
+    "hostId": "local",
+    "threadId": "01a2619c-4768-7942-aeef-4daf1301f760",
+    "title": "追加 GENESIS 東西向美術 revision"
   }
 }

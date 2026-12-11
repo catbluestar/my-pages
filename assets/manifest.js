@@ -157,6 +157,35 @@ for(const id of ['duck-carry-walk','duck-carry-swim','duck-pick-drop']){
  const src='assets/animals/'+id+'.png';receivedArtFiles.add(src);artManifest.animals[id]=artFile('J',src,32,32,4,4,{safeInset:2,anchorX:16,anchorY:30,fps:7,directions:{down:0,left:1,right:2,up:3},idleFrame:0,walkFrames:[0,1,2,3],qualityAccepted:true,upBodyOcclusion:true,approvedUsage:'whole-cell-rear-item-plus-original-body-front'});
 }
 
+
+// v0.27 house facades: complete formal sources and controlled doorway,
+// threshold/fade, depth, lighting and visual reviews accepted locally.
+// Full regression/natural/public release gates remain required.
+receivedArtFiles.add('assets/buildings/house-2-east.png');
+artManifest.buildings['house-2-east-original']=artFile('K','assets/buildings/house-2-east.png',96,96,1,1,{"enabled":true,"qualityAccepted":true,"facade":"east","entryOffset":[1,0],"doorPoint":[66,70],"doorStepPoint":[74,83],"windowPoints":[[30,49],[30,68],[60,40],[72,44]],"chimneyPoint":[25,10],"anchorX":48,"anchorY":96,"standalone":true,"safeInset":4,"reviewStructure":"complete-house-directional-candidate"});
+receivedArtFiles.add('assets/buildings/house-3-east.png');
+artManifest.buildings['house-3-east-original']=artFile('K','assets/buildings/house-3-east.png',96,96,1,1,{"enabled":true,"qualityAccepted":true,"facade":"east","entryOffset":[1,0],"doorPoint":[68,72],"doorStepPoint":[73,83],"windowPoints":[[23,40],[50,43],[78,52],[24,67],[47,69]],"chimneyPoint":[33,11],"anchorX":48,"anchorY":96,"standalone":true,"safeInset":4,"reviewStructure":"complete-house-directional-candidate"});
+receivedArtFiles.add('assets/buildings/house-2-west.png');
+artManifest.buildings['house-2-west-original']=artFile('K','assets/buildings/house-2-west.png',96,96,1,1,{"enabled":true,"qualityAccepted":true,"facade":"west","entryOffset":[-1,0],"doorPoint":[26,71],"doorStepPoint":[24,84],"windowPoints":[[35,35],[38,48],[45,69],[68,46],[70,66]],"chimneyPoint":[69,8],"anchorX":48,"anchorY":96,"standalone":true,"safeInset":4,"reviewStructure":"complete-house-directional-candidate"});
+receivedArtFiles.add('assets/buildings/house-3-west.png');
+artManifest.buildings['house-3-west-original']=artFile('K','assets/buildings/house-3-west.png',96,96,1,1,{"enabled":true,"qualityAccepted":true,"facade":"west","entryOffset":[-1,0],"doorPoint":[22,72],"doorStepPoint":[21,85],"windowPoints":[[39,40],[66,39],[74,51],[44,69],[73,67]],"chimneyPoint":[62,8],"anchorX":48,"anchorY":96,"standalone":true,"safeInset":4,"reviewStructure":"complete-house-directional-candidate"});
+receivedArtFiles.add('assets/buildings/house-2-north.png');
+artManifest.buildings['house-2-north-original']=artFile('K','assets/buildings/house-2-north.png',96,96,1,1,{"enabled":true,"qualityAccepted":true,"doorPoint":null,"doorStepPoint":null,"windowPoints":[[40,51],[28,73],[50,73],[73,36],[74,53],[74,71]],"chimneyPoint":[51,8],"anchorX":48,"anchorY":96,"standalone":true,"safeInset":4,"reviewStructure":"complete-back-house-and-rear-porch-candidate","facade":"north","entryOffset":[0,-1],"rearLayer":{"id":"house-2-north-porch","offset":[0,-0.35]}});
+receivedArtFiles.add('assets/buildings/house-2-north-rear-porch.png');
+artManifest.buildings['house-2-north-porch']=artFile('K','assets/buildings/house-2-north-rear-porch.png',96,96,1,1,{"enabled":true,"qualityAccepted":true,"doorPoint":[48,75],"doorStepPoint":[43,86],"windowPoints":[],"chimneyPoint":null,"anchorX":48,"anchorY":96,"standalone":true,"safeInset":4,"reviewStructure":"complete-back-house-and-rear-porch-candidate"});
+receivedArtFiles.add('assets/buildings/house-3-north.png');
+artManifest.buildings['house-3-north-original']=artFile('K','assets/buildings/house-3-north.png',96,96,1,1,{"enabled":true,"qualityAccepted":true,"doorPoint":null,"doorStepPoint":null,"windowPoints":[[29,49],[54,52],[76,43],[80,56],[28,75],[55,75],[77,72]],"chimneyPoint":[39,11],"anchorX":48,"anchorY":96,"standalone":true,"safeInset":4,"reviewStructure":"complete-back-house-and-rear-porch-candidate","facade":"north","entryOffset":[0,-1],"rearLayer":{"id":"house-3-north-porch","offset":[0,-0.35]}});
+receivedArtFiles.add('assets/buildings/house-3-north-rear-porch.png');
+artManifest.buildings['house-3-north-porch']=artFile('K','assets/buildings/house-3-north-rear-porch.png',96,96,1,1,{"enabled":true,"qualityAccepted":true,"doorPoint":[47,75],"doorStepPoint":[45,87],"windowPoints":[],"chimneyPoint":null,"anchorX":48,"anchorY":96,"standalone":true,"safeInset":4,"reviewStructure":"complete-back-house-and-rear-porch-candidate"});
+
+// Art revision12: nativeRGB glass points, independently verified; PNG unchanged.
+artManifest.buildings['house-3-east-original'].windowPoints=[[22,41],[50,43],[78,52],[23,68],[47,70]];
+
+// Market east: complete source/native and16scale views accepted; real NPC
+// owner walk, east E/counter transaction and same-page named save rehearsed.
+receivedArtFiles.add('assets/buildings/market-east.png');
+artManifest.buildings['market-east-original']=artFile('L','assets/buildings/market-east.png',128,128,1,1,{enabled:true,qualityAccepted:true,facade:'east',entryOffset:[1,0],doorPoint:[106,103],doorThresholdPoint:[106,113],doorStepPoint:[110,121],windowPoints:[],chimneyPoint:null,anchorX:64,anchorY:128,standalone:true,safeInset:3,reviewStructure:'complete-market-with-east-entry'});
+
 const artSpecs=[];window.GENESIS_ART_FILES=artSpecs;
 for(const [group,entries] of Object.entries(artManifest))for(const [id,d] of Object.entries(entries))if(d.batch){
   let file=artSpecs.find(f=>f.path===d.src);

@@ -1,22 +1,34 @@
 (function (root) {
   'use strict';
-  function create() {
+  function create(options = {}) {
     let states = new WeakMap();
     function sample(entity, now, duration, snap) {
+      const intent=options.intent?.(entity),candidate = options.project?.(entity), projected = Number.isFinite(candidate?.x)&&Number.isFinite(candidate?.y)?candidate:null, via=Number.isFinite(projected?.via?.x)&&Number.isFinite(projected?.via?.y)?projected.via:null, x = projected ? projected.x : entity.x, y = projected ? projected.y : entity.y;
       let s = states.get(entity);
-      if (!s) { s = { x: entity.x, y: entity.y, fromX: entity.x, fromY: entity.y, at: now, direction: 'down' }; states.set(entity, s); }
+      if (!s) { s = { x, y, logicalX: entity.x, logicalY: entity.y, fromX: x, fromY: y, intent, projected:!!projected, doorVia:via, via:null, fade:null, opacity:via?0:null, durationScale:1, at: now, direction: 'down' }; states.set(entity, s); }
       const interpolate = () => {
-        const t = Math.max(0, Math.min(1, (now - s.at) / Math.max(1, duration)));
-        return { x: s.fromX + (s.x - s.fromX) * t, y: s.fromY + (s.y - s.fromY) * t, moving: t < 1 && (s.fromX !== s.x || s.fromY !== s.y) };
+        const t = Math.max(0, Math.min(1, (now - s.at) / Math.max(1, duration*s.durationScale)));
+        if(s.via){
+          const a=Math.hypot(s.via.x-s.fromX,s.via.y-s.fromY),b=Math.hypot(s.x-s.via.x,s.y-s.via.y),distance=t*(a+b),first=distance<a,part=Math.max(0,Math.min(1,first?(a?distance/a:1):(b?(distance-a)/b:1))),from=first?{x:s.fromX,y:s.fromY}:s.via,to=first?s.via:{x:s.x,y:s.y},dx=to.x-from.x,dy=to.y-from.y;
+          const opacity=t===1?(s.fade==='in'?0:1):s.fade==='in'?(first?s.fromOpacity:s.fromOpacity*(1-part)):(first?s.fromOpacity+(1-s.fromOpacity)*part:1);
+          return{x:from.x+dx*part,y:from.y+dy*part,moving:t<1&&a+b>0,opacity,direction:Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up')};
+        }
+        return { x: s.fromX + (s.x - s.fromX) * t, y: s.fromY + (s.y - s.fromY) * t, moving: t < 1 && (s.fromX !== s.x || s.fromY !== s.y),...(s.opacity==null?{}:{opacity:s.opacity}) };
       };
-      if (s.x !== entity.x || s.y !== entity.y) {
-        const previous = interpolate(), dx = entity.x - s.x, dy = entity.y - s.y;
+      if (snap || s.logicalX !== entity.x || s.logicalY !== entity.y || s.x !== x || s.y !== y) {
+        const previous = interpolate(), dx = entity.x - s.logicalX, dy = entity.y - s.logicalY;
         if (Math.abs(dx) + Math.abs(dy) === 1) s.direction = dx ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
-        const teleport = snap || Math.abs(dx) + Math.abs(dy) !== 1;
-        s.fromX = teleport ? entity.x : previous.x; s.fromY = teleport ? entity.y : previous.y;
-        s.x = entity.x; s.y = entity.y; s.at = now;
-      }
-      return { ...interpolate(), direction: s.direction };
+        // Late image decoding or an upgraded facade must not replay arrival
+        // for a resident who was already stationary indoors.
+        const teleport = snap || Math.abs(dx) + Math.abs(dy) > 1 || !!options.intent&&intent===s.intent&&!dx&&!dy&&!previous.moving;
+        if((projected||s.projected)&&!teleport){const vx=x-previous.x,vy=y-previous.y;if(vx||vy)s.direction=Math.abs(vx)>Math.abs(vy)?(vx>0?'right':'left'):(vy>0?'down':'up')}
+        s.fromX = teleport ? x : previous.x; s.fromY = teleport ? y : previous.y;
+        s.via=teleport?null:(via||(!projected&&(s.projected||previous.opacity<1)?s.doorVia:null));s.fade=via?'in':'out';s.fromOpacity=previous.opacity??1;s.opacity=teleport?(via?0:null):null;
+        const distance=s.via?Math.hypot(s.via.x-s.fromX,s.via.y-s.fromY)+Math.hypot(x-s.via.x,y-s.via.y):Math.hypot(x-s.fromX,y-s.fromY);
+        s.durationScale=!teleport&&(projected||s.projected||s.via)?Math.max(1,distance):1;s.projected=!!projected;s.doorVia=via||s.via;
+        s.x = x; s.y = y; s.logicalX = entity.x; s.logicalY = entity.y; s.intent=intent;s.at = now;
+      }else{s.intent=intent}
+      const result=interpolate();return { ...result, direction: result.direction||s.direction };
     }
     function face(entity,direction,now=0){
       if(!entity||!['up','down','left','right'].includes(direction))return;
@@ -62,9 +74,10 @@ function buildingAccess(point){
   const id=base+(direction==='south'?'-original':'-'+direction+'-original'),definition=GENESIS_ASSETS.buildings[id],entry=positions[direction];
   if(!definition||definition.enabled===false||direction!=='south'&&(!definition.qualityAccepted||definition.facade!==direction)||!inside(entry.x,entry.y)||!walk(entry.x,entry.y))continue;
   if(definition.rearLayer){const layer=GENESIS_ASSETS.buildings[definition.rearLayer.id];if(!layer?.enabled||!layer.qualityAccepted)continue}
-  candidates.push({direction,id,entry,road:isRoad(at(entry.x,entry.y).type)});
+  const street=at(entry.x,entry.y),road=isRoad(street.type),roadRank=!road?0:street.type==='bridge'?4:['main','square'].includes(street.urbanRole)?3:street.urbanRole==='promenade'?1:2;
+  candidates.push({direction,id,entry,road,roadRank});
  }
- const selected=candidates.find(c=>c.road)||candidates[0];
+ const selected=candidates.reduce((best,c)=>!best||c.roadRank>best.roadRank?c:best,null);
  // An old/edited building with no usable accepted doorway retains its former
  // emergency access. Missing artwork must never strand residents or old saves.
  const value=selected?{base,direction:selected.direction,assetId:selected.id,entry:selected.entry,goals:[selected.entry],fallback:false}:{base,direction:null,assetId:base+'-original',entry:null,goals:null,fallback:true};

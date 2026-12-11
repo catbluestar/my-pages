@@ -1,0 +1,804 @@
+{
+  "status": "passed",
+  "url": "http://127.0.0.1:62430",
+  "rehearsal": false,
+  "scope": "Controlled orientation/depth/weather/source-point fixtures, then real ordinary-minute approach and visible threshold fade/exit. One staged actor is explicitly not a natural population or performance result. Native PNGs stay whole; runtime position, move rules and save schema unchanged.",
+  "rows": [
+    {
+      "level": 2,
+      "direction": "east",
+      "entry": {
+        "x": 26,
+        "y": 16
+      },
+      "visual": {
+        "id": "house-2-east-original",
+        "width": 48
+      },
+      "rear": null,
+      "worldUnchanged": true,
+      "scenes": [
+        {
+          "name": "day",
+          "lights": 0
+        },
+        {
+          "name": "night",
+          "lights": 5
+        },
+        {
+          "name": "snow",
+          "lights": 0
+        }
+      ],
+      "windowPixels": [
+        {
+          "point": [
+            30,
+            49
+          ],
+          "rgba": [
+            176,
+            90,
+            39,
+            255
+          ]
+        },
+        {
+          "point": [
+            30,
+            68
+          ],
+          "rgba": [
+            175,
+            99,
+            51,
+            255
+          ]
+        },
+        {
+          "point": [
+            60,
+            40
+          ],
+          "rgba": [
+            216,
+            184,
+            112,
+            255
+          ]
+        },
+        {
+          "point": [
+            72,
+            44
+          ],
+          "rgba": [
+            189,
+            100,
+            34,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "direction": "west",
+      "entry": {
+        "x": 23,
+        "y": 16
+      },
+      "visual": {
+        "id": "house-2-west-original",
+        "width": 48
+      },
+      "rear": null,
+      "worldUnchanged": true,
+      "scenes": [
+        {
+          "name": "day",
+          "lights": 0
+        },
+        {
+          "name": "night",
+          "lights": 6
+        },
+        {
+          "name": "snow",
+          "lights": 0
+        }
+      ],
+      "windowPixels": [
+        {
+          "point": [
+            35,
+            35
+          ],
+          "rgba": [
+            178,
+            85,
+            27,
+            253
+          ]
+        },
+        {
+          "point": [
+            38,
+            48
+          ],
+          "rgba": [
+            177,
+            102,
+            48,
+            253
+          ]
+        },
+        {
+          "point": [
+            45,
+            69
+          ],
+          "rgba": [
+            173,
+            85,
+            33,
+            253
+          ]
+        },
+        {
+          "point": [
+            68,
+            46
+          ],
+          "rgba": [
+            180,
+            100,
+            37,
+            253
+          ]
+        },
+        {
+          "point": [
+            70,
+            66
+          ],
+          "rgba": [
+            167,
+            98,
+            47,
+            253
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "direction": "north",
+      "entry": {
+        "x": 24,
+        "y": 14
+      },
+      "visual": {
+        "id": "house-2-north-original",
+        "width": 48
+      },
+      "rear": {
+        "id": "house-2-north-porch",
+        "anchorX": 588,
+        "anchorY": 399.6,
+        "depth": 359.99,
+        "width": 33.599999999999994,
+        "height": 33.599999999999994
+      },
+      "worldUnchanged": true,
+      "scenes": [
+        {
+          "name": "day",
+          "lights": 0
+        },
+        {
+          "name": "night",
+          "lights": 7
+        },
+        {
+          "name": "snow",
+          "lights": 0
+        }
+      ],
+      "windowPixels": [
+        {
+          "point": [
+            40,
+            51
+          ],
+          "rgba": [
+            170,
+            105,
+            53,
+            253
+          ]
+        },
+        {
+          "point": [
+            28,
+            73
+          ],
+          "rgba": [
+            150,
+            73,
+            34,
+            253
+          ]
+        },
+        {
+          "point": [
+            50,
+            73
+          ],
+          "rgba": [
+            153,
+            75,
+            37,
+            253
+          ]
+        },
+        {
+          "point": [
+            73,
+            36
+          ],
+          "rgba": [
+            138,
+            74,
+            35,
+            253
+          ]
+        },
+        {
+          "point": [
+            74,
+            53
+          ],
+          "rgba": [
+            145,
+            81,
+            40,
+            253
+          ]
+        },
+        {
+          "point": [
+            74,
+            71
+          ],
+          "rgba": [
+            230,
+            155,
+            45,
+            253
+          ]
+        }
+      ],
+      "depth": [
+        "porch",
+        "resident",
+        "body"
+      ],
+      "roofReveal": true,
+      "doorProjection": {
+        "actorFoot": {
+          "x": 588,
+          "y": 360
+        },
+        "porchDoor": {
+          "x": 600,
+          "y": 389.1
+        },
+        "roofAlpha": 0.35,
+        "projectedOffset": -8.399999999999977
+      },
+      "visualArrival": {
+        "initial": {
+          "x": 24,
+          "y": 13
+        },
+        "first": {
+          "sample": {
+            "x": 24,
+            "y": 13,
+            "moving": true,
+            "opacity": 1,
+            "direction": "down"
+          },
+          "now": 967.8999996185303,
+          "duration": 900,
+          "logical": {
+            "x": 24,
+            "y": 14
+          },
+          "indoor": false
+        },
+        "mid": {
+          "x": 24.316924183338102,
+          "y": 14.954921804590814,
+          "moving": true,
+          "opacity": 1,
+          "direction": "down",
+          "logical": {
+            "x": 24,
+            "y": 14
+          }
+        },
+        "fade": {
+          "sample": {
+            "x": 24.421677791971216,
+            "y": 15.384808857663325,
+            "moving": true,
+            "opacity": 0.7518931970763232,
+            "direction": "up"
+          },
+          "now": 3250.300000190735,
+          "logical": {
+            "x": 24,
+            "y": 14
+          },
+          "drawAlpha": 0.7518931970763232
+        },
+        "finished": {
+          "sample": {
+            "x": 24.5,
+            "y": 15.212500000000002,
+            "moving": false,
+            "opacity": 0,
+            "direction": "up"
+          },
+          "projected": {
+            "x": 24.5,
+            "y": 15.212500000000002,
+            "via": {
+              "x": 24.395833333333332,
+              "y": 15.441666666666666
+            }
+          },
+          "logical": {
+            "x": 24,
+            "y": 14
+          },
+          "foot": {
+            "x": 600,
+            "y": 389.1
+          },
+          "indoor": true
+        }
+      },
+      "visualExit": {
+        "first": {
+          "x": 24.5,
+          "y": 15.212500000000002,
+          "moving": true,
+          "opacity": 0,
+          "direction": "down"
+        },
+        "finished": {
+          "x": 24,
+          "y": 14,
+          "moving": false,
+          "opacity": 1,
+          "direction": "up"
+        }
+      }
+    },
+    {
+      "level": 3,
+      "direction": "east",
+      "entry": {
+        "x": 27,
+        "y": 15
+      },
+      "visual": {
+        "id": "house-3-east-original",
+        "width": 72
+      },
+      "rear": null,
+      "worldUnchanged": true,
+      "scenes": [
+        {
+          "name": "day",
+          "lights": 0
+        },
+        {
+          "name": "night",
+          "lights": 6
+        },
+        {
+          "name": "snow",
+          "lights": 0
+        }
+      ],
+      "windowPixels": [
+        {
+          "point": [
+            22,
+            41
+          ],
+          "rgba": [
+            246,
+            204,
+            99,
+            255
+          ]
+        },
+        {
+          "point": [
+            50,
+            43
+          ],
+          "rgba": [
+            253,
+            230,
+            131,
+            255
+          ]
+        },
+        {
+          "point": [
+            78,
+            52
+          ],
+          "rgba": [
+            255,
+            221,
+            132,
+            255
+          ]
+        },
+        {
+          "point": [
+            23,
+            68
+          ],
+          "rgba": [
+            255,
+            221,
+            106,
+            255
+          ]
+        },
+        {
+          "point": [
+            47,
+            70
+          ],
+          "rgba": [
+            255,
+            238,
+            136,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "direction": "west",
+      "entry": {
+        "x": 23,
+        "y": 15
+      },
+      "visual": {
+        "id": "house-3-west-original",
+        "width": 72
+      },
+      "rear": null,
+      "worldUnchanged": true,
+      "scenes": [
+        {
+          "name": "day",
+          "lights": 0
+        },
+        {
+          "name": "night",
+          "lights": 6
+        },
+        {
+          "name": "snow",
+          "lights": 0
+        }
+      ],
+      "windowPixels": [
+        {
+          "point": [
+            39,
+            40
+          ],
+          "rgba": [
+            118,
+            70,
+            39,
+            253
+          ]
+        },
+        {
+          "point": [
+            66,
+            39
+          ],
+          "rgba": [
+            200,
+            158,
+            69,
+            253
+          ]
+        },
+        {
+          "point": [
+            74,
+            51
+          ],
+          "rgba": [
+            211,
+            171,
+            68,
+            253
+          ]
+        },
+        {
+          "point": [
+            44,
+            69
+          ],
+          "rgba": [
+            123,
+            72,
+            47,
+            253
+          ]
+        },
+        {
+          "point": [
+            73,
+            67
+          ],
+          "rgba": [
+            161,
+            119,
+            57,
+            253
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "direction": "north",
+      "entry": {
+        "x": 25,
+        "y": 13
+      },
+      "visual": {
+        "id": "house-3-north-original",
+        "width": 72
+      },
+      "rear": {
+        "id": "house-3-north-porch",
+        "anchorX": 588,
+        "anchorY": 399.6,
+        "depth": 335.99,
+        "width": 33.599999999999994,
+        "height": 33.599999999999994
+      },
+      "worldUnchanged": true,
+      "scenes": [
+        {
+          "name": "day",
+          "lights": 0
+        },
+        {
+          "name": "night",
+          "lights": 8
+        },
+        {
+          "name": "snow",
+          "lights": 0
+        }
+      ],
+      "windowPixels": [
+        {
+          "point": [
+            29,
+            49
+          ],
+          "rgba": [
+            133,
+            69,
+            47,
+            253
+          ]
+        },
+        {
+          "point": [
+            54,
+            52
+          ],
+          "rgba": [
+            134,
+            89,
+            36,
+            253
+          ]
+        },
+        {
+          "point": [
+            76,
+            43
+          ],
+          "rgba": [
+            150,
+            110,
+            44,
+            253
+          ]
+        },
+        {
+          "point": [
+            80,
+            56
+          ],
+          "rgba": [
+            163,
+            114,
+            39,
+            253
+          ]
+        },
+        {
+          "point": [
+            28,
+            75
+          ],
+          "rgba": [
+            133,
+            72,
+            43,
+            253
+          ]
+        },
+        {
+          "point": [
+            55,
+            75
+          ],
+          "rgba": [
+            138,
+            71,
+            45,
+            253
+          ]
+        },
+        {
+          "point": [
+            77,
+            72
+          ],
+          "rgba": [
+            149,
+            103,
+            36,
+            253
+          ]
+        }
+      ],
+      "depth": [
+        "porch",
+        "resident",
+        "body"
+      ],
+      "roofReveal": true,
+      "doorProjection": {
+        "actorFoot": {
+          "x": 612,
+          "y": 336
+        },
+        "porchDoor": {
+          "x": 611.25,
+          "y": 383.85
+        },
+        "roofAlpha": 0.3552361198654721,
+        "projectedOffset": -8.399999999999977
+      },
+      "visualArrival": {
+        "initial": {
+          "x": 25,
+          "y": 12
+        },
+        "first": {
+          "sample": {
+            "x": 25,
+            "y": 12,
+            "moving": true,
+            "opacity": 1,
+            "direction": "down"
+          },
+          "now": 1017.5,
+          "duration": 900,
+          "logical": {
+            "x": 25,
+            "y": 13
+          },
+          "indoor": false
+        },
+        "mid": {
+          "x": 24.925811035960027,
+          "y": 14.665856774502958,
+          "moving": true,
+          "opacity": 1,
+          "direction": "down",
+          "logical": {
+            "x": 25,
+            "y": 13
+          }
+        },
+        "fade": {
+          "sample": {
+            "x": 24.921566720772553,
+            "y": 15.276849675364685,
+            "moving": true,
+            "opacity": 0.7549324676391543,
+            "direction": "up"
+          },
+          "now": 4134.39999961853,
+          "logical": {
+            "x": 25,
+            "y": 13
+          },
+          "drawAlpha": 0.7549324676391543
+        },
+        "finished": {
+          "sample": {
+            "x": 24.96875,
+            "y": 14.99375,
+            "moving": false,
+            "opacity": 0,
+            "direction": "up"
+          },
+          "projected": {
+            "x": 24.96875,
+            "y": 14.99375,
+            "via": {
+              "x": 24.90625,
+              "y": 15.368750000000002
+            }
+          },
+          "logical": {
+            "x": 25,
+            "y": 13
+          },
+          "foot": {
+            "x": 611.25,
+            "y": 383.85
+          },
+          "indoor": true
+        }
+      },
+      "visualExit": {
+        "first": {
+          "x": 24.96875,
+          "y": 14.99375,
+          "moving": true,
+          "opacity": 0,
+          "direction": "down"
+        },
+        "finished": {
+          "x": 25,
+          "y": 13,
+          "moving": false,
+          "opacity": 1,
+          "direction": "up"
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "httpErrors": []
+}

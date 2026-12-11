@@ -1,0 +1,141 @@
+{
+  "schema": "GENESIS-house3-east-window-correction-v1",
+  "source": {
+    "path": "art-review/polish-v021/houses/revision-05/house-3-east.png",
+    "size": [
+      96,
+      96
+    ],
+    "gitBlob": "00b8bfc74680c29c0a3e90547e2a00339e9d92a8",
+    "sha256": "e028b16e72fc1c9163b7663ac4d4e402d495d55d7ac76b61cc1d82307780fc1c"
+  },
+  "supersedes": {
+    "path": "art-review/polish-v021/houses/revision-06/east-visual-review.json",
+    "scope": "H3 east windowPoints only"
+  },
+  "coordinateSystem": "Zero-based native [x,y] from top left.",
+  "windowPoints": [
+    [
+      22,
+      41
+    ],
+    [
+      50,
+      43
+    ],
+    [
+      78,
+      52
+    ],
+    [
+      23,
+      68
+    ],
+    [
+      47,
+      70
+    ]
+  ],
+  "review": [
+    {
+      "old": [
+        23,
+        40
+      ],
+      "oldRGBA": [
+        112,
+        119,
+        121,
+        255
+      ],
+      "new": [
+        22,
+        41
+      ],
+      "rgba": [
+        246,
+        204,
+        99,
+        255
+      ],
+      "reason": "左上山牆小窗。舊點落在暗灰分隔像素，改到緊鄰的左下琥珀色玻璃。"
+    },
+    {
+      "old": [
+        50,
+        43
+      ],
+      "new": [
+        50,
+        43
+      ],
+      "rgba": [
+        253,
+        230,
+        131,
+        255
+      ],
+      "reason": "中央山牆花箱上方，右下亮玻璃，保留。"
+    },
+    {
+      "old": [
+        78,
+        52
+      ],
+      "new": [
+        78,
+        52
+      ],
+      "rgba": [
+        255,
+        221,
+        132,
+        255
+      ],
+      "reason": "最右側牆簷下小窗露出的亮玻璃，部分被門廊遮擋，與較低的門燈分開，保留。"
+    },
+    {
+      "old": [
+        24,
+        67
+      ],
+      "new": [
+        23,
+        68
+      ],
+      "rgba": [
+        255,
+        221,
+        106,
+        255
+      ],
+      "reason": "左下一樓窗。舊點在較暗的窗格分隔處，改到左下亮玻璃。"
+    },
+    {
+      "old": [
+        47,
+        69
+      ],
+      "new": [
+        47,
+        70
+      ],
+      "rgba": [
+        255,
+        238,
+        136,
+        255
+      ],
+      "reason": "中央下一樓窗。向下移一像素至更清楚的右下亮玻璃。"
+    },
+    {
+      "old": [
+        70,
+        37
+      ],
+      "new": null,
+      "reason": "右上屋面淡色區與附近瓦片及陰影混合，仍無法確認是發光玻璃，排除。"
+    }
+  ],
+  "visualScope": "Only the full original 96×96 PNG, plus a nearest-neighbor pixel grid and RGBA samples. Window pane points exclude the porch lantern, timber, masonry and roof tiles."
+}

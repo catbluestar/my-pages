@@ -328,3 +328,9 @@ GenesisUrban.forestBand僅在現有候選成熟樹中選相連6–14格，沒有
 ## v0.25居民與資金只讀介面
 
 沿用residentSelect／locateResident與原人物檢視，避免另建重複名冊。篩選／分頁只存執行期，最多20個option，不在查詢中規劃路徑、建立remoteState、改NPC／金錢或消耗世界亂數。住家／工作定位只改既有cam，鎖住jump／simulationBusy／transition；陳舊NPC物件不得讀作當前居民。accountBreakdown依真city ID、居民／店鋪與託管歸屬計算，玩家錢包另列，不能把物資當免費G。只讀改動以完整模型等價明示保留自然證據；CSS限定新選擇器的修整記前後來源並重驗受影響實景，不反覆跑未變重型測試。
+
+## v0.27入口視覺與街道朝向（隔離工程）
+
+residentEntranceIntent／Projection只回傳已接受PNG門心及階點的呈現座標，NPC實際tile、道路／需求／生產／金流與存檔保持。GenesisMotion可選project／intent、弱引用狀態，以實際視覺距離走階梯再到門內淡出，出門反向；已在屋內的同intent在圖片稍後解碼／讀檔時不得重播成屋外居民。snap必須結束既有插值；暫停保留進度。person透明度需ctx.save/restore，不能污染後續角色或全景。
+
+buildingAccess在已接受且整組完整的方向中選橋頭、主街／廣場、巷道、河岸散步道，等級相同保持原south/east/west/north順序；僅讀現有道路，不免費造路／搬屋。真門向新增或排序變更需全新自然120+/30hold，不沿用26當27證據。E提示避讓附近建物圖框及人物，保持可見及真操作；這是UI布局，不裁PNG。完整63+Node／新Chrome實景／所有frame與舊存讀、25/26已接受功能均須守住。正式美術仍一律交使用者指定Work。

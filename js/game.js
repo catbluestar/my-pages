@@ -1,6 +1,6 @@
 'use strict';
-const GENESIS_VERSION='0.26.0';
-const assets=GenesisAssets.create(GENESIS_ASSETS, Image), motion=GenesisMotion.create(), indoorMotion=GenesisMotion.create(), clockScheduler=GenesisClock.create(), art=GenesisArt.create(),sound=GenesisAudio.create(window,localStorage);
+const GENESIS_VERSION='0.27.0';
+const assets=GenesisAssets.create(GENESIS_ASSETS, Image), motion=GenesisMotion.create({project:residentEntranceProjection,intent:residentEntranceIntent}), indoorMotion=GenesisMotion.create(), clockScheduler=GenesisClock.create(), art=GenesisArt.create(),sound=GenesisAudio.create(window,localStorage);
 
 const $=id=>document.getElementById(id), canvas=$('map'),ctx=canvas.getContext('2d'),S=24;
 

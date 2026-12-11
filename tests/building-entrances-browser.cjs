@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 (async()=>{
- const output=process.env.ENTRANCE_SCREENSHOTS||path.resolve('../facade-review-v022/entrances-browser');fs.mkdirSync(output,{recursive:true});
+ const output=process.env.ENTRANCE_SCREENSHOTS||path.resolve('../entrance-visual-review-v027/targeted/legacy-entrances');fs.mkdirSync(output,{recursive:true});
  // Enable the local candidate only in this rehearsal before the helper's
  // unchanged strict readiness gate. Production stays disabled until accepted.
  const session=await require('./helpers/browser-session.cjs').open({seed:7,beforeReady:p=>p.evaluate(()=>{paused=true;window.entranceOriginalGate={enabled:GENESIS_ASSETS.buildings['house-1-east-original'].enabled,accepted:GENESIS_ASSETS.buildings['house-1-east-original'].qualityAccepted};const d=GENESIS_ASSETS.buildings['house-1-east-original'];d.enabled=d.qualityAccepted=true;assets.preload()})}),{page}=session,report={source:session.url,scope:'Controlled actual Chrome entrance/animation/rendering regression; fixtures are not natural growth evidence.'};

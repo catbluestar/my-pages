@@ -1,0 +1,398 @@
+{
+  "source": "http://127.0.0.1:62491",
+  "normalVillage": {
+    "residents": 43,
+    "hubs": [
+      {
+        "id": "capital-hub-1",
+        "name": "工坊市集",
+        "x": 47,
+        "y": 24,
+        "well": {
+          "x": 47,
+          "y": 24
+        },
+        "size": 3,
+        "primary": true,
+        "active": true,
+        "openedAt": 288,
+        "visits": 81,
+        "marketVisits": 69,
+        "industryDetail": {
+          "x": 44,
+          "y": 25
+        }
+      }
+    ],
+    "valid": true,
+    "cash": 2010
+  },
+  "approach": {
+    "id": "bakery",
+    "path": [
+      {
+        "x": 45,
+        "y": 22
+      },
+      {
+        "x": 46,
+        "y": 22
+      },
+      {
+        "x": 47,
+        "y": 22
+      },
+      {
+        "x": 48,
+        "y": 22
+      },
+      {
+        "x": 48,
+        "y": 23
+      },
+      {
+        "x": 48,
+        "y": 24
+      },
+      {
+        "x": 49,
+        "y": 24
+      }
+    ],
+    "visited": 53
+  },
+  "purchase": {
+    "before": {
+      "gold": 10,
+      "bread": 0,
+      "cash": 196,
+      "stock": 30,
+      "price": 4
+    },
+    "after": {
+      "gold": 6,
+      "bread": 1,
+      "cash": 200,
+      "stock": 29
+    }
+  },
+  "restored": {
+    "residents": 43,
+    "bread": 1,
+    "gold": 6
+  },
+  "largeCityLabels": [
+    {
+      "id": "hub:capital-hub-1",
+      "text": "城鎮核心",
+      "kind": "center",
+      "priority": 90,
+      "color": "#fff0cf",
+      "font": 12.1,
+      "width": 61.42325581395349,
+      "height": 20.472093023255816,
+      "anchorX": 682.8,
+      "anchorY": 308.1,
+      "distance": 9.375,
+      "fullText": "翠河城 · 工坊市集（老街）",
+      "compact": true,
+      "x": 630.5902325581394,
+      "y": 287.6279069767442
+    },
+    {
+      "id": "hub:capital-hub-2",
+      "text": "街坊廣場",
+      "kind": "center",
+      "priority": 70,
+      "color": "#fff0cf",
+      "font": 12.1,
+      "width": 61.42325581395349,
+      "height": 20.472093023255816,
+      "anchorX": 152.39999999999992,
+      "anchorY": 120.9,
+      "distance": 13.625,
+      "fullText": "西北第2街坊廣場",
+      "compact": true,
+      "x": 121.68837209302318,
+      "y": 153.37209302325584
+    },
+    {
+      "id": "shop:888,144",
+      "text": "旅館",
+      "kind": "shop",
+      "priority": 45,
+      "color": "#fff0cf",
+      "font": 10.2,
+      "width": 33.42325581395349,
+      "height": 18.572093023255814,
+      "anchorX": 526.8,
+      "anchorY": 260,
+      "distance": 2.833333333333334,
+      "x": 510.0883720930232,
+      "y": 241.4279069767442
+    },
+    {
+      "id": "shop:792,48",
+      "text": "裁縫店",
+      "kind": "shop",
+      "priority": 45,
+      "color": "#fff0cf",
+      "font": 10.2,
+      "width": 43.623255813953485,
+      "height": 18.572093023255814,
+      "anchorX": 401.99999999999994,
+      "anchorY": 135.20000000000002,
+      "distance": 5.166666666666667,
+      "x": 380.1883720930232,
+      "y": 116.6279069767442
+    },
+    {
+      "id": "shop:768,192",
+      "text": "麵包店",
+      "kind": "shop",
+      "priority": 45,
+      "color": "#fff0cf",
+      "font": 10.2,
+      "width": 43.623255813953485,
+      "height": 18.572093023255814,
+      "anchorX": 370.79999999999995,
+      "anchorY": 322.40000000000003,
+      "distance": 6.833333333333334,
+      "x": 348.9883720930232,
+      "y": 303.8279069767442
+    },
+    {
+      "id": "shop:984,168",
+      "text": "市集",
+      "kind": "shop",
+      "priority": 45,
+      "color": "#fff0cf",
+      "font": 10.2,
+      "width": 33.42325581395349,
+      "height": 18.572093023255814,
+      "anchorX": 651.5999999999999,
+      "anchorY": 291.2,
+      "distance": 7.833333333333334,
+      "x": 634.8883720930231,
+      "y": 248.05581395348835
+    },
+    {
+      "id": "shop:672,96",
+      "text": "鐵匠鋪",
+      "kind": "shop",
+      "priority": 45,
+      "color": "#fff0cf",
+      "font": 10.2,
+      "width": 43.623255813953485,
+      "height": 18.572093023255814,
+      "anchorX": 245.99999999999991,
+      "anchorY": 197.6,
+      "distance": 8.166666666666668,
+      "x": 224.18837209302316,
+      "y": 179.0279069767442
+    },
+    {
+      "id": "shop:1032,72",
+      "text": "鐵匠鋪",
+      "kind": "shop",
+      "priority": 45,
+      "color": "#fff0cf",
+      "font": 10.2,
+      "width": 43.623255813953485,
+      "height": 18.572093023255814,
+      "anchorX": 714,
+      "anchorY": 166.4,
+      "distance": 9.166666666666668,
+      "x": 692.1883720930233,
+      "y": 147.8279069767442
+    },
+    {
+      "id": "shop:792,288",
+      "text": "旅館",
+      "kind": "shop",
+      "priority": 45,
+      "color": "#fff0cf",
+      "font": 10.2,
+      "width": 33.42325581395349,
+      "height": 18.572093023255814,
+      "anchorX": 401.99999999999994,
+      "anchorY": 447.2,
+      "distance": 9.833333333333334,
+      "x": 385.2883720930232,
+      "y": 428.62790697674416
+    },
+    {
+      "id": "shop:960,264",
+      "text": "學校",
+      "kind": "shop",
+      "priority": 45,
+      "color": "#fff0cf",
+      "font": 10.2,
+      "width": 33.42325581395349,
+      "height": 18.572093023255814,
+      "anchorX": 620.4,
+      "anchorY": 416,
+      "distance": 10.833333333333334,
+      "x": 603.6883720930232,
+      "y": 397.42790697674417
+    },
+    {
+      "id": "shop:1128,120",
+      "text": "裁縫店",
+      "kind": "shop",
+      "priority": 45,
+      "color": "#fff0cf",
+      "font": 10.2,
+      "width": 43.623255813953485,
+      "height": 18.572093023255814,
+      "anchorX": 838.8,
+      "anchorY": 228.8,
+      "distance": 11.833333333333332,
+      "x": 816.9883720930233,
+      "y": 210.2279069767442
+    },
+    {
+      "id": "shop:672,216",
+      "text": "裁縫店",
+      "kind": "shop",
+      "priority": 45,
+      "color": "#fff0cf",
+      "font": 10.2,
+      "width": 43.623255813953485,
+      "height": 18.572093023255814,
+      "anchorX": 245.99999999999991,
+      "anchorY": 353.6,
+      "distance": 11.833333333333334,
+      "x": 224.18837209302316,
+      "y": 335.0279069767442
+    },
+    {
+      "id": "shop:576,72",
+      "text": "圖書館",
+      "kind": "shop",
+      "priority": 45,
+      "color": "#fff0cf",
+      "font": 10.2,
+      "width": 43.623255813953485,
+      "height": 18.572093023255814,
+      "anchorX": 121.19999999999992,
+      "anchorY": 166.4,
+      "distance": 13.166666666666668,
+      "x": 99.38837209302318,
+      "y": 123.25581395348838
+    },
+    {
+      "id": "shop:1056,240",
+      "text": "麵包店",
+      "kind": "shop",
+      "priority": 45,
+      "color": "#fff0cf",
+      "font": 10.2,
+      "width": 43.623255813953485,
+      "height": 18.572093023255814,
+      "anchorX": 745.1999999999999,
+      "anchorY": 384.8,
+      "distance": 13.833333333333334,
+      "x": 723.3883720930232,
+      "y": 366.2279069767442
+    },
+    {
+      "id": "shop:1008,336",
+      "text": "診所",
+      "kind": "shop",
+      "priority": 45,
+      "color": "#fff0cf",
+      "font": 10.2,
+      "width": 33.42325581395349,
+      "height": 18.572093023255814,
+      "anchorX": 682.8,
+      "anchorY": 509.6,
+      "distance": 15.833333333333332,
+      "x": 666.0883720930232,
+      "y": 491.0279069767442
+    },
+    {
+      "id": "shop:504,144",
+      "text": "市集",
+      "kind": "shop",
+      "priority": 45,
+      "color": "#fff0cf",
+      "font": 10.2,
+      "width": 33.42325581395349,
+      "height": 18.572093023255814,
+      "anchorX": 27.59999999999992,
+      "anchorY": 260,
+      "distance": 15.833333333333334,
+      "x": 10.888372093023175,
+      "y": 241.4279069767442
+    },
+    {
+      "id": "shop:1152,216",
+      "text": "診所",
+      "kind": "shop",
+      "priority": 45,
+      "color": "#fff0cf",
+      "font": 10.2,
+      "width": 33.42325581395349,
+      "height": 18.572093023255814,
+      "anchorX": 870,
+      "anchorY": 353.6,
+      "distance": 16.833333333333336,
+      "x": 853.2883720930232,
+      "y": 335.0279069767442
+    },
+    {
+      "id": "shop:528,240",
+      "text": "麵包店",
+      "kind": "shop",
+      "priority": 45,
+      "color": "#fff0cf",
+      "font": 10.2,
+      "width": 43.623255813953485,
+      "height": 18.572093023255814,
+      "anchorX": 58.79999999999992,
+      "anchorY": 384.8,
+      "distance": 18.833333333333336,
+      "x": 36.98837209302317,
+      "y": 366.2279069767442
+    }
+  ],
+  "largeCity": {
+    "residents": 1420,
+    "primary": {
+      "id": "capital-hub-1",
+      "name": "工坊市集",
+      "x": 42,
+      "y": 11,
+      "well": {
+        "x": 42,
+        "y": 11
+      },
+      "size": 3,
+      "primary": true,
+      "active": true,
+      "openedAt": 432,
+      "visits": 3528,
+      "marketVisits": 390,
+      "historicAt": 576,
+      "industryDetail": {
+        "x": 44,
+        "y": 9
+      }
+    },
+    "hubs": 16,
+    "cash": 2010,
+    "valid": true,
+    "labels": 18,
+    "hidden": 3
+  },
+  "errors": [],
+  "httpErrors": [],
+  "mobile": {
+    "width": 390,
+    "labels": 5,
+    "guide": "沿標示走 6 格，到 麵包店。抵達後按 E 進門，到櫃台再按 E 交易。",
+    "touchEmulation": true,
+    "physicalDevice": false
+  }
+}
