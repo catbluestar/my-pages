@@ -1,0 +1,250 @@
+{
+  "status": "both days observed; review next",
+  "sourceSHA256": {
+    "js/interface.js": "b0b3e627250a81a2a54a272a83c0b1f256ad160c160fba9e2090f3b2c655fd1f",
+    "js/clock.js": "a50a15c28173f24db14f345a0a59c88a164f437f032a944d824ea4862a48e83c",
+    "js/regions.js": "bac29aab3f91a86de6ea728d2d31f63e5cf6623e64436091957c8bd3e637d397",
+    "js/game.js": "719abf350b1c704531666d88b7895e9be8fbee7e1ddce33b41b9e1ea3249c27f",
+    "js/civilization.js": "b7b4251694776d0ef01c5cf2ef47d37c25e940588b48530ae035506baa3dfd38",
+    "js/city.js": "5d8ecd5d7493806a2091a99bff12636bbaa3acb3891b73fc5370d5c25b59236e",
+    "js/player-life.js": "115210c61b26b5f33f7bef793cecfa9d495ac67008ab31219d992275bf2593eb",
+    "js/simulation.js": "95d50ce7fa9a5ff667e36dfaef23a9d325796ed8250c212cbf1a4b8f0c961d54",
+    "js/render.js": "f09882157b46ebc69d4cd4743ed89d2959e8c78f171831e387f3082fbd771e83",
+    "js/economy.js": "79537997eb03d0ff59a76328a6741f708abfa17b7e08fa05ec0a9c869aca21c9",
+    "js/world-index.js": "042c53918f270ac06782d59935901f1e6cf24679903fe477fdd39bda79429bdf",
+    "js/chunks.js": "c296a95c726f7f16db964c7193f5736091c6b9735b30a4198af9e65c68f3b5c4",
+    "js/village.js": "3e4ffa75d9e04b047fadca2499d09bcb000d0bad3f772372c08a4200fc6e46ac",
+    "js/motion.js": "36d2b4bbe4eda5f699e41bc83a8f78a38bb4b46cc5837118eba142669dfea79d",
+    "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/scenes.js": "2f0f30f546a0ec3ed79cd9e31ac0f8c5e54d825e93d7a94f6d710072fce35112",
+    "js/input.js": "54700a91411f813ff5ebec7bb437df57fd316b9e22339a228850419a803ce952",
+    "js/storage.js": "f4f9df60fa9899ac725e09974fa3dc685f5ebd7b48cb1b900ee2ef6e1d0b06ee",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "assets/manifest.js": "ae3c891444e0a06ead83f6748e5000f692f85fcd018153621bec9e5bd8f53343",
+    "styles/game.css": "209b1315d23bfa5d0b0a1381b7636f2547189d5632846e4f2fe8a62b6b3a3ca0",
+    "index.html": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76"
+  },
+  "reports": [
+    {
+      "label": "normal43",
+      "input": "town-polish-review-v024/normal-four-forms/woodland-seed-12/normal-village-save.json",
+      "initialPopulation": 43,
+      "finalPopulation": 49,
+      "chosen": [
+        {
+          "id": 1,
+          "job": "麵包師",
+          "age": 34,
+          "personality": "curious",
+          "uniquePositions": 9,
+          "workActions": 28,
+          "skillDelta": 1.2599999999999962,
+          "learningDelta": 0,
+          "familyBondDelta": 0,
+          "actions": [
+            "經營麵包店",
+            "前往麵包店",
+            "用餐",
+            "回家休息",
+            "清晨在家休息",
+            "在家準備出門"
+          ]
+        },
+        {
+          "id": 3,
+          "job": "商人",
+          "age": 33,
+          "personality": "social",
+          "uniquePositions": 19,
+          "workActions": 16,
+          "skillDelta": 0.7200000000000006,
+          "learningDelta": 0,
+          "familyBondDelta": 0,
+          "actions": [
+            "經營市集",
+            "前往麵包店",
+            "購買並食用麵包",
+            "回家休息",
+            "清晨在家休息",
+            "在家準備出門"
+          ]
+        },
+        {
+          "id": 6,
+          "job": "伐木工",
+          "age": 37,
+          "personality": "family",
+          "uniquePositions": 70,
+          "workActions": 15,
+          "skillDelta": 0.8999999999999941,
+          "learningDelta": 0,
+          "familyBondDelta": 0,
+          "actions": [
+            "採集木材",
+            "前往麵包店",
+            "購買並食用麵包",
+            "在家準備出門",
+            "午餐與小憩",
+            "前往補種樹苗",
+            "返家陪伴家人",
+            "回家休息",
+            "用餐",
+            "清晨在家休息"
+          ]
+        },
+        {
+          "id": 10,
+          "job": "醫師",
+          "age": 32,
+          "personality": "family",
+          "uniquePositions": 17,
+          "workActions": 0,
+          "skillDelta": 0,
+          "learningDelta": 0,
+          "familyBondDelta": 0,
+          "actions": [
+            "經營診所",
+            "回家休息",
+            "用餐",
+            "清晨在家休息",
+            "在家準備出門",
+            "前往麵包店",
+            "購買並食用麵包"
+          ]
+        }
+      ],
+      "exactUnobservedModelEqual": true,
+      "subsequentWorldRNGEqual": true,
+      "allHourlyCash2010": true
+    },
+    {
+      "label": "natural1419",
+      "input": "resident-life-review-v028/education/normal-school-days/save.json",
+      "initialPopulation": 1419,
+      "finalPopulation": 1435,
+      "chosen": [
+        {
+          "id": 126,
+          "job": "伐木工",
+          "age": 58,
+          "personality": "family",
+          "uniquePositions": 18,
+          "workActions": 0,
+          "skillDelta": 0,
+          "learningDelta": 0,
+          "familyBondDelta": 1,
+          "actions": [
+            "探索",
+            "午餐與小憩",
+            "返家陪伴家人",
+            "回家休息",
+            "用餐",
+            "清晨在家休息"
+          ]
+        },
+        {
+          "id": 783,
+          "job": "採集者",
+          "age": 53,
+          "personality": "social",
+          "uniquePositions": 36,
+          "workActions": 4,
+          "skillDelta": 0.17999999999999972,
+          "learningDelta": 0,
+          "familyBondDelta": 1,
+          "actions": [
+            "採集野生食材及纖維",
+            "在家準備出門",
+            "午餐與小憩",
+            "前往東南第8街坊廣場休憩",
+            "在東南第8街坊廣場休憩交流",
+            "返家陪伴家人",
+            "回家休息",
+            "用餐",
+            "清晨在家休息"
+          ]
+        },
+        {
+          "id": 938,
+          "job": "麵包師",
+          "age": 42,
+          "personality": "family",
+          "uniquePositions": 268,
+          "workActions": 10,
+          "skillDelta": 0.32999999999999896,
+          "learningDelta": 0,
+          "familyBondDelta": 0,
+          "actions": [
+            "前往麵包店",
+            "購買並食用麵包",
+            "經營麵包店",
+            "回家休息",
+            "用餐",
+            "清晨在家休息",
+            "在家準備出門"
+          ]
+        },
+        {
+          "id": 1046,
+          "job": "醫師",
+          "age": 45,
+          "personality": "family",
+          "uniquePositions": 180,
+          "workActions": 0,
+          "skillDelta": 0,
+          "learningDelta": 0,
+          "familyBondDelta": 0,
+          "actions": [
+            "經營診所",
+            "用餐",
+            "回家休息",
+            "清晨在家休息",
+            "在家準備出門"
+          ]
+        },
+        {
+          "id": 1123,
+          "job": "孩童",
+          "age": 10,
+          "personality": "social",
+          "uniquePositions": 25,
+          "workActions": 0,
+          "skillDelta": 0,
+          "learningDelta": 1,
+          "familyBondDelta": 1,
+          "actions": [
+            "在住宅附近成長",
+            "上學",
+            "用餐",
+            "返家陪伴家人",
+            "回家休息",
+            "清晨在家休息"
+          ]
+        },
+        {
+          "id": 1348,
+          "job": "商人",
+          "age": 35,
+          "personality": "diligent",
+          "uniquePositions": 246,
+          "workActions": 0,
+          "skillDelta": 0,
+          "learningDelta": 0,
+          "familyBondDelta": 0,
+          "actions": [
+            "經營市集",
+            "用餐",
+            "回家休息",
+            "清晨在家休息"
+          ]
+        }
+      ],
+      "exactUnobservedModelEqual": true,
+      "subsequentWorldRNGEqual": true,
+      "allHourlyCash2010": true
+    }
+  ],
+  "review": "Current-source genuine full-day observations. Actual school child learns1, guardian familyBond+1 andworking-adult gains recorded; zero-work rows remain literal. Broadercommutes/townlife/G07quality still open."
+}

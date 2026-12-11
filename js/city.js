@@ -9,17 +9,22 @@ function creditCare(sh,amount){
  if(sh.type!=='clinic'||!Number.isFinite(amount)||amount<=0)return 0;
  const before=sh.publicCareCredit||0;sh.publicCareFunded=(sh.publicCareFunded||0)+amount;sh.publicCareCredit=Math.min(publicCareCap,before+amount);sh.publicCareSpent??=0;sh.publicCareVisits??=0;return sh.publicCareCredit-before;
 }
-function daily(shops,treasury,policy,priority='balanced'){
+function daily(shops,treasury,policy,priority='balanced',schoolPlan=null){
  let tax=0,spent=0;const rows=Object.values(shops),rate={low:.05,normal:.12,high:.22}[policy.tax]??.12,budget={low:0,normal:5,high:12}[policy.services]??5;
+ const granted=new Map();let schoolGrants=0;
  const tradeAndTax=sh=>{const sales=sh.sales||0,delta=Math.max(0,sales-(sh.previousSales||0));sh.previousSales=sales;const stock=Object.values(sh.stock).reduce((a,b)=>a+b,0);sh.priceFactor=Math.max(.8,Math.min(1.2,(sh.priceFactor||1)+(delta>8?.03:stock>8?-.03:0)));const levy=Math.floor(Math.max(0,sh.cash-40)*rate);sh.cash-=levy;treasury+=levy;tax+=levy;if(root.GenesisCommerce)root.GenesisCommerce.record(sh,'tax',levy)};
- const support=sh=>{if(!['school','clinic','library'].includes(sh.type))return;const grant=Math.min(budget,treasury);treasury-=grant;sh.cash+=grant;spent+=grant;if(root.GenesisCommerce)root.GenesisCommerce.record(sh,'grants',grant);creditCare(sh,grant);const upkeep=Math.min(2,sh.cash);sh.cash-=upkeep;treasury+=upkeep;if(root.GenesisCommerce)root.GenesisCommerce.record(sh,'maintenance',upkeep)};
- if(priority==='health'){
-  // Collect real tax receipts before prioritizing actual clinic grants.
+ const fund=(sh,limit)=>{const grant=Math.min(Math.max(0,limit),treasury);treasury-=grant;sh.cash+=grant;spent+=grant;granted.set(sh,(granted.get(sh)||0)+grant);if(sh.type==='school')schoolGrants+=grant;if(root.GenesisCommerce)root.GenesisCommerce.record(sh,'grants',grant);creditCare(sh,grant)};
+ const support=sh=>{if(!['school','clinic','library'].includes(sh.type))return;fund(sh,budget-(granted.get(sh)||0));const upkeep=Math.min(2,sh.cash);sh.cash-=upkeep;treasury+=upkeep;if(root.GenesisCommerce)root.GenesisCommerce.record(sh,'maintenance',upkeep)};
+ if(priority==='health'||schoolPlan){
+  // Automatic education uses actual receipts, preserving a school's 2G
+  // upkeep plus 1G operating balance before discretionary service grants.
+  // This transfers existing money; loading a save never supplies lessons.
   for(const sh of rows)tradeAndTax(sh);
-  for(const sh of rows.filter(sh=>sh.type==='clinic'))support(sh);
-  for(const sh of rows.filter(sh=>sh.type!=='clinic'))support(sh);
+  if(budget>0&&schoolPlan)for(const {id,pupils}of schoolPlan.schools){const sh=shops[id];if(!sh||sh.type!=='school'||!(pupils>0))continue;const need=Math.max(0,3-sh.cash);if(need>0&&need<=budget&&treasury>=need)fund(sh,need)}
+  const ordered=priority==='health'?[...rows.filter(sh=>sh.type==='clinic'),...rows.filter(sh=>sh.type!=='clinic')]:rows;
+  for(const sh of ordered)support(sh);
  }else for(const sh of rows){tradeAndTax(sh);support(sh)}
- return {treasury,tax,spent};
+ const result={treasury,tax,spent};if(schoolPlan){result.schoolGrants=schoolGrants;result.schoolsSupported=rows.filter(sh=>sh.type==='school'&&(granted.get(sh)||0)>0).length}return result;
 }
 root.GenesisCity={zones,zoneFor,preferred,accepts,daily,creditCare,publicCareCap};
 })(typeof window==='undefined'?globalThis:window);
@@ -208,7 +213,7 @@ root.GenesisForestry={year,maturity,timber,create,harvest,progress,validState};
  function ensure(city,legacy=false){return city.governance??={mode:legacy?'manual':'auto',priority:'balanced',lastDecisionDay:-1,reasons:[],history:[],metrics:null}}
  function measure(city,residents,shops,capacity){
   const pop=residents.length,adults=residents.filter(n=>n.age>=18&&n.age<65),stores=shops.filter(s=>s.commerce?.status!=='closed'),availableFood=city.food+(city.logistics?.warehouses||[]).reduce((n,w)=>n+w.stock.food,0);
-  return {population:pop,foodDays:pop?availableFood/(pop*2):0,health:pop?residents.reduce((n,p)=>n+p.health,0)/pop:100,careNeed:residents.filter(n=>n.health<65).length,hungry:residents.filter(n=>n.hunger>65).length,capacity,homeless:residents.filter(n=>!n.home).length,working:adults.filter(n=>n.job&&n.job!=='待業').length,adults:adults.length,openShops:stores.length,riskShops:shops.filter(s=>s.commerce?.status==='at_risk').length,clinics:stores.filter(s=>s.type==='clinic'&&s.owner!=null).length,schools:stores.filter(s=>s.type==='school'&&s.owner!=null).length,treasury:city.treasury};
+  return {population:pop,foodDays:pop?availableFood/(pop*2):0,health:pop?residents.reduce((n,p)=>n+p.health,0)/pop:100,careNeed:residents.filter(n=>n.health<65).length,hungry:residents.filter(n=>n.hunger>65).length,students:residents.filter(n=>n.age>=6&&n.age<18).length,unfundedSchools:stores.filter(s=>s.type==='school'&&s.owner!=null&&s.cash<3).length,capacity,homeless:residents.filter(n=>!n.home).length,working:adults.filter(n=>n.job&&n.job!=='待業').length,adults:adults.length,openShops:stores.length,riskShops:shops.filter(s=>s.commerce?.status==='at_risk').length,clinics:stores.filter(s=>s.type==='clinic'&&s.owner!=null).length,schools:stores.filter(s=>s.type==='school'&&s.owner!=null).length,treasury:city.treasury};
  }
  function decide(metrics){
   const m=metrics,reasons=[];let tax='normal',services='normal',priority='balanced';
@@ -217,6 +222,7 @@ root.GenesisForestry={year,maturity,timber,create,harvest,progress,validState};
   if(m.population&&m.foodDays<3){priority='food';reasons.push('糧食不足三天，優先農業與補給')}
   if(m.health<65||(m.careNeed||0)>=Math.max(1,Math.ceil(m.population*.1))){priority='health';services=m.treasury>=12?'high':'normal';reasons.push('仍有居民需要照護，依實有公庫先撥診所補助')}
   else if(m.population>=m.capacity||m.homeless>0){if(priority==='balanced')priority='housing';reasons.push('住房吃緊，優先安排住宅')}
+  if(m.students>0&&m.unfundedSchools>0){if(services==='low')services='normal';reasons.push('學齡居民仍需課程，依實有收入保留學校基本營運經費')}
   if(!reasons.length)reasons.push('民生與公庫平穩，維持目前基本政策');
   return {tax,services,priority,reasons};
  }
@@ -239,7 +245,14 @@ root.GenesisForestry={year,maturity,timber,create,harvest,progress,validState};
   result.cityTotal=result.cityTreasury+result.residentWallets+result.shopCash+result.tradeReserve+result.shipmentEscrow+result.contractEscrow;
   return result;
  }
- root.GenesisCivic={ensure,measure,decide,apply,validState,accountBreakdown};
+ // Once per city day, match real pupils to existing schools with a registered
+ // working-age teacher. No paths, RNG, funding or persistent assignments here.
+ function educationPlan(residents,shops){
+  const byId=new Map(residents.map(n=>[n.id,n])),schools=Object.entries(shops).filter(([id,sh])=>{const n=byId.get(sh.owner);return sh.type==='school'&&sh.commerce?.status!=='closed'&&n&&n.shop===id&&n.age>=18&&n.age<65&&(n.city||'capital')===(sh.city||'capital')}).map(([id,sh],order)=>({id,sh,order,pupils:0}));
+  for(const n of residents){if(n.age<6||n.age>=18)continue;const p=n.home||n;let best=null,distance=Infinity;for(const s of schools){const d=Math.abs(p.x-s.sh.x)+Math.abs(p.y-s.sh.y);if(d<distance){best=s;distance=d}}if(best)best.pupils++}
+  return {schools:schools.filter(s=>s.pupils>0).sort((a,b)=>b.pupils-a.pupils||a.order-b.order).map(({id,pupils})=>({id,pupils}))};
+ }
+ root.GenesisCivic={ensure,measure,decide,apply,validState,accountBreakdown,educationPlan};
 })(typeof window==='undefined'?globalThis:window);
 
 // Runtime adapter: extracted without changing function bodies or shared state.

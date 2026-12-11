@@ -1,0 +1,252 @@
+{
+  "status": "targeted passed; full release gates pending",
+  "sourceSHA256": {
+    "js/interface.js": "b0b3e627250a81a2a54a272a83c0b1f256ad160c160fba9e2090f3b2c655fd1f",
+    "js/clock.js": "a50a15c28173f24db14f345a0a59c88a164f437f032a944d824ea4862a48e83c",
+    "js/regions.js": "bac29aab3f91a86de6ea728d2d31f63e5cf6623e64436091957c8bd3e637d397",
+    "js/game.js": "719abf350b1c704531666d88b7895e9be8fbee7e1ddce33b41b9e1ea3249c27f",
+    "js/civilization.js": "b7b4251694776d0ef01c5cf2ef47d37c25e940588b48530ae035506baa3dfd38",
+    "js/city.js": "5d8ecd5d7493806a2091a99bff12636bbaa3acb3891b73fc5370d5c25b59236e",
+    "js/player-life.js": "115210c61b26b5f33f7bef793cecfa9d495ac67008ab31219d992275bf2593eb",
+    "js/simulation.js": "95d50ce7fa9a5ff667e36dfaef23a9d325796ed8250c212cbf1a4b8f0c961d54",
+    "js/render.js": "f09882157b46ebc69d4cd4743ed89d2959e8c78f171831e387f3082fbd771e83",
+    "js/economy.js": "79537997eb03d0ff59a76328a6741f708abfa17b7e08fa05ec0a9c869aca21c9",
+    "js/world-index.js": "042c53918f270ac06782d59935901f1e6cf24679903fe477fdd39bda79429bdf",
+    "js/chunks.js": "c296a95c726f7f16db964c7193f5736091c6b9735b30a4198af9e65c68f3b5c4",
+    "js/village.js": "3e4ffa75d9e04b047fadca2499d09bcb000d0bad3f772372c08a4200fc6e46ac",
+    "js/motion.js": "36d2b4bbe4eda5f699e41bc83a8f78a38bb4b46cc5837118eba142669dfea79d",
+    "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/scenes.js": "2f0f30f546a0ec3ed79cd9e31ac0f8c5e54d825e93d7a94f6d710072fce35112",
+    "js/input.js": "54700a91411f813ff5ebec7bb437df57fd316b9e22339a228850419a803ce952",
+    "js/storage.js": "f4f9df60fa9899ac725e09974fa3dc685f5ebd7b48cb1b900ee2ef6e1d0b06ee",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "assets/manifest.js": "ae3c891444e0a06ead83f6748e5000f692f85fcd018153621bec9e5bd8f53343",
+    "styles/game.css": "209b1315d23bfa5d0b0a1381b7636f2547189d5632846e4f2fe8a62b6b3a3ca0",
+    "index.html": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76"
+  },
+  "scope": "Real-funded education and original-pupil recovery; not whole NPC/economy/natural acceptance.",
+  "node": [
+    {
+      "test": "education-integration.cjs",
+      "exit": 0,
+      "seconds": 0.342
+    },
+    {
+      "test": "public-care.test.js",
+      "exit": 0,
+      "seconds": 0.041
+    },
+    {
+      "test": "public-care-integration.cjs",
+      "exit": 0,
+      "seconds": 0.496
+    },
+    {
+      "test": "governance.test.js",
+      "exit": 0,
+      "seconds": 0.035
+    },
+    {
+      "test": "city-world.test.js",
+      "exit": 0,
+      "seconds": 0.051
+    },
+    {
+      "test": "shop-practice-integration.cjs",
+      "exit": 0,
+      "seconds": 1.135
+    },
+    {
+      "test": "life-integration.cjs",
+      "exit": 0,
+      "seconds": 0.204
+    },
+    {
+      "test": "commerce-integration.cjs",
+      "exit": 0,
+      "seconds": 0.114
+    }
+  ],
+  "chrome": {
+    "status": "passed",
+    "scope": "Actual1370resident v27 normal save imported by backup UI. One wholeday jump then normalclock pupil route/paid-budget free lesson, actualteacher service practice, policy information, fullpage IndexedDB reload and390px. No NPC, money, resources, needs, positions or policy injected. Observer delegates the original buy unchanged.",
+    "initial": {
+      "population": 1370,
+      "time": 20016,
+      "cash": 2010,
+      "child": {
+        "id": 1123,
+        "name": "艾倫1123",
+        "learn": 0,
+        "x": 48,
+        "y": 36
+      }
+    },
+    "afterDay": {
+      "time": 20160,
+      "cash": 2010,
+      "budget": {
+        "treasury": 2,
+        "tax": 4,
+        "spent": 82,
+        "schoolGrants": 42,
+        "schoolsSupported": 15
+      },
+      "lessons": 0
+    },
+    "actual": {
+      "population": 1383,
+      "time": 20165,
+      "minutePart": 0,
+      "cash": 2010,
+      "valid": true,
+      "lesson": {
+        "id": 1123,
+        "shop": "school",
+        "time": 20165,
+        "atSchool": true,
+        "provider": 43,
+        "learning": 0,
+        "stock": 12,
+        "wallet": 0,
+        "cash": 3,
+        "teacherActions": 291,
+        "after": {
+          "learning": 1,
+          "lastLesson": 20165,
+          "stock": 11,
+          "wallet": 0,
+          "cash": 3,
+          "teacherActions": 292
+        }
+      },
+      "positions": [
+        "48,36",
+        "46,36",
+        "45,36",
+        "44,36",
+        "43,36",
+        "43,35",
+        "42,35",
+        "41,35",
+        "40,35",
+        "40,34",
+        "40,32",
+        "40,31",
+        "40,30",
+        "40,29",
+        "40,28",
+        "40,27",
+        "40,26",
+        "40,25",
+        "40,24",
+        "40,22",
+        "39,22",
+        "39,21",
+        "39,20",
+        "39,19",
+        "39,18",
+        "39,17",
+        "39,16",
+        "39,15",
+        "39,13",
+        "39,12",
+        "39,11",
+        "39,10"
+      ],
+      "child": {
+        "id": 1123,
+        "name": "艾倫1123",
+        "learn": 1,
+        "lastLesson": 20165,
+        "guardianIds": [
+          783,
+          784
+        ],
+        "familyBond": 29
+      },
+      "budget": {
+        "treasury": 2,
+        "tax": 4,
+        "spent": 82,
+        "schoolGrants": 42,
+        "schoolsSupported": 15
+      }
+    },
+    "policyText": "翠河城｜糧食約 10.0 天\n平均健康 100%｜飢餓 0 人\n住房 1383 / 1394｜無住所 0 人\n工作成年居民 1129 / 1129｜營業店鋪 66\n公庫 0G\n健康偏低、需要照護 0 人\n公費照護：已付服務額度 65 G｜完成 385 人次\n需要就醫但私款不足的本城居民，可由診所已收補助補足療程費用。\n學齡居民 11 人｜營運資金不足的學校 11 所\n昨日學校補助 42 G，撥入 15 所學校。\n自主治理先以實收收入保留學校營運，再分配其他服務；沒有經費或教師到校時無法上課。",
+    "fullPageIndexedDBReload": true,
+    "mobile390": true,
+    "errors": [],
+    "httpErrors": []
+  },
+  "normalThreeDays": {
+    "status": "passed",
+    "scope": "Three whole days from actual1370resident normal save under currentv28; no population/money/resources/positions/jobs/needs injected. Node observation, not Chrome/newnatural acceptance.",
+    "sourceSHA256": {
+      "js/interface.js": "b0b3e627250a81a2a54a272a83c0b1f256ad160c160fba9e2090f3b2c655fd1f",
+      "js/clock.js": "a50a15c28173f24db14f345a0a59c88a164f437f032a944d824ea4862a48e83c",
+      "js/regions.js": "bac29aab3f91a86de6ea728d2d31f63e5cf6623e64436091957c8bd3e637d397",
+      "js/game.js": "719abf350b1c704531666d88b7895e9be8fbee7e1ddce33b41b9e1ea3249c27f",
+      "js/civilization.js": "b7b4251694776d0ef01c5cf2ef47d37c25e940588b48530ae035506baa3dfd38",
+      "js/city.js": "5d8ecd5d7493806a2091a99bff12636bbaa3acb3891b73fc5370d5c25b59236e",
+      "js/player-life.js": "115210c61b26b5f33f7bef793cecfa9d495ac67008ab31219d992275bf2593eb",
+      "js/simulation.js": "95d50ce7fa9a5ff667e36dfaef23a9d325796ed8250c212cbf1a4b8f0c961d54",
+      "js/render.js": "f09882157b46ebc69d4cd4743ed89d2959e8c78f171831e387f3082fbd771e83",
+      "js/economy.js": "79537997eb03d0ff59a76328a6741f708abfa17b7e08fa05ec0a9c869aca21c9",
+      "js/world-index.js": "042c53918f270ac06782d59935901f1e6cf24679903fe477fdd39bda79429bdf",
+      "js/chunks.js": "c296a95c726f7f16db964c7193f5736091c6b9735b30a4198af9e65c68f3b5c4",
+      "js/village.js": "3e4ffa75d9e04b047fadca2499d09bcb000d0bad3f772372c08a4200fc6e46ac",
+      "js/motion.js": "36d2b4bbe4eda5f699e41bc83a8f78a38bb4b46cc5837118eba142669dfea79d",
+      "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+      "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+      "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+      "js/scenes.js": "2f0f30f546a0ec3ed79cd9e31ac0f8c5e54d825e93d7a94f6d710072fce35112",
+      "js/input.js": "54700a91411f813ff5ebec7bb437df57fd316b9e22339a228850419a803ce952",
+      "js/storage.js": "f4f9df60fa9899ac725e09974fa3dc685f5ebd7b48cb1b900ee2ef6e1d0b06ee",
+      "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+      "assets/manifest.js": "ae3c891444e0a06ead83f6748e5000f692f85fcd018153621bec9e5bd8f53343",
+      "styles/game.css": "209b1315d23bfa5d0b0a1381b7636f2547189d5632846e4f2fe8a62b6b3a3ca0",
+      "index.html": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76"
+    },
+    "input": "entrance-visual-review-v027/natural/woodland-12/natural-1000-save.json",
+    "inputSHA256": "064e0658dd1dfbb1faaf3dcd97c6b9cd2b43c038fbe45558d50877d22382ef42",
+    "elapsedMinutes": 4320,
+    "initialPopulation": 1370,
+    "finalPopulation": 1419,
+    "childId": 1123,
+    "firstLessonMinute": 1490,
+    "learningBefore": 0,
+    "learningAfter": 2,
+    "uniquePositions": 71,
+    "allHourlyCash2010": true,
+    "exactUnobservedFinalModelEqual": true,
+    "subsequentWorldRNGEqual": true,
+    "traceSummary": {
+      "rows": 192,
+      "hourlyRows": 73,
+      "finalChild": {
+        "id": 1123,
+        "x": 48,
+        "y": 36,
+        "age": 10,
+        "action": "在住宅附近成長",
+        "routine": "school",
+        "learn": 2,
+        "lastLesson": 20312,
+        "health": 100,
+        "hunger": 44.07024868168872,
+        "energy": 99.55,
+        "familyBond": 31,
+        "guardianIds": [
+          783,
+          784
+        ]
+      }
+    }
+  },
+  "fullModelObservationSHA256": "5fc47c6b5bebe0c82c85402034695bab258becde941816b267e3e406ce0142de",
+  "manualPolicyPreserved": true,
+  "noFreeCurrencyOrLearning": true
+}

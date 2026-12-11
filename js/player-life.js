@@ -227,6 +227,7 @@ function renderGovernance(){
  if(!player||!cities.capital)return;const id=mode==='god'?selectedCity:playerCity().id,c=cities[id],g=GenesisCivic.ensure(c,true),m=cityWellbeing(id);$('governanceMode').value=g.mode;$('governanceMode').disabled=mode!=='god'||jumping;
  $('wellbeingReport').textContent=c.name+'｜糧食約 '+m.foodDays.toFixed(1)+' 天\n平均健康 '+Math.round(m.health)+'%｜飢餓 '+m.hungry+' 人\n住房 '+m.population+' / '+m.capacity+'｜無住所 '+m.homeless+' 人\n工作成年居民 '+m.working+' / '+m.adults+'｜營業店鋪 '+m.openShops+'\n公庫 '+Math.floor(m.treasury)+'G';
  const careClinics=Object.values(shops).filter(sh=>sh.type==='clinic'&&(sh.city||'capital')===id),careCredit=careClinics.reduce((sum,sh)=>sum+(sh.publicCareCredit||0),0),careVisits=careClinics.reduce((sum,sh)=>sum+(sh.publicCareVisits||0),0);$('wellbeingReport').textContent+='\n健康偏低、需要照護 '+m.careNeed+' 人\n公費照護：已付服務額度 '+careCredit+' G｜完成 '+careVisits+' 人次\n需要就醫但私款不足的本城居民，可由診所已收補助補足療程費用。';
+ $('wellbeingReport').textContent+='\n學齡居民 '+m.students+' 人｜營運資金不足的學校 '+m.unfundedSchools+' 所\n昨日學校補助 '+(c.budgetReport.schoolGrants||0)+' G，撥入 '+(c.budgetReport.schoolsSupported||0)+' 所學校。\n自主治理先以實收收入保留學校營運，再分配其他服務；沒有經費或教師到校時無法上課。';
  $('governanceReason').textContent='目前優先：'+({balanced:'平穩發展',food:'農業與補給',health:'醫療照護',housing:'住宅',finance:'公庫與必要支出'})[g.priority]+'\n'+(g.reasons.length?g.reasons.join('；'):g.mode==='manual'?'保留玩家的政策設定。':'等待下一次城市日結。');
 }
 

@@ -435,11 +435,12 @@ function* developmentSteps(cooperative=false) {
   if(time%144===0){
     updateCityGovernance();if(cities[activeCity].governance.priority==='housing')improveHousing();
     if(cooperative&&developmentDue(sliceStart,'governance')){yield;sliceStart=performance.now()}
-    const healthPriority=cities[activeCity].governance?.priority==='health';if(healthPriority)collectPrivateBusinessUpkeep();
-    const report=GenesisCity.daily(Object.fromEntries(Object.entries(shops).filter(([,sh])=>(sh.city||'capital')===activeCity)),treasury,policy,cities[activeCity].governance?.priority||'balanced');
+    const governance=cities[activeCity].governance,localShops=Object.fromEntries(Object.entries(shops).filter(([,sh])=>(sh.city||'capital')===activeCity)),schoolPlan=governance?.mode==='auto'?GenesisCivic.educationPlan(npcs,localShops):null;
+    const feesFirst=governance?.priority==='health'||schoolPlan?.schools.length>0;if(feesFirst)collectPrivateBusinessUpkeep();
+    const report=GenesisCity.daily(localShops,treasury,policy,governance?.priority||'balanced',schoolPlan?.schools.length?schoolPlan:null);
     treasury=report.treasury;
     budgetReport=report;
-    reviewCityBusinesses(healthPriority);
+    reviewCityBusinesses(feesFirst);
     if(cooperative&&developmentDue(sliceStart,'business-review')){yield;sliceStart=performance.now()}
     developUrbanTown();
     if(cooperative&&developmentDue(sliceStart,'town')){yield;sliceStart=performance.now()}

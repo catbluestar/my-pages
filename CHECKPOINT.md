@@ -1,7 +1,7 @@
-# GENESIS NPC生活與服務續接點
+# GENESIS NPC生活與學校續接點
 
-[本次快照](checkpoints/2026-12-12-022231-v028-bakery-three-Chrome-resident-days-school-defect.json)
+[最新已驗收部分](checkpoints/2026-12-12-023537-v028-real-pupil-school-recovery.json)
 
-6目標Node、麵包店三方向正式Chrome與兩個正常存檔完整日觀察完成；實際舊城學校經費缺陷待修。v0.28仍為隔離工程，main a259167的v0.27已完整公開驗收。
+8目標Node／真1370舊城3日／真Chrome孩子到校、教師一次服務、整頁存讀與390px通過。v0.28完整回歸／新自然／公開仍待，main a259167維持已接受v0.27。
 
-下一步：修真公庫學校補助，驗孩子實際到校與學習；再凍結、完整回歸與新自然長測。
+下一步：目前來源完整日家庭／工作觀察；正式美術續接；凍結後完整回歸及新自然120+/30hold。
