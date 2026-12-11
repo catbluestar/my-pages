@@ -1,0 +1,6970 @@
+{
+  "status": "passed",
+  "scope": "normal new-world natural births/immigration, automatic events enabled, no injected population/resources/money; not an artificial stress town",
+  "initial": {
+    "seed": 12,
+    "form": "woodland",
+    "reservedMatureTrees": 11,
+    "population": 12,
+    "time": 0,
+    "currency": 2010
+  },
+  "minimumDays": 120,
+  "sourceSHA256": {
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "js/chunks.js": "c296a95c726f7f16db964c7193f5736091c6b9735b30a4198af9e65c68f3b5c4",
+    "js/city.js": "bca320dba32abc265011de7373e01e2068ec0e6e339b470af710aa830ab2a086",
+    "js/civilization.js": "b7b4251694776d0ef01c5cf2ef47d37c25e940588b48530ae035506baa3dfd38",
+    "js/clock.js": "a50a15c28173f24db14f345a0a59c88a164f437f032a944d824ea4862a48e83c",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/economy.js": "5d675becdb571d6345e754681c9af4d25944f616c1f75e737715a68dcf7bf486",
+    "js/game.js": "036b9aa33a7498247b28deca0683a5f5c81ba6e06608689cfe605421bec7ccda",
+    "js/input.js": "54700a91411f813ff5ebec7bb437df57fd316b9e22339a228850419a803ce952",
+    "js/interface.js": "b0b3e627250a81a2a54a272a83c0b1f256ad160c160fba9e2090f3b2c655fd1f",
+    "js/motion.js": "36d2b4bbe4eda5f699e41bc83a8f78a38bb4b46cc5837118eba142669dfea79d",
+    "js/player-life.js": "68bd4056b5a1aebba64c48eb9ef08791d6e108e79c029309b65a1902ffda57d1",
+    "js/regions.js": "bac29aab3f91a86de6ea728d2d31f63e5cf6623e64436091957c8bd3e637d397",
+    "js/render.js": "f09882157b46ebc69d4cd4743ed89d2959e8c78f171831e387f3082fbd771e83",
+    "js/scenes.js": "2f0f30f546a0ec3ed79cd9e31ac0f8c5e54d825e93d7a94f6d710072fce35112",
+    "js/simulation.js": "95d50ce7fa9a5ff667e36dfaef23a9d325796ed8250c212cbf1a4b8f0c961d54",
+    "js/storage.js": "f4f9df60fa9899ac725e09974fa3dc685f5ebd7b48cb1b900ee2ef6e1d0b06ee",
+    "js/village.js": "78b2104f6844c8b650101ac3d8d1929462e5b7670f375fb26f2d500a6244de90",
+    "js/world-index.js": "042c53918f270ac06782d59935901f1e6cf24679903fe477fdd39bda79429bdf",
+    "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+    "assets/manifest.js": "6b130b989e0844ac806e8cea065d2ccd569e0841a747651c55da3b4d410547c2",
+    "styles/game.css": "209b1315d23bfa5d0b0a1381b7636f2547189d5632846e4f2fe8a62b6b3a3ca0"
+  },
+  "continuationFrom": null,
+  "streaming": false,
+  "first1000Day": 109,
+  "holdDays": 30,
+  "peak": 1370,
+  "largestDayLoss": 50,
+  "largestWeekLossFraction": 0.08833922261484099,
+  "final": {
+    "elapsedDays": 139,
+    "population": 1370,
+    "width": 96,
+    "height": 64,
+    "census": {
+      "births": 70,
+      "arrivals": 1387,
+      "departures": 99,
+      "retired": 258,
+      "treatments": 461,
+      "lessons": 6130
+    },
+    "health": 99.95518248175183,
+    "hungry": 0,
+    "ill": 0,
+    "event": null,
+    "eventHistory": 2,
+    "lottery": {
+      "next": 1400,
+      "evaluated": 11,
+      "skipped": 16,
+      "lastThreshold": 1350,
+      "lastRoll": 0.8386377529241145,
+      "lastOutcome": "miss"
+    },
+    "cities": [
+      {
+        "id": "capital",
+        "population": 1370,
+        "capacity": 1382,
+        "nextWave": 6,
+        "food": 26773,
+        "wood": 14461,
+        "treasury": 0,
+        "water": 100,
+        "status": "近期工程：農田",
+        "blocked": []
+      }
+    ]
+  },
+  "daily": [
+    {
+      "elapsedDays": 1,
+      "population": 15,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 0,
+        "arrivals": 3,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 0,
+      "lottery": {
+        "next": 50,
+        "evaluated": 0,
+        "skipped": 0,
+        "lastThreshold": 0,
+        "lastRoll": null,
+        "lastOutcome": "idle"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 15,
+          "capacity": 26,
+          "nextWave": 1,
+          "food": 295,
+          "wood": 38,
+          "treasury": 1223,
+          "water": 100,
+          "status": "近期工程：鐵匠鋪",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 2,
+      "population": 18,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 0,
+        "arrivals": 6,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 0,
+      "lottery": {
+        "next": 50,
+        "evaluated": 0,
+        "skipped": 0,
+        "lastThreshold": 0,
+        "lastRoll": null,
+        "lastOutcome": "idle"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 18,
+          "capacity": 30,
+          "nextWave": 1,
+          "food": 394,
+          "wood": 47,
+          "treasury": 677,
+          "water": 100,
+          "status": "近期工程：雞舍",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 3,
+      "population": 21,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 0,
+        "arrivals": 9,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 0,
+      "lottery": {
+        "next": 50,
+        "evaluated": 0,
+        "skipped": 0,
+        "lastThreshold": 0,
+        "lastRoll": null,
+        "lastOutcome": "idle"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 21,
+          "capacity": 30,
+          "nextWave": 1,
+          "food": 458,
+          "wood": 104,
+          "treasury": 244,
+          "water": 100,
+          "status": "近期工程：鴨舍",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 4,
+      "population": 24,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 0,
+        "arrivals": 12,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 0,
+      "lottery": {
+        "next": 50,
+        "evaluated": 0,
+        "skipped": 0,
+        "lastThreshold": 0,
+        "lastRoll": null,
+        "lastOutcome": "idle"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 24,
+          "capacity": 34,
+          "nextWave": 1,
+          "food": 540,
+          "wood": 52,
+          "treasury": 18,
+          "water": 100,
+          "status": "近期工程：學校，延伸 2 格支路",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 5,
+      "population": 27,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 0,
+        "arrivals": 15,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 0,
+      "lottery": {
+        "next": 50,
+        "evaluated": 0,
+        "skipped": 0,
+        "lastThreshold": 0,
+        "lastRoll": null,
+        "lastOutcome": "idle"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 27,
+          "capacity": 38,
+          "nextWave": 1,
+          "food": 578,
+          "wood": 213,
+          "treasury": 33,
+          "water": 100,
+          "status": "近期工程：住宅，延伸 3 格支路",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 6,
+      "population": 30,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 0,
+        "arrivals": 18,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 0,
+      "lottery": {
+        "next": 50,
+        "evaluated": 0,
+        "skipped": 0,
+        "lastThreshold": 0,
+        "lastRoll": null,
+        "lastOutcome": "idle"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 30,
+          "capacity": 42,
+          "nextWave": 1,
+          "food": 600,
+          "wood": 462,
+          "treasury": 19,
+          "water": 100,
+          "status": "近期工程：住宅，延伸 4 格支路",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 7,
+      "population": 33,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 0,
+        "arrivals": 21,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 0,
+      "lottery": {
+        "next": 50,
+        "evaluated": 0,
+        "skipped": 0,
+        "lastThreshold": 0,
+        "lastRoll": null,
+        "lastOutcome": "idle"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 33,
+          "capacity": 42,
+          "nextWave": 1,
+          "food": 619,
+          "wood": 788,
+          "treasury": 19,
+          "water": 100,
+          "status": "近期工程：住宅，延伸 4 格支路",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 8,
+      "population": 36,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 0,
+        "arrivals": 24,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 0,
+      "lottery": {
+        "next": 50,
+        "evaluated": 0,
+        "skipped": 0,
+        "lastThreshold": 0,
+        "lastRoll": null,
+        "lastOutcome": "idle"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 36,
+          "capacity": 46,
+          "nextWave": 1,
+          "food": 680,
+          "wood": 856,
+          "treasury": 28,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 9,
+      "population": 39,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 0,
+        "arrivals": 27,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 0,
+      "lottery": {
+        "next": 50,
+        "evaluated": 0,
+        "skipped": 0,
+        "lastThreshold": 0,
+        "lastRoll": null,
+        "lastOutcome": "idle"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 39,
+          "capacity": 50,
+          "nextWave": 1,
+          "food": 849,
+          "wood": 885,
+          "treasury": 45,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 10,
+      "population": 43,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 0,
+        "arrivals": 31,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 0,
+      "lottery": {
+        "next": 50,
+        "evaluated": 0,
+        "skipped": 0,
+        "lastThreshold": 0,
+        "lastRoll": null,
+        "lastOutcome": "idle"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 43,
+          "capacity": 54,
+          "nextWave": 2,
+          "food": 929,
+          "wood": 957,
+          "treasury": 33,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 11,
+      "population": 49,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 0,
+        "arrivals": 37,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 0,
+      "lottery": {
+        "next": 50,
+        "evaluated": 0,
+        "skipped": 0,
+        "lastThreshold": 0,
+        "lastRoll": null,
+        "lastOutcome": "idle"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 49,
+          "capacity": 58,
+          "nextWave": 2,
+          "food": 1060,
+          "wood": 1083,
+          "treasury": 34,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 12,
+      "population": 55,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 2,
+        "arrivals": 41,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 0,
+      "lottery": {
+        "next": 100,
+        "evaluated": 1,
+        "skipped": 0,
+        "lastThreshold": 50,
+        "lastRoll": 0.6046396195888519,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 55,
+          "capacity": 66,
+          "nextWave": 2,
+          "food": 1199,
+          "wood": 1144,
+          "treasury": 88,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 13,
+      "population": 60,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 3,
+        "arrivals": 45,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 0,
+      "lottery": {
+        "next": 100,
+        "evaluated": 1,
+        "skipped": 0,
+        "lastThreshold": 50,
+        "lastRoll": 0.6046396195888519,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 60,
+          "capacity": 70,
+          "nextWave": 2,
+          "food": 1273,
+          "wood": 1210,
+          "treasury": 48,
+          "water": 100,
+          "status": "近期工程：議事廳，延伸 4 格支路",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 14,
+      "population": 65,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 4,
+        "arrivals": 49,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 0,
+      "lottery": {
+        "next": 100,
+        "evaluated": 1,
+        "skipped": 0,
+        "lastThreshold": 50,
+        "lastRoll": 0.6046396195888519,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 65,
+          "capacity": 74,
+          "nextWave": 2,
+          "food": 1383,
+          "wood": 1344,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：裁縫店",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 15,
+      "population": 70,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 5,
+        "arrivals": 53,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 0,
+      "lottery": {
+        "next": 100,
+        "evaluated": 1,
+        "skipped": 0,
+        "lastThreshold": 50,
+        "lastRoll": 0.6046396195888519,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 70,
+          "capacity": 82,
+          "nextWave": 2,
+          "food": 1540,
+          "wood": 1447,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：旅館",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 16,
+      "population": 75,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 6,
+        "arrivals": 57,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 0,
+      "lottery": {
+        "next": 100,
+        "evaluated": 1,
+        "skipped": 0,
+        "lastThreshold": 50,
+        "lastRoll": 0.6046396195888519,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 75,
+          "capacity": 86,
+          "nextWave": 2,
+          "food": 1659,
+          "wood": 1597,
+          "treasury": 84,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 17,
+      "population": 80,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 7,
+        "arrivals": 61,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 0,
+      "lottery": {
+        "next": 100,
+        "evaluated": 1,
+        "skipped": 0,
+        "lastThreshold": 50,
+        "lastRoll": 0.6046396195888519,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 80,
+          "capacity": 90,
+          "nextWave": 2,
+          "food": 1711,
+          "wood": 1704,
+          "treasury": 83,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 18,
+      "population": 88,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 7,
+        "arrivals": 69,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 0,
+      "lottery": {
+        "next": 100,
+        "evaluated": 1,
+        "skipped": 0,
+        "lastThreshold": 50,
+        "lastRoll": 0.6046396195888519,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 88,
+          "capacity": 98,
+          "nextWave": 3,
+          "food": 1848,
+          "wood": 1757,
+          "treasury": 61,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 19,
+      "population": 97,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 7,
+        "arrivals": 78,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 0,
+      "lottery": {
+        "next": 100,
+        "evaluated": 1,
+        "skipped": 0,
+        "lastThreshold": 50,
+        "lastRoll": 0.6046396195888519,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 97,
+          "capacity": 106,
+          "nextWave": 3,
+          "food": 2025,
+          "wood": 1898,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：鐵匠鋪",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 20,
+      "population": 106,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 7,
+        "arrivals": 87,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 0,
+      "lottery": {
+        "next": 150,
+        "evaluated": 2,
+        "skipped": 0,
+        "lastThreshold": 100,
+        "lastRoll": 0.3918321330565959,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 106,
+          "capacity": 114,
+          "nextWave": 3,
+          "food": 2165,
+          "wood": 2126,
+          "treasury": 70,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 21,
+      "population": 115,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 7,
+        "arrivals": 96,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 0,
+      "lottery": {
+        "next": 150,
+        "evaluated": 2,
+        "skipped": 0,
+        "lastThreshold": 100,
+        "lastRoll": 0.3918321330565959,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 115,
+          "capacity": 122,
+          "nextWave": 3,
+          "food": 2437,
+          "wood": 2248,
+          "treasury": 75,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 22,
+      "population": 125,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 7,
+        "arrivals": 106,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 0,
+      "lottery": {
+        "next": 150,
+        "evaluated": 2,
+        "skipped": 0,
+        "lastThreshold": 100,
+        "lastRoll": 0.3918321330565959,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 125,
+          "capacity": 134,
+          "nextWave": 4,
+          "food": 2549,
+          "wood": 2086,
+          "treasury": 68,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 23,
+      "population": 134,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 8,
+        "arrivals": 114,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 0,
+      "lottery": {
+        "next": 150,
+        "evaluated": 2,
+        "skipped": 0,
+        "lastThreshold": 100,
+        "lastRoll": 0.3918321330565959,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 134,
+          "capacity": 146,
+          "nextWave": 4,
+          "food": 2848,
+          "wood": 1948,
+          "treasury": 110,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 24,
+      "population": 143,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 9,
+        "arrivals": 122,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 0,
+      "lottery": {
+        "next": 150,
+        "evaluated": 2,
+        "skipped": 0,
+        "lastThreshold": 100,
+        "lastRoll": 0.3918321330565959,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 143,
+          "capacity": 154,
+          "nextWave": 4,
+          "food": 2992,
+          "wood": 1839,
+          "treasury": 109,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 25,
+      "population": 155,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 9,
+        "arrivals": 134,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": {
+        "kind": "influenza",
+        "source": "automatic",
+        "phase": "outbreak"
+      },
+      "eventHistory": 0,
+      "lottery": {
+        "next": 200,
+        "evaluated": 3,
+        "skipped": 0,
+        "lastThreshold": 150,
+        "lastRoll": 0.004566952819004655,
+        "lastOutcome": "triggered"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 155,
+          "capacity": 162,
+          "nextWave": 4,
+          "food": 3161,
+          "wood": 1728,
+          "treasury": 85,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 26,
+      "population": 164,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 10,
+        "arrivals": 142,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": {
+        "kind": "influenza",
+        "source": "automatic",
+        "phase": "outbreak"
+      },
+      "eventHistory": 0,
+      "lottery": {
+        "next": 200,
+        "evaluated": 3,
+        "skipped": 0,
+        "lastThreshold": 150,
+        "lastRoll": 0.004566952819004655,
+        "lastOutcome": "triggered"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 164,
+          "capacity": 174,
+          "nextWave": 5,
+          "food": 3437,
+          "wood": 1504,
+          "treasury": 53,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 27,
+      "population": 179,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 10,
+        "arrivals": 157,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": {
+        "kind": "influenza",
+        "source": "automatic",
+        "phase": "recovery"
+      },
+      "eventHistory": 0,
+      "lottery": {
+        "next": 200,
+        "evaluated": 3,
+        "skipped": 0,
+        "lastThreshold": 150,
+        "lastRoll": 0.004566952819004655,
+        "lastOutcome": "triggered"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 179,
+          "capacity": 186,
+          "nextWave": 5,
+          "food": 3692,
+          "wood": 1297,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 28,
+      "population": 194,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 10,
+        "arrivals": 172,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 200,
+        "evaluated": 3,
+        "skipped": 0,
+        "lastThreshold": 150,
+        "lastRoll": 0.004566952819004655,
+        "lastOutcome": "triggered"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 194,
+          "capacity": 202,
+          "nextWave": 5,
+          "food": 3961,
+          "wood": 1055,
+          "treasury": 68,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 29,
+      "population": 210,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 10,
+        "arrivals": 188,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 250,
+        "evaluated": 3,
+        "skipped": 1,
+        "lastThreshold": 200,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 210,
+          "capacity": 214,
+          "nextWave": 4,
+          "food": 4425,
+          "wood": 791,
+          "treasury": 56,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 30,
+      "population": 228,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 10,
+        "arrivals": 206,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 250,
+        "evaluated": 3,
+        "skipped": 1,
+        "lastThreshold": 200,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 228,
+          "capacity": 234,
+          "nextWave": 6,
+          "food": 4667,
+          "wood": 580,
+          "treasury": 59,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 31,
+      "population": 246,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 10,
+        "arrivals": 224,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 250,
+        "evaluated": 3,
+        "skipped": 1,
+        "lastThreshold": 200,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 246,
+          "capacity": 250,
+          "nextWave": 4,
+          "food": 5049,
+          "wood": 532,
+          "treasury": 69,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 32,
+      "population": 264,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 10,
+        "arrivals": 242,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 300,
+        "evaluated": 3,
+        "skipped": 2,
+        "lastThreshold": 250,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 264,
+          "capacity": 270,
+          "nextWave": 6,
+          "food": 5493,
+          "wood": 457,
+          "treasury": 56,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 33,
+      "population": 282,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 10,
+        "arrivals": 260,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 300,
+        "evaluated": 3,
+        "skipped": 2,
+        "lastThreshold": 250,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 282,
+          "capacity": 428,
+          "nextWave": 6,
+          "food": 5874,
+          "wood": 356,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 34,
+      "population": 296,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 12,
+        "arrivals": 272,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 300,
+        "evaluated": 3,
+        "skipped": 2,
+        "lastThreshold": 250,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 296,
+          "capacity": 428,
+          "nextWave": 6,
+          "food": 6151,
+          "wood": 350,
+          "treasury": 107,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 35,
+      "population": 310,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 14,
+        "arrivals": 284,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 350,
+        "evaluated": 3,
+        "skipped": 3,
+        "lastThreshold": 300,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 310,
+          "capacity": 428,
+          "nextWave": 6,
+          "food": 6451,
+          "wood": 406,
+          "treasury": 128,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 36,
+      "population": 324,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 16,
+        "arrivals": 296,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 350,
+        "evaluated": 3,
+        "skipped": 3,
+        "lastThreshold": 300,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 324,
+          "capacity": 428,
+          "nextWave": 6,
+          "food": 6671,
+          "wood": 726,
+          "treasury": 134,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 37,
+      "population": 337,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 17,
+        "arrivals": 308,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 350,
+        "evaluated": 3,
+        "skipped": 3,
+        "lastThreshold": 300,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 337,
+          "capacity": 428,
+          "nextWave": 6,
+          "food": 7000,
+          "wood": 984,
+          "treasury": 133,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 38,
+      "population": 350,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 18,
+        "arrivals": 320,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 350,
+        "evaluated": 3,
+        "skipped": 3,
+        "lastThreshold": 300,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 350,
+          "capacity": 428,
+          "nextWave": 6,
+          "food": 7105,
+          "wood": 950,
+          "treasury": 64,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 39,
+      "population": 363,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 19,
+        "arrivals": 332,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 8
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 400,
+        "evaluated": 3,
+        "skipped": 4,
+        "lastThreshold": 350,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 363,
+          "capacity": 428,
+          "nextWave": 6,
+          "food": 7394,
+          "wood": 672,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 40,
+      "population": 376,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 20,
+        "arrivals": 344,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 97
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 400,
+        "evaluated": 3,
+        "skipped": 4,
+        "lastThreshold": 350,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 376,
+          "capacity": 428,
+          "nextWave": 6,
+          "food": 7600,
+          "wood": 596,
+          "treasury": 137,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 41,
+      "population": 389,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 21,
+        "arrivals": 356,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 181
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 400,
+        "evaluated": 3,
+        "skipped": 4,
+        "lastThreshold": 350,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 389,
+          "capacity": 428,
+          "nextWave": 6,
+          "food": 7966,
+          "wood": 680,
+          "treasury": 130,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 42,
+      "population": 402,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 22,
+        "arrivals": 368,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 268
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 450,
+        "evaluated": 3,
+        "skipped": 5,
+        "lastThreshold": 400,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 402,
+          "capacity": 428,
+          "nextWave": 6,
+          "food": 8091,
+          "wood": 738,
+          "treasury": 126,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 43,
+      "population": 415,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 23,
+        "arrivals": 380,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 356
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 450,
+        "evaluated": 3,
+        "skipped": 5,
+        "lastThreshold": 400,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 415,
+          "capacity": 428,
+          "nextWave": 6,
+          "food": 8292,
+          "wood": 870,
+          "treasury": 132,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 44,
+      "population": 428,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 24,
+        "arrivals": 392,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 448
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 450,
+        "evaluated": 3,
+        "skipped": 5,
+        "lastThreshold": 400,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 428,
+          "capacity": 440,
+          "nextWave": 6,
+          "food": 8578,
+          "wood": 847,
+          "treasury": 143,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 45,
+      "population": 441,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 25,
+        "arrivals": 404,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 448
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 450,
+        "evaluated": 3,
+        "skipped": 5,
+        "lastThreshold": 400,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 441,
+          "capacity": 452,
+          "nextWave": 6,
+          "food": 8766,
+          "wood": 1006,
+          "treasury": 127,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 46,
+      "population": 454,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 26,
+        "arrivals": 416,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 448
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 500,
+        "evaluated": 3,
+        "skipped": 6,
+        "lastThreshold": 450,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 454,
+          "capacity": 464,
+          "nextWave": 6,
+          "food": 9017,
+          "wood": 1098,
+          "treasury": 136,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 47,
+      "population": 472,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 26,
+        "arrivals": 434,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 458
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 500,
+        "evaluated": 3,
+        "skipped": 6,
+        "lastThreshold": 450,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 472,
+          "capacity": 476,
+          "nextWave": 4,
+          "food": 9264,
+          "wood": 1050,
+          "treasury": 72,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 48,
+      "population": 490,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 26,
+        "arrivals": 452,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 468
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 500,
+        "evaluated": 3,
+        "skipped": 6,
+        "lastThreshold": 450,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 490,
+          "capacity": 494,
+          "nextWave": 4,
+          "food": 9717,
+          "wood": 991,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 49,
+      "population": 504,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 28,
+        "arrivals": 464,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 478
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 550,
+        "evaluated": 3,
+        "skipped": 7,
+        "lastThreshold": 500,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 504,
+          "capacity": 506,
+          "nextWave": 2,
+          "food": 9980,
+          "wood": 750,
+          "treasury": 113,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 50,
+      "population": 518,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 30,
+        "arrivals": 476,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 488
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 550,
+        "evaluated": 3,
+        "skipped": 7,
+        "lastThreshold": 500,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 518,
+          "capacity": 524,
+          "nextWave": 6,
+          "food": 10231,
+          "wood": 833,
+          "treasury": 39,
+          "water": 90.8125,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 51,
+      "population": 532,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 32,
+        "arrivals": 488,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 498
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 550,
+        "evaluated": 3,
+        "skipped": 7,
+        "lastThreshold": 500,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 532,
+          "capacity": 536,
+          "nextWave": 4,
+          "food": 10481,
+          "wood": 794,
+          "treasury": 112,
+          "water": 63.8125,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 52,
+      "population": 546,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 34,
+        "arrivals": 500,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 508
+      },
+      "health": 99.28348264235758,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 550,
+        "evaluated": 3,
+        "skipped": 7,
+        "lastThreshold": 500,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 546,
+          "capacity": 548,
+          "nextWave": 2,
+          "food": 10698,
+          "wood": 411,
+          "treasury": 118,
+          "water": 36.8125,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 53,
+      "population": 558,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 36,
+        "arrivals": 510,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 639
+      },
+      "health": 95.91024114125128,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 600,
+        "evaluated": 3,
+        "skipped": 8,
+        "lastThreshold": 550,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 558,
+          "capacity": 560,
+          "nextWave": 2,
+          "food": 10970,
+          "wood": 126,
+          "treasury": 108,
+          "water": 9.8125,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 54,
+      "population": 566,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 36,
+        "arrivals": 518,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 761
+      },
+      "health": 86.89273508271756,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 600,
+        "evaluated": 3,
+        "skipped": 8,
+        "lastThreshold": 550,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 566,
+          "capacity": 566,
+          "nextWave": 0,
+          "food": 11138,
+          "wood": 4,
+          "treasury": 116,
+          "water": 0,
+          "status": "等待建材：需 8 木材",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 55,
+      "population": 566,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 36,
+        "arrivals": 518,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 883
+      },
+      "health": 76.13152483536737,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 600,
+        "evaluated": 3,
+        "skipped": 8,
+        "lastThreshold": 550,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 566,
+          "capacity": 566,
+          "nextWave": 0,
+          "food": 11256,
+          "wood": 4,
+          "treasury": 108,
+          "water": 0,
+          "status": "等待建材：需 8 木材",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 56,
+      "population": 566,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 36,
+        "arrivals": 518,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 988
+      },
+      "health": 65.75064144314103,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 600,
+        "evaluated": 3,
+        "skipped": 8,
+        "lastThreshold": 550,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 566,
+          "capacity": 566,
+          "nextWave": 0,
+          "food": 11520,
+          "wood": 4,
+          "treasury": 58,
+          "water": 0,
+          "status": "等待建材：需 8 木材",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 57,
+      "population": 566,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 36,
+        "arrivals": 518,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 12,
+        "lessons": 1081
+      },
+      "health": 55.49831812158611,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 600,
+        "evaluated": 3,
+        "skipped": 8,
+        "lastThreshold": 550,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 566,
+          "capacity": 566,
+          "nextWave": 0,
+          "food": 11520,
+          "wood": 4,
+          "treasury": 53,
+          "water": 0,
+          "status": "等待建材：需 8 木材",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 58,
+      "population": 566,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 36,
+        "arrivals": 518,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 22,
+        "lessons": 1122
+      },
+      "health": 44.06457759797535,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 600,
+        "evaluated": 3,
+        "skipped": 8,
+        "lastThreshold": 550,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 566,
+          "capacity": 566,
+          "nextWave": 0,
+          "food": 11394,
+          "wood": 4,
+          "treasury": 32,
+          "water": 0,
+          "status": "等待建材：需 8 木材",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 59,
+      "population": 566,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 36,
+        "arrivals": 521,
+        "departures": 3,
+        "retired": 0,
+        "treatments": 40,
+        "lessons": 1148
+      },
+      "health": 33.87697816615707,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 600,
+        "evaluated": 3,
+        "skipped": 8,
+        "lastThreshold": 550,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 566,
+          "capacity": 566,
+          "nextWave": 0,
+          "food": 11466,
+          "wood": 4,
+          "treasury": 0,
+          "water": 0,
+          "status": "等待建材：需 8 木材",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 60,
+      "population": 516,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 37,
+        "arrivals": 521,
+        "departures": 54,
+        "retired": 0,
+        "treatments": 49,
+        "lessons": 1171
+      },
+      "health": 25.990674088265255,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 600,
+        "evaluated": 3,
+        "skipped": 8,
+        "lastThreshold": 550,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 516,
+          "capacity": 566,
+          "nextWave": 6,
+          "food": 11506,
+          "wood": 4,
+          "treasury": 25,
+          "water": 3.0625,
+          "status": "等待建材：需 8 木材",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 61,
+      "population": 520,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 37,
+        "arrivals": 539,
+        "departures": 68,
+        "retired": 0,
+        "treatments": 65,
+        "lessons": 1196
+      },
+      "health": 23.554584680943048,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 600,
+        "evaluated": 3,
+        "skipped": 8,
+        "lastThreshold": 550,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 520,
+          "capacity": 566,
+          "nextWave": 6,
+          "food": 10832,
+          "wood": 22,
+          "treasury": 0,
+          "water": 19.208333333333336,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 62,
+      "population": 536,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 37,
+        "arrivals": 557,
+        "departures": 70,
+        "retired": 0,
+        "treatments": 76,
+        "lessons": 1226
+      },
+      "health": 29.961444305460354,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 600,
+        "evaluated": 3,
+        "skipped": 8,
+        "lastThreshold": 550,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 536,
+          "capacity": 566,
+          "nextWave": 6,
+          "food": 10900,
+          "wood": 4,
+          "treasury": 0,
+          "water": 49.20833333333346,
+          "status": "等待建材：需 8 木材",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 63,
+      "population": 549,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 38,
+        "arrivals": 569,
+        "departures": 70,
+        "retired": 0,
+        "treatments": 90,
+        "lessons": 1275
+      },
+      "health": 44.581201306092765,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 600,
+        "evaluated": 3,
+        "skipped": 8,
+        "lastThreshold": 550,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 549,
+          "capacity": 566,
+          "nextWave": 6,
+          "food": 11196,
+          "wood": 66,
+          "treasury": 2,
+          "water": 72.06250000000017,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 64,
+      "population": 562,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 39,
+        "arrivals": 581,
+        "departures": 70,
+        "retired": 0,
+        "treatments": 101,
+        "lessons": 1352
+      },
+      "health": 59.29809851180743,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 600,
+        "evaluated": 3,
+        "skipped": 8,
+        "lastThreshold": 550,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 562,
+          "capacity": 570,
+          "nextWave": 6,
+          "food": 11430,
+          "wood": 70,
+          "treasury": 2,
+          "water": 81.06250000000017,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 65,
+      "population": 576,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 41,
+        "arrivals": 593,
+        "departures": 70,
+        "retired": 0,
+        "treatments": 116,
+        "lessons": 1443
+      },
+      "health": 73.1186038904662,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 600,
+        "evaluated": 3,
+        "skipped": 8,
+        "lastThreshold": 550,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 576,
+          "capacity": 580,
+          "nextWave": 4,
+          "food": 11664,
+          "wood": 98,
+          "treasury": 2,
+          "water": 90.06250000000017,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 66,
+      "population": 590,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 43,
+        "arrivals": 605,
+        "departures": 70,
+        "retired": 0,
+        "treatments": 127,
+        "lessons": 1571
+      },
+      "health": 84.86310960130889,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 600,
+        "evaluated": 3,
+        "skipped": 8,
+        "lastThreshold": 550,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 590,
+          "capacity": 592,
+          "nextWave": 2,
+          "food": 11928,
+          "wood": 0,
+          "treasury": 2,
+          "water": 99.06250000000017,
+          "status": "等待建材：需 8 木材",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 67,
+      "population": 602,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 45,
+        "arrivals": 615,
+        "departures": 70,
+        "retired": 0,
+        "treatments": 132,
+        "lessons": 1729
+      },
+      "health": 93.48677168906623,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 650,
+        "evaluated": 4,
+        "skipped": 8,
+        "lastThreshold": 600,
+        "lastRoll": 0.5691567691974342,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 602,
+          "capacity": 604,
+          "nextWave": 2,
+          "food": 11992,
+          "wood": 1,
+          "treasury": 0,
+          "water": 100,
+          "status": "等待建材：需 8 木材",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 68,
+      "population": 604,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 45,
+        "arrivals": 617,
+        "departures": 70,
+        "retired": 0,
+        "treatments": 132,
+        "lessons": 1881
+      },
+      "health": 98.54003268926833,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 650,
+        "evaluated": 4,
+        "skipped": 8,
+        "lastThreshold": 600,
+        "lastRoll": 0.5691567691974342,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 604,
+          "capacity": 604,
+          "nextWave": 0,
+          "food": 12139,
+          "wood": 1,
+          "treasury": 43,
+          "water": 100,
+          "status": "等待建材：需 8 木材",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 69,
+      "population": 606,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 45,
+        "arrivals": 619,
+        "departures": 70,
+        "retired": 0,
+        "treatments": 132,
+        "lessons": 2027
+      },
+      "health": 99.95875542866784,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 650,
+        "evaluated": 4,
+        "skipped": 8,
+        "lastThreshold": 600,
+        "lastRoll": 0.5691567691974342,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 606,
+          "capacity": 606,
+          "nextWave": 0,
+          "food": 12188,
+          "wood": 3,
+          "treasury": 44,
+          "water": 100,
+          "status": "等待建材：需 8 木材",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 70,
+      "population": 610,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 45,
+        "arrivals": 623,
+        "departures": 70,
+        "retired": 0,
+        "treatments": 132,
+        "lessons": 2183
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 650,
+        "evaluated": 4,
+        "skipped": 8,
+        "lastThreshold": 600,
+        "lastRoll": 0.5691567691974342,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 610,
+          "capacity": 610,
+          "nextWave": 0,
+          "food": 12234,
+          "wood": 3,
+          "treasury": 46,
+          "water": 100,
+          "status": "等待建材：需 8 木材",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 71,
+      "population": 616,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 47,
+        "arrivals": 627,
+        "departures": 70,
+        "retired": 0,
+        "treatments": 132,
+        "lessons": 2349
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 650,
+        "evaluated": 4,
+        "skipped": 8,
+        "lastThreshold": 600,
+        "lastRoll": 0.5691567691974342,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 616,
+          "capacity": 616,
+          "nextWave": 0,
+          "food": 12335,
+          "wood": 15,
+          "treasury": 38,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 72,
+      "population": 626,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 49,
+        "arrivals": 635,
+        "departures": 70,
+        "retired": 0,
+        "treatments": 132,
+        "lessons": 2369
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 650,
+        "evaluated": 4,
+        "skipped": 8,
+        "lastThreshold": 600,
+        "lastRoll": 0.5691567691974342,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 626,
+          "capacity": 626,
+          "nextWave": 0,
+          "food": 12235,
+          "wood": 17,
+          "treasury": 28,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 73,
+      "population": 634,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 49,
+        "arrivals": 643,
+        "departures": 70,
+        "retired": 0,
+        "treatments": 132,
+        "lessons": 2390
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 650,
+        "evaluated": 4,
+        "skipped": 8,
+        "lastThreshold": 600,
+        "lastRoll": 0.5691567691974342,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 634,
+          "capacity": 634,
+          "nextWave": 0,
+          "food": 12427,
+          "wood": 1,
+          "treasury": 25,
+          "water": 100,
+          "status": "等待建材：需 8 木材",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 74,
+      "population": 640,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 49,
+        "arrivals": 649,
+        "departures": 70,
+        "retired": 0,
+        "treatments": 132,
+        "lessons": 2411
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 650,
+        "evaluated": 4,
+        "skipped": 8,
+        "lastThreshold": 600,
+        "lastRoll": 0.5691567691974342,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 640,
+          "capacity": 640,
+          "nextWave": 0,
+          "food": 12610,
+          "wood": 7,
+          "treasury": 26,
+          "water": 100,
+          "status": "等待建材：需 8 木材",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 75,
+      "population": 648,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 49,
+        "arrivals": 657,
+        "departures": 70,
+        "retired": 0,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 650,
+        "evaluated": 4,
+        "skipped": 8,
+        "lastThreshold": 600,
+        "lastRoll": 0.5691567691974342,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 648,
+          "capacity": 648,
+          "nextWave": 0,
+          "food": 12690,
+          "wood": 7,
+          "treasury": 22,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 76,
+      "population": 658,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 51,
+        "arrivals": 665,
+        "departures": 70,
+        "retired": 0,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 700,
+        "evaluated": 5,
+        "skipped": 8,
+        "lastThreshold": 650,
+        "lastRoll": 0.7143564694561064,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 658,
+          "capacity": 660,
+          "nextWave": 2,
+          "food": 12824,
+          "wood": 3,
+          "treasury": 21,
+          "water": 100,
+          "status": "等待建材：需 8 木材",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 77,
+      "population": 662,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 53,
+        "arrivals": 667,
+        "departures": 70,
+        "retired": 0,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 700,
+        "evaluated": 5,
+        "skipped": 8,
+        "lastThreshold": 650,
+        "lastRoll": 0.7143564694561064,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 662,
+          "capacity": 662,
+          "nextWave": 0,
+          "food": 12915,
+          "wood": 5,
+          "treasury": 22,
+          "water": 100,
+          "status": "等待建材：需 8 木材",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 78,
+      "population": 666,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 53,
+        "arrivals": 671,
+        "departures": 70,
+        "retired": 1,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 700,
+        "evaluated": 5,
+        "skipped": 8,
+        "lastThreshold": 650,
+        "lastRoll": 0.7143564694561064,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 666,
+          "capacity": 666,
+          "nextWave": 0,
+          "food": 13060,
+          "wood": 1,
+          "treasury": 26,
+          "water": 100,
+          "status": "等待建材：需 8 木材",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 79,
+      "population": 676,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 55,
+        "arrivals": 679,
+        "departures": 70,
+        "retired": 2,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 700,
+        "evaluated": 5,
+        "skipped": 8,
+        "lastThreshold": 650,
+        "lastRoll": 0.7143564694561064,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 676,
+          "capacity": 678,
+          "nextWave": 2,
+          "food": 13175,
+          "wood": 79,
+          "treasury": 22,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 80,
+      "population": 686,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 55,
+        "arrivals": 689,
+        "departures": 70,
+        "retired": 2,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 700,
+        "evaluated": 5,
+        "skipped": 8,
+        "lastThreshold": 650,
+        "lastRoll": 0.7143564694561064,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 686,
+          "capacity": 686,
+          "nextWave": 0,
+          "food": 13355,
+          "wood": 235,
+          "treasury": 20,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 81,
+      "population": 686,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 55,
+        "arrivals": 689,
+        "departures": 70,
+        "retired": 2,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 99.99985422740524,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 700,
+        "evaluated": 5,
+        "skipped": 8,
+        "lastThreshold": 650,
+        "lastRoll": 0.7143564694561064,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 686,
+          "capacity": 686,
+          "nextWave": 0,
+          "food": 13319,
+          "wood": 436,
+          "treasury": 20,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 82,
+      "population": 686,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 55,
+        "arrivals": 689,
+        "departures": 70,
+        "retired": 2,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 99.99963556851311,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 700,
+        "evaluated": 5,
+        "skipped": 8,
+        "lastThreshold": 650,
+        "lastRoll": 0.7143564694561064,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 686,
+          "capacity": 686,
+          "nextWave": 0,
+          "food": 13418,
+          "wood": 417,
+          "treasury": 17,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 83,
+      "population": 686,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 55,
+        "arrivals": 689,
+        "departures": 70,
+        "retired": 4,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 99.99912536443148,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 700,
+        "evaluated": 5,
+        "skipped": 8,
+        "lastThreshold": 650,
+        "lastRoll": 0.7143564694561064,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 686,
+          "capacity": 686,
+          "nextWave": 0,
+          "food": 13449,
+          "wood": 363,
+          "treasury": 17,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 84,
+      "population": 686,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 689,
+        "departures": 70,
+        "retired": 5,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 99.99704810495628,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 700,
+        "evaluated": 5,
+        "skipped": 8,
+        "lastThreshold": 650,
+        "lastRoll": 0.7143564694561064,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 686,
+          "capacity": 692,
+          "nextWave": 6,
+          "food": 13443,
+          "wood": 312,
+          "treasury": 14,
+          "water": 100,
+          "status": "原城住宅區向南延伸；新增住宅及實際付費支路",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 85,
+      "population": 704,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 707,
+        "departures": 70,
+        "retired": 5,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 99.99601562500001,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 700,
+        "evaluated": 5,
+        "skipped": 8,
+        "lastThreshold": 650,
+        "lastRoll": 0.7143564694561064,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 704,
+          "capacity": 704,
+          "nextWave": 0,
+          "food": 13549,
+          "wood": 3,
+          "treasury": 0,
+          "water": 100,
+          "status": "等待建材：需 8 木材",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 86,
+      "population": 704,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 707,
+        "departures": 70,
+        "retired": 5,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 99.99676136363637,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 750,
+        "evaluated": 6,
+        "skipped": 8,
+        "lastThreshold": 700,
+        "lastRoll": 0.2004558469634503,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 704,
+          "capacity": 704,
+          "nextWave": 0,
+          "food": 13887,
+          "wood": 3,
+          "treasury": 11,
+          "water": 100,
+          "status": "等待建材：需 8 木材",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 87,
+      "population": 704,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 707,
+        "departures": 70,
+        "retired": 6,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 99.99768465909091,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 750,
+        "evaluated": 6,
+        "skipped": 8,
+        "lastThreshold": 700,
+        "lastRoll": 0.2004558469634503,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 704,
+          "capacity": 704,
+          "nextWave": 0,
+          "food": 13744,
+          "wood": 3,
+          "treasury": 11,
+          "water": 100,
+          "status": "等待建材：需 8 木材",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 88,
+      "population": 704,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 707,
+        "departures": 70,
+        "retired": 7,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 99.9997940340909,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 750,
+        "evaluated": 6,
+        "skipped": 8,
+        "lastThreshold": 700,
+        "lastRoll": 0.2004558469634503,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 704,
+          "capacity": 704,
+          "nextWave": 0,
+          "food": 13763,
+          "wood": 3,
+          "treasury": 10,
+          "water": 100,
+          "status": "等待建材：需 8 木材",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 89,
+      "population": 704,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 707,
+        "departures": 70,
+        "retired": 9,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 99.99996448863637,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 750,
+        "evaluated": 6,
+        "skipped": 8,
+        "lastThreshold": 700,
+        "lastRoll": 0.2004558469634503,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 704,
+          "capacity": 704,
+          "nextWave": 0,
+          "food": 13736,
+          "wood": 3,
+          "treasury": 14,
+          "water": 100,
+          "status": "等待建材：需 8 木材",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 90,
+      "population": 704,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 707,
+        "departures": 70,
+        "retired": 10,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 97.64147017045435,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 750,
+        "evaluated": 6,
+        "skipped": 8,
+        "lastThreshold": 700,
+        "lastRoll": 0.2004558469634503,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 704,
+          "capacity": 704,
+          "nextWave": 0,
+          "food": 14054,
+          "wood": 3,
+          "treasury": 15,
+          "water": 100,
+          "status": "等待建材：需 8 木材",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 91,
+      "population": 716,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 719,
+        "departures": 70,
+        "retired": 13,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 96.7706354748599,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 750,
+        "evaluated": 6,
+        "skipped": 8,
+        "lastThreshold": 700,
+        "lastRoll": 0.2004558469634503,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 716,
+          "capacity": 716,
+          "nextWave": 0,
+          "food": 14021,
+          "wood": 17,
+          "treasury": 17,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 92,
+      "population": 724,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 727,
+        "departures": 70,
+        "retired": 14,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 94.52353591160083,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 750,
+        "evaluated": 6,
+        "skipped": 8,
+        "lastThreshold": 700,
+        "lastRoll": 0.2004558469634503,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 724,
+          "capacity": 724,
+          "nextWave": 0,
+          "food": 14460,
+          "wood": 0,
+          "treasury": 18,
+          "water": 100,
+          "status": "等待建材：需 8 木材",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 93,
+      "population": 740,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 743,
+        "departures": 70,
+        "retired": 16,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 92.252695945944,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 750,
+        "evaluated": 6,
+        "skipped": 8,
+        "lastThreshold": 700,
+        "lastRoll": 0.2004558469634503,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 740,
+          "capacity": 740,
+          "nextWave": 0,
+          "food": 14336,
+          "wood": 6,
+          "treasury": 0,
+          "water": 100,
+          "status": "等待建材：需 8 木材",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 94,
+      "population": 756,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 759,
+        "departures": 70,
+        "retired": 17,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 89.9994973544947,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 800,
+        "evaluated": 7,
+        "skipped": 8,
+        "lastThreshold": 750,
+        "lastRoll": 0.8849901119247079,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 756,
+          "capacity": 756,
+          "nextWave": 0,
+          "food": 14732,
+          "wood": 1,
+          "treasury": 0,
+          "water": 100,
+          "status": "等待建材：需 8 木材",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 95,
+      "population": 760,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 763,
+        "departures": 70,
+        "retired": 20,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 87.81376973683874,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 800,
+        "evaluated": 7,
+        "skipped": 8,
+        "lastThreshold": 750,
+        "lastRoll": 0.8849901119247079,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 760,
+          "capacity": 760,
+          "nextWave": 0,
+          "food": 15172,
+          "wood": 3,
+          "treasury": 24,
+          "water": 100,
+          "status": "等待建材：需 8 木材",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 96,
+      "population": 770,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 773,
+        "departures": 70,
+        "retired": 21,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 85.85224675324285,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 800,
+        "evaluated": 7,
+        "skipped": 8,
+        "lastThreshold": 750,
+        "lastRoll": 0.8849901119247079,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 770,
+          "capacity": 776,
+          "nextWave": 6,
+          "food": 15212,
+          "wood": 50,
+          "treasury": 7,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 97,
+      "population": 788,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 791,
+        "departures": 70,
+        "retired": 21,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 84.03156091370111,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 800,
+        "evaluated": 7,
+        "skipped": 8,
+        "lastThreshold": 750,
+        "lastRoll": 0.8849901119247079,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 788,
+          "capacity": 794,
+          "nextWave": 6,
+          "food": 15152,
+          "wood": 2328,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 98,
+      "population": 806,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 809,
+        "departures": 70,
+        "retired": 21,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 82.33913151364244,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 850,
+        "evaluated": 8,
+        "skipped": 8,
+        "lastThreshold": 800,
+        "lastRoll": 0.5926570151932538,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 806,
+          "capacity": 812,
+          "nextWave": 6,
+          "food": 15908,
+          "wood": 4424,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 99,
+      "population": 824,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 827,
+        "departures": 70,
+        "retired": 25,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 80.74657160193611,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 850,
+        "evaluated": 8,
+        "skipped": 8,
+        "lastThreshold": 800,
+        "lastRoll": 0.5926570151932538,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 824,
+          "capacity": 830,
+          "nextWave": 6,
+          "food": 16241,
+          "wood": 5459,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 100,
+      "population": 842,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 845,
+        "departures": 70,
+        "retired": 29,
+        "treatments": 132,
+        "lessons": 2449
+      },
+      "health": 79.20926959619335,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 850,
+        "evaluated": 8,
+        "skipped": 8,
+        "lastThreshold": 800,
+        "lastRoll": 0.5926570151932538,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 842,
+          "capacity": 848,
+          "nextWave": 6,
+          "food": 16581,
+          "wood": 5388,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 101,
+      "population": 860,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 863,
+        "departures": 70,
+        "retired": 30,
+        "treatments": 135,
+        "lessons": 2461
+      },
+      "health": 77.83920542634978,
+      "hungry": 0,
+      "ill": 2,
+      "event": {
+        "kind": "influenza",
+        "source": "automatic",
+        "phase": "outbreak"
+      },
+      "eventHistory": 1,
+      "lottery": {
+        "next": 900,
+        "evaluated": 9,
+        "skipped": 8,
+        "lastThreshold": 850,
+        "lastRoll": 0.049120633164420724,
+        "lastOutcome": "triggered"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 860,
+          "capacity": 866,
+          "nextWave": 6,
+          "food": 17120,
+          "wood": 5211,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 102,
+      "population": 878,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 881,
+        "departures": 70,
+        "retired": 35,
+        "treatments": 137,
+        "lessons": 2461
+      },
+      "health": 76.48643318146584,
+      "hungry": 0,
+      "ill": 7,
+      "event": {
+        "kind": "influenza",
+        "source": "automatic",
+        "phase": "outbreak"
+      },
+      "eventHistory": 1,
+      "lottery": {
+        "next": 900,
+        "evaluated": 9,
+        "skipped": 8,
+        "lastThreshold": 850,
+        "lastRoll": 0.049120633164420724,
+        "lastOutcome": "triggered"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 878,
+          "capacity": 884,
+          "nextWave": 6,
+          "food": 17384,
+          "wood": 5261,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 103,
+      "population": 896,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 899,
+        "departures": 70,
+        "retired": 38,
+        "treatments": 149,
+        "lessons": 2634
+      },
+      "health": 75.40194196427818,
+      "hungry": 0,
+      "ill": 0,
+      "event": {
+        "kind": "influenza",
+        "source": "automatic",
+        "phase": "recovery"
+      },
+      "eventHistory": 1,
+      "lottery": {
+        "next": 900,
+        "evaluated": 9,
+        "skipped": 8,
+        "lastThreshold": 850,
+        "lastRoll": 0.049120633164420724,
+        "lastOutcome": "triggered"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 896,
+          "capacity": 902,
+          "nextWave": 6,
+          "food": 17494,
+          "wood": 5310,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 104,
+      "population": 914,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 917,
+        "departures": 70,
+        "retired": 40,
+        "treatments": 161,
+        "lessons": 2806
+      },
+      "health": 74.30380196935762,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 950,
+        "evaluated": 9,
+        "skipped": 9,
+        "lastThreshold": 900,
+        "lastRoll": null,
+        "lastOutcome": "active"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 914,
+          "capacity": 920,
+          "nextWave": 6,
+          "food": 17827,
+          "wood": 5051,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 105,
+      "population": 932,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 935,
+        "departures": 70,
+        "retired": 44,
+        "treatments": 176,
+        "lessons": 2979
+      },
+      "health": 73.41077253218079,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 950,
+        "evaluated": 9,
+        "skipped": 9,
+        "lastThreshold": 900,
+        "lastRoll": null,
+        "lastOutcome": "active"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 932,
+          "capacity": 938,
+          "nextWave": 6,
+          "food": 18608,
+          "wood": 5057,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 106,
+      "population": 950,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 953,
+        "departures": 70,
+        "retired": 47,
+        "treatments": 189,
+        "lessons": 3152
+      },
+      "health": 72.36041052630758,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 950,
+        "evaluated": 9,
+        "skipped": 9,
+        "lastThreshold": 900,
+        "lastRoll": null,
+        "lastOutcome": "active"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 950,
+          "capacity": 962,
+          "nextWave": 6,
+          "food": 18980,
+          "wood": 5028,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 107,
+      "population": 968,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 971,
+        "departures": 70,
+        "retired": 49,
+        "treatments": 204,
+        "lessons": 3316
+      },
+      "health": 71.38758780990887,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1000,
+        "evaluated": 9,
+        "skipped": 10,
+        "lastThreshold": 950,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 968,
+          "capacity": 974,
+          "nextWave": 6,
+          "food": 19352,
+          "wood": 5115,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 108,
+      "population": 986,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 989,
+        "departures": 70,
+        "retired": 54,
+        "treatments": 218,
+        "lessons": 3474
+      },
+      "health": 70.47673935090424,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1000,
+        "evaluated": 9,
+        "skipped": 10,
+        "lastThreshold": 950,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 986,
+          "capacity": 992,
+          "nextWave": 6,
+          "food": 19724,
+          "wood": 5069,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 109,
+      "population": 1004,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 1007,
+        "departures": 70,
+        "retired": 58,
+        "treatments": 231,
+        "lessons": 3635
+      },
+      "health": 69.46806274899514,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1000,
+        "evaluated": 9,
+        "skipped": 10,
+        "lastThreshold": 950,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1004,
+          "capacity": 1010,
+          "nextWave": 6,
+          "food": 20096,
+          "wood": 5048,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 110,
+      "population": 1022,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 1025,
+        "departures": 70,
+        "retired": 60,
+        "treatments": 247,
+        "lessons": 3797
+      },
+      "health": 68.4953571428481,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1050,
+        "evaluated": 9,
+        "skipped": 11,
+        "lastThreshold": 1000,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1022,
+          "capacity": 1028,
+          "nextWave": 6,
+          "food": 20456,
+          "wood": 4876,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 111,
+      "population": 1040,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 1043,
+        "departures": 70,
+        "retired": 62,
+        "treatments": 261,
+        "lessons": 3956
+      },
+      "health": 67.48174519229863,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1050,
+        "evaluated": 9,
+        "skipped": 11,
+        "lastThreshold": 1000,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1040,
+          "capacity": 1046,
+          "nextWave": 6,
+          "food": 20828,
+          "wood": 4901,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 112,
+      "population": 1054,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 57,
+        "arrivals": 1055,
+        "departures": 70,
+        "retired": 65,
+        "treatments": 277,
+        "lessons": 4121
+      },
+      "health": 66.22707779885206,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1100,
+        "evaluated": 9,
+        "skipped": 12,
+        "lastThreshold": 1050,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1054,
+          "capacity": 1062,
+          "nextWave": 6,
+          "food": 21196,
+          "wood": 4638,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 113,
+      "population": 1068,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 59,
+        "arrivals": 1067,
+        "departures": 70,
+        "retired": 73,
+        "treatments": 292,
+        "lessons": 4288
+      },
+      "health": 64.98222846440983,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1100,
+        "evaluated": 9,
+        "skipped": 12,
+        "lastThreshold": 1050,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1068,
+          "capacity": 1072,
+          "nextWave": 4,
+          "food": 21460,
+          "wood": 3823,
+          "treasury": 2,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 114,
+      "population": 1077,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 60,
+        "arrivals": 1079,
+        "departures": 74,
+        "retired": 78,
+        "treatments": 310,
+        "lessons": 4450
+      },
+      "health": 64.17353296192144,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1100,
+        "evaluated": 9,
+        "skipped": 12,
+        "lastThreshold": 1050,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1077,
+          "capacity": 1084,
+          "nextWave": 6,
+          "food": 21640,
+          "wood": 3583,
+          "treasury": 2,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 115,
+      "population": 1089,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 61,
+        "arrivals": 1091,
+        "departures": 75,
+        "retired": 86,
+        "treatments": 326,
+        "lessons": 4620
+      },
+      "health": 63.02225895315805,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1100,
+        "evaluated": 9,
+        "skipped": 12,
+        "lastThreshold": 1050,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1089,
+          "capacity": 1096,
+          "nextWave": 6,
+          "food": 21727,
+          "wood": 3731,
+          "treasury": 2,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 116,
+      "population": 1106,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 61,
+        "arrivals": 1109,
+        "departures": 76,
+        "retired": 92,
+        "treatments": 343,
+        "lessons": 4789
+      },
+      "health": 61.98428119347989,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1150,
+        "evaluated": 9,
+        "skipped": 13,
+        "lastThreshold": 1100,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1106,
+          "capacity": 1108,
+          "nextWave": 2,
+          "food": 22064,
+          "wood": 3489,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 117,
+      "population": 1113,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 62,
+        "arrivals": 1119,
+        "departures": 80,
+        "retired": 99,
+        "treatments": 363,
+        "lessons": 4946
+      },
+      "health": 61.108436657671575,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1150,
+        "evaluated": 9,
+        "skipped": 13,
+        "lastThreshold": 1100,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1113,
+          "capacity": 1120,
+          "nextWave": 6,
+          "food": 22323,
+          "wood": 3245,
+          "treasury": 2,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 118,
+      "population": 1122,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 63,
+        "arrivals": 1131,
+        "departures": 84,
+        "retired": 102,
+        "treatments": 379,
+        "lessons": 5106
+      },
+      "health": 60.12707219250282,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1150,
+        "evaluated": 9,
+        "skipped": 13,
+        "lastThreshold": 1100,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1122,
+          "capacity": 1132,
+          "nextWave": 6,
+          "food": 22484,
+          "wood": 3005,
+          "treasury": 2,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 119,
+      "population": 1124,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 64,
+        "arrivals": 1143,
+        "departures": 95,
+        "retired": 105,
+        "treatments": 397,
+        "lessons": 5272
+      },
+      "health": 59.489177046252465,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1150,
+        "evaluated": 9,
+        "skipped": 13,
+        "lastThreshold": 1100,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1124,
+          "capacity": 1136,
+          "nextWave": 6,
+          "food": 22661,
+          "wood": 2889,
+          "treasury": 2,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 120,
+      "population": 1137,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 65,
+        "arrivals": 1155,
+        "departures": 95,
+        "retired": 110,
+        "treatments": 411,
+        "lessons": 5431
+      },
+      "health": 63.29008795073666,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1150,
+        "evaluated": 9,
+        "skipped": 13,
+        "lastThreshold": 1100,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1137,
+          "capacity": 1144,
+          "nextWave": 6,
+          "food": 22708,
+          "wood": 2707,
+          "treasury": 2,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 121,
+      "population": 1150,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 66,
+        "arrivals": 1167,
+        "departures": 95,
+        "retired": 119,
+        "treatments": 422,
+        "lessons": 5549
+      },
+      "health": 77.9594521739056,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1150,
+        "evaluated": 9,
+        "skipped": 13,
+        "lastThreshold": 1100,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1150,
+          "capacity": 1156,
+          "nextWave": 6,
+          "food": 22357,
+          "wood": 2535,
+          "treasury": 2,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 122,
+      "population": 1160,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 66,
+        "arrivals": 1177,
+        "departures": 95,
+        "retired": 125,
+        "treatments": 438,
+        "lessons": 5678
+      },
+      "health": 85.64840086206561,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1200,
+        "evaluated": 9,
+        "skipped": 14,
+        "lastThreshold": 1150,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1160,
+          "capacity": 1160,
+          "nextWave": 0,
+          "food": 22504,
+          "wood": 2535,
+          "treasury": 2,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 123,
+      "population": 1160,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 66,
+        "arrivals": 1177,
+        "departures": 95,
+        "retired": 137,
+        "treatments": 454,
+        "lessons": 5822
+      },
+      "health": 91.2905043103423,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1200,
+        "evaluated": 9,
+        "skipped": 14,
+        "lastThreshold": 1150,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1160,
+          "capacity": 1160,
+          "nextWave": 0,
+          "food": 22573,
+          "wood": 2623,
+          "treasury": 2,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 124,
+      "population": 1160,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 66,
+        "arrivals": 1177,
+        "departures": 95,
+        "retired": 142,
+        "treatments": 459,
+        "lessons": 5966
+      },
+      "health": 95.20489224137766,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1200,
+        "evaluated": 9,
+        "skipped": 14,
+        "lastThreshold": 1150,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1160,
+          "capacity": 1160,
+          "nextWave": 0,
+          "food": 22696,
+          "wood": 2705,
+          "treasury": 39,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 125,
+      "population": 1160,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 66,
+        "arrivals": 1177,
+        "departures": 95,
+        "retired": 149,
+        "treatments": 461,
+        "lessons": 6106
+      },
+      "health": 97.9926163793093,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1200,
+        "evaluated": 9,
+        "skipped": 14,
+        "lastThreshold": 1150,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1160,
+          "capacity": 1160,
+          "nextWave": 0,
+          "food": 22484,
+          "wood": 2857,
+          "treasury": 38,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsedDays": 126,
+      "population": 1160,
+      "width": 96,
+      "height": 64,
+      "census": {
+        "births": 66,
+        "arrivals": 1177,
+        "departures": 95,
+        "retired": 157,
+        "treatments": 461,
+        "lessons": 6113
+      },
+      "health": 99.22223275862034,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1200,
+        "evaluated": 9,
+        "skipped": 14,
+        "lastThreshold": 1150,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1160,
+          "capacity": 1166,
+          "nextWave": 6,
+          "food": 22485,
+          "wood": 3083,
+          "treasury": 38,
+          "water": 100,
+          "status": "原城住宅區向東延伸；新增住宅及實際付費支路",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 127,
+      "population": 1178,
+      "width": 96,
+      "height": 64,
+      "census": {
+        "births": 66,
+        "arrivals": 1195,
+        "departures": 95,
+        "retired": 164,
+        "treatments": 461,
+        "lessons": 6118
+      },
+      "health": 99.60851443123923,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1200,
+        "evaluated": 9,
+        "skipped": 14,
+        "lastThreshold": 1150,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1178,
+          "capacity": 1184,
+          "nextWave": 6,
+          "food": 22626,
+          "wood": 5744,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 128,
+      "population": 1196,
+      "width": 96,
+      "height": 64,
+      "census": {
+        "births": 66,
+        "arrivals": 1213,
+        "departures": 95,
+        "retired": 174,
+        "treatments": 461,
+        "lessons": 6122
+      },
+      "health": 99.86984113712366,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1200,
+        "evaluated": 9,
+        "skipped": 14,
+        "lastThreshold": 1150,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1196,
+          "capacity": 1202,
+          "nextWave": 6,
+          "food": 23264,
+          "wood": 9372,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 129,
+      "population": 1213,
+      "width": 96,
+      "height": 64,
+      "census": {
+        "births": 66,
+        "arrivals": 1231,
+        "departures": 96,
+        "retired": 178,
+        "treatments": 461,
+        "lessons": 6127
+      },
+      "health": 99.96793899422917,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1250,
+        "evaluated": 9,
+        "skipped": 15,
+        "lastThreshold": 1200,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1213,
+          "capacity": 1220,
+          "nextWave": 6,
+          "food": 23263,
+          "wood": 10814,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 130,
+      "population": 1225,
+      "width": 96,
+      "height": 64,
+      "census": {
+        "births": 67,
+        "arrivals": 1243,
+        "departures": 97,
+        "retired": 184,
+        "treatments": 461,
+        "lessons": 6130
+      },
+      "health": 99.96497959183671,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1250,
+        "evaluated": 9,
+        "skipped": 15,
+        "lastThreshold": 1200,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1225,
+          "capacity": 1238,
+          "nextWave": 6,
+          "food": 23842,
+          "wood": 10729,
+          "treasury": 11,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 131,
+      "population": 1243,
+      "width": 96,
+      "height": 64,
+      "census": {
+        "births": 67,
+        "arrivals": 1261,
+        "departures": 97,
+        "retired": 189,
+        "treatments": 461,
+        "lessons": 6130
+      },
+      "health": 99.95753419147223,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1250,
+        "evaluated": 9,
+        "skipped": 15,
+        "lastThreshold": 1200,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1243,
+          "capacity": 1256,
+          "nextWave": 6,
+          "food": 23950,
+          "wood": 10695,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 132,
+      "population": 1261,
+      "width": 96,
+      "height": 64,
+      "census": {
+        "births": 67,
+        "arrivals": 1279,
+        "departures": 97,
+        "retired": 196,
+        "treatments": 461,
+        "lessons": 6130
+      },
+      "health": 99.95458762886597,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1300,
+        "evaluated": 9,
+        "skipped": 16,
+        "lastThreshold": 1250,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1261,
+          "capacity": 1268,
+          "nextWave": 6,
+          "food": 24294,
+          "wood": 13753,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 133,
+      "population": 1279,
+      "width": 96,
+      "height": 64,
+      "census": {
+        "births": 67,
+        "arrivals": 1297,
+        "departures": 97,
+        "retired": 201,
+        "treatments": 461,
+        "lessons": 6130
+      },
+      "health": 99.9550469116497,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1300,
+        "evaluated": 9,
+        "skipped": 16,
+        "lastThreshold": 1250,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1279,
+          "capacity": 1286,
+          "nextWave": 6,
+          "food": 24732,
+          "wood": 14676,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 134,
+      "population": 1297,
+      "width": 96,
+      "height": 64,
+      "census": {
+        "births": 67,
+        "arrivals": 1315,
+        "departures": 97,
+        "retired": 210,
+        "treatments": 461,
+        "lessons": 6130
+      },
+      "health": 99.95860061680801,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1300,
+        "evaluated": 9,
+        "skipped": 16,
+        "lastThreshold": 1250,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1297,
+          "capacity": 1304,
+          "nextWave": 6,
+          "food": 25080,
+          "wood": 14655,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 135,
+      "population": 1315,
+      "width": 96,
+      "height": 64,
+      "census": {
+        "births": 67,
+        "arrivals": 1333,
+        "departures": 97,
+        "retired": 216,
+        "treatments": 461,
+        "lessons": 6130
+      },
+      "health": 99.96037262357412,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1350,
+        "evaluated": 10,
+        "skipped": 16,
+        "lastThreshold": 1300,
+        "lastRoll": 0.7464982569217682,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1315,
+          "capacity": 1322,
+          "nextWave": 6,
+          "food": 25487,
+          "wood": 14550,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 136,
+      "population": 1333,
+      "width": 96,
+      "height": 64,
+      "census": {
+        "births": 67,
+        "arrivals": 1351,
+        "departures": 97,
+        "retired": 226,
+        "treatments": 461,
+        "lessons": 6130
+      },
+      "health": 99.96094148537134,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1350,
+        "evaluated": 10,
+        "skipped": 16,
+        "lastThreshold": 1300,
+        "lastRoll": 0.7464982569217682,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1333,
+          "capacity": 1340,
+          "nextWave": 6,
+          "food": 25795,
+          "wood": 14585,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 137,
+      "population": 1345,
+      "width": 96,
+      "height": 64,
+      "census": {
+        "births": 68,
+        "arrivals": 1363,
+        "departures": 98,
+        "retired": 232,
+        "treatments": 461,
+        "lessons": 6130
+      },
+      "health": 99.9602936802974,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1350,
+        "evaluated": 10,
+        "skipped": 16,
+        "lastThreshold": 1300,
+        "lastRoll": 0.7464982569217682,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1345,
+          "capacity": 1358,
+          "nextWave": 6,
+          "food": 26233,
+          "wood": 14599,
+          "treasury": 13,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 138,
+      "population": 1357,
+      "width": 96,
+      "height": 64,
+      "census": {
+        "births": 69,
+        "arrivals": 1375,
+        "departures": 99,
+        "retired": 248,
+        "treatments": 461,
+        "lessons": 6130
+      },
+      "health": 99.95751658069268,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1400,
+        "evaluated": 11,
+        "skipped": 16,
+        "lastThreshold": 1350,
+        "lastRoll": 0.8386377529241145,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1357,
+          "capacity": 1370,
+          "nextWave": 6,
+          "food": 26415,
+          "wood": 14524,
+          "treasury": 12,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "elapsedDays": 139,
+      "population": 1370,
+      "width": 96,
+      "height": 64,
+      "census": {
+        "births": 70,
+        "arrivals": 1387,
+        "departures": 99,
+        "retired": 258,
+        "treatments": 461,
+        "lessons": 6130
+      },
+      "health": 99.95518248175183,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1400,
+        "evaluated": 11,
+        "skipped": 16,
+        "lastThreshold": 1350,
+        "lastRoll": 0.8386377529241145,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1370,
+          "capacity": 1382,
+          "nextWave": 6,
+          "food": 26773,
+          "wood": 14461,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "elapsedDays": 1,
+      "population": 15,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 0,
+        "arrivals": 3,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 0,
+      "lottery": {
+        "next": 50,
+        "evaluated": 0,
+        "skipped": 0,
+        "lastThreshold": 0,
+        "lastRoll": null,
+        "lastOutcome": "idle"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 15,
+          "capacity": 26,
+          "nextWave": 1,
+          "food": 295,
+          "wood": 38,
+          "treasury": 1223,
+          "water": 100,
+          "status": "近期工程：鐵匠鋪",
+          "blocked": []
+        }
+      ],
+      "invariant": {
+        "currency": 2010,
+        "valid": true,
+        "unique": 15,
+        "typed": true,
+        "finite": true
+      },
+      "wallMilliseconds": 324
+    },
+    {
+      "elapsedDays": 7,
+      "population": 33,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 0,
+        "arrivals": 21,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 0,
+      "lottery": {
+        "next": 50,
+        "evaluated": 0,
+        "skipped": 0,
+        "lastThreshold": 0,
+        "lastRoll": null,
+        "lastOutcome": "idle"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 33,
+          "capacity": 42,
+          "nextWave": 1,
+          "food": 619,
+          "wood": 788,
+          "treasury": 19,
+          "water": 100,
+          "status": "近期工程：住宅，延伸 4 格支路",
+          "blocked": []
+        }
+      ],
+      "invariant": {
+        "currency": 2010,
+        "valid": true,
+        "unique": 33,
+        "typed": true,
+        "finite": true
+      },
+      "wallMilliseconds": 1932
+    },
+    {
+      "elapsedDays": 14,
+      "population": 65,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 4,
+        "arrivals": 49,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 0,
+      "lottery": {
+        "next": 100,
+        "evaluated": 1,
+        "skipped": 0,
+        "lastThreshold": 50,
+        "lastRoll": 0.6046396195888519,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 65,
+          "capacity": 74,
+          "nextWave": 2,
+          "food": 1383,
+          "wood": 1344,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：裁縫店",
+          "blocked": []
+        }
+      ],
+      "invariant": {
+        "currency": 2010,
+        "valid": true,
+        "unique": 65,
+        "typed": true,
+        "finite": true
+      },
+      "wallMilliseconds": 3484
+    },
+    {
+      "elapsedDays": 21,
+      "population": 115,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 7,
+        "arrivals": 96,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 0,
+      "lottery": {
+        "next": 150,
+        "evaluated": 2,
+        "skipped": 0,
+        "lastThreshold": 100,
+        "lastRoll": 0.3918321330565959,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 115,
+          "capacity": 122,
+          "nextWave": 3,
+          "food": 2437,
+          "wood": 2248,
+          "treasury": 75,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ],
+      "invariant": {
+        "currency": 2010,
+        "valid": true,
+        "unique": 115,
+        "typed": true,
+        "finite": true
+      },
+      "wallMilliseconds": 6073
+    },
+    {
+      "elapsedDays": 28,
+      "population": 194,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 10,
+        "arrivals": 172,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 200,
+        "evaluated": 3,
+        "skipped": 0,
+        "lastThreshold": 150,
+        "lastRoll": 0.004566952819004655,
+        "lastOutcome": "triggered"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 194,
+          "capacity": 202,
+          "nextWave": 5,
+          "food": 3961,
+          "wood": 1055,
+          "treasury": 68,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ],
+      "invariant": {
+        "currency": 2010,
+        "valid": true,
+        "unique": 194,
+        "typed": true,
+        "finite": true
+      },
+      "wallMilliseconds": 10304
+    },
+    {
+      "elapsedDays": 35,
+      "population": 310,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 14,
+        "arrivals": 284,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 0
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 350,
+        "evaluated": 3,
+        "skipped": 3,
+        "lastThreshold": 300,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 310,
+          "capacity": 428,
+          "nextWave": 6,
+          "food": 6451,
+          "wood": 406,
+          "treasury": 128,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ],
+      "invariant": {
+        "currency": 2010,
+        "valid": true,
+        "unique": 310,
+        "typed": true,
+        "finite": true
+      },
+      "wallMilliseconds": 15886
+    },
+    {
+      "elapsedDays": 42,
+      "population": 402,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 22,
+        "arrivals": 368,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 268
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 450,
+        "evaluated": 3,
+        "skipped": 5,
+        "lastThreshold": 400,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 402,
+          "capacity": 428,
+          "nextWave": 6,
+          "food": 8091,
+          "wood": 738,
+          "treasury": 126,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ],
+      "invariant": {
+        "currency": 2010,
+        "valid": true,
+        "unique": 402,
+        "typed": true,
+        "finite": true
+      },
+      "wallMilliseconds": 23957
+    },
+    {
+      "elapsedDays": 49,
+      "population": 504,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 28,
+        "arrivals": 464,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 478
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 550,
+        "evaluated": 3,
+        "skipped": 7,
+        "lastThreshold": 500,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 504,
+          "capacity": 506,
+          "nextWave": 2,
+          "food": 9980,
+          "wood": 750,
+          "treasury": 113,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ],
+      "invariant": {
+        "currency": 2010,
+        "valid": true,
+        "unique": 504,
+        "typed": true,
+        "finite": true
+      },
+      "wallMilliseconds": 36766
+    },
+    {
+      "elapsedDays": 56,
+      "population": 566,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 36,
+        "arrivals": 518,
+        "departures": 0,
+        "retired": 0,
+        "treatments": 0,
+        "lessons": 988
+      },
+      "health": 65.75064144314103,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 600,
+        "evaluated": 3,
+        "skipped": 8,
+        "lastThreshold": 550,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 566,
+          "capacity": 566,
+          "nextWave": 0,
+          "food": 11520,
+          "wood": 4,
+          "treasury": 58,
+          "water": 0,
+          "status": "等待建材：需 8 木材",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ],
+      "invariant": {
+        "currency": 2010,
+        "valid": true,
+        "unique": 566,
+        "typed": true,
+        "finite": true
+      },
+      "wallMilliseconds": 50850
+    },
+    {
+      "elapsedDays": 63,
+      "population": 549,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 38,
+        "arrivals": 569,
+        "departures": 70,
+        "retired": 0,
+        "treatments": 90,
+        "lessons": 1275
+      },
+      "health": 44.581201306092765,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 600,
+        "evaluated": 3,
+        "skipped": 8,
+        "lastThreshold": 550,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 549,
+          "capacity": 566,
+          "nextWave": 6,
+          "food": 11196,
+          "wood": 66,
+          "treasury": 2,
+          "water": 72.06250000000017,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ],
+      "invariant": {
+        "currency": 2010,
+        "valid": true,
+        "unique": 549,
+        "typed": true,
+        "finite": true
+      },
+      "wallMilliseconds": 66401
+    },
+    {
+      "elapsedDays": 70,
+      "population": 610,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 45,
+        "arrivals": 623,
+        "departures": 70,
+        "retired": 0,
+        "treatments": 132,
+        "lessons": 2183
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 650,
+        "evaluated": 4,
+        "skipped": 8,
+        "lastThreshold": 600,
+        "lastRoll": 0.5691567691974342,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 610,
+          "capacity": 610,
+          "nextWave": 0,
+          "food": 12234,
+          "wood": 3,
+          "treasury": 46,
+          "water": 100,
+          "status": "等待建材：需 8 木材",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ],
+      "invariant": {
+        "currency": 2010,
+        "valid": true,
+        "unique": 610,
+        "typed": true,
+        "finite": true
+      },
+      "wallMilliseconds": 85689
+    },
+    {
+      "elapsedDays": 77,
+      "population": 662,
+      "width": 64,
+      "height": 32,
+      "census": {
+        "births": 53,
+        "arrivals": 667,
+        "departures": 70,
+        "retired": 0,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 100,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 700,
+        "evaluated": 5,
+        "skipped": 8,
+        "lastThreshold": 650,
+        "lastRoll": 0.7143564694561064,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 662,
+          "capacity": 662,
+          "nextWave": 0,
+          "food": 12915,
+          "wood": 5,
+          "treasury": 22,
+          "water": 100,
+          "status": "等待建材：需 8 木材",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ],
+      "invariant": {
+        "currency": 2010,
+        "valid": true,
+        "unique": 662,
+        "typed": true,
+        "finite": true
+      },
+      "wallMilliseconds": 107106
+    },
+    {
+      "elapsedDays": 84,
+      "population": 686,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 689,
+        "departures": 70,
+        "retired": 5,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 99.99704810495628,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 700,
+        "evaluated": 5,
+        "skipped": 8,
+        "lastThreshold": 650,
+        "lastRoll": 0.7143564694561064,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 686,
+          "capacity": 692,
+          "nextWave": 6,
+          "food": 13443,
+          "wood": 312,
+          "treasury": 14,
+          "water": 100,
+          "status": "原城住宅區向南延伸；新增住宅及實際付費支路",
+          "blocked": []
+        }
+      ],
+      "invariant": {
+        "currency": 2010,
+        "valid": true,
+        "unique": 686,
+        "typed": true,
+        "finite": true
+      },
+      "wallMilliseconds": 129006
+    },
+    {
+      "elapsedDays": 91,
+      "population": 716,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 719,
+        "departures": 70,
+        "retired": 13,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 96.7706354748599,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 750,
+        "evaluated": 6,
+        "skipped": 8,
+        "lastThreshold": 700,
+        "lastRoll": 0.2004558469634503,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 716,
+          "capacity": 716,
+          "nextWave": 0,
+          "food": 14021,
+          "wood": 17,
+          "treasury": 17,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": [
+            "住房已滿，先等住宅升級或新增可達建地"
+          ]
+        }
+      ],
+      "invariant": {
+        "currency": 2010,
+        "valid": true,
+        "unique": 716,
+        "typed": true,
+        "finite": true
+      },
+      "wallMilliseconds": 153815
+    },
+    {
+      "elapsedDays": 98,
+      "population": 806,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 809,
+        "departures": 70,
+        "retired": 21,
+        "treatments": 132,
+        "lessons": 2421
+      },
+      "health": 82.33913151364244,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 1,
+      "lottery": {
+        "next": 850,
+        "evaluated": 8,
+        "skipped": 8,
+        "lastThreshold": 800,
+        "lastRoll": 0.5926570151932538,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 806,
+          "capacity": 812,
+          "nextWave": 6,
+          "food": 15908,
+          "wood": 4424,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ],
+      "invariant": {
+        "currency": 2010,
+        "valid": true,
+        "unique": 806,
+        "typed": true,
+        "finite": true
+      },
+      "wallMilliseconds": 199244
+    },
+    {
+      "elapsedDays": 105,
+      "population": 932,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 935,
+        "departures": 70,
+        "retired": 44,
+        "treatments": 176,
+        "lessons": 2979
+      },
+      "health": 73.41077253218079,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 950,
+        "evaluated": 9,
+        "skipped": 9,
+        "lastThreshold": 900,
+        "lastRoll": null,
+        "lastOutcome": "active"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 932,
+          "capacity": 938,
+          "nextWave": 6,
+          "food": 18608,
+          "wood": 5057,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ],
+      "invariant": {
+        "currency": 2010,
+        "valid": true,
+        "unique": 932,
+        "typed": true,
+        "finite": true
+      },
+      "wallMilliseconds": 260156
+    },
+    {
+      "elapsedDays": 109,
+      "population": 1004,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 55,
+        "arrivals": 1007,
+        "departures": 70,
+        "retired": 58,
+        "treatments": 231,
+        "lessons": 3635
+      },
+      "health": 69.46806274899514,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1000,
+        "evaluated": 9,
+        "skipped": 10,
+        "lastThreshold": 950,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1004,
+          "capacity": 1010,
+          "nextWave": 6,
+          "food": 20096,
+          "wood": 5048,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ],
+      "invariant": {
+        "currency": 2010,
+        "valid": true,
+        "unique": 1004,
+        "typed": true,
+        "finite": true
+      },
+      "wallMilliseconds": 300293
+    },
+    {
+      "elapsedDays": 112,
+      "population": 1054,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 57,
+        "arrivals": 1055,
+        "departures": 70,
+        "retired": 65,
+        "treatments": 277,
+        "lessons": 4121
+      },
+      "health": 66.22707779885206,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1100,
+        "evaluated": 9,
+        "skipped": 12,
+        "lastThreshold": 1050,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1054,
+          "capacity": 1062,
+          "nextWave": 6,
+          "food": 21196,
+          "wood": 4638,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ],
+      "invariant": {
+        "currency": 2010,
+        "valid": true,
+        "unique": 1054,
+        "typed": true,
+        "finite": true
+      },
+      "wallMilliseconds": 331722
+    },
+    {
+      "elapsedDays": 119,
+      "population": 1124,
+      "width": 64,
+      "height": 64,
+      "census": {
+        "births": 64,
+        "arrivals": 1143,
+        "departures": 95,
+        "retired": 105,
+        "treatments": 397,
+        "lessons": 5272
+      },
+      "health": 59.489177046252465,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1150,
+        "evaluated": 9,
+        "skipped": 13,
+        "lastThreshold": 1100,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1124,
+          "capacity": 1136,
+          "nextWave": 6,
+          "food": 22661,
+          "wood": 2889,
+          "treasury": 2,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ],
+      "invariant": {
+        "currency": 2010,
+        "valid": true,
+        "unique": 1124,
+        "typed": true,
+        "finite": true
+      },
+      "wallMilliseconds": 392012
+    },
+    {
+      "elapsedDays": 126,
+      "population": 1160,
+      "width": 96,
+      "height": 64,
+      "census": {
+        "births": 66,
+        "arrivals": 1177,
+        "departures": 95,
+        "retired": 157,
+        "treatments": 461,
+        "lessons": 6113
+      },
+      "health": 99.22223275862034,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1200,
+        "evaluated": 9,
+        "skipped": 14,
+        "lastThreshold": 1150,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1160,
+          "capacity": 1166,
+          "nextWave": 6,
+          "food": 22485,
+          "wood": 3083,
+          "treasury": 38,
+          "water": 100,
+          "status": "原城住宅區向東延伸；新增住宅及實際付費支路",
+          "blocked": []
+        }
+      ],
+      "invariant": {
+        "currency": 2010,
+        "valid": true,
+        "unique": 1160,
+        "typed": true,
+        "finite": true
+      },
+      "wallMilliseconds": 435889
+    },
+    {
+      "elapsedDays": 133,
+      "population": 1279,
+      "width": 96,
+      "height": 64,
+      "census": {
+        "births": 67,
+        "arrivals": 1297,
+        "departures": 97,
+        "retired": 201,
+        "treatments": 461,
+        "lessons": 6130
+      },
+      "health": 99.9550469116497,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1300,
+        "evaluated": 9,
+        "skipped": 16,
+        "lastThreshold": 1250,
+        "lastRoll": null,
+        "lastOutcome": "cooldown"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1279,
+          "capacity": 1286,
+          "nextWave": 6,
+          "food": 24732,
+          "wood": 14676,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ],
+      "invariant": {
+        "currency": 2010,
+        "valid": true,
+        "unique": 1279,
+        "typed": true,
+        "finite": true
+      },
+      "wallMilliseconds": 509801
+    },
+    {
+      "elapsedDays": 139,
+      "population": 1370,
+      "width": 96,
+      "height": 64,
+      "census": {
+        "births": 70,
+        "arrivals": 1387,
+        "departures": 99,
+        "retired": 258,
+        "treatments": 461,
+        "lessons": 6130
+      },
+      "health": 99.95518248175183,
+      "hungry": 0,
+      "ill": 0,
+      "event": null,
+      "eventHistory": 2,
+      "lottery": {
+        "next": 1400,
+        "evaluated": 11,
+        "skipped": 16,
+        "lastThreshold": 1350,
+        "lastRoll": 0.8386377529241145,
+        "lastOutcome": "miss"
+      },
+      "cities": [
+        {
+          "id": "capital",
+          "population": 1370,
+          "capacity": 1382,
+          "nextWave": 6,
+          "food": 26773,
+          "wood": 14461,
+          "treasury": 0,
+          "water": 100,
+          "status": "近期工程：農田",
+          "blocked": []
+        }
+      ],
+      "invariant": {
+        "currency": 2010,
+        "valid": true,
+        "unique": 1370,
+        "typed": true,
+        "finite": true
+      },
+      "wallMilliseconds": 553123
+    }
+  ],
+  "wallMilliseconds": 553123
+}

@@ -228,7 +228,7 @@ function renderVillageOverview(visibleOnly=false){
   }
   if(!showPeople)return;
   renderCitizenDirectory();
-  if(selected){GenesisVillage.ensure(selected,seed);$('inspect').textContent+='\n個性：'+GenesisVillage.personalities[selected.personality]+'｜'+(routineNames[selected.routine]||'觀察中')+'\n社交需求 '+Math.round(selected.socialNeed)+'｜家庭連結 '+Math.round(selected.familyBond)+'｜職業熟練 '+Math.round(selected.skill)+'\n成功工作 '+(selected.profession?.actions||0)+' 次｜'+['見習','熟練','資深','專家','大師'][selected.profession?.rank||0]}
+  if(selected){GenesisVillage.ensure(selected,seed);$('inspect').textContent+='\n個性：'+GenesisVillage.personalities[selected.personality]+'｜'+(routineNames[selected.routine]||'觀察中')+'\n社交需求 '+Math.round(selected.socialNeed)+'｜家庭連結 '+Math.round(selected.familyBond)+'｜職業熟練 '+Math.round(selected.skill)}
 }
 
 // Indexed world adapters for the agriculture data module. City feed stays on

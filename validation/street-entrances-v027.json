@@ -1,6 +1,6 @@
 {
-  "status": "all64Node38Chrome8Pythonpassed;freshnatural/standardseason ongoing;publicpending",
-  "reviewDate": "2026-12-11",
+  "status": "complete local andpublicbatch;overallproduct continues",
+  "reviewDate": "2026-12-12",
   "version": "0.27.0",
   "referenceMain": "6629371912af95bdcb62e08a52962752b11b09a0",
   "engineeringCommit": "fab56d0301f0f6463978e9b2e9d6256a55b541eb",
@@ -73,11 +73,47 @@
       "exit": 0,
       "seconds": 802.61,
       "output": "entrance-visual-review-v027/models/natural-woodland-13.log"
+    },
+    {
+      "id": "standards-stream",
+      "program": "simulation.cjs",
+      "exit": 0,
+      "seconds": 728.62,
+      "output": "entrance-visual-review-v027/models/standards-stream.log"
+    },
+    {
+      "id": "natural-woodland-15",
+      "program": "natural-population.cjs",
+      "exit": 0,
+      "seconds": 761.53,
+      "output": "entrance-visual-review-v027/models/natural-woodland-15.log"
+    },
+    {
+      "id": "season-dense",
+      "program": "long-simulation.cjs",
+      "exit": 0,
+      "seconds": 684.57,
+      "output": "entrance-visual-review-v027/models/season-dense.log"
+    },
+    {
+      "id": "natural-woodland-12-stream",
+      "program": "natural-population.cjs",
+      "exit": 0,
+      "seconds": 1920.95,
+      "output": "entrance-visual-review-v027/models/natural-woodland-12-stream.log"
+    },
+    {
+      "id": "season-stream",
+      "program": "long-simulation.cjs",
+      "exit": 0,
+      "seconds": 3056.0,
+      "output": "entrance-visual-review-v027/models/season-stream.log"
     }
   ],
   "standardAndSeasonSamples": {
-    "target": 26,
-    "complete": false
+    "count": 26,
+    "complete": true,
+    "evidence": "validation/street-entrances-v027-models.json"
   },
   "naturalGrowth": {
     "woodland-12": {
@@ -91,8 +127,9 @@
         "currency": 2010
       },
       "streaming": false,
-      "first1000Day": 109,
-      "holdDays": 30,
+      "first1000ElapsedDays": 109,
+      "observedHoldDays": 30,
+      "lowestPopulationAfterFirst1000": 1004,
       "final": {
         "elapsedDays": 139,
         "population": 1370,
@@ -136,7 +173,10 @@
       },
       "largestDayLoss": 50,
       "largestWeekLossFraction": 0.08833922261484099,
-      "evidence": "entrance-visual-review-v027/natural/woodland-12/report.json"
+      "sourceFiles": 23,
+      "sourceSubsetMatchesFrozen24": true,
+      "evidence": "validation/street-entrances-v027-natural-woodland-12.json",
+      "accountingScope": "Daily census identity; currency, schema, unique IDs and finite resources checked at recorded milestones"
     },
     "woodland-13": {
       "status": "passed",
@@ -149,8 +189,9 @@
         "currency": 2010
       },
       "streaming": false,
-      "first1000Day": 78,
-      "holdDays": 30,
+      "first1000ElapsedDays": 78,
+      "observedHoldDays": 42,
+      "lowestPopulationAfterFirst1000": 1017,
       "final": {
         "elapsedDays": 120,
         "population": 1655,
@@ -194,10 +235,13 @@
       },
       "largestDayLoss": 0,
       "largestWeekLossFraction": 0,
-      "evidence": "entrance-visual-review-v027/natural/woodland-13/report.json"
+      "sourceFiles": 23,
+      "sourceSubsetMatchesFrozen24": true,
+      "evidence": "validation/street-entrances-v027-natural-woodland-13.json",
+      "accountingScope": "Daily census identity; currency, schema, unique IDs and finite resources checked at recorded milestones"
     },
     "woodland-15": {
-      "status": "running",
+      "status": "passed",
       "initial": {
         "seed": 15,
         "form": "woodland",
@@ -207,43 +251,44 @@
         "currency": 2010
       },
       "streaming": false,
-      "first1000Day": null,
-      "holdDays": 30,
+      "first1000ElapsedDays": 79,
+      "observedHoldDays": 41,
+      "lowestPopulationAfterFirst1000": 1009,
       "final": {
-        "elapsedDays": 17,
-        "population": 84,
-        "width": 64,
-        "height": 32,
+        "elapsedDays": 120,
+        "population": 1653,
+        "width": 96,
+        "height": 64,
         "census": {
-          "births": 4,
-          "arrivals": 68,
-          "departures": 0,
-          "retired": 0,
-          "treatments": 0,
-          "lessons": 0
+          "births": 61,
+          "arrivals": 1601,
+          "departures": 21,
+          "retired": 132,
+          "treatments": 416,
+          "lessons": 6142
         },
-        "health": 100,
+        "health": 59.07490623108356,
         "hungry": 0,
         "ill": 0,
         "event": null,
-        "eventHistory": 0,
+        "eventHistory": 1,
         "lottery": {
-          "next": 100,
-          "evaluated": 1,
-          "skipped": 0,
-          "lastThreshold": 50,
-          "lastRoll": 0.5294566454831511,
-          "lastOutcome": "miss"
+          "next": 1650,
+          "evaluated": 26,
+          "skipped": 6,
+          "lastThreshold": 1600,
+          "lastRoll": null,
+          "lastOutcome": "cooldown"
         },
         "cities": [
           {
             "id": "capital",
-            "population": 84,
-            "capacity": 94,
-            "nextWave": 3,
-            "food": 1816,
-            "wood": 1769,
-            "treasury": 42,
+            "population": 1653,
+            "capacity": 1660,
+            "nextWave": 6,
+            "food": 33666,
+            "wood": 33106,
+            "treasury": 0,
             "water": 100,
             "status": "近期工程：農田",
             "blocked": []
@@ -252,7 +297,72 @@
       },
       "largestDayLoss": 0,
       "largestWeekLossFraction": 0,
-      "evidence": "entrance-visual-review-v027/natural/woodland-15/report.json"
+      "sourceFiles": 23,
+      "sourceSubsetMatchesFrozen24": true,
+      "evidence": "validation/street-entrances-v027-natural-woodland-15.json",
+      "accountingScope": "Daily census identity; currency, schema, unique IDs and finite resources checked at recorded milestones"
+    },
+    "woodland-12-stream": {
+      "status": "passed",
+      "initial": {
+        "seed": 12,
+        "form": "woodland",
+        "reservedMatureTrees": 11,
+        "population": 12,
+        "time": 0,
+        "currency": 2010
+      },
+      "streaming": true,
+      "first1000ElapsedDays": 108,
+      "observedHoldDays": 30,
+      "lowestPopulationAfterFirst1000": 1012,
+      "final": {
+        "elapsedDays": 138,
+        "population": 1432,
+        "width": 96,
+        "height": 64,
+        "census": {
+          "births": 73,
+          "arrivals": 1436,
+          "departures": 89,
+          "retired": 252,
+          "treatments": 533,
+          "lessons": 8186
+        },
+        "health": 99.9598289106145,
+        "hungry": 0,
+        "ill": 0,
+        "event": null,
+        "eventHistory": 2,
+        "lottery": {
+          "next": 1450,
+          "evaluated": 11,
+          "skipped": 17,
+          "lastThreshold": 1400,
+          "lastRoll": 0.8266802940052003,
+          "lastOutcome": "miss"
+        },
+        "cities": [
+          {
+            "id": "capital",
+            "population": 1432,
+            "capacity": 1444,
+            "nextWave": 6,
+            "food": 27892,
+            "wood": 9590,
+            "treasury": 0,
+            "water": 100,
+            "status": "近期工程：農田",
+            "blocked": []
+          }
+        ]
+      },
+      "largestDayLoss": 47,
+      "largestWeekLossFraction": 0.08103448275862069,
+      "sourceFiles": 23,
+      "sourceSubsetMatchesFrozen24": true,
+      "evidence": "validation/street-entrances-v027-natural-woodland-12-stream.json",
+      "accountingScope": "Daily census identity; currency, schema, unique IDs and finite resources checked at recorded milestones"
     }
   },
   "newFormalPNG": 12,
@@ -286,12 +396,22 @@
     "noGuardBypassed": true
   },
   "actualMarketEvidence": "validation/market-frontages-browser-v027.json",
-  "currentNaturalRequired": true,
+  "currentNaturalRequired": "currentfrozenruntime:4freshnatural120+/30holdpassed andpublicverified",
   "limitations": [
-    "Fullnewnature/26standardseason still running, do not claim currentG13 complete",
-    "Main remainsacceptedv26, no publicv27 receipt yet",
-    "G01/G03otherstores/forest/coats andotherproductgoals remainopen",
-    "390px emulation is not physicalphone/lowenddevice proof",
-    "No timingcomparison claimed from concurrentvalidation workload"
-  ]
+    "Other PRODUCT_GOALS, art andNPC/civilization improvements remainopen",
+    "390px emulation does not substitute physicalphone/lowendproof",
+    "Concurrent/suspendedvalidation times are not comparative performance benchmarks",
+    "Separate v28 source is not published bythisrelease"
+  ],
+  "freshNaturalCount": 4,
+  "publishedCommit": "83f57e3522a1eca197b43e16f0c2dc22856692e6",
+  "publicReviewDate": "2026-12-12",
+  "correctWorkerBuild": "Workers Builds: genesis success",
+  "publicSourceProof": "validation/street-entrances-v027-public-source.json",
+  "workerEvidence": "validation/street-entrances-v027-worker.json",
+  "publicChrome": {
+    "programs": 33,
+    "status": "passed",
+    "evidence": "validation/street-entrances-v027-public.json"
+  }
 }

@@ -1,0 +1,120 @@
+{
+  "schema": "GENESIS-bakery-west-representative-v1",
+  "status": "ART_REPRESENTATIVE_PENDING_ENGINEERING",
+  "orientation": "west",
+  "coordinateSystem": "Zero-based PNG-local [x,y] from upper left; anchor on canvas edge.",
+  "entryOffset": [
+    -1,
+    0
+  ],
+  "anchor": [
+    64,
+    128
+  ],
+  "doorPoint": [
+    24,
+    103
+  ],
+  "doorThresholdPoint": [
+    24,
+    112
+  ],
+  "doorStepPoint": [
+    20,
+    119
+  ],
+  "windowPoints": [
+    [
+      49,
+      97
+    ],
+    [
+      93,
+      67
+    ]
+  ],
+  "chimneyMouth": [
+    45,
+    43
+  ],
+  "pointReview": {
+    "windows": "中央下層與右上山牆的右上藍灰玻璃格。",
+    "chimney": "煙囪開口的深色內部。",
+    "entrance": "左側門洞深色內部、木門檻及最外層石階。"
+  },
+  "imageGenReferences": [
+    {
+      "direction": "south",
+      "ref": "main",
+      "path": "assets/buildings/bakery.png",
+      "sha256": "f303f6087c7a1f7c799d477a8c15be9edf8d47ad25f456446ce3b0bdc1eba3a1",
+      "gitBlob": "574572e25166d383012f8385ff0c7377184b67b5",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "direction": "east",
+      "ref": "77da22157101a5a12d64af98bfd3561daa4d0cdb",
+      "path": "art-review/polish-v021/bakery/revision-01/bakery-east.png",
+      "sha256": "1be423671454b57954329af94dbf47ca0cd87b44707acbd462895100f3d7d512",
+      "gitBlob": "a599299822136cb350ad81cc0f1ac29f78d38d73",
+      "size": [
+        128,
+        128
+      ]
+    }
+  ],
+  "native": {
+    "path": "art-review/polish-v021/bakery/revision-02/bakery-west.png",
+    "size": [
+      128,
+      128
+    ],
+    "mode": "RGBA",
+    "bytes": 24401,
+    "sha256": "796c2efe33c6b8c8a55f4406ddff31f52ec90da3079287514eb28c389ceb1486",
+    "gitBlob": "52caef66ef1a99bd785a0f44362d9d41063ba630",
+    "alphaBBoxExclusive": [
+      4,
+      40,
+      124,
+      124
+    ],
+    "transparentMarginsLeftTopRightBottom": [
+      4,
+      40,
+      4,
+      4
+    ]
+  },
+  "imageGenOriginal": {
+    "path": "art-review/polish-v021/bakery/revision-02/source/bakery-west-imagegen-original.png",
+    "size": [
+      1484,
+      1060
+    ],
+    "mode": "RGBA",
+    "bytes": 1134880,
+    "sha256": "3cebc88bba1cad8fd392d61d46a651fb6bc83072f4caaa10b7c6820eaa6ce424",
+    "gitBlob": "dc65bdca5b4710a1a903038add1bed844bfb2d3f",
+    "alpha8BBoxExclusive": [
+      203,
+      159,
+      1285,
+      915
+    ]
+  },
+  "visualReview": "完整目視 1484×1060 原稿及 128×128 RGBA。橘色陶瓦、厚木構、米色石牆及紅米布棚可辨。西向左側門廊有獨立低瓦簷、完整門洞與兩級石階，右側烤爐與麵包架／籃均可辨；中央窗及屋面轉折重新構圖。煙囪、屋簷、門梯、木台與植栽均完整。西向可見輪廓120×84，接近東向120×82與南向124×94；同占地量體仍待工程實景檢查。",
+  "preparation": "Preserved the ImageGen original byte-for-byte. For the 128px derivative only, cleared alpha 1–7, cropped the remaining alpha, fit proportionally to 120×94 using Lanczos, centered horizontally and aligned the bottom to y=123.",
+  "continuation": {
+    "next": "先等西向代表稿實景回饋，再做北向本體與獨立後門廊。",
+    "pending": [
+      "麵包店北向",
+      "其他商店方向",
+      "8 幼樹",
+      "人物冬裝"
+    ]
+  }
+}

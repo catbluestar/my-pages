@@ -198,6 +198,17 @@ artManifest.buildings['market-north-original']=artFile('L','assets/buildings/mar
 receivedArtFiles.add('assets/buildings/market-north-rear-porch.png');
 artManifest.buildings['market-north-porch']=artFile('L','assets/buildings/market-north-rear-porch.png',128,128,1,1,{enabled:true,qualityAccepted:true,doorPoint:[64,106],doorThresholdPoint:[64,113],doorStepPoint:[67,121],windowPoints:[],chimneyPoint:null,anchorX:64,anchorY:128,standalone:true,safeInset:4,reviewStructure:'complete-market-rear-entrance'});
 
+// Complete bakery family: source/native, actual game scale and directional
+// owner/entry/payment rehearsals accepted. PNGs are copied without alteration.
+receivedArtFiles.add('assets/buildings/bakery-east.png');
+artManifest.buildings['bakery-east-original']=artFile('M','assets/buildings/bakery-east.png',128,128,1,1,{enabled:true,qualityAccepted:true,facade:'east',entryOffset:[1,0],doorPoint:[101,102],doorThresholdPoint:[101,111],doorStepPoint:[105,118],windowPoints:[[40,70],[78,96]],chimneyPoint:[84,45],anchorX:64,anchorY:128,standalone:true,safeInset:4,reviewStructure:'complete-bakery-east-entry'});
+receivedArtFiles.add('assets/buildings/bakery-west.png');
+artManifest.buildings['bakery-west-original']=artFile('M','assets/buildings/bakery-west.png',128,128,1,1,{enabled:true,qualityAccepted:true,facade:'west',entryOffset:[-1,0],doorPoint:[24,103],doorThresholdPoint:[24,112],doorStepPoint:[20,119],windowPoints:[[49,97],[93,67]],chimneyPoint:[45,43],anchorX:64,anchorY:128,standalone:true,safeInset:4,reviewStructure:'complete-bakery-west-entry'});
+receivedArtFiles.add('assets/buildings/bakery-north.png');
+artManifest.buildings['bakery-north-original']=artFile('M','assets/buildings/bakery-north.png',128,128,1,1,{enabled:true,qualityAccepted:true,facade:'north',entryOffset:[0,-1],doorPoint:null,windowPoints:[[40,100],[97,78]],chimneyPoint:[79,50],rearLayer:{id:'bakery-north-porch',offset:[-.03125,-.5]},anchorX:64,anchorY:128,standalone:true,safeInset:4,reviewStructure:'complete-bakery-back-body'});
+receivedArtFiles.add('assets/buildings/bakery-north-rear-porch.png');
+artManifest.buildings['bakery-north-porch']=artFile('M','assets/buildings/bakery-north-rear-porch.png',128,128,1,1,{enabled:true,qualityAccepted:true,doorPoint:[65,104],doorThresholdPoint:[65,114],doorStepPoint:[66,121],windowPoints:[],chimneyPoint:null,anchorX:64,anchorY:128,standalone:true,safeInset:4,reviewStructure:'complete-bakery-rear-entry'});
+
 const artSpecs=[];window.GENESIS_ART_FILES=artSpecs;
 for(const [group,entries] of Object.entries(artManifest))for(const [id,d] of Object.entries(entries))if(d.batch){
   let file=artSpecs.find(f=>f.path===d.src);

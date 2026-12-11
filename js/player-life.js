@@ -405,7 +405,7 @@ function refresh(){
 
 function renderSelectedLife(){
  if(!selected)return;const n=selected,partner=npcIndex.get(n.partnerId),guardians=(n.guardianIds||[]).map(id=>npcIndex.get(id)?.name).filter(Boolean);
- $('inspect').textContent+='\n'+(n.age<18?'監護：'+(guardians.join('、')||'等待安排'):'職涯：'+['見習','熟練','資深','專家','大師'][n.profession?.rank||0]+'｜成功工作 '+(n.profession?.actions||0)+'次')+'\n'+(n.age<18?'家庭：與監護人共同生活':partner?'伴侶：'+partner.name:n.widowedDay!=null?'家庭：記念已故伴侶':'家庭：尚未建立伴侶家庭')+(n.decision?'\n最近自主評估（'+chronicleTime(n.decision.tick*10)+'）：'+n.decision.reason:'')+(n.lastPublicCare!=null?'\n最近公費照護：'+chronicleTime(n.lastPublicCare*10)+'｜已獲支持 '+n.publicCareVisits+' 次':'');
+ $('inspect').textContent+='\n'+(n.age<18?'監護：'+(guardians.join('、')||'等待安排'):'職涯：'+['見習','熟練','資深','專家','大師'][n.profession?.rank||0]+'｜成功工作 '+(n.profession?.actions||0)+' 次')+'\n'+(n.age<18?'家庭：與監護人共同生活':partner?'伴侶：'+partner.name:n.widowedDay!=null?'家庭：記念已故伴侶':'家庭：尚未建立伴侶家庭')+(n.decision?'\n最近自主評估（'+chronicleTime(n.decision.tick*10)+'）：'+n.decision.reason:'')+(n.lastPublicCare!=null?'\n最近公費照護：'+chronicleTime(n.lastPublicCare*10)+'｜已獲支持 '+n.publicCareVisits+' 次':'');
 }
 
 
