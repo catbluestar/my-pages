@@ -2,14 +2,12 @@
 
 隔離v0.27入口呈現；v0.26已完整公開驗收，保留原凍結目錄及證據。
 
-[目前快照](checkpoints/2026-12-11-194416-v027-nine-native-entrance-street-and-four-browser-workflows-passed.json)
+[目前快照](checkpoints/2026-12-11-200230-v027-twelve-PNG-and-three-market-fullreload-frozen.json)
 
-- 已驗證：9formalnative8house+marketeast locallyintegrated withalloriginal291PNGbytes unchanged
-- 已驗證：6targetedNode passed includingrealdoors/publiccare dense+stream, newmotionthreshold/lateimage/snap andstreet hierarchy
-- 已驗證：4targetedChrome workflows passed:6houseorientations/truearrivalfadeexit, H1legacy,43/1420/390guide andmarketeast actualE/payment/fullpageIndexedDBreload
-- 已驗證：H3eastwindowfix verified5nativebrightRGBA points; PNGunchanged
-- 已驗證：marketwest full128/original/Gitblob/CRC/fouredges and8genuine48/72CSSpx scenes acceptedrepresentative, notactivated
+- 已驗證：12新正式整圖來源及3市場方向真按鍵／店主／一次支付／全頁讀檔／390px通過
+- 已驗證：北門廊凸出試跑保留，最終投影在屋頂範圍且門廊→居民→本體實際draw順序通過
+- 已驗證：24執行來源及303repoPNG凍結，291舊圖保持，完整64Node38Chrome/26標準季節/四新自然已啟動
 
-下一步：將可審查27成果提交獨立work/genesis-entrances-20261211分支並readback；接市場西北方向，完整凍結後新長測／全版，主站26保持。
+下一步：持續觀察完整凍結驗證，失敗只修真錯誤並保留log；先提交完整市場目標成果至工程分支，全部門檻齊後再main與公開驗證。
 
 整體仍依PRODUCT_GOALS保持進行中；正式美術只交使用者最新指定美術Work。

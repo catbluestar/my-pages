@@ -182,9 +182,21 @@ artManifest.buildings['house-3-north-porch']=artFile('K','assets/buildings/house
 artManifest.buildings['house-3-east-original'].windowPoints=[[22,41],[50,43],[78,52],[23,68],[47,70]];
 
 // Market east: complete source/native and16scale views accepted; real NPC
-// owner walk, east E/counter transaction and same-page named save rehearsed.
+// owner walk, east E/counter transaction and full-page named save reload passed.
 receivedArtFiles.add('assets/buildings/market-east.png');
 artManifest.buildings['market-east-original']=artFile('L','assets/buildings/market-east.png',128,128,1,1,{enabled:true,qualityAccepted:true,facade:'east',entryOffset:[1,0],doorPoint:[106,103],doorThresholdPoint:[106,113],doorStepPoint:[110,121],windowPoints:[],chimneyPoint:null,anchorX:64,anchorY:128,standalone:true,safeInset:3,reviewStructure:'complete-market-with-east-entry'});
+
+// West market source and eight actual-scale scenes accepted; real owner route,
+// rear-wall rejection, E, paid counter and same-page save rehearsed.
+receivedArtFiles.add('assets/buildings/market-west.png');
+artManifest.buildings['market-west-original']=artFile('L','assets/buildings/market-west.png',128,128,1,1,{enabled:true,qualityAccepted:true,facade:'west',entryOffset:[-1,0],doorPoint:[24,104],doorThresholdPoint:[23,113],doorStepPoint:[20,121],windowPoints:[],chimneyPoint:null,anchorX:64,anchorY:128,standalone:true,safeInset:4,reviewStructure:'complete-market-with-west-entry'});
+
+// Complete north market body and independent porch, source/family/actual-depth
+// and real owner/E/payment rehearsal accepted. Offset is presentation only.
+receivedArtFiles.add('assets/buildings/market-north.png');
+artManifest.buildings['market-north-original']=artFile('L','assets/buildings/market-north.png',128,128,1,1,{enabled:true,qualityAccepted:true,facade:'north',entryOffset:[0,-1],doorPoint:null,windowPoints:[],chimneyPoint:null,rearLayer:{id:'market-north-porch',offset:[-.046875,-.5]},anchorX:64,anchorY:128,standalone:true,safeInset:4,reviewStructure:'complete-market-back-body'});
+receivedArtFiles.add('assets/buildings/market-north-rear-porch.png');
+artManifest.buildings['market-north-porch']=artFile('L','assets/buildings/market-north-rear-porch.png',128,128,1,1,{enabled:true,qualityAccepted:true,doorPoint:[64,106],doorThresholdPoint:[64,113],doorStepPoint:[67,121],windowPoints:[],chimneyPoint:null,anchorX:64,anchorY:128,standalone:true,safeInset:4,reviewStructure:'complete-market-rear-entrance'});
 
 const artSpecs=[];window.GENESIS_ART_FILES=artSpecs;
 for(const [group,entries] of Object.entries(artManifest))for(const [id,d] of Object.entries(entries))if(d.batch){

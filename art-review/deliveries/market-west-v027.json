@@ -1,0 +1,103 @@
+{
+  "schema": "GENESIS-market-west-representative-v1",
+  "status": "ART_REPRESENTATIVE_PENDING_ENGINEERING",
+  "orientation": "west",
+  "coordinateSystem": "Zero-based PNG-local [x,y] from top-left, anchor on canvas edge.",
+  "entryOffset": [
+    -1,
+    0
+  ],
+  "anchor": [
+    64,
+    128
+  ],
+  "doorPoint": [
+    24,
+    104
+  ],
+  "doorThresholdPoint": [
+    23,
+    113
+  ],
+  "doorStepPoint": [
+    20,
+    121
+  ],
+  "windowPoints": [],
+  "chimneyMouth": null,
+  "imageGenReferences": [
+    {
+      "direction": "south",
+      "ref": "main",
+      "path": "assets/buildings/market.png",
+      "sha256": "dafa37a03b96991aba63e03d80b286fcd362384d4aac37862d1274fe59f6b2d5",
+      "gitBlob": "790794c23d7e3395e1b9db6518a73e9d573bf2b2",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "direction": "east",
+      "ref": "a801640616d2655af6146da2411675c84d9522c1",
+      "path": "art-review/polish-v021/market/revision-01/market-east.png",
+      "sha256": "791ae03fec522930628b55aaaa6c9022c6a4059a5814bcac44be1495f1343356",
+      "gitBlob": "3f6e484bf92125ef98b22997d6e41bad69f1f51c",
+      "size": [
+        128,
+        128
+      ]
+    }
+  ],
+  "native": {
+    "path": "art-review/polish-v021/market/revision-02/market-west.png",
+    "size": [
+      128,
+      128
+    ],
+    "mode": "RGBA",
+    "bytes": 18315,
+    "sha256": "64cbb2674832e12217f8e9d0a790519d8c278b59a370dbbe6176fd2cfb8845a8",
+    "gitBlob": "777ad7bc92a5e610068c8b924d5dd3a70b0e49b0",
+    "alphaBBoxExclusive": [
+      4,
+      53,
+      124,
+      124
+    ],
+    "transparentMargins": {
+      "left": 4,
+      "top": 53,
+      "right": 4,
+      "bottom": 4
+    }
+  },
+  "imageGenOriginal": {
+    "path": "art-review/polish-v021/market/revision-02/source/market-west-imagegen-original.png",
+    "size": [
+      1586,
+      992
+    ],
+    "mode": "RGBA",
+    "bytes": 1006986,
+    "sha256": "eba386758d225657831adea59f74a3b10c25f0af33623c1747e927cd8067441c",
+    "gitBlob": "5e614fc430e549ede9165e3061ec00c9ecc3b737",
+    "alpha8BBoxExclusive": [
+      162,
+      145,
+      1424,
+      890
+    ]
+  },
+  "visualReview": "完整目視西向高解析原稿與128×128 RGBA，旗桿、兩側布棚、貨箱、左側小棚門洞、平台及兩級石階完整。左側門洞至石階之間無貨箱遮擋。西向輪廓120×71，東向120×76，南向124×73。木柱、紅米條紋棚、旗幟與蔬果貨箱保持同棟辨識；小旗串、蔬果格局及布面褶線重新構圖。無文字、窗或煙囪。",
+  "preparation": "Copied ImageGen original byte-for-byte. For 128px derivative only, cleared alpha 1–7, cropped to remaining alpha, fit proportionally to 120×76 with Lanczos, horizontally centered, aligned bottom to y=123.",
+  "continuation": {
+    "next": "等待工程西向實景回饋，驗收左側入口、腳底對門、交易動線與同占地量體。",
+    "pending": [
+      "市場北向",
+      "其他商店方向",
+      "8 幼樹",
+      "人物冬裝"
+    ]
+  }
+}
