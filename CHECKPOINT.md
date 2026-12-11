@@ -2,13 +2,12 @@
 
 隔離v0.27入口呈現；v0.26已完整公開驗收，保留原凍結目錄及證據。
 
-[目前快照](checkpoints/2026-12-11-201909-v027-all64Node38Chrome8Python-passed-and-first-natural-complete.json)
+[目前快照](checkpoints/2026-12-12-015105-v027-all-local-and-four-freshnatural-passed-publicnext.json)
 
-- 已驗證：64Node／38本機實際Chrome／2Python共8項全部通過；24來源303PNG仍吻合
-- 已驗證：完整157素材契約／1027來源frame零待驗，12新完整物件原稿／結構／遊戲登錄與原79紀錄保留
-- 已驗證：真正UI120天1568人，第一組自然seed12初始12人、109日過千、139日1370人、30日hold完成
-- 已驗證：既有分段接收工具假設所有standalone為室內造成失敗已修；真家具／建築／亂序／破損／覆寫保護8項通過
+- 已驗證：64Node／38Chrome／8Python／26標準季節／四全新自然全部通過
+- 已驗證：每日人口守恆，里程點金流／完整性抽查；四組過千後30日均維持1000以上，報告已入repository
+- 已驗證：24來源／303PNG與凍結一致，291舊圖保持；main6629371，工程995d08d
 
-下一步：保存已驗證本機整批到工程分支，接續其餘自然與26標準季節結果；未滿全部門檻不改main。新麵包店代表16場實景與候選東門預演已通過，不混入凍結27。
+下一步：提交完整v27並正常FF合main，再驗正確Worker／24來源22PNG／33公開Chrome；繼續隔離v28 NPC與指定Work美術。
 
 整體仍依PRODUCT_GOALS保持進行中；正式美術只交使用者最新指定美術Work。
