@@ -1,0 +1,114 @@
+{
+  "schema": "GENESIS-bakery-east-representative-v1",
+  "status": "ART_REPRESENTATIVE_PENDING_ENGINEERING",
+  "orientation": "east",
+  "coordinateSystem": "Zero-based PNG-local [x,y] from upper left; anchor on canvas edge.",
+  "entryOffset": [
+    1,
+    0
+  ],
+  "anchor": [
+    64,
+    128
+  ],
+  "doorPoint": [
+    101,
+    102
+  ],
+  "doorThresholdPoint": [
+    101,
+    111
+  ],
+  "doorStepPoint": [
+    105,
+    118
+  ],
+  "windowPoints": [
+    [
+      40,
+      70
+    ],
+    [
+      78,
+      96
+    ]
+  ],
+  "chimneyMouth": [
+    84,
+    45
+  ],
+  "pointReview": {
+    "windows": "第一點為山牆窗右上藍灰玻璃，第二點為右側牆窗右上藍灰玻璃。均為實際玻璃色塊，夜間加光效果待驗。",
+    "chimney": "落在開口暗部。",
+    "entrance": "右側有頂門洞深色內部、木門檻以及最外側石階，各點為圖內位置。"
+  },
+  "imageGenReference": {
+    "ref": "main",
+    "path": "assets/buildings/bakery.png",
+    "size": [
+      128,
+      128
+    ],
+    "gitBlob": "574572e25166d383012f8385ff0c7377184b67b5",
+    "sha256": "f303f6087c7a1f7c799d477a8c15be9edf8d47ad25f456446ce3b0bdc1eba3a1",
+    "bytes": 4293,
+    "mode": "P",
+    "alphaBBox": [
+      2,
+      34,
+      126,
+      128
+    ]
+  },
+  "native": {
+    "path": "art-review/polish-v021/bakery/revision-01/bakery-east.png",
+    "size": [
+      128,
+      128
+    ],
+    "mode": "RGBA",
+    "bytes": 23749,
+    "sha256": "1be423671454b57954329af94dbf47ca0cd87b44707acbd462895100f3d7d512",
+    "gitBlob": "a599299822136cb350ad81cc0f1ac29f78d38d73",
+    "alphaBBoxExclusive": [
+      4,
+      42,
+      124,
+      124
+    ],
+    "transparentMarginsLeftTopRightBottom": [
+      4,
+      42,
+      4,
+      4
+    ]
+  },
+  "imageGenOriginal": {
+    "path": "art-review/polish-v021/bakery/revision-01/source/bakery-east-imagegen-original.png",
+    "size": [
+      1472,
+      1069
+    ],
+    "mode": "RGBA",
+    "bytes": 1355705,
+    "sha256": "4a0febf2b22a28528a74db1369b79e84eb35a3572a13e1a7b898343ef936a2d9",
+    "gitBlob": "a528d85ffcd3966421e2872f43ae3d9a0d66f9f3",
+    "alpha8BBoxExclusive": [
+      137,
+      132,
+      1339,
+      954
+    ]
+  },
+  "visualReview": "完整目視 1472×1069 原稿及 128×128 RGBA。保留橘陶瓦雙坡主屋頂、木石結構、花箱玻璃窗、紅米棚與麵包架／麵包籃。檔內左側小拱爐可辨；右側新增同材質低瓦簷護住門洞，木門檻及兩級石階均完整，麵包台未阻擋入口。煙囪蓋、棚角、櫃檯、石階及基腳均在畫布內。東向輪廓 120×82，南向 124×94；東向較低寬，並拿掉外掛麵包招牌，同占地量體待實景驗收。",
+  "preparation": "Preserved the original byte-for-byte. For the 128px derivative only, cleared alpha 1–7, cropped the remaining alpha, proportionally fit within 120×94 with Lanczos, centered horizontally, and set the bottom at y=123.",
+  "continuation": {
+    "next": "先等麵包店東向的同占地量體、東向進出、交易和夜間效果實景回饋，再擴方向。",
+    "pending": [
+      "麵包店其他方向",
+      "其他商店方向",
+      "8 幼樹",
+      "人物冬裝"
+    ]
+  }
+}
