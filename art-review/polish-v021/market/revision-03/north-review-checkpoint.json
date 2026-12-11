@@ -1,0 +1,174 @@
+{
+  "schema": "GENESIS-market-north-representative-v1",
+  "status": "ART_REPRESENTATIVE_PENDING_ENGINEERING",
+  "orientation": "north",
+  "coordinateSystem": "Zero-based PNG-local [x,y] from the top-left; anchor is on the canvas edge.",
+  "entryOffset": [
+    0,
+    -1
+  ],
+  "imageGenReferences": [
+    {
+      "direction": "east",
+      "ref": "a801640616d2655af6146da2411675c84d9522c1",
+      "path": "art-review/polish-v021/market/revision-01/market-east.png",
+      "sha256": "791ae03fec522930628b55aaaa6c9022c6a4059a5814bcac44be1495f1343356",
+      "gitBlob": "3f6e484bf92125ef98b22997d6e41bad69f1f51c",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "direction": "west",
+      "ref": "a54cbc1e65101cdb1782143822f56a52baa0774e",
+      "path": "art-review/polish-v021/market/revision-02/market-west.png",
+      "sha256": "64cbb2674832e12217f8e9d0a790519d8c278b59a370dbbe6176fd2cfb8845a8",
+      "gitBlob": "777ad7bc92a5e610068c8b924d5dd3a70b0e49b0",
+      "size": [
+        128,
+        128
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "role": "body",
+      "native": {
+        "path": "art-review/polish-v021/market/revision-03/market-north.png",
+        "size": [
+          128,
+          128
+        ],
+        "mode": "RGBA",
+        "bytes": 19035,
+        "sha256": "eab8feca3b7fcbe1739609d25a5fa68e3fe24f47c94eb37eabf90e61b486a05f",
+        "gitBlob": "caee51a583505192ca4557ed36b0986fd9dfc8f9",
+        "alphaBBoxExclusive": [
+          6,
+          48,
+          122,
+          124
+        ],
+        "transparentMarginsLeftTopRightBottom": [
+          6,
+          48,
+          6,
+          4
+        ]
+      },
+      "source": {
+        "path": "art-review/polish-v021/market/revision-03/source/market-north-imagegen-original.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "bytes": 1056124,
+        "sha256": "6fd586487ad0d3e3b8ba86ee9fd58cbcf7f095b1fb931943c1f1239e47f05d9d",
+        "gitBlob": "d7ae6fdcb867799ab4b81529b839ea4f0c50113f",
+        "alpha8BBoxExclusive": [
+          94,
+          375,
+          1159,
+          1071
+        ]
+      }
+    },
+    {
+      "role": "rearPorch",
+      "native": {
+        "path": "art-review/polish-v021/market/revision-03/market-north-rear-porch.png",
+        "size": [
+          128,
+          128
+        ],
+        "mode": "RGBA",
+        "bytes": 3809,
+        "sha256": "b907a9918a2d9985d4ed46c7a2279aa20756e266f245adf9b591530cf6e362f9",
+        "gitBlob": "dd2dde3b35ed7697dc4df4ddf5503020efc6aca3",
+        "alphaBBoxExclusive": [
+          44,
+          91,
+          84,
+          124
+        ],
+        "transparentMarginsLeftTopRightBottom": [
+          44,
+          91,
+          44,
+          4
+        ]
+      },
+      "source": {
+        "path": "art-review/polish-v021/market/revision-03/source/market-north-rear-porch-imagegen-original.png",
+        "size": [
+          1330,
+          1182
+        ],
+        "mode": "RGBA",
+        "bytes": 622180,
+        "sha256": "6e93b9026c2adc879a1986903090b346cb328b3607f92103c67514ea70c633a6",
+        "gitBlob": "99304646d717c7f1f1616718d9d474eafabf1b56",
+        "alpha8BBoxExclusive": [
+          245,
+          326,
+          1057,
+          987
+        ]
+      }
+    }
+  ],
+  "body": {
+    "anchor": [
+      64,
+      128
+    ],
+    "doorPoint": null,
+    "doorThresholdPoint": null,
+    "doorStepPoint": null,
+    "windowPoints": [],
+    "chimneyMouth": null,
+    "visualReview": "紅米條紋棚、旗幟、木構、蔬果貨箱與木平台完整，平連木板背牆未畫通行入口。左側轉角保留棚深與平台外沿。輪廓116×76，東向120×76、西向120×71。"
+  },
+  "rearLayer": {
+    "anchor": [
+      64,
+      128
+    ],
+    "doorPoint": [
+      64,
+      106
+    ],
+    "doorThresholdPoint": [
+      64,
+      113
+    ],
+    "doorStepPoint": [
+      67,
+      121
+    ],
+    "windowPoints": [],
+    "chimneyMouth": null,
+    "suggestedRelativeWorldTile": [
+      0,
+      -1
+    ],
+    "projectionSuggestion": "以建物北側既有邏輯入口格的投影腳點作對位參考。若採最後台階對位，門廊世界投影錨點 = 該格投影腳點 + ([64,128] − [67,121]) × 畫面像素比例。這是測試起點，實際位置需以市場占地、投影與遮擋驗證。圖上點均為局部座標。",
+    "drawOrderSuggestion": [
+      "rearPorch",
+      "resident",
+      "body"
+    ],
+    "visualReview": "40×33 的低矮獨立門廊有完整條紋棚、雙柱、開放門洞、門檻、木平台和兩級石階。無旗桿或屋頂構件。"
+  },
+  "preparation": "Two separate ImageGen originals preserved byte-for-byte. For the 128px derivatives only, clear alpha 1–7, crop remaining alpha, then proportionally fit body to 120×76 and porch to 40×40 with Lanczos. Center horizontally and align the bottom to y=123. Reviewed both full originals and both 128px PNGs; derivatives retain at least 4 transparent pixels on each edge.",
+  "continuation": {
+    "next": "工程先驗收北向同占地量體、後層遮擋、最後台階到門檻的腳底銜接及交易動線，再擴其他類型。",
+    "pending": [
+      "其他商店方向",
+      "8 幼樹",
+      "人物冬裝"
+    ]
+  }
+}
