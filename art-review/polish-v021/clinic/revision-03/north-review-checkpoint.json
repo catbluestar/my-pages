@@ -1,0 +1,185 @@
+{
+  "schema": "GENESIS-clinic-north-representative-v1",
+  "status": "ART_REPRESENTATIVE_PENDING_ENGINEERING",
+  "orientation": "north",
+  "entryOffset": [
+    0,
+    -1
+  ],
+  "coordinateSystem": "Zero-based PNG-local [x,y]; anchors on canvas edge; bbox upper bounds exclusive.",
+  "imageGenReferences": [
+    {
+      "direction": "south",
+      "path": "assets/buildings/clinic.png",
+      "ref": "main",
+      "sha256": "e9aabc8bfe63b20f4f137d9a0a4f8bd85de74d49ac18f0c004e6621b36afb5e2",
+      "gitBlob": "e3d297b8a64092aa20a5c4d4b30dfe428b0c11db"
+    },
+    {
+      "direction": "east",
+      "path": "art-review/polish-v021/clinic/revision-01/clinic-east.png",
+      "ref": "e933bc6795a45d17083b95183677ebcc8c859d6e",
+      "sha256": "d72d7550391e7089b1652c16eb1973afbee68c2216ee6dbde7aea2081fc6bf3b",
+      "gitBlob": "798ddfa6a84047e9655024d0eedb7d7e8dc454c4"
+    },
+    {
+      "direction": "west",
+      "path": "art-review/polish-v021/clinic/revision-02/clinic-west.png",
+      "ref": "5a7df079b3879fafb399d9de3c83c98587328ed2",
+      "sha256": "bef63fed08df034b4e3e8adc972df7f3dbbb9f89932a5d125a23e1a9633058f8",
+      "gitBlob": "c5faabda75535f3b227d95e456d0b5ce94266a32"
+    }
+  ],
+  "assets": [
+    {
+      "role": "body",
+      "native": {
+        "path": "art-review/polish-v021/clinic/revision-03/clinic-north.png",
+        "size": [
+          128,
+          128
+        ],
+        "mode": "RGBA",
+        "bytes": 28142,
+        "sha256": "05eb53691ebca976774ddbde920cf22954be43b32f93aa15e08a929a9e408c88",
+        "gitBlob": "e92149130de8843dff6752c776ca58e531437897",
+        "alphaBBoxExclusive": [
+          4,
+          27,
+          124,
+          124
+        ],
+        "transparentMarginsLeftTopRightBottom": [
+          4,
+          27,
+          4,
+          4
+        ]
+      },
+      "source": {
+        "path": "art-review/polish-v021/clinic/revision-03/source/clinic-north-imagegen-original.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "bytes": 1472967,
+        "sha256": "661b109139d330f67ec1ba735e0ab8a86e2e28fc62c02973f26cd014f325b562",
+        "gitBlob": "ce88db2dbdfb05ba42889342cb6bfefe70e2840e",
+        "alpha8BBoxExclusive": [
+          51,
+          282,
+          1203,
+          1211
+        ]
+      }
+    },
+    {
+      "role": "rearPorch",
+      "native": {
+        "path": "art-review/polish-v021/clinic/revision-03/clinic-north-rear-porch.png",
+        "size": [
+          128,
+          128
+        ],
+        "mode": "RGBA",
+        "bytes": 4091,
+        "sha256": "007c31e688fc735b358e3ea44b9ae7de09dacdf148eb476efde8af4a934b6c23",
+        "gitBlob": "e7e14718d7b5e85a5b120a9ccd553efea36b482f",
+        "alphaBBoxExclusive": [
+          47,
+          84,
+          81,
+          124
+        ],
+        "transparentMarginsLeftTopRightBottom": [
+          47,
+          84,
+          47,
+          4
+        ]
+      },
+      "source": {
+        "path": "art-review/polish-v021/clinic/revision-03/source/clinic-north-rear-porch-imagegen-original.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "bytes": 229856,
+        "sha256": "76cfcc1eb8ae2ab6cfabf1935eb3683321274921b3f7efface80042fef399e46",
+        "gitBlob": "4329b89ad9faa4308d23a44696067ac695fe1fb2",
+        "alpha8BBoxExclusive": [
+          463,
+          498,
+          796,
+          889
+        ]
+      }
+    }
+  ],
+  "body": {
+    "anchor": [
+      64,
+      128
+    ],
+    "doorPoint": null,
+    "doorThresholdPoint": null,
+    "doorStepPoint": null,
+    "windowPoints": [
+      [
+        21,
+        92
+      ],
+      [
+        60,
+        97
+      ],
+      [
+        100,
+        96
+      ]
+    ],
+    "chimneyMouth": null,
+    "visualReview": "左側窄窗與背牆的兩扇寬窗均標在藍玻璃上。青綠瓦、紅十字盾、花箱、暖燈及石木結構完整，窗下為連續背牆及基座，無可通行門洞。北向輪廓 120×97，介於東向 120×94 與西向 120×100。"
+  },
+  "rearLayer": {
+    "anchor": [
+      64,
+      128
+    ],
+    "doorPoint": [
+      62,
+      107
+    ],
+    "doorThresholdPoint": [
+      61,
+      113
+    ],
+    "doorStepPoint": [
+      60,
+      121
+    ],
+    "windowPoints": [],
+    "chimneyMouth": null,
+    "suggestedRelativeWorldTile": [
+      0,
+      -1
+    ],
+    "drawOrderSuggestion": [
+      "rearPorch",
+      "resident",
+      "body"
+    ],
+    "visualReview": "34×40 低矮門廊有青綠瓦、紅十字盾、雙柱、開放門洞、木門檻與平台、完整兩階。工程依屋頂遮擋與階點決定投影位置，局部圖座標不代表世界格位置。"
+  },
+  "preparation": "Preserved both complete ImageGen originals byte-for-byte. For native derivatives only, cleared alpha 1–7, cropped remaining alpha, proportionally fit body to 120×100 and porch to 39×40 using Lanczos, centered horizontally and aligned bottom to y=123. Fully decoded and visually reviewed both originals and both native PNGs.",
+  "continuation": {
+    "next": "先驗診所北向同占地量體、屋頂遮擋、門階對位與進出診療，再做其他商店。",
+    "pending": [
+      "其他商店方向",
+      "8 幼樹",
+      "人物冬裝"
+    ]
+  }
+}
