@@ -1,0 +1,198 @@
+{
+  "schema": "GENESIS-school-north-representative-v1",
+  "status": "ART_REPRESENTATIVE_PENDING_ENGINEERING",
+  "orientation": "north",
+  "entryOffset": [
+    0,
+    -1
+  ],
+  "coordinateSystem": "Zero-based PNG-local [x,y]; anchors on canvas edge; bbox upper bounds exclusive.",
+  "imageGenReferences": [
+    {
+      "direction": "east",
+      "path": "art-review/polish-v021/school/revision-01/school-east.png",
+      "ref": "bfa06d5f885d4a441efb507763f927020cd42ae4",
+      "size": [
+        128,
+        128
+      ],
+      "gitBlob": "020cd36586916e5037978c08f73b4c8260af4569",
+      "sha256": "d100df470e32871fbab0210d1ffb4fbc250e58d8eb698c887aa8525b2fb26691"
+    },
+    {
+      "direction": "west",
+      "path": "art-review/polish-v021/school/revision-02/school-west.png",
+      "ref": "a083a1bf7f94a656cf0e20393ca5f49cf893912c",
+      "size": [
+        128,
+        128
+      ],
+      "gitBlob": "eadbbfb3476cfe701bac5aaa837432b8ab71b651",
+      "sha256": "b0c58818c94713706f934bb54449cb49194fb882571e1248404ed43176e2ce98"
+    }
+  ],
+  "assets": [
+    {
+      "role": "body",
+      "native": {
+        "path": "art-review/polish-v021/school/revision-03/school-north.png",
+        "size": [
+          128,
+          128
+        ],
+        "mode": "RGBA",
+        "bytes": 22848,
+        "sha256": "28513d61a68b3df001a57249c76ac2f482c45054a04dccb83e4b679674b8011e",
+        "gitBlob": "6d3fabd41c538f5530abbb9f29a25b1ba2f33945",
+        "alphaBBoxExclusive": [
+          13,
+          15,
+          115,
+          124
+        ],
+        "transparentMarginsLeftTopRightBottom": [
+          13,
+          15,
+          13,
+          4
+        ]
+      },
+      "source": {
+        "path": "art-review/polish-v021/school/revision-03/source/school-north-imagegen-original.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "bytes": 1076668,
+        "sha256": "2f99e04e5d2a4b9a5968f5ff17363ebd14926dc42fd15e7128ad53271bac2350",
+        "gitBlob": "d3142f7e55d7b2ed06d535c1eb093edf00e29429",
+        "alpha8BBoxExclusive": [
+          163,
+          135,
+          1091,
+          1130
+        ]
+      }
+    },
+    {
+      "role": "rearPorch",
+      "native": {
+        "path": "art-review/polish-v021/school/revision-03/school-north-rear-porch.png",
+        "size": [
+          128,
+          128
+        ],
+        "mode": "RGBA",
+        "bytes": 4745,
+        "sha256": "8acdc53ab124737b6d6cb0cb30b8309dc97a7f9e008b33ac0ac3a06cb67f69ae",
+        "gitBlob": "1f3c137a2303ba6cb1ba9f83543f30b3b1975539",
+        "alphaBBoxExclusive": [
+          44,
+          84,
+          84,
+          124
+        ],
+        "transparentMarginsLeftTopRightBottom": [
+          44,
+          84,
+          44,
+          4
+        ]
+      },
+      "source": {
+        "path": "art-review/polish-v021/school/revision-03/source/school-north-rear-porch-imagegen-original.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "bytes": 365927,
+        "sha256": "dc748a6da08530cd25c9438c22c9224bac275e336322664460f04d788a994294",
+        "gitBlob": "47fa840919cf346e7789e8394141d7da5d06a4ef",
+        "alpha8BBoxExclusive": [
+          407,
+          407,
+          851,
+          856
+        ]
+      }
+    }
+  ],
+  "body": {
+    "anchor": [
+      64,
+      128
+    ],
+    "doorPoint": null,
+    "doorThresholdPoint": null,
+    "doorStepPoint": null,
+    "windowPoints": [
+      [
+        21,
+        99
+      ],
+      [
+        27,
+        101
+      ],
+      [
+        49,
+        99
+      ],
+      [
+        72,
+        99
+      ],
+      [
+        97,
+        99
+      ]
+    ],
+    "windowLocationNotes": [
+      "左側回牆第一瘦窗",
+      "左側回牆第二瘦窗",
+      "背面左教室窗",
+      "背面鐘塔底高窗",
+      "背面右教室窗"
+    ],
+    "chimneyMouth": null,
+    "visualReview": "中央鐘塔、實鐘、圓鐘面、藍灰雙翼教室屋頂、石牆木構和連續石基完整。背牆及左側回牆可見五扇玻璃窗，無可見門洞。北向輪廓102×109，與東向103×109、西向107×109同高。"
+  },
+  "rearLayer": {
+    "anchor": [
+      64,
+      128
+    ],
+    "doorPoint": [
+      63,
+      104
+    ],
+    "doorThresholdPoint": [
+      63,
+      113
+    ],
+    "doorStepPoint": [
+      61,
+      121
+    ],
+    "windowPoints": [],
+    "chimneyMouth": null,
+    "drawOrderSuggestion": [
+      "rearPorch",
+      "resident",
+      "body"
+    ],
+    "placement": "PNG-local points only. Determine projection and roof occlusion in engine using logical entry offset [0,-1].",
+    "visualReview": "40×40 低矮獨立門廊保有完整藍灰棚頂、雙柱、木石門洞、木門檻與完整兩級石階。"
+  },
+  "preparation": "Both selected full ImageGen originals retained byte-for-byte. For the native derivatives only, clear alpha 1–7, crop to remaining alpha, proportionally fit with Lanczos to 120×109 (body) or 40×40 (porch), center horizontally and align bottom to y=123. Both originals and both derivatives fully decoded and visually reviewed.",
+  "continuation": {
+    "next": "先等學校整組實景驗收，確認北向遮擋、門階對位及進出後再接其他商店。",
+    "pending": [
+      "其他商店方向",
+      "8 幼樹",
+      "人物冬裝"
+    ]
+  }
+}
