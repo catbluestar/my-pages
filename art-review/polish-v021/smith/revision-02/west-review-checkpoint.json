@@ -1,0 +1,104 @@
+{
+  "schema": "GENESIS-smith-west-representative-v1",
+  "status": "ART_REPRESENTATIVE_PENDING_ENGINEERING",
+  "orientation": "west",
+  "anchor": [
+    64,
+    128
+  ],
+  "entryOffset": [
+    -1,
+    0
+  ],
+  "coordinateSystem": "Zero-based PNG-local [x,y]; anchor on canvas edge.",
+  "doorPoint": [
+    26,
+    100
+  ],
+  "doorThresholdPoint": [
+    26,
+    109
+  ],
+  "doorStepPoint": [
+    22,
+    117
+  ],
+  "windowPoints": [
+    [
+      83,
+      86
+    ]
+  ],
+  "chimneyMouth": [
+    39,
+    28
+  ],
+  "pointReview": "左門洞、木門檻、最外階面與工作區右下藍灰玻璃格均以原生圖確認。煙囪點在暗口內。",
+  "imageGenReferences": [
+    {
+      "direction": "south",
+      "ref": "main",
+      "path": "assets/buildings/smith.png",
+      "gitBlob": "bfba4e1d28fa524505f7cc65a9a3509c2022557d",
+      "sha256": "c2abae06e1b36d7b5b232a4c39d25bbbfc5cc83d8bea5899e38c84d77a490bd3"
+    },
+    {
+      "direction": "east",
+      "ref": "4570fa34633627560ccf63ea8bdb547e1bc507e5",
+      "path": "art-review/polish-v021/smith/revision-01/smith-east.png",
+      "gitBlob": "aa4f795515bee89a05ff0197885b5a7f82948d12",
+      "sha256": "0468c9c80807621c14849451bdb4e8b9550754294d4e5bb8a59efe7dec651a97"
+    }
+  ],
+  "native": {
+    "path": "art-review/polish-v021/smith/revision-02/smith-west.png",
+    "size": [
+      128,
+      128
+    ],
+    "mode": "RGBA",
+    "bytes": 26387,
+    "sha256": "864094a415c3615ca2ce2dfc7e7204f0825c000eb426acec08225d352325bf2e",
+    "gitBlob": "4871263e77eaec13f22885b44875d0de10f43fb6",
+    "alphaBBoxExclusive": [
+      4,
+      23,
+      124,
+      124
+    ],
+    "transparentMarginsLeftTopRightBottom": [
+      4,
+      23,
+      4,
+      4
+    ]
+  },
+  "imageGenOriginal": {
+    "path": "art-review/polish-v021/smith/revision-02/source/smith-west-imagegen-original.png",
+    "size": [
+      1374,
+      1145
+    ],
+    "mode": "RGBA",
+    "bytes": 1009918,
+    "sha256": "5e327e9e30ef385b305b6651915d54db8d1c60a825414494d39213b136bbab1e",
+    "gitBlob": "b3432c0a6a838ec622188d73a5df795b22fdb196",
+    "alpha8BBoxExclusive": [
+      200,
+      152,
+      1156,
+      1006
+    ]
+  },
+  "visualReview": "完整目視原稿與128稿。藍灰瓦、厚木構、石基與左側石煙囪保留，固定木檯前沿完整，掛具、鐵砧及右側鍛爐清楚。左側小瓦棚下是唯一走入式門洞，木門檻與兩級石階完整。輪廓120×101，東向120×98、南向124×101。",
+  "preparation": "ImageGen original preserved byte-for-byte. For native only clear alpha 1–7, crop remaining alpha and resample to 120×101 using Lanczos; about 5.8% shorter vertically than proportional scaling to width 120, for matching footprint. Place at (4,23) on 128×128 RGBA.",
+  "continuation": {
+    "next": "先驗西向同尺度量體、真門階與工作動線，再展開鐵匠鋪北向。",
+    "pending": [
+      "鐵匠鋪北向",
+      "其他商店方向",
+      "8 幼樹",
+      "人物冬裝"
+    ]
+  }
+}
