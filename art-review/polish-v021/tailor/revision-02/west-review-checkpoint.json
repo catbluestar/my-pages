@@ -1,0 +1,113 @@
+{
+  "schema": "GENESIS-tailor-west-representative-v1",
+  "status": "ART_REPRESENTATIVE_PENDING_ENGINEERING",
+  "orientation": "west",
+  "anchor": [
+    64,
+    128
+  ],
+  "entryOffset": [
+    -1,
+    0
+  ],
+  "coordinateSystem": "Zero-based PNG-local [x,y]; anchor on canvas edge.",
+  "doorPoint": [
+    39,
+    105
+  ],
+  "doorThresholdPoint": [
+    39,
+    112
+  ],
+  "doorStepPoint": [
+    39,
+    121
+  ],
+  "windowPoints": [
+    [
+      18,
+      95
+    ],
+    [
+      41,
+      62
+    ],
+    [
+      93,
+      61
+    ]
+  ],
+  "windowLocationNotes": [
+    "左側回牆窄窗",
+    "左老虎窗右下玻璃",
+    "右山牆窗右下玻璃"
+  ],
+  "chimneyMouth": null,
+  "imageGenReferences": [
+    {
+      "direction": "south",
+      "ref": "main",
+      "path": "assets/buildings/tailor.png",
+      "gitBlob": "d4e77f1458c91e15baf5a6b93443ea4b76879688",
+      "sha256": "746d8ae7cf6cf12fabf5e615a8bd89dc460c2ae13505472c77e95f0c67275554"
+    },
+    {
+      "direction": "east",
+      "ref": "ee850f61e3a1dbc96f8e632dcaaa504c19af4057",
+      "path": "art-review/polish-v021/tailor/revision-01/tailor-east.png",
+      "gitBlob": "ac8bbe7677e28f1555830ce17d0768ab7f57178c",
+      "sha256": "9bf283b7b5c9e42fedb7faef29f0f1016b64d35e841468c1f499655c70950f54"
+    }
+  ],
+  "native": {
+    "path": "art-review/polish-v021/tailor/revision-02/tailor-west.png",
+    "size": [
+      128,
+      128
+    ],
+    "mode": "RGBA",
+    "bytes": 27688,
+    "sha256": "e9f7612ef17e38f58697d731e69c7d330381ff5fbac659e12739ca0903f19512",
+    "gitBlob": "710cabac963eebfa94aa414e2524dfa37aee80d8",
+    "alphaBBoxExclusive": [
+      4,
+      30,
+      124,
+      124
+    ],
+    "transparentMarginsLeftTopRightBottom": [
+      4,
+      30,
+      4,
+      4
+    ]
+  },
+  "imageGenOriginal": {
+    "path": "art-review/polish-v021/tailor/revision-02/source/tailor-west-imagegen-original.png",
+    "size": [
+      1425,
+      1104
+    ],
+    "mode": "RGBA",
+    "bytes": 1410470,
+    "sha256": "d12fee0a18b278d95f0983bfbd71d2e4d96dd863738df6e04be66b364f9a29e0",
+    "gitBlob": "6e53cf6c0f1ded88677fd291d0874f7b02157939",
+    "alpha8BBoxExclusive": [
+      221,
+      128,
+      1188,
+      1008
+    ]
+  },
+  "visualReview": "完整目視原稿與128稿。西向唯一門洞在左側，有低瓦棚、木門檻與完整雙階。右側布卷與人台立在固定木櫃上。保留藍灰瓦、木石立面、剪刀牌與布棚。西向輪廓120×94，東向120×91、南向124×94。窗點以實際玻璃區取樣。",
+  "preparation": "Original preserved byte-for-byte. For native only, clear alpha 1–7 and crop remaining alpha; Lanczos resample to 120×94, about 14% shorter than proportional scaling at width 120, and place at (4,30).",
+  "continuation": {
+    "next": "先驗裁縫店西向實景量體、真入口與工作動線，再開始北向。",
+    "pending": [
+      "裁縫店北向",
+      "其他商店方向",
+      "8 幼樹",
+      "人物冬裝"
+    ]
+  }
+}
