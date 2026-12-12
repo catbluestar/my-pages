@@ -443,3 +443,7 @@ G07／G10仍開放。補正店主行為轉為買外套／麵包後無法買自�
 ### 2026-12-12 v0.29市場生活部分驗證
 
 居民依實際有值勤者、可付價格、距離與飽足選市集糧食或麵包，真扣私款與庫存／消耗；店主自購不刷經驗。玩家櫃台依商品缺口、私有原料、在途貨物及店鋪真現金供應最多3份，普通時計真製作；真需求與前往供貨引導。10相關Node與實際Chrome採集4木／採礦2→供貨收入8G→普通時計工具→18G買鋤頭→整頁IndexedDB／390px通過，2010G守恆。此控制場景不是正常15–20分鐘，也不代替新自然／全版／公開。G07/G09/G10/G12不提前勾完成；G13新模型待驗。學校東向只接受外部候選，西向已交指定Work。證據[目標Node](validation/market-life-v029-targeted-node.json)、[供貨真操作](validation/player-counter-supply-v029.json)、[學校候選](validation/school-east-candidate-v029.json)。
+
+### 2026-12-12 v0.29完整診所／學校方向與跨城帳目
+
+8張診所／學校完整方向及北門廊加入正式manifest，共169契約／315repoPNG，原307PNG與index／部署不變。原稿／真Git原生／CRC四邊構件、43與1429人同尺度實景及六方向真醫師／教師走路、原圖階門淡出、後牆拒入、實際診療或上課／經驗、整頁IndexedDB保存與390px均通過。外城市集公庫收購在邊界原誤扣首都，重現76G誤扣後改依店內真城市，原外城10G只收2糧、首都不動，密集／串流2010G通過。整體G01/G03/G07/G09/G10/G12仍不提前勾完成；G13本版新自然及全版門檻正在跑，正常43人15分鐘真按鍵生活同步驗證。後續鐵匠東向已交指定Work，與本版凍結來源分開。證據[正式六入口](validation/service-frontages-v029-formal.json)、[來源](validation/service-frontages-v029-source.json)、[跨城收購](validation/foreign-market-public-sale-v029.json)。

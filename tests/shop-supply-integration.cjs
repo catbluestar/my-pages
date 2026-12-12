@@ -97,6 +97,14 @@ function conserved(run){assert.equal(run('GenesisCommerce.worldCash(snapshot())'
    run("const foreign=GenesisCivilization.city('foreign','遠城',24,16);cities.foreign=foreign;Object.assign(foreign,{treasury:0,food:0,wood:0,ore:0,fiber:0});shops.shop.city='foreign';keeper.city='foreign';at(24,16).city='foreign';at(24,17).city='foreign';syncCity();const publicBefore=JSON.stringify(Object.fromEntries(Object.entries(cities).map(([id,c])=>[id,c.treasury])));const capitalFood=food");
    assert.equal(run("supplyShopMaterial('shop','food',3).paid"),3);assert.equal(run('activeCity'),'capital');assert.equal(run('food'),run('capitalFood'));assert.equal(run('JSON.stringify(Object.fromEntries(Object.entries(cities).map(([id,c])=>[id,c.treasury])))'),run('publicBefore'));assert.equal(run('shops.shop.materials.food'),3);conserved(run);
   }
+  // The separate public market sale also belongs to the shop's actual city,
+  // even when its entry tile is attributed to another city at a boundary.
+  {
+   const {run}=setup(stream,'market');
+   run("const foreign=GenesisCivilization.city('foreign','遠城市集',24,16);cities.foreign=foreign;shops.shop.city='foreign';keeper.city='foreign';at(24,16).city='foreign';treasury-=10;foreign.treasury=10;syncCity();const publicCapitalBefore=JSON.stringify({cash:treasury,food,wood,ore,fiber});const beforePublicBag=player.food,beforePublicGold=player.gold;const outsideCity=cityAt(player.x,player.y)");
+   assert.equal(run('outsideCity'),'capital','fixture crosses actual shop/entry ownership');
+   run('sellResources();syncCity()');assert.equal(run('player.gold-beforePublicGold'),10);assert.equal(run('beforePublicBag-player.food'),2);assert.equal(run('cities.foreign.treasury'),0);assert.equal(run('cities.foreign.food'),2);assert.equal(run('JSON.stringify({cash:treasury,food,wood,ore,fiber})'),run('publicCapitalBefore'),'foreign store public sale must leave capital untouched');conserved(run);
+  }
   console.log('Counter supply '+(stream?'stream':'dense')+': actual private payment/demand, no duplicate incoming, refunds/legacy arrival, 0-public-food manufacturing, tools, guards, save/cross-city and 2010G passed');
  }
 })().catch(error=>{console.error(error);process.exitCode=1});

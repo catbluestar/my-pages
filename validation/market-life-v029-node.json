@@ -1,0 +1,441 @@
+{
+  "status": "passed",
+  "sourceSHA256": {
+    "js/interface.js": "b0b3e627250a81a2a54a272a83c0b1f256ad160c160fba9e2090f3b2c655fd1f",
+    "js/clock.js": "a50a15c28173f24db14f345a0a59c88a164f437f032a944d824ea4862a48e83c",
+    "js/regions.js": "bac29aab3f91a86de6ea728d2d31f63e5cf6623e64436091957c8bd3e637d397",
+    "js/game.js": "b960d5c8d24b0933f0ec835a9953b0cabf549c96296751e7df630547af9b9461",
+    "js/civilization.js": "b7b4251694776d0ef01c5cf2ef47d37c25e940588b48530ae035506baa3dfd38",
+    "js/city.js": "5d8ecd5d7493806a2091a99bff12636bbaa3acb3891b73fc5370d5c25b59236e",
+    "js/player-life.js": "109cf7c27a3252635de20bc74b3e42787577763783e7955b4b69c6bcd7ad2d1d",
+    "js/simulation.js": "95d50ce7fa9a5ff667e36dfaef23a9d325796ed8250c212cbf1a4b8f0c961d54",
+    "js/render.js": "f09882157b46ebc69d4cd4743ed89d2959e8c78f171831e387f3082fbd771e83",
+    "js/economy.js": "68d9517223b7fb904d04efc8809a24d77db23b7969d2d2edc5483ef4fe1b903d",
+    "js/world-index.js": "042c53918f270ac06782d59935901f1e6cf24679903fe477fdd39bda79429bdf",
+    "js/chunks.js": "c296a95c726f7f16db964c7193f5736091c6b9735b30a4198af9e65c68f3b5c4",
+    "js/village.js": "3e4ffa75d9e04b047fadca2499d09bcb000d0bad3f772372c08a4200fc6e46ac",
+    "js/motion.js": "36d2b4bbe4eda5f699e41bc83a8f78a38bb4b46cc5837118eba142669dfea79d",
+    "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/scenes.js": "457d2f6dddc3d4a1999b941edb8edd478cb37ece1b5caa95e79274a5f6b21539",
+    "js/input.js": "ee68a050282e88a0bcb9f06a78b3de441eb5a7df9dd51b6040e0d2ea1d8ef872",
+    "js/storage.js": "f4f9df60fa9899ac725e09974fa3dc685f5ebd7b48cb1b900ee2ef6e1d0b06ee",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "assets/manifest.js": "dc702cc3de8f3a8e3f9b6368fd3482e6b34a3cffe093f096c5b5b4094ecfe7fb",
+    "styles/game.css": "209b1315d23bfa5d0b0a1381b7636f2547189d5632846e4f2fe8a62b6b3a3ca0",
+    "index.html": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76"
+  },
+  "programs": 68,
+  "results": [
+    {
+      "test": "agriculture.test.js",
+      "exit": 0,
+      "seconds": 0.05,
+      "testSHA256": "0c91513b36716926f04a2581f0f76dce489f6100b49a92c652c89e20990d6c01"
+    },
+    {
+      "test": "art.test.js",
+      "exit": 0,
+      "seconds": 0.05,
+      "testSHA256": "469dc30cee14ada63e2efc49bd9cf22f0f5eaa12e948a3b8333cdb749bc4e2db"
+    },
+    {
+      "test": "assets-motion.test.js",
+      "exit": 0,
+      "seconds": 0.05,
+      "testSHA256": "4e8797c9f6a37a3e555f359dd0838e9c93f9dd09fe6734a37bc16d9c57191e38"
+    },
+    {
+      "test": "city-world.test.js",
+      "exit": 0,
+      "seconds": 0.09,
+      "testSHA256": "f7cdf74f00b53bc1b070525380c4a978b1ff81fab7f9783f8de4904543791466"
+    },
+    {
+      "test": "civilization.test.js",
+      "exit": 0,
+      "seconds": 0.05,
+      "testSHA256": "763494e10f11736d7f639d803bfbc97ae75bad32978907db095c41620e17189c"
+    },
+    {
+      "test": "clock.test.js",
+      "exit": 0,
+      "seconds": 0.05,
+      "testSHA256": "40ffa80952425bfe9e1fc6cfb08183f5c1d07860e3506cdb3546fa20043bb6f9"
+    },
+    {
+      "test": "commerce.test.js",
+      "exit": 0,
+      "seconds": 0.05,
+      "testSHA256": "c130acabecedb701431f680705c79e879b5ed968107189572fea7226539789cd"
+    },
+    {
+      "test": "entrance-presentation.test.js",
+      "exit": 0,
+      "seconds": 0.05,
+      "testSHA256": "4de162e7222f661c6976f2cf3396422223724a41e7301f18998c5f4c9049e3d6"
+    },
+    {
+      "test": "epidemic-balance.test.js",
+      "exit": 0,
+      "seconds": 0.15,
+      "testSHA256": "466bb588bd2c9ece73917e33bddeb37f163af818f281537752526734f5857db5"
+    },
+    {
+      "test": "governance.test.js",
+      "exit": 0,
+      "seconds": 0.05,
+      "testSHA256": "099cd75326cc1350bf54e98759de18f6fb0b51c231ee65dfdcdef6475022e97e"
+    },
+    {
+      "test": "life.test.js",
+      "exit": 0,
+      "seconds": 0.09,
+      "testSHA256": "5523017bf2d3c864b7c1606319a3f8fdbbea5cae146aa53ccd051e5ec5ca0b93"
+    },
+    {
+      "test": "logistics.test.js",
+      "exit": 0,
+      "seconds": 0.05,
+      "testSHA256": "8fd3b237218b422a326d3e2c931037577a792571000b0f6a613ec7023f9749f7"
+    },
+    {
+      "test": "offline.test.js",
+      "exit": 0,
+      "seconds": 0.05,
+      "testSHA256": "65854cd1881da9ddb9c5d99775701cb7cd2b3859567379868ed831e430ae70c6"
+    },
+    {
+      "test": "public-care.test.js",
+      "exit": 0,
+      "seconds": 0.05,
+      "testSHA256": "df3210a32c55705372541480016772e84b57dec7fe586658512076f897afe9ec"
+    },
+    {
+      "test": "rivers.test.js",
+      "exit": 0,
+      "seconds": 0.63,
+      "testSHA256": "2458720158782a454c7176c76b4b7eda6c8a91ace1eaa5da7df134869d948cd2"
+    },
+    {
+      "test": "storage.test.js",
+      "exit": 0,
+      "seconds": 0.05,
+      "testSHA256": "c4b80ecf02eb9f0ca38e688a77b37a2152675ec8f69dc0997ece14cf9da2ea83"
+    },
+    {
+      "test": "stream-height-rollback.test.js",
+      "exit": 0,
+      "seconds": 0.21,
+      "testSHA256": "dc78687d49e4d84f5eda1e4b0ad20048931fff7d4ed7c0b70258a76e385936e5"
+    },
+    {
+      "test": "streaming.test.js",
+      "exit": 0,
+      "seconds": 4.76,
+      "testSHA256": "f64f885bda3704bb8a2e56f51b343aba71999c2ba21f58d87bd7a15c90a91fb0"
+    },
+    {
+      "test": "urban-forest-reserve.test.js",
+      "exit": 0,
+      "seconds": 0.19,
+      "testSHA256": "cd389826fa25d0386e731adb403ffb99d4ad023e87007982072d6dbadd9d8fde"
+    },
+    {
+      "test": "v08.test.js",
+      "exit": 0,
+      "seconds": 0.05,
+      "testSHA256": "6d2efdb78d4f33635ce32b53ffeb08ecd176113a43c651e78f17542e7d10bba9"
+    },
+    {
+      "test": "village.test.js",
+      "exit": 0,
+      "seconds": 0.05,
+      "testSHA256": "e72b66138f8f9cb2064993668301362927be2d018e711a7876fabe9476ddbd5a"
+    },
+    {
+      "test": "weather-effects.test.js",
+      "exit": 0,
+      "seconds": 0.14,
+      "testSHA256": "d757591b30c9ad8076f4374039381e650b7e50b7c567029bbf94a9acf9629206"
+    },
+    {
+      "test": "world-diversity.test.js",
+      "exit": 0,
+      "seconds": 0.72,
+      "testSHA256": "caddad45e389c9b8eedf8e4cd446d156883e24c9a64ce87246dadfa5a3abf813"
+    },
+    {
+      "test": "world-events.test.js",
+      "exit": 0,
+      "seconds": 0.08,
+      "testSHA256": "f34fa249c03511e0abefb8031c9dc3b8b4ed9d63c5a9d6db1a37fc15695ae060"
+    },
+    {
+      "test": "agriculture-integration.cjs",
+      "exit": 0,
+      "seconds": 0.26,
+      "testSHA256": "36d71bb0ee048cfa4583ad17a788f0b6b0c60214b6c4dbe97885d3ae20d0e04e"
+    },
+    {
+      "test": "animal-descent-integration.cjs",
+      "exit": 0,
+      "seconds": 0.65,
+      "testSHA256": "04f7ad22a7335d09d960101659897e4e71591cb2b71d5b3169dfbe77a1256618"
+    },
+    {
+      "test": "building-entrances-integration.cjs",
+      "exit": 0,
+      "seconds": 0.48,
+      "testSHA256": "94178383b4ad900cedb6fdd32b530e6b4bcd12bd86285b6b396b6b2ebb157d1a"
+    },
+    {
+      "test": "chronicle-jump-integration.cjs",
+      "exit": 0,
+      "seconds": 0.91,
+      "testSHA256": "151d7b7bda306695e8b55415d253cb3f4c3d9ceccb50b3e9e497f1ab70406314"
+    },
+    {
+      "test": "citizen-observation-integration.cjs",
+      "exit": 0,
+      "seconds": 0.39,
+      "testSHA256": "ca77acb408e10a8d192616ee9dd41465436b53a85106c3be7b67bd16c5bc3777"
+    },
+    {
+      "test": "city-sandbox-integration.cjs",
+      "exit": 0,
+      "seconds": 0.25,
+      "testSHA256": "aec9852d4ec1011286c822711ba2809d686fc75d5917782de14f975d38da7c5f"
+    },
+    {
+      "test": "commerce-integration.cjs",
+      "exit": 0,
+      "seconds": 0.15,
+      "testSHA256": "78f58f70bced0d8b86cc5f329fef8b6d9bda50e27e557caba6647d97cf89d146"
+    },
+    {
+      "test": "construction-slices-integration.cjs",
+      "exit": 0,
+      "seconds": 34.28,
+      "testSHA256": "ffa4f27fd1d7df62171f96377ee4019e8116de88da78a1ab14187697b55c13a1"
+    },
+    {
+      "test": "cooperative-city-integration.cjs",
+      "exit": 0,
+      "seconds": 5.61,
+      "testSHA256": "b7eb3bc0a4c797ac84ae79c9784f5d984a3eb9ee98547ecd080522dd6f821ed3"
+    },
+    {
+      "test": "display-integration.cjs",
+      "exit": 0,
+      "seconds": 0.27,
+      "testSHA256": "a330d1a37257df3ab7eeb11be50dca4642b7da2288d32c31d53658a27539ccda"
+    },
+    {
+      "test": "education-integration.cjs",
+      "exit": 0,
+      "seconds": 0.38,
+      "testSHA256": "ff5a52d61167fa7bea038be9c42257aa5007452fa762f2f328c9363ef81531d1"
+    },
+    {
+      "test": "epidemic-balance-integration.cjs",
+      "exit": 0,
+      "seconds": 0.26,
+      "testSHA256": "646f41f2c157357fdcc8185258950a386c712b3bb35701b3e83948223396277c"
+    },
+    {
+      "test": "farm-street-integration.cjs",
+      "exit": 0,
+      "seconds": 0.2,
+      "testSHA256": "6a18942bdec150b9f473906e7e25c8f5b237e8b9aa1b946bd67e3afe3c0d585e"
+    },
+    {
+      "test": "frontier-forestry-integration.cjs",
+      "exit": 0,
+      "seconds": 11.25,
+      "testSHA256": "67505a62b53fb9983b6ac7c79f31d0bac8dda4bf47c7e0b18c63ebe3ae30ff49"
+    },
+    {
+      "test": "governance-integration.cjs",
+      "exit": 0,
+      "seconds": 0.2,
+      "testSHA256": "4c1dfa67941757b2fdd94bbcc9073741bd0474f5e16e24a23055e192a717ceda"
+    },
+    {
+      "test": "hotpath-integration.cjs",
+      "exit": 0,
+      "seconds": 0.32,
+      "testSHA256": "dc44e29d7a0ae9b3f1ee667417b7abfe05e324c93958b95850bd4eaf28f852f8"
+    },
+    {
+      "test": "housing-frontier-integration.cjs",
+      "exit": 0,
+      "seconds": 0.43,
+      "testSHA256": "acb221b249a336efe35b4b45e6a3b0e7cb660bfa46314eae0c19cc666f57ea18"
+    },
+    {
+      "test": "life-integration.cjs",
+      "exit": 0,
+      "seconds": 0.26,
+      "testSHA256": "4d111ff46622af74c934566356b223a4d9a3daefc74c18a06bb546884bf9148f"
+    },
+    {
+      "test": "logistics-integration.cjs",
+      "exit": 0,
+      "seconds": 0.27,
+      "testSHA256": "6aea69b6bd9d0d5fe627ff39eafa6b816b40196441bcc21ef10c802b278afdc8"
+    },
+    {
+      "test": "market-meals-integration.cjs",
+      "exit": 0,
+      "seconds": 0.31,
+      "testSHA256": "efc3d6a913a2703ced6639205bf4c11285ab7b89174c70aa99ac432425f69c1e"
+    },
+    {
+      "test": "pasture-space-integration.cjs",
+      "exit": 0,
+      "seconds": 0.2,
+      "testSHA256": "a57ba376021a099c93efc069d62500af82d545a11ba69dcb12f405c234973ccf"
+    },
+    {
+      "test": "player-experience-integration.cjs",
+      "exit": 0,
+      "seconds": 0.71,
+      "testSHA256": "e2d4cf948c1917eee3db5821a2587279e67d72e1d46eca25bebf0b6f73cbe378"
+    },
+    {
+      "test": "public-care-integration.cjs",
+      "exit": 0,
+      "seconds": 0.55,
+      "testSHA256": "9a0b5e3e7e8bb534e30eb0bf2c293984756c5a6bb6d04e370a5b7b979fe41054"
+    },
+    {
+      "test": "regions-integration.cjs",
+      "exit": 0,
+      "seconds": 0.62,
+      "testSHA256": "1df9d1bcc378d54e8a8ffcbc9ea7db1a7ddd266e52d8e4fc0ecaa0a9f09a660a"
+    },
+    {
+      "test": "remote-integration.cjs",
+      "exit": 0,
+      "seconds": 0.26,
+      "testSHA256": "e4f6302eea66e2a840e613d777de0579f96538db0fb5b817399f1c0348dca821"
+    },
+    {
+      "test": "rivers-integration.cjs",
+      "exit": 0,
+      "seconds": 1.18,
+      "testSHA256": "832546bf7bad9f437de4959dabab67eb7239d8b3c9785bca307bbc44bc62546b"
+    },
+    {
+      "test": "route-continuation-integration.cjs",
+      "exit": 0,
+      "seconds": 0.26,
+      "testSHA256": "975bd27849f8ab428d4acda169612891a189b00312d13fec9811d5a85ca3a706"
+    },
+    {
+      "test": "scale-integration.cjs",
+      "exit": 0,
+      "seconds": 204.02,
+      "testSHA256": "5b9b0bec10d3f550bea715e69551f84b74d2200feea6b03fc4164f36eb5ff85b"
+    },
+    {
+      "test": "shop-practice-integration.cjs",
+      "exit": 0,
+      "seconds": 3.41,
+      "testSHA256": "e75be74d2fef0b042aa48ba91ece6dd4b6f484f37daf7fb88c9b9b8b2338d8a3"
+    },
+    {
+      "test": "shop-supply-integration.cjs",
+      "exit": 0,
+      "seconds": 3.0,
+      "testSHA256": "1c710eb7e0f9b41f99ba12114393a3fc4caaaa620018e4e15add9e5c576dd45f"
+    },
+    {
+      "test": "streaming-integration.cjs",
+      "exit": 0,
+      "seconds": 3.71,
+      "testSHA256": "6d378a7bf61b8e334cd11ad19a1fa7a49ee4f0fadd3094c9097898bb25f8859d"
+    },
+    {
+      "test": "street-facing-integration.cjs",
+      "exit": 0,
+      "seconds": 0.43,
+      "testSHA256": "d8657a0a595120621b7d846f428965d970e5ab597ba81cf938e9ad80c8d57af1"
+    },
+    {
+      "test": "urban-forest-reserve-integration.cjs",
+      "exit": 0,
+      "seconds": 20.43,
+      "testSHA256": "9d70772755bd0e54c88527d45966c4bb911b0bd27bc2412ab28f0a4db9c264b4"
+    },
+    {
+      "test": "urban-town-integration.cjs",
+      "exit": 0,
+      "seconds": 20.32,
+      "testSHA256": "d7a8a3809a65f19c05914eaf8bcc78eb7e7f8c4785bb778e0a67aa48f8d04672"
+    },
+    {
+      "test": "v08-integration.cjs",
+      "exit": 0,
+      "seconds": 0.42,
+      "testSHA256": "0b0e3c7df2239e6a10563d49b70ffe999d33a342538497777af326de76b6dee5"
+    },
+    {
+      "test": "village-integration.cjs",
+      "exit": 0,
+      "seconds": 0.71,
+      "testSHA256": "586f30a3a758f34a550e4af59c47cbe72fde3ba0eae22f76045ce92b224570b8"
+    },
+    {
+      "test": "village-readability-integration.cjs",
+      "exit": 0,
+      "seconds": 0.48,
+      "testSHA256": "40d4885420552c4475af1184d6de4018ccf059f8d743fdc5dfca7bcdb7cab0b8"
+    },
+    {
+      "test": "world-diversity-integration.cjs",
+      "exit": 0,
+      "seconds": 0.88,
+      "testSHA256": "51e4a351495bf87617e7fc47754bb31e8d304bcf87a8db1fbb35b220cd924fcb"
+    },
+    {
+      "test": "world-events-integration.cjs",
+      "exit": 0,
+      "seconds": 0.69,
+      "testSHA256": "a4fa0f3f61e7ef0c5befe482bc8f7f0a482a21ae9eaf6e4d39836d22dd43014d"
+    },
+    {
+      "test": "interaction.cjs",
+      "exit": 0,
+      "seconds": 1.88,
+      "testSHA256": "eb90804ee4d0855307a972a9c15921aae479eb5da3391c3d5857d558a59b27e7"
+    },
+    {
+      "test": "city-consistency.cjs",
+      "exit": 0,
+      "seconds": 1.08,
+      "testSHA256": "7a1c5f176a2dbcb4a68d1793dcef894c46cbfd39521ee1d7927c8967fcf010be"
+    },
+    {
+      "test": "construction-streaming.cjs",
+      "exit": 0,
+      "seconds": 0.78,
+      "testSHA256": "073bedfeaeba68864cae7e47ce417b5b1f8ed1eae7eba4063d649a2dd1694af1"
+    },
+    {
+      "test": "async-simulation.cjs",
+      "exit": 0,
+      "seconds": 1.5,
+      "testSHA256": "2c0aa4cc58884366cdd16193fbb865badfcac3ed3cbab5bcc08995eebabb7246"
+    },
+    {
+      "test": "stress.cjs",
+      "exit": 0,
+      "seconds": 2.74,
+      "testSHA256": "d77266ff63b688856583ce49e178d9952e248f5ba99afed9c35f41d8fab759a0"
+    }
+  ],
+  "scope": "Completecurrent-source Node correctness; notChrome/natural/deviceperformance"
+}

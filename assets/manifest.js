@@ -209,6 +209,30 @@ artManifest.buildings['bakery-north-original']=artFile('M','assets/buildings/bak
 receivedArtFiles.add('assets/buildings/bakery-north-rear-porch.png');
 artManifest.buildings['bakery-north-porch']=artFile('M','assets/buildings/bakery-north-rear-porch.png',128,128,1,1,{enabled:true,qualityAccepted:true,doorPoint:[65,104],doorThresholdPoint:[65,114],doorStepPoint:[66,121],windowPoints:[],chimneyPoint:null,anchorX:64,anchorY:128,standalone:true,safeInset:4,reviewStructure:'complete-bakery-rear-entry'});
 
+
+// Clinic and school: whole original/native and actual entrance rehearsal accepted.
+// Source bytes stay unchanged; final formal reload/release gates remain required.
+receivedArtFiles.add('assets/buildings/clinic-east.png');
+artManifest.buildings['clinic-east-original']=artFile('N','assets/buildings/clinic-east.png',128,128,1,1,{"enabled":true,"qualityAccepted":true,"doorPoint":[99,103],"doorThresholdPoint":[99,112],"doorStepPoint":[101,119],"windowPoints":[[42,59],[22,98],[42,98],[65,98]],"chimneyPoint":null,"anchorX":64,"anchorY":128,"standalone":true,"safeInset":4,"reviewStructure":"complete-clinic-east-body","facade":"east","entryOffset":[1,0]});
+receivedArtFiles.add('assets/buildings/clinic-west.png');
+artManifest.buildings['clinic-west-original']=artFile('N','assets/buildings/clinic-west.png',128,128,1,1,{"enabled":true,"qualityAccepted":true,"doorPoint":[30,102],"doorThresholdPoint":[30,112],"doorStepPoint":[26,120],"windowPoints":[[86,57],[63,96],[86,97],[103,96]],"chimneyPoint":null,"anchorX":64,"anchorY":128,"standalone":true,"safeInset":4,"reviewStructure":"complete-clinic-west-body","facade":"west","entryOffset":[-1,0]});
+receivedArtFiles.add('assets/buildings/clinic-north.png');
+artManifest.buildings['clinic-north-original']=artFile('N','assets/buildings/clinic-north.png',128,128,1,1,{"enabled":true,"qualityAccepted":true,"doorPoint":null,"doorThresholdPoint":null,"doorStepPoint":null,"windowPoints":[[21,92],[60,97],[100,96]],"chimneyPoint":null,"anchorX":64,"anchorY":128,"standalone":true,"safeInset":4,"reviewStructure":"complete-clinic-north-body","facade":"north","entryOffset":[0,-1],"rearLayer":{"id":"clinic-north-porch","offset":[0.0625,-0.5]}});
+receivedArtFiles.add('assets/buildings/clinic-north-rear-porch.png');
+artManifest.buildings['clinic-north-porch']=artFile('N','assets/buildings/clinic-north-rear-porch.png',128,128,1,1,{"enabled":true,"qualityAccepted":true,"doorPoint":[62,107],"doorThresholdPoint":[61,113],"doorStepPoint":[60,121],"windowPoints":[],"chimneyPoint":null,"anchorX":64,"anchorY":128,"standalone":true,"safeInset":4,"reviewStructure":"complete-clinic-rear-entry"});
+receivedArtFiles.add('assets/buildings/school-east.png');
+artManifest.buildings['school-east-original']=artFile('O','assets/buildings/school-east.png',128,128,1,1,{"enabled":true,"qualityAccepted":true,"doorPoint":[99,106],"doorThresholdPoint":[99,114],"doorStepPoint":[101,121],"windowPoints":[[32,102],[57,97],[80,102]],"chimneyPoint":null,"anchorX":64,"anchorY":128,"standalone":true,"safeInset":4,"reviewStructure":"complete-school-east-body","facade":"east","entryOffset":[1,0]});
+receivedArtFiles.add('assets/buildings/school-west.png');
+artManifest.buildings['school-west-original']=artFile('O','assets/buildings/school-west.png',128,128,1,1,{"enabled":true,"qualityAccepted":true,"doorPoint":[23,106],"doorThresholdPoint":[23,114],"doorStepPoint":[20,120],"windowPoints":[[47,98],[70,98],[100,99]],"chimneyPoint":null,"anchorX":64,"anchorY":128,"standalone":true,"safeInset":4,"reviewStructure":"complete-school-west-body","facade":"west","entryOffset":[-1,0]});
+
+
+// Clinic and school: whole original/native and actual entrance rehearsal accepted.
+// Source bytes stay unchanged; final formal reload/release gates remain required.
+receivedArtFiles.add('assets/buildings/school-north.png');
+artManifest.buildings['school-north-original']=artFile('O','assets/buildings/school-north.png',128,128,1,1,{"enabled":true,"qualityAccepted":true,"doorPoint":null,"doorThresholdPoint":null,"doorStepPoint":null,"windowPoints":[[21,99],[27,101],[49,99],[72,99],[97,99]],"chimneyPoint":null,"anchorX":64,"anchorY":128,"standalone":true,"safeInset":4,"reviewStructure":"complete-school-north-body","facade":"north","entryOffset":[0,-1],"rearLayer":{"id":"school-north-porch","offset":[0.046875,-0.5]}});
+receivedArtFiles.add('assets/buildings/school-north-rear-porch.png');
+artManifest.buildings['school-north-porch']=artFile('O','assets/buildings/school-north-rear-porch.png',128,128,1,1,{"enabled":true,"qualityAccepted":true,"doorPoint":[63,104],"doorThresholdPoint":[63,113],"doorStepPoint":[61,121],"windowPoints":[],"chimneyPoint":null,"anchorX":64,"anchorY":128,"standalone":true,"safeInset":4,"reviewStructure":"complete-school-rear-entry"});
+
 const artSpecs=[];window.GENESIS_ART_FILES=artSpecs;
 for(const [group,entries] of Object.entries(artManifest))for(const [id,d] of Object.entries(entries))if(d.batch){
   let file=artSpecs.find(f=>f.path===d.src);
