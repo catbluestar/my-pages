@@ -87,6 +87,10 @@ for(const [group,icons,height] of [['items',itemIcons,64],['ui',uiIcons,128]])fo
   artManifest[group][id]=artFile('D','assets/'+group+'/icons.png',32,32,1,1,{imageWidth:256,imageHeight:height,sourceX:i%8*32,sourceY:Math.floor(i/8)*32});
 }
 for(const id of ['rain','snow','smoke','flame','talk'])artManifest.effects[id]=artFile('D','assets/effects/'+id+'.png',32,32,4,1,{fps:8});
+// Technical source coordinates only; all PNG bytes and complete frames stay
+// unchanged. Each smoke frame's visible tail meets the actual chimney top.
+artManifest.effects.smoke.emissionPoints=[[6,28],[5,27],[7,28],[5,26]];
+for(const[id,point]of Object.entries({'house-2-original':[71,15],'house-3-original':[72,17],'bakery-original':[89,36],'smith-original':[94,27]}))artManifest.buildings[id].chimneyPoint=point;
 artManifest.effects.light=artFile('D','assets/effects/light.png',64,64,4,1,{fps:4,anchorX:32,anchorY:32});
 artManifest.effects.life=artFile('D','assets/effects/life.png',32,32,4,3,{fps:6});
 for(const id of ['sand','grass-drought','grass-snow'])artManifest.terrain[id+'-original']=artFile('D','assets/terrain/'+id+'.png',32,32,4,1,{needsAlpha:false});
@@ -232,6 +236,18 @@ receivedArtFiles.add('assets/buildings/school-north.png');
 artManifest.buildings['school-north-original']=artFile('O','assets/buildings/school-north.png',128,128,1,1,{"enabled":true,"qualityAccepted":true,"doorPoint":null,"doorThresholdPoint":null,"doorStepPoint":null,"windowPoints":[[21,99],[27,101],[49,99],[72,99],[97,99]],"chimneyPoint":null,"anchorX":64,"anchorY":128,"standalone":true,"safeInset":4,"reviewStructure":"complete-school-north-body","facade":"north","entryOffset":[0,-1],"rearLayer":{"id":"school-north-porch","offset":[0.046875,-0.5]}});
 receivedArtFiles.add('assets/buildings/school-north-rear-porch.png');
 artManifest.buildings['school-north-porch']=artFile('O','assets/buildings/school-north-rear-porch.png',128,128,1,1,{"enabled":true,"qualityAccepted":true,"doorPoint":[63,104],"doorThresholdPoint":[63,113],"doorStepPoint":[61,121],"windowPoints":[],"chimneyPoint":null,"anchorX":64,"anchorY":128,"standalone":true,"safeInset":4,"reviewStructure":"complete-school-rear-entry"});
+
+
+// Smith: whole original/native and actual entrance rehearsal accepted.
+// Source bytes stay unchanged; final formal reload/release gates remain required.
+receivedArtFiles.add('assets/buildings/smith-east.png');
+artManifest.buildings['smith-east-original']=artFile('P','assets/buildings/smith-east.png',128,128,1,1,{"enabled":true,"qualityAccepted":true,"doorPoint":[104,100],"doorThresholdPoint":[104,108],"doorStepPoint":[105,117],"windowPoints":[[73,86]],"chimneyPoint":[27,29],"anchorX":64,"anchorY":128,"standalone":true,"safeInset":4,"reviewStructure":"complete-smith-east-body","facade":"east","entryOffset":[1,0]});
+receivedArtFiles.add('assets/buildings/smith-west.png');
+artManifest.buildings['smith-west-original']=artFile('P','assets/buildings/smith-west.png',128,128,1,1,{"enabled":true,"qualityAccepted":true,"doorPoint":[26,100],"doorThresholdPoint":[26,109],"doorStepPoint":[22,117],"windowPoints":[[83,86]],"chimneyPoint":[39,28],"anchorX":64,"anchorY":128,"standalone":true,"safeInset":4,"reviewStructure":"complete-smith-west-body","facade":"west","entryOffset":[-1,0]});
+receivedArtFiles.add('assets/buildings/smith-north.png');
+artManifest.buildings['smith-north-original']=artFile('P','assets/buildings/smith-north.png',128,128,1,1,{"enabled":true,"qualityAccepted":true,"doorPoint":null,"doorThresholdPoint":null,"doorStepPoint":null,"windowPoints":[[31,95],[60,95]],"chimneyPoint":[86,30],"anchorX":64,"anchorY":128,"standalone":true,"safeInset":4,"reviewStructure":"complete-smith-north-body","facade":"north","entryOffset":[0,-1],"rearLayer":{"id":"smith-north-porch","offset":[0.03125,-0.5]}});
+receivedArtFiles.add('assets/buildings/smith-north-rear-porch.png');
+artManifest.buildings['smith-north-porch']=artFile('P','assets/buildings/smith-north-rear-porch.png',128,128,1,1,{"enabled":true,"qualityAccepted":true,"doorPoint":[62,107],"doorThresholdPoint":[61,116],"doorStepPoint":[60,122],"windowPoints":[],"chimneyPoint":null,"anchorX":64,"anchorY":128,"standalone":true,"safeInset":4,"reviewStructure":"complete-smith-rear-entry"});
 
 const artSpecs=[];window.GENESIS_ART_FILES=artSpecs;
 for(const [group,entries] of Object.entries(artManifest))for(const [id,d] of Object.entries(entries))if(d.batch){

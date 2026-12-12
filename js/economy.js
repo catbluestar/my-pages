@@ -324,7 +324,7 @@ function wage(n,v){const amount=Math.min(Math.max(0,treasury-townHallReserve()),
 
 function stock(k,delta=0){if(k==='feed'){const a=GenesisAgriculture.ensureCity(cities[activeCity]);a.feed+=delta;return a.feed}if(k==='food'){food+=delta;return food}if(k==='wood'){wood+=delta;return wood}if(k==='ore'){ore+=delta;return ore}if(k==='fiber'){fiber+=delta;return fiber}return 0}
 
-function itemPrice(type,key){let d=def(type).goods.find(g=>g.key===key),base=key==='food'?(cities[shops[type]?.city]?.price||price):key==='bread'?clamp((cities[shops[type]?.city]?.price||price)+2,3,12):d.cost;return Math.round(base*(shops[type]?.priceFactor||1)*(['food','bread'].includes(key)?1:GenesisWorldEvents.factor(worldEvents,shops[type]?.city||activeCity,key)))}
+function itemPrice(type,key){let d=def(type).goods.find(g=>g.key===key),retailFood=key==='food'&&kind(type)==='market',base=key==='food'?(cities[shops[type]?.city]?.price||price)+(retailFood?1:0):key==='bread'?clamp((cities[shops[type]?.city]?.price||price)+2,3,12):d.cost;return Math.max(retailFood?2:0,Math.round(base*(shops[type]?.priceFactor||1)*(['food','bread'].includes(key)?1:GenesisWorldEvents.factor(worldEvents,shops[type]?.city||activeCity,key))))}
 
 function shopOpen(type){if(shops[type]?.commerce?.status==='closed'||GenesisWorldEvents.ill(npcIndex.get(shops[type]?.owner),time))return false;return businessHours()||kind(type)==='inn'&&(hour()>=5||hour()<2)}
 
@@ -413,12 +413,12 @@ function clinicianSelfCare(n,id){
 const shopOutputRecipes={
  bakery:{bread:{inputs:{food:2},quantity:3,capacity:30}},
  smith:{hoe:{inputs:{ore:1,wood:2},quantity:1,capacity:6},axe:{inputs:{ore:1,wood:2},quantity:1,capacity:6}},
- market:{food:{inputs:{food:3},quantity:3,capacity:24},wood:{inputs:{wood:3},quantity:3,capacity:24},fiber:{inputs:{fiber:2},quantity:2,capacity:16},feed:{inputs:{feed:2},quantity:2,capacity:16}},
+ market:{food:{inputs:{food:3},quantity:3,capacity:24,partial:true},wood:{inputs:{wood:3},quantity:3,capacity:24,partial:true},fiber:{inputs:{fiber:2},quantity:2,capacity:16,partial:true},feed:{inputs:{feed:2},quantity:2,capacity:16,partial:true}},
  tailor:{coat:{inputs:{fiber:3},quantity:1,capacity:8}}
 };
 function shopMaterialNeed(id,key){
  const sh=shops[id],wanted=localMaterialTargets[sh?.type];if(!wanted||!Object.hasOwn(wanted,key))return 0;const target=wanted[key];
- let productionNeed=0;for(const [output,recipe]of Object.entries(shopOutputRecipes[sh.type]||{}))productionNeed+=Math.ceil(Math.max(0,recipe.capacity-(sh.stock[output]||0))/recipe.quantity)*(recipe.inputs[key]||0);
+ let productionNeed=0;for(const [output,recipe]of Object.entries(shopOutputRecipes[sh.type]||{})){const gap=Math.max(0,recipe.capacity-(sh.stock[output]||0));productionNeed+=(recipe.partial?gap/recipe.quantity:Math.ceil(gap/recipe.quantity))*(recipe.inputs[key]||0)}
  const incoming=(cities[sh.city||'capital']?.logistics?.shipments||[]).filter(s=>s.to.kind==='shop'&&s.to.id===id&&s.status!=='delivered'&&!s.returning).reduce((sum,s)=>sum+(s.goods[key]||0),0)+(sh.delivery?.goods?.[key]||0);
  return Math.max(0,Math.min(target,productionNeed)-(sh.materials?.[key]||0)-incoming);
 }
@@ -435,11 +435,11 @@ function supplyShopMaterial(id,key,quantity){
  return withCity(sh.city||'capital',()=>{player[key]-=q;player.gold+=paid;sh.cash-=paid;sh.materials??={};sh.materials[key]=(sh.materials[key]||0)+q;recordShopFinance(sh,'purchases',paid);gainWorkSkill(provider);sound.effect('trade',performance.now());return {ok:true,key,quantity:q,paid}});
 }
 function produce(id){let type=kind(id),sh=shops[id],n=workingShopOwner(id);if(!n||time%4!==0)return;
-function make(key,inputs,qty,cap){const before=sh.stock[key]||0;if(before>=cap)return;if(Object.entries(inputs).some(([k,v])=>(sh.materials?.[k]||0)<v))return;for(let [k,v] of Object.entries(inputs))sh.materials[k]-=v;sh.stock[key]=Math.min(cap,before+qty);const made=sh.stock[key]-before;if(made>0)gainWorkSkill(n,made)}
+function make(key,inputs,qty,cap,partial){const before=sh.stock[key]||0;if(before>=cap)return;const entries=Object.entries(inputs);if(partial){const made=Math.min(qty,cap-before,...entries.map(([k,v])=>Math.floor((sh.materials?.[k]||0)/(v/qty))));if(made<1)return;for(const[k,v]of entries)sh.materials[k]-=made*v/qty;sh.stock[key]=before+made;gainWorkSkill(n,made);return}if(entries.some(([k,v])=>(sh.materials?.[k]||0)<v))return;for(let[k,v]of entries)sh.materials[k]-=v;sh.stock[key]=Math.min(cap,before+qty);const made=sh.stock[key]-before;if(made>0)gainWorkSkill(n,made)}
 // Already delivered private ingredients can be used even if the public granary
 // is low. Procurement still preserves the public reserve; no public food is
 // consumed here. Both manufacturing and counter demand share these recipes.
-for(const [output,recipe]of Object.entries(shopOutputRecipes[type]||{}))make(output,recipe.inputs,recipe.quantity,recipe.capacity);
+for(const [output,recipe]of Object.entries(shopOutputRecipes[type]||{}))make(output,recipe.inputs,recipe.quantity,recipe.capacity,recipe.partial);
 if(type==='inn')sh.stock.rest=4;if(sh.cash>0){if(type==='library')sh.stock.study=8;if(type==='school')sh.stock.lesson=12;if(type==='clinic')sh.stock.care=12}
 if(time%12===0&&sh.cash>10){sh.cash-=2;n.money+=2;recordShopFinance(sh,'wages',2)}}
 

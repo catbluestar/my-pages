@@ -5,7 +5,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
  const out=process.env.SUPPLY_SCREENSHOTS||path.resolve('../market-life-review-v029/shop-supply-browser');fs.mkdirSync(out,{recursive:true});
  const report={status:'running',source:session.url,scope:'Controlled shop/keeper/road fixture with original12 residents and2010G. Private40G comes from existing treasury, remaining treasury is transferred to an existing resident to test a cash-poor public sector. Player starts with original10G and empty wood/ore bag. Actual UI descent, keyboard walking to existing natural trees/rocks, finite tree harvest, counter supplies, normal-clock manufacture, actual tool purchase, exit, whole-page named IndexedDB reload and390px. This is not natural growth, physical-phone or15-minute normal-world evidence.'};
  try{
-  assert.equal(await page.evaluate(()=>GENESIS_VERSION),'0.29.0');
+  assert.equal(await page.evaluate(()=>GENESIS_VERSION),'0.30.0');
   report.fixture=await page.evaluate(()=>{
    init({seed:7,terrainVersion:4});paused=true;
    for(let y=12;y<=20;y++)for(let x=20;x<=29;x++){const t=at(x,y);for(const key of Object.keys(t))delete t[key];Object.assign(t,{type:'grass',shade:.5,city:'capital'})}

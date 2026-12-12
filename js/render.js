@@ -259,10 +259,7 @@ function draw(){
   }
   if(t&&darkness>0&&!overview)drawBuildingWindowLights(t,x,y,(t.footprint||1)*S,darkness,objectOpacity);
   if(t&&(t.type==='bakery'||t.type==='smith'||t.type==='house'&&(t.level||1)>=2)&&cam.z>=.5){
-   const width=(t.footprint||1)*S;
-   ctx.save();ctx.globalAlpha=objectOpacity;
-   assets.frame(ctx,'effects','smoke',art.frame(5,4,Math.floor(x+y)*17),0,x+width*.65,y+S-width-S*.5,S*.65,S*.65);
-   ctx.restore();
+   drawBuildingSmoke(t,x,y,(t.footprint||1)*S,objectOpacity);
   }
  }
  if(mode==='god'&&moveSelection){
@@ -459,6 +456,17 @@ function buildingVisual(t,x,y,width=S){
  const size=isShop(t.type)||t.type==='hall'?S*2:t.type==='house'&&width===S?width*1.4:width;
  if(!asset)return null;
  return {id,asset,x:x+(t.type==='hall'?S:width/2)-size/2,y:y+S-size,width:size,height:size};
+}
+function buildingChimneyPoint(tile,x,y,width=S){
+ const visual=buildingVisual(tile,x,y,width),point=visual?.asset.def.chimneyPoint;
+ if(!Array.isArray(point)||point.length!==2||!point.every(Number.isFinite)||point[0]<0||point[1]<0||point[0]>=visual.asset.def.frameWidth||point[1]>=visual.asset.def.frameHeight)return null;
+ return {x:visual.x+point[0]/visual.asset.def.frameWidth*visual.width,y:visual.y+point[1]/visual.asset.def.frameHeight*visual.height,id:visual.id,sourcePoint:point};
+}
+function drawBuildingSmoke(tile,x,y,width=S,opacity=1){
+ const point=buildingChimneyPoint(tile,x,y,width),smoke=point&&assets.get('effects','smoke');if(!smoke)return false;
+ const frame=art.frame(5,4,Math.floor(x+y)*17),def=smoke.def,tail=def.emissionPoints?.[frame];if(!Array.isArray(tail)||tail.length!==2||!tail.every(Number.isFinite))return false;
+ const size=S*.65;ctx.save();ctx.globalAlpha=opacity;
+ try{return assets.frame(ctx,'effects','smoke',frame,0,point.x+(def.anchorX-tail[0])/def.frameWidth*size,point.y+(def.anchorY-tail[1])/def.frameHeight*size,size,size)}finally{ctx.restore()}
 }
 function buildingRearLayer(tile,x,y,width=S){
  const visual=buildingVisual(tile,x,y,width),definition=visual?.asset.def.rearLayer;if(!definition||!assets.get('buildings',definition.id))return null;

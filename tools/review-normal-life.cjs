@@ -3,11 +3,11 @@
 // Only detached observation logs are installed in the page. No world state,
 // inventory, residents, needs, money or clock is injected by the review.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict'),journey=require('../tests/helpers/player-journey.cjs');
-const root=path.resolve('..'),out=process.env.NORMAL_PLAYER_OUTPUT||path.join(root,'market-life-review-v029/normal-player-life'),duration=Number(process.env.NORMAL_PLAYER_SECONDS||900)*1000;
+const root=path.resolve('..'),out=process.env.NORMAL_PLAYER_OUTPUT||path.join(root,'market-recovery-review-v030/normal-player-life'),duration=Number(process.env.NORMAL_PLAYER_SECONDS||900)*1000;
 fs.mkdirSync(out,{recursive:true});
 const source=process.env.NORMAL_PLAYER_SAVE||path.resolve('tests/fixtures/normal-village-v024-woodland12.json'),raw=fs.readFileSync(source),data=JSON.parse(raw),backup=path.join(out,'original-normal-village-backup.json');
 assert.equal(data.npcs.length,43);assert.equal(data.seed,12);fs.writeFileSync(backup,JSON.stringify({format:'GENESIS',version:1,data}));
-const frozen=JSON.parse(fs.readFileSync(path.join(root,'GENESIS_MARKET_LIFE_FROZEN_SOURCE.json'))),sourceGuard=()=>{for(const[p,h]of Object.entries(frozen))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex'),h,p)};
+const frozen=JSON.parse(fs.readFileSync(path.join(root,'GENESIS_MARKET_RECOVERY_FROZEN_SOURCE.json'))),sourceGuard=()=>{for(const[p,h]of Object.entries(frozen))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex'),h,p)};
 const report={status:'running',worldSource:source,worldSourceSHA256:crypto.createHash('sha256').update(raw).digest('hex'),sourceSHA256:frozen,requestedWallSeconds:duration/1000,scope:'Actual43-person normallygrown seed12 world imported with real UI. Keyboard walking, gathering/mining/harvest, funded private supplies/public sales, goods/service purchases, rest/eating, ordinary1x clock and final named save/backup. Read-only route/state queries and detached successful buy/produce observation only; no gameplay data injections, jump or clock replacement. Automated real-input review, not a physical-phone or novice usability claim.',actions:[],samples:[],failures:[]};
 (async()=>{
  sourceGuard();const session=await require('../tests/helpers/browser-session.cjs').open({seed:7}),{page}=session;page.on('dialog',d=>d.accept());
@@ -36,7 +36,7 @@ const report={status:'running',worldSource:source,worldSourceSHA256:crypto.creat
   for(let i=0;i<5;i++)await journey.step(page,'s');await page.keyboard.press('e');await page.waitForFunction(()=>!transitioning);assert.equal(await page.evaluate(()=>room),null);return true;
  }
  try{
-  assert.equal(await page.evaluate(()=>GENESIS_VERSION),'0.29.0');await journey.pause(page);await page.locator('#openSaves').click();await page.locator('#saveSlot').selectOption('slot2');await page.locator('#importSave').setInputFiles(backup);await page.waitForFunction(()=>$('saveStatus').textContent.startsWith('備份已匯入'));await page.locator('#load').click();await page.waitForFunction(()=>npcs.length===43&&$('saveStatus').textContent==='讀取成功');await page.getByRole('button',{name:'關閉存檔管理'}).click();await journey.pause(page);
+  assert.equal(await page.evaluate(()=>GENESIS_VERSION),'0.30.0');await journey.pause(page);await page.locator('#openSaves').click();await page.locator('#saveSlot').selectOption('slot2');await page.locator('#importSave').setInputFiles(backup);await page.waitForFunction(()=>$('saveStatus').textContent.startsWith('備份已匯入'));await page.locator('#load').click();await page.waitForFunction(()=>npcs.length===43&&$('saveStatus').textContent==='讀取成功');await page.getByRole('button',{name:'關閉存檔管理'}).click();await journey.pause(page);
   assert.deepEqual(await page.evaluate(()=>npcs.map(n=>n.id)),data.npcs.map(n=>n.id));assert.equal(await page.evaluate(()=>GenesisCommerce.worldCash(snapshot())),2010);
   await page.evaluate(()=>{
    window.normalLifeTrades=[];window.normalLifeMade=[];window.normalLifeOriginalBuy=buy;window.normalLifeOriginalProduce=produce;
