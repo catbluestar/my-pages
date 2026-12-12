@@ -1,0 +1,218 @@
+{
+  "schema": "GENESIS-tailor-north-representative-v1",
+  "status": "ART_REPRESENTATIVE_PENDING_ENGINEERING",
+  "orientation": "north",
+  "entryOffset": [
+    0,
+    -1
+  ],
+  "coordinateSystem": "Zero-based PNG-local [x,y]. Anchor uses canvas edge, bbox upper bounds exclusive.",
+  "imageGenReferences": [
+    {
+      "direction": "south",
+      "path": "assets/buildings/tailor.png",
+      "ref": "main",
+      "size": [
+        128,
+        128
+      ],
+      "gitBlob": "d4e77f1458c91e15baf5a6b93443ea4b76879688",
+      "sha256": "746d8ae7cf6cf12fabf5e615a8bd89dc460c2ae13505472c77e95f0c67275554"
+    },
+    {
+      "direction": "east",
+      "path": "art-review/polish-v021/tailor/revision-01/tailor-east.png",
+      "ref": "ee850f61e3a1dbc96f8e632dcaaa504c19af4057",
+      "size": [
+        128,
+        128
+      ],
+      "gitBlob": "ac8bbe7677e28f1555830ce17d0768ab7f57178c",
+      "sha256": "9bf283b7b5c9e42fedb7faef29f0f1016b64d35e841468c1f499655c70950f54"
+    },
+    {
+      "direction": "west",
+      "path": "art-review/polish-v021/tailor/revision-02/tailor-west.png",
+      "ref": "ffdec4a02e36208664922b94f36a2c8e4bcb9172",
+      "size": [
+        128,
+        128
+      ],
+      "gitBlob": "710cabac963eebfa94aa414e2524dfa37aee80d8",
+      "sha256": "e9f7612ef17e38f58697d731e69c7d330381ff5fbac659e12739ca0903f19512"
+    }
+  ],
+  "assets": [
+    {
+      "role": "body",
+      "native": {
+        "path": "art-review/polish-v021/tailor/revision-03/tailor-north.png",
+        "size": [
+          128,
+          128
+        ],
+        "mode": "RGBA",
+        "bytes": 27208,
+        "sha256": "170a5af46133bf64cbbab9a7bbcce9a71c1aedeca93df6341d6f52c61a426a17",
+        "gitBlob": "c99cdb37b6097838b0d27439798c23e2517e1d45",
+        "alphaBBoxExclusive": [
+          4,
+          32,
+          124,
+          124
+        ],
+        "transparentMarginsLeftTopRightBottom": [
+          4,
+          32,
+          4,
+          4
+        ]
+      },
+      "source": {
+        "path": "art-review/polish-v021/tailor/revision-03/source/tailor-north-imagegen-original.png",
+        "size": [
+          1430,
+          1100
+        ],
+        "mode": "RGBA",
+        "bytes": 1869280,
+        "sha256": "b062d2af4d4f4a3c930f67743138b80f4a8243063d172c9e0cf7e521b4a3c2c6",
+        "gitBlob": "8872752b47058a31138330296b30fe597e4cea16",
+        "alpha8BBoxExclusive": [
+          108,
+          138,
+          1343,
+          1021
+        ]
+      }
+    },
+    {
+      "role": "rearPorch",
+      "native": {
+        "path": "art-review/polish-v021/tailor/revision-03/tailor-north-rear-porch.png",
+        "size": [
+          128,
+          128
+        ],
+        "mode": "RGBA",
+        "bytes": 4299,
+        "sha256": "f4b3c16d6eba1879f0d708e0b4e72fc8b21c482cef7bd8f06b45d8f409cc38ff",
+        "gitBlob": "aa50388e02516742f50e1e28cf5c40820d86c7d4",
+        "alphaBBoxExclusive": [
+          44,
+          89,
+          84,
+          124
+        ],
+        "transparentMarginsLeftTopRightBottom": [
+          44,
+          89,
+          44,
+          4
+        ]
+      },
+      "source": {
+        "path": "art-review/polish-v021/tailor/revision-03/source/tailor-north-rear-porch-imagegen-original.png",
+        "size": [
+          1536,
+          1024
+        ],
+        "mode": "RGBA",
+        "bytes": 1734182,
+        "sha256": "55348db1e80130486f501ea56f066a59587a47d2b1870f4d1564d1f6443be6f6",
+        "gitBlob": "b7cf2098e280ea9ee4391ab18ea8ef293385f1e5",
+        "alpha8BBoxExclusive": [
+          323,
+          137,
+          1209,
+          906
+        ]
+      }
+    }
+  ],
+  "body": {
+    "anchor": [
+      64,
+      128
+    ],
+    "doorPoint": null,
+    "doorThresholdPoint": null,
+    "doorStepPoint": null,
+    "windowPoints": [
+      [
+        41,
+        64
+      ],
+      [
+        90,
+        65
+      ],
+      [
+        32,
+        93
+      ],
+      [
+        43,
+        93
+      ],
+      [
+        71,
+        91
+      ],
+      [
+        96,
+        92
+      ],
+      [
+        109,
+        86
+      ]
+    ],
+    "windowLocationNotes": [
+      "左主山牆",
+      "右老虎窗",
+      "背面左玻璃展示窗",
+      "背面中央玻璃展示窗",
+      "背面右玻璃展示窗",
+      "側牆近窗",
+      "側牆遠窗"
+    ],
+    "chimneyMouth": null,
+    "visualReview": "藍灰瓦、木石結構、剪刀牌與布料展示保留。展示櫃由玻璃與固定底座封閉，背牆和側牆下方石基相連，無通行門洞。輪廓120×92。"
+  },
+  "rearLayer": {
+    "anchor": [
+      64,
+      128
+    ],
+    "doorPoint": [
+      69,
+      105
+    ],
+    "doorThresholdPoint": [
+      69,
+      113
+    ],
+    "doorStepPoint": [
+      65,
+      121
+    ],
+    "windowPoints": [],
+    "chimneyMouth": null,
+    "drawOrderSuggestion": [
+      "rearPorch",
+      "resident",
+      "body"
+    ],
+    "visualReview": "40×35 獨立低門廊，完整棚頂、支柱、木門檻與平台、兩級石階。未烘入人物或煙霧。由工程驗證遮擋與腳底對位。"
+  },
+  "preparation": "Full ImageGen originals preserved byte-for-byte. For native only, clear alpha 1–7 and crop to remaining alpha. Lanczos resample body to 120×92, about 7% taller than proportional scaling at width 120; fit porch proportionally to 40×40; center horizontally and align bottom to y=123. Both originals and both derivatives fully decoded and visually reviewed.",
+  "continuation": {
+    "next": "等北向實景驗收同占地量體、後層遮擋與門階對位，再接旅館。",
+    "pending": [
+      "旅館方向",
+      "8 幼樹",
+      "人物冬裝"
+    ]
+  }
+}
