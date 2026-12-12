@@ -7,7 +7,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
  const session=await require('./helpers/browser-session.cjs').open({seed:7}),{page}=session,report={source:session.url,worldSource:source,residents:data.npcs.length};page.on('dialog',dialog=>dialog.accept());
  const openSaves=()=>page.locator('#openSaves').click(),closeSaves=()=>page.getByRole('button',{name:'關閉存檔管理'}).click();
  try{
-  assert.equal(await page.evaluate(()=>GENESIS_VERSION),'0.28.0');await journey.pause(page);
+  assert.equal(await page.evaluate(()=>GENESIS_VERSION),'0.29.0');await journey.pause(page);
   // Normal JSON import/load UI. No forced player mode, teleports or added money.
   await openSaves();await page.locator('#saveSlot').selectOption('slot4');await page.locator('#importSave').setInputFiles(fixture);await page.waitForFunction(()=>$('saveStatus').textContent.startsWith('備份已匯入'));await page.locator('#load').click();await page.waitForFunction(()=>npcs.length>=1000&&$('saveStatus').textContent==='讀取成功');await closeSaves();await journey.pause(page);
   assert.deepEqual(await page.evaluate(()=>npcs.map(n=>n.id)),data.npcs.map(n=>n.id));assert.equal(await page.evaluate(()=>seed),data.seed);

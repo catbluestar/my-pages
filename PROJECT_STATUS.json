@@ -5,22 +5,26 @@
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
   "status": "active",
   "currentBatch": {
-    "id": "v0.28-resident-practice",
-    "status": "complete",
+    "id": "v0.29-market-life",
+    "status": "partial_validated_fullgates_pending",
+    "baseCommit": "72bca6f63536a6ff1fbc6dd08d9ef02ce5a4001b",
     "goalIds": [
-      "G07",
-      "G10",
       "G01",
-      "G03"
+      "G03",
+      "G07",
+      "G09",
+      "G10",
+      "G12",
+      "G13"
     ],
-    "baseCommit": "995d08d60c61ee6df4d1658f70c749859a74ace1",
-    "scope": "G07actualshop production/service practice, realfrontage/workintent gating; genuine family/education followup",
-    "verification": "66Node/44localChrome/8Python/26standardseason/4freshnatural/39publicChrome/correctWorker/50publichashes allpassed",
-    "evidence": "validation/resident-life-v028.json",
-    "implementation": "complete",
-    "acceptedParentCommit": "a25916757aa21ac8715c12b4acb5c796b4e5cd9a",
-    "scopeLimit": "v28batch accepted;11wholeproduct goals remainopen",
-    "publishedCommit": "02ab8aae5e82b686c7a2549e99bb9c27a6763f10"
+    "scope": [
+      "G07/G10 actual NPC marketfood shopping, realwallet/stock/consumption/providerpractice",
+      "G09 playercounter supply based realshop demand/cash/incomingmaterials, actualprivatepayment andmanufacturing",
+      "G01/G03 accepted clinicand school directions after independentintake; currentformal307PNG retained"
+    ],
+    "verification": "10targetedNode +1actualChrome counterloop passed; full/natural/publicpending",
+    "implementation": "active",
+    "evidence": "validation/player-counter-supply-v029.json"
   },
   "artConversation": "01a2619c-4768-7942-aeef-4daf1301f760",
   "items": [
@@ -926,17 +930,19 @@
   "goalReview": "PRODUCT_GOALS.md",
   "goalReviewScope": "2026-12-05唯讀核對本串／保存設計／main449a82f及正式站24來源；新43人村莊與真1420人舊城實景。區分已實作、品質差距、待驗與明確暫緩案，不虛構完成百分比。",
   "publicVerification": {
-    "status": "passed",
-    "commit": "d48cbec6ab107d0d8324df5d69b0a63fbd311583",
+    "status": "passed acceptedparent v28, notv29",
+    "commit": "02ab8aae5e82b686c7a2549e99bb9c27a6763f10",
     "url": "https://genesis.catbluestar0416.workers.dev/",
     "runtimeSHA256Files": 24,
     "newFormalPNG": 0,
     "preservedPNG": 10,
-    "chromePrograms": 31,
+    "chromePrograms": 39,
     "correctWorkerBuild": "success",
-    "evidence": "validation/public-care-v026.json"
+    "evidence": "validation/resident-life-v028.json",
+    "receiptCommit": "72bca6f63536a6ff1fbc6dd08d9ef02ce5a4001b",
+    "verifiedRuntimeAndPNG": 50
   },
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-12",
   "proposals": [
     {
       "id": "future_letters",
@@ -1012,7 +1018,7 @@
     "evidenceReuse": "reuse unchanged verified source; rerun affected or failed scopes",
     "deferredFileSection": "PRODUCT_GOALS.md D01-D04",
     "lastFullReviewDate": "2026-12-12",
-    "setupScope": "v28 allfinalsource localgatespassed; G13 accepted withinactualnewnaturals,11other goalsremainopen"
+    "setupScope": "v29 7acceptedwithinrecordedscope/12open; G13 reopened forchangedmodel"
   },
   "activeArtReview": {
     "status": "clinic4native candidates accepted outsideformalcurrent; schoolEast actuallydelivered, engineerreview next",
@@ -1022,26 +1028,25 @@
     "evidence": "validation/art-future-frontages-v029-status.json"
   },
   "nextBatch": {
-    "id": "v0.29-market-life",
-    "status": "isolatedengineering active",
-    "repo": "genesis-market-life-work",
-    "scope": "ActualNPCmarketmeals, playercounter ingredient supply, futureformal clinic/school orientations; ownfinalgatesrequired"
+    "status": "allrequiredgoals remaintracked inPRODUCT_GOALS"
   },
   "priorBatch": {
-    "id": "v0.26-public-care",
+    "id": "v0.28-resident-practice",
     "status": "complete",
-    "baseCommit": "470b0aadc850aa99f0b42198f37a0aab541136a7",
     "goalIds": [
       "G07",
       "G10",
-      "G13",
-      "G18"
+      "G01",
+      "G03"
     ],
-    "evidence": "validation/public-care-v026.json",
-    "verification": "62Node/36localChrome/26standardseason+fourfreshnatural/31publicChrome/correctWorker24runtime10PNG",
+    "baseCommit": "995d08d60c61ee6df4d1658f70c749859a74ace1",
+    "scope": "G07actualshop production/service practice, realfrontage/workintent gating; genuine family/education followup",
+    "verification": "66Node/44localChrome/8Python/26standardseason/4freshnatural/39publicChrome/correctWorker/50publichashes allpassed",
+    "evidence": "validation/resident-life-v028.json",
     "implementation": "complete",
-    "publishedCommit": "d48cbec6ab107d0d8324df5d69b0a63fbd311583",
-    "scopeLimit": "Carebatch accepted;11wholeproduct goals remainopen"
+    "acceptedParentCommit": "a25916757aa21ac8715c12b4acb5c796b4e5cd9a",
+    "scopeLimit": "v28batch accepted;11wholeproduct goals remainopen",
+    "publishedCommit": "02ab8aae5e82b686c7a2549e99bb9c27a6763f10"
   },
   "artDesignatedWork": {
     "hostId": "local",

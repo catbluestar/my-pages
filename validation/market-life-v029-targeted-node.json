@@ -1,0 +1,80 @@
+{
+  "status": "passed",
+  "recordedAt": "2026-12-12T09:08:13.665363+08:00",
+  "sourceSHA256": {
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "js/chunks.js": "c296a95c726f7f16db964c7193f5736091c6b9735b30a4198af9e65c68f3b5c4",
+    "js/city.js": "5d8ecd5d7493806a2091a99bff12636bbaa3acb3891b73fc5370d5c25b59236e",
+    "js/civilization.js": "b7b4251694776d0ef01c5cf2ef47d37c25e940588b48530ae035506baa3dfd38",
+    "js/clock.js": "a50a15c28173f24db14f345a0a59c88a164f437f032a944d824ea4862a48e83c",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/economy.js": "68d9517223b7fb904d04efc8809a24d77db23b7969d2d2edc5483ef4fe1b903d",
+    "js/game.js": "b960d5c8d24b0933f0ec835a9953b0cabf549c96296751e7df630547af9b9461",
+    "js/input.js": "54700a91411f813ff5ebec7bb437df57fd316b9e22339a228850419a803ce952",
+    "js/interface.js": "b0b3e627250a81a2a54a272a83c0b1f256ad160c160fba9e2090f3b2c655fd1f",
+    "js/motion.js": "36d2b4bbe4eda5f699e41bc83a8f78a38bb4b46cc5837118eba142669dfea79d",
+    "js/player-life.js": "109cf7c27a3252635de20bc74b3e42787577763783e7955b4b69c6bcd7ad2d1d",
+    "js/regions.js": "bac29aab3f91a86de6ea728d2d31f63e5cf6623e64436091957c8bd3e637d397",
+    "js/render.js": "f09882157b46ebc69d4cd4743ed89d2959e8c78f171831e387f3082fbd771e83",
+    "js/scenes.js": "457d2f6dddc3d4a1999b941edb8edd478cb37ece1b5caa95e79274a5f6b21539",
+    "js/simulation.js": "95d50ce7fa9a5ff667e36dfaef23a9d325796ed8250c212cbf1a4b8f0c961d54",
+    "js/storage.js": "f4f9df60fa9899ac725e09974fa3dc685f5ebd7b48cb1b900ee2ef6e1d0b06ee",
+    "js/village.js": "3e4ffa75d9e04b047fadca2499d09bcb000d0bad3f772372c08a4200fc6e46ac",
+    "js/world-index.js": "042c53918f270ac06782d59935901f1e6cf24679903fe477fdd39bda79429bdf",
+    "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242"
+  },
+  "results": [
+    {
+      "program": "market-meals-integration.cjs",
+      "exit": 0,
+      "testSHA256": "efc3d6a913a2703ced6639205bf4c11285ab7b89174c70aa99ac432425f69c1e"
+    },
+    {
+      "program": "shop-supply-integration.cjs",
+      "exit": 0,
+      "testSHA256": "ccbeed22d4eeb718b8f63f638aa2d80f0d0597afc0d38b5dd916d8a40921784a"
+    },
+    {
+      "program": "shop-practice-integration.cjs",
+      "exit": 0,
+      "testSHA256": "e75be74d2fef0b042aa48ba91ece6dd4b6f484f37daf7fb88c9b9b8b2338d8a3"
+    },
+    {
+      "program": "commerce-integration.cjs",
+      "exit": 0,
+      "testSHA256": "78f58f70bced0d8b86cc5f329fef8b6d9bda50e27e557caba6647d97cf89d146"
+    },
+    {
+      "program": "city-consistency.cjs",
+      "exit": 0,
+      "testSHA256": "7a1c5f176a2dbcb4a68d1793dcef894c46cbfd39521ee1d7927c8967fcf010be"
+    },
+    {
+      "program": "village-readability-integration.cjs",
+      "exit": 0,
+      "testSHA256": "40d4885420552c4475af1184d6de4018ccf059f8d743fdc5dfca7bcdb7cab0b8"
+    },
+    {
+      "program": "education-integration.cjs",
+      "exit": 0,
+      "testSHA256": "ff5a52d61167fa7bea038be9c42257aa5007452fa762f2f328c9363ef81531d1"
+    },
+    {
+      "program": "public-care-integration.cjs",
+      "exit": 0,
+      "testSHA256": "9a0b5e3e7e8bb534e30eb0bf2c293984756c5a6bb6d04e370a5b7b979fe41054"
+    },
+    {
+      "program": "logistics-integration.cjs",
+      "exit": 0,
+      "testSHA256": "6aea69b6bd9d0d5fe627ff39eafa6b816b40196441bcc21ef10c802b278afdc8"
+    },
+    {
+      "program": "interaction.cjs",
+      "exit": 0,
+      "testSHA256": "eb90804ee4d0855307a972a9c15921aae479eb5da3391c3d5857d558a59b27e7"
+    }
+  ],
+  "scope": "Targeted Node correctness, not Chrome/fullregression/natural/deviceperformance"
+}

@@ -554,9 +554,21 @@ function markVillageDestination(id){
 function villageNextActivity(menu){if(animalActive())return {text:'先嘗試叫喚居民、叼起真實麵包，再游泳上岸；願望會依當前世界顯示。',label:'查看鴨子願望',action:'animal'};
  const shop=type=>menu.find(t=>t.kind==='shop'&&kind(t.shopId)===type&&shopOpen(t.shopId)&&ownerPresent(t.shopId));
  if(mode==='god')return {text:'先觀察城鎮核心與街道，再降臨成為其中一員。新設施會由居民依需求建立。',label:'降臨開始生活',action:'descent'};
- if(room)return {text:atCounter()?ownerPresent(room.id)?'櫃台前按 E 交易；購物使用這間店的真實庫存。':'店主暫時不在櫃台，可稍候或從下方門口離開。':atDoor()?'門口按 E 返回室外。':'沿中央通道走到櫃台前按 E；下方門口可離開。',label:'查看生活與委託',action:'life'};
+ if(room)return {text:atCounter()?ownerPresent(room.id)?'櫃台前按 E 購物或供應原料；收購依本店需求與現金付款。':'店主暫時不在櫃台，可稍候或從下方門口離開。':atDoor()?'門口按 E 返回室外。':'沿中央通道走到櫃台前按 E；下方門口可離開。',label:'查看生活與委託',action:'life'};
+ if(player.hunger>=50&&(player.bread>0||player.food>0))return {text:'先吃背包裡的'+(player.bread>0?'麵包':'糧食')+'補充飽足，再繼續工作與交易。',label:player.bread>0?'吃麵包':'吃糧食',action:player.bread>0?'eat':'meal'};
+ const supply=[];
+ for(const target of menu)if(target.kind==='shop')for(const key of Object.keys(localMaterialTargets[kind(target.shopId)]||{})){
+  const offer=shopSupplyQuote(target.shopId,key);if(offer.quantity>0)supply.push({target,offer,distance:Math.abs(player.x-target.x)+Math.abs(player.y-target.y)});
+ }
+ supply.sort((a,b)=>a.distance-b.distance);
+ if(supply.length){const {target,offer}=supply[0];return {text:target.name+'需要'+freightResourceNames[offer.key]+'。帶到店內櫃台，可供應 '+offer.quantity+' 份、收到 '+offer.quantity*offer.unitPrice+' G；店主會用收到的原料製作商品。',label:'前往供應'+freightResourceNames[offer.key],target:target.id}}
  if(player.bread>0||player.food>0)return {text:'背包已有食物。可以認識居民、學習手藝，或到市集出售材料；先保存這個世界，稍後可讀回續玩。',label:'保存目前世界',action:'save'};
- const bakery=shop('bakery');if(bakery&&shops[bakery.shopId].stock.bread>0)return {text:'先找到營業中的麵包店，走近按 E 進門，再到櫃台購買食物。麵包 '+itemPrice(bakery.shopId,'bread')+' G；你有 '+player.gold+' G。',label:'尋找麵包店',target:bakery.id};
+ const bakery=shop('bakery');if(bakery&&shops[bakery.shopId].stock.bread>0&&player.gold>=itemPrice(bakery.shopId,'bread'))return {text:'先找到營業中的麵包店，走近按 E 進門，再到櫃台購買食物。麵包 '+itemPrice(bakery.shopId,'bread')+' G；你有 '+player.gold+' G。',label:'尋找麵包店',target:bakery.id};
+ const market=shop('market');if(market&&shops[market.shopId].stock.food>0&&player.gold>=itemPrice(market.shopId,'food'))return {text:'市集有糧食出售，價格 '+itemPrice(market.shopId,'food')+' G。進店到櫃台購買，離開後可用「吃糧食」進食。',label:'尋找市集',target:market.id};
+ for(const target of menu)if(target.kind==='shop'&&workingShopOwner(target.shopId)){
+  const key=Object.keys(localMaterialTargets[kind(target.shopId)]||{}).find(key=>shopMaterialNeed(target.shopId,key)>0&&shops[target.shopId].cash>=GenesisLogistics.prices[key]);
+  if(key&&['wood','ore','fiber'].includes(key))return {text:target.name+'缺少'+freightResourceNames[key]+'。'+(key==='ore'?'走到岩石旁使用「採礦」。':'走到樹木旁使用「採集」，可取得木材與纖維。')+'將原料帶到店內櫃台供應，收入來自店鋪現金；製成的商品也會供居民購買。',label:'查看缺料商店',target:target.id};
+ }
  const library=shop('library');if(library)return {text:'城市暫無採購需求時，仍可去圖書館、認識居民或累積工作經驗；參與生活會留下真實結果。',label:'尋找圖書館',target:library.id};
  return {text:'服務正在形成，或店主尚未就位。可以先採集、照料農田、認識居民，再到生活面板查看本城需求與委託。',label:'查看生活與委託',action:'life'};
 }
@@ -570,6 +582,7 @@ function setupVillageGuide(){
   if(jumping||transitioning)return;const activity=villageNextActivity(villageDestinations());
   if(activity.target){$('villageDestination').value=activity.target;markVillageDestination(activity.target)}
   else if(activity.action==='descent'){canvas.scrollIntoView?.({block:'center',behavior:'auto'});$('mode').click?.()}
+  else if(activity.action==='eat'||activity.action==='meal'){act(activity.action);canvas.focus({preventScroll:true});renderVillageGuide()}
   else if(activity.action==='save')$('openSaves').click?.();else if(activity.action==='animal')$('animalPanel').scrollIntoView?.({block:'nearest',behavior:'auto'});
   else{$('tab-life').click?.();$('panel-life').scrollIntoView?.({block:'nearest',behavior:'auto'})}
  };

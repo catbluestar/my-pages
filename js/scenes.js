@@ -260,4 +260,29 @@ $('mini').onclick=e=>{if(mode!=='god'||transitioning)return;let b=$('mini').getB
 // Runtime adapter: extracted without changing function bodies or shared state.
 function showShop(type){if(!room||room.id!==type||!atCounter()||!shopOpen(type)||!ownerPresent(type))return;openShop=type;shopSignature='';$('shopMessage').textContent='';renderShop();if(!$('shop').open)$('shop').showModal()}
 
-function renderShop(){if(!openShop)return;let type=openShop,definition=def(type),shop=shops[type];if(!shop)return;const signature=JSON.stringify([type,player.gold,player.hoe,player.axe,player.coat,shop.stock,shopOpen(type),ownerPresent(type),price,definition.goods.map(item=>itemPrice(type,item.key))]);if(signature===shopSignature)return;shopSignature=signature;$('shopName').textContent=definition.name;$('shopInfo').textContent='金幣 '+player.gold+' G｜'+(shopOpen(type)?'營業中':'休息中')+'｜店主 '+(npcs.find(n=>n.id===shop.owner)?.name||'未分配');let list=$('shopItems');list.replaceChildren();for(const item of definition.goods){let row=document.createElement('div');row.className='shoprow';let span=document.createElement('span');setArtIcon(span,item.key,'items');span.textContent=item.name+' · '+itemPrice(type,item.key)+' G · 庫存 '+(shop.stock[item.key]||0);let b=document.createElement('button');let owned=['hoe','axe','coat'].includes(item.key)&&player[item.key];b.textContent=owned?'已擁有':'購買';b.disabled=owned||!ownerPresent(type)||!shopOpen(type)||(shop.stock[item.key]||0)<=0||player.gold<itemPrice(type,item.key);b.onclick=()=>{if(room&&room.id===type&&atCounter()&&ownerPresent(type)&&buy(player,type,item.key)){if(item.key==='study'||item.key==='lesson')art.trigger(player,'read',null,1400);else if(item.key==='rest')art.trigger(player,'rest',null,1400);$('shopMessage').textContent='已購買 '+item.name;note('玩家於'+definition.name+'購買'+item.name);renderShop()}};row.append(span,b);list.append(row)}if(kind(type)==='market'){let b=document.createElement('button');b.textContent='出售背包資源';b.disabled=!shopOpen(type)||!ownerPresent(type);b.onclick=()=>{if(room&&room.id===type&&atCounter()&&ownerPresent(type)&&shopOpen(type)){sellResources();renderShop()}};list.append(b)}}
+function renderShop(){
+ if(!openShop)return;
+ const id=openShop,definition=def(id),shop=shops[id];if(!shop)return;
+ const provider=workingShopOwner(id),supplyKeys=Object.keys(localMaterialTargets[shop.type]||{}),offers=supplyKeys.map(key=>shopSupplyQuote(id,key)),publicCash=cities[shop.city||'capital'].treasury;
+ const signature=JSON.stringify([id,player.gold,player.hoe,player.axe,player.coat,shop.stock,shopOpen(id),provider?.id,price,definition.goods.map(item=>itemPrice(id,item.key)),shop.cash,supplyKeys.map(key=>player[key]||0),offers,publicCash]);
+ if(signature===shopSignature)return;shopSignature=signature;
+ $('shopName').textContent=definition.name;
+ $('shopInfo').textContent='金幣 '+player.gold+' G｜'+(shopOpen(id)?'營業中':'休息中')+'｜店主 '+(npcIndex.get(shop.owner)?.name||'未分配')+'｜店鋪現金 '+shop.cash+' G';
+ const list=$('shopItems');list.replaceChildren();
+ for(const item of definition.goods){
+  const row=document.createElement('div');row.className='shoprow';const span=document.createElement('span');setArtIcon(span,item.key,'items');span.textContent=item.name+' · '+itemPrice(id,item.key)+' G · 庫存 '+(shop.stock[item.key]||0);
+  const button=document.createElement('button'),owned=['hoe','axe','coat'].includes(item.key)&&player[item.key];button.textContent=owned?'已擁有':'購買';button.disabled=owned||!provider||!shopOpen(id)||(shop.stock[item.key]||0)<=0||player.gold<itemPrice(id,item.key);
+  button.onclick=()=>{if(room&&room.id===id&&atCounter()&&workingShopOwner(id)&&buy(player,id,item.key)){if(item.key==='study'||item.key==='lesson')art.trigger(player,'read',null,1400);else if(item.key==='rest')art.trigger(player,'rest',null,1400);$('shopMessage').textContent='已購買 '+item.name;note('玩家於'+definition.name+'購買'+item.name)}else $('shopMessage').textContent='店主、庫存或付款條件已改變，請重新查看。';renderShop()};row.append(span,button);list.append(row);
+ }
+ if(supplyKeys.length){
+  const heading=document.createElement('h3');heading.textContent='供應原料給商店';list.append(heading);const hint=document.createElement('p');hint.className='muted';hint.textContent='店鋪依目前生產需要收購，每次最多3份，直接使用本店現金付款。';list.append(hint);
+  for(const offer of offers){
+   const row=document.createElement('div');row.className='shoprow';const label=document.createElement('span'),name=freightResourceNames[offer.key]||offer.key;setArtIcon(label,offer.key,'items');label.textContent=name+' · 收購 '+offer.unitPrice+' G／份 · '+(offer.reason||'需要 '+offer.need+' 份，背包 '+(player[offer.key]||0)+' 份');
+   const button=document.createElement('button');button.dataset.supply=offer.key;button.textContent=offer.quantity?'供應 '+offer.quantity+' 份（+'+offer.quantity*offer.unitPrice+' G）':'暫無法供應';button.disabled=!offer.quantity;button.onclick=()=>{const result=supplyShopMaterial(id,offer.key,offer.quantity);$('shopMessage').textContent=result.ok?'已供應'+name+result.quantity+'份，收到 '+result.paid+' G。':result.reason;if(result.ok)note('玩家向'+definition.name+'供應'+name+result.quantity+'份，收入'+result.paid+'G');renderShop()};row.append(label,button);list.append(row);
+  }
+ }
+ if(kind(id)==='market'){
+  const button=document.createElement('button');button.textContent='出售背包資源（城市公庫）';button.disabled=!shopOpen(id)||!provider||publicCash<1;button.onclick=()=>{if(room&&room.id===id&&atCounter()&&workingShopOwner(id)&&shopOpen(id)){const before=player.gold;sellResources();$('shopMessage').textContent=player.gold>before?'城市收購完成，收入 '+(player.gold-before)+' G。':'目前沒有可出售資源或公庫資金不足。';renderShop()}};list.append(button);
+  if(publicCash<1){const hint=document.createElement('p');hint.className='muted';hint.textContent='城市公庫目前沒有收購資金。店鋪收購會依本店的現金與原料需求提供。';list.append(hint)}
+ }
+}

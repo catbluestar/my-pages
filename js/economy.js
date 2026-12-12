@@ -17,7 +17,7 @@ if(time%36===0&&waterStress>0&&!(n.sickUntil>time)&&
 const sick=n.sickUntil>time;
 n.hunger=clamp(n.hunger+(cold?(n.coat?.64:.76):.55),0,100);
 n.energy=clamp(n.energy-(cold&&!n.coat?.8:.45)-waterStress*.2,0,100);if(!n.home||at(n.home.x,n.home.y)?.type!=='house')n.home=chooseHome();n.health=clamp(n.health+(n.hunger>85?-.35:n.hunger<45?.22:0)-(cold&&!n.coat?.12:0)-(n.age>=65?.025:0)-waterStress*.135-(sick?.10:0),0,100);
-let breadShop=n.hunger>50&&n.hunger<85?nearestShop(n,'bakery','bread'):null;if(breadShop){travelIntents.delete(n);n.action='前往麵包店';if(approach(n,shops[breadShop])&&buy(n,breadShop,'bread')){n.bread--;n.hunger=Math.max(0,n.hunger-45);n.action='購買並食用麵包'}continue}
+const meal=n.hunger>50&&n.hunger<85?residentMealChoice(n):null;if(meal){travelIntents.delete(n);n.action=meal.action;const hadItem=Object.hasOwn(n,meal.key);if(approach(n,shops[meal.id])&&buy(n,meal.id,meal.key)){n[meal.key]--;if(!hadItem&&meal.key==='food'&&n.food===0)delete n.food;n.hunger=Math.max(0,n.hunger-meal.relief);n.action=meal.finished}continue}
 if(n.hunger>65&&food>0){travelIntents.delete(n);delete n.remoteJourney;food--;n.hunger=Math.max(0,n.hunger-38);let paid=Math.min(n.money,price);n.money-=paid;treasury+=paid;n.action='用餐';continue}
 let clinic=(n.health<65||GenesisWorldEvents.ill(n,time)&&n.health<80)&&time-(n.lastCare??-144)>=72?nearestShop(n,'clinic','care'):null;if(clinic){travelIntents.delete(n);n.action='前往診所';if(approach(n,shops[clinic]))buy(n,clinic,'care');continue}
 if(residentWorkPaused(n)){travelIntents.delete(n);delete n.remoteJourney;n.routine='home';n.action=GenesisWorldEvents.ill(n,time)?'病中居家休養':'減少聚集・輪休';if(!n.home||approach(n,n.home))n.energy=Math.min(100,n.energy+3);continue}
@@ -393,7 +393,13 @@ function workingShopOwner(id){
  const sh=shops[id],n=sh&&npcIndex.get(sh.owner);
  return n&&n.age>=18&&n.age<65&&(n.city||'capital')===(sh.city||'capital')&&!residentWorkPaused(n)&&ownerPresent(id)?n:null;
 }
-const shopkeeperPurchaseActions={bread:'前往麵包店',coat:'購買外套',hoe:'購買工具',axe:'購買工具'};
+const residentMeals=[{type:'bakery',key:'bread',relief:45,action:'前往麵包店',finished:'購買並食用麵包'},{type:'market',key:'food',relief:38,action:'前往市集採買',finished:'採買並用餐'}];
+function residentMealChoice(n){
+ let best=null,score=Infinity;
+ for(const meal of residentMeals){const id=nearestShop(n,meal.type,meal.key);if(!id)continue;const sh=shops[id],value=Math.abs(n.x-sh.x)+Math.abs(n.y-sh.y)+itemPrice(id,meal.key)*90/meal.relief;if(value<score){score=value;best={...meal,id}}}
+ return best;
+}
+const shopkeeperPurchaseActions={bread:'前往麵包店',food:'前往市集採買',coat:'購買外套',hoe:'購買工具',axe:'購買工具'};
 function shopkeeperSelfPurchase(n,id,key){
  const sh=shops[id],intent=Object.hasOwn(shopkeeperPurchaseActions,key)&&shopkeeperPurchaseActions[key];
  // A proprietor can pay for their own stocked goods while satisfying a need.
@@ -404,12 +410,36 @@ function shopkeeperSelfPurchase(n,id,key){
 function clinicianSelfCare(n,id){
  const sh=shops[id];return !!(n&&npcIndex.get(n.id)===n&&sh?.type==='clinic'&&n.age>=18&&n.age<65&&sh.owner===n.id&&n.shop===id&&(n.city||'capital')===(sh.city||'capital')&&atApproachTarget(n,sh)&&n.action==='前往診所');
 }
+const shopOutputRecipes={
+ bakery:{bread:{inputs:{food:2},quantity:3,capacity:30}},
+ smith:{hoe:{inputs:{ore:1,wood:2},quantity:1,capacity:6},axe:{inputs:{ore:1,wood:2},quantity:1,capacity:6}},
+ market:{food:{inputs:{food:3},quantity:3,capacity:24},wood:{inputs:{wood:3},quantity:3,capacity:24},fiber:{inputs:{fiber:2},quantity:2,capacity:16},feed:{inputs:{feed:2},quantity:2,capacity:16}},
+ tailor:{coat:{inputs:{fiber:3},quantity:1,capacity:8}}
+};
+function shopMaterialNeed(id,key){
+ const sh=shops[id],wanted=localMaterialTargets[sh?.type];if(!wanted||!Object.hasOwn(wanted,key))return 0;const target=wanted[key];
+ let productionNeed=0;for(const [output,recipe]of Object.entries(shopOutputRecipes[sh.type]||{}))productionNeed+=Math.ceil(Math.max(0,recipe.capacity-(sh.stock[output]||0))/recipe.quantity)*(recipe.inputs[key]||0);
+ const incoming=(cities[sh.city||'capital']?.logistics?.shipments||[]).filter(s=>s.to.kind==='shop'&&s.to.id===id&&s.status!=='delivered'&&!s.returning).reduce((sum,s)=>sum+(s.goods[key]||0),0)+(sh.delivery?.goods?.[key]||0);
+ return Math.max(0,Math.min(target,productionNeed)-(sh.materials?.[key]||0)-incoming);
+}
+function shopSupplyQuote(id,key){
+ const sh=shops[id],unitPrice=Object.hasOwn(GenesisLogistics.prices,key)?GenesisLogistics.prices[key]:0,need=shopMaterialNeed(id,key),quantity=Math.max(0,Math.min(3,Math.floor(need),Math.floor(player?.[key]||0),unitPrice?Math.floor((sh?.cash||0)/unitPrice):0));
+ let reason='';if(!sh||!Object.hasOwn(localMaterialTargets[sh.type]||{},key))reason='這間店不收購此原料';else if(!shopOpen(id))reason='商店目前休息';else if(!workingShopOwner(id))reason='店主尚未值勤';else if(need<1)reason='原料與到貨已足夠目前生產';else if(!(player[key]>=1))reason='背包沒有這種原料';else if(!(sh.cash>=unitPrice))reason='店鋪現金不足';
+ return {key,unitPrice,need,quantity:reason?0:quantity,reason};
+}
+function supplyShopMaterial(id,key,quantity){
+ if(mode!=='player'||animalActive()||!room||room.id!==id||!atCounter()||jumping||transitioning||simulationBusy)return {ok:false,reason:'請走到店內櫃台供應原料'};
+ const offer=shopSupplyQuote(id,key),q=quantity??offer.quantity;
+ if(!Number.isSafeInteger(q)||q<1||q>offer.quantity)return {ok:false,reason:offer.reason||'需求、背包或店鋪資金已變動，請重新查看'};
+ const sh=shops[id],provider=workingShopOwner(id),paid=q*offer.unitPrice;
+ return withCity(sh.city||'capital',()=>{player[key]-=q;player.gold+=paid;sh.cash-=paid;sh.materials??={};sh.materials[key]=(sh.materials[key]||0)+q;recordShopFinance(sh,'purchases',paid);gainWorkSkill(provider);sound.effect('trade',performance.now());return {ok:true,key,quantity:q,paid}});
+}
 function produce(id){let type=kind(id),sh=shops[id],n=workingShopOwner(id);if(!n||time%4!==0)return;
 function make(key,inputs,qty,cap){const before=sh.stock[key]||0;if(before>=cap)return;if(Object.entries(inputs).some(([k,v])=>(sh.materials?.[k]||0)<v))return;for(let [k,v] of Object.entries(inputs))sh.materials[k]-=v;sh.stock[key]=Math.min(cap,before+qty);const made=sh.stock[key]-before;if(made>0)gainWorkSkill(n,made)}
-if(type==='bakery'&&food>npcs.length*2)make('bread',{food:2},3,30);
-if(type==='smith'){make('hoe',{ore:1,wood:2},1,6);make('axe',{ore:1,wood:2},1,6)}
-if(type==='market'){make('food',{food:3},3,24);make('wood',{wood:3},3,24);make('fiber',{fiber:2},2,16);make('feed',{feed:2},2,16)}
-if(type==='tailor')make('coat',{fiber:3},1,8);
+// Already delivered private ingredients can be used even if the public granary
+// is low. Procurement still preserves the public reserve; no public food is
+// consumed here. Both manufacturing and counter demand share these recipes.
+for(const [output,recipe]of Object.entries(shopOutputRecipes[type]||{}))make(output,recipe.inputs,recipe.quantity,recipe.capacity);
 if(type==='inn')sh.stock.rest=4;if(sh.cash>0){if(type==='library')sh.stock.study=8;if(type==='school')sh.stock.lesson=12;if(type==='clinic')sh.stock.care=12}
 if(time%12===0&&sh.cash>10){sh.cash-=2;n.money+=2;recordShopFinance(sh,'wages',2)}}
 
