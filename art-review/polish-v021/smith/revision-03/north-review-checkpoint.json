@@ -1,0 +1,192 @@
+{
+  "schema": "GENESIS-smith-north-representative-v1",
+  "status": "ART_REPRESENTATIVE_PENDING_ENGINEERING",
+  "orientation": "north",
+  "entryOffset": [
+    0,
+    -1
+  ],
+  "coordinateSystem": "Zero-based PNG-local [x,y]. Anchor uses canvas edge, bbox upper bounds exclusive.",
+  "imageGenReferences": [
+    {
+      "direction": "south",
+      "path": "assets/buildings/smith.png",
+      "ref": "main",
+      "size": [
+        128,
+        128
+      ],
+      "gitBlob": "bfba4e1d28fa524505f7cc65a9a3509c2022557d",
+      "sha256": "c2abae06e1b36d7b5b232a4c39d25bbbfc5cc83d8bea5899e38c84d77a490bd3"
+    },
+    {
+      "direction": "east",
+      "path": "art-review/polish-v021/smith/revision-01/smith-east.png",
+      "ref": "4570fa34633627560ccf63ea8bdb547e1bc507e5",
+      "size": [
+        128,
+        128
+      ],
+      "gitBlob": "aa4f795515bee89a05ff0197885b5a7f82948d12",
+      "sha256": "0468c9c80807621c14849451bdb4e8b9550754294d4e5bb8a59efe7dec651a97"
+    },
+    {
+      "direction": "west",
+      "path": "art-review/polish-v021/smith/revision-02/smith-west.png",
+      "ref": "6a488abf16c77da446db08647a8a39b33d82ea44",
+      "size": [
+        128,
+        128
+      ],
+      "gitBlob": "4871263e77eaec13f22885b44875d0de10f43fb6",
+      "sha256": "864094a415c3615ca2ce2dfc7e7204f0825c000eb426acec08225d352325bf2e"
+    }
+  ],
+  "assets": [
+    {
+      "role": "body",
+      "native": {
+        "path": "art-review/polish-v021/smith/revision-03/smith-north.png",
+        "size": [
+          128,
+          128
+        ],
+        "mode": "RGBA",
+        "bytes": 26523,
+        "sha256": "c10a8726ebfbb62852a86060f6e178652271fb39c91f98f1fd80cf81d18d4c3d",
+        "gitBlob": "b5fbbc81c75e3a0ab13658d9a550170ccd0233aa",
+        "alphaBBoxExclusive": [
+          4,
+          26,
+          124,
+          124
+        ],
+        "transparentMarginsLeftTopRightBottom": [
+          4,
+          26,
+          4,
+          4
+        ]
+      },
+      "source": {
+        "path": "art-review/polish-v021/smith/revision-03/source/smith-north-imagegen-original.png",
+        "size": [
+          1374,
+          1145
+        ],
+        "mode": "RGBA",
+        "bytes": 1405236,
+        "sha256": "1455b90f333a42082b20308cc32c00bf0b78f3a9deef3ee7fb3e1d1824160a57",
+        "gitBlob": "3b8aa8a9c93feff8cba3c61501f179f29c045a2c",
+        "alpha8BBoxExclusive": [
+          103,
+          148,
+          1287,
+          1051
+        ]
+      }
+    },
+    {
+      "role": "rearPorch",
+      "native": {
+        "path": "art-review/polish-v021/smith/revision-03/smith-north-rear-porch.png",
+        "size": [
+          128,
+          128
+        ],
+        "mode": "RGBA",
+        "bytes": 4399,
+        "sha256": "9d73d5afe8a3f1b7ddac56f89e23fa4e106ae352f9182249c13f86259d6cd460",
+        "gitBlob": "6cdf656f5c1b718354a337dc96218eb793d3d243",
+        "alphaBBoxExclusive": [
+          44,
+          88,
+          84,
+          124
+        ],
+        "transparentMarginsLeftTopRightBottom": [
+          44,
+          88,
+          44,
+          4
+        ]
+      },
+      "source": {
+        "path": "art-review/polish-v021/smith/revision-03/source/smith-north-rear-porch-imagegen-original.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "bytes": 705111,
+        "sha256": "a04c2c7ee2e92b4e57f330ec458d33570be6cff1be3177046266e9f5b7060885",
+        "gitBlob": "4872572464b885275a473c0b86879ff9f33a3c67",
+        "alpha8BBoxExclusive": [
+          267,
+          485,
+          990,
+          1133
+        ]
+      }
+    }
+  ],
+  "body": {
+    "anchor": [
+      64,
+      128
+    ],
+    "doorPoint": null,
+    "doorThresholdPoint": null,
+    "doorStepPoint": null,
+    "windowPoints": [
+      [
+        31,
+        95
+      ],
+      [
+        60,
+        95
+      ]
+    ],
+    "chimneyMouth": [
+      86,
+      30
+    ],
+    "visualReview": "藍灰瓦與開口石煙囪完整。背面兩窗下為連續木牆與石基，無通行門洞。右側鍛爐有抬高石爐台，旁為掛具、鐵砧與固定工檯。輪廓120×98。"
+  },
+  "rearLayer": {
+    "anchor": [
+      64,
+      128
+    ],
+    "doorPoint": [
+      62,
+      107
+    ],
+    "doorThresholdPoint": [
+      61,
+      116
+    ],
+    "doorStepPoint": [
+      60,
+      122
+    ],
+    "windowPoints": [],
+    "chimneyMouth": null,
+    "drawOrderSuggestion": [
+      "rearPorch",
+      "resident",
+      "body"
+    ],
+    "visualReview": "40×36 獨立低門廊，完整棚頂、雙柱、木門檻與平台、兩級石階。以工程投影驗證遮擋與腳底對位。"
+  },
+  "preparation": "Full ImageGen originals preserved byte-for-byte. For native only, clear alpha 1–7 and crop to remaining alpha. Lanczos resample body to 120×98 (about 7% taller than proportional scaling at width 120) and fit porch proportionally to 40×40. Center horizontally and align bottom to y=123. Both originals and both derivatives fully decoded and visually reviewed.",
+  "continuation": {
+    "next": "等北向實景驗收同占地量體、門廊／居民／本體遮擋、門階對位及煙囪發射點，再接其他店。",
+    "pending": [
+      "其他商店方向",
+      "8 幼樹",
+      "人物冬裝"
+    ]
+  }
+}
