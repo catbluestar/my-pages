@@ -1,7 +1,9 @@
-# GENESIS v0.28真實自購修正續接
+# GENESIS v0.28最終來源完整本機驗收
 
-[最新已驗收部分](checkpoints/2026-12-12-031359-v028-actual-proprietor-selfpurchase-fixed-refrozen.json)
+[不可變快照](checkpoints/2026-12-12-083327-v028-complete-final-source-local-4freshnatural.json)
 
-本店真入口成年店主的麵包／衣物自購、實價／無自購經驗／不替他人假值勤已修；密集／串流真需求、冷天裁縫和三方向正式Chrome／全頁保存通過。
+66Node／44本機Chrome／8Python／26標準季節及四全新自然全部通過；161素材契約／1031來源裁切零待驗，原303PNG不變。
 
-只有economy.js改動，773ade4完整舊來源證據保留，重新凍結的完整測試及四新自然／標準季節執行中。main仍已接受v0.27 a259167；不能拿舊長測當新來源通過。
+四組經過83／78／80／107完整日首次過千，最後120／120／120／137日為1583／1682／1663／1394人，達千後每天保持千人且至少30日。不是人工加人。
+
+下一步：main→正確genesisWorker→50來源／PNG雜湊→39公開Chrome。仍有11整體目標，獨立v29市集採買／玩家供貨及美術接續。
