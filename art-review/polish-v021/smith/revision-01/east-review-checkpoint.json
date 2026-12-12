@@ -1,0 +1,106 @@
+{
+  "schema": "GENESIS-smith-east-representative-v1",
+  "status": "ART_REPRESENTATIVE_PENDING_ENGINEERING",
+  "orientation": "east",
+  "anchor": [
+    64,
+    128
+  ],
+  "entryOffset": [
+    1,
+    0
+  ],
+  "coordinateSystem": "Zero-based PNG-local [x,y]; anchor on canvas edge.",
+  "doorPoint": [
+    104,
+    100
+  ],
+  "doorThresholdPoint": [
+    104,
+    108
+  ],
+  "doorStepPoint": [
+    105,
+    117
+  ],
+  "windowPoints": [
+    [
+      73,
+      86
+    ]
+  ],
+  "chimneyMouth": [
+    27,
+    29
+  ],
+  "pointReview": "右側門洞、木門檻及最外階面均在 PNG 上目視標註。工檯右上窗標在右下玻璃格，煙囪點在暗口內。",
+  "imageGenReference": {
+    "path": "assets/buildings/smith.png",
+    "ref": "main",
+    "size": [
+      128,
+      128
+    ],
+    "mode": "P",
+    "bytes": 4774,
+    "sha256": "c2abae06e1b36d7b5b232a4c39d25bbbfc5cc83d8bea5899e38c84d77a490bd3",
+    "gitBlob": "bfba4e1d28fa524505f7cc65a9a3509c2022557d",
+    "alphaBBoxExclusive": [
+      2,
+      27,
+      126,
+      128
+    ]
+  },
+  "native": {
+    "path": "art-review/polish-v021/smith/revision-01/smith-east.png",
+    "size": [
+      128,
+      128
+    ],
+    "mode": "RGBA",
+    "bytes": 27597,
+    "sha256": "0468c9c80807621c14849451bdb4e8b9550754294d4e5bb8a59efe7dec651a97",
+    "gitBlob": "aa4f795515bee89a05ff0197885b5a7f82948d12",
+    "alphaBBoxExclusive": [
+      4,
+      26,
+      124,
+      124
+    ],
+    "transparentMarginsLeftTopRightBottom": [
+      4,
+      26,
+      4,
+      4
+    ]
+  },
+  "imageGenOriginal": {
+    "path": "art-review/polish-v021/smith/revision-01/source/smith-east-imagegen-original.png",
+    "size": [
+      1391,
+      1131
+    ],
+    "mode": "RGBA",
+    "bytes": 1843574,
+    "sha256": "482bbb8ca70a6df8ed7a3e460d94e5547c81b25499dc12f457afabe0a8f4469f",
+    "gitBlob": "f388b0020befa5aa93ed88cb9bea20ff09c393d0",
+    "alpha8BBoxExclusive": [
+      33,
+      19,
+      1358,
+      1102
+    ]
+  },
+  "visualReview": "完整目視原稿與128圖。保留藍灰瓦、厚木框、石基、石煙囪、火爐、鐵砧與掛具。西側畫面內的前工作區由固定木檯與板背界定，爐口底部離地，右側小瓦棚下是唯一有門檻及完整兩階的走入式入口。煙囪和鍛爐移到畫面左側，原南向外掛招牌省去。東向輪廓120×98，與南向124×101接近，仍待同占地實景確認。",
+  "preparation": "ImageGen original preserved byte-for-byte. For the native derivative only, clear alpha 1–7, crop to remaining alpha, fit proportionally to 120×101 using Lanczos, center horizontally, align the subject bottom to y=123.",
+  "continuation": {
+    "next": "先等鐵匠鋪東向的同尺度量體、入口和真工作動線驗收，再擴其他方向。",
+    "pending": [
+      "鐵匠鋪西向及北向",
+      "其他商店方向",
+      "8 幼樹",
+      "人物冬裝"
+    ]
+  }
+}
