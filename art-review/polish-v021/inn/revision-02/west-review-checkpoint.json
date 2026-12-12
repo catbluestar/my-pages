@@ -1,0 +1,117 @@
+{
+  "schema": "GENESIS-inn-west-representative-v1",
+  "status": "ART_REPRESENTATIVE_PENDING_ENGINEERING",
+  "orientation": "west",
+  "anchor": [
+    64,
+    128
+  ],
+  "entryOffset": [
+    -1,
+    0
+  ],
+  "coordinateSystem": "Zero-based PNG-local [x,y]; anchor on canvas edge.",
+  "doorPoint": [
+    25,
+    103
+  ],
+  "doorThresholdPoint": [
+    25,
+    111
+  ],
+  "doorStepPoint": [
+    22,
+    117
+  ],
+  "windowPoints": [
+    [
+      24,
+      66
+    ],
+    [
+      80,
+      68
+    ],
+    [
+      68,
+      97
+    ],
+    [
+      91,
+      95
+    ]
+  ],
+  "windowLocationNotes": [
+    "左回牆藍玻璃",
+    "主山牆藍玻璃",
+    "下層左窗琥珀玻璃",
+    "下層右窗琥珀玻璃"
+  ],
+  "chimneyMouth": null,
+  "imageGenReferences": [
+    {
+      "direction": "south",
+      "ref": "main",
+      "path": "assets/buildings/inn.png",
+      "gitBlob": "d5b4a634513560fd6a3761853806f5b7cdbe3427",
+      "sha256": "b19732c452f2d23c38106b3ca621f45f42fcc7f04191965747d31b3bfd081f21"
+    },
+    {
+      "direction": "east",
+      "ref": "5d44b5c2483388d30ee11f4f201c7ab794ddf0b4",
+      "path": "art-review/polish-v021/inn/revision-01/inn-east.png",
+      "gitBlob": "7944c14026abbb922e58009c02d50b58167e3b74",
+      "sha256": "bdc330c438e02fb4a647be6eba01adf124939a5133f1de106827bb547f86a4f3"
+    }
+  ],
+  "native": {
+    "path": "art-review/polish-v021/inn/revision-02/inn-west.png",
+    "size": [
+      128,
+      128
+    ],
+    "mode": "RGBA",
+    "bytes": 26620,
+    "sha256": "54f597c39014372653880e1b463c3cb5864e1d28484f8b5290bce13665999308",
+    "gitBlob": "9434fb40f9abf5c28c777204c1bd983c86c8a21f",
+    "alphaBBoxExclusive": [
+      4,
+      31,
+      124,
+      124
+    ],
+    "transparentMarginsLeftTopRightBottom": [
+      4,
+      31,
+      4,
+      4
+    ]
+  },
+  "imageGenOriginal": {
+    "path": "art-review/polish-v021/inn/revision-02/source/inn-west-imagegen-original.png",
+    "size": [
+      1385,
+      1136
+    ],
+    "mode": "RGBA",
+    "bytes": 1561024,
+    "sha256": "b760a6dc251dfdfb99e10f305302fc2c2f61c3256b704c0389c6c35d0b643dbd",
+    "gitBlob": "86ff72463f37e9eb2828c39a3b4b44556341b512",
+    "alpha8BBoxExclusive": [
+      104,
+      122,
+      1313,
+      1058
+    ]
+  },
+  "visualReview": "目視完整原稿與128稿。陶瓦雙屋面、木石牆、床形招牌、花箱與玻璃保持旅館辨識。左側有唯一走入式有頂門洞、木門檻與兩級完整石階。中央及右側窗下為固定窗檯與連續石基。西向輪廓120×93，比東向矮1px。",
+  "preparation": "Original preserved byte-for-byte. For native only, clear alpha 1–7, crop remaining alpha, fit proportionally to 120×102 using Lanczos, center horizontally and align bottom to y=123.",
+  "continuation": {
+    "next": "旅館西向先驗實景量體、入口及住宿動線，再作北向。",
+    "pending": [
+      "旅館北向",
+      "8 幼樹",
+      "人物冬裝"
+    ]
+  }
+}
