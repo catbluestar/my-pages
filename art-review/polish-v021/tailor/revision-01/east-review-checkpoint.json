@@ -1,0 +1,107 @@
+{
+  "schema": "GENESIS-tailor-east-representative-v1",
+  "status": "ART_REPRESENTATIVE_PENDING_ENGINEERING",
+  "orientation": "east",
+  "anchor": [
+    64,
+    128
+  ],
+  "entryOffset": [
+    1,
+    0
+  ],
+  "coordinateSystem": "Zero-based PNG-local [x,y]; anchor on canvas edge.",
+  "doorPoint": [
+    87,
+    104
+  ],
+  "doorThresholdPoint": [
+    85,
+    113
+  ],
+  "doorStepPoint": [
+    81,
+    121
+  ],
+  "windowPoints": [
+    [
+      42,
+      64
+    ],
+    [
+      92,
+      64
+    ]
+  ],
+  "chimneyMouth": null,
+  "pointReview": "右側走入式門洞、木門檻、最外階面，左山牆右下玻璃與右屋頂窗右側玻璃均以原生圖目視及取樣確認。",
+  "imageGenReference": {
+    "path": "assets/buildings/tailor.png",
+    "ref": "main",
+    "size": [
+      128,
+      128
+    ],
+    "mode": "P",
+    "bytes": 3821,
+    "sha256": "746d8ae7cf6cf12fabf5e615a8bd89dc460c2ae13505472c77e95f0c67275554",
+    "gitBlob": "d4e77f1458c91e15baf5a6b93443ea4b76879688",
+    "alphaBBoxExclusive": [
+      2,
+      34,
+      126,
+      128
+    ]
+  },
+  "native": {
+    "path": "art-review/polish-v021/tailor/revision-01/tailor-east.png",
+    "size": [
+      128,
+      128
+    ],
+    "mode": "RGBA",
+    "bytes": 26094,
+    "sha256": "9bf283b7b5c9e42fedb7faef29f0f1016b64d35e841468c1f499655c70950f54",
+    "gitBlob": "ac8bbe7677e28f1555830ce17d0768ab7f57178c",
+    "alphaBBoxExclusive": [
+      4,
+      33,
+      124,
+      124
+    ],
+    "transparentMarginsLeftTopRightBottom": [
+      4,
+      33,
+      4,
+      4
+    ]
+  },
+  "imageGenOriginal": {
+    "path": "art-review/polish-v021/tailor/revision-01/source/tailor-east-imagegen-original.png",
+    "size": [
+      1419,
+      1109
+    ],
+    "mode": "RGBA",
+    "bytes": 1480685,
+    "sha256": "0c7a84f4c653be0ee5dbf45feb9b197f0466a05b15acfbf757858bc3d2d58c39",
+    "gitBlob": "865af35bfdce62bdc0176d8812da065dad6ee7d8",
+    "alpha8BBoxExclusive": [
+      154,
+      160,
+      1274,
+      1011
+    ]
+  },
+  "visualReview": "完整目視原稿及128圖。藍灰瓦、木石立面、剪刀招牌、布棚、布卷與人台保留。左側展示由固定高櫃及展示物界定，右側有唯一可走入的有頂門洞、木門檻與完整雙階。東向可見120×91，南向124×94。完整原稿輪廓皆在畫布內。",
+  "preparation": "Original preserved byte-for-byte. For native only, clear alpha 1–7, crop to remaining alpha, fit proportionally to 120×96 using Lanczos, center horizontally and align bottom to y=123.",
+  "continuation": {
+    "next": "先驗裁縫店東向實景量體、真入口及工作動線，再開始西向與北向。",
+    "pending": [
+      "裁縫店西向及北向",
+      "其他商店方向",
+      "8 幼樹",
+      "人物冬裝"
+    ]
+  }
+}
