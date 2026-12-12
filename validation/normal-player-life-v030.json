@@ -1,0 +1,668 @@
+{
+  "status": "passed",
+  "worldSource": "/Users/pablo/Documents/ChatGPT/虛擬世界發展/genesis-market-recovery-v030-work/tests/fixtures/normal-village-v024-woodland12.json",
+  "worldSourceSHA256": "9400c6a8467762fb4d29012d012ed52d0326e579b254c833d2c100c22dd0e757",
+  "sourceSHA256": {
+    "js/interface.js": "b0b3e627250a81a2a54a272a83c0b1f256ad160c160fba9e2090f3b2c655fd1f",
+    "js/clock.js": "a50a15c28173f24db14f345a0a59c88a164f437f032a944d824ea4862a48e83c",
+    "js/regions.js": "bac29aab3f91a86de6ea728d2d31f63e5cf6623e64436091957c8bd3e637d397",
+    "js/game.js": "d730344958a77eea913578e1b77f1dbb81d852135c422ca9b02e00025875480d",
+    "js/civilization.js": "b7b4251694776d0ef01c5cf2ef47d37c25e940588b48530ae035506baa3dfd38",
+    "js/city.js": "5d8ecd5d7493806a2091a99bff12636bbaa3acb3891b73fc5370d5c25b59236e",
+    "js/player-life.js": "109cf7c27a3252635de20bc74b3e42787577763783e7955b4b69c6bcd7ad2d1d",
+    "js/simulation.js": "95d50ce7fa9a5ff667e36dfaef23a9d325796ed8250c212cbf1a4b8f0c961d54",
+    "js/render.js": "24865a5ebaffca6c30fa9599e0c2b9d58ef429f716fbc5c59d99e499dc23dbd9",
+    "js/economy.js": "3b9f9a78e52b918c8baf28f381916b4125d94efce0d34323ac4ff49fe74b2d16",
+    "js/world-index.js": "042c53918f270ac06782d59935901f1e6cf24679903fe477fdd39bda79429bdf",
+    "js/chunks.js": "c296a95c726f7f16db964c7193f5736091c6b9735b30a4198af9e65c68f3b5c4",
+    "js/village.js": "3e4ffa75d9e04b047fadca2499d09bcb000d0bad3f772372c08a4200fc6e46ac",
+    "js/motion.js": "36d2b4bbe4eda5f699e41bc83a8f78a38bb4b46cc5837118eba142669dfea79d",
+    "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/scenes.js": "457d2f6dddc3d4a1999b941edb8edd478cb37ece1b5caa95e79274a5f6b21539",
+    "js/input.js": "ee68a050282e88a0bcb9f06a78b3de441eb5a7df9dd51b6040e0d2ea1d8ef872",
+    "js/storage.js": "f4f9df60fa9899ac725e09974fa3dc685f5ebd7b48cb1b900ee2ef6e1d0b06ee",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "assets/manifest.js": "cdc10dbb3f0abfd846af51347e159012ac559aeedd04c8e2f3359a0b351f414a",
+    "styles/game.css": "209b1315d23bfa5d0b0a1381b7636f2547189d5632846e4f2fe8a62b6b3a3ca0",
+    "index.html": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76"
+  },
+  "requestedWallSeconds": 900,
+  "scope": "Actual43-person normallygrown seed12 world imported with real UI. Keyboard walking, gathering/mining/harvest, funded private supplies/public sales, goods/service purchases, rest/eating, ordinary1x clock and final named save/backup. Read-only route/state queries and detached successful buy/produce observation only; no gameplay data injections, jump or clock replacement. Automated real-input review, not a physical-phone or novice usability claim.",
+  "actualWallSeconds": 901,
+  "initial": {
+    "minute": 14880,
+    "stamp": "08:00",
+    "population": 43,
+    "census": {
+      "births": 0,
+      "arrivals": 31,
+      "departures": 0,
+      "retired": 0,
+      "treatments": 0,
+      "lessons": 0
+    },
+    "gold": 10,
+    "bag": {
+      "food": 0,
+      "bread": 0,
+      "wood": 0,
+      "ore": 0,
+      "fiber": 0
+    },
+    "hunger": 20,
+    "energy": 100,
+    "knowledge": 0,
+    "hoe": false,
+    "axe": false,
+    "coat": false,
+    "career": {},
+    "position": {
+      "x": 36,
+      "y": 12
+    },
+    "room": null,
+    "publicCash": 39,
+    "publicFood": 898,
+    "currency": 2010,
+    "valid": true,
+    "privateShops": [
+      {
+        "id": "bakery",
+        "cash": 231,
+        "sales": 198,
+        "stock": {
+          "bread": 24
+        },
+        "materials": {
+          "food": 10
+        }
+      },
+      {
+        "id": "smith",
+        "cash": 16,
+        "sales": 10,
+        "stock": {
+          "hoe": 6,
+          "axe": 6
+        },
+        "materials": {
+          "ore": 4,
+          "wood": 8
+        }
+      },
+      {
+        "id": "market",
+        "cash": 0,
+        "sales": 72,
+        "stock": {
+          "food": 12,
+          "wood": 18,
+          "fiber": 0,
+          "feed": 16
+        },
+        "materials": {
+          "food": 0,
+          "feed": 0,
+          "wood": 2
+        }
+      },
+      {
+        "id": "tailor",
+        "cash": 2,
+        "sales": 0,
+        "stock": {
+          "coat": 8
+        },
+        "materials": {
+          "fiber": 12
+        }
+      },
+      {
+        "id": "inn",
+        "cash": 5,
+        "sales": 0,
+        "stock": {
+          "rest": 4
+        },
+        "materials": {}
+      },
+      {
+        "id": "school",
+        "cash": 0,
+        "sales": 0,
+        "stock": {
+          "lesson": 0
+        },
+        "materials": {}
+      },
+      {
+        "id": "library",
+        "cash": 0,
+        "sales": 0,
+        "stock": {
+          "study": 0
+        },
+        "materials": {}
+      },
+      {
+        "id": "clinic",
+        "cash": 0,
+        "sales": 0,
+        "stock": {
+          "care": 0
+        },
+        "materials": {}
+      }
+    ]
+  },
+  "final": {
+    "minute": 15778,
+    "stamp": "22:58",
+    "population": 45,
+    "census": {
+      "births": 0,
+      "arrivals": 33,
+      "departures": 0,
+      "retired": 0,
+      "treatments": 0,
+      "lessons": 0
+    },
+    "gold": 43,
+    "bag": {
+      "food": 649,
+      "bread": 2,
+      "wood": 595,
+      "ore": 686,
+      "fiber": 334
+    },
+    "hunger": 33.34999999999987,
+    "energy": 79.93,
+    "knowledge": 0,
+    "hoe": true,
+    "axe": true,
+    "coat": false,
+    "career": {
+      "farming": 90,
+      "gathering": 350,
+      "mining": 368
+    },
+    "position": {
+      "x": 33,
+      "y": 16
+    },
+    "room": null,
+    "publicCash": 0,
+    "publicFood": 1005,
+    "currency": 2010,
+    "valid": true,
+    "privateShops": [
+      {
+        "id": "bakery",
+        "cash": 237,
+        "sales": 205,
+        "stock": {
+          "bread": 30
+        },
+        "materials": {
+          "food": 12
+        }
+      },
+      {
+        "id": "smith",
+        "cash": 32,
+        "sales": 12,
+        "stock": {
+          "hoe": 6,
+          "axe": 6
+        },
+        "materials": {
+          "ore": 4,
+          "wood": 8
+        }
+      },
+      {
+        "id": "market",
+        "cash": 0,
+        "sales": 104,
+        "stock": {
+          "food": 18,
+          "wood": 24,
+          "fiber": 16,
+          "feed": 16
+        },
+        "materials": {
+          "food": 2,
+          "feed": 0,
+          "wood": 4,
+          "fiber": 0
+        }
+      },
+      {
+        "id": "tailor",
+        "cash": 2,
+        "sales": 0,
+        "stock": {
+          "coat": 8
+        },
+        "materials": {
+          "fiber": 12
+        }
+      },
+      {
+        "id": "inn",
+        "cash": 5,
+        "sales": 0,
+        "stock": {
+          "rest": 4
+        },
+        "materials": {}
+      },
+      {
+        "id": "school",
+        "cash": 0,
+        "sales": 0,
+        "stock": {
+          "lesson": 0
+        },
+        "materials": {}
+      },
+      {
+        "id": "library",
+        "cash": 0,
+        "sales": 0,
+        "stock": {
+          "study": 0
+        },
+        "materials": {}
+      },
+      {
+        "id": "clinic",
+        "cash": 0,
+        "sales": 0,
+        "stock": {
+          "care": 0
+        },
+        "materials": {}
+      }
+    ]
+  },
+  "fullPageNamedReload": true,
+  "qualifiesFor15MinuteReview": true,
+  "errors": [],
+  "httpErrors": [],
+  "actionCounts": {
+    "buy": 4,
+    "work": 273,
+    "private-supply": 27,
+    "public-sale": 3,
+    "rest-at-real-home": 22
+  },
+  "totalActions": 329,
+  "privateSupplyCount": 27,
+  "privateSupplyIncome": 60,
+  "privateSuppliesWithPublicZero": 24,
+  "npcMarketMealCount": 32,
+  "npcMarketMealUniqueResidents": 29,
+  "npcMarketMeals": [
+    {
+      "minute": 14900,
+      "id": "market",
+      "key": "food",
+      "actor": 23,
+      "price": 2,
+      "wallet": 2,
+      "stock": 12,
+      "walletAfter": 0,
+      "stockAfter": 11
+    },
+    {
+      "minute": 14910,
+      "id": "market",
+      "key": "food",
+      "actor": 7,
+      "price": 2,
+      "wallet": 55,
+      "stock": 11,
+      "walletAfter": 53,
+      "stockAfter": 10
+    },
+    {
+      "minute": 14910,
+      "id": "market",
+      "key": "food",
+      "actor": 30,
+      "price": 2,
+      "wallet": 3,
+      "stock": 10,
+      "walletAfter": 1,
+      "stockAfter": 9
+    },
+    {
+      "minute": 14910,
+      "id": "market",
+      "key": "food",
+      "actor": 34,
+      "price": 2,
+      "wallet": 2,
+      "stock": 9,
+      "walletAfter": 0,
+      "stockAfter": 8
+    },
+    {
+      "minute": 14910,
+      "id": "market",
+      "key": "food",
+      "actor": 35,
+      "price": 2,
+      "wallet": 2,
+      "stock": 8,
+      "walletAfter": 0,
+      "stockAfter": 7
+    },
+    {
+      "minute": 14920,
+      "id": "market",
+      "key": "food",
+      "actor": 25,
+      "price": 2,
+      "wallet": 2,
+      "stock": 7,
+      "walletAfter": 0,
+      "stockAfter": 6
+    },
+    {
+      "minute": 14930,
+      "id": "market",
+      "key": "food",
+      "actor": 28,
+      "price": 2,
+      "wallet": 2,
+      "stock": 9,
+      "walletAfter": 0,
+      "stockAfter": 8
+    },
+    {
+      "minute": 14930,
+      "id": "market",
+      "key": "food",
+      "actor": 32,
+      "price": 2,
+      "wallet": 2,
+      "stock": 8,
+      "walletAfter": 0,
+      "stockAfter": 7
+    },
+    {
+      "minute": 14950,
+      "id": "market",
+      "key": "food",
+      "actor": 26,
+      "price": 2,
+      "wallet": 12,
+      "stock": 7,
+      "walletAfter": 10,
+      "stockAfter": 6
+    },
+    {
+      "minute": 14970,
+      "id": "market",
+      "key": "food",
+      "actor": 41,
+      "price": 2,
+      "wallet": 3,
+      "stock": 9,
+      "walletAfter": 1,
+      "stockAfter": 8
+    },
+    {
+      "minute": 15010,
+      "id": "market",
+      "key": "food",
+      "actor": 24,
+      "price": 2,
+      "wallet": 2,
+      "stock": 11,
+      "walletAfter": 0,
+      "stockAfter": 10
+    },
+    {
+      "minute": 15020,
+      "id": "market",
+      "key": "food",
+      "actor": 2,
+      "price": 2,
+      "wallet": 134,
+      "stock": 10,
+      "walletAfter": 132,
+      "stockAfter": 9
+    },
+    {
+      "minute": 15020,
+      "id": "market",
+      "key": "food",
+      "actor": 27,
+      "price": 2,
+      "wallet": 2,
+      "stock": 9,
+      "walletAfter": 0,
+      "stockAfter": 8
+    },
+    {
+      "minute": 15130,
+      "id": "market",
+      "key": "food",
+      "actor": 12,
+      "price": 2,
+      "wallet": 88,
+      "stock": 17,
+      "walletAfter": 86,
+      "stockAfter": 16
+    },
+    {
+      "minute": 15130,
+      "id": "market",
+      "key": "food",
+      "actor": 16,
+      "price": 2,
+      "wallet": 10,
+      "stock": 16,
+      "walletAfter": 8,
+      "stockAfter": 15
+    },
+    {
+      "minute": 15130,
+      "id": "market",
+      "key": "food",
+      "actor": 20,
+      "price": 2,
+      "wallet": 4,
+      "stock": 15,
+      "walletAfter": 2,
+      "stockAfter": 14
+    },
+    {
+      "minute": 15130,
+      "id": "market",
+      "key": "food",
+      "actor": 36,
+      "price": 2,
+      "wallet": 3,
+      "stock": 14,
+      "walletAfter": 1,
+      "stockAfter": 13
+    },
+    {
+      "minute": 15130,
+      "id": "market",
+      "key": "food",
+      "actor": 40,
+      "price": 2,
+      "wallet": 8,
+      "stock": 13,
+      "walletAfter": 6,
+      "stockAfter": 12
+    },
+    {
+      "minute": 15140,
+      "id": "market",
+      "key": "food",
+      "actor": 5,
+      "price": 2,
+      "wallet": 144,
+      "stock": 12,
+      "walletAfter": 142,
+      "stockAfter": 11
+    },
+    {
+      "minute": 15140,
+      "id": "market",
+      "key": "food",
+      "actor": 9,
+      "price": 2,
+      "wallet": 86,
+      "stock": 11,
+      "walletAfter": 84,
+      "stockAfter": 10
+    },
+    {
+      "minute": 15140,
+      "id": "market",
+      "key": "food",
+      "actor": 13,
+      "price": 2,
+      "wallet": 36,
+      "stock": 10,
+      "walletAfter": 34,
+      "stockAfter": 9
+    },
+    {
+      "minute": 15140,
+      "id": "market",
+      "key": "food",
+      "actor": 17,
+      "price": 2,
+      "wallet": 2,
+      "stock": 9,
+      "walletAfter": 0,
+      "stockAfter": 8
+    },
+    {
+      "minute": 15140,
+      "id": "market",
+      "key": "food",
+      "actor": 19,
+      "price": 2,
+      "wallet": 21,
+      "stock": 8,
+      "walletAfter": 19,
+      "stockAfter": 7
+    },
+    {
+      "minute": 15140,
+      "id": "market",
+      "key": "food",
+      "actor": 37,
+      "price": 2,
+      "wallet": 3,
+      "stock": 7,
+      "walletAfter": 1,
+      "stockAfter": 6
+    },
+    {
+      "minute": 15150,
+      "id": "market",
+      "key": "food",
+      "actor": 19,
+      "price": 2,
+      "wallet": 19,
+      "stock": 6,
+      "walletAfter": 17,
+      "stockAfter": 5
+    },
+    {
+      "minute": 15160,
+      "id": "market",
+      "key": "food",
+      "actor": 4,
+      "price": 2,
+      "wallet": 71,
+      "stock": 5,
+      "walletAfter": 69,
+      "stockAfter": 4
+    },
+    {
+      "minute": 15160,
+      "id": "market",
+      "key": "food",
+      "actor": 7,
+      "price": 2,
+      "wallet": 53,
+      "stock": 4,
+      "walletAfter": 51,
+      "stockAfter": 3
+    },
+    {
+      "minute": 15160,
+      "id": "market",
+      "key": "food",
+      "actor": 8,
+      "price": 2,
+      "wallet": 70,
+      "stock": 3,
+      "walletAfter": 68,
+      "stockAfter": 2
+    },
+    {
+      "minute": 15160,
+      "id": "market",
+      "key": "food",
+      "actor": 15,
+      "price": 2,
+      "wallet": 40,
+      "stock": 2,
+      "walletAfter": 38,
+      "stockAfter": 1
+    },
+    {
+      "minute": 15160,
+      "id": "market",
+      "key": "food",
+      "actor": 39,
+      "price": 2,
+      "wallet": 4,
+      "stock": 1,
+      "walletAfter": 2,
+      "stockAfter": 0
+    },
+    {
+      "minute": 15470,
+      "id": "market",
+      "key": "food",
+      "actor": 35,
+      "price": 2,
+      "wallet": 2,
+      "stock": 18,
+      "walletAfter": 0,
+      "stockAfter": 17
+    },
+    {
+      "minute": 15580,
+      "id": "market",
+      "key": "food",
+      "actor": 3,
+      "price": 2,
+      "wallet": 21,
+      "stock": 19,
+      "walletAfter": 19,
+      "stockAfter": 18
+    }
+  ],
+  "actualGameMinutes": 898,
+  "reviewLimit": "AutomatedtrueUI, no physicalphone or novice claim; CPUload included, not devicebudget proof",
+  "independentVisualReview": {
+    "reviewer": "root engineering",
+    "scope": "Normalactual4s/370s/865s maps independentlyviewed; all5God/resident/human/duck/undo maps viewed. Notnoviceorphysicalphoneproof."
+  }
+}
