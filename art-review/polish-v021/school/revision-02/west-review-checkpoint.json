@@ -1,0 +1,121 @@
+{
+  "schema": "GENESIS-school-west-representative-v1",
+  "status": "ART_REPRESENTATIVE_PENDING_ENGINEERING",
+  "orientation": "west",
+  "anchor": [
+    64,
+    128
+  ],
+  "entryOffset": [
+    -1,
+    0
+  ],
+  "coordinateSystem": "Zero-based PNG-local [x,y]; anchor on canvas edge.",
+  "doorPoint": [
+    23,
+    106
+  ],
+  "doorThresholdPoint": [
+    23,
+    114
+  ],
+  "doorStepPoint": [
+    20,
+    120
+  ],
+  "windowPoints": [
+    [
+      47,
+      98
+    ],
+    [
+      70,
+      98
+    ],
+    [
+      100,
+      99
+    ]
+  ],
+  "windowLocationNotes": [
+    "左教室窗右中玻璃",
+    "鐘塔底部高窗右中玻璃",
+    "右教室窗右中玻璃"
+  ],
+  "chimneyMouth": null,
+  "imageGenReferences": [
+    {
+      "direction": "south",
+      "path": "assets/buildings/school.png",
+      "ref": "main",
+      "size": [
+        128,
+        128
+      ],
+      "gitBlob": "94c80a28b709a99042598367872a3e92681ed685",
+      "sha256": "b571a65c3ae78d5a7495db0bcefa951b6ea2ffe3d533c85a150e18733ad9f395"
+    },
+    {
+      "direction": "east",
+      "path": "art-review/polish-v021/school/revision-01/school-east.png",
+      "ref": "bfa06d5f885d4a441efb507763f927020cd42ae4",
+      "size": [
+        128,
+        128
+      ],
+      "gitBlob": "020cd36586916e5037978c08f73b4c8260af4569",
+      "sha256": "d100df470e32871fbab0210d1ffb4fbc250e58d8eb698c887aa8525b2fb26691"
+    }
+  ],
+  "native": {
+    "path": "art-review/polish-v021/school/revision-02/school-west.png",
+    "size": [
+      128,
+      128
+    ],
+    "mode": "RGBA",
+    "bytes": 23827,
+    "sha256": "b0c58818c94713706f934bb54449cb49194fb882571e1248404ed43176e2ce98",
+    "gitBlob": "eadbbfb3476cfe701bac5aaa837432b8ab71b651",
+    "alphaBBoxExclusive": [
+      10,
+      15,
+      117,
+      124
+    ],
+    "transparentMarginsLeftTopRightBottom": [
+      10,
+      15,
+      11,
+      4
+    ]
+  },
+  "imageGenOriginal": {
+    "path": "art-review/polish-v021/school/revision-02/source/school-west-imagegen-original.png",
+    "size": [
+      1278,
+      1230
+    ],
+    "mode": "RGBA",
+    "bytes": 1561783,
+    "sha256": "5441f24f8d6c05a7869fc6c68a3c3c35996a3010946a8451f0cda5689d79e9f4",
+    "gitBlob": "b15f057a2b867690e6f84a3b285d8dc0a024db0d",
+    "alpha8BBoxExclusive": [
+      69,
+      18,
+      1211,
+      1176
+    ]
+  },
+  "visualReview": "完整目視原稿與128圖。鐘塔、實鐘、圓鐘面、藍灰雙翼教室、石牆、木構與基座完整。左翼屋面及花窗分格重新構圖，中央鐘塔下為抬高的窗與連續石牆，左側為唯一門洞並有完整棚頂、木門檻和兩級石階。三個窗點皆目視及取樣在藍玻璃。西向輪廓107×109，與東向103×109及南向124×109同高。",
+  "preparation": "Preserved the ImageGen original byte-for-byte. For native only, cleared alpha 1–7, cropped remaining alpha, fit proportionally inside 120×109 with Lanczos, centered horizontally and aligned the bottom to y=123.",
+  "continuation": {
+    "next": "等待西向代表稿同尺度量體與入口實景驗收，通過後再展開學校北向。",
+    "pending": [
+      "學校北向",
+      "其他商店方向",
+      "8 幼樹",
+      "人物冬裝"
+    ]
+  }
+}
