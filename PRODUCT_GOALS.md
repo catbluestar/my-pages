@@ -2,7 +2,7 @@
 
 整體狀態：進行中
 
-建立：2026-12-05；最近全面核對：2026-12-12（Asia/Taipei）。正式站目前v0.27 a259167。v0.28最終來源66Node／44本機Chrome／8Python／26標準季節及四全新自然120+/30hold全部通過，待main／正確Worker與39公開Chrome。19項中8項在明載範圍驗收、11項開放，整體持續；隔離v0.29市集生活仍為工程，不混入本次凍結版。
+建立：2026-12-05；最近全面核對：2026-12-12（Asia/Taipei）。正式v0.28功能02ab8aa已main，正確genesisWorker、24來源及26關鍵PNG全SHA、39公開Chrome均通過；66Node／44本機Chrome／8Python／26標準季節及四全新自然完整通過。19項中8項在明載範圍驗收、11項仍開放，整體持續。隔離v0.29市場生活及後續美術需自己的新來源驗收，不混同本版。
 
 **本檔是成品目標、現況、改善方法及完成狀態的唯一總表。** [差距審查](PRODUCT_GAP_REVIEW.md)保留當次觀察；[操作驗收表](PLAYER_EXPERIENCE_ACCEPTANCE.md)及validation目錄提供證據。它們不能取代本檔的整體結案判定。不得因某次版本、功能批次或文件工作完成，把尚未達標的成品目標一起結案。
 
@@ -37,7 +37,7 @@
 
 證據：[v0.21.1牆框與窄版](validation/interior-readability-v0211.json)、[v0.21工程檢查](validation/scene-polish-v021.json)、[完整美術審查與未完項](validation/art-design-v021-review.json)、[v0.20完整驗收](validation/village-readability-v020.json)、[現況審查](validation/product-gap-review-v019.json)、[美術交付](ART_DELIVERY.md)。最近核對：2026-12-12。
 
-下一步：凍結v28素材／本機全版已通過，接main／公開驗收；指定Work逐張續製診所及其他商店，幼樹／冬裝待，不能以16新增方向宣稱全部美術完成。
+下一步：凍結v28素材／本機全版及公開驗收已通過；指定Work逐張續製診所及其他商店，幼樹／冬裝待，不能以16新增方向宣稱全部美術完成。
 
 ## G02 — 城鎮中心
 
@@ -221,7 +221,7 @@
 
 ## G13 — 自然人口成長與季節穩定
 
-狀態：已驗收（v0.28四全新自然；公開驗收接續）
+狀態：已驗收（v0.28四全新自然與完整公開驗收）
 
 現況：最終v0.28重新凍結後，四組全新12人正常開局密集12／13／15與12串流，經過83／78／80／107完整日首次過千；最後120／120／120／137日為1583／1682／1663／1394人。每組達千後每天保持至少1000、至少觀察30日；26標準季節亦完成。無人口／物資／錢注入；逐日人口與實際里程點金流／合法性均有報告。舊自購修正前的試跑保留，不冒充本次來源。
 
@@ -234,7 +234,7 @@
 
 證據：[v0.28最終四新自然與標準季節](validation/resident-life-v028-models.json)、[v0.27完整公開驗收](validation/street-entrances-v027.json)、[四自然與標準季節](validation/street-entrances-v027-models.json)、[v0.26實際公共照護完整公開驗收](validation/public-care-v026.json)、[v0.24四組受影響林業與完整公開驗收](validation/urban-forest-reserve-v024.json)、[v0.22四組全新自然與完整公開驗收](validation/building-entrances-v022.json)、[v0.20完整驗收](validation/village-readability-v020.json)、[自然人口基礎驗收](validation/epidemic-balance-natural1000-v0161.json)、[後續正常樣本](validation/natural-population-v018-seed-1.json)、[v0.19來源與回歸](validation/player-experience-v019.json)。最近核對：2026-12-12。
 
-下一步：v28完整本機門檻已通過，接main／正確Worker與公開驗收；隔離v29若改消費／供貨／門向，須再開目前版本來源並重跑受影響新自然，不沿用本版冒充。
+下一步：v28本機與正式站完整門檻皆通過；隔離v29若改消費／供貨／門向，須再開目前版本來源並重跑受影響新自然，不沿用本版冒充。
 
 
 
@@ -431,3 +431,7 @@ G07／G10仍開放。補正店主行為轉為買外套／麵包後無法買自�
 ### 2026-12-12 v0.28最終完整本機驗收
 
 修正真自購後重新凍結的66Node／44Chrome／8Python／26標準季節／四全新自然全過；目前8項在明載範圍驗收、11項開放，正式發布與公開驗收接續，整體不結案。四自然與完整來源／人口帳見[最終本機收據](validation/resident-life-v028.json)。
+
+### 2026-12-12 v0.28正式網站完整驗收
+
+功能[02ab8aa](https://github.com/catbluestar/my-pages/commit/02ab8aae5e82b686c7a2549e99bb9c27a6763f10)已main，正確Workers Builds:genesis成功、50實際來源／PNG雜湊及39公開Chrome全過，含正常孩子真上學、自購及三方向麵包店玩家交易、全頁存讀與390px。完整[公開收據](validation/resident-life-v028-public.json)及[最終收據](validation/resident-life-v028.json)。8項明載範圍驗收、11項仍開放；接v29與正式美術，不把發布當全遊戲完成。
