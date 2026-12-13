@@ -2,7 +2,7 @@
 
 整體狀態：進行中
 
-建立：2026-12-05；最近全面核對：2026-12-13（Asia/Taipei）。父版v0.29完整公開接受；本版v0.30真少量包裝／售價、煙霧來源對位與4鐵匠PNG已完成69Node／49Chrome／8Python／26標準季節／四全新自然。本機已驗，正式站發布接續；整體成品持續進行。
+建立：2026-12-05；最近全面核對：2026-12-13（Asia/Taipei）。v0.30功能261bab1已main，正確genesisWorker成功、62來源／PNG全SHA及45公開Chrome通過。69Node／49本機Chrome／8Python／26標準季節／四全新自然與正常901秒真操作已驗。19項中9項在明載範圍接受，10項仍開放；隔離v31接續，不把本批當整體成品完成。
 
 **本檔是成品目標、現況、改善方法及完成狀態的唯一總表。** [差距審查](PRODUCT_GAP_REVIEW.md)保留當次觀察；[操作驗收表](PLAYER_EXPERIENCE_ACCEPTANCE.md)及validation目錄提供證據。它們不能取代本檔的整體結案判定。不得因某次版本、功能批次或文件工作完成，把尚未達標的成品目標一起結案。
 
@@ -37,7 +37,7 @@
 
 證據：[v0.21.1牆框與窄版](validation/interior-readability-v0211.json)、[v0.21工程檢查](validation/scene-polish-v021.json)、[完整美術審查與未完項](validation/art-design-v021-review.json)、[v0.20完整驗收](validation/village-readability-v020.json)、[現況審查](validation/product-gap-review-v019.json)、[美術交付](ART_DELIVERY.md)。最近核對：2026-12-13。
 
-下一步：先驗本版正式站，再續隔離v31裁縫／旅館／圖書館與全場景品質；不把173契約數當全部美術完成。
+下一步：本版正式站已驗，再續隔離v31裁縫／旅館／圖書館與全場景品質；不把173契約數當全部美術完成。
 
 ## G02 — 城鎮中心
 
@@ -69,7 +69,7 @@
 
 證據：[v0.20完整驗收](validation/village-readability-v020.json)、[城鎮版本驗收](validation/town-v018-regression.json)、[實際操作流程](validation/player-experience-v019.json)。最近核對：2026-12-13。
 
-下一步：公開驗本版鐵匠，再續隔離v31裁縫／旅館／圖書館；實際核對正常河岸整鎮路網，方向fixture不能取代全鎮。
+下一步：本版鐵匠公開已驗，再續隔離v31裁縫／旅館／圖書館；實際核對正常河岸整鎮路網，方向fixture不能取代全鎮。
 
 ## G04 — 完整街坊與外圍生產區
 
@@ -185,7 +185,7 @@
 
 證據：[物流／商業／治理版本資料](BACKLOG.md)、[現況審查](validation/product-gap-review-v019.json)。最近核對：2026-12-13。
 
-下一步：正式站核對，再追蹤公私收入、採購／工資／稅收與可解釋政策效果；不能以正常成長取代全部經濟驗收。
+下一步：本版正式站已核對，續追蹤公私收入、採購／工資／稅收與可解釋政策效果；不能以正常成長取代全部經濟驗收。
 
 ## G11 — 科技、文化與文明深度
 
@@ -221,7 +221,7 @@
 
 ## G13 — 自然人口成長與季節穩定
 
-狀態：已驗收（v0.30四全新自然；公開同來源核對接續）
+狀態：已驗收（v0.30四全新自然與完整公開核對）
 
 現況：本版四組全新12人／2010G，密集12／13／15與12串流，經過81／78／80／82完整日首次過千；各120日最終1617／1681／1634／1560人，過千後39／42／40／38日每天至少1000。逐日人口帳目、里程點2010G與合法性、26標準季節全部通過，無人／錢／物資注入。
 
@@ -234,7 +234,7 @@
 
 證據：[v30四新自然及標準季節](validation/market-recovery-v030-models.json)、[v29四新自然與標準季節](validation/market-life-v029-models.json)、[v0.28最終四新自然與標準季節](validation/resident-life-v028-models.json)、[v0.27完整公開驗收](validation/street-entrances-v027.json)、[四自然與標準季節](validation/street-entrances-v027-models.json)、[v0.26實際公共照護完整公開驗收](validation/public-care-v026.json)、[v0.24四組受影響林業與完整公開驗收](validation/urban-forest-reserve-v024.json)、[v0.22四組全新自然與完整公開驗收](validation/building-entrances-v022.json)、[v0.20完整驗收](validation/village-readability-v020.json)、[自然人口基礎驗收](validation/epidemic-balance-natural1000-v0161.json)、[後續正常樣本](validation/natural-population-v018-seed-1.json)、[v0.19來源與回歸](validation/player-experience-v019.json)。最近核對：2026-12-13。
 
-下一步：本版同來源公開核對；隔離v31方向或模型變更須依規範取得自己資料，不把父版當新來源。
+下一步：本版同來源公開核對已通過；隔離v31方向或模型變更須依規範取得自己資料，不把父版當新來源。
 
 
 
@@ -475,3 +475,7 @@ G07／G10仍開放。補正店主行為轉為買外套／麵包後無法買自�
 ### 2026-12-13 v0.30完整本機驗收
 
 69Node／49Chrome／8Python、173契約／235區域798契約格／1043全部來源裁切、26標準季節與四全新自然全過。四組各120日最終1617／1681／1634／1560，過千後39／42／40／38日每天至少1000、逐日人口帳及里程點2010G。正常43人901秒真操作與同世界干預循環另驗。G13目前來源本機條件齊，其餘10項仍開放；main／正確Worker／62完整來源PNG／45公開Chrome接續，不把部分版本當全成品。證據validation/market-recovery-v030.json。
+
+### 2026-12-13 v0.30完整正式站驗收
+
+功能[261bab1](https://github.com/catbluestar/my-pages/commit/261bab1972f94af3e680931d327850d531fc3aa3)已main，正確genesisWorker成功，24執行來源＋28方向與10保留PNG共62完整SHA一致；40主流程＋4額外＋1世界干預共45公開Chrome全部通過。初期斷線診斷保留，麵包三方向分片接續後逐一核對完整頁保存，非略過功能。真市集少量包裝／售價與恢復、來源煙霧投影及4鐵匠方向已接受；原315PNG／index／部署不變。四全新自然各120日1617／1681／1634／1560，過千後39／42／40／38日每天至少1000，26標準季節守恆。整體10項仍開放；隔離v31正式裁縫／旅館／圖書館、查詢優化及真入口主街修正續自己的最終驗收。證據validation/market-recovery-v030-public.json。
