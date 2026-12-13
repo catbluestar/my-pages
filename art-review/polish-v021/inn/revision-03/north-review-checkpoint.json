@@ -1,0 +1,181 @@
+{
+  "schema": "GENESIS-inn-north-representative-v1",
+  "status": "ART_REPRESENTATIVE_PENDING_ENGINEERING",
+  "orientation": "north",
+  "entryOffset": [
+    0,
+    -1
+  ],
+  "coordinateSystem": "Zero-based PNG-local [x,y]. Anchor uses canvas edge, bbox upper bounds exclusive.",
+  "imageGenReference": {
+    "direction": "west",
+    "path": "art-review/polish-v021/inn/revision-02/inn-west.png",
+    "ref": "5d07a83d60034f3db8f8f27a03f5a3f4ce234c6a",
+    "size": [
+      128,
+      128
+    ],
+    "gitBlob": "9434fb40f9abf5c28c777204c1bd983c86c8a21f",
+    "sha256": "54f597c39014372653880e1b463c3cb5864e1d28484f8b5290bce13665999308"
+  },
+  "assets": [
+    {
+      "role": "body",
+      "native": {
+        "path": "art-review/polish-v021/inn/revision-03/inn-north.png",
+        "size": [
+          128,
+          128
+        ],
+        "mode": "RGBA",
+        "bytes": 27665,
+        "sha256": "8ff2ddd513a223784111fbb429bacdd0e7943e7ec4c7f9651363903a70e4ce3c",
+        "gitBlob": "0c632def115e0e4e6a220990c537a34d73bd9bf4",
+        "alphaBBoxExclusive": [
+          4,
+          31,
+          124,
+          124
+        ],
+        "transparentMarginsLeftTopRightBottom": [
+          4,
+          31,
+          4,
+          4
+        ]
+      },
+      "source": {
+        "path": "art-review/polish-v021/inn/revision-03/source/inn-north-imagegen-original.png",
+        "size": [
+          1419,
+          1108
+        ],
+        "mode": "RGBA",
+        "bytes": 1723551,
+        "sha256": "61d0c3e992a4e69ef2fd1e233849c9411ed56e1d5ae82ac4983fad5458313902",
+        "gitBlob": "bf1a7032dbe7e0957974d0ad8aa9371127ee3c78",
+        "alpha8BBoxExclusive": [
+          76,
+          98,
+          1347,
+          1019
+        ]
+      }
+    },
+    {
+      "role": "rearPorch",
+      "native": {
+        "path": "art-review/polish-v021/inn/revision-03/inn-north-rear-porch.png",
+        "size": [
+          128,
+          128
+        ],
+        "mode": "RGBA",
+        "bytes": 4068,
+        "sha256": "8564bad4d6c34aa28c3f7ed2b7ca5234b6c6284979fd1ba76c374b6761cfdbb0",
+        "gitBlob": "71addb73a2215a542e3ceb3d7611c93aeed5a76a",
+        "alphaBBoxExclusive": [
+          48,
+          84,
+          80,
+          124
+        ],
+        "transparentMarginsLeftTopRightBottom": [
+          48,
+          84,
+          48,
+          4
+        ]
+      },
+      "source": {
+        "path": "art-review/polish-v021/inn/revision-03/source/inn-north-rear-porch-imagegen-original.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "bytes": 656762,
+        "sha256": "cb8fc76053f9e5baae79599d5993b40cfeea64a965e593cd3f43e9fc134e4e66",
+        "gitBlob": "3b8268852b7c224b92fab561a36ea387086b666b",
+        "alpha8BBoxExclusive": [
+          320,
+          355,
+          955,
+          1137
+        ]
+      }
+    }
+  ],
+  "body": {
+    "anchor": [
+      64,
+      128
+    ],
+    "doorPoint": null,
+    "doorThresholdPoint": null,
+    "doorStepPoint": null,
+    "windowPoints": [
+      [
+        41,
+        67
+      ],
+      [
+        102,
+        66
+      ],
+      [
+        30,
+        94
+      ],
+      [
+        53,
+        96
+      ],
+      [
+        84,
+        95
+      ],
+      [
+        104,
+        92
+      ]
+    ],
+    "chimneyMouth": null,
+    "visualReview": "陶瓦、木石立面、床形牌與花箱完整。背牆及回牆窗下是一體石基，沒有可走入的門洞。兩上窗、四下窗的標點均在玻璃內。輪廓120×93。"
+  },
+  "rearLayer": {
+    "anchor": [
+      64,
+      128
+    ],
+    "doorPoint": [
+      64,
+      106
+    ],
+    "doorThresholdPoint": [
+      65,
+      115
+    ],
+    "doorStepPoint": [
+      67,
+      121
+    ],
+    "windowPoints": [],
+    "chimneyMouth": null,
+    "drawOrderSuggestion": [
+      "rearPorch",
+      "resident",
+      "body"
+    ],
+    "visualReview": "32×40 獨立低門廊有陶瓦棚、木柱與石牆、門檻和完整雙階。工程依屋頂遮擋驗證投影與腳底對位。"
+  },
+  "preparation": "Both ImageGen originals preserved byte-for-byte. For natives only, clear alpha 1–7 and crop remaining alpha. Lanczos resample body to 120×93 (about 7% taller than proportional resizing to width 120); fit porch proportionally to 40×40. Center horizontally and align bottom to y=123.",
+  "continuation": {
+    "next": "先等旅館北向工程驗收：同占地量體、後門廊遮擋、門階對位及住宿流程。",
+    "pending": [
+      "其他商店方向",
+      "8 幼樹",
+      "人物冬裝"
+    ]
+  }
+}
