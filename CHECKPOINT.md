@@ -1,7 +1,7 @@
-# GENESIS v0.30三自然與完整本機正確性接續
+# GENESIS v0.30完整本機驗收
 
-[不可變檢查點](checkpoints/2026-12-13-032330-v030-threefreshnaturals-local-complete-correctness.json)
+[不可變快照](checkpoints/2026-12-13-083512-v030-complete-local-4freshnaturals.json)
 
-69Node／49Chrome／8Python／173契約／1043來源裁切與901秒正常真操作／世界影響全過。三密集全新12人自然均完成120+/30hold，詳見validation/market-recovery-v030-models-partial.json。原315PNG／入口／部署不變。
+69Node／49Chrome／8Python／26標準季節／四全新自然全過；各120日1617／1681／1634／1560人，過千後每天均至少1000及至少30日觀察。真市集少量包裝／售價與恢復、PNG煙囪對位、4鐵匠方向、正常901秒真生活及同世界God／人類／鴨子循環已驗。319PNG保留原315bytes，入口／部署保持。
 
-剩串流自然及密集／串流季節正在模型管理61038跑；G13仍待當前完整結果與公開，不提前結案。下一步保存工程部分收據、讀真結果再發布；已通過且不變的69／49／8不重跑。隔離v31接裁縫／旅館／圖書館與依真Chrome取樣的查詢優化，不改本版凍結來源。
+下一步：main→正確genesisWorker→62完整來源PNG→45公開Chrome與收據；隔離v31裁縫／旅館／圖書館及查詢優化另驗。整體10項仍開放，不因本批完成停工。
