@@ -1,7 +1,7 @@
 'use strict';
 
 const saveManager = document.getElementById('saveManager');
-document.getElementById('openSaves').addEventListener('click', () => {if(transitioning)return;saveManager.showModal()});
+document.getElementById('openSaves').addEventListener('click', () => {if(transitioning)return;saveManager.showModal();refreshSlots()});
 
 const managementTabs = [...document.querySelectorAll('[role="tab"]')];
 

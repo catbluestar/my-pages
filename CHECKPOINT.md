@@ -1,7 +1,7 @@
-# GENESIS v0.31重要交件完成，其餘暫停
+# GENESIS v0.31.1重要存檔修正
 
-[不可變完成點](checkpoints/2026-12-14-005026-v031-important-delivery-complete-others-paused.json)
+[不可變續接點](checkpoints/2026-12-14-012717-v0311-save-safety-local-passed.json)
 
-[317d994](https://github.com/catbluestar/my-pages/commit/317d994c269440776a796ecddbebff10f12d044e)已main並實際部署。72Node／55本機Chrome／8Python、139日全新自然及Chrome120日通過；其餘多種子／季節延伸長測待續，正確genesisWorker、74完整來源PNG及14重要公開流程通過。
+舊版auto遺失已重現；12程式／11本機Chrome與四完整日模型精確等價通過。保護備份真43村讀回、五欄位保留、另存匯出、390px、原生同步與非同步資料庫失敗／雙分頁均通過，實景已檢視。24來源／331PNG／163測試工具保持凍結。
 
-鴨子成熟作物叼放／地面保存再拾／歸還、可見嘎叫回應、正常付費補橋／真入口街道、查價優化與12已驗門面完成。其餘11目標未完成，按使用者截止指示暫停；不再自動展開美術、科技或街坊。下一步只提交讀回本完成收據，回報後等待新指令。
+下一步：已測版本提交工程分支／main，正確Worker與74來源核對，再驗七重要公開流程；G15等待公開才結案。其他暫停內容不重啟。

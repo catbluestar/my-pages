@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const journey=require('../tests/helpers/player-journey.cjs');
 (async()=>{
- const repo=path.resolve(__dirname,'..'),input=process.env.RIVER_TOWN_SAVE||path.join(repo,'tests/fixtures/normal-village-v024-river1.json'),out=process.env.RIVER_TOWN_SCREENSHOTS||path.resolve(repo,'../town-life-review-v031/river-journey');
+ const repo=path.resolve(__dirname,'..'),input=process.env.RIVER_TOWN_SAVE||path.join(repo,'tests/fixtures/normal-village-v024-river1.json'),out=process.env.RIVER_TOWN_SCREENSHOTS||path.resolve(repo,'../save-safety-review-v0311/river-journey');
  fs.mkdirSync(out,{recursive:true});
  const raw=fs.readFileSync(input),data=JSON.parse(raw),backup=path.join(out,'input-backup.json');
  assert.equal(data.npcs.length,43);fs.writeFileSync(backup,JSON.stringify({format:'GENESIS',version:1,data}));

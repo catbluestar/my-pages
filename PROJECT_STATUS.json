@@ -3,27 +3,19 @@
   "objective": "使用者因期末截止於2026-12-14縮小本輪：完成已在收尾的效能、付費斷橋連接、真入口道路及已驗門面，守住降臨操作、交易、存檔與自然人口；其餘新功能及美術細修暫停。未完成總目標保留，不冒稱全部成品完成。",
   "authorizedAt": "2026-11-25T11:02:44.476156+08:00",
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
-  "status": "paused_remaining_goals",
+  "status": "active_critical_fix",
   "currentBatch": {
-    "id": "v0.31-town-life",
-    "status": "complete",
-    "goalIds": [
-      "G01",
-      "G03",
-      "G14",
-      "G13"
-    ],
+    "id": "v0.31.1-save-safety",
+    "status": "local_passed_public_pending",
+    "baseCommit": "53ce85ae4c42508e8918412452fb483db618c00c",
     "scope": [
-      "Duck ripe-crop pickup/drop/return andvisibleworkingresident call responses",
-      "Livequery optimization",
-      "Funded true-frontage/branch roads andnormalunfinishedbridge",
-      "Twelve formal Tailor/Inn/LibraryPNG"
+      "Protected prior-world autosave",
+      "Readonly recovery/namedfork/export",
+      "Atomic failure/cross-tab guards andaffected regression"
     ],
-    "verification": "72Node/55localChrome/8Python/fresh139day/actualChrome120day/14criticalpublicChrome/correctWorker/74publichashes passed;extendedmodels deferred",
-    "scopeLimit": "Userdeadline importantbatch complete;11othergoals paused, not wholeproductcomplete",
-    "baseCommit": "758d136f67ef73270fbfd9a9a5d5f35fbacf87fc",
-    "evidence": "validation/town-life-v031.json",
-    "publishedCommit": "317d994c269440776a796ecddbebff10f12d044e"
+    "evidence": "validation/save-safety-v0311.json",
+    "scopeLimit": "Important storage fix only; remaining content/longmodels paused",
+    "checkpoint": "checkpoints/2026-12-14-012717-v0311-save-safety-local-passed.json"
   },
   "artConversation": "01a2619c-4768-7942-aeef-4daf1301f760",
   "items": [
@@ -940,7 +932,7 @@
     "correctWorkerBuild": "success",
     "verifiedRuntimeAndPNG": 74
   },
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-14T01:27:17.037893+08:00",
   "proposals": [
     {
       "id": "future_letters",
@@ -1016,7 +1008,7 @@
     "evidenceReuse": "reuse unchanged verified source; rerun affected or failed scopes",
     "deferredFileSection": "PRODUCT_GOALS.md D01-D04",
     "lastFullReviewDate": "2026-12-14",
-    "setupScope": "8recordedscope accepted/11open;othergoals pausedperdeadline"
+    "setupScope": "G15 reopened forcritical fix; othergoals paused"
   },
   "activeArtReview": {
     "status": "paused_by_user_deadline;12TailorInnLibrary formalPNG accepted;juvenile candidate notenabled",

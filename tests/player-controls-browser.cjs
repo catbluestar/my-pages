@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
  const out=process.env.PLAYER_SCREENSHOTS||path.resolve('../player-experience-review-v019/controls');fs.mkdirSync(out,{recursive:true});
  const session=await require('./helpers/browser-session.cjs').open({seed:7}),{page}=session,report={source:session.url};
  try{
-  assert.equal(await page.evaluate(()=>GENESIS_VERSION),'0.31.0');await journey.pause(page);
+  assert.equal(await page.evaluate(()=>GENESIS_VERSION),'0.31.1');await journey.pause(page);
   await page.locator('#map').focus();await page.keyboard.press('ArrowLeft');
   const original=await page.evaluate(()=>({...cam})),start=await journey.point(page);report.start={original,player:start};
   // Actual UI descent and real held key, including OS-style duplicate keydown.
