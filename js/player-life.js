@@ -551,7 +551,7 @@ function markVillageDestination(id){
  if(mode==='god'){cam.x=target.x+.5;cam.y=target.y+.5;cam.z=Math.max(1,cam.z)}
  canvas.scrollIntoView?.({block:'center',behavior:'auto'});canvas.focus({preventScroll:true});renderVillageGuide();return true;
 }
-function villageNextActivity(menu){if(animalActive())return {text:'先嘗試叫喚居民、叼起真實麵包，再游泳上岸；願望會依當前世界顯示。',label:'查看鴨子願望',action:'animal'};
+function villageNextActivity(menu){if(animalActive())return {text:'先標記成熟農作物或麵包，靠近按 E 叼起；嘎叫會讓附近居民回應，再帶著物品游泳上岸。',label:'查看鴨子願望',action:'animal'};
  const shop=type=>menu.find(t=>t.kind==='shop'&&kind(t.shopId)===type&&shopOpen(t.shopId)&&ownerPresent(t.shopId));
  if(mode==='god')return {text:'先觀察城鎮核心與街道，再降臨成為其中一員。新設施會由居民依需求建立。',label:'降臨開始生活',action:'descent'};
  if(room)return {text:atCounter()?ownerPresent(room.id)?'櫃台前按 E 購物或供應原料；收購依本店需求與現金付款。':'店主暫時不在櫃台，可稍候或從下方門口離開。':atDoor()?'門口按 E 返回室外。':'沿中央通道走到櫃台前按 E；下方門口可離開。',label:'查看生活與委託',action:'life'};
@@ -606,7 +606,7 @@ function renderVillageGuide(){
    const steps=route.path.length-1;status=(steps?'沿標示走 '+steps+' 格，到 '+target.name+'。':'已到 '+target.name+' 附近。')+(target.kind==='shop'?(service.open?(steps?'抵達後按 E 進門，到櫃台再按 E 交易。':'按 E 進門，到櫃台再按 E 交易。'):service.message):target.kind==='board'?'打開「生活」可辦委託與捐助；本城沒有需求時可先學習或交談。':'觀察居民採買與休憩；沿主街可找到商店與住宅。');
   }else status=route?.status==='far'?'目的地較遠，請先沿現有街道靠近，再重新標記。':'目前沒有找到可通行的路，請尋找橋梁或整理通路後再試。';
  }
- if(animalActive()){status='鴨子不能進入商店；依「城鎮裡的一隻鴨」尋找水岸與麵包，E 叼放、空白鍵叫喚。'}set('villageGuideStatus',status);const activity=villageNextActivity(menu);set('villageNextStep',activity.text);set('villageAction',activity.label);$('villageAction').disabled=jumping||transitioning;
+ if(animalActive()){status='鴨子不能進入商店；依「城鎮裡的一隻鴨」尋找成熟農作物、麵包與水岸，E 叼放、空白鍵叫喚。'}set('villageGuideStatus',status);const activity=villageNextActivity(menu);set('villageNextStep',activity.text);set('villageAction',activity.label);$('villageAction').disabled=jumping||transitioning;
 }
 
 // Animal descent is an isolated domain module in the existing player-life
@@ -614,7 +614,7 @@ function renderVillageGuide(){
 // until a player explicitly selects an animal; readers never mutate snapshots.
 (function(root){
  'use strict';
- const wishes={hello:'讓一位居民注意到你',borrow:'叼起麵包，讓失主發現',returned:'讓麵包回到失主手上',swim:'游進水裡，再平安上岸',crowd:'讓兩位成年人注意到你'};
+ const wishes={hello:'讓一位居民注意到你',borrow:'叼起食物，讓失主發現',returned:'把物品歸還給失主',swim:'游進水裡，再平安上岸',crowd:'讓兩位成年人注意到你'};
  function create(x,y){return {version:1,x,y,humanPosition:{x,y},direction:'down',stamina:100,held:null,nextItem:1,items:[],reactors:[],noticed:[],completed:{},stats:{calls:0,taken:0,returned:0,swims:0},wasSwimming:false,lastMinute:0,cooldowns:{}}}
  function validState(data){
   const p=data.player;if(!p)return true;const a=p.duck;if(p.form!=null&&!['human','duck'].includes(p.form))return false;if(!a)return p.form!=='duck';
@@ -622,7 +622,9 @@ function renderVillageGuide(){
   if(a.version!==1||!point(a)||!point(a.humanPosition)||!['up','down','left','right'].includes(a.direction)||!Number.isFinite(a.stamina)||a.stamina<0||a.stamina>100||!integer(a.nextItem)||a.nextItem<1||!integer(a.lastMinute)||typeof a.wasSwimming!=='boolean'||!Array.isArray(a.items)||a.items.length>16||!Array.isArray(a.reactors)||a.reactors.length>3||!Array.isArray(a.noticed)||a.noticed.length>64||!record(a.completed)||!record(a.stats)||!record(a.cooldowns))return false;
   if(Object.entries(a.completed).some(([k,v])=>!Object.hasOwn(wishes,k)||!integer(v))||!['calls','taken','returned','swims'].every(k=>integer(a.stats[k]))||a.noticed.some(v=>!integer(v))||new Set(a.noticed).size!==a.noticed.length||Object.entries(a.cooldowns).length>64||Object.values(a.cooldowns).some(v=>!integer(v)))return false;
   const ids=new Set();let carried=0;
-  for(const item of a.items){if(!item||typeof item.id!=='string'||!/^duck:[1-9][0-9]*$/.test(item.id)||Number(item.id.slice(5))>=a.nextItem||ids.has(item.id)||!point(item)||item.good!=='bread'||item.quantity!==1||!['carried','ground'].includes(item.status)||typeof item.shopId!=='string'||item.shopId.length>100||!integer(item.ownerId)||typeof item.city!=='string'||!data.cities?.[item.city]||typeof item.noticed!=='boolean')return false;ids.add(item.id);if(item.status==='carried'){carried++;if(a.held!==item.id)return false}}
+  for(const item of a.items){if(!item||typeof item.id!=='string'||!/^duck:[1-9][0-9]*$/.test(item.id)||Number(item.id.slice(5))>=a.nextItem||ids.has(item.id)||!point(item)||!['bread','food','feed'].includes(item.good)||item.quantity!==1||!['carried','ground'].includes(item.status)||typeof item.shopId!=='string'||item.shopId.length>100||!integer(item.ownerId)||typeof item.city!=='string'||!data.cities?.[item.city]||typeof item.noticed!=='boolean')return false;
+   if(item.good!=='bread'){const crop=root.GenesisAgriculture?.crops[item.cropId];if(item.origin!=='farm'||!point(item.farm)||!crop||item.good!==(crop.feed?'feed':'food')||item.shopId!=='')return false}
+   ids.add(item.id);if(item.status==='carried'){carried++;if(a.held!==item.id)return false}}
   if(p.form==='duck'&&(!point(p)||p.x!==a.x||p.y!==a.y)||a.held!=null&&typeof a.held!=='string'||carried!==(a.held?1:0)||a.held&&!ids.has(a.held)||p.form!=='duck'&&carried)return false;
   const residents=new Set();for(const reaction of a.reactors){if(!reaction||!integer(reaction.id)||residents.has(reaction.id)||!point(reaction.origin)||!['notice','confirm','approach','wait'].includes(reaction.phase)||!['call','recover'].includes(reaction.kind)||!integer(reaction.until)||!integer(reaction.next)||typeof reaction.previous!=='string'||reaction.previous.length>120||reaction.itemId!=null&&!ids.has(reaction.itemId))return false;residents.add(reaction.id)}
   return true;
@@ -630,13 +632,13 @@ function renderVillageGuide(){
  root.GenesisAnimal={wishes,create,validState};
 })(typeof window==='undefined'?globalThis:window);
 
-const animalRuntime={world:null,player:null,sprintUntil:0,sprintReady:0,pose:null,poseAt:0,poseItemId:null,poseUntil:0,stunnedUntil:0,callReady:0,uiForm:null,query:null,queryKey:'',reactionIds:new Set()};
+const animalRuntime={world:null,player:null,sprintUntil:0,sprintReady:0,pose:null,poseAt:0,poseItemId:null,poseUntil:0,stunnedUntil:0,callReady:0,uiForm:null,query:null,queryKey:'',reactionIds:new Set(),notices:new Map(),pickupGuide:false};
 function animalActive(){return player?.form==='duck'&&!!player.duck}
 function animalState(){return player?.duck||null}
 function animalClock(){return animalActive()?art.now:performance.now()}
 function playerMoveDuration(){return animalActive()&&performance.now()<animalRuntime.sprintUntil?110:180}
 function animalWalk(x,y){return inside(x,y)&&(walk(x,y)||at(x,y).type==='water')}
-function resetAnimalRuntime(){Object.assign(animalRuntime,{world,player,sprintUntil:0,sprintReady:0,pose:null,poseAt:0,poseItemId:null,poseUntil:0,stunnedUntil:0,callReady:0,uiForm:null,query:null,queryKey:''});animalRuntime.reactionIds=new Set(animalState()?.reactors.map(r=>r.id)||[])}
+function resetAnimalRuntime(){Object.assign(animalRuntime,{world,player,sprintUntil:0,sprintReady:0,pose:null,poseAt:0,poseItemId:null,poseUntil:0,stunnedUntil:0,callReady:0,uiForm:null,query:null,queryKey:'',pickupGuide:false});animalRuntime.reactionIds=new Set(animalState()?.reactors.map(r=>r.id)||[]);animalRuntime.notices=new Map()}
 function animalActor(){const a=animalState();return animalActive()?player:a}
 function animalHeld(){const a=animalState();return a?.items.find(item=>item.id===a.held)||null}
 function animalFeedback(text){playerMessage(text);const node=$('animalMessage');if(node)node.textContent=text}
@@ -646,7 +648,7 @@ function animalFormChange(form){
  const current=animalActive()?'duck':'human';if(form===current)return true;
  if(current==='duck'){
   if(at(player.x,player.y).type==='water'){animalFeedback('先游回岸上，才能恢復人類。');return false}
-  if(animalHeld()){animalFeedback('先放下或歸還嘴上的麵包，再恢復人類。');return false}
+  if(animalHeld()){animalFeedback('先放下或歸還嘴上的'+animalItemName(animalHeld())+'，再恢復人類。');return false}
   Object.assign(player.duck,{x:player.x,y:player.y});for(const r of [...player.duck.reactors])animalRelease(r,'恢復日常');
   const position=mode==='god'?player.duck.humanPosition:player;player.form='human';player.x=position.x;player.y=position.y;
  }else{
@@ -680,29 +682,64 @@ function animalReact(n,kind,item=null){
 function animalNearbyShop(){
  const choices=[];for(const id of Object.keys(shops)){const sh=shops[id],entry=buildingAccess(sh)?.entry;if(sh.stock?.bread>=1&&shopOpen(id)&&ownerPresent(id)&&entry&&walk(player.x,player.y)&&Math.abs(player.x-entry.x)+Math.abs(player.y-entry.y)<=1)choices.push(id)}return choices.sort()[0]||null;
 }
-function animalTake(){
- const a=animalState();if(a.held){const item=animalHeld();item.status='ground';item.x=player.x;item.y=player.y;a.held=null;animalPoseAction('drop',500,item.id);animalFeedback(at(player.x,player.y).type==='water'?'麵包浮在水面；居民無法下水，帶回岸邊才能歸還。':'已放下麵包。失主走近後會取回，也可再叼起。');return true}
+function animalItemName(item){return item?.good==='bread'?'麵包':GenesisAgriculture.crops[item?.cropId]?.name||'物品'}
+function animalCropAt(point){
+ if(!point||!inside(point.x,point.y))return null;const tile=at(point.x,point.y),city=tile.city||cityAt(point.x,point.y);
+ if(tile.type!=='farm'||tile.growth<100||!cities[city])return null;
+ const cropId=Object.hasOwn(GenesisAgriculture.crops,tile.cropId)?tile.cropId:'wheat';return {kind:'crop',x:point.x,y:point.y,city,cropId,name:GenesisAgriculture.crops[cropId].name};
+}
+function animalPickupOffer(){
+ const a=animalState();if(!a)return null;const held=animalHeld();if(held)return {kind:'drop',item:held,name:animalItemName(held),x:player.x,y:player.y};
  const loose=a.items.filter(i=>i.status==='ground'&&Math.abs(i.x-player.x)+Math.abs(i.y-player.y)<=1).sort((a,b)=>a.id.localeCompare(b.id))[0];
- if(loose){loose.status='carried';loose.x=player.x;loose.y=player.y;a.held=loose.id;animalPoseAction('pickup',500,loose.id);animalFeedback('叼起地上的麵包；按 E 放下，或走到原店門口歸還。');return true}
- if(a.items.length>=16){animalFeedback('街上已有太多散落物，先歸還麵包再繼續。');return false}
- const id=animalNearbyShop();if(!id){animalFeedback('走近有店主、正在營業且有麵包的店門前，按 E 叼起；地上物品也可以叼起。');return false}
+ if(loose)return {kind:'ground',item:loose,name:animalItemName(loose),x:loose.x,y:loose.y};
+ if(a.items.length>=16)return null;
+ const id=animalNearbyShop();if(id){const entry=buildingAccess(shops[id]).entry;return {kind:'shop',id,name:'麵包',x:entry.x,y:entry.y}}
+ for(const p of nearPlayerTiles()){const crop=animalCropAt(p);if(crop)return crop}return null;
+}
+function animalPickupReason(){
+ if(animalState()?.items.length>=16)return '地上已有16份物品，先歸還一些再繼續。';
+ const farm=nearPlayerTiles().find(p=>p.t.type==='farm');if(farm)return GenesisAgriculture.crop(farm.t).name+'還沒成熟（'+Math.floor(farm.t.growth)+'%）；成熟後在旁邊按 E。';
+ return '目前旁邊沒有可叼物。可叼成熟農作物、營業麵包店門口的麵包，或已放下的物品；樹木、石頭和建築不能叼走。';
+}
+function animalTake(){
+ const a=animalState(),offer=animalPickupOffer();if(!offer){animalFeedback(animalPickupReason());return false}
+ if(offer.kind==='drop'){const item=offer.item;item.status='ground';item.x=player.x;item.y=player.y;a.held=null;animalPoseAction('drop',500,item.id);animalFeedback('已放下'+offer.name+'；'+(at(player.x,player.y).type==='water'?'物品浮在水面，帶回岸邊才能歸還。':'可再按 E 叼起，或讓失主走近取回。'));return true}
+ if(offer.kind==='ground'){const item=offer.item;item.status='carried';item.x=player.x;item.y=player.y;a.held=item.id;animalPoseAction('pickup',500,item.id);animalFeedback('叼起地上的'+offer.name+'；E 放下，或回原店／農田歸還。');return true}
+ if(offer.kind==='crop'){
+  const tile=at(offer.x,offer.y),result=withCity(offer.city,()=>{const harvested=harvestField(tile,1);if(harvested){if(harvested.feed)GenesisAgriculture.ensureCity(cities[activeCity]).feed--;else food--}return harvested});
+  if(!result)return false;
+  const owner=npcs.filter(n=>(n.city||'capital')===offer.city&&n.job==='農夫'&&n.age>=18).sort((a,b)=>Math.abs(a.x-offer.x)+Math.abs(a.y-offer.y)-Math.abs(b.x-offer.x)-Math.abs(b.y-offer.y)||a.id-b.id)[0];
+  const item={id:'duck:'+a.nextItem++,origin:'farm',farm:{x:offer.x,y:offer.y},cropId:result.id,good:result.feed?'feed':'food',quantity:1,shopId:'',ownerId:owner?.id||0,city:offer.city,x:player.x,y:player.y,status:'carried',noticed:false};
+  a.items.push(item);a.held=item.id;a.stats.taken++;animalRuntime.queryKey='';animalPoseAction('pickup',500,item.id);if(owner)animalReact(owner,'recover',item);animalFeedback('叼起成熟的'+animalItemName(item)+'！農田已實際採收；E 放下，回田邊可歸還。');return true;
+ }
+ const id=offer.id;
  const sh=shops[id],item={id:'duck:'+a.nextItem++,good:'bread',quantity:1,shopId:id,ownerId:sh.owner,city:sh.city||'capital',x:player.x,y:player.y,status:'carried',noticed:false};
  sh.stock.bread--;a.items.push(item);a.held=item.id;a.stats.taken++;animalPoseAction('pickup',500,item.id);animalReact(npcIndex.get(sh.owner),'recover',item);animalFeedback('叼起一份真正的店鋪麵包！失主會注意到。E 放下，走回門前可歸還。');return true;
 }
 function animalReturn(item=animalHeld(),resident=null){
  const a=animalState();if(!item||!a.items.includes(item))return false;const caught=!!resident&&item.status==='carried'&&animalActive();let id=item.shopId,sh=shops[id];
- if(!sh){id=Object.keys(shops).find(id=>(shops[id].city||'capital')===item.city&&shops[id].type==='bakery');sh=shops[id]}
- if(!sh){animalFeedback('原店已經不存在；麵包仍保留在世界中，待同城麵包店重開再歸還。');return false}
- if(!resident){const entry=buildingAccess(sh)?.entry;if(!entry||!walk(player.x,player.y)||Math.abs(player.x-entry.x)+Math.abs(player.y-entry.y)>1){animalFeedback('請走到原店門口歸還，或讓失主在陸地上走近取回。');return false}}
- sh.stock.bread=(sh.stock.bread||0)+1;a.items=a.items.filter(i=>i!==item);if(a.held===item.id)a.held=null;a.stats.returned++;
+ if(item.good==='bread'){
+  if(!sh){id=Object.keys(shops).find(id=>(shops[id].city||'capital')===item.city&&shops[id].type==='bakery');sh=shops[id]}
+  if(!sh){animalFeedback('原店已經不存在；麵包仍保留在世界中，待同城麵包店重開再歸還。');return false}
+  if(!resident){const entry=buildingAccess(sh)?.entry;if(!entry||!walk(player.x,player.y)||Math.abs(player.x-entry.x)+Math.abs(player.y-entry.y)>1){animalFeedback('請走到原店門口歸還，或讓失主在陸地上走近取回。');return false}}
+  sh.stock.bread=(sh.stock.bread||0)+1;
+ }else{
+  if(!cities[item.city]){animalFeedback('原城市已不存在，物品仍保留。');return false}
+  if(!resident&&!nearPlayerTiles().some(p=>p.t.type==='farm'&&(p.t.city||cityAt(p.x,p.y))===item.city)){animalFeedback('請帶回原城市的農田旁歸還，或讓農夫在岸上走近取回。');return false}
+  withCity(item.city,()=>{if(item.good==='feed')GenesisAgriculture.ensureCity(cities[activeCity]).feed++;else food++});
+ }
+ a.items=a.items.filter(i=>i!==item);if(a.held===item.id)a.held=null;a.stats.returned++;
  for(const r of [...a.reactors])if(r.itemId===item.id)animalRelease(r);
- if(caught){const away=moves.map(([dx,dy])=>({x:player.x+dx,y:player.y+dy})).filter(p=>walk(p.x,p.y)&&Math.abs(p.x-resident.x)+Math.abs(p.y-resident.y)>Math.abs(player.x-resident.x)+Math.abs(player.y-resident.y))[0];if(away){player.x=away.x;player.y=away.y;animalSetPosition()}animalRuntime.stunnedUntil=art.now+600;}if(item.noticed)animalComplete('returned');animalPoseAction('drop',500,item.id);animalFeedback((resident?resident.name+'取回麵包，回去繼續生活。':'已歸還麵包；原店庫存增加一份。')+' 沒有花費人類金幣。');return true;
+ if(caught){const away=moves.map(([dx,dy])=>({x:player.x+dx,y:player.y+dy})).filter(p=>walk(p.x,p.y)&&Math.abs(p.x-resident.x)+Math.abs(p.y-resident.y)>Math.abs(player.x-resident.x)+Math.abs(player.y-resident.y))[0];if(away){player.x=away.x;player.y=away.y;animalSetPosition()}animalRuntime.stunnedUntil=art.now+600;}if(item.noticed)animalComplete('returned');animalPoseAction('drop',500,item.id);animalFeedback((resident?resident.name+'取回'+animalItemName(item)+'，回去繼續生活。':'已歸還'+animalItemName(item)+'；'+(item.good==='bread'?'原店庫存':'原城市收成')+'增加一份。')+' 沒有花費人類金幣。');return true;
 }
+function animalCanNotice(n){return !!n&&n.age>=18&&n.health>=40&&n.hunger<=85&&n.energy>=15&&!(n.sickUntil>time)&&!GenesisWorldEvents.ill(n,time)&&!indoorNPC(n)&&!n.remoteJourney}
 function animalCall(){
- if(performance.now()<animalRuntime.callReady)return false;animalRuntime.callReady=performance.now()+1000;animalState().stats.calls++;animalPoseAction('call',900);sound.effect('talk',performance.now());
- const candidates=npcs.filter(n=>Math.abs(n.x-player.x)+Math.abs(n.y-player.y)<=7&&animalEligible(n)).sort((a,b)=>Math.abs(a.x-player.x)+Math.abs(a.y-player.y)-Math.abs(b.x-player.x)-Math.abs(b.y-player.y)||a.id-b.id);let count=0;
- for(const n of candidates)if(animalReact(n,'call')){count++;if(count===3)break}
- animalFeedback(count?'嘎！附近居民正在看看發生什麼事。':'嘎！附近居民正忙碌或休息。傍晚到廣場再試試。');return true;
+ if(performance.now()<animalRuntime.callReady){animalFeedback('稍等一秒，再嘎一聲。');return false}animalRuntime.callReady=performance.now()+1000;const a=animalState();a.stats.calls++;animalPoseAction('call',900);sound.effect('talk',performance.now());
+ const candidates=npcs.filter(n=>Math.abs(n.x-player.x)+Math.abs(n.y-player.y)<=7&&animalCanNotice(n)).sort((a,b)=>Math.abs(a.x-player.x)+Math.abs(a.y-player.y)-Math.abs(b.x-player.x)-Math.abs(b.y-player.y)||a.id-b.id).slice(0,3);
+ animalRuntime.notices=new Map();
+ for(const n of candidates){const follows=animalReact(n,'call');animalRuntime.notices.set(n.id,{until:art.now+3500,label:follows?'咦，鴨子？':'嘎？我看到你了！'});if(!a.noticed.includes(n.id)&&a.noticed.length<64)a.noticed.push(n.id)}
+ if(candidates.length){animalComplete('hello');if(a.noticed.length>=2)animalComplete('crowd')}
+ animalFeedback(candidates.length?'嘎！'+candidates.map(n=>n.name).join('、')+'回應了你；正在工作的人會繼續工作。':'嘎！附近沒有能回應的室外成年居民；靠近街上的居民再試。');return true;
 }
 function animalAct(action){
  if(!animalActive()||mode!=='player')return false;
@@ -717,7 +754,7 @@ function animalAct(action){
   if(performance.now()<animalRuntime.sprintUntil){a.stamina=Math.max(0,a.stamina-5);if(a.stamina<5)animalRuntime.sprintUntil=0}
   renderPlayerExperienceUI();return true;
  }
- if(action==='interact')return animalTake();if(action==='quack')return animalCall();if(action==='returnItem')return animalReturn();
+ if(['interact','quack','returnItem'].includes(action)){const result=action==='interact'?animalTake():action==='quack'?animalCall():animalReturn();renderAnimalUI();return result}
  if(action==='sprint'){
   const now=performance.now();if(a.stamina<20||now<animalRuntime.sprintReady){animalFeedback('短跑需要20耐力，且每次之後要稍作休息。');return false}
   animalRuntime.sprintUntil=now+1400;animalRuntime.sprintReady=now+5000;animalFeedback('短跑開始！按住方向移動；耐力會在世界時間前進時恢復。');return true;
@@ -727,7 +764,7 @@ function animalAct(action){
 function animalResidentEconomy(n){
  const a=animalState(),r=a?.reactors.find(r=>r.id===n.id);if(!r)return false;
  if(!animalEligible(n,r.kind==='recover')){animalRelease(r);return false}
- n.action='鴨子：'+({notice:'注意聲音',confirm:'確認麵包去向',approach:r.kind==='recover'?'追近取回麵包':'好奇走近',wait:'在岸邊等候'})[r.phase];return true;
+ n.action='鴨子：'+({notice:'注意聲音',confirm:'確認物品去向',approach:r.kind==='recover'?'追近取回物品':'好奇走近',wait:'在岸邊等候'})[r.phase];return true;
 }
 function animalLandRoute(n,target,budget=768){
  const queue=[{x:n.x,y:n.y}],seen=new Map([[n.x+','+n.y,null]]);let reached=null;
@@ -742,13 +779,13 @@ function updateAnimalMinute(){
   if(now<r.next)continue;
   if(r.phase==='notice'){
    r.phase='confirm';r.next=now+1;if(!a.noticed.includes(n.id)&&a.noticed.length<64)a.noticed.push(n.id);animalComplete('hello');if(a.noticed.length>=2)animalComplete('crowd');
-   if(item){item.noticed=true;animalComplete('borrow')}n.action='鴨子：'+(item?'我的麵包呢？':'咦，一隻鴨子');continue;
+   if(item){item.noticed=true;animalComplete('borrow')}n.action='鴨子：'+(item?'我的'+animalItemName(item)+'呢？':'咦，一隻鴨子');continue;
   }
   r.phase='approach';r.next=now+1;
   if(Math.abs(n.x-target.x)+Math.abs(n.y-target.y)<=1&&walk(target.x,target.y)){
    if(item){animalReturn(item,n);continue}animalRelease(r);continue;
   }
-  const route=animalLandRoute(n,target);if(route&&route[1]){n.x=route[1].x;n.y=route[1].y;n.action='鴨子：'+(item?'追近取回麵包':'好奇走近')}else{r.phase='wait';n.action='鴨子：在岸邊等候';r.until=Math.min(r.until,now+4)}
+  const route=animalLandRoute(n,target);if(route&&route[1]){n.x=route[1].x;n.y=route[1].y;n.action='鴨子：'+(item?'追近取回物品':'好奇走近')}else{r.phase='wait';n.action='鴨子：在岸邊等候';r.until=Math.min(r.until,now+4)}
  }
  // An abandoned object remains physical. Its actual owner can notice/recover
  // it later; no timeout creates stock or silently deletes the object.
@@ -758,23 +795,37 @@ function updateAnimalMinute(){
  }
 }
 function animalOpportunities(){
- const a=animalState();if(!a)return {wishes:[],water:null,shop:null,people:0};
+ const a=animalState();if(!a)return {wishes:[],water:null,shop:null,crop:null,loose:null,people:0};
  const key=[worldRevision,player.x,player.y,Math.floor(minutes()/10),a.held,a.items.length,Object.keys(a.completed).join(',')].join('|');if(animalRuntime.queryKey===key&&animalRuntime.query)return animalRuntime.query;
- const queue=[{x:player.x,y:player.y}],seen=new Set([player.x+','+player.y]);let water=null;
- for(let i=0;i<queue.length&&i<1536;i++){const p=queue[i];if(at(p.x,p.y).type==='water'&&moves.some(([dx,dy])=>walk(p.x+dx,p.y+dy))){water=p;break}for(const [dx,dy]of moves){const x=p.x+dx,y=p.y+dy,k=x+','+y;if(!seen.has(k)&&animalWalk(x,y)){seen.add(k);queue.push({x,y})}}}
- const shop=Object.keys(shops).filter(id=>shops[id].stock?.bread>0&&Math.abs(shops[id].x-player.x)+Math.abs(shops[id].y-player.y)<=48&&shopOpen(id)&&ownerPresent(id)).map(id=>({id,entry:buildingAccess(shops[id])?.entry})).filter(s=>s.entry).sort((x,y)=>Math.abs(x.entry.x-player.x)+Math.abs(x.entry.y-player.y)-Math.abs(y.entry.x-player.x)-Math.abs(y.entry.y-player.y)).slice(0,4).find(s=>animalLandRoute(player,s.entry,1536))||null;
- const people=npcs.filter(n=>animalEligible(n)&&Math.abs(n.x-player.x)+Math.abs(n.y-player.y)<=12).length;
- const available={hello:people>0,borrow:!!shop||a.items.some(i=>i.noticed),returned:a.items.some(i=>i.noticed),swim:!!water,crowd:people>=2};
+ const shopsByEntry=new Map();for(const id of Object.keys(shops)){const sh=shops[id];if(sh.stock?.bread>0&&Math.abs(sh.x-player.x)+Math.abs(sh.y-player.y)<=48&&shopOpen(id)&&ownerPresent(id)){const entry=buildingAccess(sh)?.entry;if(entry)shopsByEntry.set(entry.x+','+entry.y,{id,entry})}}
+ const ground=new Map(a.items.filter(i=>i.status==='ground').map(i=>[i.x+','+i.y,i]));
+ const queue=[{x:player.x,y:player.y,parent:-1}],seen=new Set([player.x+','+player.y]);let water=null,crop=null,shop=null,loose=null;
+ const pathTo=index=>{const path=[];for(let i=index;i>=0;i=queue[i].parent)path.push({x:queue[i].x,y:queue[i].y});return path.reverse()};
+ for(let i=0;i<queue.length&&i<1536;i++){const p=queue[i],k=p.x+','+p.y;
+  if(!water&&at(p.x,p.y).type==='water'&&moves.some(([dx,dy])=>walk(p.x+dx,p.y+dy)))water={x:p.x,y:p.y};
+  if(!crop){const found=animalCropAt(p);if(found)crop={...found,path:pathTo(i)}}
+  if(!shop&&shopsByEntry.has(k))shop={...shopsByEntry.get(k),path:pathTo(i)};
+  if(!loose&&ground.has(k)){const item=ground.get(k);loose={kind:'ground',item,name:animalItemName(item),x:p.x,y:p.y,path:pathTo(i)}}
+  if(water&&crop&&(shop||!shopsByEntry.size)&&(loose||!ground.size))break;
+  for(const [dx,dy]of moves){const x=p.x+dx,y=p.y+dy,id=x+','+y;if(!seen.has(id)&&animalWalk(x,y)){seen.add(id);queue.push({x,y,parent:i})}}
+ }
+ const people=npcs.filter(n=>animalCanNotice(n)&&Math.abs(n.x-player.x)+Math.abs(n.y-player.y)<=7).length;
+ const available={hello:people>0,borrow:!!shop||!!crop||a.items.some(i=>i.noticed),returned:a.items.some(i=>i.noticed),swim:!!water,crowd:people>=2};
  const wishes=Object.entries(GenesisAnimal.wishes).filter(([id])=>a.completed[id]!=null||available[id]).map(([id,title])=>({id,title,done:a.completed[id]!=null}));
- animalRuntime.queryKey=key;return animalRuntime.query={wishes,water,shop,people};
+ animalRuntime.queryKey=key;return animalRuntime.query={wishes,water,shop,crop,loose,people};
+}
+function animalPickupDestination(){
+ const offer=animalPickupOffer();if(offer&&offer.kind!=='drop')return {...offer,path:[{x:player.x,y:player.y}]};
+ if(!animalRuntime.pickupGuide||animalHeld())return null;const o=animalOpportunities();
+ return [o.loose,o.crop,o.shop?{kind:'shop',name:'麵包',x:o.shop.entry.x,y:o.shop.entry.y,path:o.shop.path}:null].filter(Boolean).sort((a,b)=>a.path.length-b.path.length)[0]||null;
 }
 function setupAnimalUI(){
  const label=document.createElement('label');label.className='descent-choice';label.textContent='降臨形態 ';
  const select=document.createElement('select');select.id='descentForm';select.setAttribute('aria-label','降臨形態');for(const [value,name]of [['human','人類'],['duck','鴨子 · 游泳與叼物']]){const o=document.createElement('option');o.value=value;o.textContent=name;select.append(o)}label.append(select);$('mode').before?.(label);
  select.onchange=()=>{if(mode!=='player')return;const value=select.value;if(animalFormChange(value)){if(mode==='player')cam={x:player.x+.5,y:player.y+.5,z:cam.z};canvas.focus({preventScroll:true})}else select.value=animalActive()?'duck':'human'};
  const panel=document.createElement('section');panel.id='animalPanel';panel.className='animal-panel';panel.hidden=true;
- panel.innerHTML='<div class="animal-heading"><strong>城鎮裡的一隻鴨</strong><span id="animalLocation"></span></div><p id="animalStatus" role="status"></p><p>WASD／方向鍵走路或游泳 · E 叼起／放下 · 空白鍵叫喚 · Shift 短跑</p><div class="animal-actions"><button id="animalQuack" type="button">嘎！叫喚</button><button id="animalPick" type="button">E 叼起／放下</button><button id="animalSprint" type="button">短跑</button><button id="animalReturn" type="button">歸還麵包</button></div><ol id="animalWishes"></ol><p id="animalOpportunity"></p><p id="animalMessage" role="status" aria-live="polite"></p><p class="muted">世界仍照常運作，人類背包與金幣保留。鴨子也會被牆與圍欄擋住；暫停時一起停止。</p>';
- $('hint').before?.(panel);for(const [id,action]of [['animalQuack','quack'],['animalPick','interact'],['animalSprint','sprint'],['animalReturn','returnItem']])$(id).onclick=()=>{act(action);canvas.focus({preventScroll:true});renderAnimalUI()};
+ panel.innerHTML='<div class="animal-heading"><strong>城鎮裡的一隻鴨</strong><span id="animalLocation"></span></div><p id="animalStatus" role="status"></p><p>WASD／方向鍵走路或游泳 · E 叼成熟作物／麵包／地上物 · 空白鍵叫喚 · Shift 短跑</p><div class="animal-actions"><button id="animalQuack" type="button">嘎！叫喚</button><button id="animalPick" type="button">E 叼起／放下</button><button id="animalSprint" type="button">短跑</button><button id="animalReturn" type="button">歸還物品</button><button id="animalFind" type="button">標記可叼物</button></div><ol id="animalWishes"></ol><p id="animalOpportunity"></p><p id="animalPickupStatus" role="status"></p><p id="animalMessage" role="status" aria-live="polite"></p><p class="muted">世界仍照常運作，人類背包與金幣保留。可叼成熟農作物與麵包，不能叼走整棵樹、石頭或建築。暫停時一起停止；按「繼續」才能行動。</p>';
+ $('hint').before?.(panel);$('animalFind').onclick=()=>{animalRuntime.pickupGuide=true;animalRuntime.queryKey='';villageGuide.target=null;const target=animalPickupDestination();animalFeedback(target?'已標記'+target.name+'，沿虛線靠近後按 E。':'附近沒有成熟作物或可取的麵包，等作物成熟／店主備貨再試。');canvas.focus({preventScroll:true});renderAnimalUI()};for(const [id,action]of [['animalQuack','quack'],['animalPick','interact'],['animalSprint','sprint'],['animalReturn','returnItem']])$(id).onclick=()=>{act(action);canvas.focus({preventScroll:true});renderAnimalUI()};
 }
 function renderAnimalUI(){
  const a=animalState(),active=animalActive(),select=$('descentForm'),panel=$('animalPanel');if(!select||!panel)return;
@@ -782,23 +833,25 @@ function renderAnimalUI(){
  select.disabled=jumping||transitioning||simulationBusy||!!room;panel.hidden=!active;
  if(!active)return;
  const o=animalOpportunities(),item=animalHeld(),playing=mode==='player',locked=!playing||paused||jumping||transitioning||simulationBusy||$('saveManager').open||$('shop').open;
- $('animalLocation').textContent=at(player.x,player.y).type==='water'?'水面游泳':'陸地探索';$('animalStatus').textContent=(playing?'你現在是一隻鴨子':'鴨子留在世界中；按「降臨世界」接續')+'｜耐力 '+Math.round(a.stamina)+'｜'+(item?'嘴上：麵包（'+(shops[item.shopId]?def(item.shopId).name:'原店已關閉')+'）':'嘴上沒有物品')+(paused?'｜世界已暫停':'');
- for(const id of ['animalQuack','animalPick','animalSprint','animalReturn'])$(id).disabled=locked||id==='animalReturn'&&!item;
+ $('animalLocation').textContent=at(player.x,player.y).type==='water'?'水面游泳':'陸地探索';$('animalStatus').textContent=(playing?'你現在是一隻鴨子':'鴨子留在世界中；按「降臨世界」接續')+'｜耐力 '+Math.round(a.stamina)+'｜'+(item?'嘴上：'+animalItemName(item)+'（'+(item.good==='bread'?(shops[item.shopId]?def(item.shopId).name:'原店已關閉'):'農田收成')+'）':'嘴上沒有物品')+(paused?'｜世界已暫停':'');
+ for(const id of ['animalQuack','animalPick','animalSprint','animalReturn']){$(id).disabled=locked||id==='animalReturn'&&!item;$(id).title=!playing?'先按「降臨世界」接續控制鴨子。':paused?'世界已暫停，按「繼續」後操作。':''}const offer=animalPickupOffer();$('animalPick').textContent=offer?(offer.kind==='drop'?'E 放下':'E 叼起')+offer.name:'E 叼起／放下';$('animalPickupStatus').textContent=!playing?'先按「降臨世界」控制鴨子，再靠近物品按 E。':paused?'世界已暫停；先按「繼續」。':offer?(offer.kind==='drop'?'嘴上已有'+offer.name+'；按 E 放下，或回原店／田邊歸還。':'就在旁邊：'+offer.name+'，按 E 叼起。'):animalPickupReason();$('animalFind').disabled=!playing||jumping||transitioning||simulationBusy||!!item;
  const wishSignature=JSON.stringify(o.wishes);if($('animalWishes').dataset.signature!==wishSignature){$('animalWishes').replaceChildren();for(const w of o.wishes){const li=document.createElement('li');li.textContent=(w.done?'✓ ':'○ ')+w.title;li.className=w.done?'wish-done':'';$('animalWishes').append(li)}$('animalWishes').dataset.signature=wishSignature}
- $('animalOpportunity').textContent=(o.shop?'有麵包的店門在 '+o.shop.entry.x+', '+o.shop.entry.y+'。':'附近暫無可叼麵包的營業店鋪；先探索或等店主開門。')+(o.water?' 水岸在 '+o.water.x+', '+o.water.y+'。':' 暫未找到附近可達水岸。')+(o.people?' 附近有空閒居民可回應叫喚。':' 居民目前忙碌，可到傍晚廣場再試。');
+ $('animalOpportunity').textContent=(o.crop?'成熟'+o.crop.name+'在 '+o.crop.x+', '+o.crop.y+'。':'附近暫無成熟農作物。')+(o.shop?'有麵包的店門在 '+o.shop.entry.x+', '+o.shop.entry.y+'。':'麵包需到有現貨的店門前取，地上不會憑空生成麵包。')+(o.water?' 水岸在 '+o.water.x+', '+o.water.y+'。':' 暫未找到附近可達水岸。')+(o.people?' 附近有 '+o.people+' 位成年居民可回應叫喚。':' 靠近室外成年居民再叫喚。');
  const instruction=paused?'鴨子與居民一起暫停。按「繼續」後，WASD／方向鍵移動。':'WASD／方向鍵移動；E 叼起或放下，空白鍵叫喚，Shift 短跑。水中先上岸才能恢復人類。';
  if(playing){$('hint').textContent=instruction;$('playerModeStatus').textContent='鴨子降臨 · '+(cities[cityAt(player.x,player.y)]?.name||'世界');$('playerControlHint').textContent=playerFeedback.entity===player&&performance.now()<playerFeedback.until?playerFeedback.text:instruction;$('nearbyReport').textContent=$('animalOpportunity').textContent}
  for(const id of ['acceptCommission','deliverCommission','cancelCommission','talkResident','giftResident','donateResource','depositWarehouse','buyWarehouse','feedPasture','collectPasture','cullPasture'])$(id).disabled=true;
 }
 function drawAnimalBread(item,x,y,size=S*.65){
+ if(item?.good!=='bread'&&GenesisAgriculture.crops[item?.cropId]){assets.frame(ctx,'crops',item.cropId,3,0,x-size/2,y-size,size,size);return}
  if(!assets.frame(ctx,'items','bread-loose',0,0,x,y,size,size))assets.frame(ctx,'items','bread',0,0,x,y,size,size);
 }
 function drawDuck(entity,x,y,size,moving,direction){
- const a=animalState();if(!a)return false;const water=inside(entity.x,entity.y)&&at(entity.x,entity.y).type==='water',held=!!a.held,pose=!moving&&art.now<animalRuntime.poseUntil?animalRuntime.pose:null;
- const bodyPose=water?null:pose,requested=water?held?'duck-carry-swim':'duck-swim':bodyPose==='call'?'duck-call':bodyPose==='pickup'||bodyPose==='drop'?'duck-pick-drop':held?'duck-carry-walk':'duck';
+ const a=animalState();if(!a)return false;const water=inside(entity.x,entity.y)&&at(entity.x,entity.y).type==='water',held=!!a.held,heldItem=animalHeld(),pose=!moving&&art.now<animalRuntime.poseUntil?animalRuntime.pose:null;
+ const cropItem=heldItem&&heldItem.good!=='bread'?heldItem:pose==='drop'?a.items.find(i=>i.id===animalRuntime.poseItemId&&i.good!=='bread'):null,breadHeld=held&&heldItem?.good==='bread';
+ const bodyPose=water?null:pose,requested=water?breadHeld?'duck-carry-swim':'duck-swim':bodyPose==='call'?'duck-call':(bodyPose==='pickup'||bodyPose==='drop')&&!cropItem?'duck-pick-drop':breadHeld?'duck-carry-walk':'duck';
  const id=GENESIS_ASSETS.animals[requested]?.qualityAccepted?requested:'duck',d=GENESIS_ASSETS.animals[id],row=d.directions[direction]??0,phase=bodyPose?Math.floor((art.now-animalRuntime.poseAt)*(d.fps||6)/1000):Math.floor(art.now*(d.fps||6)/1000),sequence=bodyPose==='pickup'?[0,1,2]:bodyPose==='drop'?[2,1,3]:[0,1,2,3],frame=bodyPose?sequence[Math.min(sequence.length-1,Math.max(0,phase))]:moving||water?phase%4:0;
  if(!assets.frame(ctx,'animals',id,frame,row,x+size/2,y+size,size,size))return false;
- if(held&&!id.includes('carry')&&id!=='duck-pick-drop'){const point={left:[.23,.59],right:[.78,.59],up:[.5,.39],down:[.5,.77]}[direction];drawAnimalBread(animalHeld(),x+size*point[0],y+size*point[1],size*.38)}
+ if((held||cropItem)&&!id.includes('carry')&&id!=='duck-pick-drop'){const point={left:[.23,.59],right:[.78,.59],up:[.5,.39],down:[.5,.77]}[direction],drop=cropItem&&pose==='drop'?clamp((art.now-animalRuntime.poseAt)/500,0,1):0;drawAnimalBread(heldItem||cropItem,x+size*(point[0]+(.5-point[0])*drop),y+size*(point[1]+(.95-point[1])*drop),size*.46)}
  // Preserve the whole original body in front of an item held on its far side.
  // Both layers are exact, accepted ChatGPT full-frame PNGs.
  if(direction==='up'&&(held||d.upBodyOcclusion))assets.frame(ctx,'animals',water?'duck-swim':'duck',frame,3,x+size/2,y+size,size,size);
@@ -807,7 +860,13 @@ function drawDuck(entity,x,y,size,moving,direction){
 }
 
 function animalGroundVisible(item){return !(animalRuntime.pose==='drop'&&at(player.x,player.y).type!=='water'&&animalRuntime.poseItemId===item.id&&art.now<animalRuntime.poseUntil&&animalActive()&&!motion.sample(player,animalClock(),playerMoveDuration(),false).moving)}
-function drawAnimalReaction(n,x,y){const r=animalState()?.reactors.find(r=>r.id===n.id);if(!r)return;const label=r.phase==='notice'?'咦，鴨子？':r.kind==='recover'?'我的麵包！':'看看這隻鴨';queueVillageLabel('duck-reaction:'+n.id,label,x+S/2,y-S*.45,82,'entry')}
+function drawAnimalReaction(n,x,y){const r=animalState()?.reactors.find(r=>r.id===n.id),notice=animalRuntime.notices.get(n.id),visibleNotice=notice&&art.now<notice.until;if(!r&&!visibleNotice)return;const item=r?.itemId?animalState().items.find(i=>i.id===r.itemId):null,label=visibleNotice?notice.label:r.phase==='notice'?'咦，鴨子？':r.kind==='recover'?'我的'+animalItemName(item)+'！':'看看這隻鴨';queueVillageLabel('duck-reaction:'+n.id,label,x+S/2,y-S*.45,visibleNotice?125:82,'entry')}
+function drawAnimalPickupCue(view){
+ if(!animalActive()||mode!=='player'||transitioning||room)return;const target=animalPickupDestination();if(!target)return;
+ if(animalRuntime.pickupGuide&&target.path.length>1){ctx.save();ctx.strokeStyle='#ffe49bcc';ctx.lineWidth=2;ctx.setLineDash([5,5]);ctx.beginPath();target.path.slice(0,256).forEach((p,i)=>{const x=(p.x+.5-view.x)*S*cam.z,y=(p.y+.5-view.y)*S*cam.z;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)});ctx.stroke();ctx.restore()}
+ const near=Math.abs(player.x-target.x)+Math.abs(player.y-target.y)<=1;
+ queueVillageLabel('duck-pickup-cue',near?'E · 叼起'+target.name:target.name+' · 沿虛線靠近',(target.x+.5)*S,target.y*S-3,118,'entry');
+}
 
 // Read-only resident and fund views, integrated with the original roster.
 function setupCitizenObservationUI(){
