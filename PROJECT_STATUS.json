@@ -3,10 +3,10 @@
   "objective": "使用者因期末截止於2026-12-14縮小本輪：完成已在收尾的效能、付費斷橋連接、真入口道路及已驗門面，守住降臨操作、交易、存檔與自然人口；其餘新功能及美術細修暫停。未完成總目標保留，不冒稱全部成品完成。",
   "authorizedAt": "2026-11-25T11:02:44.476156+08:00",
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
-  "status": "active",
+  "status": "paused_remaining_goals",
   "currentBatch": {
     "id": "v0.31-town-life",
-    "status": "deadline_critical_duck_frozen",
+    "status": "complete",
     "goalIds": [
       "G01",
       "G03",
@@ -19,9 +19,11 @@
       "Funded true-frontage/branch roads andnormalunfinishedbridge",
       "Twelve formal Tailor/Inn/LibraryPNG"
     ],
-    "verification": "Targetedreal43duck/manualview passed;currentcompletegates/publicpending",
-    "scopeLimit": "Deadline scope only; other whole-product goals retained and paused by user",
-    "baseCommit": "758d136f67ef73270fbfd9a9a5d5f35fbacf87fc"
+    "verification": "72Node/55localChrome/8Python/fresh139day/actualChrome120day/14criticalpublicChrome/correctWorker/74publichashes passed;extendedmodels deferred",
+    "scopeLimit": "Userdeadline importantbatch complete;11othergoals paused, not wholeproductcomplete",
+    "baseCommit": "758d136f67ef73270fbfd9a9a5d5f35fbacf87fc",
+    "evidence": "validation/town-life-v031.json",
+    "publishedCommit": "317d994c269440776a796ecddbebff10f12d044e"
   },
   "artConversation": "01a2619c-4768-7942-aeef-4daf1301f760",
   "items": [
@@ -927,16 +929,16 @@
   "goalReview": "PRODUCT_GOALS.md",
   "goalReviewScope": "2026-12-05唯讀核對本串／保存設計／main449a82f及正式站24來源；新43人村莊與真1420人舊城實景。區分已實作、品質差距、待驗與明確暫緩案，不虛構完成百分比。",
   "publicVerification": {
-    "status": "passed v0.30",
-    "commit": "261bab1972f94af3e680931d327850d531fc3aa3",
+    "status": "passed v0.31 important scope",
+    "commit": "317d994c269440776a796ecddbebff10f12d044e",
     "url": "https://genesis.catbluestar0416.workers.dev/",
-    "evidence": "validation/market-recovery-v030-public.json",
+    "evidence": "validation/town-life-v031-public.json",
     "runtimeSHA256Files": 24,
-    "directionalPNG": 28,
+    "directionalPNG": 40,
     "preservedPNG": 10,
-    "chromePrograms": 45,
+    "chromePrograms": 14,
     "correctWorkerBuild": "success",
-    "verifiedRuntimeAndPNG": 62
+    "verifiedRuntimeAndPNG": 74
   },
   "updatedAt": "2026-12-14",
   "proposals": [
@@ -1014,14 +1016,14 @@
     "evidenceReuse": "reuse unchanged verified source; rerun affected or failed scopes",
     "deferredFileSection": "PRODUCT_GOALS.md D01-D04",
     "lastFullReviewDate": "2026-12-14",
-    "setupScope": "Deadline criticalscope;6recordedscope accepted/13open;G13/G16/G19current verification pending"
+    "setupScope": "8recordedscope accepted/11open;othergoals pausedperdeadline"
   },
   "activeArtReview": {
-    "status": "Tailor/Inn8formal passed,LibraryEast accepted candidate/West receivedpending",
+    "status": "paused_by_user_deadline;12TailorInnLibrary formalPNG accepted;juvenile candidate notenabled",
     "threadId": "01a2619c-4768-7942-aeef-4daf1301f760",
     "hostId": "local",
     "threadUserTitle": "追加 GENESIS 東西向美術 revision",
-    "evidence": "validation/inn-frontages-v031-formal.json"
+    "evidence": "validation/town-life-v031-art.json"
   },
   "priorBatch": {
     "id": "v0.30-market-recovery",
@@ -1055,12 +1057,37 @@
     "title": "追加 GENESIS 東西向美術 revision"
   },
   "nextBatch": {
-    "status": "Currentisolatedv31 inprogress; no furtherbatch completion claim"
+    "status": "paused_by_user_deadline",
+    "resumeOnlyOnUserInstruction": true,
+    "remainingGoalIds": [
+      "G01",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G10",
+      "G11",
+      "G12",
+      "G13",
+      "G14"
+    ],
+    "scope": "Remaining quality/content/extendedmodels;no automatic newbatch"
   },
   "deadlineScope": {
     "recordedAt": "2026-12-14T00:03:26.763912+08:00",
     "userInstruction": "已經要截止了，先完成重要部分，其餘比較不重要的先不要用",
     "details": "DELIVERY_SCOPE.md",
-    "resumeOtherGoalsOnlyOnUserRequest": true
+    "resumeOtherGoalsOnlyOnUserRequest": true,
+    "deliveryStatus": "important scope complete;resume otherwork only on new userinstruction"
+  },
+  "extendedValidation": {
+    "status": "deferred_by_user_deadline",
+    "evidence": "validation/town-life-v031-models-partial.json",
+    "acceptedFreshNaturalCases": 1,
+    "plannedFreshNaturalCases": 4,
+    "completedStandardSeasonSamples": 18,
+    "plannedStandardSeasonSamples": 26,
+    "browser120DayPopulation": 1688
   }
 }
