@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "objective": "延續GENESIS現有遊戲，依使用者2026-12-05要求持續完成PRODUCT_GOALS.md的全部已確認成品目標；每次開始／續接／部分完成／提交發布／交接重查，全部必要條件有有效證據前不宣稱整體結案。",
+  "objective": "使用者因期末截止於2026-12-14縮小本輪：完成已在收尾的效能、付費斷橋連接、真入口道路及已驗門面，守住降臨操作、交易、存檔與自然人口；其餘新功能及美術細修暫停。未完成總目標保留，不冒稱全部成品完成。",
   "authorizedAt": "2026-11-25T11:02:44.476156+08:00",
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
   "status": "active",
   "currentBatch": {
     "id": "v0.31-town-life",
-    "status": "isolated_partial_verified",
+    "status": "deadline_release_gates_pending",
     "goalIds": [
       "G01",
       "G03",
@@ -14,13 +14,13 @@
       "G13"
     ],
     "scope": [
-      "Accepted Tailor4 andInn4 formal complete facades",
-      "Live shop query optimization with whole-model equivalence",
-      "Normal river whole-street journey and Library directions pending",
-      "Actualfrontage/unique-branch fundedstreet links andoriginal43river174key fulljourney"
+      "Livequery optimization",
+      "Funded real-entry/unique-branch road links",
+      "Normal daily unfinished bridge completion",
+      "Twelve accepted Tailor/Inn/Library PNG andnine actual full-page flows"
     ],
-    "verification": "Six formal fullpage entry/payment/save390 flows; fouractual43/1419 dense-stream day models/RNG exact; prototype Chrome measurement. Completecurrentgates/newnaturals/public pending.",
-    "scopeLimit": "No wholeproduct completion; publicmain261bab1v30 pendingremainingChrome",
+    "verification": "Targeted passed; complete current source/natural/public pending",
+    "scopeLimit": "Deadline scope only; other whole-product goals retained and paused by user",
     "baseCommit": "758d136f67ef73270fbfd9a9a5d5f35fbacf87fc"
   },
   "artConversation": "01a2619c-4768-7942-aeef-4daf1301f760",
@@ -938,7 +938,7 @@
     "correctWorkerBuild": "success",
     "verifiedRuntimeAndPNG": 62
   },
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-14",
   "proposals": [
     {
       "id": "future_letters",
@@ -1013,8 +1013,8 @@
     "allCompleteGate": "python3 tools/check-product-goals.py --require-complete",
     "evidenceReuse": "reuse unchanged verified source; rerun affected or failed scopes",
     "deferredFileSection": "PRODUCT_GOALS.md D01-D04",
-    "lastFullReviewDate": "2026-12-13",
-    "setupScope": "v31partial;8recordedscope accepted/11open;G13 current source pending"
+    "lastFullReviewDate": "2026-12-14",
+    "setupScope": "Deadline release;7recordedscope accepted/12open;G13/G16 current source pending"
   },
   "activeArtReview": {
     "status": "Tailor/Inn8formal passed,LibraryEast accepted candidate/West receivedpending",
@@ -1056,5 +1056,11 @@
   },
   "nextBatch": {
     "status": "Currentisolatedv31 inprogress; no furtherbatch completion claim"
+  },
+  "deadlineScope": {
+    "recordedAt": "2026-12-14T00:03:26.763912+08:00",
+    "userInstruction": "已經要截止了，先完成重要部分，其餘比較不重要的先不要用",
+    "details": "DELIVERY_SCOPE.md",
+    "resumeOtherGoalsOnlyOnUserRequest": true
   }
 }

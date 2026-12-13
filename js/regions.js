@@ -437,11 +437,26 @@ function pioneerLanding(bank,occupied){
  for(const lot of lots.slice(0,12)){const route=sparseRoute(bank,lot.door,lot.blocked);if(route&&route.every(pioneerRoadAllowed))return {home:lot.home,route,landCells:Math.min(256,seen.size)}}
  return null;
 }
-function planPioneerLink(){
+function unfinishedBridgeCoasts(){
+ const bridges=targets('bridge');if(!bridges.length)return [];
+ const reachable=reachableTiles(),coasts=[];
+ for(const p of bridges){
+  if(cityAt(p.x,p.y)!==activeCity||!reachable[p.y*W+p.x]||!walk(p.x,p.y))continue;
+  const axis=at(p.x,p.y).bridgeAxis;
+  for(const [dx,dy]of moves){
+   if(axis&&(axis==='horizontal')!==!!dx)continue;
+   const back={x:p.x-dx,y:p.y-dy},front={x:p.x+dx,y:p.y+dy};
+   if(inside(back.x,back.y)&&isRoad(at(back.x,back.y).type)&&inside(front.x,front.y)&&at(front.x,front.y).type==='water')coasts.push({...p,dx,dy});
+  }
+ }
+ return coasts;
+}
+function planPioneerLink(preferredCoasts=null,completion=false){
  const city=cities[activeCity],state=pioneering(city),reachable=reachableTiles(),coasts=[],layout=constructionLayout();
- const span=Math.floor((wood-pioneerCosts.reserve-pioneerCosts.house)/pioneerCosts.bridge);if(span<1)return null;
+ const preferred=preferredCoasts?new Set(preferredCoasts.map(p=>p.x+','+p.y+':'+p.dx+','+p.dy)):null;
+ const span=Math.floor((wood-pioneerCosts.reserve-(completion?0:pioneerCosts.house))/pioneerCosts.bridge);if(span<1)return null;
  for(const p of layout.cells())if(walk(p.x,p.y)&&reachable[p.y*W+p.x]&&pioneerRoadAllowed(p))for(const [dx,dy]of moves){
-  if(inside(p.x+dx,p.y+dy)&&at(p.x+dx,p.y+dy).type==='water')coasts.push({...p,dx,dy});
+  if(inside(p.x+dx,p.y+dy)&&at(p.x+dx,p.y+dy).type==='water'&&(!preferred||preferred.has(p.x+','+p.y+':'+dx+','+dy)))coasts.push({...p,dx,dy});
  }
  if(!coasts.length){state.status='附近沒有尚待跨越的水岸';return null}
  const resume=state.probe?coasts.findIndex(p=>p.x===state.probe.x&&p.y===state.probe.y&&p.dx===state.probe.dx&&p.dy===state.probe.dy):-1;
@@ -457,35 +472,40 @@ function planPioneerLink(){
   delete state.probe;
   checked++;
   if(!length||length>span||!inside(x,y)||!walk(x,y)||reachable[y*W+x]||cityAt(x,y)!==activeCity)continue;
-  const landing=pioneerLanding({x,y},occupied);if(!landing)continue;
+  // Traffic may reach a narrow bank before there is room for a complete
+  // bridgehead house. Housing remains a separate, fully funded project.
+  const landing=completion?(urbanRoadAllowed(x,y)?{home:null,route:[{x,y}]}:null):pioneerLanding({x,y},occupied);if(!landing)continue;
   const roots=[...roads].sort((a,b)=>Math.abs(a.x-coast.x)+Math.abs(a.y-coast.y)-Math.abs(b.x-coast.x)-Math.abs(b.y-coast.y)).slice(0,3);
   for(const root of roots){
    const access=routeBetween(root,coast);if(!access||!access.every(pioneerRoadAllowed))continue;
    const newRoads=new Map();for(const p of [...access,...landing.route])if(!isRoad(at(p.x,p.y).type))newRoads.set(p.y*W+p.x,p);
-   const cost=pioneerCosts.house+length*pioneerCosts.bridge+newRoads.size*pioneerCosts.road;
+   const cost=(completion?0:pioneerCosts.house)+length*pioneerCosts.bridge+newRoads.size*pioneerCosts.road;
    const score=cost+Math.abs(coast.x-city.x)+Math.abs(coast.y-city.y);
-   if(cost+pioneerCosts.reserve<=wood&&(!best||score<best.score))best={coast,water:Array.from({length},(_,i)=>({x:coast.x+coast.dx*(i+1),y:coast.y+coast.dy*(i+1)})),landing,roads:[...newRoads.values()],cost,score};
+   if(cost+pioneerCosts.reserve<=wood&&(!best||score<best.score))best={coast,water:Array.from({length},(_,i)=>({x:coast.x+coast.dx*(i+1),y:coast.y+coast.dy*(i+1)})),landing,roads:[...newRoads.values()],cost,score,completion};
    break;
   }
  }
  state.coastCursor=(state.coastCursor+checked)%coasts.length;
- state.status=best?'已找到可定居對岸與完整付費通路':'持續勘查對岸空間與可負擔的通路';
+ state.status=best?(completion?'已找到既有橋梁的完整付費落岸通路':'已找到可定居對岸與完整付費通路'):'持續勘查對岸空間與可負擔的通路';
  return best;
 }
 function buildPioneerLink(plan){
  if(!plan||wood<plan.cost+pioneerCosts.reserve)return false;
- const occupied=occupiedCells(),home=plan.landing.home,houseCells=buildingCells(home.x,home.y,2);
- if(!residentialLot(home.x,home.y,2,activeCity,occupied,true)||!plan.water.every(p=>at(p.x,p.y).type==='water')||
-  !plan.roads.every(p=>pioneerRoadAllowed(p)&&!houseCells.some(q=>sameHome(p,q))))return false;
+ const occupied=occupiedCells(),home=plan.landing.home,houseCells=home?buildingCells(home.x,home.y,2):[];
+ if((home?!residentialLot(home.x,home.y,2,activeCity,occupied,true):!plan.completion||!plan.landing.route.every(p=>walk(p.x,p.y)&&urbanRoadAllowed(p.x,p.y)))||!plan.water.every(p=>at(p.x,p.y).type==='water')||
+  !plan.roads.every(p=>(plan.completion?walk(p.x,p.y)&&urbanRoadAllowed(p.x,p.y):pioneerRoadAllowed(p))&&!houseCells.some(q=>sameHome(p,q))))return false;
  wood-=plan.cost;
  for(const p of plan.roads)Object.assign(at(p.x,p.y),{type:'road',city:activeCity});
  for(const p of plan.water)Object.assign(at(p.x,p.y),{type:'bridge',bridgeAxis:plan.coast.dx?'horizontal':'vertical',city:activeCity});
  for(const p of houseCells){const t=at(p.x,p.y);if(forestry.plots[t.forestPlot])releaseForestPlot(forestry.plots[t.forestPlot]);if(t.type==='tree')t.type='grass'}
- placeBuilding(home.x,home.y,activeCity,'house',1);at(home.x,home.y).plannedSize=2;
- const state=pioneering(cities[activeCity]);delete state.probe;state.lastBuiltAt=time;state.bridgeTiles+=plan.water.length;state.roadsBuilt+=plan.roads.length;state.homesBuilt++;state.woodSpent+=plan.cost;
- state.lastLanding={x:home.x,y:home.y};state.status='已建跨水橋與橋頭住宅，等待居民沿通路移居';
+ if(home){placeBuilding(home.x,home.y,activeCity,'house',1);at(home.x,home.y).plannedSize=2}
+ const state=pioneering(cities[activeCity]);delete state.probe;state.lastBuiltAt=time;state.bridgeTiles+=plan.water.length;state.roadsBuilt+=plan.roads.length;state.homesBuilt+=home?1:0;state.woodSpent+=plan.cost;
+ const landing=home||plan.landing.route[plan.landing.route.length-1];
+ state.lastLanding={x:landing.x,y:landing.y};state.status=home?'已建跨水橋與橋頭住宅，等待居民沿通路移居':'已補齊既有橋梁，居民可沿通路往返對岸';
  if(cities[activeCity].growth)cities[activeCity].growth.roadsBuilt+=plan.roads.length+plan.water.length;
- urbanRegisterBuilding('house',home,[...plan.roads,...plan.water]);if(cities[activeCity].urbanPlan)GenesisUrban.record(cities[activeCity].urbanPlan,time,'bridge',home,'跨水橋頭住宅與'+plan.water.length+'格橋梁落成');invalidate();note(cities[activeCity].name+' 建起 '+plan.water.length+' 格跨水橋與橋頭住宅，使用 '+plan.cost+' 木材');recordMajorEvent('bridge','bridge:'+activeCity+':'+time+':'+home.x+','+home.y,activeCity,'跨水橋與橋頭住宅落成，連接 '+plan.water.length+' 格水面，實付 '+plan.cost+' 木材。',home);return true;
+ if(home)urbanRegisterBuilding('house',home,[...plan.roads,...plan.water]);
+ const work=home?'跨水橋與橋頭住宅落成':'既有橋梁補成完整落岸通路';
+ if(cities[activeCity].urbanPlan)GenesisUrban.record(cities[activeCity].urbanPlan,time,'bridge',landing,work+'，新增'+plan.water.length+'格橋梁');invalidate();note(cities[activeCity].name+' '+work+'，使用 '+plan.cost+' 木材');recordMajorEvent('bridge','bridge:'+activeCity+':'+time+':'+landing.x+','+landing.y,activeCity,work+'，連接 '+plan.water.length+' 格水面，實付 '+plan.cost+' 木材。',landing);return true;
 }
 function developPioneerLinks(){
  syncCity();
@@ -494,6 +514,8 @@ function developPioneerLinks(){
   const state=pioneering(city);if(time-state.lastSurveyAt<144||time-state.lastBuiltAt<7*144)continue;
   state.lastSurveyAt=time;
   if(city.food<4*(residents.length+1)){state.status='等待足夠糧食支援拓殖';continue}
+  const completed=withCity(city.id,()=>{const unfinished=unfinishedBridgeCoasts();return unfinished.length?buildPioneerLink(planPioneerLink(unfinished,true)):false});
+  if(completed)return true;
   if(city.wood<pioneerCosts.house+pioneerCosts.reserve+pioneerCosts.bridge){state.status='等待橋梁、住宅與保留建材';continue}
   const built=withCity(city.id,()=>{
    if(housingCapacity()>residents.length+Math.max(8,Math.ceil(residents.length*.15))&&wood>=residents.length){state.status='現有土地與木材供應充足';return false}
