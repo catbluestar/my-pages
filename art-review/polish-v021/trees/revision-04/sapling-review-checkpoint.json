@@ -1,0 +1,84 @@
+{
+  "schema": "GENESIS-tree-sapling-representative-v1",
+  "assetId": "tree-sapling",
+  "species": "broadleaf",
+  "stage": "sapling",
+  "snow": false,
+  "status": "ART_REPRESENTATIVE_PENDING_ENGINEERING",
+  "anchor": [
+    32,
+    96
+  ],
+  "footPoint": [
+    32,
+    89
+  ],
+  "coordinateSystem": "Zero-based [x,y] from PNG top-left. Anchor is canvas bottom-center; bbox upper bounds exclusive.",
+  "groundPlacement": "根頸 [32,89] 是可見對地點，根尖延伸到 y=91。用此腳點驗證與成熟樹同一地面位置，保留原畫布錨點。",
+  "imageGenReference": {
+    "path": "assets/terrain/tree-original.png",
+    "ref": "758d136",
+    "size": [
+      64,
+      96
+    ],
+    "mode": "P",
+    "frames": 1,
+    "bytes": 3194,
+    "sha256": "181c43a5bd20dafe5c4894df420cce9660400e86d3dad958ccfe879d8b2c5e8b",
+    "gitBlob": "4d459cd1e46a05d087bef9707dbff46366536014"
+  },
+  "native": {
+    "path": "art-review/polish-v021/trees/revision-04/tree-sapling.png",
+    "size": [
+      64,
+      96
+    ],
+    "mode": "RGBA",
+    "frames": 1,
+    "bytes": 2209,
+    "sha256": "0e885bd0769320a692e3d5a89a680722c226aaf926c8d6d8944f2c097192eb76",
+    "gitBlob": "15677338e6f65bf98c67781252935c1f86d47eb9",
+    "alphaBBoxExclusive": [
+      21,
+      54,
+      46,
+      92
+    ],
+    "transparentMarginsLeftTopRightBottom": [
+      21,
+      54,
+      18,
+      4
+    ]
+  },
+  "imageGenOriginal": {
+    "path": "art-review/polish-v021/trees/revision-04/source/tree-sapling-imagegen-original.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "frames": 1,
+    "bytes": 1301213,
+    "sha256": "2a3cd5a2f475113156b059ab5d9dec7113820c9c3ad8df6829143cf73feb98df",
+    "gitBlob": "a062ecb081eaccc36167136dd6847499542408d7",
+    "alpha8BBoxExclusive": [
+      225,
+      258,
+      768,
+      1097
+    ]
+  },
+  "visualReview": "目視完整原稿及64×96原生PNG。幼苗有25×38輪廓，葉叢小且枝杈之間有空隙，可看見細彎枝幹與完整根鬚。黃綠受光、橄欖綠陰面與暖棕樹皮承接成熟闊葉樹。原生無雪、外部底座或分離道具。",
+  "preparation": "Full ImageGen original preserved byte-for-byte. Native only: clear alpha 1–7, crop remaining alpha, fit proportionally to height 38 using Lanczos and place at (21,54) to align root collar to x=32.",
+  "continuation": {
+    "next": "等工程以整張圖驗證對地、小尺度輪廓及成熟樹家族色調，再做餘下七張。",
+    "pending": [
+      "tree-young",
+      "pine-sapling",
+      "pine-young",
+      "四張有雪幼樹"
+    ]
+  }
+}
