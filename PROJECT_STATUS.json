@@ -3,19 +3,21 @@
   "objective": "使用者因期末截止於2026-12-14縮小本輪：完成已在收尾的效能、付費斷橋連接、真入口道路及已驗門面，守住降臨操作、交易、存檔與自然人口；其餘新功能及美術細修暫停。未完成總目標保留，不冒稱全部成品完成。",
   "authorizedAt": "2026-11-25T11:02:44.476156+08:00",
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
-  "status": "active_critical_fix",
+  "status": "paused_by_deadline",
   "currentBatch": {
     "id": "v0.31.1-save-safety",
-    "status": "local_passed_public_pending",
+    "status": "complete",
     "baseCommit": "53ce85ae4c42508e8918412452fb483db618c00c",
     "scope": [
       "Protected prior-world autosave",
       "Readonly recovery/namedfork/export",
       "Atomic failure/cross-tab guards andaffected regression"
     ],
-    "evidence": "validation/save-safety-v0311.json",
+    "evidence": "validation/save-safety-v0311-public.json",
     "scopeLimit": "Important storage fix only; remaining content/longmodels paused",
-    "checkpoint": "checkpoints/2026-12-14-012717-v0311-save-safety-local-passed.json"
+    "checkpoint": "checkpoints/2026-12-14-013322-v0311-save-safety-public-accepted.json",
+    "featureCommit": "7ca358f1954572acb36989133a2d4458de6db480",
+    "completionScope": "Important save-safety fix only; remaining11goals and extended simulations paused"
   },
   "artConversation": "01a2619c-4768-7942-aeef-4daf1301f760",
   "items": [
@@ -277,7 +279,7 @@
     "生產／經濟變更要新跑三seed10/35/60及120天；瀏覽器耐久另驗不混稱",
     "無任意人口上限，不重做整個遊戲"
   ],
-  "latestFeatureCommit": "b8becdb2847201fef6fa903146389b9dc3f2f669",
+  "latestFeatureCommit": "7ca358f1954572acb36989133a2d4458de6db480",
   "publicUrl": "https://genesis.catbluestar0416.workers.dev/",
   "completionScope": "2026-11-25 accepted seven-group backlog, including recorded performance limits; not a claim that all future v1.0 ideas are finished.",
   "followUps": [
@@ -917,22 +919,37 @@
     }
   ],
   "priorBatchCompletedAt": "2026-11-30T16:33:33.023868+08:00",
-  "overallQualityStatus": "原功能批次已驗收；v1.0整體視覺、操作與自然長期發展品質尚未完成，不提供虛構完成百分比。",
-  "goalReview": "PRODUCT_GOALS.md",
+  "overallQualityStatus": "in_progress_remaining_goals_paused",
+  "goalReview": {
+    "recordedAt": "2026-12-14T01:33:22.127779+08:00",
+    "all19Reviewed": true,
+    "acceptedWithinRecordedScope": 8,
+    "openGoalIds": [
+      "G01",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G10",
+      "G11",
+      "G12",
+      "G13",
+      "G14"
+    ],
+    "wholeProjectComplete": false
+  },
   "goalReviewScope": "2026-12-05唯讀核對本串／保存設計／main449a82f及正式站24來源；新43人村莊與真1420人舊城實景。區分已實作、品質差距、待驗與明確暫緩案，不虛構完成百分比。",
   "publicVerification": {
-    "status": "passed v0.31 important scope",
-    "commit": "317d994c269440776a796ecddbebff10f12d044e",
-    "url": "https://genesis.catbluestar0416.workers.dev/",
-    "evidence": "validation/town-life-v031-public.json",
-    "runtimeSHA256Files": 24,
-    "directionalPNG": 40,
-    "preservedPNG": 10,
-    "chromePrograms": 14,
-    "correctWorkerBuild": "success",
-    "verifiedRuntimeAndPNG": 74
+    "version": "0.31.1",
+    "status": "passed",
+    "featureCommit": "7ca358f1954572acb36989133a2d4458de6db480",
+    "correctWorker": "https://dash.cloudflare.com/fccd09f0b33eded5ce05dbcb1f6984e4/workers/services/view/genesis/production/builds/ca8a074f-b334-4310-8a02-39c90e064265",
+    "runtimeAndPNGHashCount": 74,
+    "focusedChromeCount": 7,
+    "evidence": "validation/save-safety-v0311-public.json"
   },
-  "updatedAt": "2026-12-14T01:27:17.037893+08:00",
+  "updatedAt": "2026-12-14T01:33:22.127779+08:00",
   "proposals": [
     {
       "id": "future_letters",

@@ -865,3 +865,5 @@ NPC實際市集糧食採買／即食、依價格與距離選擇；玩家以真�
 - 執行期save generation分辨新世界／讀回，同世界擴圖／密集轉串流不誤洗備份；雙分頁不同seed保留被取代世界。
 - UI說明保護欄讀回後命名另存／匯出，拒絕儲存與匯入覆寫；保護欄不做離線結算。儲存中拒絕建立新世界。
 - 12程式／11本機Chrome及四完整日精確等價通過，來源24／PNG331／測試163凍結。原index／部署／PNG／經濟人口規則不變；完整來源證據與限制見validation/save-safety-v0311.json。正式站驗證待補，非全部成品完成。
+
+2026-12-14 v0.31.1正式交付：功能[7ca358f](https://github.com/catbluestar/my-pages/commit/7ca358f1954572acb36989133a2d4458de6db480)已main及正確genesisWorker成功；74完整來源／PNG、七重要公開Chrome全部通過，12程式／11本機Chrome及四完整日模型等價另過。原331PNG／index／部署保持。見[公開收據](validation/save-safety-v0311-public.json)。本批完成，其餘11成品目標及延伸長測按截止指示暫停，不把存檔修正當成全遊戲完成。

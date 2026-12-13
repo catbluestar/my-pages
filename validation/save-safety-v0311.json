@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "version": "0.31.1",
-  "recordedAt": "2026-12-14T01:27:17.037893+08:00",
-  "status": "local_passed_public_pending",
+  "recordedAt": "2026-12-14T01:33:22.127779+08:00",
+  "status": "accepted_critical_scope",
   "baseCommit": "53ce85ae4c42508e8918412452fb483db618c00c",
   "scope": "Important storage/recovery-only patch; four runtime files changed; no new art or simulation rules.",
   "sourceSHA256": {
@@ -846,5 +846,49 @@
       "sha256": "8de48b450a2786ac252a738bd33c65950ce826cd199e394f7398914863d44068",
       "reviewed": "visible readable recovery controls, clear readonly notice; 390px no horizontal crop"
     }
-  ]
+  ],
+  "publishedFeatureCommit": "7ca358f1954572acb36989133a2d4458de6db480",
+  "publicEvidence": "validation/save-safety-v0311-public.json",
+  "changeAudit": {
+    "newTests": [
+      "tests/save-recovery-browser.cjs",
+      "tests/save-safety-integration.cjs",
+      "tests/storage-recovery.test.js"
+    ],
+    "existingTestsOnlyVersionChanged": [
+      "tests/agriculture-browser.cjs",
+      "tests/agriculture-integration.cjs",
+      "tests/chimney-smoke-browser.cjs",
+      "tests/chronicle-jump-browser.cjs",
+      "tests/citizen-observation-browser.cjs",
+      "tests/clinic-frontages-browser.cjs",
+      "tests/construction-slices-browser.cjs",
+      "tests/education-browser.cjs",
+      "tests/epidemic-balance-browser.cjs",
+      "tests/hotpath-browser.cjs",
+      "tests/inn-frontages-browser.cjs",
+      "tests/library-frontages-browser.cjs",
+      "tests/market-frontage-browser.cjs",
+      "tests/natural-1000-browser.cjs",
+      "tests/player-controls-browser.cjs",
+      "tests/player-life-journey-browser.cjs",
+      "tests/public-care-browser.cjs",
+      "tests/school-frontages-browser.cjs",
+      "tests/shop-practice-browser.cjs",
+      "tests/shop-supply-browser.cjs",
+      "tests/smith-frontages-browser.cjs",
+      "tests/tailor-frontages-browser.cjs",
+      "tests/unfinished-bridge-browser.cjs",
+      "tests/village-guide-browser.cjs",
+      "tests/village-integration.cjs"
+    ],
+    "reviewToolsPathsRebased": [
+      "tools/review-normal-life.cjs",
+      "tools/review-river-town.cjs",
+      "tools/review-shop-search.cjs",
+      "tools/review-world-impact.cjs"
+    ],
+    "existingTestAssertionsUnchanged": true,
+    "note": "Initial audit assumed28 version-only tests; actual25 tests plus four review tools. No source/test edits were made during audit."
+  }
 }

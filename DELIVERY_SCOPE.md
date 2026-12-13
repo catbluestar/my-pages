@@ -17,3 +17,5 @@
 交件結果：v0.31重要功能已正式部署，72Node／55本機Chrome／8Python、139日全新自然及Chrome120日通過；其餘多種子／季節延伸長測待續；74正式來源PNG與14重要公開流程通過。完整證據validation/town-life-v031.json。其餘開發現已暫停，等使用者指定再恢復。
 
 2026-12-14追加重要修正：v0.31.1只處理上一世界自動存檔保護、唯讀備份讀回／另存／匯出與資料庫失敗／多分頁驗證，不重啟新美術、科技或街坊。
+
+2026-12-14 v0.31.1正式交付：功能[7ca358f](https://github.com/catbluestar/my-pages/commit/7ca358f1954572acb36989133a2d4458de6db480)已main及正確genesisWorker成功；74完整來源／PNG、七重要公開Chrome全部通過，12程式／11本機Chrome及四完整日模型等價另過。原331PNG／index／部署保持。見[公開收據](validation/save-safety-v0311-public.json)。本批完成，其餘11成品目標及延伸長測按截止指示暫停，不把存檔修正當成全遊戲完成。
