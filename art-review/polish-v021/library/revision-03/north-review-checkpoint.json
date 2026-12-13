@@ -1,0 +1,179 @@
+{
+  "schema": "GENESIS-library-north-representative-v1",
+  "status": "ART_REPRESENTATIVE_PENDING_ENGINEERING",
+  "orientation": "north",
+  "entryOffset": [
+    0,
+    -1
+  ],
+  "coordinateSystem": "Zero-based PNG-local [x,y]. Anchor on canvas edge; bbox upper bounds exclusive.",
+  "imageGenReference": {
+    "direction": "west",
+    "path": "art-review/polish-v021/library/revision-02/library-west.png",
+    "ref": "05694822cb87203f6b99e9dbec05080591cb7ee3",
+    "size": [
+      128,
+      128
+    ],
+    "gitBlob": "1f0c2a78d1b9b1fb3114b4da9dbaeecdaaa5b80f",
+    "sha256": "8bb31e3e79002e138248bafa0b1b0d4ac3e6352d6edac5859c808078ca1cc2d6"
+  },
+  "assets": [
+    {
+      "role": "body",
+      "native": {
+        "path": "art-review/polish-v021/library/revision-03/library-north.png",
+        "size": [
+          128,
+          128
+        ],
+        "mode": "RGBA",
+        "bytes": 29500,
+        "sha256": "55186319613a8841f4af107231b74c371a143740d39a476907f85c1befa8ebe8",
+        "gitBlob": "c70abe24d39e0dccc24aad25bc656203402e0bd1",
+        "alphaBBoxExclusive": [
+          4,
+          22,
+          124,
+          124
+        ],
+        "transparentMarginsLeftTopRightBottom": [
+          4,
+          22,
+          4,
+          4
+        ]
+      },
+      "source": {
+        "path": "art-review/polish-v021/library/revision-03/source/library-north-imagegen-original.png",
+        "size": [
+          1374,
+          1145
+        ],
+        "mode": "RGBA",
+        "bytes": 1448997,
+        "sha256": "99b41138b1da85c522ad975c0405eeb7d8cf4d4785b408d11441abeb70140840",
+        "gitBlob": "5a532293162052b00532ab5f0e67e8f45d6a0da4",
+        "alpha8BBoxExclusive": [
+          164,
+          141,
+          1211,
+          1030
+        ]
+      }
+    },
+    {
+      "role": "rearPorch",
+      "native": {
+        "path": "art-review/polish-v021/library/revision-03/library-north-rear-porch.png",
+        "size": [
+          128,
+          128
+        ],
+        "mode": "RGBA",
+        "bytes": 5107,
+        "sha256": "ceb645ca6375054536c033bf87a9218e8a11f5ccabee1f59fdedc2819d5d5765",
+        "gitBlob": "285f11c2894c93f8d582dcc6576b1374e8d1cfe1",
+        "alphaBBoxExclusive": [
+          42,
+          84,
+          85,
+          124
+        ],
+        "transparentMarginsLeftTopRightBottom": [
+          42,
+          84,
+          43,
+          4
+        ]
+      },
+      "source": {
+        "path": "art-review/polish-v021/library/revision-03/source/library-north-rear-porch-imagegen-original.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "bytes": 501131,
+        "sha256": "c0d5438242aac60ac52d424f4997f8a19de47f0fc913afcbb800c47fc502db14",
+        "gitBlob": "14ae02a2db9594de90ed9af9ef9252a1a9c3b677",
+        "alpha8BBoxExclusive": [
+          331,
+          614,
+          900,
+          1146
+        ]
+      }
+    }
+  ],
+  "body": {
+    "anchor": [
+      64,
+      128
+    ],
+    "doorPoint": null,
+    "doorThresholdPoint": null,
+    "doorStepPoint": null,
+    "windowPoints": [
+      [
+        85,
+        49
+      ],
+      [
+        16,
+        87
+      ],
+      [
+        29,
+        86
+      ],
+      [
+        56,
+        84
+      ],
+      [
+        92,
+        84
+      ]
+    ],
+    "windowLocationNotes": [
+      "山牆藍窗",
+      "左回牆外側窄窗",
+      "左回牆內側窄窗",
+      "背牆左拱形書窗",
+      "背牆右拱形書窗"
+    ],
+    "chimneyMouth": null,
+    "visualReview": "完整目視原稿及原生圖。藍灰瓦、書形牌、藤蔓、木石背牆及拱形書窗完整，五個玻璃點在玻璃區；窗下有連續石基，無可走入門洞。輪廓120×102。"
+  },
+  "rearLayer": {
+    "anchor": [
+      64,
+      128
+    ],
+    "doorPoint": [
+      62,
+      107
+    ],
+    "doorThresholdPoint": [
+      62,
+      114
+    ],
+    "doorStepPoint": [
+      61,
+      122
+    ],
+    "windowPoints": [],
+    "chimneyMouth": null,
+    "drawOrderSuggestion": [
+      "rearPorch",
+      "resident",
+      "body"
+    ],
+    "visualReview": "43×40完整獨立低門廊，有瓦棚、雙柱、石拱、木門檻及兩級石階。工程安排在屋頂後，實景遮擋與對位待驗。"
+  },
+  "preparation": "ImageGen originals preserved byte-for-byte. Native derivatives clear alpha 1–7, crop remaining alpha, fit proportionally with Lanczos to 120×102 and 43×40, center horizontally and align bottom to y=123.",
+  "continuation": {
+    "next": "先等圖書館北向實景量體、後門廊遮擋、門階對位及閱讀流程驗收。"
+  }
+}
