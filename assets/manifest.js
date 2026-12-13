@@ -249,6 +249,30 @@ artManifest.buildings['smith-north-original']=artFile('P','assets/buildings/smit
 receivedArtFiles.add('assets/buildings/smith-north-rear-porch.png');
 artManifest.buildings['smith-north-porch']=artFile('P','assets/buildings/smith-north-rear-porch.png',128,128,1,1,{"enabled":true,"qualityAccepted":true,"doorPoint":[62,107],"doorThresholdPoint":[61,116],"doorStepPoint":[60,122],"windowPoints":[],"chimneyPoint":null,"anchorX":64,"anchorY":128,"standalone":true,"safeInset":4,"reviewStructure":"complete-smith-rear-entry"});
 
+
+// Tailor: whole original/native and actual entrance rehearsal accepted.
+// Source bytes stay unchanged; final formal reload/release gates remain required.
+receivedArtFiles.add('assets/buildings/tailor-east.png');
+artManifest.buildings['tailor-east-original']=artFile('Q','assets/buildings/tailor-east.png',128,128,1,1,{"enabled":true,"qualityAccepted":true,"doorPoint":[87,104],"doorThresholdPoint":[85,113],"doorStepPoint":[81,121],"windowPoints":[[42,64],[92,64]],"chimneyPoint":null,"anchorX":64,"anchorY":128,"standalone":true,"safeInset":4,"reviewStructure":"complete-tailor-east-body","facade":"east","entryOffset":[1,0]});
+receivedArtFiles.add('assets/buildings/tailor-west.png');
+artManifest.buildings['tailor-west-original']=artFile('Q','assets/buildings/tailor-west.png',128,128,1,1,{"enabled":true,"qualityAccepted":true,"doorPoint":[39,105],"doorThresholdPoint":[39,112],"doorStepPoint":[39,121],"windowPoints":[[18,95],[41,62],[93,61]],"chimneyPoint":null,"anchorX":64,"anchorY":128,"standalone":true,"safeInset":4,"reviewStructure":"complete-tailor-west-body","facade":"west","entryOffset":[-1,0]});
+receivedArtFiles.add('assets/buildings/tailor-north.png');
+artManifest.buildings['tailor-north-original']=artFile('Q','assets/buildings/tailor-north.png',128,128,1,1,{"enabled":true,"qualityAccepted":true,"doorPoint":null,"doorThresholdPoint":null,"doorStepPoint":null,"windowPoints":[[41,64],[90,65],[32,93],[43,93],[71,91],[96,92],[109,86]],"chimneyPoint":null,"anchorX":64,"anchorY":128,"standalone":true,"safeInset":4,"reviewStructure":"complete-tailor-north-body","facade":"north","entryOffset":[0,-1],"rearLayer":{"id":"tailor-north-porch","offset":[-0.078125,-0.5]}});
+receivedArtFiles.add('assets/buildings/tailor-north-rear-porch.png');
+artManifest.buildings['tailor-north-porch']=artFile('Q','assets/buildings/tailor-north-rear-porch.png',128,128,1,1,{"enabled":true,"qualityAccepted":true,"doorPoint":[69,105],"doorThresholdPoint":[69,113],"doorStepPoint":[65,121],"windowPoints":[],"chimneyPoint":null,"anchorX":64,"anchorY":128,"standalone":true,"safeInset":4,"reviewStructure":"complete-tailor-rear-entry"});
+
+
+// Inn: whole original/native and actual entrance rehearsal accepted.
+// Source bytes stay unchanged; final formal reload/release gates remain required.
+receivedArtFiles.add('assets/buildings/inn-east.png');
+artManifest.buildings['inn-east-original']=artFile('R','assets/buildings/inn-east.png',128,128,1,1,{"enabled":true,"qualityAccepted":true,"doorPoint":[102,100],"doorThresholdPoint":[102,111],"doorStepPoint":[106,119],"windowPoints":[[60,65],[104,64],[43,98],[67,99]],"chimneyPoint":null,"anchorX":64,"anchorY":128,"standalone":true,"safeInset":4,"reviewStructure":"complete-inn-east-body","facade":"east","entryOffset":[1,0]});
+receivedArtFiles.add('assets/buildings/inn-west.png');
+artManifest.buildings['inn-west-original']=artFile('R','assets/buildings/inn-west.png',128,128,1,1,{"enabled":true,"qualityAccepted":true,"doorPoint":[25,103],"doorThresholdPoint":[25,111],"doorStepPoint":[22,117],"windowPoints":[[24,66],[80,68],[68,97],[91,95]],"chimneyPoint":null,"anchorX":64,"anchorY":128,"standalone":true,"safeInset":4,"reviewStructure":"complete-inn-west-body","facade":"west","entryOffset":[-1,0]});
+receivedArtFiles.add('assets/buildings/inn-north.png');
+artManifest.buildings['inn-north-original']=artFile('R','assets/buildings/inn-north.png',128,128,1,1,{"enabled":true,"qualityAccepted":true,"doorPoint":null,"doorThresholdPoint":null,"doorStepPoint":null,"windowPoints":[[41,67],[102,66],[30,94],[53,96],[84,95],[104,92]],"chimneyPoint":null,"anchorX":64,"anchorY":128,"standalone":true,"safeInset":4,"reviewStructure":"complete-inn-north-body","facade":"north","entryOffset":[0,-1],"rearLayer":{"id":"inn-north-porch","offset":[0,-0.5]}});
+receivedArtFiles.add('assets/buildings/inn-north-rear-porch.png');
+artManifest.buildings['inn-north-porch']=artFile('R','assets/buildings/inn-north-rear-porch.png',128,128,1,1,{"enabled":true,"qualityAccepted":true,"doorPoint":[64,106],"doorThresholdPoint":[65,115],"doorStepPoint":[67,121],"windowPoints":[],"chimneyPoint":null,"anchorX":64,"anchorY":128,"standalone":true,"safeInset":4,"reviewStructure":"complete-inn-rear-entry"});
+
 const artSpecs=[];window.GENESIS_ART_FILES=artSpecs;
 for(const [group,entries] of Object.entries(artManifest))for(const [id,d] of Object.entries(entries))if(d.batch){
   let file=artSpecs.find(f=>f.path===d.src);

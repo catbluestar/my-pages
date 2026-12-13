@@ -506,13 +506,21 @@ function retire(n){if(n.shop&&shops[n.shop])shops[n.shop].owner=null;n.shop=null
 
 function lifeCycle(){if(time%144!==0)return;for(const n of npcs){if(time-(n.ageTick??n.born)>=432){n.age++;n.ageTick=time;if(n.age===18){n.job=n.baseJob;note(n.name+' 成年，開始工作')}if(n.age===65)retire(n)}if(n.age>=n.lifespan||n.health<=0){if(n.shop&&shops[n.shop])shops[n.shop].owner=null;census.departures++;if((n.city||'capital')==='capital')treasury+=n.money;else if(cities[n.city])cities[n.city].treasury+=n.money;n.departed=true;if(selected===n)selected=null;note(n.name+' 已離世')}}npcs=npcs.filter(n=>!n.departed);npcIndex.clear();for(const n of npcs)npcIndex.set(n.id,n);let byHome=new Map();for(const n of npcs){let k=n.home?n.home.y*W+n.home.x:-1;if(k<0)continue;if(!byHome.has(k))byHome.set(k,[]);byHome.get(k).push(n)}for(const group of byHome.values())for(let i=0;i<group.length;i++){let n=group[i],other=group[(i+1)%group.length];if(other!==n){if(n.friend===other.id)n.affinity=Math.min(100,n.affinity+5);else{n.friend=other.id;n.affinity=10}}}}
 
-function nearestShop(n,type,key){
- const city=n.city||activeCity;if(city!==activeCity)return withCity(city,()=>nearestShop(n,type,key));
+function nearestShop(n,type,key,quote=false){
+ const city=n.city||activeCity;if(city!==activeCity)return withCity(city,()=>nearestShop(n,type,key,quote));
  const listKey=city+':'+type;let entry=nearestShopLists.get(listKey);
  if(!entry||entry.shops!==shops||entry.tick!==time){const home=cities[city],neighbours=new Set(Object.values(cities).filter(c=>Math.abs(c.x-home.x)+Math.abs(c.y-home.y)<=80).map(c=>c.id));entry={shops,tick:time,ids:ofType(type).filter(id=>neighbours.has(shops[id].city||'capital'))};nearestShopLists.set(listKey,entry)}
- let best=null,score=Infinity;
- for(const id of entry.ids){const sh=shops[id],cost=itemPrice(id,key);if(!shopOpen(id)||!(sh.stock[key]>0)||!workingShopOwner(id)&&!(key==='care'&&clinicianSelfCare(n,id))||n.money<cost&&!(key==='care'&&canUsePublicCare(n,id,cost)))continue;const distance=Math.abs(n.x-sh.x)+Math.abs(n.y-sh.y);if((sh.city||'capital')!==city&&(distance>48||!around(sh).some(p=>reachableTiles()[p.y*W+p.x])))continue;const value=distance+itemPrice(id,key)*2;if(value<score){best=id;score=value}}
- return best;
+ let best=null,bestCost=0,bestDistance=0,score=Infinity;
+ // All quotes and eligibility remain live. Reject an unaffordable purchase
+ // before checking its provider; return this search's own price/distance when
+ // requested, instead of querying the winning shop a second time.
+ for(const id of entry.ids){const sh=shops[id];
+  // Proven lower bounds of the live formula, never cached quotes: market
+  // food >=2; bread base >=3 and factor >=.5 rounds to >=2. Legacy tiny-factor
+  // or free bread and all prepaid care still go through the full live checks.
+  if(n.money<2&&((sh.type||id)==='market'&&key==='food'||key==='bread'&&(sh.priceFactor||1)>=.5))continue;
+  const cost=itemPrice(id,key);if(!shopOpen(id)||!(sh.stock[key]>0)||n.money<cost&&!(key==='care'&&canUsePublicCare(n,id,cost))||!workingShopOwner(id)&&!(key==='care'&&clinicianSelfCare(n,id)))continue;const distance=Math.abs(n.x-sh.x)+Math.abs(n.y-sh.y);if((sh.city||'capital')!==city&&(distance>48||!around(sh).some(p=>reachableTiles()[p.y*W+p.x])))continue;const value=distance+cost*2;if(value<score){best=id;score=value;bestCost=cost;bestDistance=distance}}
+ return quote&&best?{id:best,cost:bestCost,distance:bestDistance}:best;
 }
 
 function nearTile(n,type,test=()=>true){let best=null;for(const [dx,dy] of [[0,0],...moves]){let x=n.x+dx,y=n.y+dy;if(inside(x,y)&&at(x,y).type===type&&cityAt(x,y)===activeCity&&test(at(x,y))&&(!best||y*W+x<best.y*W+best.x))best={x,y}}return best}

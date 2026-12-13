@@ -26,6 +26,24 @@ for(const stream of [false,true]){
  }
  const {run}=scene('river',stream);run('globalThis.urbanProject=urbanHubPlan({x:20,y:12},true);wood=0;globalThis.urbanBefore=JSON.stringify(snapshot())');assert.equal(run('buildUrbanHub(urbanProject)'),false);assert(run('JSON.stringify(snapshot())===urbanBefore'),'insufficient material performs no partial construction');
 }
+// Controlled street fixture, separate from natural-growth acceptance: a real
+// door changes sides and a second shop of the same type needs its own link.
+for(const stream of [false,true]){
+ const {run}=scene('river',stream);
+ run(`buildUrbanHub(urbanHubPlan({x:20,y:12},true));placeBuilding(26,15,'capital','market',1);shops.market={type:'market',city:'capital',x:26,y:15,cash:0,stock:{food:0}};invalidate();while(promoteUrbanMainStreet()){};const h=cities.capital.urbanPlan.hubs[0],streetID='shop:'+h.id+':market',oldStreet=cities.capital.urbanPlan.streets.find(s=>s.id===streetID);if(!oldStreet)throw Error('original funded market street missing');oldStreet.name='舊市集街';const oldStreetDates={knownSince:oldStreet.knownSince,builtAt:oldStreet.builtAt};Object.assign(at(26,16),{type:'rock'});Object.assign(at(27,15),{type:'road',city:'capital',urbanRole:'main'});placeBuilding(41,15,'capital','market',1);shops['market-second']={type:'market',city:'capital',x:41,y:15,cash:0,stock:{food:0}};Object.assign(at(41,16),{type:'rock'});Object.assign(at(42,15),{type:'road',city:'capital',urbanRole:'main'});invalidate();const beforeStreets=snapshot(),beforeWood=wood,paidBefore=cities.capital.urbanPlan.woodSpent,unchangedPeople=JSON.stringify(npcs);`);
+ assert.equal(run('buildingAccess(shops.market).direction'),'east');
+ assert.equal(run("buildingAccess(shops['market-second']).direction"),'east');
+ const funded=run('wood');run('wood=0;globalThis.noStreetBudget=JSON.stringify(snapshot())');assert.equal(run('promoteUrbanMainStreet()'),false);assert.equal(run('JSON.stringify(snapshot())'),run('noStreetBudget'),'no partial path/name/history/material changes without budget');run('wood='+funded);
+ run('for(let i=0;i<8&&promoteUrbanMainStreet();i++){};syncCity()');
+ for(const id of ['market','market-second'])assert(run(`(()=>{const s=cities.capital.urbanPlan.streets.find(s=>s.id==='shop:'+h.id+':${id}'),entry=buildingAccess(shops['${id}']).entry,last=s?.path[s.path.length-1];return !!s&&last.x===entry.x&&last.y===entry.y&&s.path.every(p=>isRoad(at(p.x,p.y).type)&&walk(p.x,p.y))})()`),'each branch links to its actual east door');
+ assert(run("oldStreet.name==='舊市集街'&&oldStreet.knownSince===oldStreetDates.knownSince&&oldStreet.builtAt===oldStreetDates.builtAt"),'existing street identity/name/dates preserved');
+ assert(run('wood===beforeWood-(cities.capital.urbanPlan.woodSpent-paidBefore)'),'actual new paving paid exactly once');
+ assert(run("beforeStreets.world.every((t,i)=>!isRoad(t.type)||isRoad(world[i].type))"),'old roads retained');
+ assert.equal(run('JSON.stringify(npcs)'),run('unchangedPeople'));
+ assert.equal(run('GenesisCommerce.worldCash(snapshot())'),2010);
+ assert(run('GenesisCivilization.validState(snapshot())'));
+ run('globalThis.connectedStreets=snapshot();applySavedRecord({data:connectedStreets})');assert(run("cities.capital.urbanPlan.streets.some(s=>s.id==='shop:'+h.id+':market-second')"),'branch street persists through normal reload');
+}
 // A new subcenter serves a genuinely developed remote residential district.
 {
  const {run}=scene('farming');run('buildUrbanHub(urbanHubPlan({x:20,y:12},true));for(const x of [40,43,46,49]){placeBuilding(x,24,"capital","house",1);at(x,24).plannedSize=2;for(let y=17;y<=25;y++)at(x-1,y).type="road"}for(let i=0;i<8;i++)npcs[i].home={x:[40,43,46,49][i%4],y:24};invalidate();time+=144;wood=1000;food=1000');

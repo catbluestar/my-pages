@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
  const session=await require('./helpers/browser-session.cjs').open({seed:7}),{page}=session,out=process.env.CHRONICLE_SCREENSHOTS||path.resolve('../chronicle-review-v0181/browser');fs.mkdirSync(out,{recursive:true});page.on('dialog',d=>d.accept());
  try{
   await page.evaluate(()=>{paused=true;$('autoSave').checked=false});
-  assert.equal(await page.evaluate(()=>GENESIS_VERSION),'0.30.0');
+  assert.equal(await page.evaluate(()=>GENESIS_VERSION),'0.31.0');
   for(const id of ['majorEventsPanel','majorEventCity','majorEventKind','growthHousing','worldEventPanel','urbanTownPanel'])assert.equal(await page.locator('#'+id).count(),1,'startup creates '+id);
   await page.locator('#tab-cities').click();assert.equal(await page.locator('#majorEventList li').count(),2);
   await page.evaluate(()=>beginWorldEvent('influenza',1,1));await page.locator('#majorEventKind').selectOption('health');assert((await page.locator('#majorEventList').textContent()).includes('流感潮爆發'));

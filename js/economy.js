@@ -324,7 +324,7 @@ function wage(n,v){const amount=Math.min(Math.max(0,treasury-townHallReserve()),
 
 function stock(k,delta=0){if(k==='feed'){const a=GenesisAgriculture.ensureCity(cities[activeCity]);a.feed+=delta;return a.feed}if(k==='food'){food+=delta;return food}if(k==='wood'){wood+=delta;return wood}if(k==='ore'){ore+=delta;return ore}if(k==='fiber'){fiber+=delta;return fiber}return 0}
 
-function itemPrice(type,key){let d=def(type).goods.find(g=>g.key===key),retailFood=key==='food'&&kind(type)==='market',base=key==='food'?(cities[shops[type]?.city]?.price||price)+(retailFood?1:0):key==='bread'?clamp((cities[shops[type]?.city]?.price||price)+2,3,12):d.cost;return Math.max(retailFood?2:0,Math.round(base*(shops[type]?.priceFactor||1)*(['food','bread'].includes(key)?1:GenesisWorldEvents.factor(worldEvents,shops[type]?.city||activeCity,key))))}
+function itemPrice(type,key){const goods=def(type).goods,sh=shops[type],retailFood=key==='food'&&kind(type)==='market';let base;if(key==='food')base=(cities[sh?.city]?.price||price)+(retailFood?1:0);else if(key==='bread')base=clamp((cities[sh?.city]?.price||price)+2,3,12);else base=goods.find(g=>g.key===key).cost;return Math.max(retailFood?2:0,Math.round(base*(sh?.priceFactor||1)*(['food','bread'].includes(key)?1:GenesisWorldEvents.factor(worldEvents,sh?.city||activeCity,key))))}
 
 function shopOpen(type){if(shops[type]?.commerce?.status==='closed'||GenesisWorldEvents.ill(npcIndex.get(shops[type]?.owner),time))return false;return businessHours()||kind(type)==='inn'&&(hour()>=5||hour()<2)}
 
@@ -395,9 +395,9 @@ function workingShopOwner(id){
 }
 const residentMeals=[{type:'bakery',key:'bread',relief:45,action:'前往麵包店',finished:'購買並食用麵包'},{type:'market',key:'food',relief:38,action:'前往市集採買',finished:'採買並用餐'}];
 function residentMealChoice(n){
- let best=null,score=Infinity;
- for(const meal of residentMeals){const id=nearestShop(n,meal.type,meal.key);if(!id)continue;const sh=shops[id],value=Math.abs(n.x-sh.x)+Math.abs(n.y-sh.y)+itemPrice(id,meal.key)*90/meal.relief;if(value<score){score=value;best={...meal,id}}}
- return best;
+ let best=null,bestId=null,score=Infinity;
+ for(const meal of residentMeals){if(meal.type==='market'&&n.money<2)continue;const offer=nearestShop(n,meal.type,meal.key,true);if(!offer)continue;const value=offer.distance+offer.cost*90/meal.relief;if(value<score){score=value;best=meal;bestId=offer.id}}
+ return best?{...best,id:bestId}:null;
 }
 const shopkeeperPurchaseActions={bread:'前往麵包店',food:'前往市集採買',coat:'購買外套',hoe:'購買工具',axe:'購買工具'};
 function shopkeeperSelfPurchase(n,id,key){

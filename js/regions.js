@@ -146,16 +146,24 @@ function promoteUrbanMainStreet(){
   group.sort((a,b)=>a.y-b.y||a.x-b.x);const root=group[0],end=group.reduce((a,b)=>urbanDistance(a,hub)>=urbanDistance(b,hub)?a:b);endpoints.push({...end,key:'bridge:'+root.x+','+root.y,label:'橋頭大街'});
  }
  for(const h of plan.hubs)if(h!==hub&&urbanHubOpen(h))endpoints.push({...urbanHubEntrance(h),key:'hub:'+h.id,label:h.name+'大街'});
- for(const sh of Object.values(shops))if((sh.city||'capital')===activeCity&&['market','smith','library','school'].includes(sh.type)&&walk(sh.x,sh.y+1))endpoints.push({x:sh.x,y:sh.y+1,key:'shop:'+hub.id+':'+sh.type,label:sh.type==='smith'?'工坊街':sh.type==='market'?'市集街':'學院街'});
+ for(const [id,sh] of Object.entries(shops))if((sh.city||'capital')===activeCity&&['market','smith','library','school'].includes(sh.type)){
+  // The street and the actual door share approachGoals, including old-save
+  // fallback access. Distinct branches must not share a type-only street ID.
+  const goals=approachGoals(sh).filter(p=>walk(p.x,p.y)),entry=goals.find(p=>isRoad(at(p.x,p.y).type))||goals[0];
+  if(entry)endpoints.push({...entry,key:'shop:'+hub.id+':'+id,label:sh.type==='smith'?'工坊街':sh.type==='market'?'市集街':'學院街'});
+ }
  if(plan.workAnchor){const p=around(plan.workAnchor).sort((a,b)=>urbanDistance(a,hub)-urbanDistance(b,hub))[0];if(p)endpoints.push({...p,key:'work:'+hub.id,label:plan.form==='mining'?'礦運街':'林業街'})}
  endpoints.sort((a,b)=>(a.key.startsWith('bridge:')?-100:0)-(b.key.startsWith('bridge:')?-100:0)+urbanDistance(a,hub)-urbanDistance(b,hub));
  for(const end of endpoints){
-  if(plan.streets.some(s=>s.id===end.key))continue;const path=urbanRoute(start,end,null,true)||urbanRoute(start,end);if(!path||path.length<2)continue;
+  const current=plan.streets.find(s=>s.id===end.key),last=current?.path[current.path.length-1];
+  if(last&&last.x===end.x&&last.y===end.y)continue;
+  const path=urbanRoute(start,end,null,true)||urbanRoute(start,end);if(!path||path.length<2)continue;
   const cost=path.filter(p=>!isRoad(at(p.x,p.y).type)).length;if(wood<cost+64)continue;
   wood-=cost;plan.woodSpent+=cost;
   for(const p of path){const t=at(p.x,p.y);if(t.urbanRole!=='square')Object.assign(t,{type:isRoad(t.type)?t.type:'road',city:activeCity,urbanRole:'main'})}
-  const street={id:end.key,name:(plan.legacy&&!plan.streets.length?'舊城大街':end.label),path,knownSince:time,builtAt:plan.legacy&&cost===0?null:time};plan.streets.push(street);
-  GenesisUrban.record(plan,time,'street',end,street.name+'連通'+hub.name+'，道路材料'+cost+'木材');invalidate();return true;
+  const street=current||{id:end.key,name:(plan.legacy&&!plan.streets.length?'舊城大街':end.label),path,knownSince:time,builtAt:plan.legacy&&cost===0?null:time};
+  if(current)street.path=path;else plan.streets.push(street);
+  GenesisUrban.record(plan,time,'street',end,street.name+'連通'+hub.name+(current?'的實際入口，保留既有街名與道路':'')+'，道路材料'+cost+'木材');invalidate();return true;
  }
  return false;
 }

@@ -1,11 +1,11 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 (async()=>{
- const out=process.env.CHIMNEY_SMOKE_SCREENSHOTS||path.resolve('../market-recovery-review-v030/chimney-smoke');fs.mkdirSync(out,{recursive:true});
+ const out=process.env.CHIMNEY_SMOKE_SCREENSHOTS||path.resolve('../town-life-review-v031/chimney-smoke');fs.mkdirSync(out,{recursive:true});
  const session=await require('./helpers/browser-session.cjs').open({seed:7}),{page}=session;
  const report={source:session.url,scope:'Controlled building-orientation/render probes with original 12 residents and 2010 G. Four frame indices are forced only for contact geometry; not a simulation/population or physical-device benchmark.',cases:[]};
  try{
-  assert.equal(await page.evaluate(()=>GENESIS_VERSION),'0.30.0');
+  assert.equal(await page.evaluate(()=>GENESIS_VERSION),'0.31.0');
   report.sourceTailPoints=await page.evaluate(()=>{
    paused=true;const smoke=assets.get('effects','smoke'),c=document.createElement('canvas');c.width=smoke.image.width;c.height=smoke.image.height;const g=c.getContext('2d');g.drawImage(smoke.image,0,0);
    return smoke.def.emissionPoints.map(([x,y],frame)=>{const rgba=Array.from(g.getImageData(frame*32+x,y,1,1).data);if(rgba[3]<128)throw Error('smoke source tail is transparent');return{frame,point:[x,y],rgba}});

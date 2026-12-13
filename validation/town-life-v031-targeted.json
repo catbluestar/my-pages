@@ -1,0 +1,72 @@
+{
+  "status": "targetedpartial_only_fullreleasepending",
+  "version": "0.31.0",
+  "acceptedParent": "758d136f67ef73270fbfd9a9a5d5f35fbacf87fc",
+  "sourceSHA256": {
+    "js/interface.js": "b0b3e627250a81a2a54a272a83c0b1f256ad160c160fba9e2090f3b2c655fd1f",
+    "js/clock.js": "a50a15c28173f24db14f345a0a59c88a164f437f032a944d824ea4862a48e83c",
+    "js/regions.js": "74c4f81a979a897ad07a2ba79a358752461bfd43ea5d9a798406f0bb8cb8267c",
+    "js/game.js": "a9aa11ee41498e27e008a48f07686c4bed14fbfb78d24c4c62fd564aa16f5a2e",
+    "js/civilization.js": "b7b4251694776d0ef01c5cf2ef47d37c25e940588b48530ae035506baa3dfd38",
+    "js/city.js": "5d8ecd5d7493806a2091a99bff12636bbaa3acb3891b73fc5370d5c25b59236e",
+    "js/player-life.js": "109cf7c27a3252635de20bc74b3e42787577763783e7955b4b69c6bcd7ad2d1d",
+    "js/simulation.js": "95d50ce7fa9a5ff667e36dfaef23a9d325796ed8250c212cbf1a4b8f0c961d54",
+    "js/render.js": "24865a5ebaffca6c30fa9599e0c2b9d58ef429f716fbc5c59d99e499dc23dbd9",
+    "js/economy.js": "b53151401db692256e03f1297087f609cee2632d768dc8ef888fd16cb7f7dae3",
+    "js/world-index.js": "042c53918f270ac06782d59935901f1e6cf24679903fe477fdd39bda79429bdf",
+    "js/chunks.js": "c296a95c726f7f16db964c7193f5736091c6b9735b30a4198af9e65c68f3b5c4",
+    "js/village.js": "4ff7a45ef55506b18d902a193b9c08fe6170c59da68e11ebd79f3247422f3a48",
+    "js/motion.js": "36d2b4bbe4eda5f699e41bc83a8f78a38bb4b46cc5837118eba142669dfea79d",
+    "js/worldgen.js": "6adce3b54e95a0806fb0113084bac7e4ed2d568e895750b87a9d1b7a303e8242",
+    "js/art.js": "66e62c1fa27e2b14c73e111a32ceef10218cddb52f370f762bbf98e860fe4316",
+    "js/contracts.js": "5a87b69c9254473b158e17d2f5476d4c83bbc4da991fdf420c3cafe4e5628400",
+    "js/scenes.js": "457d2f6dddc3d4a1999b941edb8edd478cb37ece1b5caa95e79274a5f6b21539",
+    "js/input.js": "ee68a050282e88a0bcb9f06a78b3de441eb5a7df9dd51b6040e0d2ea1d8ef872",
+    "js/storage.js": "f4f9df60fa9899ac725e09974fa3dc685f5ebd7b48cb1b900ee2ef6e1d0b06ee",
+    "js/assets.js": "796d042467a30811cd1c1e1459e91671717e06b5ac86ec2f798c7065c4a47b35",
+    "assets/manifest.js": "1f9ca2b023c7d5feb6ba0587648176f5e425f2ef03e96a67e5c93c64bc76f492",
+    "styles/game.css": "209b1315d23bfa5d0b0a1381b7636f2547189d5632846e4f2fe8a62b6b3a3ca0",
+    "index.html": "728b3756023515fb1b3c3a10341fb1f4b3f9da5adf35d5bf3cd5131612bacf76"
+  },
+  "currentSourceTargetedNode": [
+    "tests/urban-town-integration.cjs"
+  ],
+  "currentSourceRiverJourney": {
+    "status": "passed",
+    "keyboardSteps": 174,
+    "originalPopulation": 43,
+    "currency": 2010,
+    "wholePageNamedReload": true,
+    "evidence": "validation/river-town-journey-v031.json",
+    "visualLimit": "Root viewed overview andall6stages. Existingmainroute72steps/core-to-market18Manhattan andsparseblocks still needqualitywork; reachability alone doesnotacceptallG03/G04."
+  },
+  "formalArt": {
+    "repoPNG": 327,
+    "preservedParentPNG": 319,
+    "contracts": 181,
+    "addedTailor": 4,
+    "addedInn": 4,
+    "formalDirections": 6,
+    "evidence": [
+      "validation/tailor-frontages-v031-source.json",
+      "validation/tailor-frontages-v031-formal.json",
+      "validation/inn-frontages-v031-source.json",
+      "validation/inn-frontages-v031-formal.json"
+    ],
+    "scope": "Wholeoriginal/native/true43+1429 familyviews and6formalreload390 flows accepted beforelateststreetplanner; completefinal-source replay required."
+  },
+  "queryPrototype": {
+    "evidence": "validation/shop-search-v031-prototype.json",
+    "scope": "Fouractual43/1419dense-stream day andRNG equal under earlierTailorlayout; actualChrome3pairs 3.66->2.79s underparallelmodel load. Finalsource/UIbudget remeasurement required."
+  },
+  "libraryCandidates": [
+    "validation/library-east-candidate-v031.json",
+    "validation/library-west-candidate-v031.json"
+  ],
+  "limits": [
+    "No complete current Node/Chrome/Python/assetcrop/natural1000/sourcebenchmark/public acceptance yet",
+    "LibraryNorth andformal4PNG pending; E/W candidates notenabled",
+    "Saplings/wintercoats andotheropen productgoals continue",
+    "No novice/physicalphone proof orwholeproductcompletion"
+  ]
+}
