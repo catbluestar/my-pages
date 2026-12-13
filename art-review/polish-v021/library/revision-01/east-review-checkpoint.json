@@ -1,0 +1,114 @@
+{
+  "schema": "GENESIS-library-east-representative-v1",
+  "status": "ART_REPRESENTATIVE_PENDING_ENGINEERING",
+  "orientation": "east",
+  "anchor": [
+    64,
+    128
+  ],
+  "entryOffset": [
+    1,
+    0
+  ],
+  "coordinateSystem": "Zero-based PNG-local [x,y]; anchor on canvas edge.",
+  "doorPoint": [
+    103,
+    102
+  ],
+  "doorThresholdPoint": [
+    103,
+    114
+  ],
+  "doorStepPoint": [
+    107,
+    120
+  ],
+  "windowPoints": [
+    [
+      52,
+      50
+    ],
+    [
+      31,
+      85
+    ],
+    [
+      71,
+      85
+    ]
+  ],
+  "windowLocationNotes": [
+    "山牆小窗右上藍玻璃",
+    "左側書窗上方玻璃反光",
+    "中央偏右書窗上方玻璃反光"
+  ],
+  "chimneyMouth": null,
+  "imageGenReference": {
+    "path": "assets/buildings/library.png",
+    "ref": "261bab1",
+    "size": [
+      128,
+      128
+    ],
+    "mode": "P",
+    "bytes": 4052,
+    "sha256": "79f7fc4fa33e8274422375df7846438a7ac54afd5a00688cd76d4fe440e6a820",
+    "gitBlob": "4e0298d57d1b6561dc654d67809d1bfd065e85cb",
+    "alphaBBoxExclusive": [
+      2,
+      31,
+      126,
+      128
+    ]
+  },
+  "native": {
+    "path": "art-review/polish-v021/library/revision-01/library-east.png",
+    "size": [
+      128,
+      128
+    ],
+    "mode": "RGBA",
+    "bytes": 28447,
+    "sha256": "1264cb9f17ac724bbc91a500238d69c1c341757343ca807ba649e45b249e053e",
+    "gitBlob": "39286d4110c439535a8da0bcb35e0746c625f60a",
+    "alphaBBoxExclusive": [
+      4,
+      25,
+      124,
+      124
+    ],
+    "transparentMarginsLeftTopRightBottom": [
+      4,
+      25,
+      4,
+      4
+    ]
+  },
+  "imageGenOriginal": {
+    "path": "art-review/polish-v021/library/revision-01/source/library-east-imagegen-original.png",
+    "size": [
+      1374,
+      1145
+    ],
+    "mode": "RGBA",
+    "bytes": 1436136,
+    "sha256": "e878a66e536bac87452681e7448d11b366f56ecec27f24707b43a1b5c47d0c3f",
+    "gitBlob": "baf1a9c6083d023def4d430bac0ef8091a79063a",
+    "alpha8BBoxExclusive": [
+      109,
+      98,
+      1225,
+      1020
+    ]
+  },
+  "visualReview": "整張目視原稿及128稿。保留藍灰瓦、書形牌、木石構造、藤蔓及書架窗。昔日正門位置為石柱與窗牆，窗下有連續石基。右側是唯一有頂可走入門洞，木門檻與完整雙階可辨。可見輪廓120×99，原南向124×97。",
+  "preparation": "Original preserved byte-for-byte. For native only, clear alpha 1–7, crop remaining alpha, fit proportionally to 120×100 using Lanczos, center horizontally and align bottom to y=123.",
+  "continuation": {
+    "next": "先驗圖書館東向實景量體、入口和服務動線，再開始西向及北向。",
+    "pending": [
+      "圖書館西向及北向",
+      "8 幼樹",
+      "人物冬裝"
+    ]
+  }
+}
