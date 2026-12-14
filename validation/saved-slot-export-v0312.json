@@ -1,7 +1,7 @@
 {
   "version": "0.31.2",
-  "status": "local_passed_public_pending",
-  "recordedAt": "2026-12-14T14:46:10.455620+08:00",
+  "status": "accepted",
+  "recordedAt": "2026-12-14T14:54:06.594900+08:00",
   "baseCommit": "97150c15e35bfa46847717a310a02705ffefe808",
   "scope": "Fix actual wrong-slot export. Selected saved data is exported exactly without loading/re-timestamping it; explicit current-world export remains available. Visible source/filename/day/population and bounded persistent retry link.",
   "sourceSHA256": {
@@ -654,5 +654,7 @@
     "Actual download/JSON compare/reimport in isolated Chrome, not user original save or physical phone.",
     "Ore clearing is authorized next batch, not yet enabled; unrelated content remains paused."
   ],
-  "testAdaptation": "Offline-race and in-flight construction export-current tests now click explicit exportCurrent; their world/tick assertions unchanged."
+  "testAdaptation": "Offline-race and in-flight construction export-current tests now click explicit exportCurrent; their world/tick assertions unchanged.",
+  "featureCommit": "2632181a8be7eba65de4fef953c5862149a95a68",
+  "publicEvidence": "validation/saved-slot-export-v0312-public.json"
 }

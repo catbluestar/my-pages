@@ -3,18 +3,19 @@
   "objective": "使用者因期末截止於2026-12-14縮小本輪：完成已在收尾的效能、付費斷橋連接、真入口道路及已驗門面，守住降臨操作、交易、存檔與自然人口；其餘新功能及美術細修暫停。未完成總目標保留，不冒稱全部成品完成。",
   "authorizedAt": "2026-11-25T11:02:44.476156+08:00",
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
-  "status": "active_export_public_pending",
+  "status": "active_ore_access_next",
   "currentBatch": {
     "id": "v0.31.2-selected-slot-export",
-    "status": "local_passed_public_pending",
+    "status": "complete",
     "baseCommit": "97150c15e35bfa46847717a310a02705ffefe808",
     "scope": [
       "Exact selected saved-slot export",
       "Explicit current-world export and saved slot/day/population explanation"
     ],
-    "evidence": "validation/saved-slot-export-v0312.json",
+    "evidence": "validation/saved-slot-export-v0312-public.json",
     "nextBatch": "v0.32 rock clearing and retained ore deposits (authorized; not yet enabled)",
-    "checkpoint": "checkpoints/2026-12-14-144610-v0312-export-local.json"
+    "checkpoint": "checkpoints/2026-12-14-145406-v0312-export-public.json",
+    "featureCommit": "2632181a8be7eba65de4fef953c5862149a95a68"
   },
   "artConversation": "01a2619c-4768-7942-aeef-4daf1301f760",
   "items": [
@@ -276,7 +277,7 @@
     "生產／經濟變更要新跑三seed10/35/60及120天；瀏覽器耐久另驗不混稱",
     "無任意人口上限，不重做整個遊戲"
   ],
-  "latestFeatureCommit": "7ca358f1954572acb36989133a2d4458de6db480",
+  "latestFeatureCommit": "2632181a8be7eba65de4fef953c5862149a95a68",
   "publicUrl": "https://genesis.catbluestar0416.workers.dev/",
   "completionScope": "2026-11-25 accepted seven-group backlog, including recorded performance limits; not a claim that all future v1.0 ideas are finished.",
   "followUps": [
@@ -938,15 +939,13 @@
   },
   "goalReviewScope": "2026-12-05唯讀核對本串／保存設計／main449a82f及正式站24來源；新43人村莊與真1420人舊城實景。區分已實作、品質差距、待驗與明確暫緩案，不虛構完成百分比。",
   "publicVerification": {
-    "version": "0.31.1",
     "status": "passed",
-    "featureCommit": "7ca358f1954572acb36989133a2d4458de6db480",
-    "correctWorker": "https://dash.cloudflare.com/fccd09f0b33eded5ce05dbcb1f6984e4/workers/services/view/genesis/production/builds/ca8a074f-b334-4310-8a02-39c90e064265",
-    "runtimeAndPNGHashCount": 74,
-    "focusedChromeCount": 7,
-    "evidence": "validation/save-safety-v0311-public.json"
+    "version": "0.31.2",
+    "featureCommit": "2632181a8be7eba65de4fef953c5862149a95a68",
+    "hashes": 74,
+    "chrome": 4
   },
-  "updatedAt": "2026-12-14T14:46:10.455620+08:00",
+  "updatedAt": "2026-12-14T14:54:06.594900+08:00",
   "proposals": [
     {
       "id": "future_letters",
