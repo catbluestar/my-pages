@@ -867,3 +867,7 @@ NPC實際市集糧食採買／即食、依價格與距離選擇；玩家以真�
 - 12程式／11本機Chrome及四完整日精確等價通過，來源24／PNG331／測試163凍結。原index／部署／PNG／經濟人口規則不變；完整來源證據與限制見validation/save-safety-v0311.json。正式站驗證待補，非全部成品完成。
 
 2026-12-14 v0.31.1正式交付：功能[7ca358f](https://github.com/catbluestar/my-pages/commit/7ca358f1954572acb36989133a2d4458de6db480)已main及正確genesisWorker成功；74完整來源／PNG、七重要公開Chrome全部通過，12程式／11本機Chrome及四完整日模型等價另過。原331PNG／index／部署保持。見[公開收據](validation/save-safety-v0311-public.json)。本批完成，其餘11成品目標及延伸長測按截止指示暫停，不把存檔修正當成全遊戲完成。
+
+### 2026-12-14 v0.31.2 本機驗收
+
+v0.31.2選取存檔匯出：9程式／8本機Chrome通過；原43村存檔一在新12人世界下仍完整匯出原資料，保護備份免讀取、空白拒絕、獨立目前世界、再次下載、真重新匯入及390px均通過。index／部署／331PNG及模擬規則不變。 詳見validation/saved-slot-export-v0312.json。之後繼續已授權v0.32礦石清障；不重啟其他暫停內容，未冒稱全部成品完成。

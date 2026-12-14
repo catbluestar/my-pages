@@ -36,7 +36,7 @@ const report={status:'running',worldSource:source,worldSourceSHA256:crypto.creat
   for(let i=0;i<5;i++)await journey.step(page,'s');await page.keyboard.press('e');await page.waitForFunction(()=>!transitioning);assert.equal(await page.evaluate(()=>room),null);return true;
  }
  try{
-  assert.equal(await page.evaluate(()=>GENESIS_VERSION),'0.31.1');await journey.pause(page);await page.locator('#openSaves').click();await page.locator('#saveSlot').selectOption('slot2');await page.locator('#importSave').setInputFiles(backup);await page.waitForFunction(()=>$('saveStatus').textContent.startsWith('備份已匯入'));await page.locator('#load').click();await page.waitForFunction(()=>npcs.length===43&&$('saveStatus').textContent==='讀取成功');await page.getByRole('button',{name:'關閉存檔管理'}).click();await journey.pause(page);
+  assert.equal(await page.evaluate(()=>GENESIS_VERSION),'0.31.2');await journey.pause(page);await page.locator('#openSaves').click();await page.locator('#saveSlot').selectOption('slot2');await page.locator('#importSave').setInputFiles(backup);await page.waitForFunction(()=>$('saveStatus').textContent.startsWith('備份已匯入'));await page.locator('#load').click();await page.waitForFunction(()=>npcs.length===43&&$('saveStatus').textContent==='讀取成功');await page.getByRole('button',{name:'關閉存檔管理'}).click();await journey.pause(page);
   assert.deepEqual(await page.evaluate(()=>npcs.map(n=>n.id)),data.npcs.map(n=>n.id));assert.equal(await page.evaluate(()=>GenesisCommerce.worldCash(snapshot())),2010);
   await page.evaluate(()=>{
    window.normalLifeTrades=[];window.normalLifeMade=[];window.normalLifeOriginalBuy=buy;window.normalLifeOriginalProduce=produce;

@@ -36,30 +36,64 @@ function create(indexedDB,local){
   backend:indexedDB?'IndexedDB':'localStorage（備援）'
  };
 }
-root.GenesisStorage={create,recoveryId:'auto-backup'};
+function backup(record,exportedAt=new Date().toISOString()){
+ if(!record?.data)throw Error('這個欄位沒有存檔，請先儲存，或選「匯出目前世界」。');
+ return {format:'GENESIS',version:1,exportedAt,slot:{id:record.id,name:record.name||'',revision:record.revision||0,savedAt:record.updatedAt||null},data:record.data};
+}
+root.GenesisStorage={create,backup,recoveryId:'auto-backup'};
 })(typeof window==='undefined'?globalThis:window);
 
 // Runtime adapter: extracted without changing function bodies or shared state.
 function snapshot(){syncCity();return JSON.parse(JSON.stringify({gameVersion:GENESIS_VERSION,simulationMode,cities,selectedCity,nextCity,caravans,lastFounded,minutePart,terrainVersion,policy,budgetReport,world:GenesisStream.is(world)?[]:world,streamWorld:GenesisStream.store(world)?.encode(),npcs,player,food,wood,time,price,logs,weather,weatherOverride,worldEvents,chronicle,forestry,ore,shops,fiber,treasury,nextId,W,H,seed,nextShop,cam:godCamera||cam,census,lastExpansion,offline:{...offlineState},bridgeVersion:1}))}
 
 let saveWorldGeneration=0,lastAutoGeneration=-1,saveRecoveryNotice=null,saveRecoveryAvailable=false;
-function resetSaveContext(){saveWorldGeneration++}
+function resetSaveContext(){saveWorldGeneration++;clearBackupDownload()}
 function renderSaveSafety(){
  const readonly=$('saveSlot').value===GenesisStorage.recoveryId;
  if(readonly){$('save').disabled=true;$('importSave').disabled=true}else if(!jumping&&!transitioning&&!simulationBusy&&!offlineRunning){$('save').disabled=false;$('importSave').disabled=false}
  $('saveName').readOnly=readonly;
- if(saveRecoveryNotice)saveRecoveryNotice.textContent=readonly?(saveRecoveryAvailable?'這是換世界前的保護備份，不能覆寫。讀取後請另存到命名欄位；要匯出這份備份，先讀取再匯出。':'目前尚無保護備份；有舊自動存檔時，換世界後第一次自動存檔會保留它。'):'重新整理或換世界後，第一次自動存檔會保留上一份進度到「上次世界自動備份」。重要世界也可另存命名欄位或匯出。';
+ if(saveRecoveryNotice)saveRecoveryNotice.textContent=readonly?(saveRecoveryAvailable?'這是換世界前的保護備份，不能覆寫。可直接匯出選取存檔；讀取後請另存到命名欄位。':'目前尚無保護備份；有舊自動存檔時，換世界後第一次自動存檔會保留它。'):'重新整理或換世界後，第一次自動存檔會保留上一份進度到「上次世界自動備份」。重要世界也可另存命名欄位或匯出。';
 }
 async function refreshSlots(){try{
+ setupSaveExportUI();
  if(!saveRecoveryNotice){const option=document.createElement('option');option.value=GenesisStorage.recoveryId;option.textContent='上次世界自動備份';$('saveSlot').append(option);saveRecoveryNotice=document.createElement('p');saveRecoveryNotice.id='saveRecoveryNotice';saveRecoveryNotice.className='muted';$('saveStatus').before?.(saveRecoveryNotice)}
  renderSaveSafety();const records=await saveStore.list();saveRecoveryAvailable=records.some(r=>r.id===GenesisStorage.recoveryId);
- for(const option of $('saveSlot').options){const record=records.find(r=>r.id===option.value),label=option.value===GenesisStorage.recoveryId?'上次世界自動備份（保護）':option.value==='auto'?'自動存檔':'存檔 '+option.value.slice(-1),date=record?.updatedAt?new Date(record.updatedAt):null;
-  option.textContent=label+(record?' · '+record.name+' · '+(date&&Number.isFinite(date.getTime())?date.toLocaleString('zh-TW'):'儲存時間未知'):' · 空白')}
+ for(const option of $('saveSlot').options)renderSaveOption(option,records.find(r=>r.id===option.value));
+ renderSaveSlotDetails(records.find(r=>r.id===$('saveSlot').value),$('saveSlot').value);
  }catch(e){$('saveStatus').textContent='讀取存檔清單失敗：'+e.message}finally{renderSaveSafety()}}
 
 async function saveCurrent(auto=false){if(saving||jumping||transitioning)return;if(!auto&&$('saveSlot').value===GenesisStorage.recoveryId){$('saveStatus').textContent='這是保護備份，請選擇其他欄位另存。';return}saving=true;try{await waitForSimulation();const id=auto?'auto':$('saveSlot').value,name=auto?'自動存檔':($('saveName').value.trim()||'第 '+day()+' 天'),savedGeneration=saveWorldGeneration,data=createSaveSnapshot();const record=id==='auto'?await saveStore.saveAuto(name,data,lastAutoGeneration!==savedGeneration):await saveStore.save(id,name,data);if(id==='auto')lastAutoGeneration=savedGeneration;if(!auto)offlineSession={id,revision:record.revision||0,name:record.name};$('saveStatus').textContent=(auto?'自動':'')+'儲存成功 · '+saveStore.backend;await refreshSlots()}catch(e){$('saveStatus').textContent='儲存失敗：'+e.message;note('儲存失敗，請匯出備份')}finally{saving=false}}
 
 let slotNameRequest = 0;
+
+let saveExportUIReady=false,saveExportBusy=false,backupDownloadURL=null;
+function savedSlotTitle(id){return id==='auto-backup'?'上次世界自動備份':id==='auto'?'自動存檔':id==='current'?'目前世界':'存檔 '+id.slice(4)}
+function renderSaveOption(option,record){const label=savedSlotTitle(option.value)+(option.value===GenesisStorage.recoveryId?'（保護）':''),date=record?.updatedAt?new Date(record.updatedAt):null;option.textContent=label+(record?' · '+record.name+' · '+(date&&Number.isFinite(date.getTime())?date.toLocaleString('zh-TW'):'儲存時間未知'):' · 空白')}
+function renderSaveSlotDetails(record,id){
+ if(!saveExportUIReady||id!==$('saveSlot').value)return;
+ const option=[...$('saveSlot').options].find(o=>o.value===id);if(option)renderSaveOption(option,record);if(id===GenesisStorage.recoveryId){saveRecoveryAvailable=!!record;renderSaveSafety()}
+ $('saveSlotDetails').textContent=record?.data?savedSlotTitle(id)+'：'+(record.name||'未命名')+'｜第 '+(Math.floor(record.data.time/144)+1)+' 天｜'+record.data.npcs.length+' 人。匯出會保留這份已儲存的進度。':savedSlotTitle(id)+'：空白。請先按「儲存」，或選「匯出目前世界」。';
+}
+function clearBackupDownload(){if(backupDownloadURL){URL.revokeObjectURL(backupDownloadURL);backupDownloadURL=null}if(saveExportUIReady){$('backupDownload').hidden=true;$('backupDownload').removeAttribute?.('href')}}
+function setupSaveExportUI(){
+ if(saveExportUIReady)return;saveExportUIReady=true;
+ const hint=document.createElement('p');hint.id='saveHelp';hint.className='muted';hint.textContent='儲存：保留在這個瀏覽器。讀取：繼續該欄位的世界。匯出選取存檔：下載該欄位的JSON備份，可保管或換裝置匯入。';$('exportSave').before?.(hint);
+ const details=document.createElement('p');details.id='saveSlotDetails';details.className='muted';details.setAttribute('aria-live','polite');$('exportSave').before?.(details);
+ $('exportSave').textContent='匯出選取存檔';
+ const current=document.createElement('button');current.id='exportCurrent';current.type='button';current.textContent='匯出目前世界';current.onclick=()=>exportSaveBackup(true);$('exportSave').after?.(current);
+ const link=document.createElement('a');link.id='backupDownload';link.hidden=true;link.style.overflowWrap='anywhere';link.textContent='再次下載備份';current.after?.(link);
+}
+async function exportSaveBackup(current=false){
+ if(saveExportBusy)return;const id=current?'current':$('saveSlot').value;saveExportBusy=true;$('saveStatus').textContent='正在準備'+savedSlotTitle(id)+'備份…';
+ try{
+  await waitForSimulation();while(saving)await new Promise(resolve=>setTimeout(resolve,0));
+  const record=current?{id,name:'目前世界',data:createSaveSnapshot()}:await saveStore.load(id);
+  const data=GenesisStorage.backup(record),json=JSON.stringify(data),filename='genesis-'+id+'-day-'+(Math.floor(data.data.time/144)+1)+'-seed-'+data.data.seed+'.json';
+  clearBackupDownload();backupDownloadURL=URL.createObjectURL(new Blob([json],{type:'application/json'}));
+  const link=$('backupDownload');link.href=backupDownloadURL;link.download=filename;link.textContent='再次下載：'+filename;link.hidden=false;link.click();
+  $('saveStatus').textContent='已準備'+savedSlotTitle(id)+'備份（第 '+(Math.floor(data.data.time/144)+1)+' 天，'+data.data.npcs.length+' 人）。請查看瀏覽器下載；也可點「再次下載」。';return data;
+ }catch(error){$('saveStatus').textContent='匯出失敗：'+error.message;return null}finally{saveExportBusy=false}
+}
 
 
 let offlineState={enabled:false,savedAt:null,pendingMinutes:0},offlineSession=null,offlineRunning=false,cancelOffline=false;

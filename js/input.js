@@ -157,7 +157,7 @@ $('simulationQuality').onchange=()=>{simulationMode=$('simulationQuality').value
 setupPlayerLife();
 $('locateResident').onclick=()=>{if(mode!=='god'||simulationBusy||jumping||transitioning)return;const resident=npcIndex.get(Number($('residentSelect').value));if(!resident)return;selected=resident;tool='inspect';zoneBrush='';moveSelection=null;$('zonePaint').value='';controls();locateObservedCitizen('resident');refresh()};
 $('save').onclick=()=>saveCurrent();
-$('exportSave').onclick=async()=>{await waitForSimulation();try{const blob=new Blob([JSON.stringify({format:'GENESIS',version:1,exportedAt:new Date().toISOString(),data:createSaveSnapshot()})],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='genesis-day-'+day()+'-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('saveStatus').textContent='已匯出目前世界備份'}catch(e){$('saveStatus').textContent='備份失敗：'+e.message}};
+$('exportSave').onclick=()=>exportSaveBackup(false);
 $('importSave').onchange=async e=>{const file=e.target.files[0];if(!file||saving||jumping)return;try{if($('saveSlot').value===GenesisStorage.recoveryId)throw Error('保護備份不能覆寫，請選擇其他欄位匯入');if(file.size>50*1024*1024)throw Error('備份超過 50 MB');const backup=JSON.parse(await file.text()),d=backup.data;if(!GenesisCivilization.validState(d||{})||backup.format!=='GENESIS'||backup.version!==1||!d||!Number.isInteger(d.W)||!Number.isInteger(d.H)||d.W<1||d.H<1||!validWorldShape(d)||!Array.isArray(d.npcs)||!d.player||!d.shops||!['time','food','wood','ore','fiber','treasury','nextId','seed'].every(k=>Number.isFinite(d[k])&&d[k]>=0)||!Array.isArray(d.logs)||!Number.isInteger(d.player.x)||!Number.isInteger(d.player.y)||GenesisStream.view(d).some(t=>!t||!['grass','water','sand','road','bridge','farm','pasture','warehouse','tree','house','rock','fence','wall','hall','building-part',...Object.keys(shopDefs)].includes(t.type))||d.npcs.some(n=>!n||!Number.isFinite(n.id)||!Array.isArray(n.parents)||!['hunger','energy','money','health','age','learn'].every(k=>Number.isFinite(n[k]))||!Number.isInteger(n.x)||!Number.isInteger(n.y)||n.x<0||n.y<0||n.x>=d.W||n.y>=d.H)||Object.values(d.shops).some(sh=>!sh||!shopDefs[sh.type]||!Number.isFinite(sh.cash)||!sh.stock||Object.values(sh.stock).some(v=>!Number.isFinite(v)||v<0)))throw Error('備份格式或資料不符');if(!confirm('將備份匯入目前選擇的存檔欄位？'))return;if($('saveSlot').value==='auto'){await saveStore.saveAuto(file.name,d,true);lastAutoGeneration=-1}else await saveStore.save($('saveSlot').value,file.name,d);await refreshSlots();$('saveStatus').textContent='備份已匯入，按讀取開啟'}catch(err){$('saveStatus').textContent='匯入失敗：'+err.message}finally{e.target.value=''}};
 $('saveSlot').onchange = async () => {
   renderSaveSafety();
@@ -166,7 +166,7 @@ $('saveSlot').onchange = async () => {
   name.value = '';
   try {
     const record = await saveStore.load($('saveSlot').value);
-    if (request === slotNameRequest && !name.value) name.value = record?.name || '';
+    if (request === slotNameRequest){if(!name.value)name.value=record?.name||'';renderSaveSlotDetails(record,$('saveSlot').value)}
   } catch (error) {
     if (request === slotNameRequest) $('saveStatus').textContent = error.message;
   }

@@ -3,21 +3,18 @@
   "objective": "使用者因期末截止於2026-12-14縮小本輪：完成已在收尾的效能、付費斷橋連接、真入口道路及已驗門面，守住降臨操作、交易、存檔與自然人口；其餘新功能及美術細修暫停。未完成總目標保留，不冒稱全部成品完成。",
   "authorizedAt": "2026-11-25T11:02:44.476156+08:00",
   "baseCommit": "ca192ea858d072f999b8247cb5ad53946d0d41f2",
-  "status": "paused_by_deadline",
+  "status": "active_export_public_pending",
   "currentBatch": {
-    "id": "v0.31.1-save-safety",
-    "status": "complete",
-    "baseCommit": "53ce85ae4c42508e8918412452fb483db618c00c",
+    "id": "v0.31.2-selected-slot-export",
+    "status": "local_passed_public_pending",
+    "baseCommit": "97150c15e35bfa46847717a310a02705ffefe808",
     "scope": [
-      "Protected prior-world autosave",
-      "Readonly recovery/namedfork/export",
-      "Atomic failure/cross-tab guards andaffected regression"
+      "Exact selected saved-slot export",
+      "Explicit current-world export and saved slot/day/population explanation"
     ],
-    "evidence": "validation/save-safety-v0311-public.json",
-    "scopeLimit": "Important storage fix only; remaining content/longmodels paused",
-    "checkpoint": "checkpoints/2026-12-14-013322-v0311-save-safety-public-accepted.json",
-    "featureCommit": "7ca358f1954572acb36989133a2d4458de6db480",
-    "completionScope": "Important save-safety fix only; remaining11goals and extended simulations paused"
+    "evidence": "validation/saved-slot-export-v0312.json",
+    "nextBatch": "v0.32 rock clearing and retained ore deposits (authorized; not yet enabled)",
+    "checkpoint": "checkpoints/2026-12-14-144610-v0312-export-local.json"
   },
   "artConversation": "01a2619c-4768-7942-aeef-4daf1301f760",
   "items": [
@@ -949,7 +946,7 @@
     "focusedChromeCount": 7,
     "evidence": "validation/save-safety-v0311-public.json"
   },
-  "updatedAt": "2026-12-14T01:33:22.127779+08:00",
+  "updatedAt": "2026-12-14T14:46:10.455620+08:00",
   "proposals": [
     {
       "id": "future_letters",
@@ -1035,30 +1032,19 @@
     "evidence": "validation/town-life-v031-art.json"
   },
   "priorBatch": {
-    "id": "v0.30-market-recovery",
+    "id": "v0.31.1-save-safety",
     "status": "complete",
-    "baseCommit": "11178c9c32c5a5f4ad0921e363d0fa88319b3891",
-    "goalIds": [
-      "G01",
-      "G03",
-      "G07",
-      "G10",
-      "G13"
-    ],
+    "baseCommit": "53ce85ae4c42508e8918412452fb483db618c00c",
     "scope": [
-      "Actual1:1 partial market packaging without minimum3 deadlock; real output/cap/material accounting preserved",
-      "Real food retail service margin against actual city price and competition; no minted money",
-      "Whole-smoke-frame actual tail projected onto current whole-PNG chimney point, no drawing RNG/world mutations",
-      "Four accepted whole Smith directional/rear PNG; actual owner route/fade/payment/serviceXP/full-page IndexedDB390 in three directions",
-      "Original1419 old city three days to1464; actual stuck market recovered34sales/15food batches/55work; hourly2010G",
-      "Normally grown43person901second real-input loop;27private supplies60G/24withpublic0,29residents32market meals, truehoe/axe, fullpagebackup",
-      "Same43person world real God water brush, resident detour, human blockage, duck swim, guarded undo"
+      "Protected prior-world autosave",
+      "Readonly recovery/namedfork/export",
+      "Atomic failure/cross-tab guards andaffected regression"
     ],
-    "verification": "69Node/49localChrome/8Python/26standardseason/4freshnatural/45publicChrome/correctWorker/62publichashes passed",
-    "scopeLimit": "v30batch accepted;10wholeproductgoals remainopen",
-    "implementation": "complete",
-    "evidence": "validation/market-recovery-v030.json",
-    "publishedCommit": "261bab1972f94af3e680931d327850d531fc3aa3"
+    "evidence": "validation/save-safety-v0311-public.json",
+    "scopeLimit": "Important storage fix only; remaining content/longmodels paused",
+    "checkpoint": "checkpoints/2026-12-14-013322-v0311-save-safety-public-accepted.json",
+    "featureCommit": "7ca358f1954572acb36989133a2d4458de6db480",
+    "completionScope": "Important save-safety fix only; remaining11goals and extended simulations paused"
   },
   "artDesignatedWork": {
     "hostId": "local",

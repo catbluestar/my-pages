@@ -5,7 +5,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
  const out=process.env.CONSTRUCTION_SCREENSHOTS||path.resolve('../construction-review-v0183/browser');fs.mkdirSync(out,{recursive:true});
  const data=JSON.parse(fs.readFileSync(process.env.NATURAL_TEST_SAVE||path.resolve('../town-review-v018/natural-final/seed-2/natural-1000-save.json')));
  try{
-  assert.equal(await page.evaluate(()=>GENESIS_VERSION),'0.31.1');assert(data.npcs.length>=1000);
+  assert.equal(await page.evaluate(()=>GENESIS_VERSION),'0.31.2');assert(data.npcs.length>=1000);
   const prepare=async()=>page.evaluate(data=>{applySavedRecord({name:'自然千人建設分段',data});paused=true;$('autoSave').checked=false;for(let i=0;i<239;i++)advanceMinute();Object.assign(developmentSliceStats,{slices:0,maxMs:0,totalMs:0,lastStage:''});return {minute:minutes(),population:npcs.length}},data);
   const jumpStart=await prepare();
   // Hold one actual construction yield solely to make interaction checks
@@ -30,7 +30,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
   });
   await page.waitForFunction(()=>normalConstructionGate&&simulationBusy);
   await page.locator('#openSaves').click();await page.locator('#saveSlot').selectOption('slot4');await page.locator('#saveName').fill('建設完成後儲存');await page.locator('#save').click();
-  let downloaded=false;page.once('download',()=>downloaded=true);const backupPromise=page.waitForEvent('download');await page.locator('#exportSave').click();await page.waitForTimeout(30);
+  let downloaded=false;page.once('download',()=>downloaded=true);const backupPromise=page.waitForEvent('download');await page.locator('#exportCurrent').click();await page.waitForTimeout(30);
   assert.equal(downloaded,false,'backup waits for the complete simulation tick');assert(await page.evaluate(()=>saving&&simulationBusy&&!$('saveStatus').textContent.includes('儲存成功')));
   await page.evaluate(()=>{window.setTimeout=originalConstructionTimer;releaseNormalConstruction()});await page.evaluate(()=>constructionUpdate);await page.waitForFunction(()=>!saving&&$('saveStatus').textContent.includes('儲存成功'));
   const download=await backupPromise,backupPath=path.join(out,'construction-complete-backup.json');await download.saveAs(backupPath);const backup=JSON.parse(fs.readFileSync(backupPath));
