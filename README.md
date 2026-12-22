@@ -1,158 +1,43 @@
-# my-pages
-[開啟 GENESIS](https://genesis.catbluestar0416.workers.dev/)
+# GENESIS
 
-目前正式版：v0.31期末重要收尾版，已部署並完成重要公開驗證。鴨子成熟作物叼放、可見嘎叫回應、付費補橋、店面整合及查價優化已完成；其他新功能依截止指示暫停。詳見[交件範圍](DELIVERY_SCOPE.md)及[驗收紀錄](validation/town-life-v031.json)。
+GENESIS is a browser-based town simulation. In God Mode, you can watch a settlement grow, inspect residents, and change the terrain. In Descent Mode, you can visit the town as a human or a duck. The game uses HTML, CSS, JavaScript, Canvas 2D, and IndexedDB.
 
+[Play GENESIS](https://genesis.catbluestar0416.workers.dev/)
 
-## 期末展示與鴨子操作
+## Play
 
-先將世界存到命名欄位，再重新整理載入新版。選「鴨子」後按「降臨世界」；若世界暫停，先按「繼續」。WASD／方向鍵移動或游泳，空白鍵／「嘎！叫喚」讓附近合適的室外成年居民回應。工作中的居民短暫注意後繼續工作。
+- Move in Descent Mode with WASD or the arrow keys. Press E to interact.
+- As a human, use the town guide to choose a destination. The guide updates the route as you walk. At a shop entrance, press E to enter.
+- As a duck, swim, pick up a ripe crop with E, and press Space to call to nearby residents.
+- In the save manager, choose a slot to save or load. Select a saved slot to export its JSON backup, or use the current-world export for the world on screen.
 
-按「標記可叼物」沿虛線尋找成熟作物或有現貨的麵包店。靠近後按E叼起，再按E放下；地面物可再叼起，也能回原店／原城市田邊歸還。麵包不會憑空散落，農作物必須成熟；整棵樹、石頭和建築不能叼走。存檔重開後若回到上帝模式，按「降臨世界」接回鴨子。
+## Run locally
 
-## GENESIS 專案文件
+Start a static file server from the project directory and open the game in your browser.
 
-- **[成品目標與持續驗收總表](PRODUCT_GOALS.md)**：唯一最新目標、現況、改善做法與完成條件；每次工作重查，全部必達目標驗收前不結案。
+```sh
+python3 -m http.server 8000
+```
 
-- [目前與目標成品的差距](PRODUCT_GAP_REVIEW.md)：實際村莊／大城觀察、未達標項目與優先順序。
+Open [the local game](http://localhost:8000/).
 
-- [成品操作驗收與目標差距](PLAYER_EXPERIENCE_ACCEPTANCE.md)：以完整可玩流程核對先前約定。
+## Source and test data
 
-- [各版本改進日誌](VERSION_LOG.md)：每版實際功能、修正、測試及限制。
-- [遊戲設計](GAME_DESIGN.md) 與 [開發路線圖](ROADMAP.md)。
-- [正式美術規格](ART_GUIDELINES.md) 與 [素材交付／驗收狀態](ART_DELIVERY.md)。
-- [工程交接規範](AGENTS.md)。
+This snapshot runs GENESIS v0.31.2. The browser entry point is `index.html`. The source is in `js/`, the layout is in `styles/`, and the image files are in `assets/`.
 
-上帝模式觀察及管理文明；降臨模式用 WASD／方向鍵行走，靠近商鋪按 E 進入並到櫃台交易。生活分頁可辦理委託、交談、贈禮及捐助；存檔管理支援多欄位、自動存檔及 JSON 備份。
+- [Saved-slot export test](validation/saved-slot-export-v0312-targeted.json)
+- [Seeded population run](validation/town-life-v031-natural-woodland-12.json)
+- [120-game-day browser run](validation/town-life-v031-browser120days.json)
+- [43-resident saved world used for testing](tests/fixtures/normal-village-v024-woodland12.json)
 
-## v0.10 農牧生活
+Run the save and backup checks from the project directory.
 
-新增十種作物（含牧草），以及雞、鴨、羊、牛、豬。打開「經濟」→「田園與牧場」管理；上帝模式選作物／牲畜後放置農田／牧場，降臨後可走到牧場入口餵養、收取畜產或出欄。居民也會自行輪作及照料。新牧場需4×4空地（v0.13.2）；舊2×2可在有空地時付費擴建、木材24＋支路每格1、公庫種畜費與初始飼料，並保留居民糧食。新欄位支援原有多存檔、自動存檔及備份，舊世界不重生。
+```sh
+node tests/storage.test.js
+node tests/storage-backup.test.js
+node tests/storage-recovery.test.js
+```
 
-## v0.13（已發布並完成公開驗證）
+## Release history
 
-治理分頁新增「世界探索」、「離線世界」與「聲音」。大型世界可啟用分區載入，原地形與城市保留；往東或南移動鏡頭可繼續探索。離線演化須先啟用並儲存，下次讀檔後可選本次模擬量、停止續跑或略過。音效預設關閉，可自行開啟、調音量與靜音。
-
-v0.13於先前已發布；分區／效能／離線／聲音已發布，24份公開來源及8項真Chrome流程通過。本輪七類驗收全部完成。最新驗收和續接位置見[CHECKPOINT.md](CHECKPOINT.md)、[現行待辦](BACKLOG.md)與[工程架構](ARCHITECTURE.md)。
-
-完整本機驗收：[v0.13測試證據](validation/world-offline-audio-v013.json)。80城萬人極大人工場景最長實測約5.1秒停頓，高負荷時會降低時間推進速度；不跳過分鐘。串流全覽縮小目前視野，全域位置請看小地圖。
-
-[公開驗證證據](validation/world-offline-audio-v013-public.json)／[功能提交573be3ae](https://github.com/catbluestar/my-pages/commit/573be3aeae93471e4f55e3f8f304aa56ab74d811)。
-
-## v0.13.1（已發布及公開驗證）
-
-新增居民→「人口增長原因」與治理→「公庫與城市發展」，協助判讀住房、糧食、新城資金及人口流量。顯示端改用地面／場景快取、畫面外裁剪、分批小地圖及只更新正在看的分頁；正式素材與現有遊戲規則保留。自然約500人與人工萬人測試分開，效能及公開驗證已完成。
-
-最終本機樣本：自然490人測試存檔的近景繪圖平均2.033→1.075ms，兩分鐘最長畫面回呼間隔50ms；另以人工萬人場景跑15分鐘，最長約2.02秒，單城運算與記憶體整理仍可能停頓。自然測試並非使用者506人原檔；兩種場景與歷史不同負載分開記錄，詳見報告。
-
-公庫是各城共同基金，用於城市薪資、公共服務、部分建設與新城啟動；一般移民依空房與糧食條件，200G門檻用於建立新城。
-
-[本輪測試](validation/display-performance-v0131.json)／[公開驗證](validation/display-performance-v0131-public.json)／[功能提交5319bf2f](https://github.com/catbluestar/my-pages/commit/5319bf2f37ce748d5af12610a1a5187466ff0f7c)。
-
-## v0.13.2 已發布及公開驗證
-
-修正商鋪附近實體E鍵與可達入口，顯示營業／打烊／停業原因；改善高密度螢幕清晰度；新牧場4×4，舊牧場可安全付費擴建，牲畜在圍欄內走動及停留。完整目標與差距見[PROGRESS_REVIEW.md](PROGRESS_REVIEW.md)，三件新美術候選尚未接受，不當成整體美術完成。
-
-[功能提交89d11723](https://github.com/catbluestar/my-pages/commit/89d117237c5f7e74b51583973311cffeeeaf47e6)／[公開驗證](validation/shop-display-pasture-v0132-public.json)／[完整目標與差距](PROGRESS_REVIEW.md)。正式24來源與8組瀏覽器操作通過；原PNG、入口及部署保持。請先保存目前世界再重新整理網站載入新版。
-
-## v0.14 每次不同的世界（已發布及公開驗證）
-
-每次開啟遊戲或在存檔管理選「建立隨機新世界」，都會產生新地圖。河湖、森林、礦脈、空地與起始聚落的位置／道路會隨seed改變，資源和可用土地也會影響後續採集、建設及城市發展。治理→「這次的世界」可查看地貌、seed及開局分布。
-
-請先將想保留的世界存到命名欄位，再重新開啟；讀取存檔會回到原地圖與進度。新開局不改寫命名存檔，自動存檔仍使用原自動欄位。舊地形版本1–4繼續支援，不套新版重生。原正式美術及部署沿用，整體美術品質追蹤仍保留。
-
-正式發布：[62515200](https://github.com/catbluestar/my-pages/commit/62515200281c0d83ce762b63494e10ff59dab54f)。正式網站24份來源完整雜湊及8項真Chrome流程全部通過，含六次實際重開／地圖差異／命名存檔保留及原圖還原。公開證據見[validation/world-diversity-v014-public.json](validation/world-diversity-v014-public.json)。本批地圖功能完成，美術品質與其他長期體驗差距保持開放。
-
-## v0.15 畫面改善（已發布及公開驗證）
-
-新增柔和田園草地、景物接地陰影，以及擋住角色時的樹冠淡化；改善縮放與鏡頭移動時的地表細縫。治理→「畫面風格」可切換柔和田園／原有草地，以及樹冠淡化，選擇會留在這個瀏覽器。原世界、存檔、分鐘時計與既有玩法保留。正式新圖來自指定ChatGPT，建物／樹木精修仍未接受，不把本批當全遊戲美術完成。
-
-正式發布：[017e1780](https://github.com/catbluestar/my-pages/commit/017e1780f15508deac67518a626375a9d4403bfb)。正式網站26份來源／新PNG完整雜湊與已測版本相同，10項真Chrome流程全部通過；新草地原稿像素、樹冠圖像差異、存檔、地圖重開、DPR、農牧、天氣與物流正常。公開證據：[validation/visual-polish-v015-public.json](validation/visual-polish-v015-public.json)。本批完成，建物／樹木及整體美術品質保持開放。
-
-## v0.16 城市沙盒與世界事件
-
-城市→「城市自然成長」查看住宅、生產、工坊與服務需求，也能直接開始畫分區。上帝模式可選湖泊、島嶼、沙灘、森林等地形，調整筆刷後拖曳；支援預覽、復原／重做（Ctrl／⌘ Z、Shift Z），並保護建物、入口及居民。觀察工具可拖曳鏡頭，或用中／右鍵、空白鍵拖曳。
-
-治理→「世界事件」可引發流感潮、未知熱症、瘟疫，調整程度與天數、開關自動事件，並按城選照護／輪休。居民會生病休養、店主暫歇、生產與供應減少，NPC與玩家實際支付的商品價格也受影響；面板會顯示病例、少出勤、糧價、參考價及公庫照護支出。轉入復原期後逐步恢復，不會瞬間治癒。舊存檔預設不自動新增事件，可自行啟用；讀檔保留原圖與活動事件。這是遊戲內的抽象規則。
-
-本機完整功能／瀏覽器及新26樣本長測已通過，[驗收證據](validation/city-sandbox-world-events-v016.json)。GitHub及正式網站驗收已完成；原美術、入口與部署保持。
-
-正式發布：[22230a49](https://github.com/catbluestar/my-pages/commit/22230a493075abdd7ef674ae040033040c5b9857)；工程分支與main均已讀回。正式網站24份來源完整SHA與本機凍結版本一致，11個真Chrome流程全部通過，含新地形／分區拖畫、安全復原、全世界兩城事件、實際漲價交易、照護支出、事件IndexedDB重載及逐步恢復；既有農牧、物流、天氣、畫面／手機與隨機地圖保持。公開證據：[validation/city-sandbox-world-events-v016-public.json](validation/city-sandbox-world-events-v016-public.json)。本批工程完成，長期平衡、建物／樹木精修與整體美術／文明品質持續開放。
-
-## v0.16.1 人口與偶發事件修正
-
-自動事件改為50人起、每新增50人以5%判定一次；落空不發生，人口回升或讀檔不重抽，事件結束至少恢復30天。自動只會出現溫和事件，短期休養與物價影響保留；修正傷害疊加與重複感染。讀取舊疫情存檔會轉入恢復並修復仍在世的病患，保留原地圖與資產；已離世且從存檔刪除的居民無法還原。
-
-人口每8小時依糧食及空房更快增加；原城可正常付費向邊境發展，擋路農田可付費遷移並保留作物進度。居民→「人口增長原因」、治理→「世界事件」可查看計算與判定。三種子及串流自然千人／完整季節、功能與瀏覽器已通過本機驗收，[逐日人口證據](validation/natural-population-v0161.json)。正式網站驗證已完成，請先存檔再重新整理。
-
-後續特色提案「未來來信」：未來居民寄信，玩家能走進自己的未來城市，再回到現在改變選擇、比較分歧未來。已記入ROADMAP，尚未實作。
-
-正式發布：[29113005](https://github.com/catbluestar/my-pages/commit/29113005b7b649c48e14b3fc719b9a9966af3a9b)；工程分支與main均已讀回。正式網站24份來源SHA與本機凍結版本一致，13個真Chrome流程全部通過；包含5%人口判定落空／存讀不重抽、舊疫情JSON備份匯入與修復、自然1114人存檔載入及正常分鐘／持續走動、原玩法與手機版面。公開證據：[validation/epidemic-balance-natural1000-v0161-public.json](validation/epidemic-balance-natural1000-v0161-public.json)。本批人口修正完成，自然千人成為往後每版固定驗收；整體美術品質繼續開放，未來來信尚未實作。
-
-
-## v0.17.0 跨水橋頭與可持續林業
-
-城市會主動勘查沒有居民的對岸，出資橋梁、實際支路與橋頭住宅；正常住戶沿路移居，不需先建立第二座城市。木材採盡後樹木消失，伐木工補種並保留林地；依使用者選定比例，樹苗30遊戲天成熟，保護居民站位與通路，支援原存檔及JSON備份。
-
-完整本機驗收通過：46Node、19真Chrome程式及額外1402人串流實玩、917既有來源格、26標準模型取樣及4組自然千人；3個普通世界從未啟用串流，精確串流分支等價證明允許沿用其原SHA；串流樣本明示在70天／736人正常存讀檔續跑；13串流標準取樣與串流自然樣本、全部Node／Chrome以修正後來源重跑。原240PNG、入口及部署設定保持。
-
-自然樣本：seed-1 開局後120天過千、模擬滿150天1460人；seed-2 開局後97天過千、模擬滿127天1429人；seed-3 開局後79天過千、模擬滿120天1587人；seed-1-stream 開局後90天過千、模擬滿120天1402人。以上是累計遊戲日；畫面日號多1。
-
-[完整本機驗收](validation/frontier-forestry-v017.json)、[自然千人與逐日證據](validation/natural-population-v017.json)。GitHub及正式網站驗收已完成。樹苗先沿用完整舊PNG縮放；8份幼樹PNG及原稿已收，修復重驗通過，視覺品質仍為未接受候選。未來來信與城鎮街坊均保持設計提案。
-
-正式發布：[a67f7621](https://github.com/catbluestar/my-pages/commit/a67f76219914ff05a39ed012796706c8bc7f6046)；工程分支與main均已讀回。正式網站24份來源完整SHA與本機凍結版本相同，14個真Chrome流程及額外1402人自然串流實玩通過，包含正常daily跨水橋頭、真居民步行／入住、樹木採盡消失與補種、30天成熟邊界、IndexedDB／JSON備份、height撤回索引保護，以及自然1429人存檔正常分鐘／持續走動與390px。公開證據：[validation/frontier-forestry-v017-public.json](validation/frontier-forestry-v017-public.json)。原240PNG、入口與部署設定保持；幼樹新圖技術修復通過、品質候選未啟用。未來來信與城鎮街坊只有詳細設計，本批不宣稱已實作或全遊戲完成。
-
-
-## v0.18 城鎮生活（已發布及公開驗證）
-
-城市分頁新增「城鎮街坊」：可定位公共中心、查看街坊／前院、街區支出、採買與休憩次數，以及老街歷史。新舊城會依資源與實際需求逐步安排市場／廣場／議事廳、橋接主街、面街住宅、外圍農牧和產業街；地理條件形成河岸、農業、林業、礦業四種聚落。居民會走到公共空間活動，擴張後保留老市集並形成副中心。
-
-凍結24份來源後，49Node、額外8城1000人人工正確性、20真Chrome及930來源格零待驗全部通過。本版新跑26標準模型取樣及四組正常12人新世界自然千人；全部至少120遊戲天、達千人後至少30天，未補人／物資／貨幣、無續檔沿用，逐日人口流量可對帳，2010G守恆。 [本機證據](validation/town-v018.json)。正式發布後先保存目前世界，再重新整理以載入新版；既有命名存檔不重生。全場景美術仍持續打磨，動物降臨維持備案。
-
-
-正式發布：[10065538](https://github.com/catbluestar/my-pages/commit/1006553892191119a51696c271f6802a16c307c5)；工程分支及main讀回一致。正式網站31份完整來源／新PNG雜湊與本機驗收版本相同，15個真Chrome流程全部通過，包含四型城鎮、付費核心／街道／入口／街坊、舊1429與1402人世界保留，以及本版自然1420人存檔正常分鐘／持續行走／2010G、390px、商鋪／農牧／物流／事件／音效／隨機地圖與存檔。[公開驗證](validation/town-v018-public.json)。本輪五方向完整完成；原240PNG、index及部署保持。動物降臨仍為備案，全場景美術品質另行開放。
-
-驗收工具另修正初始載入失敗時未關閉瀏覽器的問題，使用完整素材／世界就緒及零素材錯誤，並對正式站單項設180秒上限；原畫質與操作斷言保留。本機DPR1／2／3重驗及正式15項通過，遊戲24份來源保持原已驗SHA。需要使用者確認時發通知，例行已授權排錯自行處理。
-
-
-## v0.18.1 城市重大事件與時間跳躍
-
-城市→「城市重大事件」可按城市／類型篩選與定位，保存建城、疫情、科技、橋頭及公共中心等紀錄；與命名存檔及JSON備份一同保存。舊城未保留建城日期時明示未知，最近1000筆、每頁20筆。
-
-時間跳躍減少重複繪圖／側欄及鎖定操作，仍逐分鐘結算；可中止並保留已完成進度。單一自然1420人樣本一天耗時約7.7→5.7秒，實際速度視城市及裝置而定。完整本機及正式網站驗收已過，已正式發布。
-
-
-正式發布：[861ba244](https://github.com/catbluestar/my-pages/commit/861ba24453cc9eb51418eb644b827de8438980a9)，工程分支與main讀回確認。實際genesis Workers24份程式／樣式與已測版本完全一致，16組正式站Chrome全部通過；包含事件欄位／篩選／定位／分頁、IndexedDB與JSON備份、舊日期相容、真正自然1420人取消跳躍與正常分鐘／持續走動、390px及既有農牧／商鋪／物流／疫情／天氣／隨機世界。原261張PNG、index及部署保持。[公開證據](validation/chronicle-jump-v0181-public.json)。本輪兩項完整完成，保留完成存檔點；整體美術品質仍開放，動物降臨維持備案。
-
-
-## v0.18.2 千人城市運算優化
-
-居民共用商鋪分類索引，減少重複尋路／通行檢查，保持所有分鐘、居民及交易規則。三組同自然1420人存檔、固定亂數的一天跳躍中位數15.40→7.29秒；各次與限制見[驗證報告](validation/city-performance-v0182-performance.json)，不保證所有裝置相同。完整本機52Node／22Chrome已過，GitHub與正式網站驗收均已通過。
-
-
-正式發布：[725227fe](https://github.com/catbluestar/my-pages/commit/725227fefaef9b29fcc8e924fd03bf9f5ef8d29e)，工程分支與main讀回一致，正確genesis Worker建置成功；實際網站24份完整來源SHA與已測版本相同，17組真Chrome流程全部通過，包含新索引／自然1420人UI一天跳躍／IndexedDB與新世界切回、分鐘行走／金流、城市重大事件、商鋪E鍵、物流／農牧／天氣／四型城鎮、手機與舊存檔。52Node／22本機Chrome及原261PNG／index／部署保護通過。[公開證據](validation/city-performance-v0182-public.json)。本批完成，保存續接點；建設尖峰與全遊戲美術品質仍有改善空間，動物降臨保持備案。
-
-
-## v0.18.3 建設分段與選址
-
-完整建設工作之間讓出操作時間，密集地圖以真實草地／樹木索引列舉候選；保持同樣城市發展、扣料及分鐘結算。三組同自然1420存檔對比，每天跳躍觀察到的超50ms長任務6→0次，總耗時相近；不保證所有裝置零頓挫。53Node／23本機Chrome通過，GitHub與正式網站驗收均已通過。
-
-
-正式發布：[14f64046](https://github.com/catbluestar/my-pages/commit/14f64046e1562d940c8b0417b9881fc67ded1c2c)，工程分支與main讀回一致，正確genesis Worker建置成功。實際網站24份來源完整SHA相同，18組真Chrome流程全數通過；包含建設切片鏡頭／取消、正常tick中IndexedDB與JSON備份等待完整結算、自然1420人持續行走／分鐘／金流、390px與既有商鋪／農牧／物流／疫情／城鎮／隨機世界。原PNG、入口及部署不變。[公開證據](validation/construction-performance-v0183-public.json)。本批完成，保留續接點；單棟工作仍有CPU成本，不承諾所有裝置零頓挫；整體美術品質仍開放，動物降臨維持備案。
-
-
-## v0.19 降臨與操作
-
-按「降臨世界」後鏡頭連續靠近角色，使用WASD／方向鍵或按住螢幕箭頭行走。過場中已按住的方向會在到達後接續，放開即停止；世界暫停仍可操控角色。輸入欄位用完可點「返回鍵盤操作」或地圖。靠近店鋪按E進門，走到櫃台E交易，再到門口E離開。返回上帝模式會還原原鏡頭，Esc／空白或「略過過場」可跳過移鏡。
-
-更新前先儲存或匯出備份，重新整理後從存檔管理讀回原世界；新開頁面仍依原設計建立不同的隨機世界。
-
-
-## v0.20 村莊導覽與清晰街景（已發布／正式站通過）
-
-「村莊導覽」可選核心、廣場、市民委託及附近服務；上帝模式按「標記並定位」，降臨後按「標出路線」，沿地圖虛線用WASD／方向鍵或螢幕箭頭行走。抵達商店後按E進門，到櫃台E交易；買到食物後可由導覽保存世界，重開後從存檔管理讀回。店主未到或暫停營業會顯示實際狀態。
-
-城鎮核心、店名與街名按重要性避讓，初級住宅沿用完整原PNG改善顯示比例。[本輪收據](validation/village-readability-v020.json)，全部成品進度仍以[總表](PRODUCT_GOALS.md)為準。
-
-
-居民介面更新（v0.25已發布與公開驗收）：在「居民」面板展開「篩選居民」，可按城市、姓名或職業搜尋，每頁20位；沿用原「觀察並定位居民」，再展開「行動與目的地」查看住家與工作地。治理面板的「資金分布與回流」列出公庫、居民、商鋪與託管，方便理解資金去向。完整狀態見PRODUCT_GOALS.md與validation/citizen-observation-v025.json。
+[Version log](VERSION_LOG.md)

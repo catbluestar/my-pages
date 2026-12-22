@@ -129,7 +129,7 @@ ChatGPT 產出素材後由使用者或可用工具交給 Codex 工作區；未�
 - 工程已有選圖、圖集、腳底對齊、建築排序、地形變體、預載與缺圖備援；正式素材未實際接收及驗收前不啟用。既有 adult.png 可作一般成人 NPC 的正式共用角色，不把其當作已完成職業／年齡變體。
 
 ## v0.9 正式接收完成
-本批 26 張角色、冬裝、地面、八商鋪、四樹、礦石、作物、水面及議事廳已由 ChatGPT 製作／審定、GitHub 交付並通過 Codex 工程驗收。詳細尺寸、幀數、來源與退回稿處理見 [ART_DELIVERY.md](ART_DELIVERY.md)，精確 bytes 雜湊見 [assets/provenance.v09.json](assets/provenance.v09.json)。78 個素材定義全部載入成功；新增 PNG 原樣整合，Codex 未重繪。前文未交付及 disabled 狀態為歷史階段紀錄，現況以 manifest 與本批驗收為準。
+本批 26 張角色、冬裝、地面、八商鋪、四樹、礦石、作物、水面及議事廳已由 ChatGPT 製作／審定、GitHub 交付並通過 Codex 工程驗收。詳細尺寸、幀數、來源與退回稿處理見 [ART_DELIVERY.md](https://github.com/catbluestar/my-pages/blob/6f0e51b524ad363f7d97a70f58b40437c7cf38f3/ART_DELIVERY.md)，精確 bytes 雜湊見 [assets/provenance.v09.json](assets/provenance.v09.json)。78 個素材定義全部載入成功；新增 PNG 原樣整合，Codex 未重繪。前文未交付及 disabled 狀態為歷史階段紀錄，現況以 manifest 與本批驗收為準。
 
 ## 待補完正式美術的固定契約（2026-11-22）
 
@@ -227,7 +227,7 @@ ChatGPT 產出素材後由使用者或可用工具交給 Codex 工作區；未�
 
 ## v0.21 以原圖品質為準的修稿（2026-12-06）
 
-最新完整工作規格見[polish-v021委託](art-review/requests/polish-v021.md)；畫風必須對照現有house-1、商鋪、farmer／librarian及獨立室內。原生尺寸、CRC及alpha留白只是必要條件；不能以幾何色塊、隨機散點、放大或格式通過冒充材質升級。角色頭身、工作／冬裝身份、枝葉／樹皮、農牧／倉儲細節，以及門面方向均須原生與遊戲倍率並排接受。
+最新完整工作規格見[polish-v021委託](https://github.com/catbluestar/my-pages/blob/6f0e51b524ad363f7d97a70f58b40437c7cf38f3/art-review/requests/polish-v021.md)；畫風必須對照現有house-1、商鋪、farmer／librarian及獨立室內。原生尺寸、CRC及alpha留白只是必要條件；不能以幾何色塊、隨機散點、放大或格式通過冒充材質升級。角色頭身、工作／冬裝身份、枝葉／樹皮、農牧／倉儲細節，以及門面方向均須原生與遊戲倍率並排接受。
 
 本批forest v3與房屋方向第一稿只有來源／技術驗證通過，品質未接受，保持未啟用。保留歷史與原稿；先驗一張代表修稿再擴作全組。工程只改快取、材質合成、比例／錨點／排序、動畫與測試，不自行繪製正式PNG。
 

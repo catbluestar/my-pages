@@ -20,7 +20,7 @@
 
 狀態說明：待改善／待驗收＝未完成；已驗收＝在明載範圍有證據、後續持續保留。核對一次不會自動將狀態改為已驗收；不提供以項目數換算的成品完成百分比。
 
-使用者2026-12-06要求：目前美術範圍須完整檢查並連續改善，驗收一批／保存或發布後接著做下一未完成項，不等待再次提醒。不得將已知裁切、比例、材質、遮擋或待接收素材遺留而宣稱美術完成；需要外部接手時通知並續做獨立工程。細則見AGENTS.md「完成範圍前持續推進」。
+使用者2026-12-06要求：目前美術範圍須完整檢查並連續改善，驗收一批／保存或發布後接著做下一未完成項，不等待再次提醒。不得將已知裁切、比例、材質、遮擋或待接收素材遺留而宣稱美術完成；需要外部接手時通知並續做獨立工程。細則見[原專案指引](https://github.com/catbluestar/my-pages/blob/6f0e51b524ad363f7d97a70f58b40437c7cf38f3/AGENTS.md)「完成範圍前持續推進」。
 
 ## G01 — 統一美術與場景品質
 
@@ -35,7 +35,7 @@
 - [x] 家具、地毯、書櫃、人物與介面圖示完整顯示，四邊、構件、動畫與遮擋無已知裁切缺陷。
 - [ ] 每件新正式素材有來源、實收bytes／雜湊、解碼、原稿對照及實際遊戲接受紀錄；未接受候選不啟用。
 
-證據：[v0.21.1牆框與窄版](validation/interior-readability-v0211.json)、[v0.21工程檢查](validation/scene-polish-v021.json)、[完整美術審查與未完項](validation/art-design-v021-review.json)、[v0.20完整驗收](validation/village-readability-v020.json)、[現況審查](validation/product-gap-review-v019.json)、[美術交付](ART_DELIVERY.md)。最近核對：2026-12-14。
+證據：[v0.21.1牆框與窄版](validation/interior-readability-v0211.json)、[v0.21工程檢查](validation/scene-polish-v021.json)、[完整美術審查與未完項](validation/art-design-v021-review.json)、[v0.20完整驗收](validation/village-readability-v020.json)、[現況審查](validation/product-gap-review-v019.json)、[美術交付](https://github.com/catbluestar/my-pages/blob/6f0e51b524ad363f7d97a70f58b40437c7cf38f3/ART_DELIVERY.md)。最近核對：2026-12-14。
 
 下一步：本輪完整來源及重要正式站已核對；幼樹、冬裝與全場景風格細修依截止指示暫停，等使用者指定再續。
 
@@ -322,7 +322,7 @@
 - [x] 本總表是唯一成品狀態來源；AGENTS要求每次開始／部分完成／提交發布／交接重查，檢查工具會列未完成ID並阻擋錯誤整體結案。
 - [x] 本次交付會以真GitHub提交／遠端readback保存並回報；同次檔案可以互為證據，提交SHA由遠端讀回，不自填尚未產生的SHA。後續每批仍須執行。
 
-證據：[專案規範](AGENTS.md)、[狀態入口](PROJECT_STATUS.json)、[檢查工具](tools/check-product-goals.py)、[版本日誌](VERSION_LOG.md)、[最新續接點](CHECKPOINT.md)。最近核對：2026-12-14。
+證據：[專案規範](https://github.com/catbluestar/my-pages/blob/6f0e51b524ad363f7d97a70f58b40437c7cf38f3/AGENTS.md)、[狀態入口](PROJECT_STATUS.json)、[檢查工具](tools/check-product-goals.py)、[版本日誌](VERSION_LOG.md)、[最新續接點](https://github.com/catbluestar/my-pages/blob/6f0e51b524ad363f7d97a70f58b40437c7cf38f3/CHECKPOINT.md)。最近核對：2026-12-14。
 
 下一步：每批重新執行本檔檢查與實際驗收，更新來源／證據；違反交付規範就重新開啟本項。
 
